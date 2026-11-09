@@ -34,6 +34,7 @@ def generate_lua_run_config(
     test_timeout_s: float = 10.0,
     world_timeout_s: float = 45.0,
     save_snapshot_as: Optional[str] = None,
+    menu_only: bool = False,
 ) -> str:
     events_path = artifact_dir / "events.ndjson"
     result_path = artifact_dir / "result.json"
@@ -56,6 +57,7 @@ def generate_lua_run_config(
         f"    test_timeout_s = {float(test_timeout_s):.3f},\n"
         f"    world_timeout_s = {float(world_timeout_s):.3f},\n"
         f"    request_exit = {exit_literal},\n"
+        f"    menu_only = {'true' if menu_only else 'false'},\n"
         "}\n"
     )
 
@@ -84,6 +86,7 @@ class StagingTransaction:
         world_timeout_s: float = 45.0,
         save_fixture_dir: Optional[Path] = None,
         save_snapshot_as: Optional[str] = None,
+        menu_only: bool = False,
     ) -> None:
         self.repo_root = repo_root
         self.install = install
@@ -101,6 +104,7 @@ class StagingTransaction:
         self.world_timeout_s = world_timeout_s
         self.save_fixture_dir = save_fixture_dir
         self.save_snapshot_as = save_snapshot_as
+        self.menu_only = menu_only
         self.entries: List[Dict[str, Any]] = []
         self._tracked_paths: set[str] = set()
 
@@ -303,6 +307,7 @@ class StagingTransaction:
             test_timeout_s=self.test_timeout_s,
             world_timeout_s=self.world_timeout_s,
             save_snapshot_as=self.save_snapshot_as,
+            menu_only=self.menu_only,
         )
         self._stage_text(
             self.install.consumer_root / "scripts" / "kltest" / "run_config.lua",

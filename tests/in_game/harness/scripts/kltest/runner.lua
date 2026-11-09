@@ -105,6 +105,29 @@ local function set_phase(new_phase, extra)
     append_event(ev)
 end
 
+-- A requested suite name selects the suite with that exact name and every suite
+-- registered under it ("bindings" selects "bindings/Ogre/SceneNode/baseline").
+local function suite_selected_by(requested, name)
+    if requested == name then
+        return true
+    end
+    return #requested > 0 and name:sub(1, #requested + 1) == requested .. "/"
+end
+
+-- opts.exclude_from lists the aggregate names ("smoke", "all") that must not pull the suite in.
+local function suite_excluded_from(opts, aggregate)
+    local excluded = opts.exclude_from
+    if type(excluded) ~= "table" then
+        return false
+    end
+    for i = 1, #excluded do
+        if excluded[i] == aggregate then
+            return true
+        end
+    end
+    return false
+end
+
 local function suite_enabled(entry)
     local name = entry.name
     local opts = entry.opts or {}
@@ -114,10 +137,10 @@ local function suite_enabled(entry)
     end
     for i = 1, #state.config.suites do
         local s = state.config.suites[i]
-        if s == name then
+        if suite_selected_by(s, name) then
             return true
         end
-        if default_enable and (s == "all" or s == "smoke") then
+        if default_enable and (s == "all" or s == "smoke") and not suite_excluded_from(opts, s) then
             if s == "smoke" and opts.phase == "GAME_TESTS" and not state.config.save_name and not opts.smoke_default then
                 -- Keep menu-only smoke fast unless save_name or world-smoke is requested
             else
@@ -266,35 +289,46 @@ local function run_hook_coroutine(hook_fn, timeout_s, label)
     return true, nil
 end
 
+-- Record a case that never ran (filtered out, or a game suite in a menu-only run).
+local function record_skipped_case(suite_name, case_name, reason)
+    state.skipped = state.skipped + 1
+    local skipped_entry = {
+        suite = suite_name,
+        name = case_name,
+        phase = state.phase,
+        status = "skipped",
+        duration_s = 0,
+        frames = 0,
+    }
+    local ev = {
+        type = "test_skipped",
+        suite = suite_name,
+        name = case_name,
+        phase = state.phase,
+    }
+    if reason then
+        skipped_entry.reason = reason
+        ev.reason = reason
+    end
+    state.cases[#state.cases + 1] = skipped_entry
+    append_event(ev)
+    return {
+        ok = true,
+        status = "skipped",
+        duration_s = 0,
+        frames = 0,
+        error = nil,
+        reason = reason,
+        cleanup_ran = false,
+    }
+end
+
 function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, record_result)
     local suite_name = suite_ctx.suite
     local opts = case_opts or {}
 
     if record_result and not test_matches_filter(suite_name, case_name) then
-        state.skipped = state.skipped + 1
-        local skipped_entry = {
-            suite = suite_name,
-            name = case_name,
-            phase = state.phase,
-            status = "skipped",
-            duration_s = 0,
-            frames = 0,
-        }
-        state.cases[#state.cases + 1] = skipped_entry
-        append_event({
-            type = "test_skipped",
-            suite = suite_name,
-            name = case_name,
-            phase = state.phase,
-        })
-        return {
-            ok = true,
-            status = "skipped",
-            duration_s = 0,
-            frames = 0,
-            error = nil,
-            cleanup_ran = false,
-        }
+        return record_skipped_case(suite_name, case_name, nil)
     end
 
     local start_clock = os.clock()
@@ -333,6 +367,12 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
         assert_near = assertions.assert_near,
         assert_match = assertions.assert_match,
     }
+    -- t.skip(reason) ends the case with status "skipped" and the reason recorded, so a case
+    -- that cannot run (no provider, unreachable game state) is visible instead of a silent pass.
+    local skip_reason = nil
+    t_ctx.skip = function(reason)
+        error({ kltest_skip = true, reason = tostring(reason or "skipped") }, 0)
+    end
 
     -- 1. before_each and per-test setup
     if suite_ctx._before_each then
@@ -364,6 +404,11 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
         while coroutine.status(co) ~= "dead" do
             local ok, yielded = coroutine.resume(co)
             if not ok then
+                if type(yielded) == "table" and yielded.kltest_skip then
+                    test_status = "skipped"
+                    skip_reason = yielded.reason
+                    break
+                end
                 local raw_msg = tostring(yielded)
                 if raw_msg:find("timed out", 1, true) ~= nil then
                     test_status = "timeout"
@@ -401,7 +446,7 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
             opts.cleanup(t_ctx)
         end, timeout_s, "cleanup")
         if not ok_clean then
-            if test_status == "passed" then
+            if test_status == "passed" or test_status == "skipped" then
                 test_status = "failed"
                 test_error = "cleanup failed: " .. tostring(err_clean)
             else
@@ -416,7 +461,7 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
             suite_ctx._after_each(t_ctx)
         end, timeout_s, "after_each")
         if not ok_post then
-            if test_status == "passed" then
+            if test_status == "passed" or test_status == "skipped" then
                 test_status = "failed"
                 test_error = "after_each failed: " .. tostring(err_post)
             else
@@ -428,10 +473,13 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
     local duration_s = tonumber(string.format("%.4f", os.clock() - start_clock))
     local frames_elapsed = state.frame_index - start_frame
     local passed = (test_status == "passed")
+    local skipped = (test_status == "skipped")
 
     if record_result then
         if passed then
             state.passed = state.passed + 1
+        elseif skipped then
+            state.skipped = state.skipped + 1
         else
             state.failed = state.failed + 1
         end
@@ -444,7 +492,9 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
             duration_s = duration_s,
             frames = frames_elapsed,
         }
-        if not passed then
+        if skipped then
+            case_record.reason = skip_reason
+        elseif not passed then
             case_record.error = tostring(test_error)
         end
         state.cases[#state.cases + 1] = case_record
@@ -458,18 +508,21 @@ function M.execute_case_internal(suite_ctx, case_name, case_fn, case_opts, recor
             duration_s = duration_s,
             frames = frames_elapsed,
         }
-        if not passed then
+        if skipped then
+            ev.reason = skip_reason
+        elseif not passed then
             ev.error = tostring(test_error)
         end
         append_event(ev)
     end
 
     return {
-        ok = passed,
+        ok = passed or skipped,
         status = test_status,
         duration_s = duration_s,
         frames = frames_elapsed,
         error = test_error,
+        reason = skip_reason,
         cleanup_ran = cleanup_ran,
     }
 end
@@ -812,6 +865,31 @@ local function resolve_newgame_start_id(spec)
     return "1980-gamedata.base"
 end
 
+-- In a menu-only run (run_kenshi_tests.py --menu-only) the enabled game suites are not executed.
+-- Their suite functions still run so every case is recorded as skipped with a reason; the ctx
+-- handed to them records instead of executing.
+local function skip_game_suites(reason)
+    set_phase("GAME_TESTS", { menu_only = true, save_name = "" })
+    for i = 1, #state.game_suites do
+        local entry = state.game_suites[i]
+        if suite_enabled(entry) then
+            local ctx = build_suite_context(entry.name)
+            ctx.test = function(case_name)
+                local outcome = record_skipped_case(entry.name, tostring(case_name), reason)
+                return outcome.ok, outcome.error
+            end
+            ctx.run_isolated = function()
+                return { ok = true, status = "skipped", duration_s = 0, frames = 0, reason = reason }
+            end
+            local ok, err = pcall(entry.fn, ctx)
+            if not ok then
+                KenshiLua.logWarn(string.format("[KLTest] Suite %s failed while being skipped: %s",
+                    tostring(entry.name), tostring(err)))
+            end
+        end
+    end
+end
+
 local function start_world_phase_or_finish(executed_menu_suites)
     local need_world = has_enabled_suites(state.game_suites)
         or (state.config and type(state.config.save_name) == "string" and state.config.save_name ~= "")
@@ -821,6 +899,12 @@ local function start_world_phase_or_finish(executed_menu_suites)
             finish_run("No matching test suites were registered or enabled for run")
             return
         end
+        finish_run(nil)
+        return
+    end
+
+    if state.config and state.config.menu_only then
+        skip_game_suites("menu-only run: suite needs a loaded world")
         finish_run(nil)
         return
     end

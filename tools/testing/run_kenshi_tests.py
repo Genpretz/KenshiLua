@@ -48,6 +48,21 @@ SAVE_DEPENDENT_SUITES = {
     "script-bridges",
     "all",
 }
+# Per-class binding suites live under "bindings/<Library>/<Class>/..."; some of their providers
+# need a loaded world, so any request under that prefix stages the save fixture unless --menu-only.
+SAVE_DEPENDENT_SUITE_PREFIXES = ("bindings",)
+
+
+def suite_needs_save(suite: str) -> bool:
+    if suite in SAVE_DEPENDENT_SUITES:
+        return True
+    return any(suite == prefix or suite.startswith(prefix + "/") for prefix in SAVE_DEPENDENT_SUITE_PREFIXES)
+
+
+def suites_need_save(suites: List[str], menu_only: bool) -> bool:
+    if menu_only:
+        return False
+    return any(suite_needs_save(s) for s in suites)
 
 
 def _stop_pids(pids: List[int], grace_seconds: float = 5.0) -> None:
@@ -112,6 +127,7 @@ def run_single_platform(
     world_timeout: float,
     dry_run: bool,
     allow_unsupported_hash: bool,
+    menu_only: bool = False,
 ) -> int:
     running = find_running_kenshi_processes()
     if running:
@@ -129,7 +145,7 @@ def run_single_platform(
         return EXIT_SETUP_ERROR
 
     effective_save_name = save_name
-    if effective_save_name is None and any(s in SAVE_DEPENDENT_SUITES for s in suites):
+    if effective_save_name is None and suites_need_save(suites, menu_only):
         effective_save_name = DEFAULT_SAVE_FIXTURE_NAME
 
     timestamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -152,6 +168,7 @@ def run_single_platform(
         world_timeout_s=world_timeout,
         save_fixture_dir=save_fixture_dir,
         save_snapshot_as=save_snapshot_as,
+        menu_only=menu_only,
     )
 
     if dry_run:
@@ -479,6 +496,11 @@ def main() -> int:
     parser.add_argument("--keep-artifacts", action="store_true", default=True)
     parser.add_argument("--dry-run", action="store_true", help="Print staging transaction without modifying files")
     parser.add_argument("--allow-unsupported-hash", action="store_true")
+    parser.add_argument(
+        "--menu-only",
+        action="store_true",
+        help="Do not stage the save fixture for bindings/* suites; their game-phase cases are skipped",
+    )
     parser.add_argument("--recover-journal", type=Path, default=None, help="Replay an incomplete journal.json")
     args = parser.parse_args()
 
@@ -515,7 +537,7 @@ def main() -> int:
     suites = [s.strip() for s in args.suite.split(",") if s.strip()]
     platforms = ["gog", "steam"] if args.platform == "all" else [args.platform]
 
-    needs_save = (args.save is not None) or any(s in SAVE_DEPENDENT_SUITES for s in suites)
+    needs_save = (args.save is not None) or suites_need_save(suites, args.menu_only)
     effective_fixture_name = args.save or DEFAULT_SAVE_FIXTURE_NAME
     target_fixture_dir = args.save_fixture_dir.resolve()
     if needs_save and effective_fixture_name == DEFAULT_SAVE_FIXTURE_NAME and not args.dry_run:
@@ -557,6 +579,7 @@ def main() -> int:
             world_timeout=args.world_timeout,
             dry_run=args.dry_run,
             allow_unsupported_hash=args.allow_unsupported_hash,
+            menu_only=args.menu_only,
         )
         if code != EXIT_OK:
             overall_code = max(overall_code, code)

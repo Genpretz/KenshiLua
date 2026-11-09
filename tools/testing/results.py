@@ -68,6 +68,8 @@ def synthesize_partial_result_from_events(
             status = str(ev.get("status", "failed"))
             if status == "passed":
                 passed += 1
+            elif status == "skipped":
+                skipped += 1
             else:
                 failed += 1
             cases.append(
@@ -79,6 +81,7 @@ def synthesize_partial_result_from_events(
                     "duration_s": float(ev.get("duration_s", 0.0)),
                     "frames": int(ev.get("frames", 0)),
                     "error": ev.get("error"),
+                    "reason": ev.get("reason"),
                 }
             )
             in_flight = None
@@ -92,6 +95,7 @@ def synthesize_partial_result_from_events(
                     "status": "skipped",
                     "duration_s": 0.0,
                     "frames": 0,
+                    "reason": ev.get("reason"),
                 }
             )
 
@@ -172,7 +176,11 @@ def write_junit_xml(result: Dict[str, Any], junit_path: Path, platform: str, exe
         )
         case_status = str(case.get("status", "passed"))
         if case_status == "skipped":
-            ET.SubElement(tc_el, "skipped")
+            reason = case.get("reason")
+            if reason:
+                ET.SubElement(tc_el, "skipped", attrib={"message": str(reason)})
+            else:
+                ET.SubElement(tc_el, "skipped")
         elif case_status != "passed":
             err_msg = str(case.get("error", "Test failed"))
             first_line = err_msg.splitlines()[0] if err_msg else "Test failed"
