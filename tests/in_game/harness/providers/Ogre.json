@@ -1,0 +1,85 @@
+{
+  "roots": {
+    "ogre_root": {
+      "phase": "menu",
+      "type": "Ogre.Root",
+      "lua": "return Ogre.Root.getSingletonPtr()"
+    },
+    "renderer": {
+      "phase": "menu",
+      "type": "Renderer",
+      "lua": "return getKingOfRenderThread().render"
+    },
+    "player_character": {
+      "phase": "game",
+      "type": "Character",
+      "lua": "return getPlayerInterface().playerCharacters[1]"
+    }
+  },
+  "types": {
+    "Ogre.Root": { "steps": "ogre_root" },
+    "Ogre.RenderSystem": { "steps": "ogre_root.getRenderSystem()" },
+    "Ogre.RenderWindow": { "steps": "ogre_root.getAutoCreatedWindow()" },
+    "Ogre.RenderTarget": { "steps": "ogre_root.getAutoCreatedWindow()" },
+    "Ogre.Viewport": { "lua": "return getKingOfRenderThread().render:getViewport()" },
+    "Ogre.Camera": { "lua": "return getKingOfRenderThread().render:getCamera()" },
+    "Ogre.Frustum": { "lua": "return getKingOfRenderThread().render:getCamera()" },
+    "Ogre.MovableObject": { "lua": "return getKingOfRenderThread().render:getCamera()" },
+    "Ogre.SceneManager": { "lua": "return getKingOfRenderThread().render:getSceneManager()" },
+    "Ogre.SceneNode": { "lua": "return getKingOfRenderThread().render:getRootSceneNode()" },
+    "Ogre.Node": { "lua": "return getKingOfRenderThread().render:getRootSceneNode()" },
+    "Ogre.CompositorWorkspace": { "lua": "return getKingOfRenderThread().render:getWorkspace()" },
+    "Ogre.Light": {
+      "lua": "return getKingOfRenderThread().render:getSceneManager():createLight()",
+      "cleanup": "getKingOfRenderThread().render:getSceneManager():destroyLight(instance)"
+    },
+    "Ogre.ManualObject": {
+      "lua": "return getKingOfRenderThread().render:getSceneManager():createManualObject()",
+      "cleanup": "getKingOfRenderThread().render:getSceneManager():destroyManualObject(instance)"
+    },
+    "Ogre.LogManager": { "lua": "return Ogre.LogManager.getSingletonPtr()" },
+    "Ogre.Log": { "lua": "return Ogre.LogManager.getSingletonPtr():getDefaultLog()" },
+    "Ogre.Vector2": { "construct": "Ogre.Vector2(1, 2)" },
+    "Ogre.Vector3": { "construct": "Ogre.Vector3(1, 2, 3)" },
+    "Ogre.Vector4": { "construct": "Ogre.Vector4(1, 2, 3, 4)" },
+    "Ogre.Quaternion": { "construct": "Ogre.Quaternion(1, 0, 0, 0)" },
+    "Ogre.ColourValue": { "construct": "Ogre.ColourValue(0.25, 0.5, 0.75, 1)" },
+    "Ogre.Aabb": { "construct": "Ogre.Aabb()" },
+    "Ogre.AxisAlignedBox": { "construct": "Ogre.AxisAlignedBox()" },
+    "Ogre.Ray": { "construct": "Ogre.Ray()" },
+    "Ogre.Plane": { "construct": "Ogre.Plane()" },
+    "Ogre.Sphere": { "construct": "Ogre.Sphere()" },
+    "Ogre.Radian": { "construct": "Ogre.Radian(1.5)" },
+    "Ogre.Degree": { "construct": "Ogre.Degree(90)" },
+    "Ogre.Matrix3": { "construct": "Ogre.Matrix3()" },
+    "Ogre.Matrix4": { "construct": "Ogre.Matrix4()" },
+    "Ogre.IdString": { "construct": "Ogre.IdString(\"kltest\")" },
+    "Ogre.MaterialPtr": { "construct": "Ogre.MaterialPtr()" },
+    "Ogre.TexturePtr": { "construct": "Ogre.TexturePtr()" },
+    "Ogre.MeshPtr": { "construct": "Ogre.MeshPtr()" },
+    "Ogre.SkeletonPtr": { "construct": "Ogre.SkeletonPtr()" },
+    "Ogre.ResourcePtr": { "construct": "Ogre.ResourcePtr()" },
+    "Ogre.Entity": { "unreachable": "typed Entity instances arrive with the retyped Kenshi character and item consumers (plan step 3)" },
+    "Ogre.SubEntity": { "unreachable": "needs an Entity (plan step 3)" },
+    "Ogre.Mesh": { "unreachable": "needs MeshManager (tier 2) or an Entity (plan step 3)" },
+    "Ogre.Skeleton": { "unreachable": "needs an Entity with a skeleton (plan step 3)" },
+    "Ogre.OldSkeletonInstance": { "unreachable": "needs an Entity with a skeleton (plan step 3)" },
+    "Ogre.OldNode": { "unreachable": "needs an Entity with a skeleton (plan step 3)" },
+    "Ogre.OldBone": { "unreachable": "needs an Entity with a skeleton (plan step 3)" },
+    "Ogre.AnimationState": { "unreachable": "needs an Entity with animations (plan step 3)" },
+    "Ogre.AnimationStateSet": { "unreachable": "needs an Entity with animations (plan step 3)" },
+    "Ogre.Animation": { "unreachable": "needs a Skeleton or a SceneManager animation (plan step 3)" },
+    "Ogre.Resource": { "unreachable": "needs MaterialManager or another resource manager (tier 2)" },
+    "Ogre.Material": { "unreachable": "needs MaterialManager (tier 2)" },
+    "Ogre.Texture": { "unreachable": "needs TextureManager (tier 2)" },
+    "Ogre.TextureUnitState": { "unreachable": "needs Material technique and pass access (tier 3)" },
+    "Ogre.InstanceManager": { "unreachable": "the game creates no instance managers the harness can find" },
+    "Ogre.InstancedEntity": { "unreachable": "needs an InstanceManager" },
+    "Ogre.Pose": { "unreachable": "needs a Mesh with poses" },
+    "Ogre.Image": { "unreachable": "needs an image load (tier 3)" },
+    "Ogre.ObjectMemoryManager": { "unreachable": "internal to SceneManager; no bound accessor returns it yet" },
+    "Ogre.LodStrategy": { "unreachable": "needs LodStrategyManager (tier 3)" },
+    "Ogre.RenderQueue": { "unreachable": "SceneManager::getRenderQueue is reached only during rendering" },
+    "Ogre.ManualObject_ManualObjectSection": { "unreachable": "needs a ManualObject with a begun section; covered by hand-written cases" }
+  }
+}

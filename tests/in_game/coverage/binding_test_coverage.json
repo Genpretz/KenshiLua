@@ -1,0 +1,4563 @@
+{
+  "classes": [
+    {
+      "baseline": {
+        "cases": 6,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 5,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Button",
+      "metatable": "KenshiLua.MyGUI.Button",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/Button",
+      "uncovered_members": [
+        "getModeImage",
+        "getStateSelected",
+        "setImageResource",
+        "setModeImage",
+        "setStateSelected"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 17,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Canvas",
+      "metatable": "KenshiLua.MyGUI.Canvas",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/Canvas",
+      "uncovered_members": [
+        "createTexture",
+        "destroyTexture",
+        "getResizeMode",
+        "getTextureFormat",
+        "getTextureName",
+        "getTextureRealHeight",
+        "getTextureRealSize",
+        "getTextureRealWidth",
+        "getTextureSrcHeight",
+        "getTextureSrcSize",
+        "getTextureSrcWidth",
+        "isTextureCreated",
+        "isTextureManaged",
+        "isTextureSrcSize",
+        "setResizeMode",
+        "setTextureManaged",
+        "updateTexture"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ClipboardManager",
+      "metatable": "KenshiLua.MyGUI.ClipboardManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/ClipboardManager",
+      "uncovered_members": [
+        "clearClipboardData",
+        "getClipboardData",
+        "getInstance",
+        "getText",
+        "setClipboardData",
+        "setText"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 11,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 2,
+        "properties": 8
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Colour",
+      "metatable": "KenshiLua.MyGUI.Colour",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/Colour",
+      "uncovered_members": [
+        "a",
+        "b",
+        "g",
+        "new",
+        "parse",
+        "r"
+      ],
+      "untyped_properties": [
+        "a",
+        "b",
+        "g",
+        "r"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 10,
+        "enums": 0,
+        "inherited": 128,
+        "methods": 23,
+        "properties": 6
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ComboBox",
+      "metatable": "KenshiLua.MyGUI.ComboBox",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ComboBox",
+      "uncovered_members": [
+        "addItem",
+        "beginToItemAt",
+        "beginToItemFirst",
+        "beginToItemLast",
+        "beginToItemSelected",
+        "clearIndexSelected",
+        "comboModeDrop",
+        "count",
+        "findItemIndexWith",
+        "getComboModeDrop",
+        "getFlowDirection",
+        "getIndexSelected",
+        "getItemCount",
+        "getItemNameAt",
+        "getMaxListLength",
+        "getSmoothShow",
+        "indexSelected",
+        "insertItemAt",
+        "itemCount",
+        "modeDrop",
+        "removeAllItems",
+        "removeItemAt",
+        "selectedIndex",
+        "setComboModeDrop",
+        "setFlowDirection",
+        "setIndexSelected",
+        "setItemNameAt",
+        "setMaxListLength",
+        "setSmoothShow"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 3,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.DDContainer",
+      "metatable": "KenshiLua.MyGUI.DDContainer",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/DDContainer",
+      "uncovered_members": [
+        "getNeedDragDrop",
+        "resetDrag",
+        "setNeedDragDrop"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 91,
+        "methods": 34,
+        "properties": 3
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.EditBox",
+      "metatable": "KenshiLua.MyGUI.EditBox",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/EditBox",
+      "uncovered_members": [
+        "addText",
+        "deleteTextSelection",
+        "eraseText",
+        "getEditMultiLine",
+        "getEditPassword",
+        "getEditReadOnly",
+        "getEditStatic",
+        "getEditWordWrap",
+        "getMaxTextLength",
+        "getOnlyText",
+        "getOverflowToTheLeft",
+        "getPasswordChar",
+        "getTextCursor",
+        "getTextInterval",
+        "getTextLength",
+        "getTextSelection",
+        "getTextSelectionEnd",
+        "getTextSelectionLength",
+        "getTextSelectionStart",
+        "insertText",
+        "isTextSelection",
+        "setEditMultiLine",
+        "setEditPassword",
+        "setEditReadOnly",
+        "setEditStatic",
+        "setEditWordWrap",
+        "setMaxTextLength",
+        "setOnlyText",
+        "setOverflowToTheLeft",
+        "setPasswordChar",
+        "setTextCursor",
+        "setTextIntervalColour",
+        "setTextSelection",
+        "setTextSelectionColour"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 2,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.EnumeratorLayerSnapshot",
+      "metatable": "KenshiLua.MyGUI.EnumeratorLayerSnapshot",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/EnumeratorLayerSnapshot",
+      "uncovered_members": [
+        "current",
+        "next"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 2,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.EnumeratorWidgetPtrSnapshot",
+      "metatable": "KenshiLua.MyGUI.EnumeratorWidgetPtrSnapshot",
+      "phase": "menu",
+      "provider": {
+        "kind": "steps",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/EnumeratorWidgetPtrSnapshot",
+      "uncovered_members": [
+        "current",
+        "next"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 11,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 8
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.FloatCoord",
+      "metatable": "KenshiLua.MyGUI.FloatCoord",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/FloatCoord",
+      "uncovered_members": [
+        "h",
+        "height",
+        "left",
+        "new",
+        "top",
+        "w",
+        "width",
+        "x",
+        "y"
+      ],
+      "untyped_properties": [
+        "h",
+        "height",
+        "left",
+        "top",
+        "w",
+        "width",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 4
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.FloatPoint",
+      "metatable": "KenshiLua.MyGUI.FloatPoint",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/FloatPoint",
+      "uncovered_members": [
+        "left",
+        "new",
+        "top",
+        "x",
+        "y"
+      ],
+      "untyped_properties": [
+        "left",
+        "top",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 9,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 6
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.FloatRect",
+      "metatable": "KenshiLua.MyGUI.FloatRect",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/FloatRect",
+      "uncovered_members": [
+        "bottom",
+        "height",
+        "left",
+        "new",
+        "right",
+        "top",
+        "width"
+      ],
+      "untyped_properties": [
+        "bottom",
+        "height",
+        "left",
+        "right",
+        "top",
+        "width"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 4
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.FloatSize",
+      "metatable": "KenshiLua.MyGUI.FloatSize",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/FloatSize",
+      "uncovered_members": [
+        "h",
+        "height",
+        "new",
+        "w",
+        "width"
+      ],
+      "untyped_properties": [
+        "h",
+        "height",
+        "w",
+        "width"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 11,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Gui",
+      "metatable": "KenshiLua.MyGUI.Gui",
+      "phase": "menu",
+      "provider": {
+        "kind": "steps",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/Gui",
+      "uncovered_members": [
+        "createWidget",
+        "createWidgetReal",
+        "destroyWidget",
+        "destroyWidgets",
+        "findWidget",
+        "findWidgetT",
+        "getEnumerator",
+        "getInstance",
+        "hidePointer",
+        "isPointerVisible",
+        "showPointer"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 4,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ILayer",
+      "metatable": "KenshiLua.MyGUI.ILayer",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/ILayer",
+      "uncovered_members": [
+        "getLayerNodeCount",
+        "getName",
+        "getPosition",
+        "getSize"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 11,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ImageBox",
+      "metatable": "KenshiLua.MyGUI.ImageBox",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ImageBox",
+      "uncovered_members": [
+        "getImageIndex",
+        "getItemCount",
+        "getItemSelect",
+        "resetItemSelect",
+        "setImageCoord",
+        "setImageIndex",
+        "setImageResource",
+        "setImageTexture",
+        "setImageTile",
+        "setItemResource",
+        "setItemSelect"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 20,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.InputManager",
+      "metatable": "KenshiLua.MyGUI.InputManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/InputManager",
+      "uncovered_members": [
+        "addWidgetModal",
+        "getInstance",
+        "getKeyFocusWidget",
+        "getMouseFocusWidget",
+        "getMousePosition",
+        "injectKeyPress",
+        "injectKeyRelease",
+        "injectMouseMove",
+        "injectMousePress",
+        "injectMouseRelease",
+        "isCaptureMouse",
+        "isControlPressed",
+        "isFocusKey",
+        "isFocusMouse",
+        "isModalAny",
+        "isShiftPressed",
+        "removeWidgetModal",
+        "resetKeyFocusWidget",
+        "resetMouseCaptureWidget",
+        "setKeyFocusWidget"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 13,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 10
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.IntCoord",
+      "metatable": "KenshiLua.MyGUI.IntCoord",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/IntCoord",
+      "uncovered_members": [
+        "h",
+        "height",
+        "left",
+        "new",
+        "point",
+        "size",
+        "top",
+        "w",
+        "width",
+        "x",
+        "y"
+      ],
+      "untyped_properties": [
+        "h",
+        "height",
+        "left",
+        "point",
+        "size",
+        "top",
+        "w",
+        "width",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 4
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.IntPoint",
+      "metatable": "KenshiLua.MyGUI.IntPoint",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/IntPoint",
+      "uncovered_members": [
+        "left",
+        "new",
+        "top",
+        "x",
+        "y"
+      ],
+      "untyped_properties": [
+        "left",
+        "top",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 9,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 6
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.IntRect",
+      "metatable": "KenshiLua.MyGUI.IntRect",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/IntRect",
+      "uncovered_members": [
+        "bottom",
+        "height",
+        "left",
+        "new",
+        "right",
+        "top",
+        "width"
+      ],
+      "untyped_properties": [
+        "bottom",
+        "height",
+        "left",
+        "right",
+        "top",
+        "width"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 4
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.IntSize",
+      "metatable": "KenshiLua.MyGUI.IntSize",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/IntSize",
+      "uncovered_members": [
+        "h",
+        "height",
+        "new",
+        "w",
+        "width"
+      ],
+      "untyped_properties": [
+        "h",
+        "height",
+        "w",
+        "width"
+      ]
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 81,
+        "methods": 14,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ItemBox",
+      "metatable": "KenshiLua.MyGUI.ItemBox",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ItemBox",
+      "uncovered_members": [
+        "addItem",
+        "clearIndexSelected",
+        "getIndexByWidget",
+        "getIndexSelected",
+        "getItemCount",
+        "getWidgetByIndex",
+        "getWidgetDrag",
+        "insertItemAt",
+        "redrawAllItems",
+        "redrawItemAt",
+        "removeAllItems",
+        "removeItemAt",
+        "resetDrag",
+        "setIndexSelected"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 11,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.LayerManager",
+      "metatable": "KenshiLua.MyGUI.LayerManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/LayerManager",
+      "uncovered_members": [
+        "attachToLayerNode",
+        "detachFromLayer",
+        "getByName",
+        "getCategoryName",
+        "getEnumerator",
+        "getInstance",
+        "getLayer",
+        "getLayerCount",
+        "getWidgetFromPoint",
+        "isExist",
+        "upLayerItem"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 3,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.LayoutManager",
+      "metatable": "KenshiLua.MyGUI.LayoutManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/LayoutManager",
+      "uncovered_members": [
+        "getInstance",
+        "loadLayout",
+        "unloadLayout"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 8,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 22,
+        "properties": 4
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ListBox",
+      "metatable": "KenshiLua.MyGUI.ListBox",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/ListBox",
+      "uncovered_members": [
+        "addItem",
+        "beginToItemAt",
+        "beginToItemFirst",
+        "beginToItemLast",
+        "beginToItemSelected",
+        "clearIndexSelected",
+        "findItemIndexWith",
+        "getIndexSelected",
+        "getItemCount",
+        "getItemNameAt",
+        "getOptimalHeight",
+        "getWidgetByIndex",
+        "insertItemAt",
+        "isItemSelectedVisible",
+        "isItemVisibleAt",
+        "removeAllItems",
+        "removeItemAt",
+        "setIndexSelected",
+        "setItemNameAt",
+        "setScrollPosition",
+        "setScrollVisible",
+        "swapItemsAt"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 104,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MenuBar",
+      "metatable": "KenshiLua.MyGUI.MenuBar",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/MenuBar",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 26,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MenuControl",
+      "metatable": "KenshiLua.MyGUI.MenuControl",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/MenuControl",
+      "uncovered_members": [
+        "addItem",
+        "clearItemDataAt",
+        "createItemChildAt",
+        "findItemIndexWith",
+        "getItemAt",
+        "getItemById",
+        "getItemCount",
+        "getItemIdAt",
+        "getItemIndex",
+        "getItemIndexById",
+        "getItemNameAt",
+        "getItemTypeAt",
+        "getPopupAccept",
+        "getPopupMode",
+        "getVerticalAlignment",
+        "insertItemAt",
+        "removeAllItems",
+        "removeItemAt",
+        "setItemChildVisibleAt",
+        "setItemDataAt",
+        "setItemIdAt",
+        "setItemNameAt",
+        "setItemTypeAt",
+        "setPopupAccept",
+        "setPopupMode",
+        "setVerticalAlignment"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 85,
+        "methods": 15,
+        "properties": 3
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MenuItem",
+      "metatable": "KenshiLua.MyGUI.MenuItem",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/MenuItem",
+      "uncovered_members": [
+        "checked",
+        "clearItemData",
+        "createItemChild",
+        "getItemChecked",
+        "getItemChild",
+        "getItemId",
+        "getItemIndex",
+        "getItemName",
+        "getItemType",
+        "itemId",
+        "itemName",
+        "removeItemChild",
+        "setItemChecked",
+        "setItemChildVisible",
+        "setItemData",
+        "setItemId",
+        "setItemName",
+        "setItemType"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 9,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 23,
+        "properties": 5
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MultiListBox",
+      "metatable": "KenshiLua.MyGUI.MultiListBox",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/MultiListBox",
+      "uncovered_members": [
+        "addColumn",
+        "addItem",
+        "clearIndexSelected",
+        "columnCount",
+        "count",
+        "findSubItemWith",
+        "getColumnCount",
+        "getColumnNameAt",
+        "getColumnWidthAt",
+        "getIndexSelected",
+        "getItemCount",
+        "getItemNameAt",
+        "getSubItemNameAt",
+        "indexSelected",
+        "insertColumnAt",
+        "insertItemAt",
+        "itemCount",
+        "removeAllColumns",
+        "removeAllItems",
+        "removeColumnAt",
+        "removeItemAt",
+        "selectedIndex",
+        "setColumnNameAt",
+        "setColumnWidthAt",
+        "setIndexSelected",
+        "setItemNameAt",
+        "setSubItemNameAt",
+        "swapItemsAt"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 10,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.PointerManager",
+      "metatable": "KenshiLua.MyGUI.PointerManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/PointerManager",
+      "uncovered_members": [
+        "clearPointer",
+        "getDefaultPointer",
+        "getInstance",
+        "getLayerName",
+        "getVisible",
+        "isVisible",
+        "setDefaultPointer",
+        "setLayerName",
+        "setPointer",
+        "setVisible"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 104,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.PopupMenu",
+      "metatable": "KenshiLua.MyGUI.PopupMenu",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/PopupMenu",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 8,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 8,
+        "properties": 4
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ProgressBar",
+      "metatable": "KenshiLua.MyGUI.ProgressBar",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ProgressBar",
+      "uncovered_members": [
+        "getFlowDirection",
+        "getProgressAutoTrack",
+        "getProgressPosition",
+        "getProgressRange",
+        "position",
+        "progressPosition",
+        "progressRange",
+        "range",
+        "setFlowDirection",
+        "setProgressAutoTrack",
+        "setProgressPosition",
+        "setProgressRange"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 4,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.RenderManager",
+      "metatable": "KenshiLua.MyGUI.RenderManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/RenderManager",
+      "uncovered_members": [
+        "getInstance",
+        "getViewHeight",
+        "getViewSize",
+        "getViewWidth"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 8,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 21,
+        "properties": 4
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ScrollBar",
+      "metatable": "KenshiLua.MyGUI.ScrollBar",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ScrollBar",
+      "uncovered_members": [
+        "getLineSize",
+        "getMinTrackSize",
+        "getMoveToClick",
+        "getRepeatEnabled",
+        "getScrollPage",
+        "getScrollPosition",
+        "getScrollRange",
+        "getScrollViewPage",
+        "getScrollWheelPage",
+        "getTrackSize",
+        "getVerticalAlignment",
+        "position",
+        "range",
+        "scrollPosition",
+        "scrollRange",
+        "setMinTrackSize",
+        "setMoveToClick",
+        "setRepeatEnabled",
+        "setScrollPage",
+        "setScrollPosition",
+        "setScrollRange",
+        "setScrollViewPage",
+        "setScrollWheelPage",
+        "setTrackSize",
+        "setVerticalAlignment"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 11,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ScrollView",
+      "metatable": "KenshiLua.MyGUI.ScrollView",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ScrollView",
+      "uncovered_members": [
+        "getCanvasAlign",
+        "getCanvasSize",
+        "getViewCoord",
+        "getViewOffset",
+        "isVisibleHScroll",
+        "isVisibleVScroll",
+        "setCanvasAlign",
+        "setCanvasSize",
+        "setViewOffset",
+        "setVisibleHScroll",
+        "setVisibleVScroll"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 4,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.SkinManager",
+      "metatable": "KenshiLua.MyGUI.SkinManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/SkinManager",
+      "uncovered_members": [
+        "getDefaultSkin",
+        "getInstance",
+        "isExist",
+        "setDefaultSkin"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 8,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 20,
+        "properties": 4
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.TabControl",
+      "metatable": "KenshiLua.MyGUI.TabControl",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/TabControl",
+      "uncovered_members": [
+        "addItem",
+        "clearIndexSelected",
+        "count",
+        "getButtonAutoWidth",
+        "getButtonDefaultWidth",
+        "getButtonWidthAt",
+        "getIndexSelected",
+        "getItemAt",
+        "getItemCount",
+        "getItemNameAt",
+        "getItemSelected",
+        "getSmoothShow",
+        "indexSelected",
+        "insertItemAt",
+        "itemCount",
+        "removeAllItems",
+        "removeItemAt",
+        "selectedIndex",
+        "setButtonAutoWidth",
+        "setButtonDefaultWidth",
+        "setButtonWidthAt",
+        "setIndexSelected",
+        "setItemNameAt",
+        "setSmoothShow"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 91,
+        "methods": 1,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.TabItem",
+      "metatable": "KenshiLua.MyGUI.TabItem",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/TabItem",
+      "uncovered_members": [
+        "setButtonWidth"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 6,
+        "enums": 0,
+        "inherited": 78,
+        "methods": 11,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.TextBox",
+      "metatable": "KenshiLua.MyGUI.TextBox",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/TextBox",
+      "uncovered_members": [
+        "getFontHeight",
+        "getFontName",
+        "getTextAlign",
+        "getTextColour",
+        "getTextRegion",
+        "getTextSize",
+        "setCaptionWithReplacing",
+        "setFontHeight",
+        "setFontName",
+        "setTextAlign",
+        "setTextColour"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 10,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 71,
+        "properties": 7
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Widget",
+      "metatable": "KenshiLua.MyGUI.Widget",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/Widget",
+      "uncovered_members": [
+        "bringToFront",
+        "changeWidgetSkin",
+        "clearUserString",
+        "createWidget",
+        "createWidgetReal",
+        "destroy",
+        "findWidget",
+        "getAbsoluteCoord",
+        "getAbsolutePosition",
+        "getAbsoluteRect",
+        "getAlign",
+        "getAlpha",
+        "getCaption",
+        "getChildAt",
+        "getChildCount",
+        "getClientCoord",
+        "getClientWidget",
+        "getCoord",
+        "getCoordReal",
+        "getDepth",
+        "getEnabled",
+        "getEnumerator",
+        "getInheritedEnabled",
+        "getInheritedVisible",
+        "getInheritsAlpha",
+        "getInheritsPick",
+        "getLayerName",
+        "getName",
+        "getNeedKeyFocus",
+        "getNeedMouseFocus",
+        "getParent",
+        "getPointer",
+        "getPosition",
+        "getRealCoord",
+        "getRealPosition",
+        "getRealSize",
+        "getRootWidget",
+        "getSize",
+        "getType",
+        "getUserString",
+        "getVisible",
+        "getWidgetStyle",
+        "isRootWidget",
+        "isUserString",
+        "off",
+        "on",
+        "registerCallback",
+        "setAlign",
+        "setAlpha",
+        "setCaption",
+        "setColour",
+        "setCoord",
+        "setCoordReal",
+        "setDepth",
+        "setEnabled",
+        "setInheritsAlpha",
+        "setInheritsPick",
+        "setMaskPick",
+        "setNeedKeyFocus",
+        "setNeedMouseFocus",
+        "setPointer",
+        "setPosition",
+        "setProperty",
+        "setRealCoord",
+        "setRealPosition",
+        "setRealSize",
+        "setSize",
+        "setUserString",
+        "setVisible",
+        "setWidgetStyle",
+        "upLayerItem"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 91,
+        "methods": 14,
+        "properties": 3
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Window",
+      "metatable": "KenshiLua.MyGUI.Window",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/Window",
+      "uncovered_members": [
+        "destroySmooth",
+        "getActionScale",
+        "getAutoAlpha",
+        "getCaptionWidget",
+        "getMaxSize",
+        "getMinSize",
+        "getMovable",
+        "getSnap",
+        "setAutoAlpha",
+        "setMaxSize",
+        "setMinSize",
+        "setMovable",
+        "setSnap",
+        "setVisibleSmooth"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 5,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 13,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Aabb",
+      "metatable": "KenshiLua.Ogre.Aabb",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Aabb",
+      "uncovered_members": [
+        "contains",
+        "distance",
+        "getMaximum",
+        "getMinimum",
+        "getRadius",
+        "getRadiusOrigin",
+        "getSize",
+        "intersects",
+        "merge",
+        "newFromExtents",
+        "setExtents",
+        "transformAffine",
+        "volume"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 2,
+        "inherited": 0,
+        "methods": 31,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs a Skeleton or a SceneManager animation (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Animation",
+      "metatable": "KenshiLua.Ogre.Animation",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs a Skeleton or a SceneManager animation (plan step 3)"
+      },
+      "suite_file": "Ogre/Animation",
+      "uncovered_members": [
+        "apply",
+        "applyToNode",
+        "destroyAllNodeTracks",
+        "destroyAllNumericTracks",
+        "destroyAllOldNodeTracks",
+        "destroyAllTracks",
+        "destroyAllVertexTracks",
+        "destroyNumericTrack",
+        "destroyOldNodeTrack",
+        "destroyVertexTrack",
+        "getBaseKeyFrameTime",
+        "getDefaultInterpolationMode",
+        "getDefaultRotationInterpolationMode",
+        "getInterpolationMode",
+        "getLength",
+        "getName",
+        "getNumNodeTracks",
+        "getNumNumericTracks",
+        "getNumOldNodeTracks",
+        "getNumVertexTracks",
+        "getRotationInterpolationMode",
+        "getUseBaseKeyFrame",
+        "hasNumericTrack",
+        "hasOldNodeTrack",
+        "hasVertexTrack",
+        "optimise",
+        "setDefaultInterpolationMode",
+        "setDefaultRotationInterpolationMode",
+        "setInterpolationMode",
+        "setLength",
+        "setRotationInterpolationMode"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 20,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity with animations (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.AnimationState",
+      "metatable": "KenshiLua.Ogre.AnimationState",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity with animations (plan step 3)"
+      },
+      "suite_file": "Ogre/AnimationState",
+      "uncovered_members": [
+        "addTime",
+        "copyStateFrom",
+        "createBlendMask",
+        "destroyBlendMask",
+        "getAnimationName",
+        "getBlendMaskEntry",
+        "getEnabled",
+        "getLength",
+        "getLoop",
+        "getParent",
+        "getTimePosition",
+        "getWeight",
+        "hasBlendMask",
+        "hasEnded",
+        "setBlendMaskEntry",
+        "setEnabled",
+        "setLength",
+        "setLoop",
+        "setTimePosition",
+        "setWeight"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 4,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity with animations (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.AnimationStateSet",
+      "metatable": "KenshiLua.Ogre.AnimationStateSet",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity with animations (plan step 3)"
+      },
+      "suite_file": "Ogre/AnimationStateSet",
+      "uncovered_members": [
+        "copyMatchingState",
+        "getDirtyFrameNumber",
+        "hasEnabledAnimationState",
+        "removeAllAnimationStates"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 2,
+        "inherited": 0,
+        "methods": 31,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.AxisAlignedBox",
+      "metatable": "KenshiLua.Ogre.AxisAlignedBox",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/AxisAlignedBox",
+      "uncovered_members": [
+        "contains",
+        "distance",
+        "getCenter",
+        "getCorner",
+        "getHalfSize",
+        "getMaximum",
+        "getMinimum",
+        "getSize",
+        "intersection",
+        "intersects",
+        "isFinite",
+        "isInfinite",
+        "isNull",
+        "merge",
+        "operator_eq",
+        "scale",
+        "setExtents",
+        "setInfinite",
+        "setMaximum",
+        "setMaximumX",
+        "setMaximumY",
+        "setMaximumZ",
+        "setMinimum",
+        "setMinimumX",
+        "setMinimumY",
+        "setMinimumZ",
+        "setNull",
+        "squaredDistance",
+        "transform",
+        "transformAffine",
+        "volume"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 105,
+        "methods": 59,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Camera",
+      "metatable": "KenshiLua.Ogre.Camera",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Camera",
+      "uncovered_members": [
+        "getAutoAspectRatio",
+        "getAutoTrackOffset",
+        "getAutoTrackTarget",
+        "getCameraToViewportRay",
+        "getCullingFrustum",
+        "getDerivedDirection",
+        "getDerivedOrientation",
+        "getDerivedPosition",
+        "getDerivedRight",
+        "getDerivedUp",
+        "getDirection",
+        "getFarClipDistance",
+        "getFrustumPlane",
+        "getLastViewport",
+        "getLodBias",
+        "getLodCamera",
+        "getMovableType",
+        "getNearClipDistance",
+        "getOrientation",
+        "getOrientationForViewUpdate",
+        "getPixelDisplayRatio",
+        "getPolygonMode",
+        "getPosition",
+        "getPositionForViewUpdate",
+        "getRealDirection",
+        "getRealOrientation",
+        "getRealPosition",
+        "getRealRight",
+        "getRealUp",
+        "getRight",
+        "getSceneManager",
+        "getUp",
+        "getUseMinPixelSize",
+        "getUseRenderingDistance",
+        "getViewMatrix",
+        "isRenderedRq",
+        "isWindowSet",
+        "lookAt",
+        "move",
+        "moveRelative",
+        "pitch",
+        "resetWindow",
+        "roll",
+        "rotate",
+        "setAutoAspectRatio",
+        "setAutoTracking",
+        "setCullingFrustum",
+        "setDirection",
+        "setFixedYawAxis",
+        "setLodBias",
+        "setLodCamera",
+        "setOrientation",
+        "setPolygonMode",
+        "setPosition",
+        "setUseMinPixelSize",
+        "setUseRenderingDistance",
+        "setWindow",
+        "synchroniseBaseSettingsWith",
+        "yaw"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 21,
+        "properties": 4
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ColourValue",
+      "metatable": "KenshiLua.Ogre.ColourValue",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/ColourValue",
+      "uncovered_members": [
+        "getAsABGR",
+        "getAsARGB",
+        "getAsBGRA",
+        "getAsRGBA",
+        "operator_add",
+        "operator_add_assign",
+        "operator_div",
+        "operator_div_assign",
+        "operator_eq",
+        "operator_index",
+        "operator_mul",
+        "operator_mul_assign",
+        "operator_sub",
+        "operator_sub_assign",
+        "saturate",
+        "saturateCopy",
+        "setAsABGR",
+        "setAsARGB",
+        "setAsBGRA",
+        "setAsRGBA",
+        "setHSB"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 7,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.CompositorWorkspace",
+      "metatable": "KenshiLua.Ogre.CompositorWorkspace",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/CompositorWorkspace",
+      "uncovered_members": [
+        "findCamera",
+        "getDefaultCamera",
+        "getEnabled",
+        "getFinalTarget",
+        "getSceneManager",
+        "isValid",
+        "setEnabled"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 15,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Degree",
+      "metatable": "KenshiLua.Ogre.Degree",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Degree",
+      "uncovered_members": [
+        "operator_add",
+        "operator_add_assign",
+        "operator_div",
+        "operator_div_assign",
+        "operator_eq",
+        "operator_le",
+        "operator_lt",
+        "operator_mul",
+        "operator_mul_assign",
+        "operator_sub",
+        "operator_sub_assign",
+        "operator_unm",
+        "valueAngleUnits",
+        "valueDegrees",
+        "valueRadians"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 43,
+        "methods": 41,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: typed Entity instances arrive with the retyped Kenshi character and item consumers (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Entity",
+      "metatable": "KenshiLua.Ogre.Entity",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "typed Entity instances arrive with the retyped Kenshi character and item consumers (plan step 3)"
+      },
+      "suite_file": "Ogre/Entity",
+      "uncovered_members": [
+        "addSoftwareAnimationRequest",
+        "chooseVertexDataForBinding",
+        "clone",
+        "detachAllObjectsFromBone",
+        "detachObjectFromBone",
+        "getAllAnimationStates",
+        "getAlwaysUpdateMainSkeleton",
+        "getDisplaySkeleton",
+        "getManualLodLevel",
+        "getMesh",
+        "getMovableType",
+        "getNumManualLodLevels",
+        "getNumSubEntities",
+        "getSkeleton",
+        "getSkipAnimationStateUpdate",
+        "getSoftwareAnimationNormalsRequests",
+        "getSoftwareAnimationRequests",
+        "getSubEntity",
+        "getUpdateBoundingBoxFromSkeleton",
+        "hasEdgeList",
+        "hasSkeleton",
+        "hasVertexAnimation",
+        "isHardwareAnimationEnabled",
+        "isInitialised",
+        "loadingComplete",
+        "preparingComplete",
+        "refreshAvailableAnimationState",
+        "removeSoftwareAnimationRequest",
+        "setAlwaysUpdateMainSkeleton",
+        "setDisplaySkeleton",
+        "setMaterial",
+        "setMaterialName",
+        "setPolygonModeOverrideable",
+        "setRenderQueueGroup",
+        "setRenderQueueGroupAndPriority",
+        "setSkipAnimationStateUpdate",
+        "setUpdateBoundingBoxFromSkeleton",
+        "shareSkeletonInstanceWith",
+        "sharesSkeletonInstance",
+        "stopSharingSkeletonInstance",
+        "unloadingComplete"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 43,
+        "methods": 62,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Frustum",
+      "metatable": "KenshiLua.Ogre.Frustum",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Frustum",
+      "uncovered_members": [
+        "disableCustomNearClipPlane",
+        "disableReflection",
+        "enableCustomNearClipPlane",
+        "enableReflection",
+        "getAspectRatio",
+        "getBoundingBox",
+        "getCastsShadows",
+        "getCustomParameter",
+        "getFOVy",
+        "getFarClipDistance",
+        "getFocalLength",
+        "getFrustumOffset",
+        "getFrustumPlane",
+        "getHlmsCasterHash",
+        "getHlmsHash",
+        "getMaterial",
+        "getMovableType",
+        "getNearClipDistance",
+        "getNumWorldTransforms",
+        "getOrientationForViewUpdate",
+        "getOrientationMode",
+        "getOrthoWindowHeight",
+        "getOrthoWindowWidth",
+        "getPolygonModeOverrideable",
+        "getPositionForViewUpdate",
+        "getProjectionMatrix",
+        "getProjectionMatrixRS",
+        "getProjectionMatrixWithRSDepth",
+        "getProjectionType",
+        "getReflectionMatrix",
+        "getReflectionPlane",
+        "getSquaredViewDepth",
+        "getUseIdentityProjection",
+        "getUseIdentityView",
+        "getViewMatrix",
+        "hasCustomParameter",
+        "isCustomNearClipPlaneEnabled",
+        "isCustomProjectionMatrixEnabled",
+        "isCustomViewMatrixEnabled",
+        "isReflected",
+        "postRender",
+        "preRender",
+        "removeCustomParameter",
+        "resetFrustumExtents",
+        "setAspectRatio",
+        "setCustomParameter",
+        "setCustomProjectionMatrix",
+        "setCustomViewMatrix",
+        "setFOVy",
+        "setFarClipDistance",
+        "setFocalLength",
+        "setFrustumExtents",
+        "setFrustumOffset",
+        "setNearClipDistance",
+        "setOrientationMode",
+        "setOrthoWindow",
+        "setOrthoWindowHeight",
+        "setOrthoWindowWidth",
+        "setPolygonModeOverrideable",
+        "setProjectionType",
+        "setUseIdentityProjection",
+        "setUseIdentityView"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 1
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.IdString",
+      "metatable": "KenshiLua.Ogre.IdString",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/IdString",
+      "uncovered_members": [
+        "getFriendlyText",
+        "getReleaseText",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_lt"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an image load (tier 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Image",
+      "metatable": "KenshiLua.Ogre.Image",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an image load (tier 3)"
+      },
+      "suite_file": "Ogre/Image",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: the game creates no instance managers the harness can find"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.InstanceManager",
+      "metatable": "KenshiLua.Ogre.InstanceManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "the game creates no instance managers the harness can find"
+      },
+      "suite_file": "Ogre/InstanceManager",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 43,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an InstanceManager"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.InstancedEntity",
+      "metatable": "KenshiLua.Ogre.InstancedEntity",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an InstanceManager"
+      },
+      "suite_file": "Ogre/InstancedEntity",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 6,
+        "enums": 1,
+        "inherited": 43,
+        "methods": 40,
+        "properties": 1
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Light",
+      "metatable": "KenshiLua.Ogre.Light",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Light",
+      "uncovered_members": [
+        "getAs4DVector",
+        "getAttenuationConstant",
+        "getAttenuationLinear",
+        "getAttenuationQuadric",
+        "getAttenuationRange",
+        "getCustomParameter",
+        "getDerivedDirection",
+        "getDerivedDirectionUpdated",
+        "getDiffuseColour",
+        "getDirection",
+        "getMovableType",
+        "getPowerScale",
+        "getShadowFarClipDistance",
+        "getShadowFarDistance",
+        "getShadowFarDistanceSquared",
+        "getShadowNearClipDistance",
+        "getSpecularColour",
+        "getSpotlightFalloff",
+        "getSpotlightInnerAngle",
+        "getSpotlightNearClipDistance",
+        "getSpotlightOuterAngle",
+        "getType",
+        "resetShadowFarDistance",
+        "setAttenuation",
+        "setAttenuationBasedOnRadius",
+        "setCustomParameter",
+        "setDiffuseColour",
+        "setDirection",
+        "setPowerScale",
+        "setShadowFarClipDistance",
+        "setShadowFarDistance",
+        "setShadowNearClipDistance",
+        "setSpecularColour",
+        "setSpotAabb",
+        "setSpotlightFalloff",
+        "setSpotlightInnerAngle",
+        "setSpotlightNearClipDistance",
+        "setSpotlightOuterAngle",
+        "setSpotlightRange",
+        "setType"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs LodStrategyManager (tier 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.LodStrategy",
+      "metatable": "KenshiLua.Ogre.LodStrategy",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs LodStrategyManager (tier 3)"
+      },
+      "suite_file": "Ogre/LodStrategy",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 9,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Log",
+      "metatable": "KenshiLua.Ogre.Log",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Log",
+      "uncovered_members": [
+        "getLogDetail",
+        "getName",
+        "isDebugOutputEnabled",
+        "isFileOutputSuppressed",
+        "isTimeStampEnabled",
+        "logMessage",
+        "setDebugOutputEnabled",
+        "setLogDetail",
+        "setTimeStampEnabled"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 9,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.LogManager",
+      "metatable": "KenshiLua.Ogre.LogManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/LogManager",
+      "uncovered_members": [
+        "createLog",
+        "destroyLog",
+        "getDefaultLog",
+        "getLog",
+        "getSingleton",
+        "getSingletonPtr",
+        "logMessage",
+        "setDefaultLog",
+        "setLogDetail"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 43,
+        "methods": 30,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ManualObject",
+      "metatable": "KenshiLua.Ogre.ManualObject",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/ManualObject",
+      "uncovered_members": [
+        "begin",
+        "beginUpdate",
+        "clear",
+        "colour",
+        "convertToMesh",
+        "end",
+        "estimateIndexCount",
+        "estimateVertexCount",
+        "getCurrentIndexCount",
+        "getCurrentVertexCount",
+        "getDynamic",
+        "getKeepDeclarationOrder",
+        "getMovableType",
+        "getNumSections",
+        "getSection",
+        "getUseIdentityProjection",
+        "getUseIdentityView",
+        "hasEdgeList",
+        "index",
+        "normal",
+        "position",
+        "quad",
+        "setDynamic",
+        "setKeepDeclarationOrder",
+        "setMaterialName",
+        "setUseIdentityProjection",
+        "setUseIdentityView",
+        "tangent",
+        "textureCoord",
+        "triangle"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 23,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs a ManualObject with a begun section; covered by hand-written cases"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ManualObject_ManualObjectSection",
+      "metatable": "KenshiLua.Ogre.ManualObject_ManualObjectSection",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs a ManualObject with a begun section; covered by hand-written cases"
+      },
+      "suite_file": "Ogre/ManualObject_ManualObjectSection",
+      "uncovered_members": [
+        "get32BitIndices",
+        "getCastsShadows",
+        "getCustomParameter",
+        "getHlmsCasterHash",
+        "getHlmsHash",
+        "getMaterial",
+        "getMaterialGroup",
+        "getMaterialName",
+        "getNumWorldTransforms",
+        "getPolygonModeOverrideable",
+        "getSquaredViewDepth",
+        "getUseIdentityProjection",
+        "getUseIdentityView",
+        "hasCustomParameter",
+        "postRender",
+        "preRender",
+        "removeCustomParameter",
+        "set32BitIndices",
+        "setCustomParameter",
+        "setMaterialName",
+        "setPolygonModeOverrideable",
+        "setUseIdentityProjection",
+        "setUseIdentityView"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 26,
+        "methods": 34,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs MaterialManager (tier 2)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Material",
+      "metatable": "KenshiLua.Ogre.Material",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs MaterialManager (tier 2)"
+      },
+      "suite_file": "Ogre/Material",
+      "uncovered_members": [
+        "clone",
+        "compile",
+        "getCompilationRequired",
+        "getNumLodLevels",
+        "getNumSupportedTechniques",
+        "getNumTechniques",
+        "getReceiveShadows",
+        "getTransparencyCastsShadows",
+        "getUnsupportedTechniquesExplanation",
+        "isTransparent",
+        "removeAllTechniques",
+        "removeTechnique",
+        "setAmbient",
+        "setCullingMode",
+        "setDepthBias",
+        "setDepthCheckEnabled",
+        "setDepthFunction",
+        "setDepthWriteEnabled",
+        "setDiffuse",
+        "setFog",
+        "setLightingEnabled",
+        "setManualCullingMode",
+        "setPointSize",
+        "setReceiveShadows",
+        "setSceneBlending",
+        "setSelfIllumination",
+        "setSeparateSceneBlending",
+        "setShadingMode",
+        "setShininess",
+        "setSpecular",
+        "setTextureAnisotropy",
+        "setTextureFiltering",
+        "setTransparencyCastsShadows",
+        "touch"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.MaterialPtr",
+      "metatable": "KenshiLua.Ogre.MaterialPtr",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/MaterialPtr",
+      "uncovered_members": [
+        "get",
+        "getPointer",
+        "isNull",
+        "setNull",
+        "unique",
+        "useCount"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 22,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Matrix3",
+      "metatable": "KenshiLua.Ogre.Matrix3",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Matrix3",
+      "uncovered_members": [
+        "Determinant",
+        "FromAngleAxis",
+        "FromAxes",
+        "FromEulerAnglesXYZ",
+        "FromEulerAnglesXZY",
+        "FromEulerAnglesYXZ",
+        "FromEulerAnglesYZX",
+        "FromEulerAnglesZXY",
+        "FromEulerAnglesZYX",
+        "GetColumn",
+        "Inverse",
+        "Orthonormalize",
+        "SetColumn",
+        "SingularValueComposition",
+        "SpectralNorm",
+        "Transpose",
+        "hasScale",
+        "operator_add",
+        "operator_eq",
+        "operator_mul",
+        "operator_sub",
+        "operator_unm"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 23,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Matrix4",
+      "metatable": "KenshiLua.Ogre.Matrix4",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Matrix4",
+      "uncovered_members": [
+        "adjoint",
+        "concatenate",
+        "concatenateAffine",
+        "determinant",
+        "extractQuaternion",
+        "getScale",
+        "getTrans",
+        "hasNegativeScale",
+        "hasScale",
+        "inverse",
+        "inverseAffine",
+        "isAffine",
+        "makeInverseTransform",
+        "makeTrans",
+        "makeTransform",
+        "operator_add",
+        "operator_eq",
+        "operator_mul",
+        "operator_sub",
+        "setScale",
+        "setTrans",
+        "transformAffine",
+        "transpose"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 26,
+        "methods": 46,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs MeshManager (tier 2) or an Entity (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Mesh",
+      "metatable": "KenshiLua.Ogre.Mesh",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs MeshManager (tier 2) or an Entity (plan step 3)"
+      },
+      "suite_file": "Ogre/Mesh",
+      "uncovered_members": [
+        "buildEdgeList",
+        "buildTangentVectors",
+        "clearBoneAssignments",
+        "clone",
+        "createPose",
+        "destroySubMesh",
+        "freeEdgeList",
+        "getAnimation",
+        "getAutoBuildEdgeLists",
+        "getBoneBoundingRadius",
+        "getBoundingSphereRadius",
+        "getBounds",
+        "getIndexBufferUsage",
+        "getLodStrategyName",
+        "getNumAnimations",
+        "getNumLodLevels",
+        "getNumSubMeshes",
+        "getOldSkeleton",
+        "getPose",
+        "getPoseCount",
+        "getSharedVertexDataAnimationIncludesNormals",
+        "getSharedVertexDataAnimationType",
+        "getSkeletonName",
+        "getVertexBufferUsage",
+        "hasManualLodLevel",
+        "hasSkeleton",
+        "hasVertexAnimation",
+        "isEdgeListBuilt",
+        "isIndexBufferShadowed",
+        "isPreparedForShadowVolumes",
+        "isVertexBufferShadowed",
+        "mergeAdjacentTexcoords",
+        "nameSubMesh",
+        "prepareForShadowVolume",
+        "removeAllAnimations",
+        "removeAllPoses",
+        "removeLodLevels",
+        "removePose",
+        "setAutoBuildEdgeLists",
+        "setIndexBufferPolicy",
+        "setLodStrategyName",
+        "setSkeletonName",
+        "setVertexBufferPolicy",
+        "unnameSubMesh",
+        "updateManualLodLevel",
+        "updateMaterialForAllSubMeshes"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.MeshPtr",
+      "metatable": "KenshiLua.Ogre.MeshPtr",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/MeshPtr",
+      "uncovered_members": [
+        "get",
+        "getPointer",
+        "isNull",
+        "setNull",
+        "unique",
+        "useCount"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 5,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 45,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.MovableObject",
+      "metatable": "KenshiLua.Ogre.MovableObject",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/MovableObject",
+      "uncovered_members": [
+        "addQueryFlags",
+        "addVisibilityFlags",
+        "detachFromParent",
+        "getCastShadows",
+        "getDefaultQueryFlags",
+        "getDefaultVisibilityFlags",
+        "getId",
+        "getLightMask",
+        "getLocalAabb",
+        "getName",
+        "getParentNode",
+        "getParentSceneNode",
+        "getQueryFlags",
+        "getReceivesShadows",
+        "getRenderQueueGroup",
+        "getRenderingDistance",
+        "getRenderingMinPixelSize",
+        "getVisibilityFlags",
+        "getVisible",
+        "getWorldAabb",
+        "getWorldAabbUpdated",
+        "getWorldRadius",
+        "getWorldRadiusUpdated",
+        "instanceBatchCullFrustumThreaded",
+        "isAttached",
+        "isDebugDisplayEnabled",
+        "isStatic",
+        "isVisible",
+        "removeQueryFlags",
+        "removeVisibilityFlags",
+        "setCastShadows",
+        "setDebugDisplayEnabled",
+        "setDefaultQueryFlags",
+        "setDefaultVisibilityFlags",
+        "setLightMask",
+        "setLocalAabb",
+        "setName",
+        "setQueryFlags",
+        "setRenderQueueGroup",
+        "setRenderQueueGroupAndPriority",
+        "setRenderingDistance",
+        "setRenderingMinPixelSize",
+        "setStatic",
+        "setVisibilityFlags",
+        "setVisible"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 6,
+        "enums": 1,
+        "inherited": 0,
+        "methods": 36,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Node",
+      "metatable": "KenshiLua.Ogre.Node",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Node",
+      "uncovered_members": [
+        "addChild",
+        "convertLocalToWorldOrientation",
+        "convertLocalToWorldPosition",
+        "convertWorldToLocalOrientation",
+        "convertWorldToLocalPosition",
+        "createChild",
+        "getChild",
+        "getDepthLevel",
+        "getId",
+        "getInheritOrientation",
+        "getInheritScale",
+        "getLocalAxes",
+        "getName",
+        "getOrientation",
+        "getParent",
+        "getPosition",
+        "getScale",
+        "getSquaredViewDepth",
+        "isStatic",
+        "numChildren",
+        "pitch",
+        "removeAllChildren",
+        "removeChild",
+        "resetOrientation",
+        "roll",
+        "rotate",
+        "scale",
+        "setInheritOrientation",
+        "setInheritScale",
+        "setName",
+        "setOrientation",
+        "setPosition",
+        "setScale",
+        "setStatic",
+        "translate",
+        "yaw"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: internal to SceneManager; no bound accessor returns it yet"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ObjectMemoryManager",
+      "metatable": "KenshiLua.Ogre.ObjectMemoryManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "internal to SceneManager; no bound accessor returns it yet"
+      },
+      "suite_file": "Ogre/ObjectMemoryManager",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 39,
+        "methods": 7,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity with a skeleton (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.OldBone",
+      "metatable": "KenshiLua.Ogre.OldBone",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity with a skeleton (plan step 3)"
+      },
+      "suite_file": "Ogre/OldBone",
+      "uncovered_members": [
+        "createChild",
+        "getHandle",
+        "isManuallyControlled",
+        "needUpdate",
+        "reset",
+        "setBindingPose",
+        "setManuallyControlled"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 41,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity with a skeleton (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.OldNode",
+      "metatable": "KenshiLua.Ogre.OldNode",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity with a skeleton (plan step 3)"
+      },
+      "suite_file": "Ogre/OldNode",
+      "uncovered_members": [
+        "addChild",
+        "cancelUpdate",
+        "convertLocalToWorldOrientation",
+        "convertLocalToWorldPosition",
+        "convertWorldToLocalOrientation",
+        "convertWorldToLocalPosition",
+        "createChild",
+        "getChild",
+        "getInheritOrientation",
+        "getInheritScale",
+        "getInitialOrientation",
+        "getInitialPosition",
+        "getInitialScale",
+        "getLocalAxes",
+        "getName",
+        "getOrientation",
+        "getParent",
+        "getPosition",
+        "getScale",
+        "getSquaredViewDepth",
+        "needUpdate",
+        "numChildren",
+        "pitch",
+        "processQueuedUpdates",
+        "queueNeedUpdate",
+        "removeAllChildren",
+        "removeChild",
+        "requestUpdate",
+        "resetOrientation",
+        "resetToInitialState",
+        "roll",
+        "rotate",
+        "scale",
+        "setInheritOrientation",
+        "setInheritScale",
+        "setInitialState",
+        "setOrientation",
+        "setPosition",
+        "setScale",
+        "translate",
+        "yaw"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 42,
+        "methods": 7,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity with a skeleton (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.OldSkeletonInstance",
+      "metatable": "KenshiLua.Ogre.OldSkeletonInstance",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity with a skeleton (plan step 3)"
+      },
+      "suite_file": "Ogre/OldSkeletonInstance",
+      "uncovered_members": [
+        "addLinkedSkeletonAnimationSource",
+        "getAnimation",
+        "getGroup",
+        "getHandle",
+        "getName",
+        "getNumAnimations",
+        "removeAllLinkedSkeletonAnimationSources"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 6,
+        "enums": 1,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Plane",
+      "metatable": "KenshiLua.Ogre.Plane",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Plane",
+      "uncovered_members": [
+        "getDistance",
+        "getSide",
+        "normalise",
+        "operator_eq",
+        "projectVector",
+        "redefine"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs a Mesh with poses"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Pose",
+      "metatable": "KenshiLua.Ogre.Pose",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs a Mesh with poses"
+      },
+      "suite_file": "Ogre/Pose",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 29,
+        "properties": 4
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 5,
+        "covered_members": [
+          "Dot",
+          "FromAngleAxis",
+          "Norm",
+          "operator_mul",
+          "xAxis"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Quaternion.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Quaternion",
+      "metatable": "KenshiLua.Ogre.Quaternion",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Quaternion",
+      "uncovered_members": [
+        "Exp",
+        "FromAxes",
+        "FromRotationMatrix",
+        "Inverse",
+        "Log",
+        "Slerp",
+        "SlerpExtraSpins",
+        "Squad",
+        "UnitInverse",
+        "equals",
+        "getPitch",
+        "getRoll",
+        "getYaw",
+        "isNaN",
+        "nlerp",
+        "normalise",
+        "operator_add",
+        "operator_eq",
+        "operator_index",
+        "operator_sub",
+        "operator_unm",
+        "orientationEquals",
+        "yAxis",
+        "zAxis"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 15,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 5,
+        "covered_members": [
+          "operator_add",
+          "operator_add_assign",
+          "operator_lt",
+          "operator_sub",
+          "valueDegrees"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Radian.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Radian",
+      "metatable": "KenshiLua.Ogre.Radian",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Radian",
+      "uncovered_members": [
+        "operator_div",
+        "operator_div_assign",
+        "operator_eq",
+        "operator_le",
+        "operator_mul",
+        "operator_mul_assign",
+        "operator_sub_assign",
+        "operator_unm",
+        "valueAngleUnits",
+        "valueRadians"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Ray",
+      "metatable": "KenshiLua.Ogre.Ray",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Ray",
+      "uncovered_members": [
+        "getDirection",
+        "getOrigin",
+        "getPoint",
+        "operator_mul",
+        "setDirection",
+        "setOrigin"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: SceneManager::getRenderQueue is reached only during rendering"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.RenderQueue",
+      "metatable": "KenshiLua.Ogre.RenderQueue",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "SceneManager::getRenderQueue is reached only during rendering"
+      },
+      "suite_file": "Ogre/RenderQueue",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.RenderSystem",
+      "metatable": "KenshiLua.Ogre.RenderSystem",
+      "phase": "menu",
+      "provider": {
+        "kind": "steps",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/RenderSystem",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 2,
+        "inherited": 0,
+        "methods": 31,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.RenderTarget",
+      "metatable": "KenshiLua.Ogre.RenderTarget",
+      "phase": "menu",
+      "provider": {
+        "kind": "steps",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/RenderTarget",
+      "uncovered_members": [
+        "addViewport",
+        "detachDepthBuffer",
+        "getBatchCount",
+        "getColourDepth",
+        "getDepthBufferPool",
+        "getFSAA",
+        "getFSAAHint",
+        "getHeight",
+        "getName",
+        "getNumViewports",
+        "getPriority",
+        "getTriangleCount",
+        "getViewport",
+        "getWidth",
+        "isActive",
+        "isFsaaResolveDirty",
+        "isHardwareGammaEnabled",
+        "isPrimary",
+        "isRenderWindow",
+        "isStereoEnabled",
+        "removeAllViewports",
+        "removeViewport",
+        "resetStatistics",
+        "setActive",
+        "setDepthBufferPool",
+        "setFSAA",
+        "setFsaaResolveDirty",
+        "setPriority",
+        "suggestPixelFormat",
+        "writeContentsToFile",
+        "writeContentsToTimestampedFile"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 31,
+        "methods": 17,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.RenderWindow",
+      "metatable": "KenshiLua.Ogre.RenderWindow",
+      "phase": "menu",
+      "provider": {
+        "kind": "steps",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/RenderWindow",
+      "uncovered_members": [
+        "getVSyncInterval",
+        "getViewPointToPixelScale",
+        "isActive",
+        "isDeactivatedOnFocusChange",
+        "isFullScreen",
+        "isHidden",
+        "isPrimary",
+        "isRenderWindow",
+        "isVSyncEnabled",
+        "isVisible",
+        "setDeactivateOnFocusChange",
+        "setHidden",
+        "setVSyncEnabled",
+        "setVSyncInterval",
+        "setVisible",
+        "suggestPixelFormat",
+        "windowMovedOrResized"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 1,
+        "inherited": 0,
+        "methods": 27,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs MaterialManager or another resource manager (tier 2)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Resource",
+      "metatable": "KenshiLua.Ogre.Resource",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs MaterialManager or another resource manager (tier 2)"
+      },
+      "suite_file": "Ogre/Resource",
+      "uncovered_members": [
+        "calculateSize",
+        "changeGroupOwnership",
+        "cleanupDictionary",
+        "escalateLoading",
+        "getGroup",
+        "getHandle",
+        "getLoadingState",
+        "getName",
+        "getOrigin",
+        "getParameter",
+        "getSize",
+        "getStateCount",
+        "isBackgroundLoaded",
+        "isLoaded",
+        "isLoading",
+        "isManuallyLoaded",
+        "isPrepared",
+        "isReloadable",
+        "load",
+        "prepare",
+        "reload",
+        "setBackgroundLoaded",
+        "setManuallyLoaded",
+        "setParameter",
+        "setToLoaded",
+        "touch",
+        "unload"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ResourcePtr",
+      "metatable": "KenshiLua.Ogre.ResourcePtr",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/ResourcePtr",
+      "uncovered_members": [
+        "get",
+        "getPointer",
+        "isNull",
+        "setNull",
+        "unique",
+        "useCount"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 36,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Root",
+      "metatable": "KenshiLua.Ogre.Root",
+      "phase": "menu",
+      "provider": {
+        "kind": "steps",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Root",
+      "uncovered_members": [
+        "addResourceLocation",
+        "clearEventTimes",
+        "createSceneManager",
+        "destroyAllRenderQueueInvocationSequences",
+        "destroyRenderQueueInvocationSequence",
+        "destroyRenderTarget",
+        "destroySceneManager",
+        "detachRenderTarget",
+        "endRenderingQueued",
+        "getAutoCreatedWindow",
+        "getDefaultMinPixelSize",
+        "getDisplayMonitorCount",
+        "getErrorDescription",
+        "getFrameSmoothingPeriod",
+        "getFreqUpdatedBuffersUploadOption",
+        "getNextFrameNumber",
+        "getRemoveRenderQueueStructuresOnClear",
+        "getRenderSystem",
+        "getRenderSystemByName",
+        "getRenderTarget",
+        "getSceneManager",
+        "getSingleton",
+        "getSingletonPtr",
+        "hasMovableObjectFactory",
+        "hasSceneManager",
+        "isBlendIndicesGpuRedundant",
+        "isBlendWeightsGpuRedundant",
+        "isInitialised",
+        "queueEndRendering",
+        "removeResourceLocation",
+        "setBlendIndicesGpuRedundant",
+        "setBlendWeightsGpuRedundant",
+        "setDefaultMinPixelSize",
+        "setFrameSmoothingPeriod",
+        "setFreqUpdatedBuffersUploadOption",
+        "setRemoveRenderQueueStructuresOnClear"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 1,
+        "inherited": 0,
+        "methods": 116,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 3,
+        "covered_members": [
+          "createEntity",
+          "createLight",
+          "createManualObject"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/SceneManager.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.SceneManager",
+      "metatable": "KenshiLua.Ogre.SceneManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/SceneManager",
+      "uncovered_members": [
+        "addSpecialCaseRenderQueue",
+        "clearFrameData",
+        "clearSpecialCaseRenderQueues",
+        "createAnimation",
+        "createAnimationState",
+        "createCamera",
+        "createInstanceManager",
+        "createInstancedEntity",
+        "createSceneNode",
+        "destroyAnimation",
+        "destroyAnimationState",
+        "destroyCamera",
+        "destroyEntity",
+        "destroyInstanceManager",
+        "destroyInstancedEntity",
+        "destroyLight",
+        "destroyManualObject",
+        "destroyMovableObject",
+        "destroySceneNode",
+        "destroyStaticGeometry",
+        "estimateWorldGeometry",
+        "extractAllMovableObjectsByType",
+        "extractMovableObject",
+        "findCamera",
+        "findCameraNoThrow",
+        "getAmbientLight",
+        "getAnimation",
+        "getAnimationState",
+        "getCameraInProgress",
+        "getCurrentCastersBox",
+        "getCurrentViewport",
+        "getDestinationRenderSystem",
+        "getDisplaySceneNodes",
+        "getFindVisibleObjects",
+        "getFlipCullingOnNegativeScale",
+        "getFogColour",
+        "getFogDensity",
+        "getFogEnd",
+        "getFogMode",
+        "getFogStart",
+        "getInstanceManager",
+        "getInstancingThreadedCullingMethod",
+        "getName",
+        "getNormaliseNormalsOnScale",
+        "getNumCompositorTextures",
+        "getNumInstancesPerBatch",
+        "getNumWorkerThreads",
+        "getRelativeOrigin",
+        "getRenderQueue",
+        "getRootSceneNode",
+        "getSceneNode",
+        "getShadowCasterRenderBackFaces",
+        "getShadowColour",
+        "getShadowDirLightTextureOffset",
+        "getShadowDirectionalLightExtrusionDistance",
+        "getShadowFarDistance",
+        "getShadowFarDistanceSquared",
+        "getShowBoundingBoxes",
+        "getSkyBoxNode",
+        "getSkyDomeNode",
+        "getSkyPlaneNode",
+        "getSpecialCaseRenderQueueMode",
+        "getVisibilityMask",
+        "getWorldGeometryRenderQueue",
+        "hasAnimation",
+        "hasAnimationState",
+        "hasInstanceManager",
+        "hasMovableObject",
+        "hasOption",
+        "hasStaticGeometry",
+        "injectMovableObject",
+        "isLateMaterialResolving",
+        "isRenderQueueToBeProcessed",
+        "isSkyBoxEnabled",
+        "isSkyDomeEnabled",
+        "isSkyPlaneEnabled",
+        "notifyStaticAabbDirty",
+        "notifyStaticDirty",
+        "prepareWorldGeometry",
+        "registerSceneNodeListener",
+        "removeSpecialCaseRenderQueue",
+        "setAmbientLight",
+        "setDisplaySceneNodes",
+        "setFindVisibleObjects",
+        "setFlipCullingOnNegativeScale",
+        "setFog",
+        "setLateMaterialResolving",
+        "setNormaliseNormalsOnScale",
+        "setRelativeOrigin",
+        "setShadowCasterRenderBackFaces",
+        "setShadowColour",
+        "setShadowDirLightTextureOffset",
+        "setShadowDirectionalLightExtrusionDistance",
+        "setShadowFarDistance",
+        "setShadowTextureCasterMaterial",
+        "setShadowTextureFadeEnd",
+        "setShadowTextureFadeStart",
+        "setSkyBox",
+        "setSkyBoxEnabled",
+        "setSkyDome",
+        "setSkyDomeEnabled",
+        "setSkyPlane",
+        "setSkyPlaneEnabled",
+        "setSpecialCaseRenderQueueMode",
+        "setVisibilityMask",
+        "setWorldGeometry",
+        "setWorldGeometryRenderQueue",
+        "showBoundingBoxes",
+        "unregisterSceneNodeListener",
+        "updateAllAnimations",
+        "updateAllLods",
+        "updateAllTransforms",
+        "waitForPendingUserScalableTask"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 38,
+        "methods": 20,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 4,
+        "covered_members": [
+          "createChildSceneNode",
+          "getParentSceneNode",
+          "setScale",
+          "yaw"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/SceneNode.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.SceneNode",
+      "metatable": "KenshiLua.Ogre.SceneNode",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/SceneNode",
+      "uncovered_members": [
+        "attachObject",
+        "detachAllObjects",
+        "detachObject",
+        "flipVisibility",
+        "getAttachedObject",
+        "getCreator",
+        "isYawFixed",
+        "lookAt",
+        "numAttachedObjects",
+        "removeAndDestroyAllChildren",
+        "removeAndDestroyChild",
+        "setAutoTracking",
+        "setDebugDisplayEnabled",
+        "setDirection",
+        "setFixedYawAxis",
+        "setStatic",
+        "setVisible"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 26,
+        "methods": 16,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity with a skeleton (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Skeleton",
+      "metatable": "KenshiLua.Ogre.Skeleton",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity with a skeleton (plan step 3)"
+      },
+      "suite_file": "Ogre/Skeleton",
+      "uncovered_members": [
+        "addLinkedSkeletonAnimationSource",
+        "createBone",
+        "getAnimation",
+        "getBlendMode",
+        "getBone",
+        "getManualBonesDirty",
+        "getNumAnimations",
+        "getNumBones",
+        "getRootBone",
+        "hasBone",
+        "hasManualBones",
+        "optimiseAllAnimations",
+        "removeAllLinkedSkeletonAnimationSources",
+        "reset",
+        "setBindingPose",
+        "setBlendMode"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.SkeletonPtr",
+      "metatable": "KenshiLua.Ogre.SkeletonPtr",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/SkeletonPtr",
+      "uncovered_members": [
+        "get",
+        "getPointer",
+        "isNull",
+        "setNull",
+        "unique",
+        "useCount"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Sphere",
+      "metatable": "KenshiLua.Ogre.Sphere",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Sphere",
+      "uncovered_members": [
+        "getCenter",
+        "getRadius",
+        "intersects",
+        "merge",
+        "setCenter",
+        "setRadius"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 27,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs an Entity (plan step 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.SubEntity",
+      "metatable": "KenshiLua.Ogre.SubEntity",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs an Entity (plan step 3)"
+      },
+      "suite_file": "Ogre/SubEntity",
+      "uncovered_members": [
+        "getCastsShadows",
+        "getCustomParameter",
+        "getHlmsCasterHash",
+        "getHlmsHash",
+        "getIndexDataEndIndex",
+        "getIndexDataStartIndex",
+        "getMaterial",
+        "getMaterialName",
+        "getNumWorldTransforms",
+        "getParent",
+        "getPolygonModeOverrideable",
+        "getSquaredViewDepth",
+        "getUseIdentityProjection",
+        "getUseIdentityView",
+        "hasCustomParameter",
+        "postRender",
+        "preRender",
+        "removeCustomParameter",
+        "resetIndexDataStartEndIndex",
+        "setCustomParameter",
+        "setIndexDataEndIndex",
+        "setIndexDataStartIndex",
+        "setMaterial",
+        "setMaterialName",
+        "setPolygonModeOverrideable",
+        "setUseIdentityProjection",
+        "setUseIdentityView"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 26,
+        "methods": 40,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs TextureManager (tier 2)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Texture",
+      "metatable": "KenshiLua.Ogre.Texture",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs TextureManager (tier 2)"
+      },
+      "suite_file": "Ogre/Texture",
+      "uncovered_members": [
+        "convertToImage",
+        "createInternalResources",
+        "freeInternalResources",
+        "getDepth",
+        "getDesiredFloatBitDepth",
+        "getDesiredFormat",
+        "getDesiredIntegerBitDepth",
+        "getFSAA",
+        "getFSAAHint",
+        "getFormat",
+        "getGamma",
+        "getHeight",
+        "getMipmapsHardwareGenerated",
+        "getNumFaces",
+        "getNumMipmaps",
+        "getSrcDepth",
+        "getSrcFormat",
+        "getSrcHeight",
+        "getSrcWidth",
+        "getTextureType",
+        "getTreatLuminanceAsAlpha",
+        "getUsage",
+        "getWidth",
+        "hasAlpha",
+        "isHardwareGammaEnabled",
+        "loadImage",
+        "setDepth",
+        "setDesiredBitDepths",
+        "setDesiredFloatBitDepth",
+        "setDesiredIntegerBitDepth",
+        "setFSAA",
+        "setFormat",
+        "setGamma",
+        "setHardwareGammaEnabled",
+        "setHeight",
+        "setNumMipmaps",
+        "setTextureType",
+        "setTreatLuminanceAsAlpha",
+        "setUsage",
+        "setWidth"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 6,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.TexturePtr",
+      "metatable": "KenshiLua.Ogre.TexturePtr",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/TexturePtr",
+      "uncovered_members": [
+        "get",
+        "getPointer",
+        "isNull",
+        "setNull",
+        "unique",
+        "useCount"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: needs Material technique and pass access (tier 3)"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.TextureUnitState",
+      "metatable": "KenshiLua.Ogre.TextureUnitState",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "needs Material technique and pass access (tier 3)"
+      },
+      "suite_file": "Ogre/TextureUnitState",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 5,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 30,
+        "properties": 2
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Vector2",
+      "metatable": "KenshiLua.Ogre.Vector2",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Vector2",
+      "uncovered_members": [
+        "angleBetween",
+        "angleTo",
+        "crossProduct",
+        "distance",
+        "dotProduct",
+        "isNaN",
+        "isZeroLength",
+        "length",
+        "makeCeil",
+        "makeFloor",
+        "midPoint",
+        "normalise",
+        "normalisedCopy",
+        "operator_add",
+        "operator_add_assign",
+        "operator_div",
+        "operator_div_assign",
+        "operator_eq",
+        "operator_index",
+        "operator_lt",
+        "operator_mul",
+        "operator_mul_assign",
+        "operator_sub",
+        "operator_sub_assign",
+        "operator_unm",
+        "perpendicular",
+        "randomDeviant",
+        "reflect",
+        "squaredDistance",
+        "squaredLength"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 6,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 36,
+        "properties": 3
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 9,
+        "covered_members": [
+          "angleBetween",
+          "crossProduct",
+          "dotProduct",
+          "length",
+          "normalise",
+          "operator_add",
+          "operator_index",
+          "operator_mul",
+          "positionEquals"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Vector3.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Vector3",
+      "metatable": "KenshiLua.Ogre.Vector3",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Vector3",
+      "uncovered_members": [
+        "absDotProduct",
+        "directionEquals",
+        "distance",
+        "getRotationTo",
+        "isNaN",
+        "isZeroLength",
+        "makeAbs",
+        "makeCeil",
+        "makeFloor",
+        "midPoint",
+        "normalisedCopy",
+        "operator_add_assign",
+        "operator_div",
+        "operator_div_assign",
+        "operator_eq",
+        "operator_lt",
+        "operator_mul_assign",
+        "operator_sub",
+        "operator_sub_assign",
+        "operator_unm",
+        "perpendicular",
+        "positionCloses",
+        "primaryAxis",
+        "randomDeviant",
+        "reflect",
+        "squaredDistance",
+        "squaredLength"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 7,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 13,
+        "properties": 4
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Vector4",
+      "metatable": "KenshiLua.Ogre.Vector4",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Vector4",
+      "uncovered_members": [
+        "dotProduct",
+        "isNaN",
+        "operator_add",
+        "operator_add_assign",
+        "operator_div",
+        "operator_div_assign",
+        "operator_eq",
+        "operator_index",
+        "operator_mul",
+        "operator_mul_assign",
+        "operator_sub",
+        "operator_sub_assign",
+        "operator_unm"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 26,
+        "properties": 1
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Viewport",
+      "metatable": "KenshiLua.Ogre.Viewport",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Viewport",
+      "uncovered_members": [
+        "clear",
+        "getActualHeight",
+        "getActualLeft",
+        "getActualTop",
+        "getActualWidth",
+        "getDefaultOrientationMode",
+        "getDrawBuffer",
+        "getHeight",
+        "getLeft",
+        "getMaterialScheme",
+        "getOrientationMode",
+        "getOverlaysEnabled",
+        "getRenderQueueInvocationSequenceName",
+        "getSkiesEnabled",
+        "getTarget",
+        "getTop",
+        "getVisibilityMask",
+        "getWidth",
+        "setDefaultOrientationMode",
+        "setDimensions",
+        "setDrawBuffer",
+        "setMaterialScheme",
+        "setOrientationMode",
+        "setOverlaysEnabled",
+        "setRenderQueueInvocationSequenceName",
+        "setSkiesEnabled"
+      ],
+      "untyped_properties": []
+    }
+  ],
+  "generator": "tools/testing/generate_binding_tests.py",
+  "inventory": "luals/generated/binding_inventory.json",
+  "libraries": {
+    "MyGUI": {
+      "baseline_cases": 244,
+      "classes": 41,
+      "covered_members": 25,
+      "handwritten_cases": 0,
+      "library_enums": [
+        "MyGUI.Align",
+        "MyGUI.FlowDirection",
+        "MyGUI.KeyCode",
+        "MyGUI.MenuItemType",
+        "MyGUI.MouseButton",
+        "MyGUI.ResizingPolicy",
+        "MyGUI.WidgetStyle"
+      ],
+      "members": 538,
+      "no_provider": 15,
+      "uncovered_members": 513,
+      "unreachable": 0,
+      "with_provider": 26
+    },
+    "Ogre": {
+      "baseline_cases": 224,
+      "classes": 58,
+      "covered_members": 53,
+      "handwritten_cases": 26,
+      "library_enums": [
+        "Ogre.CompareFunction",
+        "Ogre.CullingMode",
+        "Ogre.FilterOptions",
+        "Ogre.FilterType",
+        "Ogre.FogMode",
+        "Ogre.FrameBufferType",
+        "Ogre.FrustumPlane",
+        "Ogre.LogMessageLevel",
+        "Ogre.LoggingLevel",
+        "Ogre.ManualCullingMode",
+        "Ogre.OrientationMode",
+        "Ogre.PixelFormat",
+        "Ogre.PolygonMode",
+        "Ogre.ProjectionType",
+        "Ogre.RenderOperation.OperationType",
+        "Ogre.RenderQueueGroupID",
+        "Ogre.SceneBlendFactor",
+        "Ogre.SceneBlendOperation",
+        "Ogre.SceneBlendType",
+        "Ogre.SceneMemoryMgrTypes",
+        "Ogre.ShadeOptions",
+        "Ogre.TextureFilterOptions",
+        "Ogre.TextureMipmap",
+        "Ogre.TextureType",
+        "Ogre.TextureUsage"
+      ],
+      "members": 1237,
+      "no_provider": 0,
+      "uncovered_members": 1184,
+      "unreachable": 22,
+      "with_provider": 36
+    }
+  },
+  "schema_version": 1
+}

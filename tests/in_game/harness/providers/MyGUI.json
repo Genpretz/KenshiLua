@@ -1,0 +1,95 @@
+{
+  "roots": {
+    "gui": {
+      "phase": "menu",
+      "type": "MyGUI.Gui",
+      "lua": "return MyGUI.Gui.getInstance()"
+    }
+  },
+  "types": {
+    "MyGUI.Button": {
+      "lua": "return MyGUI.createButton(\"Kenshi_Button1\", 0, 0, 100, 24, \"kltest_baseline_button\")",
+      "cleanup": "instance:destroy()"
+    },
+    "MyGUI.ClipboardManager": {
+      "lua": "return MyGUI.ClipboardManager.getInstance()"
+    },
+    "MyGUI.Colour": {
+      "construct": "MyGUI.Colour.new(0.25, 0.5, 0.75, 1.0)"
+    },
+    "MyGUI.EditBox": {
+      "lua": "return MyGUI.createEditBox(\"Kenshi_EditBox\", 0, 0, 100, 24, \"kltest_baseline_editbox\")",
+      "cleanup": "instance:destroy()"
+    },
+    "MyGUI.EnumeratorLayerSnapshot": {
+      "lua": "local manager = MyGUI.LayerManager.getInstance()\nreturn manager and manager:getEnumerator() or nil"
+    },
+    "MyGUI.EnumeratorWidgetPtrSnapshot": {
+      "steps": "gui.getEnumerator()"
+    },
+    "MyGUI.FloatCoord": {
+      "construct": "MyGUI.FloatCoord.new(0.1, 0.2, 0.3, 0.4)"
+    },
+    "MyGUI.FloatPoint": {
+      "construct": "MyGUI.FloatPoint.new(0.1, 0.2)"
+    },
+    "MyGUI.FloatRect": {
+      "construct": "MyGUI.FloatRect.new(0.1, 0.2, 0.3, 0.4)"
+    },
+    "MyGUI.FloatSize": {
+      "construct": "MyGUI.FloatSize.new(0.3, 0.4)"
+    },
+    "MyGUI.Gui": {
+      "steps": "gui"
+    },
+    "MyGUI.ILayer": {
+      "lua": "local manager = MyGUI.LayerManager.getInstance()\nreturn manager and manager:getLayer(0) or nil"
+    },
+    "MyGUI.InputManager": {
+      "lua": "return MyGUI.InputManager.getInstance()"
+    },
+    "MyGUI.IntCoord": {
+      "construct": "MyGUI.IntCoord.new(1, 2, 3, 4)"
+    },
+    "MyGUI.IntPoint": {
+      "construct": "MyGUI.IntPoint.new(1, 2)"
+    },
+    "MyGUI.IntRect": {
+      "construct": "MyGUI.IntRect.new(1, 2, 3, 4)"
+    },
+    "MyGUI.IntSize": {
+      "construct": "MyGUI.IntSize.new(3, 4)"
+    },
+    "MyGUI.LayerManager": {
+      "lua": "return MyGUI.LayerManager.getInstance()"
+    },
+    "MyGUI.LayoutManager": {
+      "lua": "return MyGUI.LayoutManager.getInstance()"
+    },
+    "MyGUI.ListBox": {
+      "lua": "return MyGUI.createListBox(\"Kenshi_ListBox\", 0, 0, 100, 60, \"kltest_baseline_listbox\")",
+      "cleanup": "instance:destroy()"
+    },
+    "MyGUI.PointerManager": {
+      "lua": "return MyGUI.PointerManager.getInstance()"
+    },
+    "MyGUI.RenderManager": {
+      "lua": "return MyGUI.RenderManager.getInstance()"
+    },
+    "MyGUI.SkinManager": {
+      "lua": "return MyGUI.SkinManager.getInstance()"
+    },
+    "MyGUI.TextBox": {
+      "lua": "return MyGUI.createTextBox(\"Kenshi_TextboxPaintedText\", 0, 0, 100, 24, \"kltest_baseline_textbox\")",
+      "cleanup": "instance:destroy()"
+    },
+    "MyGUI.Widget": {
+      "lua": "return MyGUI.createWidget(\"Widget\", \"PanelEmpty\", 0, 0, 16, 16, MyGUI.Align.Default, \"Window\", \"kltest_baseline_widget\")",
+      "cleanup": "instance:destroy()"
+    },
+    "MyGUI.Window": {
+      "lua": "return MyGUI.createWindow(\"Kenshi_WindowCX\", 0, 0, 200, 150, \"kltest_baseline_window\")",
+      "cleanup": "instance:destroy()"
+    }
+  }
+}

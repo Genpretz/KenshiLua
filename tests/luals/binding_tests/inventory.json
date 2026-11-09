@@ -1,0 +1,182 @@
+{
+  "schema_version": 4,
+  "runtime_version": "0.0.0-fixture",
+  "global_functions": [],
+  "classes": [
+    {
+      "binding": "MovableObjectBinding",
+      "kind": "class",
+      "lua_type": "Ogre.MovableObject",
+      "metatable": "KenshiLua.Ogre.MovableObject",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": [],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/MovableObjectBinding.cpp",
+      "methods": [
+        {"name": "getMovableType", "static": false, "signature": {"params": [], "returns": ["string"]}},
+        {"name": "getParentSceneNode", "static": false, "signature": {"params": [], "returns": ["Ogre.SceneNode", "nil"]}}
+      ],
+      "properties": [
+        {"name": "visible", "access": "readwrite", "type": "boolean"}
+      ]
+    },
+    {
+      "binding": "LightBinding",
+      "kind": "class",
+      "lua_type": "Ogre.Light",
+      "metatable": "KenshiLua.Ogre.Light",
+      "parent_binding": "MovableObjectBinding",
+      "parent_metatable": "KenshiLua.Ogre.MovableObject",
+      "global_names": ["Ogre.Light"],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/LightBinding.cpp",
+      "methods": [
+        {"name": "getType", "static": false, "signature": {"params": [], "returns": ["integer"]}}
+      ],
+      "properties": [
+        {"name": "powerScale", "access": "readwrite", "type": "number"},
+        {"name": "diffuseColour", "access": "readwrite", "type": "table"}
+      ]
+    },
+    {
+      "binding": "NodeBinding",
+      "kind": "class",
+      "lua_type": "Ogre.Node",
+      "metatable": "KenshiLua.Ogre.Node",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": ["Ogre.Node"],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/NodeBinding.cpp",
+      "methods": [
+        {"name": "getName", "static": false, "signature": {"params": [], "returns": ["string"]}},
+        {"name": "getPosition", "static": false, "signature": {"params": [], "returns": ["table"]}},
+        {"name": "getParent", "static": false, "signature": {"params": [], "returns": ["Ogre.Node", "nil"]}},
+        {"name": "getChild", "static": false, "signature": {"params": [{"name": "index", "optional": false, "type": "integer"}], "returns": ["Ogre.Node"]}}
+      ],
+      "properties": [
+        {"name": "name", "access": "readonly", "type": "string"},
+        {"name": "position", "access": "readwrite", "type": "table"},
+        {"name": "tag", "access": "readwrite"},
+        {"name": "creator", "access": "readonly", "type": "Ogre.SceneManager|nil"},
+        {"name": "orientation", "access": "readwrite", "type": "{ w: number, x: number, y: number, z: number }"}
+      ]
+    },
+    {
+      "binding": "SceneNodeBinding",
+      "kind": "class",
+      "lua_type": "Ogre.SceneNode",
+      "metatable": "KenshiLua.Ogre.SceneNode",
+      "parent_binding": "NodeBinding",
+      "parent_metatable": "KenshiLua.Ogre.Node",
+      "global_names": [],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/SceneNodeBinding.cpp",
+      "methods": [
+        {"name": "attachObject", "static": false, "signature": {"params": [{"name": "obj", "optional": false, "type": "Ogre.MovableObject"}], "returns": []}},
+        {"name": "getAttachedObject", "static": false, "signature": {"params": [{"name": "index", "optional": false, "type": "integer"}], "returns": ["Ogre.MovableObject"]}},
+        {"name": "numAttachedObjects", "static": false, "signature": {"params": [], "returns": ["integer"]}},
+        {"name": "getCreator", "static": false, "signature": {"params": [], "returns": ["Ogre.SceneManager"]}}
+      ],
+      "properties": [
+        {"name": "visible", "access": "writeonly"},
+        {"name": "showBoundingBox", "access": "readwrite", "type": "boolean"},
+        {"name": "attached", "access": "readonly", "type": "Ogre.MovableObject[]"}
+      ]
+    },
+    {
+      "binding": "SceneManagerBinding",
+      "kind": "class",
+      "lua_type": "Ogre.SceneManager",
+      "metatable": "KenshiLua.Ogre.SceneManager",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": [],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/SceneManagerBinding.cpp",
+      "methods": [
+        {"name": "getRootSceneNode", "static": false, "signature": {"params": [], "returns": ["Ogre.SceneNode"]}},
+        {"name": "getName", "static": false, "signature": {"params": [], "returns": ["string"]}},
+        {"name": "getCamera", "static": false, "signature": {"params": [{"name": "name", "optional": false, "type": "string"}], "returns": ["Ogre.Camera"]}}
+      ],
+      "properties": [
+        {"name": "rootSceneNode", "access": "readonly", "type": "Ogre.SceneNode"},
+        {"name": "ambientLight", "access": "readwrite", "type": "table"}
+      ]
+    },
+    {
+      "binding": "CameraBinding",
+      "kind": "class",
+      "lua_type": "Ogre.Camera",
+      "metatable": "KenshiLua.Ogre.Camera",
+      "parent_binding": "MovableObjectBinding",
+      "parent_metatable": "KenshiLua.Ogre.MovableObject",
+      "global_names": [],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/CameraBinding.cpp",
+      "methods": [
+        {"name": "getFOVy", "static": false, "signature": {"params": [], "returns": ["Ogre.Radian"]}}
+      ],
+      "properties": []
+    },
+    {
+      "binding": "RadianBinding",
+      "kind": "class",
+      "lua_type": "Ogre.Radian",
+      "metatable": "KenshiLua.Ogre.Radian",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": ["Ogre.Radian"],
+      "has_constructor": true,
+      "source": "src/Bindings/Ogre/RadianBinding.cpp",
+      "methods": [
+        {"name": "valueDegrees", "static": false, "signature": {"params": [], "returns": ["number"]}},
+        {"name": "valueRadians", "static": false, "signature": {"params": [], "returns": ["number"]}}
+      ],
+      "properties": []
+    },
+    {
+      "binding": "RendererBinding",
+      "kind": "class",
+      "lua_type": "Renderer",
+      "metatable": "KenshiLua.Renderer",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": [],
+      "has_constructor": false,
+      "source": "src/Bindings/Kenshi/RendererBinding.cpp",
+      "methods": [
+        {"name": "getSceneManager", "static": false, "signature": {"params": [], "returns": ["Ogre.SceneManager"]}}
+      ],
+      "properties": []
+    },
+    {
+      "binding": "OgreBindings",
+      "kind": "global_table",
+      "lua_type": "Ogre",
+      "metatable": "KenshiLua.Ogre.Node",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": ["Ogre"],
+      "has_constructor": false,
+      "source": "src/Bindings/Ogre/OgreBindings.cpp",
+      "methods": [],
+      "properties": []
+    },
+    {
+      "binding": "OgreFastArrayBinding",
+      "kind": "template_instance",
+      "lua_type": "OgreFastArray<Ogre.MovableObject>",
+      "metatable": "Ogre::FastArray<Ogre::MovableObject*>",
+      "library": "Ogre",
+      "parent_binding": null,
+      "parent_metatable": "",
+      "global_names": [],
+      "has_constructor": false,
+      "source": "src/Lua/Containers/RegisterOgre.cpp",
+      "methods": [],
+      "properties": []
+    }
+  ]
+}

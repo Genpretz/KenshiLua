@@ -1,0 +1,5 @@
+[
+  {"name": "Ogre.Node.TransformSpace", "constants": [["TS_LOCAL", 0], ["TS_PARENT", 1], ["TS_WORLD", 2]]},
+  {"name": "Ogre.Light.LightTypes", "constants": [["LT_POINT", 0], ["LT_DIRECTIONAL", 1], ["LT_SPOTLIGHT", 2]]},
+  {"name": "Ogre.SceneMemoryMgrTypes", "constants": [["SCENE_DYNAMIC", 0], ["SCENE_STATIC", 1]]}
+]

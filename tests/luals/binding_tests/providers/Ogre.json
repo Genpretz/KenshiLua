@@ -1,0 +1,26 @@
+{
+  "roots": {
+    "scene": {
+      "phase": "menu",
+      "type": "Renderer",
+      "lua": "return getKingOfRenderThread().render"
+    },
+    "player": {
+      "phase": "game",
+      "type": "Ogre.SceneManager",
+      "lua": "return getPlayerInterface().playerCharacters[1]:getSceneManager()"
+    }
+  },
+  "types": {
+    "Ogre.SceneManager": {"steps": "scene.getSceneManager()"},
+    "Ogre.SceneNode": {"steps": "scene.getSceneManager().getRootSceneNode()"},
+    "Ogre.Node": {"steps": "scene.getSceneManager().rootSceneNode"},
+    "Ogre.MovableObject": {
+      "lua": "local node = providers.libraries.Ogre.roots.player.get(ctx, providers):getRootSceneNode()\nreturn node:getAttachedObject(0)",
+      "cleanup": "ctx.wait_frames(1)",
+      "phase": "game"
+    },
+    "Ogre.Radian": {"construct": "Ogre.Radian(1.5)"},
+    "Ogre.Camera": {"unreachable": "cameras are created by the game's viewport setup"}
+  }
+}
