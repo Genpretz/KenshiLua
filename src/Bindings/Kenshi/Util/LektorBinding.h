@@ -145,7 +145,8 @@ namespace KenshiLua
     {
         static int pushElement(lua_State* L, const T& elem, const char* elemMetaName)
         {
-            return pushObject<typename std::remove_pointer<T>::type>(L, elem, elemMetaName);
+            LuaCodec<T>::push(L, elem, elemMetaName);
+            return 1;
         }
 
         static int pushPopped(lua_State* L, const T& elem, const char* elemMetaName)

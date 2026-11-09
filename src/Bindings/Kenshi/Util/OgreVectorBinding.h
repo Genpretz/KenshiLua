@@ -263,7 +263,7 @@ namespace KenshiLua
                 T val = (*vec)[i - 1];
                 if (!val) { lua_pushnil(L); return 1; }
                 if (metadata[0])
-                    return pushObject<BaseType>(L, val, metadata[0]);
+                    { LuaCodec<T>::push(L, val, metadata[0]); return 1; }
                 else
                 {
                     lua_pushlightuserdata(L, (void*)val);
@@ -336,7 +336,7 @@ namespace KenshiLua
             vec->pop_back();
             if (!val) { lua_pushnil(L); return 1; }
             if (metadata[0])
-                return pushObject<BaseType>(L, val, metadata[0]);
+                { LuaCodec<T>::push(L, val, metadata[0]); return 1; }
             else
             {
                 lua_pushlightuserdata(L, (void*)val);
@@ -374,7 +374,7 @@ namespace KenshiLua
                 if (!val)
                     lua_pushnil(L);
                 else if (metadata[0])
-                    pushObject<BaseType>(L, val, metadata[0]);
+                    LuaCodec<T>::push(L, val, metadata[0]);
                 else
                     lua_pushlightuserdata(L, (void*)val);
                 lua_rawseti(L, -2, (int)(i + 1));
@@ -393,7 +393,7 @@ namespace KenshiLua
             if (!val)
                 lua_pushnil(L);
             else if (metadata[0])
-                pushObject<BaseType>(L, val, metadata[0]);
+                LuaCodec<T>::push(L, val, metadata[0]);
             else
                 lua_pushlightuserdata(L, (void*)val);
             return 2;

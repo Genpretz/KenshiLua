@@ -110,9 +110,16 @@ int EnumeratorWidgetPtrSnapshotBinding::current(lua_State* L)
     return MyGUIBindings::pushWidget(L, e->widgets[e->current]);
 }
 
+static int EnumeratorWidgetPtrSnapshot_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.EnumeratorWidgetPtrSnapshot", ud ? *ud : nullptr);
+}
+
 void EnumeratorWidgetPtrSnapshotBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", EnumeratorWidgetPtrSnapshot_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

@@ -4,6 +4,17 @@
 #include "RendererTBinding.h"
 #include "RenderToTextureotronBinding.h"
 #include "GameDataBinding.h"
+#include "Bindings/Ogre/CameraBinding.h"
+#include "Bindings/Ogre/CompositorWorkspaceBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/LightBinding.h"
+#include "Bindings/Ogre/RenderSystemBinding.h"
+#include "Bindings/Ogre/RenderWindowBinding.h"
+#include "Bindings/Ogre/RootBinding.h"
+#include "Bindings/Ogre/SceneManagerBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Bindings/Ogre/ViewportBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -56,7 +67,7 @@ static int Renderer_get_camera(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     if (!instance->camera) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->camera);
+    pushObject<Ogre::Camera>(L, instance->camera, CameraBinding::getMetatableName());
     return 1;
 }
 
@@ -65,7 +76,7 @@ static int Renderer_get_scene(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     if (!instance->scene) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->scene);
+    pushObject<Ogre::SceneManager>(L, instance->scene, SceneManagerBinding::getMetatableName());
     return 1;
 }
 
@@ -74,7 +85,7 @@ static int Renderer_get_root(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     if (!instance->root) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->root);
+    pushObject<Ogre::Root>(L, instance->root, RootBinding::getMetatableName());
     return 1;
 }
 
@@ -83,7 +94,7 @@ static int Renderer_get_viewport(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     if (!instance->viewport) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->viewport);
+    pushObject<Ogre::Viewport>(L, instance->viewport, ViewportBinding::getMetatableName());
     return 1;
 }
 
@@ -92,7 +103,7 @@ static int Renderer_get_window(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     if (!instance->window) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->window);
+    pushObject<Ogre::RenderWindow>(L, instance->window, RenderWindowBinding::getMetatableName());
     return 1;
 }
 
@@ -101,7 +112,7 @@ static int Renderer_get_workspace(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     if (!instance->workspace) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->workspace);
+    pushObject<Ogre::CompositorWorkspace>(L, instance->workspace, CompositorWorkspaceBinding::getMetatableName());
     return 1;
 }
 
@@ -143,7 +154,7 @@ int RendererBinding::createLight(lua_State* L)
     int floor = (int)luaL_optinteger(L, 4, 0);
     Ogre::Light* res = instance->createLight(data, indoors, floor);
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::Light>(L, res, LightBinding::getMetatableName());
     return 1;
 }
 
@@ -173,7 +184,7 @@ int RendererBinding::createDebugBox(lua_State* L)
     readVector3(L, 3, b);
     Ogre::Entity* res = instance->createDebugBox(a, b);
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::Entity>(L, res, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -181,18 +192,36 @@ int RendererBinding::destroy(lua_State* L)
 {
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
-    void* ptr = lua_touserdata(L, 2);
-    if (!ptr) return luaL_error(L, "Argument 1 must be lightuserdata pointer");
-    if (lua_gettop(L) >= 3 || lua_isboolean(L, 3))
+    // Renderer::destroy(SceneNode*, bool) or Renderer::destroy(Light*): dispatched on the argument's
+    // type. Lightuserdata keeps the old argument-count rule for one release.
+    if (lua_type(L, 2) == LUA_TLIGHTUSERDATA)
+    {
+        if (lua_gettop(L) >= 3 || lua_isboolean(L, 3))
+        {
+            bool destroyAttached = lua_toboolean(L, 3) != 0;
+            instance->destroy(readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "Renderer:destroy"), destroyAttached);
+        }
+        else
+        {
+            instance->destroy(readOgreObjectCompat<Ogre::Light>(L, 2, LightBinding::getMetatableName(), "Renderer:destroy"));
+        }
+        return 0;
+    }
+    Ogre::SceneNode* node = testObject<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName());
+    if (node)
     {
         bool destroyAttached = lua_toboolean(L, 3) != 0;
-        instance->destroy((Ogre::SceneNode*)ptr, destroyAttached);
+        instance->destroy(node, destroyAttached);
+        return 0;
     }
-    else
+    Ogre::Light* light = testObject<Ogre::Light>(L, 2, LightBinding::getMetatableName());
+    if (light)
     {
-        instance->destroy((Ogre::Light*)ptr);
+        instance->destroy(light);
+        return 0;
     }
-    return 0;
+    const char* msg = lua_pushfstring(L, "Ogre.SceneNode or Ogre.Light expected, got %s", pushArgumentTypeName(L, 2));
+    return luaL_argerror(L, 2, msg);
 }
 
 int RendererBinding::getSceneManager(lua_State* L)
@@ -201,7 +230,7 @@ int RendererBinding::getSceneManager(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::SceneManager* res = instance->getSceneManager();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::SceneManager>(L, res, SceneManagerBinding::getMetatableName());
     return 1;
 }
 
@@ -211,7 +240,7 @@ int RendererBinding::getRenderSystem(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::RenderSystem* res = instance->getRenderSystem();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::RenderSystem>(L, res, RenderSystemBinding::getMetatableName());
     return 1;
 }
 
@@ -221,7 +250,7 @@ int RendererBinding::getRootSceneNode(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::SceneNode* res = instance->getRootSceneNode();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::SceneNode>(L, res, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -231,7 +260,7 @@ int RendererBinding::getCamera(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::Camera* res = instance->getCamera();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::Camera>(L, res, CameraBinding::getMetatableName());
     return 1;
 }
 
@@ -241,7 +270,7 @@ int RendererBinding::getViewport(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::Viewport* res = instance->getViewport();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::Viewport>(L, res, ViewportBinding::getMetatableName());
     return 1;
 }
 
@@ -251,7 +280,7 @@ int RendererBinding::getRoot(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::Root* res = instance->getRoot();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::Root>(L, res, RootBinding::getMetatableName());
     return 1;
 }
 
@@ -279,7 +308,7 @@ int RendererBinding::getWorkspace(lua_State* L)
     if (!instance) return luaL_error(L, "Renderer is nil");
     Ogre::CompositorWorkspace* res = instance->getWorkspace();
     if (!res) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)res);
+    pushObject<Ogre::CompositorWorkspace>(L, res, CompositorWorkspaceBinding::getMetatableName());
     return 1;
 }
 

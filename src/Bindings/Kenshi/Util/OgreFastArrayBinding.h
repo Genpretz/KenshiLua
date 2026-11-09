@@ -64,7 +64,10 @@ namespace KenshiLua
             T val = arr->front();
             if (!val) { lua_pushnil(L); return 1; }
             if (metadata[0])
-                return pushObject<BaseType>(L, val, metadata[0]);
+            {
+                LuaCodec<T>::push(L, val, metadata[0]);
+                return 1;
+            }
             else
             {
                 lua_pushlightuserdata(L, (void*)val);
@@ -79,7 +82,10 @@ namespace KenshiLua
             T val = arr->back();
             if (!val) { lua_pushnil(L); return 1; }
             if (metadata[0])
-                return pushObject<BaseType>(L, val, metadata[0]);
+            {
+                LuaCodec<T>::push(L, val, metadata[0]);
+                return 1;
+            }
             else
             {
                 lua_pushlightuserdata(L, (void*)val);
@@ -99,7 +105,10 @@ namespace KenshiLua
                 T val = (*arr)[i - 1];
                 if (!val) { lua_pushnil(L); return 1; }
                 if (metadata[0])
-                    return pushObject<BaseType>(L, val, metadata[0]);
+                {
+                LuaCodec<T>::push(L, val, metadata[0]);
+                return 1;
+            }
                 else
                 {
                     lua_pushlightuserdata(L, (void*)val);
@@ -172,7 +181,10 @@ namespace KenshiLua
             arr->pop_back();
             if (!val) { lua_pushnil(L); return 1; }
             if (metadata[0])
-                return pushObject<BaseType>(L, val, metadata[0]);
+            {
+                LuaCodec<T>::push(L, val, metadata[0]);
+                return 1;
+            }
             else
             {
                 lua_pushlightuserdata(L, (void*)val);
@@ -208,7 +220,7 @@ namespace KenshiLua
                 if (val)
                 {
                     if (metadata[0])
-                        pushObject<BaseType>(L, val, metadata[0]);
+                        LuaCodec<T>::push(L, val, metadata[0]);
                     else
                         lua_pushlightuserdata(L, (void*)val);
                 }
@@ -230,7 +242,7 @@ namespace KenshiLua
             if (val)
             {
                 if (metadata[0])
-                    pushObject<BaseType>(L, val, metadata[0]);
+                    LuaCodec<T>::push(L, val, metadata[0]);
                 else
                     lua_pushlightuserdata(L, (void*)val);
             }

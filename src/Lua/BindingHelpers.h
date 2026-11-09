@@ -446,6 +446,42 @@ namespace KenshiLua
             lua_isstring(L, 2) ? lua_tostring(L, 2) : luaL_typename(L, 2));
     }
 
+    // __newindex for the Ogre math values, which stay plain Lua tables with a metatable: a key
+    // in __setters runs its setter, any other key becomes an ordinary table field, exactly as
+    // on a table without a metatable. Scripts that annotate a vector keep working.
+    inline int tablePropertyNewIndex(lua_State* L)
+    {
+        // Stack: 1 = table, 2 = key, 3 = value
+        if (lua_getmetatable(L, 1)) {
+            lua_pushstring(L, "__setters");
+            lua_gettable(L, -2);
+            if (lua_istable(L, -1)) {
+                lua_pushvalue(L, 2);
+                lua_gettable(L, -2);
+                if (lua_iscfunction(L, -1)) {
+                    lua_CFunction setter = lua_tocfunction(L, -1);
+                    lua_settop(L, 3);
+                    lua_remove(L, 2);
+                    return setter(L);
+                }
+            }
+            lua_settop(L, 3);
+        }
+        lua_rawset(L, 1);
+        return 0;
+    }
+
+    // True when the value at idx is a table with a non-nil field of that name. Overload dispatch
+    // uses it to tell table math types with different field sets apart (Quaternion has "w").
+    inline bool tableHasField(lua_State* L, int idx, const char* name)
+    {
+        if (!lua_istable(L, idx)) return false;
+        lua_getfield(L, idx, name);
+        bool present = !lua_isnil(L, -1);
+        lua_pop(L, 1);
+        return present;
+    }
+
     // =========================================================================
     // Registration & Metatable Inheritance Helpers
     // =========================================================================
@@ -668,6 +704,21 @@ namespace KenshiLua
     // Struct & Math Marshaling Helpers (Lua Tables <-> C++ Objects)
     // =========================================================================
 
+    // Ogre math values are plain tables. When the Ogre bindings have registered the matching
+    // metatable (KenshiLua.Ogre.Vector3 and friends, see Bindings/Ogre), the push helpers attach
+    // it so the tables gain the SDK methods and operators; readers never require it, so plain
+    // tables built by scripts stay valid arguments. Before registration the table is pushed bare.
+    inline void attachOgreMathMetatable(lua_State* L, const char* metatableName)
+    {
+        luaL_getmetatable(L, metatableName);
+        if (lua_isnil(L, -1))
+        {
+            lua_pop(L, 1);
+            return;
+        }
+        lua_setmetatable(L, -2);
+    }
+
     // -------------------------------------------------------------------------
     // 2D Coordinates & Geometry (Vector2 / Point)
     // -------------------------------------------------------------------------
@@ -679,6 +730,7 @@ namespace KenshiLua
         lua_createtable(L, 0, 2);
         lua_pushnumber(L, v.x); lua_setfield(L, -2, "x");
         lua_pushnumber(L, v.y); lua_setfield(L, -2, "y");
+        attachOgreMathMetatable(L, "KenshiLua.Ogre.Vector2");
     }
 
     // Read a {x,y} table at idx. Missing fields default to 0. Returns true if any field was present.
@@ -731,6 +783,7 @@ namespace KenshiLua
         lua_pushnumber(L, v.x); lua_setfield(L, -2, "x");
         lua_pushnumber(L, v.y); lua_setfield(L, -2, "y");
         lua_pushnumber(L, v.z); lua_setfield(L, -2, "z");
+        attachOgreMathMetatable(L, "KenshiLua.Ogre.Vector3");
     }
 
     // Read a {x,y,z} table at idx. Missing fields default to 0. Returns true if any field was present.
@@ -778,6 +831,7 @@ namespace KenshiLua
         lua_pushnumber(L, q.x); lua_setfield(L, -2, "x");
         lua_pushnumber(L, q.y); lua_setfield(L, -2, "y");
         lua_pushnumber(L, q.z); lua_setfield(L, -2, "z");
+        attachOgreMathMetatable(L, "KenshiLua.Ogre.Quaternion");
     }
 
     // Read a {w,x,y,z} table at idx. Missing fields default to 0 (w defaults to 1.0). Returns true if any field was present.
@@ -834,6 +888,7 @@ namespace KenshiLua
         lua_pushnumber(L, v.y); lua_setfield(L, -2, "y");
         lua_pushnumber(L, v.z); lua_setfield(L, -2, "z");
         lua_pushnumber(L, v.w); lua_setfield(L, -2, "w");
+        attachOgreMathMetatable(L, "KenshiLua.Ogre.Vector4");
     }
 
     // Read a {x,y,z,w} table at idx. Missing fields default to 0. Returns true if any field was present.
@@ -894,6 +949,7 @@ namespace KenshiLua
         lua_pushnumber(L, c.g); lua_setfield(L, -2, "g");
         lua_pushnumber(L, c.b); lua_setfield(L, -2, "b");
         lua_pushnumber(L, c.a); lua_setfield(L, -2, "a");
+        attachOgreMathMetatable(L, "KenshiLua.Ogre.ColourValue");
     }
 
     // Read a ColourValue-like Lua table at idx. Missing fields default to 0 (a defaults to 1.0).

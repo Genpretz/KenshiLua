@@ -123,9 +123,16 @@ int LayerManagerBinding::getCategoryName(lua_State* L)
     return 1;
 }
 
+static int LayerManager_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.LayerManager", ud ? *ud : nullptr);
+}
+
 void LayerManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", LayerManager_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

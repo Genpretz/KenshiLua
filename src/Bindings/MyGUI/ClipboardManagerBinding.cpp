@@ -75,9 +75,16 @@ int ClipboardManagerBinding::getText(lua_State* L)
     return 1;
 }
 
+static int ClipboardManager_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.ClipboardManager", ud ? *ud : nullptr);
+}
+
 void ClipboardManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", ClipboardManager_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

@@ -71,9 +71,16 @@ int LayoutManagerBinding::unloadLayout(lua_State* L)
     return 0;
 }
 
+static int LayoutManager_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.LayoutManager", ud ? *ud : nullptr);
+}
+
 void LayoutManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", LayoutManager_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

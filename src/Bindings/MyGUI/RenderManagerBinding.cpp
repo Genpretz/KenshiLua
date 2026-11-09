@@ -51,9 +51,16 @@ int RenderManagerBinding::getViewHeight(lua_State* L)
     return 1;
 }
 
+static int RenderManager_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.RenderManager", ud ? *ud : nullptr);
+}
+
 void RenderManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", RenderManager_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

@@ -192,9 +192,16 @@ int GuiBinding::isPointerVisible(lua_State* L)
     return 1;
 }
 
+static int Gui_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.Gui", ud ? *ud : nullptr);
+}
+
 void GuiBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", Gui_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

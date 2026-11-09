@@ -69,9 +69,16 @@ int EnumeratorLayerSnapshotBinding::current(lua_State* L)
     return pushObject<MyGUI::ILayer>(L, e->layers[e->current], ILayerBinding::getMetatableName());
 }
 
+static int EnumeratorLayerSnapshot_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.EnumeratorLayerSnapshot", ud ? *ud : nullptr);
+}
+
 void EnumeratorLayerSnapshotBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", EnumeratorLayerSnapshot_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };

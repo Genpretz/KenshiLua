@@ -1,5 +1,7 @@
 #include "pch.h"
 #include "Lua/LuaBindings.h"
+#include "Bindings/Ogre/MovableObjectBinding.h"
+#include "Bindings/Ogre/OgreBindings.h"
 #include "Bindings/Kenshi/AABB2DBinding.h"
 #include "Bindings/Kenshi/AI/AIBinding.h"
 #include "Bindings/Kenshi/AI/AIEventClassBinding.h"
@@ -658,92 +660,7 @@ static void registerInheritance(lua_State* L)
     setMetatableParent(L, ZoneMapContent_HandleDummyBinding::getMetatableName(),        RootObjectBaseBinding::getMetatableName());
     setMetatableParent(L, ZoneMapContent_ZoneMapContentOrderLoaderBinding::getMetatableName(), SpecificItemLoadFirstBinding::getMetatableName());
 
-// --- FUTURE / COMMENTED-OUT INHERITANCE ---
-    // setMetatableParent(L, AbstractMovementBaseBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, AppearanceBaseBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, AppearanceManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, AttackSlotManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, BuildingBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CharBodyBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CharStatsBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CharacterBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CharacterEditWindowBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CombatClassBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CombatClass_AttackSlotManager_SlotDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, CombatClass_EffectDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ConstructionStateBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ContextMenuBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ContextMenuGUIBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, DamagesBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, DataPanelLineBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, DialogueSpeechBubbleBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, EntDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, FactionBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, FactionManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, FactionWarMgrBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, FoliageSystemBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ForgottenGUIBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, GUIWindowBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, GameDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, GameDataContainerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, GameDataEditorWindowBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, GameWorldBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, InputHandlerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, InteriorModeButtonWindowBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, InventoryBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, InventoryItemBaseBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, InventoryLayoutBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, LevelEditorBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ListScrollBarBinding::getMetatableName(), ScrollBarBinding::getMetatableName());
-    // setMetatableParent(L, MainTabPortraitPlatoonBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, MainthreadStateReaderTBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, MeshDataLookupBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, MessageBoxManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ModInfoBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, OrderCellViewBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, OrderCellViewBinding::getMetatableName(), wraps::BaseCellViewBinding::getMetatableName());
-    // setMetatableParent(L, OrderDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, OrdersItemBoxBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, OrdersItemBoxBinding::getMetatableName(), wraps::BaseItemBoxBinding::getMetatableName());
-    // setMetatableParent(L, OrdersPanelBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ParticlePoolBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PhysicalEntityBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PhysicsActualBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PhysicsCollectionBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PlatoonBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PlayerInterfaceBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PortraitDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PortraitImageBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PortraitMainCellViewBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PortraitMainCellViewBinding::getMetatableName(), wraps::BaseCellViewBinding::getMetatableName());
-    // setMetatableParent(L, PortraitManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, PortraitSquadCellViewBinding::getMetatableName(), wraps::BaseCellViewBinding::getMetatableName());
-    // setMetatableParent(L, PortraitSquadItemBoxBinding::getMetatableName(), wraps::BaseItemBoxBinding::getMetatableName());
-    // setMetatableParent(L, PreviewBuildingBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ResourceLoaderBinding::getMetatableName(), Ogre::ResourceAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ResourceLoaderBinding::getMetatableName(), Ogre::ResourceBackgroundQueue::ListenerBinding::getMetatableName());
-    // setMetatableParent(L, RootObjectContainerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, RootObjectFactoryBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, SaveManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ScreenLabelInterfaceBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, SelectionBoxBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ShopTraderBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, SquadCellViewBinding::getMetatableName(), wraps::BaseCellViewBinding::getMetatableName());
-    // setMetatableParent(L, SquadItemBoxBinding::getMetatableName(), wraps::BaseItemBoxBinding::getMetatableName());
-    // setMetatableParent(L, TaskDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TaskerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TerrainBinding::getMetatableName(), Ogre::FrameListenerBinding::getMetatableName());
-    // setMetatableParent(L, TerrainBinding::getMetatableName(), Ogre::MovableObjectBinding::getMetatableName());
-    // setMetatableParent(L, ToolTipBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TownBaseBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TownBuildingsManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TransformWindowBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TreeDataBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TutorialItemBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, TutorialSubItemBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, WeatherRegionBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ZoneManagerBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
-    // setMetatableParent(L, ZoneMapBinding::getMetatableName(), Ogre::GeneralAllocatedObjectBinding::getMetatableName());
+    setMetatableParent(L, TerrainBinding::getMetatableName(),                            MovableObjectBinding::getMetatableName());
 }
 
 void LuaBindings::registerClasses(lua_State* L)
@@ -1229,6 +1146,10 @@ void LuaBindings::registerAll(lua_State* L)
     // Register Enums
     registerEnumBindings(L);
     registerOISEnumBindings(L);
+
+    // Ogre classes, enums and inheritance come before the container catalog and the Kenshi
+    // classes so container element pushes and Kenshi parents can resolve Ogre metatables.
+    OgreBindings::registerAll(L);
 
     registerContainers(L);
 

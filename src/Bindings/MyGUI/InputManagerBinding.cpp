@@ -261,9 +261,16 @@ int InputManagerBinding::resetMouseCaptureWidget(lua_State* L)
     return 0;
 }
 
+static int InputManager_tostring(lua_State* L)
+{
+    void** ud = (void**)lua_touserdata(L, 1);
+    return genericTostringPtr(L, "MyGUI.InputManager", ud ? *ud : nullptr);
+}
+
 void InputManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
+        { "__tostring", InputManager_tostring },
         { "__gc", noopGc },
         { 0, 0 }
     };
