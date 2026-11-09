@@ -1,0 +1,71 @@
+# MyGUI binding library configuration. The MyGUI bindings are hand-written and stay
+# as they are (OgreBindingsPlan.md section 5): this file provides registry metadata so
+# the docs, LuaLS and testing tools know the library, and the structure check reports
+# their shape without enforcing it.
+
+[library]
+name = "MyGUI"
+lua_table = "MyGUI"
+metatable_prefix = "KenshiLua.MyGUI."
+registration_root = "MyGUIBinding::registerBinding"
+namespace = "MyGUI"
+description = "MyGUI 3.2.3 widgets and GUI managers"
+
+[headers]
+root = "extern/KenshiLib/Include/mygui"
+include_style = "angle"
+include_prefix = ""
+prelude = []
+exclude = []
+files = ["MyGUI.h"]
+text_patches = [
+    { file = "MyGUI_ItemBox.h", pattern = ",\\s*bool\\s+update\\s*=\\s*true", replacement = "" },
+]
+defines = []
+
+[link]
+def = ["extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.def"]
+lib = "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib"
+library_name = "MyGUIEngine_x64"
+
+[output]
+mode = "legacy"
+enum_file = "MyGUIEnumBinding.cpp"
+luals_descriptions = "luals/metadata/mygui_descriptions.json"
+docs_reference = "docs/MyGUIReference.md"
+
+[rules]
+unknown_pointer = "skip"
+out_params = "skip"
+deny_patterns = ["_*"]
+
+[types]
+scalar_aliases = ["MyGUI::uint8", "MyGUI::uint16", "MyGUI::uint32", "MyGUI::uint", "MyGUI::Char"]
+
+[types.strings."std::string"]
+push = "lua_pushlstring(L, {expr}.c_str(), {expr}.size());"
+read = "luaL_checkstring(L, {idx})"
+
+[types.strings."MyGUI::UString"]
+push = "lua_pushstring(L, {expr}.asUTF8_c_str());"
+read = "luaL_checkstring(L, {idx})"
+
+[types.value_names]
+"MyGUI::types::TPoint<int>" = "IntPoint"
+"MyGUI::types::TSize<int>" = "IntSize"
+"MyGUI::types::TCoord<int>" = "IntCoord"
+"MyGUI::types::TRect<int>" = "IntRect"
+"MyGUI::types::TPoint<float>" = "FloatPoint"
+"MyGUI::types::TSize<float>" = "FloatSize"
+"MyGUI::types::TCoord<float>" = "FloatCoord"
+"MyGUI::types::TRect<float>" = "FloatRect"
+
+[types.polymorphic_push]
+"MyGUI::Widget" = { push = "MyGUIBindings::pushWidget", check = "MyGUIBindings::checkWidget<{type}>", header = "Bindings/MyGUI/MyGuiTypes.h" }
+
+[validate]
+required_globals = ["MyGUI"]
+
+[luals]
+descriptions = "luals/metadata/mygui_descriptions.json"
+coverage_require_complete = true

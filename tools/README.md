@@ -2,43 +2,63 @@
 
 Run these commands from the repository root with a modern Python 3 installation. In the examples, `python` must resolve to that installation.
 
-## Binding scaffolds
+## Binding libraries
+
+One generator produces the C++ Lua bindings for every library in one house style
+(see the [Ogre bindings plan](../docs/in_progress/OgreBindingsPlan.md), section 6).
+Each binding tree carries a `src/Bindings/<Library>/binding.toml` that the registry
+(`tools/bindings/bindgen/registry.py`) discovers: Ogre is `managed` (files
+regenerated in place and checked for drift), Kenshi is `scaffold` (files written to
+`tools/generated/` and moved in by hand, as before), MyGUI is `legacy` (registry
+metadata only; its hand-written files are left alone).
 
 | Script | Purpose | Output |
 | --- | --- | --- |
-| `bindings/generate_class.py` | Generates Lua class-binding scaffolds from a KenshiLib header. Existing bindings, known classes, and registered enums are discovered automatically. | `tools/generated/` by default |
-| `bindings/generate_structs.py` | Generates bindings for standalone and nested structs. Use `--include-classes` to also process class-like layouts. | `tools/generated/struct/` by default |
-| `bindings/generate_enums.py` | Generates enum-binding source and header files from a header. | `tools/generated/enum/` |
-
-Generate class bindings from a header:
-
-```powershell
-python tools/bindings/generate_class.py extern/KenshiLib/Include/kenshi/Building/FarmBuilding.h
-```
-
-Override the destination when needed:
+| `bindings/generate.py parse` | Parses the configured SDK headers with libclang into the binding model. The only command that needs libclang (`tools/bindings/requirements.txt`). | `tools/bindings/models/<Library>.json` (committed) |
+| `bindings/generate.py emit` | Emits binding files from the committed model: `--class` for single classes, `--all` for the library plus `Register.cpp` and `<Library>EnumBinding.cpp`. | `src/Bindings/<Library>/` for managed libraries, `tools/generated/` for scaffolds, or `--out DIR` |
+| `bindings/generate.py check` | Verifies that managed files match a fresh emit and are listed in the project. | exit code |
+| `bindings/generate.py explain` | Prints each member's decision, skip reason, link evidence and near-miss exports. | console |
+| `bindings/check_binding_structure.py` | Classifies binding sources as managed, manual or legacy and checks the structure rules (plan section 6.5); legacy files are report-only. | `path:line: rule message` |
 
 ```powershell
-python tools/bindings/generate_class.py extern/KenshiLib/Include/kenshi/Building/FarmBuilding.h --write-dir path/to/output
+python -m pip install -r tools/bindings/requirements.txt
+python tools/bindings/generate.py parse  --library Ogre [--lenient] [--libclang PATH]
+python tools/bindings/generate.py emit   --library Ogre --class SceneNode [--class Node ...] | --all
+python tools/bindings/generate.py emit   --library Kenshi --class FarmBuilding [--out tools/generated/]
+python tools/bindings/generate.py check  --library Ogre | --all
+python tools/bindings/generate.py explain --library Ogre --class SceneNode [--method translate]
+python tools/bindings/check_binding_structure.py [--library ...]
 ```
 
-The class-binding generator automatically discovers bindings in `src/Bindings`, registered enums in `src/Bindings/**/*EnumBinding.cpp`, and their associated headers. `--bind-map`, `--classes`, and `--enums` remain available for one-off additions or overrides.
+`parse` runs on developer machines only and records the SHA-256 of its inputs; `emit`,
+`check` and `explain` refuse a stale model. The parser needs the VS2010 and Windows SDK
+7.1 headers (`KENSHILUA_VC10_INCLUDE`, `KENSHILUA_SDK71_INCLUDE`) and `BOOST_ROOT`, so it
+sees the STL the build uses; `KENSHILUA_LIBCLANG` points at a `libclang.dll` other than
+the wheel's. Member decisions follow `binding.toml`: allowlists, `deny = { name = "reason" }`
+entries, out-parameter and unknown-pointer rules, table math types, owned value types,
+`SharedPtr` types and polymorphic push hooks. A `<Class>Binding.manual.cpp` companion next
+to a generated file is picked up by `emit --all`, which makes `Register.cpp` call its
+`registerManual_<Class>`.
 
-Generated FastArray consumers report their required container specialization and element metadata in comments for review against `src/Lua/Containers/RegisterArrays.cpp`. Add or reuse the central definition before integrating the scaffold; class binding files must not register container specializations. See the [container catalog guide](../src/Lua/Containers/README.md#adding-or-changing-a-specialization).
+Kenshi scaffolds keep the earlier conventions: FastArray fields report their required
+container specialization and element metadata in comments for review against
+`src/Lua/Containers/RegisterArrays.cpp`, and class binding files never register container
+specializations. Add or reuse the central definition before integrating the scaffold. See
+the [container catalog guide](../src/Lua/Containers/README.md#adding-or-changing-a-specialization).
 
 ## Documentation and audits
 
 | Script | Purpose | Output |
 | --- | --- | --- |
-| `docs/generate_bindings_reference.py` | Generates the general Lua bindings reference. | `docs/BindingsReference.md` |
+| `docs/generate_bindings_reference.py` | Generates the Kenshi bindings reference and one reference per managed library (signatures from provenance lines, properties from `__getters`/`__setters`, constants from the class table, skipped members from the skip blocks). A hand-written overview is read from `tools/docs/preambles/<output name>` when present. | `docs/BindingsReference.md`, `docs/OgreReference.md` |
 | `docs/generate_mygui_reference.py` | Generates the MyGUI Lua bindings reference. | `docs/MyGUIReference.md` |
-| `docs/generate_enums_reference.py` | Generates the enum reference from `src/Bindings/**/*EnumBinding.cpp`. | `docs/EnumsReference.md` |
+| `docs/generate_enums_reference.py` | Generates the enum reference from `src/Bindings/**/*EnumBinding.cpp`, one top-level section per library. | `docs/EnumsReference.md` |
 | `docs/generate_callbacks_reference.py` | Generates the callbacks reference from callback and hook declarations. | `docs/CallbacksReference.md` |
 | `luals/generate_definitions.py` | Generates the versioned LuaLS definitions from reviewed metadata and runtime registries. | `luals/generated/kenshilua.lua`, `luals/addon/kenshilua/library/kenshilua.lua` |
 | `luals/generate_binding_inventory.py` | Inventories bindings reachable from the runtime registration graph without inferring signatures. | `luals/generated/binding_inventory.json` |
 | `luals/generate_coverage_report.py` | Compares inventoried bindings with reviewed LuaLS metadata and reports remaining coverage gaps. | `luals/generated/coverage_report.json` |
 | `luals/check_fixtures.py` | Checks LuaLS regression fixtures against the generated definitions. | LuaLS diagnostic result |
-| `audit/generate_unbound_reference.py` | Reports unsupported or unbound types and methods. | `docs/UnboundReference.md` |
+| `audit/generate_unbound_reference.py` | Reports unsupported or unbound types and methods, one section per library, with the generator's skip reasons grouped into buckets. | `docs/UnboundReference.md` |
 
 Each documentation and audit script can be run directly, for example:
 
@@ -112,7 +132,7 @@ VS Code's **Testing** sidebar discovers all four folders under `tests/` (`luals`
 | Script | Purpose | Output |
 | --- | --- | --- |
 | `testing/run_kenshi_tests.py` | Launches Kenshi, handles launcher dismissal, drives test suites via Lua coroutine harness, and records JUnit XML and event streams. | `scratch/kenshi-tests/<run_id>/` |
-| `testing/generate_binding_suite.py` | Generates the comprehensive binding inventory test suite verifying runtime registration of all classes, methods, properties, and enum constants. | `tests/in_game/harness/scripts/kltest/suites/binding_inventory.lua` |
+| `testing/generate_binding_suite.py` | Generates the binding inventory test suite verifying runtime registration of the Kenshi library's classes, methods, properties, and enum constants. MyGUI and Ogre are covered by the per-class layout from `testing/generate_binding_tests.py`. | `tests/in_game/harness/scripts/kltest/suites/binding_inventory.lua` |
 
 ### Basic usage
 
@@ -161,6 +181,64 @@ python tools/testing/run_kenshi_tests.py --recover-journal scratch/kenshi-tests/
 - **Preload plugin neutralization**: Third-party `PreloadPlugins` in `mods/**/RE_Kenshi.json`, and on Steam in Kenshi's Workshop content folder, are temporarily neutralized during the test run to prevent modal dialog crashes and launcher hooks, and restored on exit.
 - **Save isolation**: User saves are never modified. Staged save fixtures are copied into isolated paths and cleaned up on teardown.
 - **Crash and stall detection**: The runner monitors `RE_Kenshi_log.txt` for crash signatures to terminate failed runs immediately without waiting for timeouts.
+
+### Per-class binding tests
+
+`testing/generate_binding_tests.py` builds the per-class in-game binding test layout from `luals/generated/binding_inventory.json`, the enum binding sources and the provider maps under `tests/in_game/harness/providers/<Library>.json`. A library joins the layout when its provider map exists; `MyGUI` and `Ogre` are in it today.
+
+| Input or output | Path |
+| --- | --- |
+| Provider map (hand-maintained) | `tests/in_game/harness/providers/<Library>.json` |
+| Shared baseline helpers (hand-written) | `tests/in_game/harness/scripts/kltest/baseline.lua` |
+| Generated baseline per class | `tests/in_game/harness/scripts/kltest/suites/bindings/<Library>/<Class>.baseline.lua` |
+| Hand-written cases per class (optional) | `tests/in_game/harness/scripts/kltest/suites/bindings/<Library>/<Class>.lua` |
+| Generated manifest loaded by the bootstrap | `tests/in_game/harness/scripts/kltest/suites/bindings/manifest.lua` |
+| Generated runtime provider tables | `tests/in_game/harness/scripts/kltest/providers/<Library>.lua`, `providers/init.lua` |
+| Generated coverage report | `tests/in_game/coverage/binding_test_coverage.json`, `docs/BindingTestCoverage.md` |
+
+```powershell
+python tools/testing/generate_binding_tests.py                       # regenerate every joined library
+python tools/testing/generate_binding_tests.py --library MyGUI       # regenerate one library's baselines
+python tools/testing/generate_binding_tests.py --check               # CI: committed outputs are current
+python tools/testing/generate_binding_tests.py --suggest-providers Ogre
+```
+
+The baseline for a class is read-only: it checks that the metatable is registered with `__name`, that `tostring` of a provided instance names the class, that every bound method resolves to a function (statics on the class table), that inherited members resolve through the parent chain, that each readable property on a provided instance has its declared Lua type or is nil, and that enum tables nested under the class match the headers. It calls no setters and no methods. A class without a provider skips its instance cases with `t.skip("no provider")`, which `result.json` and the JUnit output record as skipped with that reason. Every baseline passes `exclude_from = { "smoke" }`, so `smoke` stays fast while `all` includes them.
+
+`--check` fails when any committed output differs, when a `*.baseline.lua` exists for a class that left the inventory, when a suite file exists that the manifest does not load, when a provider map key is not a bound class of that library, when a `steps` segment names a member the preceding type does not have (or calls a method that needs arguments), and when a hand-written case name does not start with `<LuaType>.<member>:` for a member of that class. `--suggest-providers <Library>` searches from the roots over readable class-typed properties and zero-argument `get*` methods and prints candidate `steps` entries for classes without one; review them before adding them to the map.
+
+Running the suites: `--suite bindings` selects every per-class suite, `--suite bindings/Ogre` one library, `--suite bindings/Ogre/SceneNode` one class, and `--filter "Ogre.SceneNode."` or `--filter "Ogre.SceneNode.getPosition"` narrows to a class or a member. Any requested `bindings...` suite stages the fixture save because game-phase providers need it; pass `--menu-only` to skip the staging. In a menu-only run the enabled game-phase suites are not executed: their cases are recorded as skipped with the reason `menu-only run: suite needs a loaded world`.
+
+```powershell
+python tools/testing/run_kenshi_tests.py --platform gog --suite bindings/MyGUI --menu-only
+python tools/testing/run_kenshi_tests.py --platform steam --suite bindings --filter "MyGUI.Widget."
+```
+
+#### Provider map schema
+
+```json
+{
+  "roots": {
+    "gui": { "phase": "menu", "type": "MyGUI.Gui", "lua": "return MyGUI.Gui.getInstance()" }
+  },
+  "types": {
+    "MyGUI.Gui": { "steps": "gui" },
+    "MyGUI.EnumeratorWidgetPtrSnapshot": { "steps": "gui.getEnumerator()" },
+    "MyGUI.Button": { "lua": "return MyGUI.createButton(\"Kenshi_Button1\", 0, 0, 100, 24)", "cleanup": "instance:destroy()" },
+    "MyGUI.IntPoint": { "construct": "MyGUI.IntPoint.new(1, 2)" },
+    "MyGUI.Canvas": { "unreachable": "needs a render texture the harness does not create" }
+  }
+}
+```
+
+- `roots`: named starting points. `phase` is `menu` or `game` (game roots need the fixture save), `type` is the bound class the chunk returns, and `lua` is a chunk receiving `ctx` (the test context) and `providers` (the runtime provider tables) that returns the root value.
+- `types`: one entry per Lua type of the library, with exactly one of:
+  - `steps`: a dotted path from a root; `name` reads a property and `name()` calls a zero-argument method. Each segment is validated against the inventory members of the preceding type; the phase is the root's.
+  - `lua`: a chunk receiving `ctx` and `providers` that returns the instance, with an optional `cleanup` chunk that also receives `instance` and runs after every case whether it passed or not, and an optional `phase` (default `menu`).
+  - `construct`: an expression for value types, always menu phase.
+  - `unreachable`: a reason string; the class is reported in the coverage table and its instance cases skip with that reason.
+
+The runtime identity check in `kltest/baseline.lua` fails a case when a provider returns an instance whose metatable chain does not reach the class, so a wrong path is a failure rather than a silent pass. Generated suites are committed like the LuaLS outputs; `tests/luals/test_binding_tests.py` keeps them, the manifest and the coverage report current.
 
 ## Generated files
 

@@ -5,6 +5,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -24,7 +25,11 @@ import generate_definitions
 import generate_type_audit
 
 sys.path.insert(0, str(PROJECT_ROOT / "tools/bindings"))
-import generate_class as generate_class_scaffold
+sys.path.insert(0, str(PROJECT_ROOT / "tests/luals/bindgen"))
+import fixture_lib
+from bindgen import emitter as bindgen_emitter
+from bindgen import model as bindgen_model
+from bindgen import registry as bindgen_registry
 
 
 class ContainerCatalogTests(unittest.TestCase):
@@ -62,14 +67,20 @@ class ContainerCatalogTests(unittest.TestCase):
                                  "ogre_unordered_map<hand, Character*>"))
 
     def test_scaffold_reports_container_requirements_without_local_registration(self):
-        info = generate_class_scaffold.ClassInfo("Holder", members=[
-            generate_class_scaffold.Member("Ogre::FastArray<Character*>", "characters", 1),
-            generate_class_scaffold.Member("Ogre::FastArray<float>", "weights", 2),
-        ])
-        source = generate_class_scaffold.generate_cpp(
-            info, PROJECT_ROOT / "extern/KenshiLib/Include/kenshi/Holder.h",
-            set(), {"Character": "CharacterBinding"},
-        )
+        """Kenshi scaffolds from the emitter name the FastArray catalog entry instead of registering it."""
+        golden_model = fixture_lib.GOLDEN / "KenshiLike.model.json"
+        if not golden_model.is_file():
+            self.skipTest("bindgen golden model missing; run tests/luals/test_bindgen.py with KENSHILUA_UPDATE_GOLDEN=1")
+        root = pathlib.Path(tempfile.mkdtemp(prefix="bindgen_scaffold_"))
+        self.addCleanup(shutil.rmtree, root, True)
+        fixture_lib.build_project(root)
+        models_dir = root / "tools" / "bindings" / "models"
+        shutil.copy(golden_model, models_dir / "KenshiLike.json")
+        config = bindgen_registry.discover(root).get("KenshiLike")
+        model = bindgen_model.load_model("KenshiLike", models_dir)
+        env = bindgen_emitter.build_environment(config, model, root)
+        plans = bindgen_emitter.plan_library(env, ["Farm"])
+        source = bindgen_emitter.render_files(env, plans, models_dir)["FarmBinding.cpp"]
         self.assertIn("Review src/Lua/Containers/RegisterArrays.cpp", source)
         self.assertIn("OgreFastArrayPtrBinding<Character*>", source)
         self.assertIn("OgreFastArrayPrimitiveBinding<float>", source)

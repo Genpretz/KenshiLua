@@ -1,0 +1,416 @@
+# Ogre binding library configuration (docs/in_progress/OgreBindingsPlan.md, sections 4 and 6.3).
+# Parsed by tools/bindings/bindgen; regenerate the model with:
+#   python tools/bindings/generate.py parse --library Ogre
+
+[library]
+name = "Ogre"
+lua_table = "Ogre"
+metatable_prefix = "KenshiLua.Ogre."
+registration_root = "OgreBindings::registerAll"
+namespace = "Ogre"
+description = "Ogre 2.0.0 (Tindalos) engine objects, math values and resources"
+
+[headers]
+root = "extern/KenshiLib/Include/ogre"
+include_style = "angle"
+include_prefix = "ogre/"
+# Included before every Ogre header in the umbrella parse and in each generated file: some Ogre
+# headers (OgreInstanceManager.h) rely on the iterator wrappers being included earlier.
+prelude = ["<ogre/OgrePrerequisites.h>", "<ogre/OgreIteratorWrappers.h>"]
+exclude = []
+files = [
+    "Ogre.h",
+    "Compositor/OgreCompositorWorkspace.h",
+    "OgreOldBone.h",
+    "OgreOldSkeletonInstance.h",
+    "Animation/OgreSkeletonInstance.h",
+]
+text_patches = []
+defines = []
+
+[link]
+def = ["extern/KenshiLib/Libraries/ogre/OgreMain_x64.def"]
+# The import library is the authority: a .def entry without a symbol in the .lib is "not exported".
+lib = "extern/KenshiLib/Libraries/ogre/OgreMain_x64.lib"
+library_name = "OgreMain_x64"
+
+[output]
+mode = "managed"
+register_file = "Register.cpp"
+enum_file = "OgreEnumBinding.cpp"
+luals_descriptions = "luals/metadata/ogre_descriptions.json"
+docs_reference = "docs/OgreReference.md"
+unbound_reference = "docs/UnboundReference.md"
+
+[rules]
+unknown_pointer = "skip"
+out_params = "skip"
+static_methods = "class_table"
+constructors = "value_types_only"
+layout_checks = "none"
+enum_nesting = "owner"
+macro_members = "skip"
+deprecated_members = "skip"
+deny_patterns = ["_*"]
+exceptions = "Ogre::Exception"
+# Allocator bases carry no members; Singleton<T> re-declares its statics on each manager class.
+ignore_bases = ["Ogre::AllocatedObject", "Ogre::*Alloc", "Ogre::*AlignedAlloc", "Ogre::Singleton"]
+
+[types]
+scalar_aliases = ["Ogre::Real", "Ogre::uint8", "Ogre::uint16", "Ogre::uint32", "Ogre::uint64", "Ogre::int8",
+                  "Ogre::int16", "Ogre::int32", "Ogre::int64", "Ogre::uint", "Ogre::ushort", "Ogre::ulong",
+                  "Ogre::uchar", "Ogre::IdType", "Ogre::RGBA", "Ogre::ARGB", "Ogre::ABGR", "Ogre::BGRA"]
+singletons = ["Ogre::Root", "Ogre::LogManager"]
+
+[types.strings."std::string"]
+push = "lua_pushlstring(L, {expr}.c_str(), {expr}.size());"
+read = "luaL_checkstring(L, {idx})"
+
+[types.tables."Ogre::Vector2"]
+lua = "Vector2"
+push = "pushVector2"
+read = "readVector2"
+check = "checkVector2"
+fields = ["x", "y"]
+
+[types.tables."Ogre::Vector3"]
+lua = "Vector3"
+push = "pushVector3"
+read = "readVector3"
+check = "checkVector3"
+fields = ["x", "y", "z"]
+
+[types.tables."Ogre::Vector4"]
+lua = "Vector4"
+push = "pushVector4"
+read = "readVector4"
+check = "checkVector4"
+fields = ["x", "y", "z", "w"]
+
+[types.tables."Ogre::Quaternion"]
+lua = "Quaternion"
+push = "pushQuaternion"
+read = "readQuaternion"
+check = "checkQuaternion"
+fields = ["w", "x", "y", "z"]
+
+[types.tables."Ogre::ColourValue"]
+lua = "ColourValue"
+push = "pushColourValue"
+read = "readColourValue"
+check = "checkColourValue"
+fields = ["r", "g", "b", "a"]
+
+[types.values]
+"Ogre::Aabb" = { lua = "Aabb" }
+"Ogre::AxisAlignedBox" = { lua = "AxisAlignedBox" }
+"Ogre::Ray" = { lua = "Ray" }
+"Ogre::Plane" = { lua = "Plane" }
+"Ogre::Sphere" = { lua = "Sphere" }
+"Ogre::Radian" = { lua = "Radian" }
+"Ogre::Degree" = { lua = "Degree" }
+"Ogre::Matrix3" = { lua = "Matrix3" }
+"Ogre::Matrix4" = { lua = "Matrix4" }
+"Ogre::IdString" = { lua = "IdString", static_assert_size = 4 }
+
+[types.shared_ptr]
+"Ogre::MaterialPtr" = { element = "Ogre::Material", lua = "MaterialPtr" }
+"Ogre::TexturePtr" = { element = "Ogre::Texture", lua = "TexturePtr" }
+"Ogre::MeshPtr" = { element = "Ogre::Mesh", lua = "MeshPtr" }
+"Ogre::SkeletonPtr" = { element = "Ogre::Skeleton", lua = "SkeletonPtr" }
+"Ogre::ResourcePtr" = { element = "Ogre::Resource", lua = "ResourcePtr" }
+
+[types.polymorphic_push]
+"Ogre::MovableObject" = { push = "OgreBindings::pushMovableObject", header = "Bindings/Ogre/OgreBindings.h" }
+"Ogre::Node" = { push = "OgreBindings::pushNode", header = "Bindings/Ogre/OgreBindings.h" }
+"Ogre::Resource" = { push = "OgreBindings::pushResource", header = "Bindings/Ogre/OgreBindings.h" }
+
+[enums]
+include = [
+    "Ogre::Node::TransformSpace",
+    "Ogre::Light::LightTypes",
+    "Ogre::SceneManager::PrefabType",
+    "Ogre::Resource::LoadingState",
+    "Ogre::AxisAlignedBox::Extent",
+    "Ogre::AxisAlignedBox::CornerEnum",
+    "Ogre::Plane::Side",
+    "Ogre::Animation::InterpolationMode",
+    "Ogre::Animation::RotationInterpolationMode",
+    "Ogre::RenderOperation::OperationType",
+    "Ogre::RenderTarget::StatFlags",
+    "Ogre::RenderTarget::FrameBuffer",
+    "Ogre::SceneMemoryMgrTypes",
+    "Ogre::RenderQueueGroupID",
+    "Ogre::TextureType",
+    "Ogre::TextureUsage",
+    "Ogre::TextureMipmap",
+    "Ogre::PixelFormat",
+    "Ogre::CompareFunction",
+    "Ogre::CullingMode",
+    "Ogre::ManualCullingMode",
+    "Ogre::FogMode",
+    "Ogre::PolygonMode",
+    "Ogre::ShadeOptions",
+    "Ogre::TextureFilterOptions",
+    "Ogre::FilterType",
+    "Ogre::FilterOptions",
+    "Ogre::SceneBlendType",
+    "Ogre::SceneBlendFactor",
+    "Ogre::SceneBlendOperation",
+    "Ogre::ProjectionType",
+    "Ogre::FrustumPlane",
+    "Ogre::OrientationMode",
+    "Ogre::LoggingLevel",
+    "Ogre::LogMessageLevel",
+    "Ogre::FrameBufferType",
+]
+
+# Tier 1, table math types (section 4.3)
+[[classes]]
+name = "Ogre::Vector2"
+
+[[classes]]
+name = "Ogre::Vector3"
+
+[[classes]]
+name = "Ogre::Vector4"
+
+[[classes]]
+name = "Ogre::Quaternion"
+
+[[classes]]
+name = "Ogre::ColourValue"
+
+# Tier 1, owned value types
+[[classes]]
+name = "Ogre::Aabb"
+
+[[classes]]
+name = "Ogre::AxisAlignedBox"
+deny = { getAllCorners = "raw pointer argument or return" }
+
+[[classes]]
+name = "Ogre::Ray"
+
+[[classes]]
+name = "Ogre::Plane"
+
+[[classes]]
+name = "Ogre::Sphere"
+
+[[classes]]
+name = "Ogre::Radian"
+
+[[classes]]
+name = "Ogre::Degree"
+
+[[classes]]
+name = "Ogre::Matrix3"
+
+[[classes]]
+name = "Ogre::Matrix4"
+
+[[classes]]
+name = "Ogre::IdString"
+
+# Tier 1, borrowed engine objects with their full surface
+[[classes]]
+name = "Ogre::Node"
+deny = { setListener = "requires a C++ listener implementation", getListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::SceneNode"
+
+[[classes]]
+name = "Ogre::MovableObject"
+deny = { setListener = "requires a C++ listener implementation", getListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::Entity"
+
+[[classes]]
+name = "Ogre::SubEntity"
+
+[[classes]]
+name = "Ogre::Frustum"
+
+[[classes]]
+name = "Ogre::Camera"
+deny = { addListener = "requires a C++ listener implementation", removeListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::Light"
+
+[[classes]]
+name = "Ogre::ManualObject"
+
+[[classes]]
+name = "Ogre::ManualObject::ManualObjectSection"
+
+[[classes]]
+name = "Ogre::SceneManager"
+[classes.deny]
+updateSceneGraph = "re-enters render loop"
+"_renderPhase*" = "re-enters render loop"
+"destroyAll*" = "owned by the game's startup and shutdown"
+clearScene = "owned by the game's startup and shutdown"
+addRenderQueueListener = "requires a C++ listener implementation"
+removeRenderQueueListener = "requires a C++ listener implementation"
+addRenderObjectListener = "requires a C++ listener implementation"
+removeRenderObjectListener = "requires a C++ listener implementation"
+addListener = "requires a C++ listener implementation"
+removeListener = "requires a C++ listener implementation"
+addLodListener = "requires a C++ listener implementation"
+removeLodListener = "requires a C++ listener implementation"
+
+[[classes]]
+name = "Ogre::Root"
+[classes.deny]
+renderOneFrame = "re-enters render loop"
+startRendering = "re-enters render loop"
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
+loadPlugin = "owned by the game's startup and shutdown"
+unloadPlugin = "owned by the game's startup and shutdown"
+loadPlugins = "owned by the game's startup and shutdown"
+unloadPlugins = "owned by the game's startup and shutdown"
+installPlugin = "owned by the game's startup and shutdown"
+uninstallPlugin = "owned by the game's startup and shutdown"
+addRenderSystem = "owned by the game's startup and shutdown"
+setRenderSystem = "owned by the game's startup and shutdown"
+createRenderWindow = "owned by the game's startup and shutdown"
+createRenderWindows = "owned by the game's startup and shutdown"
+saveConfig = "owned by the game's startup and shutdown"
+restoreConfig = "owned by the game's startup and shutdown"
+showConfigDialog = "owned by the game's startup and shutdown"
+addFrameListener = "requires a C++ listener implementation"
+removeFrameListener = "requires a C++ listener implementation"
+
+[[classes]]
+name = "Ogre::RenderTarget"
+[classes.deny]
+update = "re-enters render loop"
+swapBuffers = "re-enters render loop"
+addListener = "requires a C++ listener implementation"
+removeListener = "requires a C++ listener implementation"
+removeAllListeners = "requires a C++ listener implementation"
+
+[[classes]]
+name = "Ogre::RenderWindow"
+[classes.deny]
+create = "owned by the game's startup and shutdown"
+destroy = "owned by the game's startup and shutdown"
+resize = "owned by the game's startup and shutdown"
+setFullscreen = "owned by the game's startup and shutdown"
+
+[[classes]]
+name = "Ogre::Viewport"
+
+[[classes]]
+name = "Ogre::Log"
+deny = { addListener = "requires a C++ listener implementation", removeListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::LogManager"
+
+[[classes]]
+name = "Ogre::AnimationState"
+
+[[classes]]
+name = "Ogre::AnimationStateSet"
+
+[[classes]]
+name = "Ogre::Animation"
+
+[[classes]]
+name = "Ogre::Skeleton"
+
+[[classes]]
+name = "Ogre::OldSkeletonInstance"
+
+[[classes]]
+name = "Ogre::OldNode"
+deny = { setListener = "requires a C++ listener implementation", getListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::OldBone"
+
+[[classes]]
+name = "Ogre::Resource"
+deny = { addListener = "requires a C++ listener implementation", removeListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::Material"
+
+[[classes]]
+name = "Ogre::Texture"
+
+[[classes]]
+name = "Ogre::Mesh"
+
+# Tier 1, SharedPtr (section 4.5): one entry for the template; [types.shared_ptr] lists the
+# instantiations that become Ogre.MaterialPtr and friends.
+[[classes]]
+name = "Ogre::SharedPtr"
+[classes.deny]
+bind = "takes ownership of an engine-owned object"
+setUseCount = "corrupts reference counting"
+release = "corrupts reference counting"
+destroy = "corrupts reference counting"
+"operator*" = "use get()"
+"operator->" = "use get()"
+createInfoForMethod = "raw pointer argument or return"
+
+# Tier 1, identity-only (metatable, __eq, __tostring, inheritance, full skip block)
+[[classes]]
+name = "Ogre::RenderSystem"
+allow = []
+
+[[classes]]
+name = "Ogre::RenderQueue"
+allow = []
+
+[[classes]]
+name = "Ogre::ObjectMemoryManager"
+allow = []
+
+[[classes]]
+name = "Ogre::LodStrategy"
+allow = []
+
+[[classes]]
+name = "Ogre::InstanceManager"
+allow = []
+
+[[classes]]
+name = "Ogre::InstancedEntity"
+allow = []
+
+[[classes]]
+name = "Ogre::Pose"
+allow = []
+
+[[classes]]
+name = "Ogre::Image"
+allow = []
+
+[[classes]]
+name = "Ogre::TextureUnitState"
+allow = []
+
+[[classes]]
+name = "Ogre::CompositorWorkspace"
+allow = ["isValid", "getEnabled", "setEnabled", "getDefinitionName", "getSceneManager", "getDefaultCamera",
+         "getFinalTarget", "findCamera"]
+
+[validate]
+required_classes = []
+required_globals = ["Ogre"]
+
+[luals]
+descriptions = "luals/metadata/ogre_descriptions.json"
+coverage_require_complete = true
+
+[tests]
+providers = "tests/in_game/harness/providers/Ogre.json"
+suites_dir = "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre"

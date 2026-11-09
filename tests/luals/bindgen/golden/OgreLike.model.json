@@ -1,0 +1,2597 @@
+{
+  "classes": {
+    "Fx::Alloc": {
+      "bases": [],
+      "enums": [],
+      "fields": [],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 63,
+      "methods": [
+        {
+          "access": "public",
+          "declared_in": "Fx::Alloc",
+          "header": "Fx.h",
+          "line": 66,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?allocate@Alloc@Fx@@QEAAPEAXI@Z",
+          "name": "allocate",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Alloc",
+          "params": [
+            {
+              "canonical": "unsigned int",
+              "name": "bytes",
+              "pointee_canonical": "unsigned int",
+              "pointer": 0,
+              "type": "unsigned int"
+            }
+          ],
+          "return": {
+            "canonical": "void *",
+            "pointee_canonical": "void",
+            "pointer": 1,
+            "type": "void *"
+          }
+        }
+      ],
+      "name": "Alloc",
+      "namespace": "Fx",
+      "qualified": "Fx::Alloc",
+      "typedefs": {}
+    },
+    "Fx::Angle": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "private",
+          "canonical": "float",
+          "line": 39,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "Fx::Real"
+        }
+      ],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 37,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Fx::Angle",
+          "explicit": true,
+          "header": "Fx.h",
+          "inline": true,
+          "line": 41,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Angle@Fx@@QEAA@M@Z",
+          "name": "Angle",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "canonical": "float",
+              "default": "0",
+              "name": "r",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "line": 42,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0Angle@Fx@@QEAA@AEBVTurn@1@@Z",
+          "name": "Angle",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Turn",
+              "base_kind": "class",
+              "canonical": "const Fx::Turn &",
+              "const": true,
+              "name": "t",
+              "pointee_canonical": "const Fx::Turn",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Turn &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 43,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?value@Angle@Fx@@QEBAMXZ",
+          "name": "value",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "Fx::Real"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 44,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??HAngle@Fx@@QEBA?AV01@AEBV01@@Z",
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Angle",
+              "base_kind": "class",
+              "canonical": "const Fx::Angle &",
+              "const": true,
+              "name": "a",
+              "pointee_canonical": "const Fx::Angle",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Angle &"
+            }
+          ],
+          "return": {
+            "base": "Fx::Angle",
+            "base_kind": "class",
+            "canonical": "Fx::Angle",
+            "pointee_canonical": "Fx::Angle",
+            "pointer": 0,
+            "type": "Fx::Angle"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "line": 45,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "??HAngle@Fx@@QEBA?AV01@AEBVTurn@1@@Z",
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Turn",
+              "base_kind": "class",
+              "canonical": "const Fx::Turn &",
+              "const": true,
+              "name": "t",
+              "pointee_canonical": "const Fx::Turn",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Turn &"
+            }
+          ],
+          "return": {
+            "base": "Fx::Angle",
+            "base_kind": "class",
+            "canonical": "Fx::Angle",
+            "pointee_canonical": "Fx::Angle",
+            "pointer": 0,
+            "type": "Fx::Angle"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 46,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??YAngle@Fx@@QEAAAEAV01@AEBV01@@Z",
+          "name": "operator+=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Angle",
+              "base_kind": "class",
+              "canonical": "const Fx::Angle &",
+              "const": true,
+              "name": "a",
+              "pointee_canonical": "const Fx::Angle",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Angle &"
+            }
+          ],
+          "return": {
+            "base": "Fx::Angle",
+            "base_kind": "class",
+            "canonical": "Fx::Angle &",
+            "pointee_canonical": "Fx::Angle",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "Fx::Angle &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 47,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??DAngle@Fx@@QEBA?AV01@M@Z",
+          "name": "operator*",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "canonical": "float",
+              "name": "f",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            }
+          ],
+          "return": {
+            "base": "Fx::Angle",
+            "base_kind": "class",
+            "canonical": "Fx::Angle",
+            "pointee_canonical": "Fx::Angle",
+            "pointer": 0,
+            "type": "Fx::Angle"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 48,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??MAngle@Fx@@QEBA_NAEBV01@@Z",
+          "name": "operator<",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Angle",
+              "base_kind": "class",
+              "canonical": "const Fx::Angle &",
+              "const": true,
+              "name": "a",
+              "pointee_canonical": "const Fx::Angle",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Angle &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 49,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??8Angle@Fx@@QEBA_NAEBV01@@Z",
+          "name": "operator==",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Angle",
+              "base_kind": "class",
+              "canonical": "const Fx::Angle &",
+              "const": true,
+              "name": "a",
+              "pointee_canonical": "const Fx::Angle",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Angle &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Angle",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 50,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??4Angle@Fx@@QEAAAEAV01@AEBV01@@Z",
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Angle",
+          "params": [
+            {
+              "base": "Fx::Angle",
+              "base_kind": "class",
+              "canonical": "const Fx::Angle &",
+              "const": true,
+              "name": "a",
+              "pointee_canonical": "const Fx::Angle",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Angle &"
+            }
+          ],
+          "return": {
+            "base": "Fx::Angle",
+            "base_kind": "class",
+            "canonical": "Fx::Angle &",
+            "pointee_canonical": "Fx::Angle",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "Fx::Angle &"
+          }
+        }
+      ],
+      "name": "Angle",
+      "namespace": "Fx",
+      "qualified": "Fx::Angle",
+      "typedefs": {}
+    },
+    "Fx::Node": {
+      "bases": [
+        {
+          "access": "public",
+          "name": "Fx::Alloc",
+          "type": "Alloc"
+        },
+        {
+          "access": "public",
+          "name": "Fx::Positioned",
+          "type": "Positioned"
+        },
+        {
+          "access": "public",
+          "name": "Fx::Thing",
+          "type": "Thing"
+        }
+      ],
+      "enums": [
+        "Fx::Node::TransformSpace"
+      ],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 127,
+          "name": "scale",
+          "pointer": 0,
+          "type": "Fx::Real"
+        },
+        {
+          "access": "public",
+          "canonical": "bool",
+          "line": 128,
+          "name": "visible",
+          "pointer": 0,
+          "type": "bool"
+        },
+        {
+          "access": "public",
+          "base": "Fx::Vector3f",
+          "base_kind": "class",
+          "canonical": "Fx::Vector3f",
+          "line": 129,
+          "name": "offset",
+          "pointer": 0,
+          "type": "Fx::Vector3f"
+        },
+        {
+          "access": "public",
+          "base": "Fx::Listener",
+          "base_kind": "class",
+          "canonical": "Fx::Listener *",
+          "line": 130,
+          "name": "listener",
+          "pointer": 1,
+          "type": "Fx::Listener *"
+        }
+      ],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 91,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 100,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0Node@Fx@@QEAA@XZ",
+          "name": "Node",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "dtor": true,
+          "header": "Fx.h",
+          "line": 101,
+          "link": {
+            "evidence": {
+              "near_miss_count": 0,
+              "source": "def"
+            },
+            "status": "missing"
+          },
+          "mangled": "??_DNode@Fx@@QEAAXXZ",
+          "name": "~Node",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "virtual": true
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 102,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setPosition@Node@Fx@@QEAAXAEBVVector3f@2@@Z",
+          "name": "setPosition",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "pos",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 103,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setPosition@Node@Fx@@QEAAXMMM@Z",
+          "name": "setPosition",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "float",
+              "name": "x",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            },
+            {
+              "canonical": "float",
+              "name": "y",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            },
+            {
+              "canonical": "float",
+              "name": "z",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 104,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getPosition@Node@Fx@@QEBAAEBVVector3f@2@XZ",
+          "name": "getPosition",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "base": "Fx::Vector3f",
+            "base_kind": "class",
+            "canonical": "const Fx::Vector3f &",
+            "const": true,
+            "pointee_canonical": "const Fx::Vector3f",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "const Fx::Vector3f &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 105,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?yaw@Node@Fx@@QEAAXAEBVAngle@2@W4TransformSpace@12@@Z",
+          "name": "yaw",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Angle",
+              "base_kind": "class",
+              "canonical": "const Fx::Angle &",
+              "const": true,
+              "name": "angle",
+              "pointee_canonical": "const Fx::Angle",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Angle &"
+            },
+            {
+              "base": "Fx::Node::TransformSpace",
+              "base_kind": "enum",
+              "canonical": "Fx::Node::TransformSpace",
+              "default": "TS_LOCAL",
+              "name": "relativeTo",
+              "pointee_canonical": "Fx::Node::TransformSpace",
+              "pointer": 0,
+              "type": "Fx::Node::TransformSpace"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 106,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?translate@Node@Fx@@QEAAXAEBVVector3f@2@W4TransformSpace@12@@Z",
+          "name": "translate",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "d",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            },
+            {
+              "base": "Fx::Node::TransformSpace",
+              "base_kind": "enum",
+              "canonical": "Fx::Node::TransformSpace",
+              "default": "TS_PARENT",
+              "name": "relativeTo",
+              "pointee_canonical": "Fx::Node::TransformSpace",
+              "pointer": 0,
+              "type": "Fx::Node::TransformSpace"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 107,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?look@Node@Fx@@QEAAXAEBVVector3f@2@0@Z",
+          "name": "look",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "target",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            },
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "default": "Vector3f::UNIT_Y",
+              "default_symbols": [
+                {
+                  "kind": "var_decl",
+                  "link": "exported",
+                  "mangled": "?UNIT_Y@Vector3f@Fx@@2V12@B",
+                  "name": "Fx::Vector3f::UNIT_Y"
+                }
+              ],
+              "name": "up",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 108,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?orient@Node@Fx@@QEAAXAEBVVector3f@2@0@Z",
+          "name": "orient",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "target",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            },
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "default": "Vector3f::ZERO",
+              "default_symbols": [
+                {
+                  "kind": "var_decl",
+                  "link": "missing",
+                  "mangled": "?ZERO@Vector3f@Fx@@2V12@B",
+                  "name": "Fx::Vector3f::ZERO"
+                }
+              ],
+              "name": "up",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 109,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getParent@Node@Fx@@QEBAPEAV12@XZ",
+          "name": "getParent",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "base": "Fx::Node",
+            "base_kind": "class",
+            "canonical": "Fx::Node *",
+            "pointee_canonical": "Fx::Node",
+            "pointer": 1,
+            "type": "Fx::Node *"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 110,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getChild@Node@Fx@@QEBAPEAV12@I@Z",
+          "name": "getChild",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "unsigned int",
+              "name": "index",
+              "pointee_canonical": "unsigned int",
+              "pointer": 0,
+              "type": "unsigned int"
+            }
+          ],
+          "return": {
+            "base": "Fx::Node",
+            "base_kind": "class",
+            "canonical": "Fx::Node *",
+            "pointee_canonical": "Fx::Node",
+            "pointer": 1,
+            "type": "Fx::Node *"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 111,
+          "link": {
+            "evidence": {
+              "near_miss_count": 1,
+              "near_misses": [
+                {
+                  "access": "public",
+                  "export": "?getChild@Node@Fx@@QEBAPEAV12@I@Z"
+                }
+              ],
+              "source": "def"
+            },
+            "status": "missing"
+          },
+          "mangled": "?getChild@Node@Fx@@QEBAPEAV12@PEBD@Z",
+          "name": "getChild",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "const char *",
+              "const": true,
+              "name": "name",
+              "pointee_canonical": "const char",
+              "pointer": 1,
+              "type": "const char *"
+            }
+          ],
+          "return": {
+            "base": "Fx::Node",
+            "base_kind": "class",
+            "canonical": "Fx::Node *",
+            "pointee_canonical": "Fx::Node",
+            "pointer": 1,
+            "type": "Fx::Node *"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 112,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setListener@Node@Fx@@QEAAXPEAVListener@2@@Z",
+          "name": "setListener",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Listener",
+              "base_kind": "class",
+              "canonical": "Fx::Listener *",
+              "name": "listener",
+              "pointee_canonical": "Fx::Listener",
+              "pointer": 1,
+              "type": "Fx::Listener *"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 113,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getDeferred@Node@Fx@@QEBAPEAVDeferred@2@XZ",
+          "name": "getDeferred",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "base": "Fx::Deferred",
+            "base_kind": "class",
+            "canonical": "Fx::Deferred *",
+            "pointee_canonical": "Fx::Deferred",
+            "pointer": 1,
+            "type": "Fx::Deferred *"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 114,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?pick@Node@Fx@@QEAAHH@Z",
+          "name": "pick",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "a",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 115,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?pick@Node@Fx@@QEAAHM@Z",
+          "name": "pick",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "float",
+              "name": "a",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            }
+          ],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 116,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?intersects@Node@Fx@@QEBA_NAEBVVector3f@2@PEAM@Z",
+          "name": "intersects",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "point",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            },
+            {
+              "canonical": "float *",
+              "name": "distance",
+              "pointee_canonical": "float",
+              "pointer": 1,
+              "type": "Fx::Real *"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 117,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getName@Node@Fx@@QEBAPEBDXZ",
+          "name": "getName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 118,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setName@Node@Fx@@QEAAXPEBD@Z",
+          "name": "setName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "const char *",
+              "const": true,
+              "name": "name",
+              "pointee_canonical": "const char",
+              "pointer": 1,
+              "type": "const char *"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 119,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setParent@Node@Fx@@QEAAXPEAV12@@Z",
+          "name": "setParent",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "base": "Fx::Node",
+              "base_kind": "class",
+              "canonical": "Fx::Node *",
+              "default": "0",
+              "name": "parent",
+              "pointee_canonical": "Fx::Node",
+              "pointer": 1,
+              "type": "Fx::Node *"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 120,
+          "link": {
+            "evidence": {
+              "source": "template"
+            },
+            "status": "unknown"
+          },
+          "name": "as",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "type-parameter-0-0 *",
+            "pointee_canonical": "type-parameter-0-0",
+            "pointer": 1,
+            "type": "T *"
+          },
+          "template": true
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 121,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?trace@Node@Fx@@QEAAXPEBDZZ",
+          "name": "trace",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "const char *",
+              "const": true,
+              "name": "format",
+              "pointee_canonical": "const char",
+              "pointer": 1,
+              "type": "const char *"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "variadic": true
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "deprecated": true,
+          "header": "Fx.h",
+          "line": 122,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?legacy@Node@Fx@@QEAAXXZ",
+          "name": "legacy",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 123,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "macro": "FX_DECLARE_IMPL",
+          "mangled": "?hiddenImpl@Node@Fx@@QEAAXXZ",
+          "name": "hiddenImpl",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 124,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?_notifyMoved@Node@Fx@@QEAAXXZ",
+          "name": "_notifyMoved",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 125,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?find@Node@Fx@@SAPEAV12@PEBD@Z",
+          "name": "find",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [
+            {
+              "canonical": "const char *",
+              "const": true,
+              "name": "name",
+              "pointee_canonical": "const char",
+              "pointer": 1,
+              "type": "const char *"
+            }
+          ],
+          "return": {
+            "base": "Fx::Node",
+            "base_kind": "class",
+            "canonical": "Fx::Node *",
+            "pointee_canonical": "Fx::Node",
+            "pointer": 1,
+            "type": "Fx::Node *"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 126,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?count@Node@Fx@@SAIXZ",
+          "name": "count",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "unsigned int",
+            "pointee_canonical": "unsigned int",
+            "pointer": 0,
+            "type": "unsigned int"
+          },
+          "static": true
+        },
+        {
+          "access": "protected",
+          "declared_in": "Fx::Node",
+          "header": "Fx.h",
+          "line": 132,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?internalUpdate@Node@Fx@@IEAAXXZ",
+          "name": "internalUpdate",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Node",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        }
+      ],
+      "name": "Node",
+      "namespace": "Fx",
+      "qualified": "Fx::Node",
+      "typedefs": {}
+    },
+    "Fx::Positioned": {
+      "bases": [],
+      "enums": [],
+      "fields": [],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 85,
+      "methods": [
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Positioned",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 88,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?baseScale@Positioned@Fx@@QEBAMXZ",
+          "name": "baseScale",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Positioned",
+          "params": [],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "Fx::Real"
+          }
+        }
+      ],
+      "name": "Positioned",
+      "namespace": "Fx",
+      "qualified": "Fx::Positioned",
+      "typedefs": {}
+    },
+    "Fx::SceneNode": {
+      "bases": [
+        {
+          "access": "public",
+          "name": "Fx::Node",
+          "type": "Node"
+        }
+      ],
+      "enums": [],
+      "fields": [],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 135,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Fx::SceneNode",
+          "header": "Fx.h",
+          "line": 138,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0SceneNode@Fx@@QEAA@XZ",
+          "name": "SceneNode",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::SceneNode",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::SceneNode",
+          "header": "Fx.h",
+          "line": 139,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?attach@SceneNode@Fx@@QEAAXPEAVThing@2@@Z",
+          "name": "attach",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::SceneNode",
+          "params": [
+            {
+              "base": "Fx::Thing",
+              "base_kind": "class",
+              "canonical": "Fx::Thing *",
+              "name": "thing",
+              "pointee_canonical": "Fx::Thing",
+              "pointer": 1,
+              "type": "Fx::Thing *"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::SceneNode",
+          "header": "Fx.h",
+          "line": 140,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?detach@SceneNode@Fx@@QEAAXPEAVThing@2@@Z",
+          "name": "detach",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::SceneNode",
+          "params": [
+            {
+              "base": "Fx::Thing",
+              "base_kind": "class",
+              "canonical": "Fx::Thing *",
+              "name": "thing",
+              "pointee_canonical": "Fx::Thing",
+              "pointer": 1,
+              "type": "Fx::Thing *"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::SceneNode",
+          "header": "Fx.h",
+          "line": 141,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?numAttached@SceneNode@Fx@@QEBAIXZ",
+          "name": "numAttached",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::SceneNode",
+          "params": [],
+          "return": {
+            "canonical": "unsigned int",
+            "pointee_canonical": "unsigned int",
+            "pointer": 0,
+            "type": "unsigned int"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::SceneNode",
+          "header": "Fx.h",
+          "line": 142,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?createChild@SceneNode@Fx@@QEAAPEAV12@W4TransformSpace@Node@2@AEBVVector3f@2@@Z",
+          "name": "createChild",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::SceneNode",
+          "params": [
+            {
+              "base": "Fx::Node::TransformSpace",
+              "base_kind": "enum",
+              "canonical": "Fx::Node::TransformSpace",
+              "default": "TS_LOCAL",
+              "name": "space",
+              "pointee_canonical": "Fx::Node::TransformSpace",
+              "pointer": 0,
+              "type": "Fx::Node::TransformSpace"
+            },
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "default": "Vector3f::ZERO",
+              "default_symbols": [
+                {
+                  "kind": "var_decl",
+                  "link": "missing",
+                  "mangled": "?ZERO@Vector3f@Fx@@2V12@B",
+                  "name": "Fx::Vector3f::ZERO"
+                }
+              ],
+              "name": "translate",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "base": "Fx::SceneNode",
+            "base_kind": "class",
+            "canonical": "Fx::SceneNode *",
+            "pointee_canonical": "Fx::SceneNode",
+            "pointer": 1,
+            "type": "Fx::SceneNode *"
+          }
+        }
+      ],
+      "name": "SceneNode",
+      "namespace": "Fx",
+      "qualified": "Fx::SceneNode",
+      "typedefs": {}
+    },
+    "Fx::Thing": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "private",
+          "canonical": "unsigned int",
+          "line": 71,
+          "name": "mId",
+          "pointer": 0,
+          "type": "Fx::uint32"
+        }
+      ],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 69,
+      "methods": [
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Thing",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 73,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getId@Thing@Fx@@QEBAIXZ",
+          "name": "getId",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Thing",
+          "params": [],
+          "return": {
+            "canonical": "unsigned int",
+            "pointee_canonical": "unsigned int",
+            "pointer": 0,
+            "type": "Fx::uint32"
+          }
+        }
+      ],
+      "name": "Thing",
+      "namespace": "Fx",
+      "qualified": "Fx::Thing",
+      "typedefs": {}
+    },
+    "Fx::Turn": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "private",
+          "canonical": "float",
+          "line": 55,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "Fx::Real"
+        }
+      ],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 53,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "Fx::Turn",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 57,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Turn@Fx@@QEAA@M@Z",
+          "name": "Turn",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Turn",
+          "params": [
+            {
+              "canonical": "float",
+              "default": "0",
+              "name": "d",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "Fx::Real"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Turn",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 58,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?value@Turn@Fx@@QEBAMXZ",
+          "name": "value",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Turn",
+          "params": [],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "Fx::Real"
+          }
+        }
+      ],
+      "name": "Turn",
+      "namespace": "Fx",
+      "qualified": "Fx::Turn",
+      "typedefs": {}
+    },
+    "Fx::Vector3f": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 19,
+          "name": "x",
+          "pointer": 0,
+          "type": "Fx::Real"
+        },
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 19,
+          "name": "y",
+          "pointer": 0,
+          "type": "Fx::Real"
+        },
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 19,
+          "name": "z",
+          "pointer": 0,
+          "type": "Fx::Real"
+        },
+        {
+          "access": "public",
+          "base": "Fx::Vector3f",
+          "base_kind": "class",
+          "canonical": "const Fx::Vector3f",
+          "const": true,
+          "line": 32,
+          "link": {
+            "evidence": {
+              "near_miss_count": 0,
+              "source": "def"
+            },
+            "status": "missing"
+          },
+          "mangled": "?ZERO@Vector3f@Fx@@2V12@B",
+          "name": "ZERO",
+          "pointer": 0,
+          "static": true,
+          "type": "const Fx::Vector3f"
+        },
+        {
+          "access": "public",
+          "base": "Fx::Vector3f",
+          "base_kind": "class",
+          "canonical": "const Fx::Vector3f",
+          "const": true,
+          "line": 33,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?UNIT_Y@Vector3f@Fx@@2V12@B",
+          "name": "UNIT_Y",
+          "pointer": 0,
+          "static": true,
+          "type": "const Fx::Vector3f"
+        }
+      ],
+      "header": "Fx.h",
+      "kind": "class",
+      "line": 16,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 20,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Vector3f@Fx@@QEAA@XZ",
+          "name": "Vector3f",
+          "overload_count": 3,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 21,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Vector3f@Fx@@QEAA@MMM@Z",
+          "name": "Vector3f",
+          "overload_count": 3,
+          "overload_index": 1,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "canonical": "const float",
+              "const": true,
+              "name": "fX",
+              "pointee_canonical": "const float",
+              "pointer": 0,
+              "type": "const Fx::Real"
+            },
+            {
+              "canonical": "const float",
+              "const": true,
+              "name": "fY",
+              "pointee_canonical": "const float",
+              "pointer": 0,
+              "type": "const Fx::Real"
+            },
+            {
+              "canonical": "const float",
+              "const": true,
+              "name": "fZ",
+              "pointee_canonical": "const float",
+              "pointer": 0,
+              "type": "const Fx::Real"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Fx::Vector3f",
+          "explicit": true,
+          "header": "Fx.h",
+          "line": 22,
+          "link": {
+            "evidence": {
+              "near_miss_count": 0,
+              "source": "def"
+            },
+            "status": "missing"
+          },
+          "mangled": "??0Vector3f@Fx@@QEAA@QEBM@Z",
+          "name": "Vector3f",
+          "overload_count": 3,
+          "overload_index": 2,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "canonical": "const float *const",
+              "const": true,
+              "name": "r",
+              "pointee_canonical": "const float",
+              "pointer": 1,
+              "type": "const Fx::Real *const"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 23,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?length@Vector3f@Fx@@QEBAMXZ",
+          "name": "length",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "Fx::Real"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 24,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??AVector3f@Fx@@QEBAMI@Z",
+          "name": "operator[]",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "canonical": "const unsigned int",
+              "const": true,
+              "name": "i",
+              "pointee_canonical": "const unsigned int",
+              "pointer": 0,
+              "type": "const unsigned int"
+            }
+          ],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "Fx::Real"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 25,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??HVector3f@Fx@@QEBA?AV01@AEBV01@@Z",
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "rhs",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "base": "Fx::Vector3f",
+            "base_kind": "class",
+            "canonical": "Fx::Vector3f",
+            "pointee_canonical": "Fx::Vector3f",
+            "pointer": 0,
+            "type": "Fx::Vector3f"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 26,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??DVector3f@Fx@@QEBA?AV01@M@Z",
+          "name": "operator*",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "canonical": "const float",
+              "const": true,
+              "name": "s",
+              "pointee_canonical": "const float",
+              "pointer": 0,
+              "type": "const Fx::Real"
+            }
+          ],
+          "return": {
+            "base": "Fx::Vector3f",
+            "base_kind": "class",
+            "canonical": "Fx::Vector3f",
+            "pointee_canonical": "Fx::Vector3f",
+            "pointer": 0,
+            "type": "Fx::Vector3f"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 27,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??GVector3f@Fx@@QEBA?AV01@XZ",
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [],
+          "return": {
+            "base": "Fx::Vector3f",
+            "base_kind": "class",
+            "canonical": "Fx::Vector3f",
+            "pointee_canonical": "Fx::Vector3f",
+            "pointer": 0,
+            "type": "Fx::Vector3f"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 28,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??8Vector3f@Fx@@QEBA_NAEBV01@@Z",
+          "name": "operator==",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "rhs",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 29,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??9Vector3f@Fx@@QEBA_NAEBV01@@Z",
+          "name": "operator!=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "const Fx::Vector3f &",
+              "const": true,
+              "name": "rhs",
+              "pointee_canonical": "const Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "inline": true,
+          "line": 30,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?normalise@Vector3f@Fx@@QEAAMXZ",
+          "name": "normalise",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "Fx::Real"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Fx::Vector3f",
+          "header": "Fx.h",
+          "line": 31,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?swap@Vector3f@Fx@@QEAAXAEAV12@@Z",
+          "name": "swap",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Fx::Vector3f",
+          "params": [
+            {
+              "base": "Fx::Vector3f",
+              "base_kind": "class",
+              "canonical": "Fx::Vector3f &",
+              "name": "other",
+              "pointee_canonical": "Fx::Vector3f",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "Fx::Vector3f &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        }
+      ],
+      "name": "Vector3f",
+      "namespace": "Fx",
+      "qualified": "Fx::Vector3f",
+      "typedefs": {}
+    }
+  },
+  "diagnostics": {
+    "errors": 0,
+    "fatals": 0,
+    "warnings": 0
+  },
+  "enums": {
+    "Fx::Node::TransformSpace": {
+      "header": "Fx.h",
+      "in_library": true,
+      "line": 94,
+      "name": "TransformSpace",
+      "owner": "Fx::Node",
+      "qualified": "Fx::Node::TransformSpace",
+      "values": [
+        {
+          "name": "TS_LOCAL",
+          "value": 0
+        },
+        {
+          "name": "TS_PARENT",
+          "value": 1
+        },
+        {
+          "name": "TS_WORLD",
+          "value": 2
+        }
+      ]
+    },
+    "Fx::RenderQueueGroup": {
+      "header": "Fx.h",
+      "in_library": true,
+      "line": 151,
+      "name": "RenderQueueGroup",
+      "qualified": "Fx::RenderQueueGroup",
+      "values": [
+        {
+          "name": "RENDER_QUEUE_BACKGROUND",
+          "value": 0
+        },
+        {
+          "name": "RENDER_QUEUE_MAIN",
+          "value": 50
+        },
+        {
+          "name": "RENDER_QUEUE_OVERLAY",
+          "value": 100
+        }
+      ]
+    }
+  },
+  "free_functions": [
+    {
+      "access": "public",
+      "free": true,
+      "header": "Fx.h",
+      "inline": true,
+      "line": 34,
+      "link": {
+        "evidence": {
+          "source": "definition"
+        },
+        "status": "inline"
+      },
+      "mangled": "??DFx@@YA?AVVector3f@0@MAEBV10@@Z",
+      "name": "operator*",
+      "operator": true,
+      "overload_count": 1,
+      "overload_index": 0,
+      "params": [
+        {
+          "canonical": "const float",
+          "const": true,
+          "name": "s",
+          "pointee_canonical": "const float",
+          "pointer": 0,
+          "type": "const Fx::Real"
+        },
+        {
+          "base": "Fx::Vector3f",
+          "base_kind": "class",
+          "canonical": "const Fx::Vector3f &",
+          "const": true,
+          "name": "v",
+          "pointee_canonical": "const Fx::Vector3f",
+          "pointer": 0,
+          "reference": "lvalue",
+          "type": "const Fx::Vector3f &"
+        }
+      ],
+      "return": {
+        "base": "Fx::Vector3f",
+        "base_kind": "class",
+        "canonical": "Fx::Vector3f",
+        "pointee_canonical": "Fx::Vector3f",
+        "pointer": 0,
+        "type": "Fx::Vector3f"
+      },
+      "static": true
+    },
+    {
+      "access": "public",
+      "free": true,
+      "header": "Fx.h",
+      "inline": true,
+      "line": 61,
+      "link": {
+        "evidence": {
+          "source": "definition"
+        },
+        "status": "inline"
+      },
+      "mangled": "??DFx@@YA?AVAngle@0@MAEBV10@@Z",
+      "name": "operator*",
+      "operator": true,
+      "overload_count": 1,
+      "overload_index": 0,
+      "params": [
+        {
+          "canonical": "float",
+          "name": "f",
+          "pointee_canonical": "float",
+          "pointer": 0,
+          "type": "Fx::Real"
+        },
+        {
+          "base": "Fx::Angle",
+          "base_kind": "class",
+          "canonical": "const Fx::Angle &",
+          "const": true,
+          "name": "a",
+          "pointee_canonical": "const Fx::Angle",
+          "pointer": 0,
+          "reference": "lvalue",
+          "type": "const Fx::Angle &"
+        }
+      ],
+      "return": {
+        "base": "Fx::Angle",
+        "base_kind": "class",
+        "canonical": "Fx::Angle",
+        "pointee_canonical": "Fx::Angle",
+        "pointer": 0,
+        "type": "Fx::Angle"
+      },
+      "static": true
+    }
+  ],
+  "inputs": [
+    "extern/KenshiLib/Include/fx/Fx.h",
+    "extern/KenshiLib/Libraries/fx/Fx_x64.def",
+    "src/Bindings/OgreLike/binding.toml"
+  ],
+  "inputs_sha256": "1f7d218f2e1040d1e7a4543b023afa0b05f1a3d321ba0fab7bf88a2839b531f2",
+  "library": "OgreLike",
+  "parser": {
+    "args": [
+      "-x",
+      "c++",
+      "--target=x86_64-pc-windows-msvc",
+      "-fms-compatibility",
+      "-fms-extensions",
+      "-fms-compatibility-version=16.00",
+      "-std=c++03",
+      "-fdelayed-template-parsing",
+      "-ferror-limit=0",
+      "-DNDEBUG",
+      "-D_WINDOWS",
+      "-D_USRDLL",
+      "-D_CRT_SECURE_NO_WARNINGS",
+      "-D_MT",
+      "-D_DLL",
+      "-DUNICODE",
+      "-D_UNICODE",
+      "-DBOOST_USE_WINDOWS_H",
+      "-DWIN32_LEAN_AND_MEAN",
+      "-DNOMINMAX",
+      "-DBOOST_TT_DISABLE_INTRINSICS",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-isystem",
+      "-isystem"
+    ],
+    "libclang": "18.1.1",
+    "umbrella": "#include <fx/Fx.h>\n"
+  },
+  "schema_version": 1,
+  "typedefs": {
+    "Fx::Real": {
+      "canonical": "float",
+      "type": "float"
+    },
+    "Fx::uint32": {
+      "canonical": "unsigned int",
+      "type": "unsigned int"
+    }
+  },
+  "types": {
+    "Fx::Angle": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 37
+    },
+    "Fx::Deferred": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 145
+    },
+    "Fx::Listener": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 78
+    },
+    "Fx::Node": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 91
+    },
+    "Fx::Node::TransformSpace": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 94
+    },
+    "Fx::SceneNode": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 135
+    },
+    "Fx::Thing": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 69
+    },
+    "Fx::Turn": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 53
+    },
+    "Fx::Vector3f": {
+      "header": "Fx.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 16
+    }
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "classes": {
+    "Mg::Button": {
+      "bases": [
+        {
+          "access": "public",
+          "name": "Mg::Widget",
+          "type": "Widget"
+        }
+      ],
+      "enums": [],
+      "fields": [],
+      "header": "Mg.h",
+      "kind": "class",
+      "line": 62,
+      "methods": [
+        {
+          "access": "public",
+          "declared_in": "Mg::Button",
+          "header": "Mg.h",
+          "inline": true,
+          "line": 64,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "macro": "MG_RTTI_DERIVED",
+          "mangled": "?getClassTypeName@Button@Mg@@SAPEBDXZ",
+          "name": "getClassTypeName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Button",
+          "params": [],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Button",
+          "header": "Mg.h",
+          "inline": true,
+          "line": 64,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "macro": "MG_RTTI_DERIVED",
+          "mangled": "?getTypeName@Button@Mg@@UEBAPEBDXZ",
+          "name": "getTypeName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Button",
+          "params": [],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          },
+          "virtual": true
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Mg::Button",
+          "header": "Mg.h",
+          "line": 66,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0Button@Mg@@QEAA@XZ",
+          "name": "Button",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Button",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Mg::Button",
+          "header": "Mg.h",
+          "line": 67,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setStateSelected@Button@Mg@@QEAAX_N@Z",
+          "name": "setStateSelected",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Button",
+          "params": [
+            {
+              "canonical": "bool",
+              "name": "value",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Button",
+          "header": "Mg.h",
+          "line": 68,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getStateSelected@Button@Mg@@QEBA_NXZ",
+          "name": "getStateSelected",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Button",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        }
+      ],
+      "name": "Button",
+      "namespace": "Mg",
+      "qualified": "Mg::Button",
+      "typedefs": {}
+    },
+    "Mg::Widget": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "base": "Mg::delegates::CDelegate1",
+          "base_kind": "class",
+          "canonical": "Mg::delegates::CDelegate1<Mg::Widget *>",
+          "line": 59,
+          "name": "eventMouseButtonClick",
+          "pointer": 0,
+          "template_args": [
+            "Mg::Widget *"
+          ],
+          "type": "delegates::CDelegate1<Mg::Widget *>"
+        }
+      ],
+      "header": "Mg.h",
+      "kind": "class",
+      "line": 45,
+      "methods": [
+        {
+          "access": "public",
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "inline": true,
+          "line": 47,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "macro": "MG_RTTI_DERIVED",
+          "mangled": "?getClassTypeName@Widget@Mg@@SAPEBDXZ",
+          "name": "getClassTypeName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "inline": true,
+          "line": 47,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "macro": "MG_RTTI_DERIVED",
+          "mangled": "?getTypeName@Widget@Mg@@UEBAPEBDXZ",
+          "name": "getTypeName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          },
+          "virtual": true
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 49,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0Widget@Mg@@QEAA@XZ",
+          "name": "Widget",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Mg::Widget",
+          "dtor": true,
+          "header": "Mg.h",
+          "line": 50,
+          "link": {
+            "evidence": {
+              "near_miss_count": 0,
+              "source": "def"
+            },
+            "status": "missing"
+          },
+          "mangled": "??_DWidget@Mg@@QEAAXXZ",
+          "name": "~Widget",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "virtual": true
+        },
+        {
+          "access": "public",
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 51,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setVisible@Widget@Mg@@QEAAX_N@Z",
+          "name": "setVisible",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [
+            {
+              "canonical": "bool",
+              "name": "value",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 52,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getVisible@Widget@Mg@@QEBA_NXZ",
+          "name": "getVisible",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 53,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setPosition@Widget@Mg@@QEAAXAEBU?$TPoint@H@types@2@@Z",
+          "name": "setPosition",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [
+            {
+              "base": "Mg::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const Mg::types::TPoint<int> &",
+              "const": true,
+              "name": "point",
+              "pointee_canonical": "const Mg::types::TPoint<int>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "int"
+              ],
+              "type": "const Mg::IntPoint &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 54,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setPosition@Widget@Mg@@QEAAXHH@Z",
+          "name": "setPosition",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Mg::Widget",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "left",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            },
+            {
+              "canonical": "int",
+              "name": "top",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 55,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getPosition@Widget@Mg@@QEBA?AU?$TPoint@H@types@2@XZ",
+          "name": "getPosition",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "base": "Mg::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "Mg::types::TPoint<int>",
+            "pointee_canonical": "Mg::types::TPoint<int>",
+            "pointer": 0,
+            "template_args": [
+              "int"
+            ],
+            "type": "Mg::IntPoint"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 56,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?setCaption@Widget@Mg@@QEAAXAEBVUString@2@@Z",
+          "name": "setCaption",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [
+            {
+              "base": "Mg::UString",
+              "base_kind": "class",
+              "canonical": "const Mg::UString &",
+              "const": true,
+              "name": "caption",
+              "pointee_canonical": "const Mg::UString",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Mg::UString &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 57,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getCaption@Widget@Mg@@QEBAAEBVUString@2@XZ",
+          "name": "getCaption",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "base": "Mg::UString",
+            "base_kind": "class",
+            "canonical": "const Mg::UString &",
+            "const": true,
+            "pointee_canonical": "const Mg::UString",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "const Mg::UString &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "Mg::Widget",
+          "header": "Mg.h",
+          "line": 58,
+          "link": {
+            "evidence": {
+              "source": "def"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getParent@Widget@Mg@@QEBAPEAV12@XZ",
+          "name": "getParent",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Mg::Widget",
+          "params": [],
+          "return": {
+            "base": "Mg::Widget",
+            "base_kind": "class",
+            "canonical": "Mg::Widget *",
+            "pointee_canonical": "Mg::Widget",
+            "pointer": 1,
+            "type": "Mg::Widget *"
+          }
+        }
+      ],
+      "name": "Widget",
+      "namespace": "Mg",
+      "qualified": "Mg::Widget",
+      "typedefs": {}
+    }
+  },
+  "diagnostics": {
+    "errors": 0,
+    "fatals": 0,
+    "warnings": 0
+  },
+  "enums": {},
+  "free_functions": [],
+  "inputs": [
+    "extern/KenshiLib/Include/mg/Mg.h",
+    "extern/KenshiLib/Libraries/mg/Mg_x64.def",
+    "src/Bindings/MyGUILike/binding.toml"
+  ],
+  "inputs_sha256": "ddcb88be5ad7d462db9ca883f4b18496ee1582a6b332b4ac70729b023b066177",
+  "library": "MyGUILike",
+  "parser": {
+    "args": [
+      "-x",
+      "c++",
+      "--target=x86_64-pc-windows-msvc",
+      "-fms-compatibility",
+      "-fms-extensions",
+      "-fms-compatibility-version=16.00",
+      "-std=c++03",
+      "-fdelayed-template-parsing",
+      "-ferror-limit=0",
+      "-DNDEBUG",
+      "-D_WINDOWS",
+      "-D_USRDLL",
+      "-D_CRT_SECURE_NO_WARNINGS",
+      "-D_MT",
+      "-D_DLL",
+      "-DUNICODE",
+      "-D_UNICODE",
+      "-DBOOST_USE_WINDOWS_H",
+      "-DWIN32_LEAN_AND_MEAN",
+      "-DNOMINMAX",
+      "-DBOOST_TT_DISABLE_INTRINSICS",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-isystem",
+      "-isystem"
+    ],
+    "libclang": "18.1.1",
+    "umbrella": "#include <Mg.h>\n"
+  },
+  "schema_version": 1,
+  "typedefs": {
+    "Mg::IntPoint": {
+      "base": "Mg::types::TPoint",
+      "canonical": "Mg::types::TPoint<int>",
+      "type": "types::TPoint<int>"
+    }
+  },
+  "types": {
+    "Mg::UString": {
+      "header": "Mg.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 37
+    },
+    "Mg::Widget": {
+      "header": "Mg.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 45
+    },
+    "Mg::delegates::CDelegate1": {
+      "header": "Mg.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 30
+    },
+    "Mg::types::TPoint": {
+      "header": "Mg.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "struct",
+      "line": 17
+    }
+  }
+}

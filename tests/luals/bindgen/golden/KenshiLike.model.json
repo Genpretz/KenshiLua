@@ -1,0 +1,879 @@
+{
+  "classes": {
+    "Base": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "int",
+          "line": 39,
+          "name": "baseField",
+          "offset": "0x8",
+          "pointer": 0,
+          "type": "int"
+        }
+      ],
+      "header": "Farm.h",
+      "kind": "class",
+      "line": 33,
+      "methods": [
+        {
+          "access": "public",
+          "declared_in": "Base",
+          "dtor": true,
+          "header": "Farm.h",
+          "line": 36,
+          "link": {
+            "evidence": {
+              "lib_checked": true,
+              "rva": "0x1000",
+              "source": "rva_comment"
+            },
+            "status": "rva"
+          },
+          "mangled": "??_DBase@@QEAAXXZ",
+          "name": "~Base",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Base",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0x1000",
+          "virtual": true,
+          "vtable_offset": "0x0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Base",
+          "header": "Farm.h",
+          "line": 37,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?update@Base@@UEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?update@Base@@UEAAXXZ",
+          "name": "update",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Base",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0x1020",
+          "virtual": true,
+          "vtable_offset": "0x0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Base",
+          "header": "Farm.h",
+          "line": 38,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?baseThing@Base@@QEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?baseThing@Base@@QEAAXXZ",
+          "name": "baseThing",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Base",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0x1010"
+        }
+      ],
+      "name": "Base",
+      "qualified": "Base",
+      "typedefs": {}
+    },
+    "Farm": {
+      "base_offsets": {
+        "Base": {
+          "length": "0x10",
+          "offset": "0x0"
+        }
+      },
+      "bases": [
+        {
+          "access": "public",
+          "name": "Base",
+          "type": "Base"
+        }
+      ],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "base": "Ogre::FastArray",
+          "base_kind": "class",
+          "canonical": "Ogre::FastArray<Character *>",
+          "line": 57,
+          "name": "workers",
+          "offset": "0x10",
+          "pointer": 0,
+          "template_args": [
+            "Character *"
+          ],
+          "type": "Ogre::FastArray<Character *>"
+        },
+        {
+          "access": "public",
+          "base": "Ogre::FastArray",
+          "base_kind": "class",
+          "canonical": "Ogre::FastArray<float>",
+          "line": 58,
+          "name": "weights",
+          "offset": "0x28",
+          "pointer": 0,
+          "template_args": [
+            "float"
+          ],
+          "type": "Ogre::FastArray<float>"
+        },
+        {
+          "access": "public",
+          "base": "Ogre::Vector3",
+          "base_kind": "class",
+          "canonical": "Ogre::Vector3",
+          "line": 59,
+          "name": "position",
+          "offset": "0x40",
+          "pointer": 0,
+          "type": "Ogre::Vector3"
+        },
+        {
+          "access": "public",
+          "base": "StaticBoxEntity",
+          "base_kind": "class",
+          "canonical": "StaticBoxEntity *",
+          "line": 60,
+          "name": "clickHull",
+          "offset": "0x50",
+          "pointer": 1,
+          "type": "StaticBoxEntity *"
+        },
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 61,
+          "name": "rate",
+          "offset": "0x58",
+          "pointer": 0,
+          "type": "float"
+        },
+        {
+          "access": "public",
+          "canonical": "bool",
+          "line": 62,
+          "name": "isHydroponic",
+          "offset": "0x5C",
+          "pointer": 0,
+          "type": "bool"
+        },
+        {
+          "access": "public",
+          "canonical": "int",
+          "line": 63,
+          "link": {
+            "evidence": {
+              "lib_checked": true,
+              "rva": "0x1C0A810",
+              "source": "rva_comment"
+            },
+            "status": "rva"
+          },
+          "mangled": "?farmCount@Farm@@2HA",
+          "name": "farmCount",
+          "pointer": 0,
+          "rva": "0x1C0A810",
+          "static": true,
+          "type": "int"
+        }
+      ],
+      "header": "Farm.h",
+      "kind": "class",
+      "line": 42,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 46,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "??0Farm@@QEAA@PEAVGameData@@AEBVVector3@Ogre@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0Farm@@QEAA@PEAVGameData@@AEBVVector3@Ogre@@@Z",
+          "name": "Farm",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [
+            {
+              "base": "GameData",
+              "base_kind": "class",
+              "canonical": "GameData *",
+              "name": "data",
+              "pointee_canonical": "GameData",
+              "pointer": 1,
+              "type": "GameData *"
+            },
+            {
+              "base": "Ogre::Vector3",
+              "base_kind": "class",
+              "canonical": "const Ogre::Vector3 &",
+              "const": true,
+              "name": "position",
+              "pointee_canonical": "const Ogre::Vector3",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Ogre::Vector3 &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0xE83E0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 47,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?_CONSTRUCTOR@Farm@@QEAAPEAV1@PEAVGameData@@AEBVVector3@Ogre@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?_CONSTRUCTOR@Farm@@QEAAPEAV1@PEAVGameData@@AEBVVector3@Ogre@@@Z",
+          "name": "_CONSTRUCTOR",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [
+            {
+              "base": "GameData",
+              "base_kind": "class",
+              "canonical": "GameData *",
+              "name": "data",
+              "pointee_canonical": "GameData",
+              "pointer": 1,
+              "type": "GameData *"
+            },
+            {
+              "base": "Ogre::Vector3",
+              "base_kind": "class",
+              "canonical": "const Ogre::Vector3 &",
+              "const": true,
+              "name": "position",
+              "pointee_canonical": "const Ogre::Vector3",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const Ogre::Vector3 &"
+            }
+          ],
+          "return": {
+            "base": "Farm",
+            "base_kind": "class",
+            "canonical": "Farm *",
+            "pointee_canonical": "Farm",
+            "pointer": 1,
+            "type": "Farm *"
+          },
+          "rva": "0xE83E0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "dtor": true,
+          "header": "Farm.h",
+          "line": 48,
+          "link": {
+            "evidence": {
+              "lib_checked": true,
+              "rva": "0xE4410",
+              "source": "rva_comment"
+            },
+            "status": "rva"
+          },
+          "mangled": "??_DFarm@@QEAAXXZ",
+          "name": "~Farm",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0xE4410",
+          "virtual": true,
+          "vtable_offset": "0x0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 49,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?_DESTRUCTOR@Farm@@QEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?_DESTRUCTOR@Farm@@QEAAXXZ",
+          "name": "_DESTRUCTOR",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0xE4410",
+          "vtable_offset": "0x0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 50,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?update@Farm@@UEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?update@Farm@@UEAAXXZ",
+          "name": "update",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0xE5540",
+          "virtual": true,
+          "vtable_offset": "0x0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 51,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?_NV_update@Farm@@QEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?_NV_update@Farm@@QEAAXXZ",
+          "name": "_NV_update",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0xE5540",
+          "vtable_offset": "0x0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 52,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?operate@Farm@@QEAAXPEAVCharacter@@M@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?operate@Farm@@QEAAXPEAVCharacter@@M@Z",
+          "name": "operate",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [
+            {
+              "base": "Character",
+              "base_kind": "class",
+              "canonical": "Character *",
+              "name": "who",
+              "pointee_canonical": "Character",
+              "pointer": 1,
+              "type": "Character *"
+            },
+            {
+              "canonical": "float",
+              "name": "amount",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "float"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          },
+          "rva": "0xE59A0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 53,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?destroyAPlant@Farm@@QEAA_NXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?destroyAPlant@Farm@@QEAA_NXZ",
+          "name": "destroyAPlant",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          },
+          "rva": "0xE47C0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 54,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?getCropMult@Farm@@QEAAMW4CropType@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getCropMult@Farm@@QEAAMW4CropType@@@Z",
+          "name": "getCropMult",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [
+            {
+              "base": "CropType",
+              "base_kind": "enum",
+              "canonical": "CropType",
+              "name": "typ",
+              "pointee_canonical": "CropType",
+              "pointer": 0,
+              "type": "CropType"
+            }
+          ],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "float"
+          },
+          "rva": "0xF53A0"
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 55,
+          "link": {
+            "evidence": {
+              "source": "lib",
+              "symbol": "?getFertilityMultiplier@Farm@@SAMMPEAVGameData@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getFertilityMultiplier@Farm@@SAMMPEAVGameData@@@Z",
+          "name": "getFertilityMultiplier",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [
+            {
+              "canonical": "float",
+              "name": "resourceLevel",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "float"
+            },
+            {
+              "base": "GameData",
+              "base_kind": "class",
+              "canonical": "GameData *",
+              "name": "farmData",
+              "pointee_canonical": "GameData",
+              "pointer": 1,
+              "type": "GameData *"
+            }
+          ],
+          "return": {
+            "canonical": "float",
+            "pointee_canonical": "float",
+            "pointer": 0,
+            "type": "float"
+          },
+          "rva": "0xE42E0",
+          "static": true
+        },
+        {
+          "access": "public",
+          "declared_in": "Farm",
+          "header": "Farm.h",
+          "line": 56,
+          "link": {
+            "evidence": {
+              "lib_checked": true
+            },
+            "status": "missing"
+          },
+          "mangled": "?noAddress@Farm@@QEAAXXZ",
+          "name": "noAddress",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Farm",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        }
+      ],
+      "name": "Farm",
+      "qualified": "Farm",
+      "typedefs": {}
+    },
+    "Ogre::FastArray": {
+      "bases": [],
+      "enums": [],
+      "fields": [],
+      "header": "Farm.h",
+      "is_template": true,
+      "kind": "class",
+      "line": 16,
+      "methods": [
+        {
+          "access": "public",
+          "declared_in": "Ogre::FastArray",
+          "header": "Farm.h",
+          "line": 19,
+          "link": {
+            "evidence": {
+              "source": "template"
+            },
+            "status": "unknown"
+          },
+          "name": "clear",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "Ogre::FastArray",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        }
+      ],
+      "name": "FastArray",
+      "namespace": "Ogre",
+      "qualified": "Ogre::FastArray",
+      "template_params": [
+        "T"
+      ],
+      "typedefs": {}
+    },
+    "Ogre::Vector3": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 10,
+          "name": "x",
+          "pointer": 0,
+          "type": "float"
+        },
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 10,
+          "name": "y",
+          "pointer": 0,
+          "type": "float"
+        },
+        {
+          "access": "public",
+          "canonical": "float",
+          "line": 10,
+          "name": "z",
+          "pointer": 0,
+          "type": "float"
+        }
+      ],
+      "header": "Farm.h",
+      "kind": "class",
+      "line": 7,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Ogre::Vector3",
+          "header": "Farm.h",
+          "inline": true,
+          "line": 11,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Vector3@Ogre@@QEAA@XZ",
+          "name": "Vector3",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "Ogre::Vector3",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "Ogre::Vector3",
+          "header": "Farm.h",
+          "inline": true,
+          "line": 12,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Vector3@Ogre@@QEAA@MMM@Z",
+          "name": "Vector3",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "Ogre::Vector3",
+          "params": [
+            {
+              "canonical": "float",
+              "name": "fX",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "float"
+            },
+            {
+              "canonical": "float",
+              "name": "fY",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "float"
+            },
+            {
+              "canonical": "float",
+              "name": "fZ",
+              "pointee_canonical": "float",
+              "pointer": 0,
+              "type": "float"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        }
+      ],
+      "name": "Vector3",
+      "namespace": "Ogre",
+      "qualified": "Ogre::Vector3",
+      "typedefs": {}
+    }
+  },
+  "diagnostics": {
+    "by_category": {
+      "warning/library": 1
+    },
+    "errors": 0,
+    "fatals": 0,
+    "warnings": 1
+  },
+  "enums": {
+    "CropType": {
+      "header": "Farm.h",
+      "in_library": true,
+      "line": 27,
+      "name": "CropType",
+      "qualified": "CropType",
+      "values": [
+        {
+          "name": "CROP_NULL",
+          "value": 0
+        },
+        {
+          "name": "CROP_GREEN",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "free_functions": [],
+  "inputs": [
+    "extern/KenshiLib/Include/kl/Farm.h",
+    "extern/KenshiLib/Libraries/KenshiLike.lib",
+    "src/Bindings/KenshiLike/binding.toml"
+  ],
+  "inputs_sha256": "0fc2f325e4b86a750338422b6700842bbbed2ac53c01719757679c079ae0f317",
+  "library": "KenshiLike",
+  "parser": {
+    "args": [
+      "-x",
+      "c++",
+      "--target=x86_64-pc-windows-msvc",
+      "-fms-compatibility",
+      "-fms-extensions",
+      "-fms-compatibility-version=16.00",
+      "-std=c++03",
+      "-fdelayed-template-parsing",
+      "-ferror-limit=0",
+      "-DNDEBUG",
+      "-D_WINDOWS",
+      "-D_USRDLL",
+      "-D_CRT_SECURE_NO_WARNINGS",
+      "-D_MT",
+      "-D_DLL",
+      "-DUNICODE",
+      "-D_UNICODE",
+      "-DBOOST_USE_WINDOWS_H",
+      "-DWIN32_LEAN_AND_MEAN",
+      "-DNOMINMAX",
+      "-DBOOST_TT_DISABLE_INTRINSICS",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-I",
+      "-isystem",
+      "-isystem"
+    ],
+    "libclang": "18.1.1",
+    "umbrella": "#include <kl/Farm.h>\n"
+  },
+  "schema_version": 1,
+  "typedefs": {},
+  "types": {
+    "Character": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 24
+    },
+    "CropType": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 27
+    },
+    "Farm": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 42
+    },
+    "GameData": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 23
+    },
+    "Ogre::FastArray": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 16
+    },
+    "Ogre::Vector3": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 7
+    },
+    "StaticBoxEntity": {
+      "header": "Farm.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "class",
+      "line": 25
+    }
+  }
+}

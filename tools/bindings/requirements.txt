@@ -1,0 +1,3 @@
+# Only `generate.py parse` and the parser fixture tests import libclang; emit, check,
+# explain and the structure check stay dependency-free.
+libclang==18.1.1

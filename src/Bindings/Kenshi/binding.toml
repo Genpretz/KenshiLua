@@ -1,0 +1,103 @@
+# Kenshi (KenshiLib) binding library configuration, scaffold mode.
+# Scaffolds are written to tools/generated/ and moved into src/Bindings/Kenshi by hand;
+# existing binding files are never touched. Regenerate the model with:
+#   python tools/bindings/generate.py parse --library Kenshi
+
+[library]
+name = "Kenshi"
+lua_table = ""
+metatable_prefix = "KenshiLua."
+registration_root = "LuaBindings::registerClasses"
+namespace = ""
+description = "Kenshi engine classes exposed through KenshiLib"
+
+[headers]
+root = "extern/KenshiLib/Include/kenshi"
+include_style = "quote_prefixed"
+include_prefix = "kenshi/"
+# OgrePrerequisites.h must be seen before any Kenshi header reaches Ogre's allocator
+# headers; MSVC tolerates the circular include, clang does not.
+prelude = ["<ogre/OgrePrerequisites.h>"]
+exclude = ["Blackboard.h"]
+files = ["Building/FarmBuilding.h"]
+text_patches = []
+defines = []
+
+[link]
+lib = "extern/KenshiLib/Libraries/KenshiLib.lib"
+library_name = "KenshiLib"
+fallback = "rva_comment"
+
+[output]
+mode = "scaffold"
+scaffold_dir = "tools/generated"
+luals_descriptions = "luals/metadata/kenshilib_descriptions.json"
+docs_reference = "docs/BindingsReference.md"
+unbound_reference = "docs/UnboundReference.md"
+
+[rules]
+unknown_pointer = "lightuserdata"
+out_params = "skip"
+static_methods = "class_table"
+constructors = "value_types_only"
+layout_checks = "first_last"
+enum_nesting = "owner"
+macro_members = "skip"
+deprecated_members = "skip"
+deny_patterns = ["_*"]
+ignore_bases = ["Ogre::AllocatedObject", "Ogre::*AllocatedObject", "Ogre::*Alloc"]
+
+[types]
+scalar_aliases = ["Ogre::Real", "Ogre::uint8", "Ogre::uint16", "Ogre::uint32", "Ogre::uint64"]
+
+[types.strings."std::string"]
+push = "lua_pushlstring(L, {expr}.c_str(), {expr}.size());"
+read = "luaL_checkstring(L, {idx})"
+
+[types.tables."Ogre::Vector2"]
+lua = "Vector2"
+push = "pushVector2"
+read = "readVector2"
+check = "checkVector2"
+fields = ["x", "y"]
+
+[types.tables."Ogre::Vector3"]
+lua = "Vector3"
+push = "pushVector3"
+read = "readVector3"
+check = "checkVector3"
+fields = ["x", "y", "z"]
+
+[types.tables."Ogre::Vector4"]
+lua = "Vector4"
+push = "pushVector4"
+read = "readVector4"
+check = "checkVector4"
+fields = ["x", "y", "z", "w"]
+
+[types.tables."Ogre::Quaternion"]
+lua = "Quaternion"
+push = "pushQuaternion"
+read = "readQuaternion"
+check = "checkQuaternion"
+fields = ["w", "x", "y", "z"]
+
+[types.tables."Ogre::ColourValue"]
+lua = "ColourValue"
+push = "pushColourValue"
+read = "readColourValue"
+check = "checkColourValue"
+fields = ["r", "g", "b", "a"]
+
+[types.special.hand]
+push = "return HandBinding::push(L, {expr});"
+binding = "HandBinding"
+header = "Bindings/Kenshi/Util/HandBinding.h"
+
+[validate]
+required_classes = []
+required_globals = []
+
+[luals]
+descriptions = "luals/metadata/kenshilib_descriptions.json"
+coverage_require_complete = true
