@@ -54,12 +54,68 @@ class RecordingMap(dict):
         return self[key] if key in self else default
 
 
+def resolve_catalog_path(configured):
+    """A binding.toml description catalog path, falling back to luals/metadata/<name>.
+
+    The catalogs live under luals/metadata; a config that names another directory
+    (for example an out-of-tree copy) is honoured when that file exists.
+    """
+    if not configured:
+        return None
+    path = PROJECT_ROOT / configured
+    if path.exists():
+        return path
+    fallback = PROJECT_ROOT / "luals" / "metadata" / pathlib.Path(configured).name
+    return fallback if fallback.exists() else path
+
+
 def description_paths():
-    paths = [DESCRIPTION_PATH]
+    """Description catalogs: one per library from the registry, in library order.
+
+    Tests patch DESCRIPTION_PATH to isolate the Kenshi catalog; the registry is
+    consulted only while the default catalog is in place.
+    """
     default_kenshi = PROJECT_ROOT / "luals" / "metadata" / "kenshilib_descriptions.json"
-    if MYGUI_DESCRIPTION_PATH.exists() and DESCRIPTION_PATH == default_kenshi:
-        paths.append(MYGUI_DESCRIPTION_PATH)
+    if DESCRIPTION_PATH != default_kenshi:
+        return [DESCRIPTION_PATH]
+    paths = []
+    try:
+        import sdk_headers
+        for config in sdk_headers.library_registry(PROJECT_ROOT):
+            path = resolve_catalog_path(config.luals_descriptions_file or config.luals_descriptions)
+            if path is not None and path not in paths:
+                paths.append(path)
+    except Exception:
+        paths = []
+    for default in (DESCRIPTION_PATH, MYGUI_DESCRIPTION_PATH):
+        if default.exists() and default not in paths:
+            paths.append(default)
     return paths
+
+
+def check_duplicate_descriptions(paths):
+    """A key described by two catalogs is an error: each name has one owner."""
+    owners = {}
+    for path in paths:
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        keys = []
+        for section in ("aliases", "enums", "functions", "globals"):
+            keys.extend((section, name) for name in data.get(section, {}))
+        for class_name, entry in data.get("classes", {}).items():
+            if entry.get("description"):
+                keys.append(("classes", class_name, "description"))
+            for kind in ("methods", "properties"):
+                keys.extend(("classes", class_name, kind, name) for name in entry.get(kind, {}))
+        for key in keys:
+            if key in owners and owners[key] != path:
+                raise ValueError("description %s appears in both %s and %s" % (
+                    format_description_key(key), owners[key].name, path.name))
+            owners[key] = path
 
 
 def load_all_descriptions(used=None):
@@ -75,7 +131,9 @@ def load_all_descriptions(used=None):
         "globals": {},
         "aliases": {},
     }
-    for p in description_paths():
+    paths = description_paths()
+    check_duplicate_descriptions(paths)
+    for p in paths:
         if not p.exists():
             continue
         try:
@@ -303,6 +361,26 @@ def emit_function(lines, entry):
     lines.append("")
 
 
+def function_type(signature, lua_type, with_self):
+    """LuaCATS ``fun(...)`` type for one inventory signature or overload."""
+    params = [
+        param["name"] + ("?" if param.get("optional") else "") + ": " + param["type"]
+        for param in signature.get("params", [])
+    ]
+    # Static-style callbacks read argument 1 as a value, so they are called
+    # with a dot and take no self.
+    if with_self:
+        params.insert(0, "self: " + lua_type)
+    method_type = "fun(" + ", ".join(params) + ")"
+    if "return_values" in signature:
+        method_type += ": " + ", ".join(signature["return_values"])
+    elif "returns" not in signature:
+        method_type += ": any"
+    elif signature["returns"]:
+        method_type += ": " + "|".join(signature["returns"])
+    return method_type
+
+
 def expand_inventory_fields(metadata, all_descriptions):
     """Expand inventory-backed classes into conservative LuaLS fields.
 
@@ -397,21 +475,16 @@ def expand_inventory_fields(metadata, all_descriptions):
             if name not in names:
                 signature = method.get("signature")
                 if signature is not None:
-                    params = [
-                        param["name"] + ("?" if param.get("optional") else "") + ": " + param["type"]
-                        for param in signature.get("params", [])
-                    ]
-                    # Static-style callbacks read argument 1 as a value, so
-                    # they are called with a dot and take no self.
-                    if not method.get("static") and not signature.get("no_self"):
-                        params.insert(0, "self: " + lua_type)
-                    method_type = "fun(" + ", ".join(params) + ")"
-                    if "return_values" in signature:
-                        method_type += ": " + ", ".join(signature["return_values"])
-                    elif "returns" not in signature:
-                        method_type += ": any"
-                    elif signature["returns"]:
-                        method_type += ": " + "|".join(signature["returns"])
+                    with_self = not method.get("static") and not signature.get("no_self")
+                    overloads = signature.get("overloads") or []
+                    if len(overloads) > 1:
+                        # Generated dispatchers record each C++ overload; declare them
+                        # as a union of function types rather than one merged slot list.
+                        method_type = "|".join(
+                            "(" + function_type(overload, lua_type, with_self) + ")" for overload in overloads
+                        )
+                    else:
+                        method_type = function_type(signature, lua_type, with_self)
                 else:
                     method_type = "fun(...: any): any" if method.get("static") else "fun(self: " + lua_type + ", ...: any): any"
                 # How a signature was inferred is generator provenance, not
@@ -420,6 +493,16 @@ def expand_inventory_fields(metadata, all_descriptions):
                     "name": name,
                     "type": method_type,
                     "description": method_description(name) or doc_entry.get("methods", {}).get(name) or property_descriptions.get(name),
+                })
+                names.add(name)
+        # Class-table constants (Ogre.Vector3.ZERO) live on the static table only.
+        for constant in source.get("constants", []) if static_only else []:
+            name = constant["name"]
+            if name not in names:
+                fields.append({
+                    "name": name,
+                    "type": constant.get("type", "any"),
+                    "description": property_descriptions.get(name),
                 })
                 names.add(name)
         for prop in [] if static_only else source.get("properties", []):
@@ -518,13 +601,25 @@ def add_static_tables(metadata, inventory):
                 continue
             class_name = entry["lua_type"] + "Statics"
             if class_name not in declared_classes:
-                metadata.setdefault("classes", []).append({
+                statics_entry = {
                     "name": class_name,
                     "description": "Static functions registered on the `{0}` global table.".format(global_name),
                     "inventory_fields": entry["lua_type"],
                     "static_only": True,
                     "fields": [],
-                })
+                }
+                # Generated value types record their constructor forms (plan 4.3); the
+                # class table is callable with each of them.
+                if entry.get("has_constructor"):
+                    forms = entry.get("constructors") or [[{"name": "...", "type": "any", "optional": False}]]
+                    statics_entry["overloads"] = [
+                        "fun(" + ", ".join(
+                            param["name"] + ("?" if param.get("optional") else "") + ": " + param["type"]
+                            for param in params
+                        ) + "): " + entry["lua_type"]
+                        for params in forms
+                    ]
+                metadata.setdefault("classes", []).append(statics_entry)
                 declared_classes.add(class_name)
             metadata.setdefault("globals", []).append({
                 "name": global_name, "type": class_name, "initialValue": "{}",
@@ -616,7 +711,11 @@ def generate(metadata, version, global_enums, nested_enums, event_names):
         "-- Generated by tools/luals/generate_definitions.py; DO NOT EDIT.",
         "-- KenshiLua runtime version: " + version,
         "-- Reviewed contracts: luals/metadata/runtime.json",
-        "-- Persistent descriptions: luals/metadata/kenshilib_descriptions.json, luals/metadata/mygui_descriptions.json",
+        # Catalogs outside the repository (tests point at temporary files) are named only.
+        "-- Persistent descriptions: " + ", ".join(
+            path.relative_to(PROJECT_ROOT).as_posix() if path.is_absolute() and PROJECT_ROOT in path.parents else path.name
+            for path in description_paths()
+        ),
         "",
     ]
     for alias in metadata.get("aliases", []):

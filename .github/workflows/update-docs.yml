@@ -9,6 +9,8 @@ on:
       - "src/Hooks/Hooks_Registry.cpp"
       - "tools/docs/**"
       - "tools/audit/**"
+      - "tools/luals/**"
+      - "tools/bindings/**"
       - ".github/workflows/update-docs.yml"
   workflow_dispatch:
 
@@ -35,6 +37,8 @@ jobs:
           python-version: "3.11"
 
       - name: Generate documentation
+        # generate_bindings_reference.py writes the Kenshi reference and one reference
+        # per managed library (docs/OgreReference.md).
         run: |
           python tools/docs/generate_bindings_reference.py
           python tools/docs/generate_mygui_reference.py

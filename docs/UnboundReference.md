@@ -12,6 +12,7 @@ This document registers all C++ SDK classes and complex types that are currently
 | `AttachedEntity*` | 5 |
 | `AttachedObject*` | 2 |
 | `ConstantTracerT*` | 2 |
+| `DataStreamPtr&` | 1 |
 | `Forests::PagedGeometry*` | 1 |
 | `Forests::TreeLoader3D*` | 1 |
 | `Harpoon*` | 2 |
@@ -26,55 +27,63 @@ This document registers all C++ SDK classes and complex types that are currently
 | `NxQuat&` | 1 |
 | `NxScene*const` | 4 |
 | `NxShape&` | 3 |
-| `Ogre::Aabb` | 3 |
-| `Ogre::Camera*` | 2 |
-| `Ogre::ColourValue*` | 4 |
-| `Ogre::Entity*` | 12 |
+| `Ogre::AnimableValuePtr` | 2 |
+| `Ogre::DataStreamPtr` | 3 |
 | `Ogre::FastArray<ArtifactItemData>` | 1 |
 | `Ogre::FastArray<std::pair<Building*, Ogre::Entity*> >` | 1 |
-| `Ogre::MovableObject*` | 9 |
-| `Ogre::MovableObject*&` | 9 |
-| `Ogre::PlaneBoundedVolume` | 1 |
-| `Ogre::RenderQueue*` | 1 |
-| `Ogre::RenderWindow*` | 1 |
+| `Ogre::PlaneBoundedVolume` | 3 |
 | `Ogre::Renderable::Visitor*` | 1 |
-| `Ogre::Root*` | 1 |
-| `Ogre::SceneMemoryMgrTypes` | 1 |
-| `Ogre::SceneNode*` | 9 |
-| `Ogre::SharedPtr<Ogre::Material>` | 4 |
-| `Ogre::SharedPtr<Ogre::Resource>` | 6 |
-| `Ogre::SharedPtr<Ogre::Texture>` | 5 |
-| `Ogre::TextureUnitState*` | 2 |
+| `Ogre::SceneMemoryMgrTypes` | 2 |
+| `Ogre::SharedPtr<Ogre::Material>` | 6 |
+| `Ogre::SharedPtr<Ogre::Resource>` | 8 |
+| `Ogre::SharedPtr<Ogre::Texture>` | 7 |
 | `PatrolInfo&` | 2 |
 | `PhysFileParams&` | 6 |
 | `PhysFileParams*` | 6 |
 | `PhysicsThreadedBaseInterface*` | 2 |
+| `PixelFormat` | 1 |
+| `Real` | 2 |
 | `RealWorldEditableImage*` | 3 |
 | `Road*` | 1 |
 | `SimplePhysXEntity*` | 4 |
 | `SkeletonData*` | 3 |
+| `StringVector&` | 2 |
 | `T1&` | 1 |
 | `TerrainSector*` | 1 |
+| `VertexData*` | 1 |
 | `Wound*` | 2 |
 | `_ScytheRootObjectInterfaceT*` | 3 |
 | `boost::function<void` | 3 |
 | `boost::unordered::iterator_detail::c_iterator<boost::unordered::detail::ptr_node<std::pair<hand const, SeenSomeone*> > >` | 2 |
 | `boost::unordered::unordered_map<std::string, Ogre::InstanceManager*, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, Ogre::InstanceManager*>, Ogre::GeneralAllocPolicy > >` | 1 |
+| `const AliasTextureNamePairList&` | 1 |
+| `const AnimableValuePtr&` | 1 |
 | `const FoliageEraser*` | 1 |
 | `const Matrix&` | 5 |
 | `const MyGUI::IBDrawItemInfo&` | 4 |
 | `const MyGUI::ToolTipInfo&` | 1 |
+| `const NameValuePairList*` | 1 |
 | `const NxQuat&` | 1 |
-| `const Ogre::Aabb` | 15 |
-| `const Ogre::Aabb&` | 15 |
+| `const ObjectMemoryManagerVec&` | 1 |
+| `const Ogre::AnimationState::BoneBlendMask *` | 1 |
 | `const Ogre::BackgroundProcessResult&` | 2 |
-| `const Ogre::Camera*` | 1 |
-| `const Ogre::Degree&` | 1 |
+| `const Ogre::Entity::EntitySet *` | 1 |
 | `const Ogre::FrameEvent&` | 1 |
-| `const Ogre::Matrix4&` | 1 |
+| `const Ogre::Mesh::SubMeshNameMap &` | 1 |
+| `const Ogre::Mesh::VertexBoneAssignmentList &` | 1 |
+| `const Ogre::ParameterList &` | 1 |
+| `const Ogre::PlaneList &` | 1 |
+| `const Ogre::PoseList &` | 1 |
+| `const Ogre::RenderSystemList &` | 1 |
+| `const Ogre::Root::PluginInstanceList &` | 1 |
+| `const Ogre::SceneManager::AnimationList &` | 1 |
+| `const Ogre::SceneManager::CameraList &` | 1 |
 | `const Ogre::SharedPtr<Ogre::Material>&` | 2 |
 | `const Ogre::SharedPtr<Ogre::Mesh>&` | 1 |
 | `const Ogre::SharedPtr<Ogre::Texture>&` | 1 |
+| `const Ogre::SkeletonDefPtr &` | 1 |
+| `const Ogre::StringVector &` | 2 |
+| `const Ogre::vector<Ogre::Plane>::type &` | 1 |
 | `const Ogre::vector<TutorialItem*>::type&` | 1 |
 | `const Ogre::vector<std::string>::type&` | 1 |
 | `const PhysicsActorData*` | 2 |
@@ -87,6 +96,7 @@ This document registers all C++ SDK classes and complex types that are currently
 | `const hkSimdFloat32&` | 8 |
 | `const lektor<NavMesh::BuildingInfo>&` | 1 |
 | `const lektor<Road*>&` | 1 |
+| `const map<size_t, Vector3>::type&` | 1 |
 | `const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >&` | 5 |
 | `const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*` | 5 |
 | `const type_info&` | 3 |
@@ -98,9 +108,11 @@ This document registers all C++ SDK classes and complex types that are currently
 | `lektor<AttachmentData*>&` | 1 |
 | `lektor<NavMeshSector*>&` | 1 |
 | `lektor<NxActor*>*` | 2 |
-| `lektor<Ogre::Light*>&` | 1 |
 | `lektor<PhysicsCollection::LightEnt const*>&` | 1 |
 | `lektor<std::pair<std::string, bool> >` | 1 |
+| `std::pair<bool, Ogre::Real>` | 4 |
+| `ushort` | 1 |
+| `vector<Vector4>::type*` | 1 |
 
 ## Unsupported Properties Detail
 
@@ -118,313 +130,1468 @@ Below are properties in the bindings files that were implemented as read-only be
 
 ## Skipped Methods Detail
 
-Below are methods that were skipped during binding generation:
+Below are methods that were skipped during binding generation, one section per binding library. Generated libraries use the generator's closed reason vocabulary; the bucket column groups it: "cannot bind" (not exported, no RVA), "deferred type" (an SDK type not yet bound), "unsupported type", "excluded by design" and "manual binding".
 
-| File | Method Name | Type / Return Type | Reason / Issue |
-| :--- | :--- | :--- | :--- |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | _getBone | `Ogre::OldBone*` | unbound pointer |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | create | `void` | appends five new AnimationLayers each call; Lua cannot construct an AnimationClassBase, and calling it on a live instance duplicates the layers |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | getAnimation | `Ogre::Animation*` | unbound pointer |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | getAnimationState | `Ogre::AnimationState*` | unbound pointer |
-| Kenshi/Animation/AnimationClassBinding.cpp | _NV_getRagdoll | `RagdollClass*` | unbound pointer |
-| Kenshi/Animation/AnimationClassBinding.cpp | _NV_setDesiredPainOverlayAnims | `void` | StringValuePair is unbound |
-| Kenshi/Animation/AnimationClassBinding.cpp | create | `bool` | initialisation only; Lua cannot construct an AnimationClass, and AnimationClassBase::create appends new layers on a live instance |
-| Kenshi/Animation/AnimationClassBinding.cpp | getRagdoll | `RagdollClass*` | unbound pointer |
-| Kenshi/Animation/AnimationClassBinding.cpp | setBodyEntity | `void` | body setup step; only Appearance (buildBody, createBody, reload, deactivate) and deactivateVisuals call it. It clears every animation layer, kills the ragdoll and dereferences the new entity's skeleton and parent scene node without checks, while Appearance keeps its own body entity; deactivateVisuals covers the null case |
-| Kenshi/Animation/AnimationClassBinding.cpp | setDesiredPainOverlayAnims | `void` | StringValuePair is unbound |
-| Kenshi/Animation/AnimationClassBinding.cpp | setupRagdoll | `bool` | unbound pointer argument |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | _NV_setupCharacterEntityTexture | `void` | unsupported arg type (Ogre::Entity*, const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&, Ogre::ColourValue*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | addWound | `void` | unsupported arg type (Wound*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | affectsPortrait | `bool` | unsupported arg type (AttachedEntity*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | attachEntity | `void` | unsupported arg type (AttachedObject*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | attachHarpoon | `bool` | unsupported arg type (Harpoon*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | buildBody | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | createEntity | `void` | unsupported arg type (AttachedEntity*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | createEntityCallback | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | createPhysicsAttachment | `void` | unsupported arg type (AttachedEntity*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | detachHarpoon | `bool` | unsupported arg type (Harpoon*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | getLights | `void` | unsupported arg type (lektor<Ogre::Light*>&) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | getSlotPosition | `bool` | unsupported arg type (AttachedObject*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | removeEffect | `void` | unsupported arg type (AttachedEffect*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | removeWound | `void` | unsupported arg type (Wound*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | setupCharacterEntityTexture | `void` | unsupported arg type (Ogre::Entity*, const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&, Ogre::ColourValue*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | setupHairMaterial | `void` | unsupported arg type (AttachedEntity*) |
-| Kenshi/Appearance/AppearanceBaseBinding.cpp | setupItemMaterial | `void` | unsupported arg type (AttachedEntity*) |
-| Kenshi/Appearance/AppearanceHumanBinding.cpp | _NV_setupCharacterEntityTexture | `void` | unsupported arg type (Ogre::Entity*, const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&, Ogre::ColourValue*) |
-| Kenshi/Appearance/AppearanceHumanBinding.cpp | setupCharacterEntityTexture | `void` | unsupported arg type (Ogre::Entity*, const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&, Ogre::ColourValue*) |
-| Kenshi/Building/BuildingBinding.cpp | _NV_getAABB | `const Ogre::Aabb&` | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | _NV_getAABB | `Ogre::Aabb` | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | findPhysicalEntity | `PhysicalEntity*` | unsupported arg type (Ogre::MovableObject*) |
-| Kenshi/Building/BuildingBinding.cpp | findPhysicalEntityInCollection | `PhysicalEntity*` | static method |
-| Kenshi/Building/BuildingBinding.cpp | getAABB | `const Ogre::Aabb&` | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | getAABB | `Ogre::Aabb` | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | getBuildingPartMaterial | `Ogre::SharedPtr<Ogre::Material>` | static method |
-| Kenshi/Building/BuildingBinding.cpp | getLights | `int` | unsupported arg type (lektor<PhysicsCollection::LightEnt const*>&) |
-| Kenshi/Building/BuildingBinding.cpp | getPartMaterial | `Ogre::SharedPtr<Ogre::Material>` | unsupported return type |
-| Kenshi/Building/BuildingBinding.cpp | loadEntity | `Ogre::MovableObject*` | unsupported arg type (Ogre::SceneNode*) |
-| Kenshi/Building/BuildingBinding.cpp | loadEntityCallback | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/Building/BuildingBinding.cpp | loadInstances | `void` | unsupported arg type (Ogre::SceneNode*) |
-| Kenshi/Building/BuildingBinding.cpp | loadPartEntity | `PhysicalEntity*` | unsupported arg type (Ogre::SceneNode*) |
-| Kenshi/Building/BuildingBinding.cpp | loadParts | `void` | createPhysical calls it after rebuilding the PhysicsCollection and seeding part selection; another call adds duplicate parts |
-| Kenshi/Building/BuildingBinding.cpp | setAABB | `void` | unsupported arg type (const Ogre::Aabb&) |
-| Kenshi/Building/BuildingBinding.cpp | setBuildingPartMaterial | `void` | static method |
-| Kenshi/Building/BuildingBinding.cpp | updateWorldAABB | `void` | unsupported arg type (Ogre::MovableObject*) |
-| Kenshi/Building/FootprintBinding.cpp | _NV_collisionTestOK | `bool` | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintBinding.cpp | _NV_getLocalAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintBinding.cpp | _NV_getWorldAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintBinding.cpp | blocksAnyBuildingTest | `bool` | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >&) |
-| Kenshi/Building/FootprintBinding.cpp | collisionTestOK | `bool` | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintBinding.cpp | getLocalAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintBinding.cpp | getWorldAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintNodeBinding.cpp | _NV_collisionTestOK | `bool` | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintNodeBinding.cpp | _NV_getLocalAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintNodeBinding.cpp | _NV_getWorldAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintNodeBinding.cpp | collisionTestOK | `bool` | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintNodeBinding.cpp | getLocalAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/FootprintNodeBinding.cpp | getWorldAABB | `const Ogre::Aabb` | unsupported return type |
-| Kenshi/Building/PreviewBuildingBinding.cpp | getWorldAABB | `const Ogre::Aabb&` | reference return type |
-| Kenshi/CharMovementBinding.cpp | _NV_create | `void` | see above |
-| Kenshi/CharMovementBinding.cpp | _NV_onControllerHit | `NxControllerAction` | unsupported return type |
-| Kenshi/CharMovementBinding.cpp | _NV_onShapeHit | `NxControllerAction` | unsupported return type |
-| Kenshi/CharMovementBinding.cpp | _NV_setPatrolInput | `void` | unsupported arg type (PatrolInfo&) |
-| Kenshi/CharMovementBinding.cpp | create | `void` | movement setup step; replaces formation and enemyFormation without freeing them and resets movement and combat state |
-| Kenshi/CharMovementBinding.cpp | getAABB | `Ogre::Aabb` | unsupported return type |
-| Kenshi/CharMovementBinding.cpp | onControllerHit | `NxControllerAction` | unsupported return type |
-| Kenshi/CharMovementBinding.cpp | onShapeHit | `NxControllerAction` | unsupported return type |
-| Kenshi/CharMovementBinding.cpp | setPatrolInput | `void` | unsupported arg type (PatrolInfo&) |
-| Kenshi/CrossbowBinding.cpp | _NV_createItemEntityCallback_Equipping | `void` | unsupported arg type (Ogre::Entity*, Ogre::SceneNode*) |
-| Kenshi/CrossbowBinding.cpp | createItemEntityCallback_Equipping | `void` | unsupported arg type (Ogre::Entity*, Ogre::SceneNode*) |
-| Kenshi/DataObjectContainerBinding.cpp | _NV_loadFromDisk | `bool` | see above |
-| Kenshi/DataObjectContainerBinding.cpp | loadFromDisk | `bool` | load step; with force it reads the saved data file again into the live GameDataContainer and, for a squad, its character list |
-| Kenshi/EntDataBinding.cpp | createEntity1Callback | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/EntDataBinding.cpp | createEntity2Callback | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/FoliageSystemBinding.cpp | addGrassLayerToCoverageMap | `int` | unsupported arg type (RealWorldEditableImage*) |
-| Kenshi/FoliageSystemBinding.cpp | finalMakeEnt | `bool` | unsupported arg type (const Ogre::Degree&, Forests::TreeLoader3D*, const Ogre::Matrix4&) |
-| Kenshi/FoliageSystemBinding.cpp | getNavmeshCarvers | `int` | unsupported arg type; non-const reference arg (lektor<Ogre::Vector4>&) |
-| Kenshi/FoliageSystemBinding.cpp | loadEnts | `void` | unsupported arg type; non-const reference arg (lektor<FoliageSystem::EntData*>&) |
-| Kenshi/FoliageSystemBinding.cpp | setupWind | `void` | unsupported arg type (Forests::PagedGeometry*) |
-| Kenshi/Gui/CharacterEditWindowBinding.cpp | getCharacterEntity | `Ogre::Entity*` | unsupported arg type; no unbound argument type found (unsigned __int64) |
-| Kenshi/Gui/CharacterTradingWindowBinding.cpp | cancelButton | `void` | non-exported in KenshiLib |
-| Kenshi/Gui/CharacterTradingWindowBinding.cpp | confirmButton | `void` | non-exported in KenshiLib |
-| Kenshi/Gui/CharacterTradingWindowBinding.cpp | notifyMouseWheel | `void` | non-exported in KenshiLib |
-| Kenshi/Gui/CharacterTradingWindowBinding.cpp | updateSelected | `void` | non-exported in KenshiLib |
-| Kenshi/Gui/DataPanelLineBinding.cpp | _NV_updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLineBinding.cpp | updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_CheckBoxBinding.cpp | _NV_updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_CheckBoxBinding.cpp | updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_DropBoxBinding.cpp | _NV_updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_DropBoxBinding.cpp | updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_SliderBinding.cpp | _NV_updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_SliderBinding.cpp | updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_SliderEditableBinding.cpp | _NV_updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DataPanelLine_SliderEditableBinding.cpp | updateValuePtr | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | _NV_setMouseOverCallback | `void` | unsupported callback delegate type |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | closeButtonCallback | `void` | internal event handler |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | mouseOverCallback | `void` | internal event handler |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | notifyMouseWheel | `void` | internal event handler |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | setCloseCallback | `void` | unsupported callback delegate type |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | setMouseOverCallback | `void` | unsupported callback delegate type |
-| Kenshi/Gui/DatapanelGUIBinding.cpp | tabButton | `void` | internal event handler |
-| Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | overloaded method |
-| Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | overloaded method |
-| Kenshi/Gui/ForgottenGUIBinding.cpp | messageBox | `MyGUI::Window*` | unsupported arg type (MyGUI::delegates::IDelegate1<int>*) |
-| Kenshi/Gui/ForgottenGUIBinding.cpp | setup | `void` | unsupported arg type (Ogre::Root*, Ogre::RenderWindow*) |
-| Kenshi/Gui/LevelEditorBinding.cpp | hitBuildingMesh | `std::pair<bool, float>` | static method |
-| Kenshi/Gui/LevelEditorBinding.cpp | hitFurnitureOrItemGroup | `RootObject*` | editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes |
-| Kenshi/Gui/LevelEditorBinding.cpp | hitOgreMesh | `std::pair<bool, float>` | static method |
-| Kenshi/Gui/LevelEditorBinding.cpp | paintFoliageEraser | `bool` | unsupported arg type (RealWorldEditableImage*, const FoliageEraser*) |
-| Kenshi/Gui/LevelEditorBinding.cpp | paintRoads | `bool` | unsupported arg type (RealWorldEditableImage*, const lektor<Road*>&) |
-| Kenshi/Gui/LevelEditorBinding.cpp | selectRoad | `void` | unsupported arg type (Road*) |
-| Kenshi/Gui/ListScrollBarBinding.cpp | isType | `bool` | unsupported arg type (const type_info&) |
-| Kenshi/Gui/ManagementScreenBinding.cpp | researchQueueTooltip | `void` | unsupported arg type (const MyGUI::ToolTipInfo&, ManagementScreen::TechItemViewData) |
-| Kenshi/Gui/MultiSliderBinding.cpp | isType | `bool` | unsupported arg type (const type_info&) |
-| Kenshi/Gui/OrderCellViewBinding.cpp | update | `void` | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
-| Kenshi/Gui/OrdersPanelBinding.cpp | notifyRequestDropOrder | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/OrdersPanelBinding.cpp | notifyStartDropOrder | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/PortraitMainCellViewBinding.cpp | update | `void` | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
-| Kenshi/Gui/PortraitSquadCellViewBinding.cpp | update | `void` | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
-| Kenshi/Gui/ReorderableListBinding.cpp | notifyRequestDrop | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/ReorderableListBinding.cpp | notifyStartDrop | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/ReorderableListBinding.cpp | setData | `void` | unsupported arg type (T1&) |
-| Kenshi/Gui/SliderBinding.cpp | isType | `bool` | unsupported arg type (const type_info&) |
-| Kenshi/Gui/SquadCellViewBinding.cpp | update | `void` | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
-| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyRequestDropPortrait | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyRequestDropSquad | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyStartDropPortrait | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyStartDropSquad | `void` | non-string reference arg (bool&) |
-| Kenshi/Gui/ToolTipBinding.cpp | notifyToolTip | `void` | MyGUI::ToolTipInfo& unsupported |
-| Kenshi/Gui/TransformWindowBinding.cpp | show | `void` | unsupported arg type (Ogre::SceneNode*, Ogre::SceneNode*) |
-| Kenshi/Gui/TutorialGUIBinding.cpp | addTutorialsToList | `void` | unsupported arg type (const Ogre::vector<TutorialItem*>::type&) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_blockAllocBatch | `void` | unsupported arg type; raw pointer arg (void**) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_blockFreeBatch | `void` | unsupported arg type; raw pointer arg (void**) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_bufAlloc | `void*` | non-string reference arg (int&) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_bufFree | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_bufRealloc | `void*` | unsupported arg type; raw pointer arg (void*); non-const reference arg (int&) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | blockAllocBatch | `void` | unsupported arg type; raw pointer arg (void**) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | blockFree | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | blockFreeBatch | `void` | unsupported arg type; raw pointer arg (void**) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | bufAlloc | `void*` | non-string reference arg (int&) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | bufFree | `void` | unsupported arg type; raw pointer arg (void*) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | bufRealloc | `void*` | unsupported arg type; raw pointer arg (void*); non-const reference arg (int&) |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | delete | `void operator` | static method |
-| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | getAllocatedSize | `int` | unsupported arg type; raw pointer arg (const void*) |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedInverseDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedInverseDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedInversePos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedInversePos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedInversePos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedPos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedPos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedPos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | distanceTo | `const hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | distanceTo3 | `hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | distanceToSquared | `const hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | distanceToSquared3 | `hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | dot3 | `hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | dot4xyz1 | `const hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | getComponent | `const hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | getW | `const hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | length3 | `hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | lengthSquared3 | `hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | normalizeWithLength3 | `hkSimdFloat32` | unsupported return type |
-| Kenshi/Havok/hkVector4fBinding.cpp | setClampedToMaxLength | `void` | unsupported arg type (const hkSimdFloat32&) |
-| Kenshi/Havok/hkVector4fBinding.cpp | setComponent | `void` | unsupported arg type (const hkSimdFloat32&) |
-| Kenshi/Havok/hkVector4fBinding.cpp | setFlipSign | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setFlipSign | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setFlipSign | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setInterpolate | `void` | unsupported arg type (const hkSimdFloat32&) |
-| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedInverseDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedInverseDir | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedInversePos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedInversePos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedInversePos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedPos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedPos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedPos | `void` | overloaded method |
-| Kenshi/Havok/hkVector4fComparisonBinding.cpp | convert | `const hkVector4fComparison` | static method |
-| Kenshi/InputHandlerBinding.cpp | addKey | `void` | non-string reference arg (const std::string&, bool&) |
-| Kenshi/ItemBinding.cpp | createItemEntityCallback | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/MeshDataLookupBinding.cpp | init | `void` | initialisation step; only the MeshDataLookup constructor calls it. Lua gets existing lookups from KingOfRenderThread:getMeshData, and a second call leaks the vertex and UV arrays (Renderer::getMeshInformation allocates new ones) and appends duplicate bone assignments |
-| Kenshi/NavMeshBinding.cpp | cancelMessage | `void` | unsupported arg type (HavokCharacterMessage*) |
-| Kenshi/NavMeshBinding.cpp | changeDoorState | `void` | unsupported arg type (const Ogre::Aabb&) |
-| Kenshi/NavMeshBinding.cpp | createEdgePath | `int` | unsupported arg type (hkArray<unsigned int, hkContainerHeapAllocator>&, hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshBinding.cpp | createInstance | `void` | NavMesh loading step; overwrites an existing Havok instance without freeing it or removing it from the world |
-| Kenshi/NavMeshBinding.cpp | createZoneInstance | `bool` | unsupported arg type (NavMeshSector*, const lektor<NavMesh::BuildingInfo>&) |
-| Kenshi/NavMeshBinding.cpp | deleteInstance | `void` | NavMesh unloading step; crashes on an instance never created or already deleted, leaves graphInstance dangling and the sector and interior tables unchanged |
-| Kenshi/NavMeshBinding.cpp | directPath | `bool` | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshBinding.cpp | findEdges | `int` | unsupported arg type (hkArray<unsigned int, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshBinding.cpp | findPath | `bool` | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshBinding.cpp | getEdgesAroundPoint | `int` | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshBinding.cpp | getSector | `NavMeshSector*` | overloaded method |
-| Kenshi/NavMeshBinding.cpp | getSector | `NavMeshSector*` | overloaded method |
-| Kenshi/NavMeshBinding.cpp | getSectors | `int` | unsupported arg type (lektor<NavMeshSector*>&) |
-| Kenshi/NavMeshBinding.cpp | isWater | `int` | unsupported arg type (const hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshBinding.cpp | postMessage | `void` | unsupported arg type (HavokCharacterMessage*) |
-| Kenshi/NavMeshBinding.cpp | removeSector | `bool` | unsupported arg type (NavMeshSector*) |
-| Kenshi/NavMeshBinding.cpp | saveZone | `int` | unsupported arg type (NavMeshSector*) |
-| Kenshi/NavMeshBinding.cpp | shiftEdgePath | `void` | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
-| Kenshi/NavMeshGeneratorBinding.cpp | addFoliageCarvers | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | addGeometry | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | addGeometry | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | addGeometry | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | addWaterPlane | `bool` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | createHeightmapMesh | `bool` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | createVolume | `hkaiVolume*` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | generateBuildingMesh | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | generateInteriorMesh | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | getCollisionShapes | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | getDoorPainters | `void` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | getInteriorCavers | `void` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | getVolumePoints | `int` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | newTask | `NavMeshGenerator::Task*` | unsupported arg type (const Ogre::Aabb&) |
-| Kenshi/NavMeshGeneratorBinding.cpp | setup | `void` | overloaded method |
-| Kenshi/NavMeshGeneratorBinding.cpp | setup | `void` | static method |
-| Kenshi/NavMeshGeneratorBinding.cpp | shiftEdge | `int` | unsupported arg type (NavMeshGenerator::Task*, hkaiNavMesh*) |
-| Kenshi/NavMeshGeneratorBinding.cpp | shiftHole | `int` | unsupported arg type (NavMeshGenerator::Task*, hkaiNavMesh*) |
-| Kenshi/NavMeshGeneratorBinding.cpp | stitchWithInteriors | `int` | unsupported arg type; no unbound argument type found (NavInstance*, const lektor<NavInstance*>&) |
-| Kenshi/NxMat33Binding.cpp | fromQuat | `void` | unsupported arg type (const NxQuat&) |
-| Kenshi/NxMat33Binding.cpp | toQuat | `void` | unsupported arg type (NxQuat&) |
-| Kenshi/NxUserControllerHitReportBinding.cpp | onControllerHit | `NxControllerAction` | unsupported return type |
-| Kenshi/NxUserControllerHitReportBinding.cpp | onShapeHit | `NxControllerAction` | unsupported return type |
-| Kenshi/NxUserTriggerReportBinding.cpp | onTrigger | `void` | unsupported arg type (NxShape&, NxShape&) |
-| Kenshi/ParticlePoolBinding.cpp | addParticle | `bool` | unsupported arg type |
-| Kenshi/PhysicsActualBinding.cpp | loadPhysXFile | `NxActor*` | unsupported arg type (PhysFileParams&, lektor<NxActor*>*) |
-| Kenshi/PhysicsActualBinding.cpp | loadPhysXFileAsATrigger | `NxActor*` | unsupported arg type (PhysFileParams&, lektor<NxActor*>*) |
-| Kenshi/PhysicsActualBinding.cpp | scaleCollection | `void` | non-string reference arg (NXU::NxuPhysicsCollection*&, const NxVec3&) |
-| Kenshi/PhysicsActualBinding.cpp | scytheInsert | `bool` | unsupported arg type (_ScytheRootObjectInterfaceT*) |
-| Kenshi/PhysicsClassBinding.cpp | createJoint | `NxJoint*` | unsupported arg type (const PhysicsJointData*, NxActor*const, NxActor*const, NxScene*const, const Matrix&) |
-| Kenshi/PhysicsClassBinding.cpp | createJoint1 | `NxJoint*` | unsupported arg type (const PhysicsJointData*, NxActor*const, NxActor*const, NxScene*const, const Matrix&) |
-| Kenshi/PhysicsClassBinding.cpp | createNewActor | `ScytheActor*` | unsupported arg type (PhysFileParams*, const PhysicsActorData*, NxScene*const, const Matrix&, SkeletonData*) |
-| Kenshi/PhysicsClassBinding.cpp | createNewActor1 | `ScytheActor*` | unsupported arg type (const PhysicsActorData*, PhysFileParams*, _ScytheRootObjectInterfaceT*, NxScene*const, const Matrix&, SkeletonData*) |
-| Kenshi/PhysicsClassBinding.cpp | createSkeletalModel | `SkeletonData*` | unsupported arg type (PhysFileParams*, _ScytheRootObjectInterfaceT*, const PhysicsModelData*, const Matrix&) |
-| Kenshi/PhysicsClassBinding.cpp | insert | `bool` | overloaded method |
-| Kenshi/PhysicsClassBinding.cpp | insert | `bool` | overloaded method |
-| Kenshi/PhysicsClassBinding.cpp | insert | `bool` | overloaded method |
-| Kenshi/PhysicsInterfaceBinding.cpp | addConstantTracerMT | `void` | unsupported arg type (ConstantTracerT*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | addImpulse | `void` | unsupported arg type (SimplePhysXEntity*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | addNewObject | `void` | unsupported arg type (PhysicsThreadedBaseInterface*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | changeGroup | `void` | unsupported arg type (SimplePhysXEntity*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | createSimplePhysicsEntityMT | `SimplePhysXEntity*` | overloaded method |
-| Kenshi/PhysicsInterfaceBinding.cpp | createSimplePhysicsEntityMT | `SimplePhysXEntity*` | overloaded method |
-| Kenshi/PhysicsInterfaceBinding.cpp | destroy | `void` | unsupported arg type (PhysicsThreadedBaseInterface*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | destroyActor | `void` | unsupported arg type (NxActor*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | loadScytheRagdollFileMT | `ScytheRagdollPhysicsT*` | unsupported arg type (PhysFileParams*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | loadTerrain | `void` | unsupported arg type (TerrainSector*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | removeConstantTracerMT | `void` | unsupported arg type (ConstantTracerT*) |
-| Kenshi/PhysicsInterfaceBinding.cpp | scytheCreateAttachmentData | `void` | unsupported arg type (lektor<AttachmentData*>&) |
-| Kenshi/ResourceLoadRequestMeshBinding.cpp | __cdecl | `boost::function<void` | unsupported return type |
-| Kenshi/ResourceLoadRequestTextureBinding.cpp | setTexture | `void` | unsupported arg type (const Ogre::SharedPtr<Ogre::Texture>&) |
-| Kenshi/ResourceLoaderBinding.cpp | SetMeshData | `void` | static method |
-| Kenshi/ResourceLoaderBinding.cpp | _NV_operationCompleted | `void` | unsupported arg type (const Ogre::BackgroundProcessResult&) |
-| Kenshi/ResourceLoaderBinding.cpp | __cdecl | `boost::function<void` | static method |
-| Kenshi/ResourceLoaderBinding.cpp | createLoadRequestMesh | `Ogre::Entity*` | unsupported arg type (const Ogre::SharedPtr<Ogre::Mesh>&, const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
-| Kenshi/ResourceLoaderBinding.cpp | getSceneNode | `Ogre::SceneNode*` | unsupported arg type (Ogre::SceneNode*, Ogre::SceneMemoryMgrTypes) |
-| Kenshi/ResourceLoaderBinding.cpp | isTextureLoaded | `bool` | unsupported arg type (Ogre::Entity*) |
-| Kenshi/ResourceLoaderBinding.cpp | loadModelEntity | `Ogre::Entity*` | unsupported arg type (Ogre::SceneNode*, const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
-| Kenshi/ResourceLoaderBinding.cpp | loadModelEntityDetached | `Ogre::Entity*` | unsupported arg type (const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
-| Kenshi/ResourceLoaderBinding.cpp | loadTextureUnit | `void` | unsupported arg type (const Ogre::SharedPtr<Ogre::Material>&, Ogre::TextureUnitState*) |
-| Kenshi/ResourceLoaderBinding.cpp | loadTextureUnitArray | `void` | unsupported arg type (const Ogre::vector<std::string>::type&, const Ogre::SharedPtr<Ogre::Material>&, Ogre::TextureUnitState*) |
-| Kenshi/ResourceLoaderBinding.cpp | operationCompleted | `void` | unsupported arg type (const Ogre::BackgroundProcessResult&) |
-| Kenshi/ResourceLoaderBinding.cpp | releaseSceneNode | `void` | unsupported arg type (Ogre::SceneNode*) |
-| Kenshi/ResourceLoaderBinding.cpp | removeRequest | `void` | unsupported arg type (Ogre::Entity*) |
-| Kenshi/ResourceLoaderBinding.cpp | setupResourceMesh | `unsigned __int64` | unsupported return type |
-| Kenshi/TaskDataBinding.cpp | setTargetingFunction | `void` | unsupported arg type (float (AI::*) |
-| Kenshi/Terrain/TerrainBinding.cpp | __cdecl | `boost::function<Ogre::SharedPtr<Ogre::Material>` | overloaded method |
-| Kenshi/Terrain/TerrainBinding.cpp | __cdecl | `boost::function<void` | overloaded method |
-| Kenshi/Terrain/TerrainBinding.cpp | _notifyCurrentCamera | `void` | unsupported arg type (Ogre::Camera*) |
-| Kenshi/Terrain/TerrainBinding.cpp | _updateRenderQueue | `void` | unsupported arg type (Ogre::RenderQueue*, Ogre::Camera*, const Ogre::Camera*) |
-| Kenshi/Terrain/TerrainBinding.cpp | frameStarted | `bool` | unsupported arg type (const Ogre::FrameEvent&) |
-| Kenshi/Terrain/TerrainBinding.cpp | getBoundingBox | `const Ogre::AxisAlignedBox&` | reference return type |
-| Kenshi/Terrain/TerrainBinding.cpp | visitRenderables | `void` | unsupported arg type (Ogre::Renderable::Visitor*) |
-| Kenshi/TextureArrayLoadDataBinding.cpp | _NV_getTexture | `Ogre::SharedPtr<Ogre::Texture>` | unsupported return type |
-| Kenshi/TextureArrayLoadDataBinding.cpp | getTexture | `Ogre::SharedPtr<Ogre::Texture>` | unsupported return type |
-| Kenshi/TextureLoadDataBinding.cpp | _NV_getTexture | `Ogre::SharedPtr<Ogre::Texture>` | unsupported return type |
-| Kenshi/TextureLoadDataBinding.cpp | getTexture | `Ogre::SharedPtr<Ogre::Texture>` | unsupported return type |
-| Kenshi/TownBaseBinding.cpp | _NV_findAllBuildings | `void` | BuildingFinderClass is forward declared only |
-| Kenshi/TownBaseBinding.cpp | addArtifactItem | `void` | ArtifactItemData is forward declared only |
-| Kenshi/TownBaseBinding.cpp | findAllBuildings | `void` | BuildingFinderClass is forward declared only |
-| Kenshi/TownBuildingsManagerBinding.cpp | addEntity | `Ogre::MovableObject*` | unsupported arg type (Ogre::MovableObject*) |
-| Kenshi/TownBuildingsManagerBinding.cpp | addInteriorShell | `void` | unsupported arg type (Ogre::MovableObject*) |
-| Kenshi/TownBuildingsManagerBinding.cpp | isEntity | `bool` | static method |
-| Kenshi/TownBuildingsManagerBinding.cpp | isInstanced | `bool` | static method |
-| Kenshi/TownBuildingsManagerBinding.cpp | makeEntity | `bool` | unsupported arg type (Ogre::MovableObject*&) |
-| Kenshi/TownBuildingsManagerBinding.cpp | makeInstance | `bool` | unsupported arg type (Ogre::MovableObject*&) |
-| Kenshi/TownBuildingsManagerBinding.cpp | removeEntity | `bool` | static method |
-| Kenshi/TownBuildingsManagerBinding.cpp | removeEntity | `void` | overloaded method |
-| Kenshi/TownBuildingsManagerBinding.cpp | removeInteriorShell | `void` | unsupported arg type (Ogre::MovableObject*) |
-| Kenshi/TownBuildingsManagerBinding.cpp | switchInstancing | `bool` | unsupported arg type (Ogre::MovableObject*&) |
-| Kenshi/TriggerCallbackBinding.cpp | _NV_onTrigger | `void` | unsupported arg type (NxShape&, NxShape&) |
-| Kenshi/TriggerCallbackBinding.cpp | onTrigger | `void` | unsupported arg type (NxShape&, NxShape&) |
-| Kenshi/ZoneManagerBinding.cpp | getLoadedFeatureLists | `const lektor<MapFeatureList*>&` | reference return type |
-| Kenshi/ZoneManagerBinding.cpp | getOverlay | `ZoneMapOverlay*` | non-string reference arg |
-| Kenshi/ZoneMapBinding.cpp | createTextureArray | `Ogre::SharedPtr<Ogre::Texture>` | static method |
-| Kenshi/ZoneMapBinding.cpp | destroyMaterialCallback | `void` | static method |
-| Kenshi/ZoneMapBinding.cpp | getBiomeTextureArrayData | `std::string` | static method |
-| Kenshi/ZoneMapBinding.cpp | getBoundingBox | `const Ogre::Aabb&` | reference return type |
-| Kenshi/ZoneMapBinding.cpp | getMaterialValues | `void` | static method |
-| Kenshi/ZoneMapBinding.cpp | getTerrainMaterial_DX11 | `Ogre::SharedPtr<Ogre::Material>` | static method |
-| Kenshi/ZoneMapBinding.cpp | materialCallback | `Ogre::SharedPtr<Ogre::Material>` | static method |
+### Kenshi
+
+306 skipped method(s): legacy 306.
+
+| File | Method Name | Type / Return Type | Bucket | Reason / Issue |
+| :--- | :--- | :--- | :--- | :--- |
+| Kenshi/Animation/AnimationClassBaseBinding.cpp | _getBone | `Ogre::OldBone*` | legacy | unbound pointer |
+| Kenshi/Animation/AnimationClassBaseBinding.cpp | create | `void` | legacy | appends five new AnimationLayers each call; Lua cannot construct an AnimationClassBase, and calling it on a live instance duplicates the layers |
+| Kenshi/Animation/AnimationClassBaseBinding.cpp | getAnimation | `Ogre::Animation*` | legacy | unbound pointer |
+| Kenshi/Animation/AnimationClassBaseBinding.cpp | getAnimationState | `Ogre::AnimationState*` | legacy | unbound pointer |
+| Kenshi/Animation/AnimationClassBinding.cpp | _NV_getRagdoll | `RagdollClass*` | legacy | unbound pointer |
+| Kenshi/Animation/AnimationClassBinding.cpp | _NV_setDesiredPainOverlayAnims | `void` | legacy | StringValuePair is unbound |
+| Kenshi/Animation/AnimationClassBinding.cpp | create | `bool` | legacy | initialisation only; Lua cannot construct an AnimationClass, and AnimationClassBase::create appends new layers on a live instance |
+| Kenshi/Animation/AnimationClassBinding.cpp | getRagdoll | `RagdollClass*` | legacy | unbound pointer |
+| Kenshi/Animation/AnimationClassBinding.cpp | setBodyEntity | `void` | legacy | body setup step; only Appearance (buildBody, createBody, reload, deactivate) and deactivateVisuals call it. It clears every animation layer, kills the ragdoll and dereferences the new entity's skeleton and parent scene node without checks, while Appearance keeps its own body entity; deactivateVisuals covers the null case |
+| Kenshi/Animation/AnimationClassBinding.cpp | setDesiredPainOverlayAnims | `void` | legacy | StringValuePair is unbound |
+| Kenshi/Animation/AnimationClassBinding.cpp | setupRagdoll | `bool` | legacy | unbound pointer argument |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | _NV_setupCharacterEntityTexture | `void` | legacy | unsupported arg type (const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | addWound | `void` | legacy | unsupported arg type (Wound*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | affectsPortrait | `bool` | legacy | unsupported arg type (AttachedEntity*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | attachEntity | `void` | legacy | unsupported arg type (AttachedObject*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | attachHarpoon | `bool` | legacy | unsupported arg type (Harpoon*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | buildBody | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | createEntity | `void` | legacy | unsupported arg type (AttachedEntity*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | createEntityCallback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | createPhysicsAttachment | `void` | legacy | unsupported arg type (AttachedEntity*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | detachHarpoon | `bool` | legacy | unsupported arg type (Harpoon*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | getLights | `void` | legacy | unsupported arg type; non-const reference arg (lektor<Ogre::Light*>&) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | getSlotPosition | `bool` | legacy | unsupported arg type (AttachedObject*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | removeEffect | `void` | legacy | unsupported arg type (AttachedEffect*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | removeWound | `void` | legacy | unsupported arg type (Wound*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | setupCharacterEntityTexture | `void` | legacy | unsupported arg type (const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | setupHairMaterial | `void` | legacy | unsupported arg type (AttachedEntity*) |
+| Kenshi/Appearance/AppearanceBaseBinding.cpp | setupItemMaterial | `void` | legacy | unsupported arg type (AttachedEntity*) |
+| Kenshi/Appearance/AppearanceHumanBinding.cpp | _NV_setupCharacterEntityTexture | `void` | legacy | unsupported arg type (const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&) |
+| Kenshi/Appearance/AppearanceHumanBinding.cpp | setupCharacterEntityTexture | `void` | legacy | unsupported arg type (const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&) |
+| Kenshi/Building/BuildingBinding.cpp | _NV_getAABB | `const Ogre::Aabb&` | legacy | overloaded method |
+| Kenshi/Building/BuildingBinding.cpp | _NV_getAABB | `Ogre::Aabb` | legacy | overloaded method |
+| Kenshi/Building/BuildingBinding.cpp | findPhysicalEntity | `PhysicalEntity*` | legacy | unsupported arg type; no unbound argument type found (Ogre::MovableObject*) |
+| Kenshi/Building/BuildingBinding.cpp | findPhysicalEntityInCollection | `PhysicalEntity*` | legacy | static method |
+| Kenshi/Building/BuildingBinding.cpp | getAABB | `const Ogre::Aabb&` | legacy | overloaded method |
+| Kenshi/Building/BuildingBinding.cpp | getAABB | `Ogre::Aabb` | legacy | overloaded method |
+| Kenshi/Building/BuildingBinding.cpp | getBuildingPartMaterial | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
+| Kenshi/Building/BuildingBinding.cpp | getLights | `int` | legacy | unsupported arg type (lektor<PhysicsCollection::LightEnt const*>&) |
+| Kenshi/Building/BuildingBinding.cpp | getPartMaterial | `Ogre::SharedPtr<Ogre::Material>` | legacy | unsupported return type |
+| Kenshi/Building/BuildingBinding.cpp | loadEntity | `Ogre::MovableObject*` | legacy | unsupported arg type; no unbound argument type found (GameData*, Ogre::SceneNode*, unsigned char) |
+| Kenshi/Building/BuildingBinding.cpp | loadEntityCallback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
+| Kenshi/Building/BuildingBinding.cpp | loadInstances | `void` | legacy | unsupported arg type; no unbound argument type found (GameData*, PhysicalEntity*, Ogre::SceneNode*) |
+| Kenshi/Building/BuildingBinding.cpp | loadPartEntity | `PhysicalEntity*` | legacy | unsupported arg type; no unbound argument type found (PhysicsCollection*, GameData*, Ogre::SceneNode*, unsigned char, int, GameData*) |
+| Kenshi/Building/BuildingBinding.cpp | loadParts | `void` | legacy | createPhysical calls it after rebuilding the PhysicsCollection and seeding part selection; another call adds duplicate parts |
+| Kenshi/Building/BuildingBinding.cpp | setAABB | `void` | legacy | unsupported arg type; no unbound argument type found (const Ogre::Aabb&) |
+| Kenshi/Building/BuildingBinding.cpp | setBuildingPartMaterial | `void` | legacy | static method |
+| Kenshi/Building/BuildingBinding.cpp | updateWorldAABB | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::MovableObject*) |
+| Kenshi/Building/FootprintBinding.cpp | _NV_collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
+| Kenshi/Building/FootprintBinding.cpp | _NV_getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintBinding.cpp | _NV_getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintBinding.cpp | blocksAnyBuildingTest | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >&) |
+| Kenshi/Building/FootprintBinding.cpp | collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
+| Kenshi/Building/FootprintBinding.cpp | getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintBinding.cpp | getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintNodeBinding.cpp | _NV_collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
+| Kenshi/Building/FootprintNodeBinding.cpp | _NV_getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintNodeBinding.cpp | _NV_getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintNodeBinding.cpp | collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
+| Kenshi/Building/FootprintNodeBinding.cpp | getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/FootprintNodeBinding.cpp | getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/Building/PreviewBuildingBinding.cpp | getWorldAABB | `const Ogre::Aabb&` | legacy | reference return type |
+| Kenshi/CharMovementBinding.cpp | _NV_create | `void` | legacy | see above |
+| Kenshi/CharMovementBinding.cpp | _NV_onControllerHit | `NxControllerAction` | legacy | unsupported return type |
+| Kenshi/CharMovementBinding.cpp | _NV_onShapeHit | `NxControllerAction` | legacy | unsupported return type |
+| Kenshi/CharMovementBinding.cpp | _NV_setPatrolInput | `void` | legacy | unsupported arg type (PatrolInfo&) |
+| Kenshi/CharMovementBinding.cpp | create | `void` | legacy | movement setup step; replaces formation and enemyFormation without freeing them and resets movement and combat state |
+| Kenshi/CharMovementBinding.cpp | getAABB | `Ogre::Aabb` | legacy | unsupported return type |
+| Kenshi/CharMovementBinding.cpp | onControllerHit | `NxControllerAction` | legacy | unsupported return type |
+| Kenshi/CharMovementBinding.cpp | onShapeHit | `NxControllerAction` | legacy | unsupported return type |
+| Kenshi/CharMovementBinding.cpp | setPatrolInput | `void` | legacy | unsupported arg type (PatrolInfo&) |
+| Kenshi/CrossbowBinding.cpp | _NV_createItemEntityCallback_Equipping | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*, Ogre::SceneNode*) |
+| Kenshi/CrossbowBinding.cpp | createItemEntityCallback_Equipping | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*, Ogre::SceneNode*) |
+| Kenshi/DataObjectContainerBinding.cpp | _NV_loadFromDisk | `bool` | legacy | see above |
+| Kenshi/DataObjectContainerBinding.cpp | loadFromDisk | `bool` | legacy | load step; with force it reads the saved data file again into the live GameDataContainer and, for a squad, its character list |
+| Kenshi/EntDataBinding.cpp | createEntity1Callback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
+| Kenshi/EntDataBinding.cpp | createEntity2Callback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
+| Kenshi/FoliageSystemBinding.cpp | addGrassLayerToCoverageMap | `int` | legacy | unsupported arg type (RealWorldEditableImage*) |
+| Kenshi/FoliageSystemBinding.cpp | finalMakeEnt | `bool` | legacy | unsupported arg type (Forests::TreeLoader3D*) |
+| Kenshi/FoliageSystemBinding.cpp | getNavmeshCarvers | `int` | legacy | unsupported arg type; non-const reference arg (lektor<Ogre::Vector4>&) |
+| Kenshi/FoliageSystemBinding.cpp | loadEnts | `void` | legacy | unsupported arg type; non-const reference arg (lektor<FoliageSystem::EntData*>&) |
+| Kenshi/FoliageSystemBinding.cpp | setupWind | `void` | legacy | unsupported arg type (Forests::PagedGeometry*) |
+| Kenshi/Gui/CharacterEditWindowBinding.cpp | getCharacterEntity | `Ogre::Entity*` | legacy | unsupported arg type; no unbound argument type found (unsigned __int64) |
+| Kenshi/Gui/CharacterTradingWindowBinding.cpp | cancelButton | `void` | legacy | non-exported in KenshiLib |
+| Kenshi/Gui/CharacterTradingWindowBinding.cpp | confirmButton | `void` | legacy | non-exported in KenshiLib |
+| Kenshi/Gui/CharacterTradingWindowBinding.cpp | notifyMouseWheel | `void` | legacy | non-exported in KenshiLib |
+| Kenshi/Gui/CharacterTradingWindowBinding.cpp | updateSelected | `void` | legacy | non-exported in KenshiLib |
+| Kenshi/Gui/DataPanelLineBinding.cpp | _NV_updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLineBinding.cpp | updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_CheckBoxBinding.cpp | _NV_updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_CheckBoxBinding.cpp | updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_DropBoxBinding.cpp | _NV_updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_DropBoxBinding.cpp | updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_SliderBinding.cpp | _NV_updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_SliderBinding.cpp | updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_SliderEditableBinding.cpp | _NV_updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DataPanelLine_SliderEditableBinding.cpp | updateValuePtr | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | _NV_setMouseOverCallback | `void` | legacy | unsupported callback delegate type |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | closeButtonCallback | `void` | legacy | internal event handler |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | mouseOverCallback | `void` | legacy | internal event handler |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | notifyMouseWheel | `void` | legacy | internal event handler |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | setCloseCallback | `void` | legacy | unsupported callback delegate type |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | setMouseOverCallback | `void` | legacy | unsupported callback delegate type |
+| Kenshi/Gui/DatapanelGUIBinding.cpp | tabButton | `void` | legacy | internal event handler |
+| Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | legacy | overloaded method |
+| Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | legacy | overloaded method |
+| Kenshi/Gui/ForgottenGUIBinding.cpp | messageBox | `MyGUI::Window*` | legacy | unsupported arg type (MyGUI::delegates::IDelegate1<int>*) |
+| Kenshi/Gui/ForgottenGUIBinding.cpp | setup | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Root*, Ogre::RenderWindow*) |
+| Kenshi/Gui/LevelEditorBinding.cpp | hitBuildingMesh | `std::pair<bool, float>` | legacy | static method |
+| Kenshi/Gui/LevelEditorBinding.cpp | hitFurnitureOrItemGroup | `RootObject*` | legacy | editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes |
+| Kenshi/Gui/LevelEditorBinding.cpp | hitOgreMesh | `std::pair<bool, float>` | legacy | static method |
+| Kenshi/Gui/LevelEditorBinding.cpp | paintFoliageEraser | `bool` | legacy | unsupported arg type (RealWorldEditableImage*, const FoliageEraser*) |
+| Kenshi/Gui/LevelEditorBinding.cpp | paintRoads | `bool` | legacy | unsupported arg type (RealWorldEditableImage*, const lektor<Road*>&) |
+| Kenshi/Gui/LevelEditorBinding.cpp | selectRoad | `void` | legacy | unsupported arg type (Road*) |
+| Kenshi/Gui/ListScrollBarBinding.cpp | isType | `bool` | legacy | unsupported arg type (const type_info&) |
+| Kenshi/Gui/ManagementScreenBinding.cpp | researchQueueTooltip | `void` | legacy | unsupported arg type (const MyGUI::ToolTipInfo&, ManagementScreen::TechItemViewData) |
+| Kenshi/Gui/MultiSliderBinding.cpp | isType | `bool` | legacy | unsupported arg type (const type_info&) |
+| Kenshi/Gui/OrderCellViewBinding.cpp | update | `void` | legacy | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
+| Kenshi/Gui/OrdersPanelBinding.cpp | notifyRequestDropOrder | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/OrdersPanelBinding.cpp | notifyStartDropOrder | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/PortraitMainCellViewBinding.cpp | update | `void` | legacy | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
+| Kenshi/Gui/PortraitSquadCellViewBinding.cpp | update | `void` | legacy | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
+| Kenshi/Gui/ReorderableListBinding.cpp | notifyRequestDrop | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/ReorderableListBinding.cpp | notifyStartDrop | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/ReorderableListBinding.cpp | setData | `void` | legacy | unsupported arg type (T1&) |
+| Kenshi/Gui/SliderBinding.cpp | isType | `bool` | legacy | unsupported arg type (const type_info&) |
+| Kenshi/Gui/SquadCellViewBinding.cpp | update | `void` | legacy | unsupported arg type (const MyGUI::IBDrawItemInfo&) |
+| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyRequestDropPortrait | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyRequestDropSquad | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyStartDropPortrait | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/SquadManagementScreenBinding.cpp | notifyStartDropSquad | `void` | legacy | non-string reference arg (bool&) |
+| Kenshi/Gui/ToolTipBinding.cpp | notifyToolTip | `void` | legacy | MyGUI::ToolTipInfo& unsupported |
+| Kenshi/Gui/TransformWindowBinding.cpp | show | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::SceneNode*, Ogre::Vector3*, Ogre::Quaternion*, Ogre::Vector3*, Ogre::SceneNode*) |
+| Kenshi/Gui/TutorialGUIBinding.cpp | addTutorialsToList | `void` | legacy | unsupported arg type (const Ogre::vector<TutorialItem*>::type&) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_blockAllocBatch | `void` | legacy | unsupported arg type; raw pointer arg (void**) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_blockFreeBatch | `void` | legacy | unsupported arg type; raw pointer arg (void**) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_bufAlloc | `void*` | legacy | non-string reference arg (int&) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_bufFree | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | _NV_bufRealloc | `void*` | legacy | unsupported arg type; raw pointer arg (void*); non-const reference arg (int&) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | blockAllocBatch | `void` | legacy | unsupported arg type; raw pointer arg (void**) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | blockFree | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | blockFreeBatch | `void` | legacy | unsupported arg type; raw pointer arg (void**) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | bufAlloc | `void*` | legacy | non-string reference arg (int&) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | bufFree | `void` | legacy | unsupported arg type; raw pointer arg (void*) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | bufRealloc | `void*` | legacy | unsupported arg type; raw pointer arg (void*); non-const reference arg (int&) |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | delete | `void operator` | legacy | static method |
+| Kenshi/Havok/hkMemoryAllocatorBinding.cpp | getAllocatedSize | `int` | legacy | unsupported arg type; raw pointer arg (const void*) |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedInverseDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setRotatedInverseDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedInversePos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedInversePos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedInversePos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedPos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedPos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | _setTransformedPos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | distanceTo | `const hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | distanceTo3 | `hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | distanceToSquared | `const hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | distanceToSquared3 | `hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | dot3 | `hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | dot4xyz1 | `const hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | getComponent | `const hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | getW | `const hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | length3 | `hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | lengthSquared3 | `hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | normalizeWithLength3 | `hkSimdFloat32` | legacy | unsupported return type |
+| Kenshi/Havok/hkVector4fBinding.cpp | setClampedToMaxLength | `void` | legacy | unsupported arg type (const hkSimdFloat32&) |
+| Kenshi/Havok/hkVector4fBinding.cpp | setComponent | `void` | legacy | unsupported arg type (const hkSimdFloat32&) |
+| Kenshi/Havok/hkVector4fBinding.cpp | setFlipSign | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setFlipSign | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setFlipSign | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setInterpolate | `void` | legacy | unsupported arg type (const hkSimdFloat32&) |
+| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedInverseDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setRotatedInverseDir | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedInversePos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedInversePos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedInversePos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedPos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedPos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fBinding.cpp | setTransformedPos | `void` | legacy | overloaded method |
+| Kenshi/Havok/hkVector4fComparisonBinding.cpp | convert | `const hkVector4fComparison` | legacy | static method |
+| Kenshi/InputHandlerBinding.cpp | addKey | `void` | legacy | non-string reference arg (const std::string&, bool&) |
+| Kenshi/ItemBinding.cpp | createItemEntityCallback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
+| Kenshi/MeshDataLookupBinding.cpp | init | `void` | legacy | initialisation step; only the MeshDataLookup constructor calls it. Lua gets existing lookups from KingOfRenderThread:getMeshData, and a second call leaks the vertex and UV arrays (Renderer::getMeshInformation allocates new ones) and appends duplicate bone assignments |
+| Kenshi/NavMeshBinding.cpp | cancelMessage | `void` | legacy | unsupported arg type (HavokCharacterMessage*) |
+| Kenshi/NavMeshBinding.cpp | changeDoorState | `void` | legacy | unsupported arg type; no unbound argument type found (const Ogre::Aabb&, bool, NavInstance*) |
+| Kenshi/NavMeshBinding.cpp | createEdgePath | `int` | legacy | unsupported arg type (hkArray<unsigned int, hkContainerHeapAllocator>&, hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshBinding.cpp | createInstance | `void` | legacy | NavMesh loading step; overwrites an existing Havok instance without freeing it or removing it from the world |
+| Kenshi/NavMeshBinding.cpp | createZoneInstance | `bool` | legacy | unsupported arg type (NavMeshSector*, const lektor<NavMesh::BuildingInfo>&) |
+| Kenshi/NavMeshBinding.cpp | deleteInstance | `void` | legacy | NavMesh unloading step; crashes on an instance never created or already deleted, leaves graphInstance dangling and the sector and interior tables unchanged |
+| Kenshi/NavMeshBinding.cpp | directPath | `bool` | legacy | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshBinding.cpp | findEdges | `int` | legacy | unsupported arg type (hkArray<unsigned int, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshBinding.cpp | findPath | `bool` | legacy | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshBinding.cpp | getEdgesAroundPoint | `int` | legacy | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshBinding.cpp | getSector | `NavMeshSector*` | legacy | overloaded method |
+| Kenshi/NavMeshBinding.cpp | getSector | `NavMeshSector*` | legacy | overloaded method |
+| Kenshi/NavMeshBinding.cpp | getSectors | `int` | legacy | unsupported arg type (lektor<NavMeshSector*>&) |
+| Kenshi/NavMeshBinding.cpp | isWater | `int` | legacy | unsupported arg type (const hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshBinding.cpp | postMessage | `void` | legacy | unsupported arg type (HavokCharacterMessage*) |
+| Kenshi/NavMeshBinding.cpp | removeSector | `bool` | legacy | unsupported arg type (NavMeshSector*) |
+| Kenshi/NavMeshBinding.cpp | saveZone | `int` | legacy | unsupported arg type (NavMeshSector*) |
+| Kenshi/NavMeshBinding.cpp | shiftEdgePath | `void` | legacy | unsupported arg type (hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
+| Kenshi/NavMeshGeneratorBinding.cpp | addFoliageCarvers | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | addGeometry | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | addGeometry | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | addGeometry | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | addWaterPlane | `bool` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | createHeightmapMesh | `bool` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | createVolume | `hkaiVolume*` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | generateBuildingMesh | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | generateInteriorMesh | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | getCollisionShapes | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | getDoorPainters | `void` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | getInteriorCavers | `void` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | getVolumePoints | `int` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | newTask | `NavMeshGenerator::Task*` | legacy | unsupported arg type; no unbound argument type found (ZoneMap*, const Ogre::Aabb&, const Ogre::Vector3&) |
+| Kenshi/NavMeshGeneratorBinding.cpp | setup | `void` | legacy | overloaded method |
+| Kenshi/NavMeshGeneratorBinding.cpp | setup | `void` | legacy | static method |
+| Kenshi/NavMeshGeneratorBinding.cpp | shiftEdge | `int` | legacy | unsupported arg type (NavMeshGenerator::Task*, hkaiNavMesh*) |
+| Kenshi/NavMeshGeneratorBinding.cpp | shiftHole | `int` | legacy | unsupported arg type (NavMeshGenerator::Task*, hkaiNavMesh*) |
+| Kenshi/NavMeshGeneratorBinding.cpp | stitchWithInteriors | `int` | legacy | unsupported arg type; no unbound argument type found (NavInstance*, const lektor<NavInstance*>&) |
+| Kenshi/NxMat33Binding.cpp | fromQuat | `void` | legacy | unsupported arg type (const NxQuat&) |
+| Kenshi/NxMat33Binding.cpp | toQuat | `void` | legacy | unsupported arg type (NxQuat&) |
+| Kenshi/NxUserControllerHitReportBinding.cpp | onControllerHit | `NxControllerAction` | legacy | unsupported return type |
+| Kenshi/NxUserControllerHitReportBinding.cpp | onShapeHit | `NxControllerAction` | legacy | unsupported return type |
+| Kenshi/NxUserTriggerReportBinding.cpp | onTrigger | `void` | legacy | unsupported arg type (NxShape&, NxShape&) |
+| Kenshi/ParticlePoolBinding.cpp | addParticle | `bool` | legacy | unsupported arg type |
+| Kenshi/PhysicsActualBinding.cpp | loadPhysXFile | `NxActor*` | legacy | unsupported arg type (PhysFileParams&, lektor<NxActor*>*) |
+| Kenshi/PhysicsActualBinding.cpp | loadPhysXFileAsATrigger | `NxActor*` | legacy | unsupported arg type (PhysFileParams&, lektor<NxActor*>*) |
+| Kenshi/PhysicsActualBinding.cpp | scaleCollection | `void` | legacy | non-string reference arg (NXU::NxuPhysicsCollection*&, const NxVec3&) |
+| Kenshi/PhysicsActualBinding.cpp | scytheInsert | `bool` | legacy | unsupported arg type (_ScytheRootObjectInterfaceT*) |
+| Kenshi/PhysicsClassBinding.cpp | createJoint | `NxJoint*` | legacy | unsupported arg type (const PhysicsJointData*, NxActor*const, NxActor*const, NxScene*const, const Matrix&) |
+| Kenshi/PhysicsClassBinding.cpp | createJoint1 | `NxJoint*` | legacy | unsupported arg type (const PhysicsJointData*, NxActor*const, NxActor*const, NxScene*const, const Matrix&) |
+| Kenshi/PhysicsClassBinding.cpp | createNewActor | `ScytheActor*` | legacy | unsupported arg type (PhysFileParams*, const PhysicsActorData*, NxScene*const, const Matrix&, SkeletonData*) |
+| Kenshi/PhysicsClassBinding.cpp | createNewActor1 | `ScytheActor*` | legacy | unsupported arg type (const PhysicsActorData*, PhysFileParams*, _ScytheRootObjectInterfaceT*, NxScene*const, const Matrix&, SkeletonData*) |
+| Kenshi/PhysicsClassBinding.cpp | createSkeletalModel | `SkeletonData*` | legacy | unsupported arg type (PhysFileParams*, _ScytheRootObjectInterfaceT*, const PhysicsModelData*, const Matrix&) |
+| Kenshi/PhysicsClassBinding.cpp | insert | `bool` | legacy | overloaded method |
+| Kenshi/PhysicsClassBinding.cpp | insert | `bool` | legacy | overloaded method |
+| Kenshi/PhysicsClassBinding.cpp | insert | `bool` | legacy | overloaded method |
+| Kenshi/PhysicsInterfaceBinding.cpp | addConstantTracerMT | `void` | legacy | unsupported arg type (ConstantTracerT*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | addImpulse | `void` | legacy | unsupported arg type (SimplePhysXEntity*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | addNewObject | `void` | legacy | unsupported arg type (PhysicsThreadedBaseInterface*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | changeGroup | `void` | legacy | unsupported arg type (SimplePhysXEntity*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | createSimplePhysicsEntityMT | `SimplePhysXEntity*` | legacy | overloaded method |
+| Kenshi/PhysicsInterfaceBinding.cpp | createSimplePhysicsEntityMT | `SimplePhysXEntity*` | legacy | overloaded method |
+| Kenshi/PhysicsInterfaceBinding.cpp | destroy | `void` | legacy | unsupported arg type (PhysicsThreadedBaseInterface*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | destroyActor | `void` | legacy | unsupported arg type (NxActor*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | loadScytheRagdollFileMT | `ScytheRagdollPhysicsT*` | legacy | unsupported arg type (PhysFileParams*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | loadTerrain | `void` | legacy | unsupported arg type (TerrainSector*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | removeConstantTracerMT | `void` | legacy | unsupported arg type (ConstantTracerT*) |
+| Kenshi/PhysicsInterfaceBinding.cpp | scytheCreateAttachmentData | `void` | legacy | unsupported arg type (lektor<AttachmentData*>&) |
+| Kenshi/ResourceLoadRequestMeshBinding.cpp | __cdecl | `boost::function<void` | legacy | unsupported return type |
+| Kenshi/ResourceLoadRequestTextureBinding.cpp | setTexture | `void` | legacy | unsupported arg type (const Ogre::SharedPtr<Ogre::Texture>&) |
+| Kenshi/ResourceLoaderBinding.cpp | SetMeshData | `void` | legacy | static method |
+| Kenshi/ResourceLoaderBinding.cpp | _NV_operationCompleted | `void` | legacy | unsupported arg type (const Ogre::BackgroundProcessResult&) |
+| Kenshi/ResourceLoaderBinding.cpp | __cdecl | `boost::function<void` | legacy | static method |
+| Kenshi/ResourceLoaderBinding.cpp | createLoadRequestMesh | `Ogre::Entity*` | legacy | unsupported arg type (const Ogre::SharedPtr<Ogre::Mesh>&, const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
+| Kenshi/ResourceLoaderBinding.cpp | getSceneNode | `Ogre::SceneNode*` | legacy | unsupported arg type (Ogre::SceneMemoryMgrTypes) |
+| Kenshi/ResourceLoaderBinding.cpp | isTextureLoaded | `bool` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*) |
+| Kenshi/ResourceLoaderBinding.cpp | loadModelEntity | `Ogre::Entity*` | legacy | unsupported arg type (const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
+| Kenshi/ResourceLoaderBinding.cpp | loadModelEntityDetached | `Ogre::Entity*` | legacy | unsupported arg type (const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
+| Kenshi/ResourceLoaderBinding.cpp | loadTextureUnit | `void` | legacy | unsupported arg type (const Ogre::SharedPtr<Ogre::Material>&) |
+| Kenshi/ResourceLoaderBinding.cpp | loadTextureUnitArray | `void` | legacy | unsupported arg type (const Ogre::vector<std::string>::type&, const Ogre::SharedPtr<Ogre::Material>&) |
+| Kenshi/ResourceLoaderBinding.cpp | operationCompleted | `void` | legacy | unsupported arg type (const Ogre::BackgroundProcessResult&) |
+| Kenshi/ResourceLoaderBinding.cpp | releaseSceneNode | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::SceneNode*) |
+| Kenshi/ResourceLoaderBinding.cpp | removeRequest | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*) |
+| Kenshi/ResourceLoaderBinding.cpp | setupResourceMesh | `unsigned __int64` | legacy | unsupported return type |
+| Kenshi/TaskDataBinding.cpp | setTargetingFunction | `void` | legacy | unsupported arg type (float (AI::*) |
+| Kenshi/Terrain/TerrainBinding.cpp | __cdecl | `boost::function<Ogre::SharedPtr<Ogre::Material>` | legacy | overloaded method |
+| Kenshi/Terrain/TerrainBinding.cpp | __cdecl | `boost::function<void` | legacy | overloaded method |
+| Kenshi/Terrain/TerrainBinding.cpp | _notifyCurrentCamera | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Camera*) |
+| Kenshi/Terrain/TerrainBinding.cpp | _updateRenderQueue | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::RenderQueue*, Ogre::Camera*, const Ogre::Camera*) |
+| Kenshi/Terrain/TerrainBinding.cpp | frameStarted | `bool` | legacy | unsupported arg type (const Ogre::FrameEvent&) |
+| Kenshi/Terrain/TerrainBinding.cpp | getBoundingBox | `const Ogre::AxisAlignedBox&` | legacy | reference return type |
+| Kenshi/Terrain/TerrainBinding.cpp | visitRenderables | `void` | legacy | unsupported arg type (Ogre::Renderable::Visitor*) |
+| Kenshi/TextureArrayLoadDataBinding.cpp | _NV_getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
+| Kenshi/TextureArrayLoadDataBinding.cpp | getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
+| Kenshi/TextureLoadDataBinding.cpp | _NV_getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
+| Kenshi/TextureLoadDataBinding.cpp | getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
+| Kenshi/TownBaseBinding.cpp | _NV_findAllBuildings | `void` | legacy | BuildingFinderClass is forward declared only |
+| Kenshi/TownBaseBinding.cpp | addArtifactItem | `void` | legacy | ArtifactItemData is forward declared only |
+| Kenshi/TownBaseBinding.cpp | findAllBuildings | `void` | legacy | BuildingFinderClass is forward declared only |
+| Kenshi/TownBuildingsManagerBinding.cpp | addEntity | `Ogre::MovableObject*` | legacy | unsupported arg type; no unbound argument type found (Building*, Ogre::MovableObject*, int, bool, bool) |
+| Kenshi/TownBuildingsManagerBinding.cpp | addInteriorShell | `void` | legacy | unsupported arg type; no unbound argument type found (Building*, Ogre::MovableObject*, int) |
+| Kenshi/TownBuildingsManagerBinding.cpp | isEntity | `bool` | legacy | static method |
+| Kenshi/TownBuildingsManagerBinding.cpp | isInstanced | `bool` | legacy | static method |
+| Kenshi/TownBuildingsManagerBinding.cpp | makeEntity | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
+| Kenshi/TownBuildingsManagerBinding.cpp | makeInstance | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
+| Kenshi/TownBuildingsManagerBinding.cpp | removeEntity | `bool` | legacy | static method |
+| Kenshi/TownBuildingsManagerBinding.cpp | removeEntity | `void` | legacy | overloaded method |
+| Kenshi/TownBuildingsManagerBinding.cpp | removeInteriorShell | `void` | legacy | unsupported arg type; no unbound argument type found (Building*, Ogre::MovableObject*, int) |
+| Kenshi/TownBuildingsManagerBinding.cpp | switchInstancing | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
+| Kenshi/TriggerCallbackBinding.cpp | _NV_onTrigger | `void` | legacy | unsupported arg type (NxShape&, NxShape&) |
+| Kenshi/TriggerCallbackBinding.cpp | onTrigger | `void` | legacy | unsupported arg type (NxShape&, NxShape&) |
+| Kenshi/ZoneManagerBinding.cpp | getLoadedFeatureLists | `const lektor<MapFeatureList*>&` | legacy | reference return type |
+| Kenshi/ZoneManagerBinding.cpp | getOverlay | `ZoneMapOverlay*` | legacy | non-string reference arg |
+| Kenshi/ZoneMapBinding.cpp | createTextureArray | `Ogre::SharedPtr<Ogre::Texture>` | legacy | static method |
+| Kenshi/ZoneMapBinding.cpp | destroyMaterialCallback | `void` | legacy | static method |
+| Kenshi/ZoneMapBinding.cpp | getBiomeTextureArrayData | `std::string` | legacy | static method |
+| Kenshi/ZoneMapBinding.cpp | getBoundingBox | `const Ogre::Aabb&` | legacy | reference return type |
+| Kenshi/ZoneMapBinding.cpp | getMaterialValues | `void` | legacy | static method |
+| Kenshi/ZoneMapBinding.cpp | getTerrainMaterial_DX11 | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
+| Kenshi/ZoneMapBinding.cpp | materialCallback | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
+
+### Ogre
+
+1143 skipped method(s): cannot bind 53, deferred type 465, excluded by design 480, unsupported type 145.
+
+| File | Method Name | Type / Return Type | Bucket | Reason / Issue |
+| :--- | :--- | :--- | :--- | :--- |
+| Ogre/AabbBinding.cpp | intersection | `Ogre::Aabb` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationBinding.cpp | _applyBaseKeyFrame | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _collectIdentityOldNodeTracks | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _destroyOldNodeTracks | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _getNodeTrackList | `const Ogre::Animation::NodeTrackList &` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _getNumericTrackList | `const Ogre::Animation::NumericTrackList &` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _getOldNodeTrackList | `const Ogre::Animation::OldNodeTrackList &` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _getTimeIndex | `Ogre::TimeIndex` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _getVertexTrackList | `const Ogre::Animation::VertexTrackList &` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _keyFrameListChanged | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | _notifyContainer | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationBinding.cpp | applyToAnimable | `void` | unsupported type | unsupported arg type (const AnimableValuePtr&, Real, Real, Real) |
+| Ogre/AnimationBinding.cpp | applyToVertexData | `void` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
+| Ogre/AnimationBinding.cpp | clone | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationBinding.cpp | createNodeTrack | `Ogre::NodeAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::NodeAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createNodeTrack | `Ogre::NodeAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::NodeAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createNumericTrack | `Ogre::NumericAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::NumericAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createNumericTrack | `Ogre::NumericAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::NumericAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createOldNodeTrack | `Ogre::OldNodeAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::OldNodeAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createOldNodeTrack | `Ogre::OldNodeAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::OldNodeAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createVertexTrack | `Ogre::VertexAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::VertexAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | createVertexTrack | `Ogre::VertexAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::VertexAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | getBaseKeyFrameAnimationName | `const Ogre::String &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationBinding.cpp | getContainer | `Ogre::AnimationContainer *` | deferred type | returns unbound Ogre type Ogre::AnimationContainer (tier 3) |
+| Ogre/AnimationBinding.cpp | getNodeTrack | `Ogre::NodeAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::NodeAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | getNodeTrackIterator | `Ogre::Animation::NodeTrackIterator` | unsupported type | Ogre iterator type |
+| Ogre/AnimationBinding.cpp | getNumericTrack | `Ogre::NumericAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::NumericAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | getNumericTrackIterator | `Ogre::Animation::NumericTrackIterator` | unsupported type | Ogre iterator type |
+| Ogre/AnimationBinding.cpp | getOldNodeTrack | `Ogre::OldNodeAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::OldNodeAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | getOldNodeTrackIterator | `Ogre::Animation::OldNodeTrackIterator` | unsupported type | Ogre iterator type |
+| Ogre/AnimationBinding.cpp | getVertexTrack | `Ogre::VertexAnimationTrack *` | deferred type | returns unbound Ogre type Ogre::VertexAnimationTrack (tier 3) |
+| Ogre/AnimationBinding.cpp | getVertexTrackIterator | `Ogre::Animation::VertexTrackIterator` | unsupported type | Ogre iterator type |
+| Ogre/AnimationBinding.cpp | setUseBaseKeyFrame | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationStateBinding.cpp | _setBlendMask | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationStateBinding.cpp | _setBlendMaskData | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationStateBinding.cpp | getBlendMask | `const Ogre::AnimationState::BoneBlendMask *` | unsupported type | unsupported return type (Ogre::AnimationState::BoneBlendMask) |
+| Ogre/AnimationStateBinding.cpp | operator_eq | `bool` | excluded by design | operator |
+| Ogre/AnimationStateBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/AnimationStateSetBinding.cpp | _notifyAnimationStateEnabled | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationStateSetBinding.cpp | _notifyDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/AnimationStateSetBinding.cpp | createAnimationState | `Ogre::AnimationState *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationStateSetBinding.cpp | getAnimationState | `Ogre::AnimationState *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationStateSetBinding.cpp | getAnimationStateIterator | `Ogre::AnimationStateIterator` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationStateSetBinding.cpp | getAnimationStateIterator | `Ogre::ConstAnimationStateIterator` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationStateSetBinding.cpp | getEnabledAnimationStateIterator | `Ogre::ConstEnabledAnimationStateIterator` | unsupported type | Ogre iterator type |
+| Ogre/AnimationStateSetBinding.cpp | hasAnimationState | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AnimationStateSetBinding.cpp | removeAnimationState | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/AxisAlignedBoxBinding.cpp | getAllCorners | `const Ogre::Vector3 *` | unsupported type | raw pointer argument or return |
+| Ogre/AxisAlignedBoxBinding.cpp | operator_assign | `Ogre::AxisAlignedBox &` | excluded by design | operator |
+| Ogre/AxisAlignedBoxBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/CameraBinding.cpp | _autoTrack | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _cullScenePhase01 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _getCachedDerivedPosition | `const Ogre::Vector3 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _getLodBiasInverse | `Ogre::Real` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _getNumRenderedBatches | `unsigned int` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _getNumRenderedFaces | `unsigned int` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _notifyRenderedBatches | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _notifyRenderedFaces | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _notifyViewport | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _renderScenePhase02 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _resetRenderedRqs | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | _setRenderedRqs | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CameraBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/CameraBinding.cpp | forwardIntersect | `void` | unsupported type | unsupported arg type (vector<Vector4>::type*) |
+| Ogre/CameraBinding.cpp | getCameraToViewportBoxVolume | `Ogre::PlaneBoundedVolume` | deferred type | returns unbound Ogre type Ogre::PlaneBoundedVolume (tier 3) |
+| Ogre/CameraBinding.cpp | getCameraToViewportBoxVolume | `void` | deferred type | returns unbound Ogre type Ogre::PlaneBoundedVolume (tier 3) |
+| Ogre/CameraBinding.cpp | getWindowPlanes | `const Ogre::vector<Ogre::Plane>::type &` | unsupported type | unsupported return type (Ogre::vector<Ogre::Plane>::type) |
+| Ogre/CameraBinding.cpp | getWorldSpaceCorners | `const Ogre::Vector3 *` | unsupported type | raw pointer argument or return |
+| Ogre/CameraBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * mat) |
+| Ogre/CameraBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
+| Ogre/CameraBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
+| Ogre/CameraBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
+| Ogre/CameraBinding.cpp | projectSphere | `bool` | unsupported type | out parameter (Ogre::Real * left) |
+| Ogre/CameraBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/ColourValueBinding.cpp | getHSB | `void` | unsupported type | out parameter (Ogre::Real * hue) |
+| Ogre/ColourValueBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/ColourValueBinding.cpp | ptr | `float *` | unsupported type | raw pointer argument or return |
+| Ogre/ColourValueBinding.cpp | ptr | `const float *` | unsupported type | raw pointer argument or return |
+| Ogre/CompositorWorkspaceBinding.cpp | _beginUpdate | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CompositorWorkspaceBinding.cpp | _endUpdate | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CompositorWorkspaceBinding.cpp | _swapFinalTarget | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CompositorWorkspaceBinding.cpp | _update | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CompositorWorkspaceBinding.cpp | _validateFinalTarget | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/CompositorWorkspaceBinding.cpp | findNode | `CompositorNode *` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | findOrCreateShadowNode | `CompositorShadowNode *` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | findShadowNode | `CompositorShadowNode *` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getCompositorManager | `CompositorManager2 *` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getCompositorManager | `const CompositorManager2 *` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getFrameCount | `size_t` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getGlobalTexture | `const Ogre::CompositorChannel &` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getId | `Ogre::IdType` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getListener | `CompositorWorkspaceListener *` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | getNodeSequence | `const Ogre::CompositorNodeVec &` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | operator_call | `bool` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | operator_call | `bool` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | reconnectAllNodes | `void` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | recreateAllNodes | `void` | deferred type | not in allow list |
+| Ogre/CompositorWorkspaceBinding.cpp | setListener | `void` | deferred type | not in allow list |
+| Ogre/DegreeBinding.cpp | operator_assign | `Ogre::Degree &` | excluded by design | operator |
+| Ogre/DegreeBinding.cpp | operator_assign | `Ogre::Degree &` | excluded by design | operator |
+| Ogre/DegreeBinding.cpp | operator_assign | `Ogre::Degree &` | excluded by design | operator |
+| Ogre/DegreeBinding.cpp | operator_ge | `bool` | excluded by design | operator |
+| Ogre/DegreeBinding.cpp | operator_gt | `bool` | excluded by design | operator |
+| Ogre/DegreeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/DegreeBinding.cpp | operator_plus | `const Ogre::Degree &` | excluded by design | operator |
+| Ogre/EntityBinding.cpp | _deinitialise | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getBoneMatrices | `const Ogre::Matrix4 *` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getBuffersMarkedForAnimation | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getHardwareVertexAnimVertexData | `Ogre::VertexData *` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getNumBoneMatrices | `unsigned short` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getSkelAnimTempBufferInfo | `Ogre::TempBlendedBufferInfo *` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getSkelAnimVertexData | `Ogre::VertexData *` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getSoftwareVertexAnimVertexData | `Ogre::VertexData *` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _getVertexAnimTempBufferInfo | `Ogre::TempBlendedBufferInfo *` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _initialise | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _isAnimated | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _isSkeletonAnimated | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _markBuffersUsedForAnimation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _notifyAttached | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _notifyCurrentCamera | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _updateAnimation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/EntityBinding.cpp | attachObjectToBone | `TagPoint *` | deferred type | returns unbound Ogre type TagPoint (tier 3) |
+| Ogre/EntityBinding.cpp | getAnimationState | `Ogre::AnimationState *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/EntityBinding.cpp | getEdgeList | `Ogre::EdgeData *` | deferred type | returns unbound Ogre type Ogre::EdgeData (tier 3) |
+| Ogre/EntityBinding.cpp | getSkeletonInstanceSharingSet | `const Ogre::Entity::EntitySet *` | unsupported type | unsupported return type (Ogre::Entity::EntitySet) |
+| Ogre/EntityBinding.cpp | getTypeFlags | `Ogre::uint32` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/EntityBinding.cpp | getVertexDataForBinding | `Ogre::VertexData *` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
+| Ogre/EntityBinding.cpp | hasAnimationState | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/EntityBinding.cpp | visitRenderables | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
+| Ogre/FrustumBinding.cpp | _getCachedFrustumPlanes | `const Ogre::Plane *` | excluded by design | internal API (underscore prefix) |
+| Ogre/FrustumBinding.cpp | _notifyCurrentCamera | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/FrustumBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/FrustumBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/FrustumBinding.cpp | calcViewMatrixRelative | `void` | unsupported type | out parameter (Ogre::Matrix4 & matToUpdate) |
+| Ogre/FrustumBinding.cpp | getCustomWorldSpaceCorners | `void` | unsupported type | raw pointer argument or return |
+| Ogre/FrustumBinding.cpp | getFrustumExtents | `void` | unsupported type | out parameter (Ogre::Real & outleft) |
+| Ogre/FrustumBinding.cpp | getFrustumPlanes | `const Ogre::Plane *` | unsupported type | raw pointer argument or return |
+| Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/FrustumBinding.cpp | getPlaneBoundedVolume | `Ogre::PlaneBoundedVolume` | deferred type | returns unbound Ogre type Ogre::PlaneBoundedVolume (tier 3) |
+| Ogre/FrustumBinding.cpp | getRenderOperation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/FrustumBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| Ogre/FrustumBinding.cpp | getRenderSystemData | `Ogre::Renderable::RenderSystemData *` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
+| Ogre/FrustumBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/FrustumBinding.cpp | getUserAny | `const Ogre::Any &` | excluded by design | deprecated |
+| Ogre/FrustumBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/FrustumBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/FrustumBinding.cpp | getWorldSpaceCorners | `const Ogre::Vector3 *` | unsupported type | raw pointer argument or return |
+| Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * xform) |
+| Ogre/FrustumBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
+| Ogre/FrustumBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
+| Ogre/FrustumBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
+| Ogre/FrustumBinding.cpp | projectSphere | `bool` | unsupported type | out parameter (Ogre::Real * left) |
+| Ogre/FrustumBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
+| Ogre/FrustumBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
+| Ogre/FrustumBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
+| Ogre/FrustumBinding.cpp | visitRenderables | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
+| Ogre/IdStringBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/ImageBinding.cpp | applyGamma | `void` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | calculateSize | `size_t` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | combineTwoImagesAsRGBA | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | encode | `Ogre::DataStreamPtr` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | flipAroundX | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | flipAroundY | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | freeMemory | `void` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getBPP | `Ogre::uchar` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getColourAt | `Ogre::ColourValue` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getData | `Ogre::uchar *` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getData | `const Ogre::uchar *` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getDepth | `Ogre::uint32` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getFileExtFromMagic | `Ogre::String` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getFormat | `Ogre::PixelFormat` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getHasAlpha | `bool` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getHeight | `Ogre::uint32` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getNumFaces | `size_t` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getNumMipmaps | `Ogre::uint8` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getPixelBox | `Ogre::PixelBox` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getRowSpan | `size_t` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getSize | `size_t` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | getWidth | `Ogre::uint32` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | hasFlag | `bool` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | load | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | load | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | loadDynamicImage | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | loadDynamicImage | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | loadRawData | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | loadRawData | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | loadTwoImagesAsRGBA | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | loadTwoImagesAsRGBA | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | operator_assign | `Ogre::Image &` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | resize | `void` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | save | `void` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | scale | `void` | deferred type | not in allow list |
+| Ogre/ImageBinding.cpp | setColourAt | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | _addDirtyStaticBatch | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstanceManagerBinding.cpp | _addToDynamicBatchList | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstanceManagerBinding.cpp | _removeFromDynamicBatchList | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstanceManagerBinding.cpp | _updateAnimations | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstanceManagerBinding.cpp | _updateDirtyBatches | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstanceManagerBinding.cpp | _updateDirtyBatchesThread | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstanceManagerBinding.cpp | cleanupEmptyBatches | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | createInstancedEntity | `Ogre::InstancedEntity *` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | defragmentBatches | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getInstanceBatchIterator | `Ogre::InstanceManager::InstanceBatchIterator` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getInstanceBatchMapIterator | `Ogre::InstanceManager::InstanceBatchMapIterator` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getInstancingTechnique | `Ogre::InstanceManager::InstancingTechnique` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getMaxOrBestNumInstancesPerBatch | `size_t` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getName | `const Ogre::IdString` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getNumCustomParams | `unsigned char` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getSceneManager | `Ogre::SceneManager *` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getSetting | `bool` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | hasSettings | `bool` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | setBatchesAsStatic | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | setInstancesPerBatch | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | setMaxLookupTableInstances | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | setNumCustomParams | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | setSetting | `void` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | _getOwner | `Ogre::InstanceBatch *` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstancedEntityBinding.cpp | _notifyAttached | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstancedEntityBinding.cpp | _notifyStaticDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstancedEntityBinding.cpp | _updateAnimation | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstancedEntityBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/InstancedEntityBinding.cpp | getAllAnimationStates | `Ogre::AnimationStateSet *` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | getAnimationState | `Ogre::AnimationState *` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | getBoundingBox | `const Ogre::AxisAlignedBox &` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | getCustomParam | `const Ogre::Vector4 &` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | getMovableType | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | getSkeleton | `Ogre::OldSkeletonInstance *` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | getSquaredViewDepth | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | hasSkeleton | `bool` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | isInScene | `bool` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | isInUse | `bool` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | setCustomParam | `void` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | setTransformLookupNumber | `void` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | shareTransformWith | `bool` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | stopSharingTransform | `void` | deferred type | not in allow list |
+| Ogre/InstancedEntityBinding.cpp | visitRenderables | `void` | deferred type | not in allow list |
+| Ogre/LightBinding.cpp | _calcTempSquareDist | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/LightBinding.cpp | _deriveShadowFarClipDistance | `Ogre::Real` | excluded by design | internal API (underscore prefix) |
+| Ogre/LightBinding.cpp | _deriveShadowNearClipDistance | `Ogre::Real` | excluded by design | internal API (underscore prefix) |
+| Ogre/LightBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/LightBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/LightBinding.cpp | createAnimableValue | `Ogre::AnimableValuePtr` | unsupported type | unsupported return type (Ogre::AnimableValuePtr) |
+| Ogre/LightBinding.cpp | getTypeFlags | `Ogre::uint32` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/LightBinding.cpp | isInLightRange | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/LightBinding.cpp | isInLightRange | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/LightBinding.cpp | visitRenderables | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
+| Ogre/LodStrategyBinding.cpp | assertSorted | `void` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | getBaseValue | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | getIndex | `Ogre::ushort` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | getIndex | `Ogre::ushort` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | getName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | getValue | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | isSorted | `bool` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | lodSet | `void` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | lodUpdateImpl | `void` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | sort | `void` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | transformBias | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/LodStrategyBinding.cpp | transformUserValue | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/LogBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/LogBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/LogBinding.cpp | stream | `Ogre::Log::Stream` | deferred type | returns unbound Ogre type Ogre::Log::Stream (tier 3) |
+| Ogre/LogManagerBinding.cpp | stream | `Ogre::Log::Stream` | deferred type | returns unbound Ogre type Ogre::Log::Stream (tier 3) |
+| Ogre/ManualObjectBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ManualObjectBinding.cpp | getEdgeList | `Ogre::EdgeData *` | deferred type | returns unbound Ogre type Ogre::EdgeData (tier 3) |
+| Ogre/ManualObjectBinding.cpp | visitRenderables | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `Ogre::RenderOperation *` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderSystemData | `Ogre::Renderable::RenderSystemData *` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserAny | `const Ogre::Any &` | excluded by design | deprecated |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * xform) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
+| Ogre/MaterialBinding.cpp | _getLodValues | `const Ogre::Material::LodValueArray *` | excluded by design | internal API (underscore prefix) |
+| Ogre/MaterialBinding.cpp | _notifyNeedsRecompile | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MaterialBinding.cpp | applyTextureAliases | `bool` | unsupported type | unsupported arg type (const AliasTextureNamePairList&) |
+| Ogre/MaterialBinding.cpp | copyDetailsTo | `void` | unsupported type | out parameter (Ogre::MaterialPtr & mat) |
+| Ogre/MaterialBinding.cpp | createTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/MaterialBinding.cpp | getBestTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/MaterialBinding.cpp | getLodValueIterator | `Ogre::Material::LodValueIterator` | unsupported type | Ogre iterator type |
+| Ogre/MaterialBinding.cpp | getSupportedTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/MaterialBinding.cpp | getSupportedTechniqueIterator | `Ogre::Material::TechniqueIterator` | unsupported type | Ogre iterator type |
+| Ogre/MaterialBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/MaterialBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/MaterialBinding.cpp | getTechniqueIterator | `Ogre::Material::TechniqueIterator` | unsupported type | Ogre iterator type |
+| Ogre/MaterialBinding.cpp | getUserLodValueIterator | `Ogre::Material::LodValueIterator` | unsupported type | Ogre iterator type |
+| Ogre/MaterialBinding.cpp | operator_assign | `Ogre::Material &` | excluded by design | operator |
+| Ogre/MaterialBinding.cpp | setColourWriteEnabled | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MaterialBinding.cpp | setLodLevels | `void` | deferred type | returns unbound Ogre type Ogre::Material::LodValueArray (tier 3) |
+| Ogre/MaterialPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/MaterialPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/MaterialPtrBinding.cpp | bind | `void` | excluded by design | takes ownership of an engine-owned object |
+| Ogre/MaterialPtrBinding.cpp | dynamicCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/MaterialPtrBinding.cpp | operator_arrow | `Ogre::Material *` | excluded by design | use get() |
+| Ogre/MaterialPtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Material> &` | excluded by design | operator |
+| Ogre/MaterialPtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Material> &` | excluded by design | template method |
+| Ogre/MaterialPtrBinding.cpp | operator_mul | `Ogre::Material &` | excluded by design | use get() |
+| Ogre/MaterialPtrBinding.cpp | setUseCount | `void` | excluded by design | corrupts reference counting |
+| Ogre/MaterialPtrBinding.cpp | staticCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/Matrix3Binding.cpp | EigenSolveSymmetric | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Matrix3Binding.cpp | Matrix3 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Matrix3Binding.cpp | QDUDecomposition | `void` | unsupported type | out parameter (Ogre::Matrix3 & rkQ) |
+| Ogre/Matrix3Binding.cpp | SingularValueDecomposition | `void` | unsupported type | out parameter (Ogre::Matrix3 & rkL) |
+| Ogre/Matrix3Binding.cpp | TensorProduct | `void` | unsupported type | out parameter (Ogre::Matrix3 & rkProduct) |
+| Ogre/Matrix3Binding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Vector3 & rkAxis) |
+| Ogre/Matrix3Binding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Vector3 & rkAxis) |
+| Ogre/Matrix3Binding.cpp | ToEulerAnglesXYZ | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
+| Ogre/Matrix3Binding.cpp | ToEulerAnglesXZY | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
+| Ogre/Matrix3Binding.cpp | ToEulerAnglesYXZ | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
+| Ogre/Matrix3Binding.cpp | ToEulerAnglesYZX | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
+| Ogre/Matrix3Binding.cpp | ToEulerAnglesZXY | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
+| Ogre/Matrix3Binding.cpp | ToEulerAnglesZYX | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
+| Ogre/Matrix3Binding.cpp | operator_assign | `Ogre::Matrix3 &` | excluded by design | operator |
+| Ogre/Matrix3Binding.cpp | operator_index | `const Ogre::Real *` | excluded by design | operator |
+| Ogre/Matrix3Binding.cpp | operator_index | `Ogre::Real *` | excluded by design | operator |
+| Ogre/Matrix3Binding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/Matrix3Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Matrix3 & other) |
+| Ogre/Matrix4Binding.cpp | decomposition | `void` | unsupported type | out parameter (Ogre::Vector3 & position) |
+| Ogre/Matrix4Binding.cpp | extract3x3Matrix | `void` | unsupported type | out parameter (Ogre::Matrix3 & m3x3) |
+| Ogre/Matrix4Binding.cpp | operator_assign | `void` | excluded by design | operator |
+| Ogre/Matrix4Binding.cpp | operator_index | `Ogre::Real *` | excluded by design | operator |
+| Ogre/Matrix4Binding.cpp | operator_index | `const Ogre::Real *` | excluded by design | operator |
+| Ogre/Matrix4Binding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/Matrix4Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Matrix4 & other) |
+| Ogre/MeshBinding.cpp | _calcBoundsFromVertexBuffer | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _compileBoneAssignments | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _computeBoneBoundingRadius | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _determineAnimationTypes | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _getAnimationImpl | `Ogre::Animation *` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _getAnimationTypesDirty | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _getLodValueArray | `const Ogre::Mesh::LodValueArray *` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _getSubMeshIndex | `Ogre::ushort` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _initAnimationState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _isManualLodLevel | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _notifySkeleton | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _rationaliseBoneAssignments | `unsigned short` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _refreshAnimationState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _setBoneBoundingRadius | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _setBoundingSphereRadius | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _setBounds | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _setLodInfo | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _setLodUsage | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _setSubMeshLodFaceList | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _updateBoundsFromVertexBuffers | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | _updateCompiledBoneAssignments | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MeshBinding.cpp | addBoneAssignment | `void` | deferred type | returns unbound Ogre type Ogre::VertexBoneAssignment (tier 3) |
+| Ogre/MeshBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | createSubMesh | `Ogre::SubMesh *` | deferred type | returns unbound Ogre type Ogre::SubMesh (tier 3) |
+| Ogre/MeshBinding.cpp | createSubMesh | `Ogre::SubMesh *` | deferred type | returns unbound Ogre type Ogre::SubMesh (tier 3) |
+| Ogre/MeshBinding.cpp | getBoneAssignmentIterator | `Ogre::Mesh::BoneAssignmentIterator` | unsupported type | Ogre iterator type |
+| Ogre/MeshBinding.cpp | getBoneAssignments | `const Ogre::Mesh::VertexBoneAssignmentList &` | unsupported type | unsupported return type (Ogre::Mesh::VertexBoneAssignmentList) |
+| Ogre/MeshBinding.cpp | getEdgeList | `Ogre::EdgeData *` | deferred type | returns unbound Ogre type Ogre::EdgeData (tier 3) |
+| Ogre/MeshBinding.cpp | getEdgeList | `const Ogre::EdgeData *` | deferred type | returns unbound Ogre type Ogre::EdgeData (tier 3) |
+| Ogre/MeshBinding.cpp | getLodIndex | `Ogre::ushort` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | getLodLevel | `const Ogre::MeshLodUsage &` | deferred type | returns unbound Ogre type Ogre::MeshLodUsage (tier 3) |
+| Ogre/MeshBinding.cpp | getPoseIterator | `Ogre::Mesh::PoseIterator` | unsupported type | Ogre iterator type |
+| Ogre/MeshBinding.cpp | getPoseIterator | `Ogre::Mesh::ConstPoseIterator` | unsupported type | Ogre iterator type |
+| Ogre/MeshBinding.cpp | getPoseList | `const Ogre::PoseList &` | unsupported type | unsupported return type (Ogre::PoseList) |
+| Ogre/MeshBinding.cpp | getSkeleton | `const Ogre::SkeletonDefPtr &` | unsupported type | unsupported return type (Ogre::SkeletonDefPtr) |
+| Ogre/MeshBinding.cpp | getSubMesh | `Ogre::SubMesh *` | deferred type | returns unbound Ogre type Ogre::SubMesh (tier 3) |
+| Ogre/MeshBinding.cpp | getSubMesh | `Ogre::SubMesh *` | deferred type | returns unbound Ogre type Ogre::SubMesh (tier 3) |
+| Ogre/MeshBinding.cpp | getSubMeshIterator | `Ogre::Mesh::SubMeshIterator` | unsupported type | Ogre iterator type |
+| Ogre/MeshBinding.cpp | getSubMeshNameMap | `const Ogre::Mesh::SubMeshNameMap &` | unsupported type | unsupported return type (Ogre::Mesh::SubMeshNameMap) |
+| Ogre/MeshBinding.cpp | getVertexDataByTrackHandle | `Ogre::VertexData *` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
+| Ogre/MeshBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | prepareMatricesForVertexBlend | `void` | unsupported type | raw pointer argument or return |
+| Ogre/MeshBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MeshBinding.cpp | softwareVertexBlend | `void` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
+| Ogre/MeshBinding.cpp | softwareVertexMorph | `void` | deferred type | returns unbound Ogre type Ogre::HardwareVertexBufferSharedPtr (tier 3) |
+| Ogre/MeshBinding.cpp | softwareVertexPoseBlend | `void` | unsupported type | unsupported arg type (Real, const map<size_t, Vector3>::type&, const map<size_t, Vector3>::type&, VertexData*) |
+| Ogre/MeshBinding.cpp | suggestTangentVectorBuildParams | `bool` | unsupported type | out parameter (unsigned short & outSourceCoordSet) |
+| Ogre/MeshPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/MeshPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/MeshPtrBinding.cpp | bind | `void` | excluded by design | takes ownership of an engine-owned object |
+| Ogre/MeshPtrBinding.cpp | dynamicCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/MeshPtrBinding.cpp | operator_arrow | `Ogre::Mesh *` | excluded by design | use get() |
+| Ogre/MeshPtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Mesh> &` | excluded by design | operator |
+| Ogre/MeshPtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Mesh> &` | excluded by design | template method |
+| Ogre/MeshPtrBinding.cpp | operator_mul | `Ogre::Mesh &` | excluded by design | use get() |
+| Ogre/MeshPtrBinding.cpp | setUseCount | `void` | excluded by design | corrupts reference counting |
+| Ogre/MeshPtrBinding.cpp | staticCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/MovableObjectBinding.cpp | _getLightList | `Ogre::LightList *` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _getManager | `Ogre::SceneManager *` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _getObjectData | `Ogre::ObjectData &` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _getParentNodeFullTransform | `const Ogre::Matrix4 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _notifyAttached | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _notifyManager | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _notifyParentNodeMemoryChanged | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _notifyStaticDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/MovableObjectBinding.cpp | buildLightList | `void` | deferred type | returns unbound Ogre type Ogre::ObjectData (tier 3) |
+| Ogre/MovableObjectBinding.cpp | calculateCastersBox | `void` | deferred type | returns unbound Ogre type Ogre::ObjectData (tier 3) |
+| Ogre/MovableObjectBinding.cpp | createAnimableValue | `Ogre::AnimableValuePtr` | unsupported type | unsupported return type (Ogre::AnimableValuePtr) |
+| Ogre/MovableObjectBinding.cpp | cullFrustum | `void` | deferred type | returns unbound Ogre type Ogre::ObjectData (tier 3) |
+| Ogre/MovableObjectBinding.cpp | cullLights | `void` | deferred type | returns unbound Ogre type Ogre::ObjectData (tier 3) |
+| Ogre/MovableObjectBinding.cpp | getAnimableValueNames | `const Ogre::StringVector &` | unsupported type | unsupported return type (Ogre::StringVector) |
+| Ogre/MovableObjectBinding.cpp | getCurrentMaterialLod | `const Ogre::FastArray<unsigned char> &` | deferred type | returns unbound Ogre type Ogre::FastArray<unsigned char> (tier 3) |
+| Ogre/MovableObjectBinding.cpp | getListener | `Ogre::MovableObject::Listener *` | excluded by design | requires a C++ listener implementation |
+| Ogre/MovableObjectBinding.cpp | getMovableType | `const Ogre::String &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MovableObjectBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/MovableObjectBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/MovableObjectBinding.cpp | operator_call | `bool` | excluded by design | operator |
+| Ogre/MovableObjectBinding.cpp | operator_call | `bool` | excluded by design | operator |
+| Ogre/MovableObjectBinding.cpp | queryLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/MovableObjectBinding.cpp | setListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/MovableObjectBinding.cpp | updateAllBounds | `void` | deferred type | returns unbound Ogre type Ogre::ObjectData (tier 3) |
+| Ogre/MovableObjectBinding.cpp | visitRenderables | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/NodeBinding.cpp | _callMemoryChangeListeners | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getDerivedOrientation | `Ogre::Quaternion` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getDerivedOrientationUpdated | `Ogre::Quaternion` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getDerivedPosition | `Ogre::Vector3` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getDerivedPositionUpdated | `Ogre::Vector3` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getDerivedScale | `Ogre::Vector3` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getDerivedScaleUpdated | `Ogre::Vector3` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getFullTransform | `const Ogre::Matrix4 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getFullTransformUpdated | `const Ogre::Matrix4 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _getTransform | `Ogre::Transform &` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _notifyStaticDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _setDerivedOrientation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _setDerivedPosition | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | _setNullNodeMemoryManager | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/NodeBinding.cpp | getChildIterator | `Ogre::Node::NodeVecIterator` | unsupported type | Ogre iterator type |
+| Ogre/NodeBinding.cpp | getChildIterator | `Ogre::Node::ConstNodeVecIterator` | unsupported type | Ogre iterator type |
+| Ogre/NodeBinding.cpp | getDebugRenderable | `Ogre::Node::DebugRenderable *` | deferred type | returns unbound Ogre type Ogre::Node::DebugRenderable (tier 3) |
+| Ogre/NodeBinding.cpp | getListener | `Ogre::Node::Listener *` | excluded by design | requires a C++ listener implementation |
+| Ogre/NodeBinding.cpp | getUserAny | `const Ogre::Any &` | excluded by design | deprecated |
+| Ogre/NodeBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/NodeBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/NodeBinding.cpp | operator_call | `bool` | excluded by design | operator |
+| Ogre/NodeBinding.cpp | operator_call | `bool` | excluded by design | operator |
+| Ogre/NodeBinding.cpp | setListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/NodeBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
+| Ogre/NodeBinding.cpp | updateAllTransforms | `void` | deferred type | returns unbound Ogre type Ogre::Transform (tier 3) |
+| Ogre/ObjectMemoryManagerBinding.cpp | _getDummyNode | `Ogre::SceneNode *` | excluded by design | internal API (underscore prefix) |
+| Ogre/ObjectMemoryManagerBinding.cpp | _getTotalRenderQueues | `size_t` | excluded by design | internal API (underscore prefix) |
+| Ogre/ObjectMemoryManagerBinding.cpp | _setTwin | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ObjectMemoryManagerBinding.cpp | applyRebase | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | applyRebase | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | buildDiffList | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | buildDiffList | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | getFirstObjectData | `size_t` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | getMemoryManagerType | `Ogre::SceneMemoryMgrTypes` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | getNumRenderQueues | `size_t` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | getTotalNumObjects | `size_t` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | getTwin | `Ogre::ObjectMemoryManager *` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | migrateTo | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | objectCreated | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | objectDestroyed | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | objectMoved | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | performCleanup | `void` | deferred type | not in allow list |
+| Ogre/ObjectMemoryManagerBinding.cpp | performCleanup | `void` | deferred type | not in allow list |
+| Ogre/OldBoneBinding.cpp | _getBindingPoseInverseOrientation | `const Ogre::Quaternion &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldBoneBinding.cpp | _getBindingPoseInversePosition | `const Ogre::Vector3 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldBoneBinding.cpp | _getBindingPoseInverseScale | `const Ogre::Vector3 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldBoneBinding.cpp | _getOffsetTransform | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _getDerivedOrientation | `const Ogre::Quaternion &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _getDerivedPosition | `const Ogre::Vector3 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _getDerivedScale | `const Ogre::Vector3 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _getFullTransform | `const Ogre::Matrix4 &` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _setDerivedOrientation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _setDerivedPosition | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | _update | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldNodeBinding.cpp | getChildIterator | `Ogre::OldNode::ChildOldNodeIterator` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/OldNodeBinding.cpp | getChildIterator | `Ogre::OldNode::ConstChildOldNodeIterator` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/OldNodeBinding.cpp | getDebugRenderable | `Ogre::OldNode::DebugRenderable *` | deferred type | returns unbound Ogre type Ogre::OldNode::DebugRenderable (tier 3) |
+| Ogre/OldNodeBinding.cpp | getListener | `Ogre::OldNode::Listener *` | excluded by design | requires a C++ listener implementation |
+| Ogre/OldNodeBinding.cpp | getUserAny | `const Ogre::Any &` | deferred type | returns unbound Ogre type Ogre::Any (tier 3) |
+| Ogre/OldNodeBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/OldNodeBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/OldNodeBinding.cpp | setListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/OldNodeBinding.cpp | setUserAny | `void` | deferred type | returns unbound Ogre type Ogre::Any (tier 3) |
+| Ogre/OldSkeletonInstanceBinding.cpp | _getAnimationImpl | `Ogre::Animation *` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldSkeletonInstanceBinding.cpp | _initAnimationState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldSkeletonInstanceBinding.cpp | _refreshAnimationState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/OldSkeletonInstanceBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/OldSkeletonInstanceBinding.cpp | createTagPointOnBone | `TagPoint *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/OldSkeletonInstanceBinding.cpp | freeTagPoint | `void` | deferred type | returns unbound Ogre type TagPoint (tier 3) |
+| Ogre/OldSkeletonInstanceBinding.cpp | getLinkedSkeletonAnimationSourceIterator | `Ogre::Skeleton::LinkedSkeletonAnimSourceIterator` | unsupported type | Ogre iterator type |
+| Ogre/OldSkeletonInstanceBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/PlaneBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/PoseBinding.cpp | _getHardwareVertexBuffer | `const Ogre::HardwareVertexBufferSharedPtr &` | excluded by design | internal API (underscore prefix) |
+| Ogre/PoseBinding.cpp | addVertex | `void` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | addVertex | `void` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | clearVertices | `void` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | clone | `Ogre::Pose *` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getIncludesNormals | `bool` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getNormals | `const Ogre::Pose::NormalsMap &` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getNormalsIterator | `Ogre::Pose::ConstNormalsIterator` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getNormalsIterator | `Ogre::Pose::NormalsIterator` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getTarget | `Ogre::ushort` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getVertexOffsetIterator | `Ogre::Pose::ConstVertexOffsetIterator` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getVertexOffsetIterator | `Ogre::Pose::VertexOffsetIterator` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | getVertexOffsets | `const Ogre::Pose::VertexOffsetMap &` | deferred type | not in allow list |
+| Ogre/PoseBinding.cpp | removeVertex | `void` | deferred type | not in allow list |
+| Ogre/QuaternionBinding.cpp | Intermediate | `void` | unsupported type | out parameter (Ogre::Quaternion & rka) |
+| Ogre/QuaternionBinding.cpp | Quaternion | `void` | unsupported type | out parameter (const Ogre::Vector3 * akAxis) |
+| Ogre/QuaternionBinding.cpp | Quaternion | `void` | unsupported type | out parameter (Ogre::Real * valptr) |
+| Ogre/QuaternionBinding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Radian & rfAngle) |
+| Ogre/QuaternionBinding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Degree & dAngle) |
+| Ogre/QuaternionBinding.cpp | ToAxes | `void` | unsupported type | out parameter (Ogre::Vector3 * akAxis) |
+| Ogre/QuaternionBinding.cpp | ToAxes | `void` | unsupported type | out parameter (Ogre::Vector3 & xAxis) |
+| Ogre/QuaternionBinding.cpp | ToRotationMatrix | `void` | unsupported type | out parameter (Ogre::Matrix3 & kRot) |
+| Ogre/QuaternionBinding.cpp | operator_assign | `Ogre::Quaternion &` | excluded by design | operator |
+| Ogre/QuaternionBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/QuaternionBinding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/QuaternionBinding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/QuaternionBinding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Quaternion & other) |
+| Ogre/RadianBinding.cpp | operator_assign | `Ogre::Radian &` | excluded by design | operator |
+| Ogre/RadianBinding.cpp | operator_assign | `Ogre::Radian &` | excluded by design | operator |
+| Ogre/RadianBinding.cpp | operator_assign | `Ogre::Radian &` | excluded by design | operator |
+| Ogre/RadianBinding.cpp | operator_ge | `bool` | excluded by design | operator |
+| Ogre/RadianBinding.cpp | operator_gt | `bool` | excluded by design | operator |
+| Ogre/RadianBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/RadianBinding.cpp | operator_plus | `const Ogre::Radian &` | excluded by design | operator |
+| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
+| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
+| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
+| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
+| Ogre/RenderQueueBinding.cpp | _getQueueGroupIterator | `Ogre::RenderQueue::QueueGroupIterator` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderQueueBinding.cpp | _getQueueGroupIterator | `Ogre::RenderQueue::ConstQueueGroupIterator` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderQueueBinding.cpp | addRenderable | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | addRenderable | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | addRenderable | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | clear | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | getDefaultQueueGroup | `Ogre::uint8` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | getDefaultRenderablePriority | `Ogre::ushort` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | getQueueGroup | `Ogre::RenderQueueGroup *` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | getRenderableListener | `Ogre::RenderQueue::RenderableListener *` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | getSplitNoShadowPasses | `bool` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | merge | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | setDefaultQueueGroup | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | setDefaultRenderablePriority | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | setRenderableListener | `void` | deferred type | not in allow list |
+| Ogre/RenderQueueBinding.cpp | setSplitNoShadowPasses | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | _applyObliqueDepthProjection | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _beginFrame | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _beginGeometryCount | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _cleanupDepthBuffers | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _convertProjectionMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _createDepthBufferFor | `DepthBuffer *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _createRenderWindow | `Ogre::RenderWindow *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _createRenderWindows | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _disableTextureUnit | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _disableTextureUnitsFrom | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _endFrame | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _getBatchCount | `unsigned int` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _getCullingMode | `Ogre::CullingMode` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _getDefaultViewportMaterialScheme | `const Ogre::String &` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _getFaceCount | `unsigned int` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _getVertexCount | `unsigned int` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _getViewport | `Ogre::Viewport *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _initRenderTargets | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _initialise | `Ogre::RenderWindow *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _makeOrthoMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _makeProjectionMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _makeProjectionMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _pauseFrame | `Ogre::RenderSystem::RenderSystemContext *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _render | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _renderUsingReadBackAsTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _resumeFrame | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setAlphaRejectSettings | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setBindingType | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setColourBufferWriteEnabled | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setComputeTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setCullingMode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setDepthBias | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setDepthBufferCheckEnabled | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setDepthBufferFunction | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setDepthBufferParams | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setDepthBufferWriteEnabled | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setFog | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setGeometryTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setPointParameters | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setPointSpritesEnabled | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setPolygonMode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setProjectionMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setRenderTarget | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setSceneBlending | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setSeparateSceneBlending | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setSurfaceParams | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTessellationDomainTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTessellationHullTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureAddressingMode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureBlendMode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureBorderColour | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureCoordCalculation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureCoordSet | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureLayerAnisotropy | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureMipmapBias | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureProjectionRelativeTo | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureUnitCompareEnabled | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureUnitCompareFunction | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureUnitFiltering | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureUnitFiltering | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setTextureUnitSettings | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setVertexTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setViewMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setViewport | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setWorldMatrices | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _setWorldMatrix | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | _useLights | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderSystemBinding.cpp | addClipPlane | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | addClipPlane | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | addListener | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | areFixedFunctionLightsInViewSpace | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | attachRenderTarget | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | beginProfileEvent | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | bindGpuProgram | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | bindGpuProgramParameters | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | bindGpuProgramPassIterationParameters | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | clearFrameBuffer | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | convertColourValue | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | createHardwareOcclusionQuery | `Ogre::HardwareOcclusionQuery *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | createMultiRenderTarget | `Ogre::MultiRenderTarget *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | createRenderSystemCapabilities | `Ogre::RenderSystemCapabilities *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | destroyHardwareOcclusionQuery | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | destroyRenderTarget | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | destroyRenderTexture | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | destroyRenderWindow | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | detachRenderTarget | `Ogre::RenderTarget *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | endProfileEvent | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getCapabilities | `const Ogre::RenderSystemCapabilities *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getColourVertexElementType | `Ogre::VertexElementType` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getConfigOptions | `Ogre::ConfigOptionMap &` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getCustomAttribute | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getDisplayMonitorCount | `unsigned int` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getDriverVersion | `const Ogre::DriverVersion &` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getErrorDescription | `Ogre::String` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getFixedPipelineEnabled | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getFriendlyName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getGlobalInstanceVertexBuffer | `Ogre::HardwareVertexBufferSharedPtr` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getGlobalInstanceVertexBufferVertexDeclaration | `Ogre::VertexDeclaration *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getGlobalNumberOfInstances | `size_t` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getHorizontalTexelOffset | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getInvertVertexWinding | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getMaximumDepthInputValue | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getMinimumDepthInputValue | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getMutableCapabilities | `Ogre::RenderSystemCapabilities *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getNativeShadingLanguageVersion | `Ogre::uint16` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getRenderSystemEvents | `const Ogre::StringVector &` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getRenderTarget | `Ogre::RenderTarget *` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getRenderTargetIterator | `Ogre::RenderSystem::RenderTargetIterator` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getVerticalTexelOffset | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | getWBufferEnabled | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | hasAnisotropicMipMapFilter | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | isGpuProgramBound | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | isStaticBufferLockable | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | markProfileEvent | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | postExtraThreadsStarted | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | preExtraThreadsStarted | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | registerThread | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | reinitialise | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | removeListener | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | resetClipPlanes | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setAmbientLight | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setClipPlanes | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setConfigOption | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setCurrentPassIterationCount | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setDepthBufferFor | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setDeriveDepthBias | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setDrawBuffer | `bool` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setFixedPipelineEnabled | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setGlobalInstanceVertexBuffer | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setGlobalInstanceVertexBufferVertexDeclaration | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setGlobalNumberOfInstances | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setInvertVertexWinding | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setLightingEnabled | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setNormaliseNormals | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setScissorTest | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setShadingType | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setStencilBufferParams | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setStencilCheckEnabled | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setVertexBufferBinding | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setVertexDeclaration | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | setWBufferEnabled | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | shutdown | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | unbindGpuProgram | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | unregisterThread | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | useCustomRenderSystemCapabilities | `void` | deferred type | not in allow list |
+| Ogre/RenderSystemBinding.cpp | validateConfigOptions | `Ogre::String` | deferred type | not in allow list |
+| Ogre/RenderTargetBinding.cpp | _beginUpdate | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderTargetBinding.cpp | _detachDepthBuffer | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderTargetBinding.cpp | _endUpdate | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderTargetBinding.cpp | _getImpl | `Ogre::RenderTarget::Impl *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderTargetBinding.cpp | _updateViewportCullPhase01 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderTargetBinding.cpp | _updateViewportRenderPhase02 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RenderTargetBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/RenderTargetBinding.cpp | attachDepthBuffer | `bool` | deferred type | returns unbound Ogre type DepthBuffer (tier 3) |
+| Ogre/RenderTargetBinding.cpp | copyContentsToMemory | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/RenderTargetBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
+| Ogre/RenderTargetBinding.cpp | getDepthBuffer | `DepthBuffer *` | deferred type | returns unbound Ogre type DepthBuffer (tier 3) |
+| Ogre/RenderTargetBinding.cpp | getMetrics | `void` | unsupported type | out parameter (unsigned int & width) |
+| Ogre/RenderTargetBinding.cpp | getStatistics | `const Ogre::RenderTarget::FrameStats &` | deferred type | returns unbound Ogre type Ogre::RenderTarget::FrameStats (tier 3) |
+| Ogre/RenderTargetBinding.cpp | removeAllListeners | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/RenderTargetBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/RenderTargetBinding.cpp | requiresTextureFlipping | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/RenderTargetBinding.cpp | swapBuffers | `void` | excluded by design | re-enters render loop |
+| Ogre/RenderWindowBinding.cpp | create | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RenderWindowBinding.cpp | destroy | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RenderWindowBinding.cpp | getMetrics | `void` | unsupported type | out parameter (unsigned int & width) |
+| Ogre/RenderWindowBinding.cpp | isClosed | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/RenderWindowBinding.cpp | reposition | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/RenderWindowBinding.cpp | resize | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RenderWindowBinding.cpp | setFullscreen | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/ResourceBinding.cpp | _dirtyState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ResourceBinding.cpp | _fireLoadingComplete | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ResourceBinding.cpp | _firePreparingComplete | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ResourceBinding.cpp | _fireUnloadingComplete | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ResourceBinding.cpp | _notifyOrigin | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ResourceBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/ResourceBinding.cpp | copyParametersTo | `void` | deferred type | returns unbound Ogre type Ogre::StringInterface (tier 3) |
+| Ogre/ResourceBinding.cpp | getCreator | `Ogre::ResourceManager *` | deferred type | returns unbound Ogre type Ogre::ResourceManager (tier 3) |
+| Ogre/ResourceBinding.cpp | getParamDictionary | `Ogre::ParamDictionary *` | deferred type | returns unbound Ogre type Ogre::ParamDictionary (tier 3) |
+| Ogre/ResourceBinding.cpp | getParamDictionary | `const Ogre::ParamDictionary *` | deferred type | returns unbound Ogre type Ogre::ParamDictionary (tier 3) |
+| Ogre/ResourceBinding.cpp | getParameters | `const Ogre::ParameterList &` | unsupported type | unsupported return type (Ogre::ParameterList) |
+| Ogre/ResourceBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/ResourceBinding.cpp | setParameterList | `void` | unsupported type | unsupported arg type (Ogre::NameValuePairList) |
+| Ogre/ResourcePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/ResourcePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/ResourcePtrBinding.cpp | bind | `void` | excluded by design | takes ownership of an engine-owned object |
+| Ogre/ResourcePtrBinding.cpp | dynamicCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/ResourcePtrBinding.cpp | operator_arrow | `Ogre::Resource *` | excluded by design | use get() |
+| Ogre/ResourcePtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Resource> &` | excluded by design | operator |
+| Ogre/ResourcePtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Resource> &` | excluded by design | template method |
+| Ogre/ResourcePtrBinding.cpp | operator_mul | `Ogre::Resource &` | excluded by design | use get() |
+| Ogre/ResourcePtrBinding.cpp | setUseCount | `void` | excluded by design | corrupts reference counting |
+| Ogre/ResourcePtrBinding.cpp | staticCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/RootBinding.cpp | _fireFrameEnded | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _fireFrameEnded | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _fireFrameRenderingQueued | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _fireFrameRenderingQueued | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _fireFrameStarted | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _fireFrameStarted | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _getCurrentSceneManager | `Ogre::SceneManager *` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _popCurrentSceneManager | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _pushCurrentSceneManager | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _updateAllRenderTargets | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | _updateAllRenderTargets | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/RootBinding.cpp | addFrameListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/RootBinding.cpp | addMovableObjectFactory | `void` | deferred type | returns unbound Ogre type Ogre::MovableObjectFactory (tier 3) |
+| Ogre/RootBinding.cpp | addRenderSystem | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | addSceneManagerFactory | `void` | deferred type | returns unbound Ogre type Ogre::SceneManagerFactory (tier 3) |
+| Ogre/RootBinding.cpp | convertColourValue | `void` | unsupported type | out parameter (Ogre::uint32 * pDest) |
+| Ogre/RootBinding.cpp | createFileStream | `Ogre::DataStreamPtr` | unsupported type | unsupported return type (Ogre::DataStreamPtr) |
+| Ogre/RootBinding.cpp | createRenderQueueInvocationSequence | `Ogre::RenderQueueInvocationSequence *` | deferred type | returns unbound Ogre type Ogre::RenderQueueInvocationSequence (tier 3) |
+| Ogre/RootBinding.cpp | createRenderWindow | `Ogre::RenderWindow *` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | createRenderWindows | `bool` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | getAvailableRenderers | `const Ogre::RenderSystemList &` | unsupported type | unsupported return type (Ogre::RenderSystemList) |
+| Ogre/RootBinding.cpp | getCompositorManager2 | `CompositorManager2 *` | deferred type | returns unbound Ogre type CompositorManager2 (tier 3) |
+| Ogre/RootBinding.cpp | getFrameStats | `const FrameStats *` | deferred type | returns unbound Ogre type FrameStats (tier 3) |
+| Ogre/RootBinding.cpp | getInstalledPlugins | `const Ogre::Root::PluginInstanceList &` | unsupported type | unsupported return type (Ogre::Root::PluginInstanceList) |
+| Ogre/RootBinding.cpp | getMeshManager | `Ogre::MeshManager *` | deferred type | returns unbound Ogre type Ogre::MeshManager (tier 3) |
+| Ogre/RootBinding.cpp | getMovableObjectFactory | `Ogre::MovableObjectFactory *` | deferred type | returns unbound Ogre type Ogre::MovableObjectFactory (tier 3) |
+| Ogre/RootBinding.cpp | getMovableObjectFactoryIterator | `Ogre::Root::MovableObjectFactoryIterator` | unsupported type | Ogre iterator type |
+| Ogre/RootBinding.cpp | getRenderQueueInvocationSequence | `Ogre::RenderQueueInvocationSequence *` | deferred type | returns unbound Ogre type Ogre::RenderQueueInvocationSequence (tier 3) |
+| Ogre/RootBinding.cpp | getSceneManagerIterator | `Ogre::SceneManagerEnumerator::SceneManagerIterator` | unsupported type | Ogre iterator type |
+| Ogre/RootBinding.cpp | getSceneManagerMetaData | `const Ogre::SceneManagerMetaData *` | deferred type | returns unbound Ogre type Ogre::SceneManagerMetaData (tier 3) |
+| Ogre/RootBinding.cpp | getSceneManagerMetaDataIterator | `Ogre::SceneManagerEnumerator::MetaDataIterator` | unsupported type | Ogre iterator type |
+| Ogre/RootBinding.cpp | getTextureManager | `Ogre::TextureManager *` | deferred type | returns unbound Ogre type Ogre::TextureManager (tier 3) |
+| Ogre/RootBinding.cpp | getTimer | `Ogre::Timer *` | deferred type | returns unbound Ogre type Ogre::Timer (tier 3) |
+| Ogre/RootBinding.cpp | getWorkQueue | `Ogre::WorkQueue *` | deferred type | returns unbound Ogre type Ogre::WorkQueue (tier 3) |
+| Ogre/RootBinding.cpp | initialise | `Ogre::RenderWindow *` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | installPlugin | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | loadPlugin | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | openFileStream | `Ogre::DataStreamPtr` | unsupported type | unsupported return type (Ogre::DataStreamPtr) |
+| Ogre/RootBinding.cpp | removeFrameListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/RootBinding.cpp | removeMovableObjectFactory | `void` | deferred type | returns unbound Ogre type Ogre::MovableObjectFactory (tier 3) |
+| Ogre/RootBinding.cpp | removeSceneManagerFactory | `void` | deferred type | returns unbound Ogre type Ogre::SceneManagerFactory (tier 3) |
+| Ogre/RootBinding.cpp | renderOneFrame | `bool` | excluded by design | re-enters render loop |
+| Ogre/RootBinding.cpp | renderOneFrame | `bool` | excluded by design | re-enters render loop |
+| Ogre/RootBinding.cpp | restoreConfig | `bool` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | saveConfig | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | setRenderSystem | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | setWorkQueue | `void` | deferred type | returns unbound Ogre type Ogre::WorkQueue (tier 3) |
+| Ogre/RootBinding.cpp | showConfigDialog | `bool` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | startRendering | `void` | excluded by design | re-enters render loop |
+| Ogre/RootBinding.cpp | uninstallPlugin | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | unloadPlugin | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/RootBinding.cpp | useCustomRenderSystemCapabilities | `void` | deferred type | returns unbound Ogre type Ogre::RenderSystemCapabilities (tier 3) |
+| Ogre/SceneManagerBinding.cpp | _addAutotrackingSceneNode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _addCompositorTexture | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _applySceneAnimations | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _areRenderStateChangesSuppressed | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _calculateCurrentCastersBox | `Ogre::AxisAlignedBox` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _createSceneNode | `Ogre::SceneNode *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _cullPhase01 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _getActiveCompositorChain | `CompositorChain *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _getCombinedVisibilityMask | `Ogre::uint32` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _getCurrentRenderStage | `Ogre::SceneManager::IlluminationRenderStage` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _getEntityMemoryManager | `Ogre::ObjectMemoryManager &` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _getTmpVisibleObjectsList | `Ogre::VisibleObjectsPerThreadArray &` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _handleLodEvents | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _injectRenderWithPass | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _markGpuParamsDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _notifyEntityMaterialLodChanged | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _notifyEntityMeshLodChanged | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _notifyMovableObjectLodChanged | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _pauseRendering | `Ogre::SceneManager::RenderContext *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _queueSkiesForRendering | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _removeAutotrackingSceneNode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _removeCompositorTextures | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _renderPhase02 | `void` | excluded by design | re-enters render loop |
+| Ogre/SceneManagerBinding.cpp | _renderQueueGroupObjects | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _renderVisibleObjects | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _resumeRendering | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setActiveCompositorChain | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setCurrentRenderStage | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setCurrentShadowNode | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setDestinationRenderSystem | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setPass | `const Ogre::Pass *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setSkyBox | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setSkyDome | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setSkyPlane | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _setViewport | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _suppressRenderStateChanges | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | _updateWorkerThread | `unsigned long` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneManagerBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | addLodListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | addRenderObjectListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | addRenderQueueListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | clearScene | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | createAABBQuery | `Ogre::AxisAlignedBoxSceneQuery *` | deferred type | returns unbound Ogre type Ogre::AxisAlignedBoxSceneQuery (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createBillboardChain | `Ogre::BillboardChain *` | deferred type | returns unbound Ogre type Ogre::BillboardChain (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createBillboardSet | `Ogre::BillboardSet *` | deferred type | returns unbound Ogre type Ogre::BillboardSet (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createIntersectionQuery | `Ogre::IntersectionSceneQuery *` | deferred type | returns unbound Ogre type Ogre::IntersectionSceneQuery (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createMovableObject | `Ogre::MovableObject *` | unsupported type | unsupported arg type (const NameValuePairList*) |
+| Ogre/SceneManagerBinding.cpp | createParticleSystem | `Ogre::ParticleSystem *` | deferred type | returns unbound Ogre type Ogre::ParticleSystem (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createParticleSystem | `Ogre::ParticleSystem *` | deferred type | returns unbound Ogre type Ogre::ParticleSystem (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createPlaneBoundedVolumeQuery | `Ogre::PlaneBoundedVolumeListSceneQuery *` | deferred type | returns unbound Ogre type Ogre::PlaneBoundedVolumeListSceneQuery (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createRayQuery | `Ogre::RaySceneQuery *` | deferred type | returns unbound Ogre type Ogre::RaySceneQuery (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createRibbonTrail | `Ogre::RibbonTrail *` | deferred type | returns unbound Ogre type Ogre::RibbonTrail (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createSkeletonInstance | `Ogre::SkeletonInstance *` | deferred type | returns unbound Ogre type Ogre::SkeletonInstance (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createSphereQuery | `Ogre::SphereSceneQuery *` | deferred type | returns unbound Ogre type Ogre::SphereSceneQuery (tier 3) |
+| Ogre/SceneManagerBinding.cpp | createStaticGeometry | `Ogre::StaticGeometry *` | deferred type | returns unbound Ogre type Ogre::StaticGeometry (tier 3) |
+| Ogre/SceneManagerBinding.cpp | destroyAllAnimationStates | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllAnimations | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllBillboardChains | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllBillboardSets | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllCameras | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllEntities | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllInstanceManagers | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllLights | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllManualObjects | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllMovableObjects | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllMovableObjectsByType | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllParticleSystems | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllRibbonTrails | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyAllStaticGeometry | `void` | excluded by design | owned by the game's startup and shutdown |
+| Ogre/SceneManagerBinding.cpp | destroyBillboardChain | `void` | deferred type | returns unbound Ogre type Ogre::BillboardChain (tier 3) |
+| Ogre/SceneManagerBinding.cpp | destroyBillboardSet | `void` | deferred type | returns unbound Ogre type Ogre::BillboardSet (tier 3) |
+| Ogre/SceneManagerBinding.cpp | destroyParticleSystem | `void` | deferred type | returns unbound Ogre type Ogre::ParticleSystem (tier 3) |
+| Ogre/SceneManagerBinding.cpp | destroyQuery | `void` | deferred type | returns unbound Ogre type Ogre::SceneQuery (tier 3) |
+| Ogre/SceneManagerBinding.cpp | destroyRibbonTrail | `void` | deferred type | returns unbound Ogre type Ogre::RibbonTrail (tier 3) |
+| Ogre/SceneManagerBinding.cpp | destroySkeletonInstance | `void` | deferred type | returns unbound Ogre type Ogre::SkeletonInstance (tier 3) |
+| Ogre/SceneManagerBinding.cpp | executeUserScalableTask | `void` | deferred type | returns unbound Ogre type UniformScalableTask (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getAnimationIterator | `Ogre::SceneManager::AnimationIterator` | unsupported type | Ogre iterator type |
+| Ogre/SceneManagerBinding.cpp | getAnimationStateIterator | `Ogre::AnimationStateIterator` | unsupported type | Ogre iterator type |
+| Ogre/SceneManagerBinding.cpp | getAnimations | `const Ogre::SceneManager::AnimationList &` | unsupported type | unsupported return type (Ogre::SceneManager::AnimationList) |
+| Ogre/SceneManagerBinding.cpp | getCameraIterator | `Ogre::SceneManager::CameraIterator` | unsupported type | Ogre iterator type |
+| Ogre/SceneManagerBinding.cpp | getCameras | `const Ogre::SceneManager::CameraList &` | unsupported type | unsupported return type (Ogre::SceneManager::CameraList) |
+| Ogre/SceneManagerBinding.cpp | getGlobalLightList | `const Ogre::LightListInfo &` | deferred type | returns unbound Ogre type Ogre::LightListInfo (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getLightClippingPlanes | `const Ogre::PlaneList &` | unsupported type | unsupported return type (Ogre::PlaneList) |
+| Ogre/SceneManagerBinding.cpp | getLightScissorRect | `const Ogre::RealRect &` | deferred type | returns unbound Ogre type Ogre::RealRect (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getMinMaxDepthRange | `void` | unsupported type | out parameter (Ogre::Real & outMin) |
+| Ogre/SceneManagerBinding.cpp | getMovableObjectIterator | `Ogre::SceneManager::MovableObjectIterator` | unsupported type | Ogre iterator type |
+| Ogre/SceneManagerBinding.cpp | getOption | `bool` | unsupported type | raw pointer argument or return |
+| Ogre/SceneManagerBinding.cpp | getOptionKeys | `bool` | unsupported type | unsupported arg type (StringVector&) |
+| Ogre/SceneManagerBinding.cpp | getOptionValues | `bool` | unsupported type | unsupported arg type (StringVector&) |
+| Ogre/SceneManagerBinding.cpp | getQueuedRenderableVisitor | `Ogre::SceneManager::SceneMgrQueuedRenderableVisitor *` | deferred type | returns unbound Ogre type Ogre::SceneManager::SceneMgrQueuedRenderableVisitor (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getSkyBoxGenParameters | `const Ogre::SceneManager::SkyBoxGenParameters &` | deferred type | returns unbound Ogre type Ogre::SceneManager::SkyBoxGenParameters (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getSkyDomeGenParameters | `const Ogre::SceneManager::SkyDomeGenParameters &` | deferred type | returns unbound Ogre type Ogre::SceneManager::SkyDomeGenParameters (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getSkyPlaneGenParameters | `const Ogre::SceneManager::SkyPlaneGenParameters &` | deferred type | returns unbound Ogre type Ogre::SceneManager::SkyPlaneGenParameters (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getStaticGeometry | `Ogre::StaticGeometry *` | deferred type | returns unbound Ogre type Ogre::StaticGeometry (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getSuggestedViewpoint | `Ogre::ViewPoint` | deferred type | returns unbound Ogre type Ogre::ViewPoint (tier 3) |
+| Ogre/SceneManagerBinding.cpp | getTypeName | `const Ogre::String &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SceneManagerBinding.cpp | manualRender | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| Ogre/SceneManagerBinding.cpp | manualRender | `void` | deferred type | returns unbound Ogre type Ogre::Renderable (tier 3) |
+| Ogre/SceneManagerBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | removeLodListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | removeRenderObjectListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | removeRenderQueueListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SceneManagerBinding.cpp | setOption | `bool` | unsupported type | raw pointer argument or return |
+| Ogre/SceneManagerBinding.cpp | setQueuedRenderableVisitor | `void` | deferred type | returns unbound Ogre type Ogre::SceneManager::SceneMgrQueuedRenderableVisitor (tier 3) |
+| Ogre/SceneManagerBinding.cpp | updateAllBounds | `void` | unsupported type | unsupported arg type (const ObjectMemoryManagerVec&) |
+| Ogre/SceneManagerBinding.cpp | updateSceneGraph | `void` | excluded by design | re-enters render loop |
+| Ogre/SceneNodeBinding.cpp | _callMemoryChangeListeners | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneNodeBinding.cpp | _notifyStaticDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SceneNodeBinding.cpp | getAttachedObjectIterator | `Ogre::SceneNode::ObjectIterator` | unsupported type | Ogre iterator type |
+| Ogre/SceneNodeBinding.cpp | getAttachedObjectIterator | `Ogre::SceneNode::ConstObjectIterator` | unsupported type | Ogre iterator type |
+| Ogre/SceneNodeBinding.cpp | setListener | `void` | excluded by design | requires a C++ listener implementation |
+| Ogre/SkeletonBinding.cpp | _buildMapBoneByHandle | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _buildMapBoneByName | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _getAnimationImpl | `Ogre::Animation *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _getBoneMatrices | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _initAnimationState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _mergeSkeletonAnimations | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _notifyManualBoneStateChange | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _notifyManualBonesDirty | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _refreshAnimationState | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | _updateTransforms | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SkeletonBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonBinding.cpp | getBoneIterator | `Ogre::Skeleton::BoneIterator` | unsupported type | Ogre iterator type |
+| Ogre/SkeletonBinding.cpp | getBoneIteratorConst | `Ogre::Skeleton::ConstBoneIterator` | unsupported type | Ogre iterator type |
+| Ogre/SkeletonBinding.cpp | getLinkedSkeletonAnimationSourceIterator | `Ogre::Skeleton::LinkedSkeletonAnimSourceIterator` | unsupported type | Ogre iterator type |
+| Ogre/SkeletonBinding.cpp | getRootBoneIterator | `Ogre::Skeleton::BoneIterator` | unsupported type | Ogre iterator type |
+| Ogre/SkeletonBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonBinding.cpp | setAnimationState | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SkeletonPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/SkeletonPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/SkeletonPtrBinding.cpp | bind | `void` | excluded by design | takes ownership of an engine-owned object |
+| Ogre/SkeletonPtrBinding.cpp | dynamicCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/SkeletonPtrBinding.cpp | operator_arrow | `Ogre::Skeleton *` | excluded by design | use get() |
+| Ogre/SkeletonPtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Skeleton> &` | excluded by design | operator |
+| Ogre/SkeletonPtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Skeleton> &` | excluded by design | template method |
+| Ogre/SkeletonPtrBinding.cpp | operator_mul | `Ogre::Skeleton &` | excluded by design | use get() |
+| Ogre/SkeletonPtrBinding.cpp | setUseCount | `void` | excluded by design | corrupts reference counting |
+| Ogre/SkeletonPtrBinding.cpp | staticCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/SubEntityBinding.cpp | _getBuffersMarkedForAnimation | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _getHardwareVertexAnimVertexData | `Ogre::VertexData *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _getSkelAnimTempBufferInfo | `Ogre::TempBlendedBufferInfo *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _getSkelAnimVertexData | `Ogre::VertexData *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _getSoftwareVertexAnimVertexData | `Ogre::VertexData *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _getVertexAnimTempBufferInfo | `Ogre::TempBlendedBufferInfo *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _getVertexAnimTempBufferInfo | `const Ogre::TempBlendedBufferInfo *` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _markBuffersUnusedForAnimation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _markBuffersUsedForAnimation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _restoreBuffersForUnusedAnimation | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/SubEntityBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/SubEntityBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SubEntityBinding.cpp | getRenderOperation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SubEntityBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| Ogre/SubEntityBinding.cpp | getRenderSystemData | `Ogre::Renderable::RenderSystemData *` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
+| Ogre/SubEntityBinding.cpp | getSubMesh | `Ogre::SubMesh *` | deferred type | returns unbound Ogre type Ogre::SubMesh (tier 3) |
+| Ogre/SubEntityBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/SubEntityBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
+| Ogre/SubEntityBinding.cpp | getUserAny | `const Ogre::Any &` | excluded by design | deprecated |
+| Ogre/SubEntityBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/SubEntityBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
+| Ogre/SubEntityBinding.cpp | getVertexDataForBinding | `Ogre::VertexData *` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
+| Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * xform) |
+| Ogre/SubEntityBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
+| Ogre/SubEntityBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
+| Ogre/SubEntityBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
+| Ogre/TextureBinding.cpp | _loadImages | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureBinding.cpp | copyToTexture | `void` | unsupported type | out parameter (Ogre::TexturePtr & target) |
+| Ogre/TextureBinding.cpp | createShaderAccessPoint | `void` | unsupported type | out parameter (Ogre::PixelFormat * format) |
+| Ogre/TextureBinding.cpp | getBuffer | `Ogre::HardwarePixelBufferSharedPtr` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/TextureBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
+| Ogre/TextureBinding.cpp | loadRawData | `void` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, PixelFormat) |
+| Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
+| Ogre/TexturePtrBinding.cpp | bind | `void` | excluded by design | takes ownership of an engine-owned object |
+| Ogre/TexturePtrBinding.cpp | dynamicCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/TexturePtrBinding.cpp | operator_arrow | `Ogre::Texture *` | excluded by design | use get() |
+| Ogre/TexturePtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Texture> &` | excluded by design | operator |
+| Ogre/TexturePtrBinding.cpp | operator_assign | `Ogre::SharedPtr<Ogre::Texture> &` | excluded by design | template method |
+| Ogre/TexturePtrBinding.cpp | operator_mul | `Ogre::Texture &` | excluded by design | use get() |
+| Ogre/TexturePtrBinding.cpp | setUseCount | `void` | excluded by design | corrupts reference counting |
+| Ogre/TexturePtrBinding.cpp | staticCast | `Ogre::SharedPtr<Y>` | excluded by design | template method |
+| Ogre/TextureUnitStateBinding.cpp | _getAnimController | `Ogre::Controller<Ogre::Real> *` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _getTexturePtr | `const Ogre::TexturePtr &` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _getTexturePtr | `const Ogre::TexturePtr &` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _load | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _notifyNeedsRecompile | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _notifyParent | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _prepare | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _setTexturePtr | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _setTexturePtr | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _unload | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | _unprepare | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/TextureUnitStateBinding.cpp | addEffect | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | addFrameTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | applyTextureAliases | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | calculateSize | `size_t` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | deleteFrameTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getAlphaBlendMode | `const Ogre::LayerBlendModeEx &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getAnimationDuration | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getBindingType | `Ogre::TextureUnitState::BindingType` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getColourBlendFallbackDest | `Ogre::SceneBlendFactor` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getColourBlendFallbackSrc | `Ogre::SceneBlendFactor` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getColourBlendMode | `const Ogre::LayerBlendModeEx &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getContentType | `Ogre::TextureUnitState::ContentType` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getCurrentFrame | `unsigned int` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getDesiredFormat | `Ogre::PixelFormat` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getEffects | `const Ogre::TextureUnitState::EffectMap &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getFrameTextureName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getGamma | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getIsAlpha | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getNumFrames | `unsigned int` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getNumMipmaps | `int` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getParent | `Ogre::Pass *` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getReferencedMRTIndex | `size_t` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getReferencedTextureName | `Ogre::IdString` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureAddressingMode | `const Ogre::TextureUnitState::UVWAddressingMode &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureAnisotropy | `unsigned int` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureBorderColour | `const Ogre::ColourValue &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureCompareEnabled | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureCompareFunction | `Ogre::CompareFunction` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureCoordSet | `unsigned int` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureDimensions | `std::pair<size_t, size_t>` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureFiltering | `Ogre::FilterOptions` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureMipmapBias | `float` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureName | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureNameAlias | `const Ogre::String &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureRotate | `const Ogre::Radian &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureTransform | `const Ogre::Matrix4 &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureType | `Ogre::TextureType` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureUScale | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureUScroll | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureVScale | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | getTextureVScroll | `Ogre::Real` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | hasViewRelativeTextureCoordinateGeneration | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | is3D | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | isBlank | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | isCubic | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | isDefaultFiltering | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | isHardwareGammaEnabled | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | isLoaded | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | isTextureLoadFailing | `bool` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | operator_assign | `Ogre::TextureUnitState &` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | removeAllEffects | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | removeEffect | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | retryTextureLoad | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setAlphaOperation | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setAnimatedTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setAnimatedTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setBindingType | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setBlank | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setColourOpMultipassFallback | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setColourOperation | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setColourOperationEx | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setCompositorReference | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setContentType | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setCubicTexture | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setCubicTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setCubicTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setCurrentFrame | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setDesiredFormat | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setEnvironmentMap | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setFrameTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setGamma | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setHardwareGammaEnabled | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setIsAlpha | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setNumMipmaps | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setProjectiveTexturing | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setRotateAnimation | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setScrollAnimation | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTexture | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureAddressingMode | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureAddressingMode | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureAddressingMode | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureAnisotropy | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureBorderColour | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureCompareEnabled | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureCompareFunction | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureCoordSet | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureFiltering | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureFiltering | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureFiltering | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureMipmapBias | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureName | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureNameAlias | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureRotate | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureScale | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureScroll | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureTransform | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureUScale | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureUScroll | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureVScale | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTextureVScroll | `void` | deferred type | not in allow list |
+| Ogre/TextureUnitStateBinding.cpp | setTransformAnimation | `void` | deferred type | not in allow list |
+| Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | out parameter (Ogre::Real *const r) |
+| Ogre/Vector2Binding.cpp | operator_assign | `Ogre::Vector2 &` | excluded by design | operator |
+| Ogre/Vector2Binding.cpp | operator_assign | `Ogre::Vector2 &` | excluded by design | operator |
+| Ogre/Vector2Binding.cpp | operator_gt | `bool` | excluded by design | operator |
+| Ogre/Vector2Binding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/Vector2Binding.cpp | operator_plus | `const Ogre::Vector2 &` | excluded by design | operator |
+| Ogre/Vector2Binding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/Vector2Binding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/Vector2Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Vector2 & other) |
+| Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | out parameter (Ogre::Real *const r) |
+| Ogre/Vector3Binding.cpp | operator_assign | `Ogre::Vector3 &` | excluded by design | operator |
+| Ogre/Vector3Binding.cpp | operator_assign | `Ogre::Vector3 &` | excluded by design | operator |
+| Ogre/Vector3Binding.cpp | operator_gt | `bool` | excluded by design | operator |
+| Ogre/Vector3Binding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/Vector3Binding.cpp | operator_plus | `const Ogre::Vector3 &` | excluded by design | operator |
+| Ogre/Vector3Binding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/Vector3Binding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/Vector3Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Vector3 & other) |
+| Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | raw pointer argument or return |
+| Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | out parameter (Ogre::Real *const r) |
+| Ogre/Vector4Binding.cpp | operator_assign | `Ogre::Vector4 &` | excluded by design | operator |
+| Ogre/Vector4Binding.cpp | operator_assign | `Ogre::Vector4 &` | excluded by design | operator |
+| Ogre/Vector4Binding.cpp | operator_assign | `Ogre::Vector4 &` | excluded by design | operator |
+| Ogre/Vector4Binding.cpp | operator_ne | `bool` | excluded by design | operator |
+| Ogre/Vector4Binding.cpp | operator_plus | `const Ogre::Vector4 &` | excluded by design | operator |
+| Ogre/Vector4Binding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/Vector4Binding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
+| Ogre/Vector4Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Vector4 & other) |
+| Ogre/ViewportBinding.cpp | _clearUpdatedFlag | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | _getRenderQueueInvocationSequence | `Ogre::RenderQueueInvocationSequence *` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | _isUpdated | `bool` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | _setVisibilityMask | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | _updateCullPhase01 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | _updateDimensions | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | _updateRenderPhase02 | `void` | excluded by design | internal API (underscore prefix) |
+| Ogre/ViewportBinding.cpp | getActualDimensions | `void` | unsupported type | out parameter (int & left) |
+| Ogre/ViewportBinding.cpp | pointOrientedToScreen | `void` | unsupported type | out parameter (Ogre::Vector2 & outv) |
+| Ogre/ViewportBinding.cpp | pointOrientedToScreen | `void` | unsupported type | out parameter (Ogre::Real & screenX) |
+

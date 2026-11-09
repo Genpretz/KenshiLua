@@ -1,17 +1,28 @@
 # generate_bindings_reference.py
 
-"""Generate a markdown reference of all Lua bindings.
+"""Generate the markdown references of the Lua bindings, one per binding library.
 
-The script scans `src/Bindings/*.cpp` for field and method bindings,
-extracts the C++ class names, header locations, read/write flags, and
-creates usage examples. It also extracts enum bindings from files
-ending with `EnumBinding.cpp`. It follows the setMetatableParent links
-installed at startup to list each class's parent classes and the members
-it inherits from them.
+The Kenshi reference (`docs/BindingsReference.md`) scans the hand-written
+sources under `src/Bindings/Kenshi` for field and method bindings, extracts
+the C++ class names, header locations, read/write flags, and creates usage
+examples. A managed library (a `src/Bindings/<Library>/binding.toml` with
+`mode = "managed"`, such as Ogre) is documented from its generated sources
+instead: the SDK header from the file banner, signatures from the provenance
+lines, properties from the `__getters`/`__setters` registration, constants from
+the class-table index, and ignored members from the skip blocks. Its output is
+the `docs_reference` named in its binding.toml (`docs/OgreReference.md`), with
+an optional hand-written overview from `tools/docs/preambles/<output name>`.
 
-Output: `docs/BindingsReference.md`
+Both follow the setMetatableParent links installed at startup (the Kenshi
+registry and each managed `Register.cpp`) to list parent classes and inherited
+members, and link to the reference that documents a class from another
+library. The MyGUI reference stays with `generate_mygui_reference.py`.
+
+Usage:
+    python tools/docs/generate_bindings_reference.py
 """
 
+import json
 import os
 import re
 import pathlib
@@ -25,8 +36,17 @@ from generate_binding_inventory import infer_return_contract
 BINDINGS_DIR = PROJECT_ROOT / "src" / "Bindings"
 HEADERS_DIR = PROJECT_ROOT / "extern" / "KenshiLib" / "Include" / "kenshi"
 REGISTER_BINDINGS_PATH = PROJECT_ROOT / "src" / "Lua" / "RegisterBindings.cpp"
+MODELS_DIR = PROJECT_ROOT / "tools" / "bindings" / "models"
+PREAMBLES_DIR = PROJECT_ROOT / "tools" / "docs" / "preambles"
 DOCS_DIR = PROJECT_ROOT / "docs"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
+
+sys.path.insert(0, str(PROJECT_ROOT / "tools" / "luals"))
+import sdk_headers  # noqa: E402
+
+KENSHI_REFERENCE = "BindingsReference.md"
+MYGUI_REFERENCE = "MyGUIReference.md"
+REFERENCE_TITLES = {KENSHI_REFERENCE: "Bindings Reference", MYGUI_REFERENCE: "MyGUI Reference"}
 
 GET_METATABLE_NAME = re.compile(r'getMetatableName\(\)\s*\{?\s*return\s*\"([^\"]+)\"')
 METATABLE_ARGUMENT = r'\s*(\w+Binding::getMetatableName\s*\(\s*\)|getMetatableName\s*\(\s*\)|"[^"]+")\s*'
@@ -1111,6 +1131,31 @@ def documented_in_mygui_reference(path: pathlib.Path) -> bool:
     """Return whether a binding source belongs to the MyGUI Reference rather than this one."""
     return 'MyGUI' in path.parts or path.name == 'BaseLayoutBinding.cpp'
 
+def library_configs():
+    """Binding libraries by name, from the src/Bindings/*/binding.toml registry."""
+    return {config.name: config for config in sdk_headers.library_registry(PROJECT_ROOT)}
+
+def managed_configs():
+    """Libraries whose sources the generator emits, in registry order."""
+    return [config for config in sdk_headers.library_registry(PROJECT_ROOT) if config.mode == "managed"]
+
+def library_of(path: pathlib.Path) -> str:
+    return sdk_headers.library_name_for_path(path, PROJECT_ROOT)
+
+def documented_in_managed_reference(path: pathlib.Path, configs) -> bool:
+    """Return whether a binding source is documented by a managed library's own reference."""
+    config = configs.get(library_of(path))
+    return config is not None and config.mode == "managed"
+
+def reference_output(config) -> str:
+    """Output file name of a managed library's reference (`docs_reference` in its binding.toml)."""
+    if not config.docs_reference:
+        raise ValueError(f"{config.path}: managed library {config.name} names no docs_reference")
+    return pathlib.Path(config.docs_reference).name
+
+def reference_title(file: str) -> str:
+    return REFERENCE_TITLES.get(file, file)
+
 def find_binding_registrations():
     """Map each binding class under src/Bindings to (metatable, source path, registration body).
 
@@ -1156,12 +1201,26 @@ def parse_metatable_parents(inheritance_body, binding_bodies, binding_metatables
             parents[child] = parent
     return parents
 
-def find_metatable_parents(registrations):
-    """Read the runtime inheritance links from registerInheritance and the binding registrations."""
+def inheritance_bodies():
+    """The registerInheritance bodies: the Kenshi registry, then each managed library's Register.cpp."""
     registry = strip_cpp_comments(REGISTER_BINDINGS_PATH.read_text(encoding='utf-8', errors='ignore'))
     inheritance_body = find_function_body(registry, "static void registerInheritance(lua_State* L)")
     if not inheritance_body:
         raise ValueError(f"could not find registerInheritance in {REGISTER_BINDINGS_PATH}")
+    bodies = [inheritance_body]
+    for config in managed_configs():
+        register_path = config.source_dir / config.register_file
+        if not register_path.is_file():
+            continue
+        text = strip_cpp_comments(register_path.read_text(encoding='utf-8', errors='ignore'))
+        body = find_function_body(text, "static void registerInheritance(lua_State* L)")
+        if body:
+            bodies.append(body)
+    return "\n".join(bodies)
+
+def find_metatable_parents(registrations):
+    """Read the runtime inheritance links from every registerInheritance and the binding registrations."""
+    inheritance_body = inheritance_bodies()
     binding_bodies = {binding: body for binding, (_, _, body) in registrations.items()}
     binding_metatables = {binding: metatable for binding, (metatable, _, _) in registrations.items()}
     return parse_metatable_parents(inheritance_body, binding_bodies, binding_metatables)
@@ -1217,9 +1276,11 @@ def escape_table_cell(text: str) -> str:
     cleaned = re.sub(r'[\r\n]+', ' ', str(text)).strip()
     return re.sub(r'(?<!\\)\|', r'\|', cleaned)
 
-def generate_markdown(data_by_class, enums, parents, mygui_metatables):
-    """Render the reference. parents maps child metatables to parent metatables,
-    and mygui_metatables holds the metatables documented in the MyGUI Reference."""
+def generate_markdown(data_by_class, enums, parents, documented, other_references=()):
+    """Render the Kenshi reference. parents maps child metatables to parent metatables;
+    documented maps metatables documented in another reference to (file, link text,
+    anchor); other_references lists (title, file, description) of the managed
+    libraries' references."""
     lines = [
         "# Bindings Reference",
         "",
@@ -1235,6 +1296,10 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
         "- **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.",
         "- **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.",
         "- **MyGUI User Interface**: For MyGUI widgets, dialogs, layouts, properties, and event callbacks, see the dedicated [MyGUI Reference](MyGUIReference.md).",
+    ]
+    for title, file, description in other_references:
+        lines.append(f"- **{title.replace(' Reference', '')}**: For {description}, see the dedicated [{title}]({file}).")
+    lines += [
         "",
         "### Inheritance",
         "- **Inherits from** lists a class's parent class, then that class's parent, and so on. An object can use the fields and methods of every class in the list.",
@@ -1245,9 +1310,11 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
         "- **Enclosing Class** names the class a nested type is declared in. It is not a parent class.",
         "",
         "## Table of Contents",
-        "- [MyGUI UI Reference](MyGUIReference.md)"
+        "- [MyGUI UI Reference](MyGUIReference.md)",
     ]
-    
+    for title, file, _ in other_references:
+        lines.append(f"- [{title}]({file})")
+
     cleaned_data = {}
     for cls, val in data_by_class.items():
         if cls in ("MyGui", "MyGUI"):
@@ -1276,8 +1343,10 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
             display = cleaned_data[cls][3]
             return f"[`{display}`](#{make_anchor(display)})"
         name = metatable[len("KenshiLua."):] if metatable.startswith("KenshiLua.") else metatable
-        if metatable in mygui_metatables:
-            return f"[`{name}`](MyGUIReference.md#{make_anchor(name.split('.')[-1])})"
+        elsewhere = documented.get(metatable)
+        if elsewhere:
+            file, text, anchor = elsewhere
+            return f"[`{text}`]({file}#{anchor})"
         return f"`{name}`"
 
     # Generate TOC
@@ -1415,8 +1484,8 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
                     ancestor_members.append((ancestor, None, None))
             for ancestor, a_fields, a_methods, a_static in inherited_members(fields, methods, ancestor_members):
                 if a_fields is None:
-                    if ancestor in mygui_metatables:
-                        note = "its fields and methods are listed in the MyGUI Reference."
+                    if ancestor in documented:
+                        note = f"its fields and methods are listed in the {reference_title(documented[ancestor][0])}."
                     else:
                         note = "its fields and methods are not listed in this reference."
                     inherited_lines.append(f"**From {class_link(ancestor)}:** {note}")
@@ -1448,33 +1517,435 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
 
     return "\n".join(lines)
 
-def build_reference():
-    """Build the reference text without modifying the committed output."""
+REG_TABLE = re.compile(r"static\s+const\s+luaL_Reg\s+(\w+)\s*\[\]\s*=\s*\{(.*?)\}\s*;", re.DOTALL)
+REG_ENTRY = re.compile(r'\{\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)\s*\}')
+REGISTER_CALL = r'register%s\s*\(\s*L\s*,\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)'
+
+def load_model(library: str):
+    """The committed binding model of a managed library (typedefs and enums for type mapping)."""
+    path = MODELS_DIR / (library + ".json")
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+def registered_lua_enums():
+    """Lua enum tables registered by every *EnumBinding.cpp (Ogre.Node.TransformSpace, CrimeEnum)."""
+    import generate_definitions  # noqa: E402  (tools/luals, on sys.path)
+    global_enums, nested_enums = generate_definitions.parse_enums()
+    return set(global_enums) | {
+        parent + "." + field for parent, fields in nested_enums.items() for field in fields
+    }
+
+def cpp_to_lua_map(registrations):
+    """C++ type -> Lua class name for every registered binding (banner types for managed files)."""
+    mapping = {}
+    for metatable, path, _ in registrations.values():
+        lua_type = metatable[len("KenshiLua."):] if metatable.startswith("KenshiLua.") else metatable
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        banner = sdk_headers.parse_banner(text) if sdk_headers.is_managed_source(text) else None
+        if banner:
+            mapping[banner["type"]] = lua_type
+        mapping.setdefault(lua_type.replace(".", "::"), lua_type)
+    return mapping
+
+def sdk_header_path(config, banner_header: str) -> str:
+    """Repository path of the SDK header a managed banner names (`ogre/OgreNode.h`)."""
+    relative = banner_header.replace("\\", "/")
+    if config.include_prefix and relative.startswith(config.include_prefix):
+        relative = relative[len(config.include_prefix):]
+    return (pathlib.Path(config.header_root) / relative).as_posix()
+
+def format_cpp_signature(signature) -> str:
+    params = ", ".join(
+        param["type"] + (" " + param["name"] if param["name"] else "") for param in signature["params"]
+    )
+    return f"{signature['owner']}::{signature['name']}({params}){' const' if signature['const'] else ''}"
+
+def provenance_overload(signature, mapper, config, static: bool):
+    """One documented overload from a provenance line, typed as the LuaLS definitions type it."""
+    contract = sdk_headers.provenance_signature(signature, mapper, static=static, out_params=config.out_params)
+    return {
+        "args": [
+            {"name": param["name"] + ("?" if param.get("optional") else ""), "type": param["type"]}
+            for param in contract["params"]
+        ],
+        "ret_type": ", ".join(contract["returns"]) if contract["returns"] else "void",
+        "source": f"{signature['header']}:{signature['line']}",
+        "cpp": format_cpp_signature(signature),
+    }
+
+def parse_managed_binding_file(path: pathlib.Path, config, mapper):
+    """Document one generated binding source from its registration and provenance lines.
+
+    Returns None for sources without a registerBinding (the library's Register.cpp,
+    enum file and helpers)."""
+    import generate_binding_inventory  # noqa: E402  (tools/luals, on sys.path)
+
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    stripped = strip_cpp_comments(text)
+    match = re.search(r"\bvoid\s+(\w+Binding)::registerBinding\b", stripped)
+    if not match:
+        return None
+    binding = match.group(1)
+    class_prefix = binding[:-len("Binding")]
+    register_body = find_function_body(stripped, binding + "::registerBinding")
+    header_file = path.with_suffix(".h")
+    header_text = header_file.read_text(encoding="utf-8", errors="ignore") if header_file.is_file() else ""
+    meta_match = GET_METATABLE_NAME.search(header_text) or GET_METATABLE_NAME.search(text)
+    if not meta_match:
+        raise ValueError(f"{path}: managed binding {binding} has no metatable literal")
+    metatable = meta_match.group(1)
+    display_name = metatable[len("KenshiLua."):] if metatable.startswith("KenshiLua.") else metatable
+    banner = sdk_headers.parse_banner(text)
+    if banner is None:
+        raise ValueError(f"{path}: managed binding {binding} has no '// Source:' banner")
+    provenance = sdk_headers.parse_provenance(text, class_prefix)
+    tables = {name: REG_ENTRY.findall(body) for name, body in REG_TABLE.findall(register_body)}
+    static_names = re.findall(REGISTER_CALL % "StaticMethod", register_body)
+
+    methods = []
+    names = [(name, False) for name, _ in tables.get("methods", []) if not name.startswith("__")]
+    listed = {name for name, _ in names}
+    names.extend((name, True) for name, _ in static_names if name not in listed)
+    for lua_name, is_static in names:
+        overloads = [
+            provenance_overload(signature, mapper, config, is_static)
+            for signature in provenance["methods"].get(lua_name, [])
+        ]
+        first = overloads[0] if overloads else {"args": [], "ret_type": "", "source": "", "cpp": ""}
+        methods.append({
+            "lua_name": lua_name,
+            "is_static": is_static,
+            "args": first["args"],
+            "ret_type": first["ret_type"],
+            "source": first["source"],
+            "overloads": overloads if len(overloads) > 1 else [],
+        })
+
+    getters = [name for name, _ in re.findall(REGISTER_CALL % "Getter", register_body)]
+    setters = {name for name, _ in re.findall(REGISTER_CALL % "Setter", register_body)}
+    fields = []
+    for name in getters + sorted(setters - set(getters)):
+        field = provenance["fields"].get(name)
+        lua_type, nullable = mapper.lua_type(field["type"]) if field else (None, False)
+        fields.append({
+            "lua_name": name,
+            "type": (lua_type + ("|nil" if nullable else "")) if lua_type else "unknown",
+            "rw": ("RW" if name in setters else "R") if name in getters else "W",
+            "source": f"{field['header']}:{field['line']}" if field else "",
+        })
+
+    constructors = [
+        provenance_overload(signature, mapper, config, True) for signature in provenance["constructors"]
+    ]
+    constants = generate_binding_inventory.parse_class_constants(text, class_prefix)
+    for constant in constants:
+        constant["type"] = generate_binding_inventory.constant_lua_type(constant, config, mapper)
+    class_tables = re.findall(r'pushGlobalTablePath\s*\(\s*L\s*,\s*"([^"]+)"\s*\)', register_body)
+    cpp_type = banner["type"]
+    type_parts = cpp_type.split("::")
+    enclosing_cpp = "::".join(type_parts[:-1]) if len(type_parts) > 2 and "<" not in cpp_type else None
+    return {
+        "binding": binding,
+        "display_name": display_name,
+        "metatable": metatable,
+        "cpp_type": cpp_type,
+        "enclosing_cpp": enclosing_cpp,
+        "header": sdk_header_path(config, banner["header"]),
+        "class_table": class_tables[0] if class_tables else display_name,
+        "fields": fields,
+        "methods": methods,
+        "metamethods": [name for name, _ in tables.get("meta", []) if name not in ("__gc", "__tostring")],
+        "constructors": constructors,
+        "has_constructor": bool(re.search(r"registerConstructor\s*\(\s*L\s*,", register_body)),
+        "constants": constants,
+        "skipped": sdk_headers.parse_skip_blocks(text),
+    }
+
+def parse_managed_library(config, mapper):
+    """Every documented class of a managed library, keyed by metatable."""
+    classes = {}
+    for path in sorted(config.source_dir.glob("*.cpp")):
+        if path.name.endswith("EnumBinding.cpp"):
+            continue
+        entry = parse_managed_binding_file(path, config, mapper)
+        if entry:
+            classes[entry["metatable"]] = entry
+    return classes
+
+def default_library_preamble(config):
+    """Overview used when tools/docs/preambles/<output> does not exist."""
+    return [
+        "## Overview & Calling Conventions",
+        "",
+        f"- **Class tables**: every class is reachable through the `{config.lua_table}` table (`{config.lua_table}.Vector3`); constructors, static methods and constants live on the class table.",
+        "- **Instance Methods**: Called on instances using colon syntax: `instance:methodName(args)`.",
+        "- **Static Methods**: Called on the class table only: `ClassName.methodName(args)`.",
+        "- **Overloaded Methods**: Each C++ overload the binding dispatches is listed with an overload index (`[1]`, `[2]`).",
+        "- **Optional arguments** carry a `?` suffix; they take the C++ default when omitted.",
+        "- **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md).",
+        "- **Skipped Members** lists the SDK members the generator left out of a class and why; the [Unbound Reference](UnboundReference.md) collects them for every class.",
+        "",
+    ]
+
+def generate_library_markdown(config, classes, parents, documented):
+    """Render a managed library's reference. classes maps metatables to parsed entries;
+    documented maps metatables documented in another reference to (file, link text, anchor)."""
+    output = reference_output(config)
+    library = config.name
+    lines = [
+        f"# {library} Reference",
+        "",
+        f"> This document is automatically generated by `tools/docs/generate_bindings_reference.py` from the generated sources in `src/Bindings/{config.source_dir.name}/`. Do not edit directly; the overview comes from `tools/docs/preambles/{output}`.",
+        "",
+    ]
+    preamble = PREAMBLES_DIR / output
+    if preamble.is_file():
+        lines.extend(preamble.read_text(encoding="utf-8").rstrip().splitlines())
+        lines.append("")
+    else:
+        lines.extend(default_library_preamble(config))
+    lines += [
+        "### Inheritance",
+        "- **Inherits from** lists a class's parent class, then that class's parent, and so on. An object can use the fields and methods of every class in the list.",
+        "- A class's Fields and Methods tables list only the members its own binding registers. **Inherited Members** lists the rest, grouped by the class that registers them.",
+        "- When a class and its parent classes register the same name, the nearest registration is used, so only that one is listed.",
+        "- **Subclasses** lists the classes that inherit directly from a class. **Enclosing Class** names the class a nested type is declared in; it is not a parent class.",
+        "",
+        "## Table of Contents",
+        f"- [Bindings Reference]({KENSHI_REFERENCE}) (Kenshi engine classes)",
+        f"- [MyGUI Reference]({MYGUI_REFERENCE})",
+    ]
+    for other in managed_configs():
+        if other.name != library:
+            lines.append(f"- [{other.name} Reference]({reference_output(other)})")
+
+    by_cpp = {entry["cpp_type"]: metatable for metatable, entry in classes.items()}
+    nested_by_enclosing = {}
+    top_level = []
+    for metatable, entry in classes.items():
+        enclosing = by_cpp.get(entry["enclosing_cpp"]) if entry["enclosing_cpp"] else None
+        if enclosing and enclosing != metatable:
+            entry["enclosing"] = enclosing
+            nested_by_enclosing.setdefault(enclosing, []).append(metatable)
+        else:
+            entry["enclosing"] = None
+            top_level.append(metatable)
+    subclasses = {}
+    for child, parent in parents.items():
+        if child in classes and parent in classes:
+            subclasses.setdefault(parent, []).append(child)
+
+    def display(metatable):
+        return classes[metatable]["display_name"]
+
+    def by_display(metatables):
+        return sorted(metatables, key=lambda m: display(m).lower())
+
+    def class_link(metatable):
+        if metatable in classes:
+            return f"[`{display(metatable)}`](#{make_anchor(display(metatable))})"
+        elsewhere = documented.get(metatable)
+        if elsewhere:
+            file, text, anchor = elsewhere
+            return f"[`{text}`]({file}#{anchor})"
+        name = metatable[len("KenshiLua."):] if metatable.startswith("KenshiLua.") else metatable
+        return f"`{name}`"
+
+    def signature_cell(args):
+        return escape_table_cell(", ".join(f"{a['name']}: {a['type']}" for a in args))
+
+    def call_args(args):
+        return ", ".join(a["name"].rstrip("?") for a in args)
+
+    for outer in by_display(top_level):
+        lines.append(f"- [`{display(outer)}`](#{make_anchor(display(outer))})")
+        for nested in by_display(nested_by_enclosing.get(outer, [])):
+            lines.append(f"  - [`{display(nested)}`](#{make_anchor(display(nested))})")
+    lines.append("")
+
+    for outer in by_display(top_level):
+        for metatable in [outer] + by_display(nested_by_enclosing.get(outer, [])):
+            entry = classes[metatable]
+            name = entry["display_name"]
+            lines.append(f"## {name}")
+            lines.append(f"**Header:** `{entry['header']}`")
+            lines.append(f"**C++ Type:** `{entry['cpp_type']}`")
+            if entry["enclosing"]:
+                lines.append(f"**Enclosing Class:** {class_link(entry['enclosing'])}")
+            lines.append(f"**Metatable:** `{entry['metatable']}`")
+            lines.append("")
+            ancestors = inheritance_chain(metatable, parents)
+            if ancestors:
+                lines.append("**Inherits from:** " + " > ".join(class_link(a) for a in ancestors))
+                lines.append("")
+            direct = by_display(subclasses.get(metatable, []))
+            if direct:
+                lines.append("**Subclasses:** " + ", ".join(class_link(c) for c in direct))
+                lines.append("")
+            if entry["metamethods"]:
+                lines.append("**Metamethods:** " + ", ".join(f"`{m}`" for m in entry["metamethods"]))
+                lines.append("")
+
+            if entry["fields"]:
+                lines.append("### Fields")
+                lines.append("| Lua Name | Type | R/W | Source | Example |")
+                lines.append("|---|---|---|---|---|")
+                for f in entry["fields"]:
+                    example = f"obj.{f['lua_name']}" if f["rw"] == "R" else f"obj.{f['lua_name']} = <value>"
+                    lines.append(f"| {escape_table_cell(f['lua_name'])} | `{escape_table_cell(f['type'])}` | {f['rw']} | `{f['source']}` | `{example}` |")
+                lines.append("")
+
+            def method_rows(items, example_for):
+                for m in items:
+                    rows = [(m["lua_name"], m)] if not m["overloads"] else [
+                        (f"{m['lua_name']} [{index}]", overload) for index, overload in enumerate(m["overloads"], 1)
+                    ]
+                    for label, signature in rows:
+                        lines.append(
+                            f"| {escape_table_cell(label)} | `{signature_cell(signature['args'])}` "
+                            f"| `{escape_table_cell(signature['ret_type'])}` | `{signature['source']}` "
+                            f"| {example_for(m['lua_name'], signature['args'])} |"
+                        )
+
+            instance_methods = [m for m in entry["methods"] if not m["is_static"]]
+            static_methods = [m for m in entry["methods"] if m["is_static"]]
+            if instance_methods:
+                lines.append("### Methods")
+                lines.append("| Lua Name | Arguments | Return Type | Source | Example |")
+                lines.append("|---|---|---|---|---|")
+                method_rows(instance_methods, lambda lua_name, args: f"`obj:{lua_name}({call_args(args)})`")
+                lines.append("")
+            if static_methods:
+                lines.append("### Static Methods")
+                lines.append("| Lua Name | Arguments | Return Type | Source | Example |")
+                lines.append("|---|---|---|---|---|")
+                method_rows(static_methods, lambda lua_name, args: f"`{entry['class_table']}.{lua_name}({call_args(args)})`")
+                lines.append("")
+            if entry["constants"]:
+                lines.append("### Constants")
+                lines.append("| Lua Name | Type | C++ Member | Example |")
+                lines.append("|---|---|---|---|")
+                for constant in entry["constants"]:
+                    lines.append(f"| {constant['name']} | `{constant['type']}` | `{constant['cpp']}` | `{entry['class_table']}.{constant['name']}` |")
+                lines.append("")
+            if entry["has_constructor"]:
+                lines.append("### Constructors")
+                lines.append("| Lua Name | Arguments | Return Type | Source | Example |")
+                lines.append("|---|---|---|---|---|")
+                forms = entry["constructors"] or [{"args": [], "ret_type": name, "source": ""}]
+                for index, form in enumerate(forms, 1):
+                    label = name if len(forms) == 1 else f"{name} [{index}]"
+                    lines.append(
+                        f"| {label} | `{signature_cell(form['args'])}` | `{name}` | `{form['source']}` "
+                        f"| `local obj = {entry['class_table']}({call_args(form['args'])})` |"
+                    )
+                lines.append("")
+
+            ancestor_members = []
+            for ancestor in ancestors:
+                if ancestor in classes:
+                    ancestor_entry = classes[ancestor]
+                    ancestor_members.append((ancestor, ancestor_entry["fields"], ancestor_entry["methods"]))
+                else:
+                    ancestor_members.append((ancestor, None, None))
+            inherited_lines = []
+            for ancestor, a_fields, a_methods, a_static in inherited_members(entry["fields"], entry["methods"], ancestor_members):
+                if a_fields is None:
+                    if ancestor in documented:
+                        note = f"its fields and methods are listed in the {reference_title(documented[ancestor][0])}."
+                    else:
+                        note = "its fields and methods are not listed in this reference."
+                    inherited_lines.append(f"**From {class_link(ancestor)}:** {note}")
+                    inherited_lines.append("")
+                    continue
+                groups = [("Fields", a_fields), ("Methods", a_methods), ("Static methods", a_static)]
+                if not any(names for _, names in groups):
+                    continue
+                inherited_lines.append(f"**From {class_link(ancestor)}:**")
+                inherited_lines.append("")
+                for label, names in groups:
+                    if names:
+                        inherited_lines.append(f"- {label}: " + ", ".join(f"`{n}`" for n in names))
+                inherited_lines.append("")
+            if inherited_lines:
+                lines.append("### Inherited Members")
+                lines.extend(inherited_lines)
+
+            skipped = entry["skipped"]
+            if skipped["methods"] or skipped["properties"]:
+                lines.append("### Skipped Members")
+                lines.append("| Header Line | Declaration | Reason |")
+                lines.append("|---|---|---|")
+                for item in skipped["methods"]:
+                    lines.append(f"| {item['line']} | `{escape_table_cell(item['returns'] + ' ' + item['name'] + '(...)')}` | {escape_table_cell(item['reason'])} |")
+                for item in skipped["properties"]:
+                    lines.append(f"| {item['line']} | `{escape_table_cell(item['type'] + ' ' + item['name'])}` | {escape_table_cell(item['reason'])} |")
+                lines.append("")
+
+    return "\n".join(lines)
+
+def build_references():
+    """Build every reference this generator owns: {output file name: markdown}."""
+    configs = library_configs()
+    registrations = find_binding_registrations()
+    parents = find_metatable_parents(registrations)
+    managed = managed_configs()
+
     data_by_class = {}
     for path in BINDINGS_DIR.rglob('*.cpp'):
         if documented_in_mygui_reference(path) or path.name.endswith('EnumBinding.cpp'):
             continue
+        if documented_in_managed_reference(path, configs):
+            continue
         parsed_classes = parse_binding_file(path)
         for cls, fields, methods, header, display_name, enclosing_class, metatable, has_constructor in parsed_classes:
             data_by_class[cls] = (fields, methods, header, display_name, enclosing_class, metatable, has_constructor)
-    registrations = find_binding_registrations()
-    parents = find_metatable_parents(registrations)
-    mygui_metatables = {
-        metatable for metatable, path, _ in registrations.values() if documented_in_mygui_reference(path)
-    }
     enums = {}
-    for path in BINDINGS_DIR.rglob('*.cpp'):
-        if 'MyGUI' in path.parts or path.name.endswith('EnumBinding.cpp'):
-            if path.name.endswith('EnumBinding.cpp') and 'MyGUI' not in path.parts:
-                file_enums = parse_enum_file(path)
-                enums.update(file_enums)
-    return generate_markdown(data_by_class, enums, parents, mygui_metatables)
+    for path in BINDINGS_DIR.rglob('*EnumBinding.cpp'):
+        if 'MyGUI' not in path.parts and not documented_in_managed_reference(path, configs):
+            enums.update(parse_enum_file(path))
+
+    cpp_to_lua = cpp_to_lua_map(registrations)
+    lua_enums = registered_lua_enums() if managed else set()
+    libraries = {}
+    for config in managed:
+        mapper = sdk_headers.LibraryTypeMapper(config, cpp_to_lua, lua_enums, load_model(config.name))
+        libraries[config.name] = parse_managed_library(config, mapper)
+
+    # Where each metatable is documented, for links across the references.
+    documented = {}
+    for metatable, path, _ in registrations.values():
+        if documented_in_mygui_reference(path):
+            name = metatable[len("KenshiLua."):] if metatable.startswith("KenshiLua.") else metatable
+            documented[metatable] = (MYGUI_REFERENCE, name, make_anchor(name.split('.')[-1]))
+    for value in data_by_class.values():
+        documented[value[5]] = (KENSHI_REFERENCE, value[3], make_anchor(value[3]))
+    for config in managed:
+        for metatable, entry in libraries[config.name].items():
+            documented[metatable] = (reference_output(config), entry["display_name"], make_anchor(entry["display_name"]))
+        REFERENCE_TITLES[reference_output(config)] = f"{config.name} Reference"
+
+    outputs = {}
+    kenshi_documented = {m: v for m, v in documented.items() if v[0] != KENSHI_REFERENCE}
+    other_references = [
+        (f"{config.name} Reference", reference_output(config), config.description or f"{config.name} classes")
+        for config in managed
+    ]
+    outputs[KENSHI_REFERENCE] = generate_markdown(data_by_class, enums, parents, kenshi_documented, other_references)
+    for config in managed:
+        own = libraries[config.name]
+        elsewhere = {m: v for m, v in documented.items() if m not in own}
+        outputs[reference_output(config)] = generate_library_markdown(config, own, parents, elsewhere)
+    return outputs
+
+def build_reference():
+    """Build the Kenshi reference text without modifying the committed output."""
+    return build_references()[KENSHI_REFERENCE]
 
 def main():
-    md = build_reference()
-    out_path = DOCS_DIR / "BindingsReference.md"
-    out_path.write_text(md, encoding='utf-8')
-    print(f"Generated {out_path}")
+    for file_name, md in build_references().items():
+        out_path = DOCS_DIR / file_name
+        out_path.write_text(md, encoding='utf-8')
+        print(f"Generated {out_path}")
 
 if __name__ == "__main__":
     main()

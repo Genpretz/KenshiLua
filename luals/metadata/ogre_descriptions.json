@@ -1,0 +1,15 @@
+{
+    "source": "KenshiLua Ogre bindings documentation",
+    "aliases": {},
+    "globals": {},
+    "enums": {},
+    "functions": {},
+    "classes": {
+        "Ogre.Vector3": {
+            "description": "Three-component vector. Lua tables with `x`, `y`, `z` fields are accepted wherever a `Ogre.Vector3` is expected; values returned from the engine are tables carrying the `KenshiLua.Ogre.Vector3` metatable."
+        },
+        "Ogre.SceneNode": {
+            "description": "A node in the scene graph that positions attached movable objects. Borrowed from the engine; destroying the node through its creator leaves existing Lua references dangling."
+        }
+    }
+}

@@ -12,6 +12,7 @@
 - **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.
 - **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.
 - **MyGUI User Interface**: For MyGUI widgets, dialogs, layouts, properties, and event callbacks, see the dedicated [MyGUI Reference](MyGUIReference.md).
+- **Ogre**: For Ogre 2.0.0 (Tindalos) engine objects, math values and resources, see the dedicated [Ogre Reference](OgreReference.md).
 
 ### Inheritance
 - **Inherits from** lists a class's parent class, then that class's parent, and so on. An object can use the fields and methods of every class in the list.
@@ -23,6 +24,7 @@
 
 ## Table of Contents
 - [MyGUI UI Reference](MyGUIReference.md)
+- [Ogre Reference](OgreReference.md)
 - [`AABB2D`](#aabb2d)
 - [`AbstractMovementBase`](#abstractmovementbase)
 - [`ActionDeque`](#actiondeque)
@@ -8613,8 +8615,8 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | operator_bool | `` | `boolean` | `obj:operator_bool()` |
-| operator_eq | `other: hkBool` | `boolean` | `obj:operator_eq(other)` |
-| operator_ne | `other: hkBool` | `boolean` | `obj:operator_ne(other)` |
+| operator_eq | `` | `boolean` | `obj:operator_eq()` |
+| operator_ne | `` | `boolean` | `obj:operator_ne()` |
 
 ## hkContainerHeapAllocator
 **Header:** `extern/KenshiLib/Include/kenshi/Havok.h`
@@ -8668,8 +8670,8 @@
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| operator_eq | `other: hkResult` | `boolean` | `obj:operator_eq(other)` |
-| operator_ne | `other: hkResult` | `boolean` | `obj:operator_ne(other)` |
+| operator_eq | `` | `boolean` | `obj:operator_eq()` |
+| operator_ne | `` | `boolean` | `obj:operator_ne()` |
 
 ## hkTrait::TraitBool
 **Header:** `extern/KenshiLib/Include/kenshi/Havok.h`
@@ -13047,33 +13049,33 @@
 |---|---|---|---|
 | terrainDecalManager | `lightuserdata` | R | `obj.terrainDecalManager` |
 | renderToTextureIconMachine | `RenderToTextureotron` | RW | `obj.renderToTextureIconMachine = <value>` |
-| camera | `lightuserdata` | R | `obj.camera` |
-| scene | `lightuserdata` | R | `obj.scene` |
-| root | `lightuserdata` | R | `obj.root` |
-| viewport | `lightuserdata` | R | `obj.viewport` |
-| window | `lightuserdata` | R | `obj.window` |
-| workspace | `lightuserdata` | R | `obj.workspace` |
+| camera | `Ogre::Camera` | R | `obj.camera` |
+| scene | `Ogre::SceneManager` | R | `obj.scene` |
+| root | `Ogre::Root` | R | `obj.root` |
+| viewport | `Ogre::Viewport` | R | `obj.viewport` |
+| window | `Ogre::RenderWindow` | R | `obj.window` |
+| workspace | `Ogre::CompositorWorkspace` | R | `obj.workspace` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | shutDown | `` | `void` | `obj:shutDown()` |
 | update | `` | `void` | `obj:update()` |
-| createLight | `data: GameData, indoors: boolean, floor: integer` | `lightuserdata` | `obj:createLight(data, indoors, floor)` |
+| createLight | `data: GameData, indoors: boolean, floor: integer` | `Ogre::Light` | `obj:createLight(data, indoors, floor)` |
 | go | `` | `void` | `obj:go()` |
 | initialiseScene | `` | `void` | `obj:initialiseScene()` |
-| createDebugBox | `a: Vector3, b: Vector3` | `lightuserdata` | `obj:createDebugBox(a, b)` |
+| createDebugBox | `a: Vector3, b: Vector3` | `Ogre::Entity` | `obj:createDebugBox(a, b)` |
 | destroy [1] | `node: Ogre::SceneNode, destroyAttached: boolean` | `void` | `obj:destroy(node, destroyAttached)` |
 | destroy [2] | `light: Ogre::Light` | `void` | `obj:destroy(light)` |
-| getSceneManager | `` | `lightuserdata` | `obj:getSceneManager()` |
-| getRenderSystem | `` | `lightuserdata` | `obj:getRenderSystem()` |
-| getRootSceneNode | `` | `lightuserdata` | `obj:getRootSceneNode()` |
-| getCamera | `` | `lightuserdata` | `obj:getCamera()` |
-| getViewport | `` | `lightuserdata` | `obj:getViewport()` |
-| getRoot | `` | `lightuserdata` | `obj:getRoot()` |
+| getSceneManager | `` | `Ogre::SceneManager` | `obj:getSceneManager()` |
+| getRenderSystem | `` | `Ogre::RenderSystem` | `obj:getRenderSystem()` |
+| getRootSceneNode | `` | `Ogre::SceneNode` | `obj:getRootSceneNode()` |
+| getCamera | `` | `Ogre::Camera` | `obj:getCamera()` |
+| getViewport | `` | `Ogre::Viewport` | `obj:getViewport()` |
+| getRoot | `` | `Ogre::Root` | `obj:getRoot()` |
 | getScreenWidth | `` | `number` | `obj:getScreenWidth()` |
 | getScreenHeight | `` | `number` | `obj:getScreenHeight()` |
-| getWorkspace | `` | `lightuserdata` | `obj:getWorkspace()` |
+| getWorkspace | `` | `Ogre::CompositorWorkspace` | `obj:getWorkspace()` |
 | getSceneRelativeOrigin | `` | `Vector3` | `obj:getSceneRelativeOrigin()` |
 | validateCompositor | `node: string` | `boolean` | `obj:validateCompositor(node)` |
 | setupPostProcessing | `str: string` | `void` | `obj:setupPostProcessing(str)` |
@@ -15014,6 +15016,8 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Terrain.h`
 **Metatable:** `KenshiLua.Terrain`
 
+**Inherits from:** [`Ogre.MovableObject`](OgreReference.md#ogremovableobject)
+
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
@@ -15045,6 +15049,9 @@
 |---|---|---|---|
 | getBoundingRadius | `` | `number` | `obj:getBoundingRadius()` |
 | getMovableType | `` | `void` | `obj:getMovableType()` |
+
+### Inherited Members
+**From [`Ogre.MovableObject`](OgreReference.md#ogremovableobject):** its fields and methods are listed in the Ogre Reference.
 
 ## Terrain::BloodQueue
 **Header:** `extern/KenshiLib/Include/kenshi/Terrain.h`

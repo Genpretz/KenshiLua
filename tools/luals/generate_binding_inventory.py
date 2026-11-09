@@ -19,8 +19,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import container_contracts  # noqa: E402
-import kenshilib_headers  # noqa: E402
-from kenshilib_headers import (  # noqa: E402,F401
+import sdk_headers  # noqa: E402
+from sdk_headers import (  # noqa: E402,F401
     find_function_body, reachable_body, split_top_level, strip_cpp_comments,
 )
 
@@ -30,10 +30,49 @@ REGISTER_BINDINGS_PATH = PROJECT_ROOT / "src" / "Lua" / "RegisterBindings.cpp"
 REGISTER_CONTAINERS_PATH = PROJECT_ROOT / "src" / "Lua" / "RegisterContainers.cpp"
 VERSION_PATH = PROJECT_ROOT / "src" / "Version.h"
 OUTPUT_PATH = PROJECT_ROOT / "luals" / "generated" / "binding_inventory.json"
+SCHEMA_VERSION = 5
 
 
 def relative(path):
     return path.relative_to(PROJECT_ROOT).as_posix()
+
+
+_PUSH_HOOKS = None
+
+
+def polymorphic_push_hooks():
+    """{push function: base Lua type} from every library's binding.toml polymorphic_push.
+
+    ``MyGUIBindings::pushWidget`` -> ``MyGUI.Widget``, ``OgreBindings::pushMovableObject``
+    -> ``Ogre.MovableObject``. A getter or method that pushes through one of these
+    returns at least the base type; the most-derived metatable is chosen at runtime.
+    """
+    global _PUSH_HOOKS
+    if _PUSH_HOOKS is None:
+        hooks = {}
+        for config in sdk_headers.library_registry(PROJECT_ROOT):
+            for cpp_type, spec in config.polymorphic_push.items():
+                hooks[spec["push"]] = config.lua_type(config.class_lua_name(cpp_type))
+        _PUSH_HOOKS = hooks
+    return _PUSH_HOOKS
+
+
+def dynamic_push_type(body):
+    """Lua type a body pushes through a polymorphic hook, or None.
+
+    The declared C++ result type names the static type (``MyGUI::Button* result =``
+    gives ``MyGUI.Button``); otherwise the hook's base type applies.
+    """
+    for function, base_type in polymorphic_push_hooks().items():
+        if function not in body:
+            continue
+        table = base_type.split(".")[0] if "." in base_type else ""
+        if table:
+            match = re.search(r"\b" + re.escape(table) + r"::([A-Za-z_]\w*)\s*\*\s*result\s*=", body)
+            if match:
+                return table + "." + match.group(1)
+        return base_type
+    return None
 
 
 def read_version():
@@ -419,17 +458,73 @@ def parse_template_instances(reached, implementations):
     return result
 
 
-def parse_runtime_reachability(implementations):
-    """Return bindings reached from LuaBindings::registerClasses."""
-    registry_text = strip_cpp_comments(REGISTER_BINDINGS_PATH.read_text(encoding="utf-8"))
-    root_body = find_function_body(
-        registry_text,
-        "void LuaBindings::registerClasses(lua_State* L)",
-    )
-    if not root_body:
-        raise ValueError("could not find LuaBindings::registerClasses")
+def lua_bindings_functions(registry_text):
+    """Bodies of every ``LuaBindings::<name>(lua_State* L)`` in RegisterBindings.cpp."""
+    functions = {}
+    for match in re.finditer(r"void\s+LuaBindings::(\w+)\s*\(\s*lua_State\s*\*\s*L\s*\)", registry_text):
+        functions[match.group(1)] = find_function_body(registry_text, match.group(0))
+    return functions
 
-    pending = [(binding, "src/Lua/RegisterBindings.cpp") for binding in registration_calls(root_body)]
+
+def registration_roots():
+    """Each library's registration root (binding.toml [library] registration_root).
+
+    Returns ([(library, root, body, path)], registry_text). Every root must be
+    reached from LuaBindings::registerAll: ``LuaBindings::`` roots are its own
+    helpers, ``<Namespace>::<function>`` roots (OgreBindings::registerAll) are
+    looked up in the library's sources, and ``<Class>Binding::registerBinding``
+    roots (MyGUI) are class registrations that registerClasses already calls.
+    """
+    registry_text = strip_cpp_comments(REGISTER_BINDINGS_PATH.read_text(encoding="utf-8"))
+    functions = lua_bindings_functions(registry_text)
+    if "registerAll" not in functions or "registerClasses" not in functions:
+        raise ValueError("could not find LuaBindings::registerAll and LuaBindings::registerClasses")
+    reachable = []
+    pending = ["registerAll"]
+    seen = set()
+    while pending:
+        name = pending.pop()
+        if name in seen or name not in functions:
+            continue
+        seen.add(name)
+        reachable.append(functions[name])
+        pending.extend(re.findall(r"\b(\w+)\s*\(\s*L\s*\)", functions[name]))
+    reachable_text = "\n".join(reachable)
+
+    roots = []
+    for config in sdk_headers.library_registry(PROJECT_ROOT):
+        root = config.registration_root
+        if not root:
+            continue
+        namespace, _, function = root.rpartition("::")
+        if not re.search(r"(?<![\w:])(?:" + re.escape(namespace) + r"::)?" + re.escape(function) + r"\s*\(\s*L\s*\)", reachable_text):
+            raise ValueError("registration root %s of library %s is not reached from LuaBindings::registerAll" % (root, config.name))
+        if namespace == "LuaBindings":
+            roots.append((config.name, root, functions[function], relative(REGISTER_BINDINGS_PATH)))
+            continue
+        if root.endswith("Binding::registerBinding"):
+            continue
+        definition = re.compile(r"void\s+" + re.escape(namespace) + r"::" + re.escape(function) + r"\s*\(\s*lua_State\s*\*\s*L\s*\)")
+        found = None
+        candidates = sorted(config.source_dir.rglob("*.cpp")) + sorted((PROJECT_ROOT / "src" / "Lua").rglob("*.cpp"))
+        for path in candidates:
+            text = strip_cpp_comments(path.read_text(encoding="utf-8", errors="ignore"))
+            match = definition.search(text)
+            if match:
+                found = (find_function_body(text, match.group(0)), relative(path), text)
+                break
+        if found is None:
+            raise ValueError("registration root %s of library %s is not defined under %s" % (root, config.name, config.source_dir_relative))
+        roots.append((config.name, root, found[0], found[1]))
+    return roots, registry_text
+
+
+def parse_runtime_reachability(implementations):
+    """Return bindings reached from every registration root (plan 3.3)."""
+    roots, registry_text = registration_roots()
+    pending = []
+    for _library, _root, body, path in roots:
+        pending.extend((binding, path) for binding in registration_calls(body))
     reached = {}
     unresolved = set()
     while pending:
@@ -445,6 +540,100 @@ def parse_runtime_reachability(implementations):
         for nested in registration_calls(implementation["body"]):
             pending.append((nested, implementation["path"]))
     return reached, sorted(unresolved), registry_text
+
+
+def parse_root_inheritance(roots):
+    """setMetatableParent links from each generated Register.cpp's registerInheritance."""
+    result = {}
+    for _library, _root, _body, path in roots:
+        if path == relative(REGISTER_BINDINGS_PATH):
+            continue
+        text = strip_cpp_comments((PROJECT_ROOT / path).read_text(encoding="utf-8", errors="ignore"))
+        result.update(parse_inheritance(text))
+    return result
+
+
+MANUAL_DEFINITION = re.compile(r"\bvoid\s+registerManual_(\w+)\s*\(\s*lua_State\s*\*\s*\w+\s*\)\s*\{")
+REG_TABLE_ENTRY = re.compile(r'\{\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)\s*\}')
+
+
+def contract_from_lua_comment(contract):
+    """``// lua: name(a: number, b?: string) -> string`` -> an inventory signature."""
+    params = []
+    for item in split_top_level(contract.get("args", "")):
+        item = item.strip()
+        if not item or item == "...":
+            continue
+        name, _, lua_type = item.partition(":")
+        name = name.strip()
+        params.append({
+            "name": name.rstrip("?") or "arg%d" % (len(params) + 1),
+            "type": lua_type.strip() or "any",
+            "optional": name.endswith("?"),
+        })
+    returns = [item.strip() for item in split_top_level(contract.get("returns", "")) if item.strip()]
+    return {"params": params, "returns": returns, "type_source": "lua_comment"}
+
+
+def manual_registrations(config):
+    """Members registered by ``registerManual_<Class>`` companions (plan 6.4).
+
+    Returns {class lua name: {"methods": [(lua name, callback, static)], "getters": [...],
+    "setters": [...], "contracts": {name: contract}, "path": relative path}}.
+    """
+    result = {}
+    for path in sorted(config.source_dir.rglob("*.cpp")):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        stripped = strip_cpp_comments(text)
+        contracts = sdk_headers.parse_lua_contracts(text)
+        for match in MANUAL_DEFINITION.finditer(stripped):
+            name = match.group(1)
+            body = find_function_body(stripped, match.group(0))
+            entry = result.setdefault(name, {"methods": [], "getters": [], "setters": [], "statics": [],
+                                             "contracts": {}, "path": relative(path)})
+            entry["contracts"].update(contracts)
+            for table in re.findall(r"luaL_setfuncs\s*\(\s*L\s*,\s*(\w+)\s*,", body):
+                declaration = re.search(r"\b" + re.escape(table) + r"\s*\[\]\s*=\s*\{(.*?)\}\s*;", body, re.DOTALL)
+                if declaration is None:
+                    declaration = re.search(r"\b" + re.escape(table) + r"\s*\[\]\s*=\s*\{(.*?)\}\s*;", stripped, re.DOTALL)
+                if declaration is None:
+                    continue
+                for lua_name, callback in REG_TABLE_ENTRY.findall(declaration.group(1)):
+                    if not lua_name.startswith("__"):
+                        entry["methods"].append((lua_name, callback))
+            entry["getters"].extend(re.findall(r'registerGetter\s*\(\s*L\s*,\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)', body))
+            entry["setters"].extend(re.findall(r'registerSetter\s*\(\s*L\s*,\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)', body))
+            entry["statics"].extend(re.findall(r'registerStaticMethod\s*\(\s*L\s*,\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)', body))
+    return result
+
+
+def merge_manual_members(entry, manual):
+    """Add a companion's members to a class entry, flagged ``manual``."""
+    names = {method["name"] for method in entry["methods"]}
+    for lua_name, callback in manual["methods"] + manual["statics"]:
+        if lua_name in names:
+            raise ValueError("%s registers %s both in its generated methods[] and in %s" % (entry["binding"], lua_name, manual["path"]))
+        names.add(lua_name)
+        method = {"name": lua_name, "callback": callback, "static": (lua_name, callback) in manual["statics"], "manual": True}
+        if lua_name in manual["contracts"]:
+            method["signature"] = contract_from_lua_comment(manual["contracts"][lua_name])
+        entry["methods"].append(method)
+    properties = {prop["name"]: prop for prop in entry["properties"]}
+    for name, _callback in manual["getters"]:
+        prop = properties.setdefault(name, {"name": name, "access": "readonly"})
+        prop["manual"] = True
+        if name in manual["contracts"]:
+            returns = contract_from_lua_comment(manual["contracts"][name])["returns"]
+            if returns:
+                prop["type"] = "|".join(returns)
+                prop["type_source"] = "lua_comment"
+    for name, _callback in manual["setters"]:
+        prop = properties.setdefault(name, {"name": name, "access": "writeonly"})
+        prop["manual"] = True
+        if prop.get("access") == "readonly":
+            prop["access"] = "readwrite"
+    entry["properties"] = [properties[name] for name in sorted(properties)]
+    entry["manual_source"] = manual["path"]
 
 
 def parse_inheritance(registry_text):
@@ -488,6 +677,67 @@ def parse_methods(body):
             seen.add(name)
             names.append({"name": name, "callback": callback, "static": name in static_names})
     return names
+
+
+def class_table_statics(methods, body):
+    """Add the class-table-only statics of a managed binding (``static_methods = "class_table"``).
+
+    The emitter registers them with ``registerStaticMethod`` on the class table and
+    leaves them out of ``methods[]``, so ``parse_methods`` alone would miss them.
+    """
+    names = {method["name"] for method in methods}
+    for name, callback in re.findall(
+        r'registerStaticMethod\s*\(\s*L\s*,\s*"([^"]+)"\s*,\s*([A-Za-z_][\w:]*)', strip_cpp_comments(body)
+    ):
+        if name not in names:
+            names.add(name)
+            methods.append({"name": name, "callback": callback, "static": True})
+    return methods
+
+
+CLASS_INDEX_CONSTANT = re.compile(
+    r'if\s*\(\s*strcmp\s*\(\s*key\s*,\s*"(\w+)"\s*\)\s*==\s*0\s*\)\s*\{(.*?)\breturn\s+\d+\s*;\s*\}', re.DOTALL
+)
+
+
+def parse_class_constants(text, class_prefix):
+    """Static data members a managed binding exposes through ``<Class>_class_index``.
+
+    The emitter writes no provenance line for these, so the C++ expression and the
+    push call are recorded; ``apply_provenance_contracts`` maps the push to a Lua type.
+    """
+    text = strip_cpp_comments(text)
+    body = find_function_body(text, "static int %s_class_index(lua_State* L)" % class_prefix)
+    if not body:
+        return []
+    constants = []
+    for name, block in CLASS_INDEX_CONSTANT.findall(body):
+        lines = [line.strip() for line in block.strip().splitlines() if line.strip()]
+        cpp = re.search(r"\(\s*L\s*,\s*(?:\([^)]*\)\s*)?([A-Za-z_][\w:]*::" + re.escape(name) + r")\b", block)
+        constants.append({"name": name, "cpp": cpp.group(1) if cpp else "", "push": lines[0] if lines else ""})
+    return constants
+
+
+def constant_lua_type(constant, config, mapper):
+    """Lua type of a class-table constant from the push call the emitter chose for it."""
+    push = constant.get("push", "")
+    match = re.match(r"pushValue\s*<\s*([^>]+?)\s*>", push)
+    if match:
+        return mapper.lua_type(match.group(1))[0] or "any"
+    for prefix, lua_type in (("lua_pushinteger", "integer"), ("lua_pushnumber", "number"),
+                             ("lua_pushboolean", "boolean"), ("lua_pushstring", "string"),
+                             ("lua_pushlstring", "string")):
+        if push.startswith(prefix):
+            return lua_type
+    helper = re.match(r"([A-Za-z_][\w:]*)\s*\(", push)
+    if helper:
+        for spec in config.tables.values():
+            if spec.get("push") == helper.group(1):
+                return config.lua_type(spec["lua"])
+        for cpp, spec in config.polymorphic_push.items():
+            if spec.get("push") == helper.group(1):
+                return mapper.lua_type(cpp + "*")[0] or "any"
+    return "any"
 
 
 def find_lua_callback_body(text, name):
@@ -608,7 +858,7 @@ def template_binding_refs(text, push_only=False):
 
 PUSH_CALL = re.compile(
     r"\b(?:lua_push\w+|pushObject\w*|pushValue|push(?:Vector[234]|Quaternion|ColourValue)"
-    r"|\w+Binding::push|MyGUIBindings::pushWidget)\s*(?:<[^;]*?>)?\s*\("
+    r"|\w+Binding::push|\w+Bindings::push\w+)\s*(?:<[^;]*?>)?\s*\("
 )
 PRIMITIVE_PUSHES = (
     (r"\blua_pushboolean\s*\(", "boolean"),
@@ -650,8 +900,9 @@ def split_array_element_pushes(body):
                 r"([A-Za-z_]\w*Binding)::getMetatableName\s*\(", statement
             ))
             elements.update("metatable:" + name for name in re.findall(r'"([^"]+)"\s*\)', statement))
-            if "MyGUIBindings::pushWidget" in statement:
-                elements.add("MyGUI.Widget")
+            hook_type = dynamic_push_type(statement)
+            if hook_type:
+                elements.add(hook_type)
             # Keep the statement's line structure but drop the push.
             kept.append(re.sub(r"\S", " ", statement))
         else:
@@ -686,14 +937,9 @@ def infer_return_contract(body):
         for pattern, lua_type in primitive_return_patterns:
             if re.search(pattern, body):
                 return_types.add(lua_type)
-    if "MyGUIBindings::pushWidget" in body:
-        widget_match = re.search(
-            r"MyGUI::([A-Za-z_]\w*)\s*\*\s*result\s*=", body
-        )
-        return_types.add(
-            "MyGUI." + widget_match.group(1)
-            if widget_match else "MyGUI.Widget"
-        )
+    hook_type = dynamic_push_type(body)
+    if hook_type:
+        return_types.add(hook_type)
     if re.search(r"\breturn\s+(?:Base::)?len\s*\(\s*L\s*\)", body):
         return_types.add("integer")
     if not return_types and 1 in numeric_returns and "LuaCodec<" in body:
@@ -952,14 +1198,14 @@ def infer_method_signature(method, implementation, binding):
         return None
     static = method.get("static", False)
     no_self = not static and is_static_style(body, binding)
-    body = kenshilib_headers.normalize_dual_index(body, static or no_self)
+    body = sdk_headers.normalize_dual_index(body, static or no_self)
     first_index = 1 if static or no_self else 2
 
     argument_body = body
     if method["name"].startswith("operator_") and not any(
         index >= first_index for index in read_slots(body)
     ):
-        readers = kenshilib_headers.local_lua_argument_readers(implementation["text"], body)
+        readers = sdk_headers.local_lua_argument_readers(implementation["text"], body)
         argument_body = "\n".join((body, *readers))
 
     args = {}
@@ -1086,8 +1332,8 @@ def parse_properties(body, implementation_text):
                 property_entry["return_bindings"] = return_bindings
             if return_metatables:
                 property_entry["return_metatables"] = return_metatables
-            if "MyGUIBindings::pushWidget" in getter_body:
-                # Pushed with the widget's dynamic metatable; see apply_header_types.
+            if dynamic_push_type(getter_body):
+                # Pushed with the object's dynamic metatable; see apply_header_types.
                 property_entry["_dynamic_widget"] = True
         setter_body = find_lua_callback_body(
             implementation_text, setter_callbacks.get(name, "")
@@ -1334,11 +1580,11 @@ def name_container_instances(classes, mapper):
             if signature:
                 method["signature"] = signature
         for spelling in container_contracts.cpp_spellings(template, args):
-            mapper.cpp_to_lua[kenshilib_headers.TypeMapper.key(spelling)] = entry["lua_type"]
+            mapper.cpp_to_lua[sdk_headers.TypeMapper.key(spelling)] = entry["lua_type"]
         for binding_alias in [entry["binding"]] + entry.get("binding_aliases", []):
             if re.fullmatch(r"[A-Za-z_]\w*Binding", binding_alias):
                 cpp_alias = binding_alias.removesuffix("Binding")
-                mapper.cpp_to_lua[kenshilib_headers.TypeMapper.key(cpp_alias)] = entry["lua_type"]
+                mapper.cpp_to_lua[sdk_headers.TypeMapper.key(cpp_alias)] = entry["lua_type"]
         # The mapper was built from the typedef names; repoint them.
         old_name = old_names.get(id(entry))
         if old_name:
@@ -1424,10 +1670,17 @@ def apply_header_types(classes, lua_types_by_metatable, headers, mapper):
     for entry in classes:
         if entry["kind"] == "template_instance":
             continue
+        if entry.get("generated"):
+            # Managed files carry exact provenance; see apply_provenance_contracts.
+            for method in entry.get("methods", []):
+                method.pop("_body", None)
+            for prop in entry.get("properties", []):
+                prop.pop("_dynamic_widget", None)
+            continue
         binding_cpp = None
         for method in entry.get("methods", []):
             body = method.get("_body")
-            binding_cpp = binding_cpp or (kenshilib_headers.instance_type(body) if body else None)
+            binding_cpp = binding_cpp or (sdk_headers.instance_type(body) if body else None)
         header_class = headers.resolve_class(re.sub(r"<.*$", "", binding_cpp)) if binding_cpp else None
         if not header_class:
             for candidate in (entry["lua_type"].replace(".", "::"), entry["lua_type"].replace("_", "::")):
@@ -1442,8 +1695,8 @@ def apply_header_types(classes, lua_types_by_metatable, headers, mapper):
             if not signature or not body:
                 continue
             static = method.get("static", False) or signature.get("no_self", False)
-            body = kenshilib_headers.normalize_dual_index(body, static)
-            derived = kenshilib_headers.header_signature(
+            body = sdk_headers.normalize_dual_index(body, static)
+            derived = sdk_headers.header_signature(
                 body, method["name"], static, binding_cpp, headers, mapper
             )
             if not derived:
@@ -1472,7 +1725,7 @@ def apply_header_types(classes, lua_types_by_metatable, headers, mapper):
                     changed = True
 
             count = return_count(body)
-            dynamic = "MyGUIBindings::pushWidget" in body
+            dynamic = dynamic_push_type(body) is not None
             header_returns = None
             if count and len(derived["returns"]) == count:
                 header_returns = derived["returns"]
@@ -1516,20 +1769,120 @@ def apply_header_types(classes, lua_types_by_metatable, headers, mapper):
                 prop["type_source"] = "header"
 
 
+def merge_contracts(contracts):
+    """Fold the per-overload contracts of a managed method into one inventory signature.
+
+    Slots take the union of the overloads' types; a slot some overload lacks is
+    optional. The individual contracts stay under ``overloads`` for the docs.
+    """
+    if len(contracts) == 1:
+        merged = {"params": contracts[0]["params"], "returns": contracts[0]["returns"], "type_source": "provenance"}
+    else:
+        width = max(len(contract["params"]) for contract in contracts)
+        params = []
+        for index in range(width):
+            types, optional, name = set(), False, ""
+            for contract in contracts:
+                if index < len(contract["params"]):
+                    param = contract["params"][index]
+                    types.update(param["type"].split("|"))
+                    optional = optional or param["optional"]
+                    name = name or param["name"]
+                else:
+                    optional = True
+            params.append({"name": name or "arg%d" % (index + 1), "type": "|".join(sorted(types)), "optional": optional})
+        returns = sorted({item for contract in contracts for item in contract["returns"]})
+        merged = {"params": params, "returns": returns, "type_source": "provenance"}
+    merged["overloads"] = [{"params": c["params"], "returns": c["returns"]} for c in contracts]
+    return merged
+
+
+def apply_provenance_contracts(provenance_entries, classes):
+    """Contracts for managed classes come from their provenance lines, not stack reads."""
+    import generate_definitions  # noqa: E402  (sibling module)
+
+    global_enums, nested_enums = generate_definitions.parse_enums()
+    lua_enums = set(global_enums) | {
+        parent + "." + field for parent, fields in nested_enums.items() for field in fields
+    }
+    cpp_to_lua = {}
+    for entry in classes:
+        if entry.get("kind") == "global_table" or not entry.get("lua_type"):
+            continue
+        lua_type = entry["lua_type"]
+        if entry.get("cpp_type"):
+            cpp_to_lua[entry["cpp_type"]] = lua_type
+        cpp_to_lua.setdefault(lua_type.replace(".", "::"), lua_type)
+        cpp_to_lua.setdefault(lua_type.replace(".", "::").replace("_", "::"), lua_type)
+    configs = {config.name: config for config in sdk_headers.library_registry(PROJECT_ROOT)}
+    models = {}
+    for entry, provenance, library in provenance_entries:
+        config = configs[library]
+        if library not in models:
+            model_path = PROJECT_ROOT / "tools" / "bindings" / "models" / (library + ".json")
+            models[library] = json.loads(model_path.read_text(encoding="utf-8")) if model_path.is_file() else {}
+        mapper = sdk_headers.LibraryTypeMapper(config, cpp_to_lua, lua_enums, models[library])
+        for method in entry["methods"]:
+            if method.get("manual"):
+                continue
+            signatures = provenance["methods"].get(method["name"])
+            if not signatures:
+                continue
+            contracts = [
+                sdk_headers.provenance_signature(signature, mapper, static=method.get("static", False),
+                                                 out_params=config.out_params)
+                for signature in signatures
+            ]
+            method["signature"] = merge_contracts(contracts)
+            method["cpp"] = [
+                "%s::%s(%s)%s" % (s["owner"], s["name"], ", ".join(p["type"] for p in s["params"]), " const" if s["const"] else "")
+                for s in signatures
+            ]
+        if provenance["constructors"]:
+            entry["constructors"] = [
+                sdk_headers.provenance_signature(signature, mapper, static=True, out_params=config.out_params)["params"]
+                for signature in provenance["constructors"]
+            ]
+        for prop in entry["properties"]:
+            field = provenance["fields"].get(prop["name"])
+            if not field:
+                continue
+            lua_type, nullable = mapper.lua_type(field["type"])
+            if lua_type:
+                prop["type"] = lua_type + ("|nil" if nullable else "")
+                prop["type_source"] = "provenance"
+                prop["cpp_type"] = field["type"]
+        for constant in entry.get("constants", []):
+            constant["type"] = constant_lua_type(constant, config, mapper)
+            constant["type_source"] = "class_index"
+            constant.pop("push", None)
+
+
 def build_inventory():
     implementations = find_binding_implementations()
     reached, unresolved, registry_text = parse_runtime_reachability(implementations)
+    roots, _ = registration_roots()
     inheritance = parse_inheritance(registry_text)
+    inheritance.update(parse_root_inheritance(roots))
     for binding, implementation in implementations.items():
         parent = parse_local_parent(binding, implementation["body"])
         if parent:
             inheritance[binding] = parent
+    library_configs = {config.name: config for config in sdk_headers.library_registry(PROJECT_ROOT)}
+    manual_by_library = {
+        name: manual_registrations(config) for name, config in library_configs.items() if config.mode == "managed"
+    }
     classes = []
+    provenance_entries = []
     for binding in sorted(reached):
         implementation = implementations.get(binding)
         if not implementation:
             continue
+        library = sdk_headers.library_name_for_path(implementation["path"], PROJECT_ROOT)
+        generated = sdk_headers.is_managed_source(implementation["text"])
         metatable = find_metatable(binding, implementation)
+        if generated and not metatable.startswith("KenshiLua."):
+            raise ValueError("managed binding %s in %s has no KenshiLua. metatable literal" % (binding, implementation["path"]))
         parent_binding = inheritance.get(binding)
         parent_metatable = ""
         if parent_binding in implementations:
@@ -1540,16 +1893,23 @@ def build_inventory():
         if kind == "global_table" and len(global_names) == 1:
             lua_type = global_names[0]
         methods = parse_methods(body)
-        for method in methods:
-            signature = infer_method_signature(method, implementation, binding)
-            if signature is not None:
-                method["signature"] = signature
-                method["_body"] = reachable_body(find_registered_callback_body(
-                    implementation["text"], method.get("callback", method["name"]), binding
-                ))
-        classes.append({
+        provenance = None
+        if generated:
+            class_table_statics(methods, body)
+            provenance = sdk_headers.parse_provenance(implementation["text"], binding[:-len("Binding")])
+        else:
+            for method in methods:
+                signature = infer_method_signature(method, implementation, binding)
+                if signature is not None:
+                    method["signature"] = signature
+                    method["_body"] = reachable_body(find_registered_callback_body(
+                        implementation["text"], method.get("callback", method["name"]), binding
+                    ))
+        entry = {
             "binding": binding,
             "kind": kind,
+            "library": library,
+            "generated": generated,
             "lua_type": lua_type,
             "metatable": metatable,
             "source": implementation["path"],
@@ -1560,11 +1920,26 @@ def build_inventory():
             "has_constructor": bool(re.search(r"registerConstructor\s*\(\s*L\s*,", body)),
             "methods": methods,
             "properties": parse_properties(body, implementation["text"]),
-        })
+        }
+        if generated:
+            banner = sdk_headers.parse_banner(implementation["text"])
+            entry["cpp_type"] = banner["type"] if banner else lua_type.replace(".", "::")
+            entry["header"] = banner["header"] if banner else ""
+            constants = parse_class_constants(implementation["text"], binding[:-len("Binding")])
+            if constants:
+                entry["constants"] = constants
+            manual = manual_by_library.get(library, {}).get(binding[:-len("Binding")])
+            if manual:
+                merge_manual_members(entry, manual)
+            provenance_entries.append((entry, provenance, library))
+        classes.append(entry)
     classes.extend(parse_template_instances(reached, implementations))
-    headers = kenshilib_headers.build_header_index()
-    _, evidence = kenshilib_headers.load_binding_sources()
-    mapper = kenshilib_headers.TypeMapper(
+    for entry in classes:
+        entry.setdefault("library", sdk_headers.library_name_for_path(entry.get("source", ""), PROJECT_ROOT))
+        entry.setdefault("generated", False)
+    headers = sdk_headers.build_header_index()
+    _, evidence = sdk_headers.load_binding_sources()
+    mapper = sdk_headers.TypeMapper(
         {"classes": [entry for entry in classes if entry["lua_type"]]}, evidence, headers, set()
     )
     name_container_instances(classes, mapper)
@@ -1622,7 +1997,7 @@ def build_inventory():
             lookup = lua_types_by_binding if kind == "binding" else lua_types_by_metatable
             return lookup.get(name, "any")
         if not lua_type.startswith("array:"):
-            key = kenshilib_headers.TypeMapper.key(lua_type)
+            key = sdk_headers.TypeMapper.key(lua_type)
             return mapper.cpp_to_lua.get(key, lua_type)
         elements = set()
         for ref in lua_type[len("array:"):].split(","):
@@ -1717,19 +2092,48 @@ def build_inventory():
                 if used_setter_types:
                     prop["type_source"] = "setter"
     apply_header_types(classes, lua_types_by_metatable, headers, mapper)
+    if provenance_entries:
+        apply_provenance_contracts(provenance_entries, classes)
     inventory = {
-        "schema_version": 4,
+        "schema_version": SCHEMA_VERSION,
         "runtime_version": read_version(),
         "sources": {
             "class_registration": "src/Lua/RegisterBindings.cpp",
             "binding_sources": "src/Bindings",
+            "registration_roots": [
+                {"library": library, "root": root, "source": path} for library, root, _body, path in roots
+            ],
         },
         "classes": classes,
         "global_functions": parse_global_functions(),
         "unresolved_registration_calls": unresolved,
     }
     validate_inventory(inventory)
+    validate_libraries(inventory)
     return inventory
+
+
+def validate_libraries(inventory):
+    """Each binding.toml [validate] section names classes and globals the inventory must hold."""
+    lua_types = {entry["lua_type"] for entry in inventory["classes"]}
+    globals_ = set()
+    for entry in inventory["classes"]:
+        for name in entry.get("global_names", []):
+            globals_.add(name)
+            globals_.add(name.split(".")[0])
+    for config in sdk_headers.library_registry(PROJECT_ROOT):
+        for required in config.required_classes:
+            if required not in lua_types:
+                raise ValueError("library %s requires class %s, which the inventory did not record" % (config.name, required))
+        library_globals = set(globals_)
+        for path in sorted(config.source_dir.rglob("*.cpp")):
+            text = strip_cpp_comments(path.read_text(encoding="utf-8", errors="ignore"))
+            library_globals.update(re.findall(r'\b(?:lua_setglobal|pushGlobalTablePath)\s*\(\s*L\s*,\s*"([^"]+)"', text))
+            library_globals.update(name.split(".")[0] for name in re.findall(r'\bpushGlobalTablePath\s*\(\s*L\s*,\s*"([^"]+)"', text))
+            library_globals.update(re.findall(r'\bsetNestedClassTable\s*\(\s*L\s*,\s*"([^".]+)', text))
+        for required in config.required_globals:
+            if required not in library_globals:
+                raise ValueError("library %s requires global %s, which no registration installs" % (config.name, required))
 
 
 def serialize(inventory):

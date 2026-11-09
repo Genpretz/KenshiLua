@@ -4,7 +4,7 @@
 
 ## Overview
 
-KenshiLua exposes **2006** bound enum values across **148** enum tables from **61** SDK header files.
+KenshiLua exposes **2306** bound enum values across **184** enum tables from **77** SDK header files.
 
 ## Lua Usage & Syntax
 
@@ -43,73 +43,96 @@ end
 
 ## Table of Contents
 
-- [AI/AI.h](#aiaih) (`AI.AIAggressionOrders`, `AI.AIManuverabilityOrders`, `NodeType`, `TargetInfoType`)
-- [AI/AITaskSystem.h](#aiaitasksystemh) (`OrdersReceiver.AggroType`, `TaskEndEvent`, `TaskTargetType`)
-- [AI/AIPackage.h](#aiaipackageh) (`BlackboardSignalFunctions`)
-- [Animation/AnimationClass.h](#animationanimationclassh) (`AnimationLayerEnum`, `CharacterAnimCategory`, `StanceEnum`)
-- [Appearance.h](#appearanceh) (`MeshDataLookup.Dir`)
-- [AppearanceManager.h](#appearancemanagerh) (`AppearanceManager.DataCategory.Enum`, `AppearanceManager.Gender.Enum`)
-- [Bounty.h](#bountyh) (`CrimeEnum`)
-- [Building.h](#buildingh) (`BuildingDesignation`, `BuildingClassType`, `BuildingPlacementGroundType.Enum`, `PreviewBuilding.PlacementResult`, `PreviewBuilding.PreviewBuildingClassType`)
-- [Building/DoorStuff.h](#buildingdoorstuffh) (`DoorState`, `DoorStuff.DoorStateInitial`)
-- [Building/FarmBuilding.h](#buildingfarmbuildingh) (`CropType`)
-- [Building/ProductionBuilding.h](#buildingproductionbuildingh) (`ProductionBuilding.ProductionState`)
-- [Building/WallBuilding.h](#buildingwallbuildingh) (`WallSectionLinkType`)
-- [Campaign.h](#campaignh) (`Phase`, `WarCampaignEnum`)
-- [Character.h](#characterh) (`ProneState`, `WaterState.Enum`, `RagdollPart.Enum`, `CharacterPerceptionTags_ShortTerm`, `CharacterPerceptionTags_LongTerm`, `SoundRange`, `SquadMemberType`, `CharacterMessage`, `UseStuffState`, `Character.DisguiseGUIFeedback`, `Character.CharMessage`)
-- [CharacterStatsWindow.h](#characterstatswindowh) (`CharacterStatsWindow.StatGroup.Group`)
-- [CharMovement.h](#charmovementh) (`UpdatePriority`, `NxControllerAction`)
-- [DataPanelLine.h](#datapanellineh) (`DataPanelLine.LineType`)
-- [Dialogue.h](#dialogueh) (`TalkerEnum`, `Dialogue.DT_MSG`, `DialogActionEnum`)
-- [Enums.h](#enumsh) (`itemType`, `BuildingFunction`, `CutDirection`, `CutOrigination`, `HitMaterialType`, `WeatherAffecting`, `AttachSlot`, `ItemFunction`, `ArmourType`, `CharacterTypeEnum`, `SlaveStateEnum`, `TaskType`, `WeaponCategory`, `LeftRight`, `MessageForB.MessageType`, `MessageForB.StandingOrder`, `CharStats.GUIStatsDisplayMode`, `CharStats.DeadTimeState`, `StatsEnumerated`, `EventTriggerEnum`, `DialogConditionEnum`, `ComparisonEnum`, `GroundType`, `EffectType.Enum`, `SquadType`, `MoveSpeed`, `swordStateEnum`, `MiningResource`, `CursorType`, `MapZoomLevel`)
-- [FactionRelations.h](#factionrelationsh) (`FactionRelations.FactionEvent`)
-- [FactionWarMgr.h](#factionwarmgrh) (`UnloadedPlatoonJob`)
-- [ForgottenGUI.h](#forgottenguih) (`TradeWindowType`)
-- [GameData.h](#gamedatah) (`GameData.DataType`)
-- [GameWorld.h](#gameworldh) (`NxShapesType`, `GameWorld.SysMessageEnum`)
-- [Havok.h](#havokh) (`hkVector4ComparisonMask.Mask`, `hkVectorConstant`, `hkResultEnum`, `hkMemoryAllocator.MemoryState`)
-- [gui/InventoryGUI.h](#guiinventoryguih) (`InventoryGUI.TradeResult.Enum`)
-- [HavokCharacter.h](#havokcharacterh) (`HavokCharacter.CharacterState`, `HavokCharacter.PathState`)
-- [InputHandler.h](#inputhandlerh) (`InputHandler.Masks`, `InputHandler.GameMode`)
-- [Logger.h](#loggerh) (`Logger.Severity`)
-- [ManagementScreen.h](#managementscreenh) (`MessageLogColor`)
-- [MedicalSystem.h](#medicalsystemh) (`LimbState`, `RobotLimbs.Limb`, `AttackDirection.Enum`, `MedicalSystem.HealthPartStatus.PartType`, `MedicalSystem.CollapseStage`)
-- [NavMesh.h](#navmeshh) (`NavMesh.State`, `NavMesh.FileMode`, `NavMesh.MessageType`)
-- [NavMeshGenerator.h](#navmeshgeneratorh) (`NavMeshGenerator.TaskType`)
-- [PhysicsActual.h](#physicsactualh) (`NxShapeFlag`, `NXU.NXU_FileType`)
-- [PhysicsCollection.h](#physicscollectionh) (`BuildingRotation`)
-- [Platoon.h](#platoonh) (`PlatoonCreationMessage`)
-- [RootObject.h](#rootobjecth) (`DataObjectContainer.GroupType`)
-- [SaveFileSystem.h](#savefilesystemh) (`SaveFileSystem.State`, `SaveFileSystem.MessageType`)
-- [SaveManager.h](#savemanagerh) (`SaveManager.Flags`, `SaveManager.Signal`)
-- [ScreenLabel.h](#screenlabelh) (`ScreenLabel.RisingSpeed`, `ScreenLabel.LabelSize`)
-- [SensoryData.h](#sensorydatah) (`SenseType`)
-- [SquadManagementScreen.h](#squadmanagementscreenh) (`PortraitData.State`)
-- [StateBroadcastData.h](#statebroadcastdatah) (`PersonalityTags`)
-- [Tasker.h](#taskerh) (`taskPriority`, `StateType`, `PermajobType`)
-- [ToolTip.h](#tooltiph) (`ToolTip.Type`)
-- [Town.h](#townh) (`TownAlarmState`, `TownType`)
-- [TutorialGUI.h](#tutorialguih) (`TutorialItem.State`, `TutorialGUI.HighlightItem`, `MovementMode`, `ArmourClass`)
-- [util/YesNoMaybe.h](#utilyesnomaybeh) (`YesNoMaybe.ynm`)
-- [WorldEventStateQuery.h](#worldeventstatequeryh) (`WorldStateEnum`, `WorldEventStateQuery.WarStateEnum`)
-- [ZoneManager.h](#zonemanagerh) (`ZoneActivationType`, `ZoneSpacialGrid.Result`, `ZoneMap.ZONE_MESSAGE`)
-- [gui/CharacterEditWindow.h](#guicharactereditwindowh) (`CharacterEditMode`)
-- [Kenshi.h](#kenshih) (`KenshiLib.BinaryVersion.KenshiPlatform`)
-- [combat/RangedCombatClass.h](#combatrangedcombatclassh) (`RangedCombatClass.RangedState`)
-- [ZoneSmell.h](#zonesmellh) (`SmellType`, `ZoneSmell.SmellMessageType`)
-- [OIS/OISPrereqs.h](#oisoisprereqsh) (`OIS.Type`, `OIS.ComponentType`)
-- [OIS/OISKeyboard.h](#oisoiskeyboardh) (`OIS.KeyCode`, `OIS.Keyboard.TextTranslationMode`, `OIS.Keyboard.Modifier`)
-- [OIS/OISMouse.h](#oisoismouseh) (`OIS.MouseButtonID`)
-- [OIS/OISException.h](#oisoisexceptionh) (`OIS.OIS_ERROR`)
-- [OIS/OISInterface.h](#oisoisinterfaceh) (`OIS.Interface.IType`)
-- [OIS/OISInputManager.h](#oisoisinputmanagerh) (`OIS.InputManager.AddOnFactories`)
-- [OIS/OISEffect.h](#oisoiseffecth) (`OIS.Effect.EForce`, `OIS.Effect.EType`, `OIS.Effect.EDirection`)
+- [Kenshi](#kenshi)
+  - [AI/AI.h](#kenshi-aiaih) (`AI.AIAggressionOrders`, `AI.AIManuverabilityOrders`, `NodeType`, `TargetInfoType`)
+  - [AI/AITaskSystem.h](#kenshi-aiaitasksystemh) (`OrdersReceiver.AggroType`, `TaskEndEvent`, `TaskTargetType`)
+  - [AI/AIPackage.h](#kenshi-aiaipackageh) (`BlackboardSignalFunctions`)
+  - [Animation/AnimationClass.h](#kenshi-animationanimationclassh) (`AnimationLayerEnum`, `CharacterAnimCategory`, `StanceEnum`)
+  - [Appearance.h](#kenshi-appearanceh) (`MeshDataLookup.Dir`)
+  - [AppearanceManager.h](#kenshi-appearancemanagerh) (`AppearanceManager.DataCategory.Enum`, `AppearanceManager.Gender.Enum`)
+  - [Bounty.h](#kenshi-bountyh) (`CrimeEnum`)
+  - [Building.h](#kenshi-buildingh) (`BuildingDesignation`, `BuildingClassType`, `BuildingPlacementGroundType.Enum`, `PreviewBuilding.PlacementResult`, `PreviewBuilding.PreviewBuildingClassType`)
+  - [Building/DoorStuff.h](#kenshi-buildingdoorstuffh) (`DoorState`, `DoorStuff.DoorStateInitial`)
+  - [Building/FarmBuilding.h](#kenshi-buildingfarmbuildingh) (`CropType`)
+  - [Building/ProductionBuilding.h](#kenshi-buildingproductionbuildingh) (`ProductionBuilding.ProductionState`)
+  - [Building/WallBuilding.h](#kenshi-buildingwallbuildingh) (`WallSectionLinkType`)
+  - [Campaign.h](#kenshi-campaignh) (`Phase`, `WarCampaignEnum`)
+  - [Character.h](#kenshi-characterh) (`ProneState`, `WaterState.Enum`, `RagdollPart.Enum`, `CharacterPerceptionTags_ShortTerm`, `CharacterPerceptionTags_LongTerm`, `SoundRange`, `SquadMemberType`, `CharacterMessage`, `UseStuffState`, `Character.DisguiseGUIFeedback`, `Character.CharMessage`)
+  - [CharacterStatsWindow.h](#kenshi-characterstatswindowh) (`CharacterStatsWindow.StatGroup.Group`)
+  - [CharMovement.h](#kenshi-charmovementh) (`UpdatePriority`, `NxControllerAction`)
+  - [DataPanelLine.h](#kenshi-datapanellineh) (`DataPanelLine.LineType`)
+  - [Dialogue.h](#kenshi-dialogueh) (`TalkerEnum`, `Dialogue.DT_MSG`, `DialogActionEnum`)
+  - [Enums.h](#kenshi-enumsh) (`itemType`, `BuildingFunction`, `CutDirection`, `CutOrigination`, `HitMaterialType`, `WeatherAffecting`, `AttachSlot`, `ItemFunction`, `ArmourType`, `CharacterTypeEnum`, `SlaveStateEnum`, `TaskType`, `WeaponCategory`, `LeftRight`, `MessageForB.MessageType`, `MessageForB.StandingOrder`, `CharStats.GUIStatsDisplayMode`, `CharStats.DeadTimeState`, `StatsEnumerated`, `EventTriggerEnum`, `DialogConditionEnum`, `ComparisonEnum`, `GroundType`, `EffectType.Enum`, `SquadType`, `MoveSpeed`, `swordStateEnum`, `MiningResource`, `CursorType`, `MapZoomLevel`)
+  - [FactionRelations.h](#kenshi-factionrelationsh) (`FactionRelations.FactionEvent`)
+  - [FactionWarMgr.h](#kenshi-factionwarmgrh) (`UnloadedPlatoonJob`)
+  - [ForgottenGUI.h](#kenshi-forgottenguih) (`TradeWindowType`)
+  - [GameData.h](#kenshi-gamedatah) (`GameData.DataType`)
+  - [GameWorld.h](#kenshi-gameworldh) (`NxShapesType`, `GameWorld.SysMessageEnum`)
+  - [Havok.h](#kenshi-havokh) (`hkVector4ComparisonMask.Mask`, `hkVectorConstant`, `hkResultEnum`, `hkMemoryAllocator.MemoryState`)
+  - [gui/InventoryGUI.h](#kenshi-guiinventoryguih) (`InventoryGUI.TradeResult.Enum`)
+  - [HavokCharacter.h](#kenshi-havokcharacterh) (`HavokCharacter.CharacterState`, `HavokCharacter.PathState`)
+  - [InputHandler.h](#kenshi-inputhandlerh) (`InputHandler.Masks`, `InputHandler.GameMode`)
+  - [Logger.h](#kenshi-loggerh) (`Logger.Severity`)
+  - [ManagementScreen.h](#kenshi-managementscreenh) (`MessageLogColor`)
+  - [MedicalSystem.h](#kenshi-medicalsystemh) (`LimbState`, `RobotLimbs.Limb`, `AttackDirection.Enum`, `MedicalSystem.HealthPartStatus.PartType`, `MedicalSystem.CollapseStage`)
+  - [NavMesh.h](#kenshi-navmeshh) (`NavMesh.State`, `NavMesh.FileMode`, `NavMesh.MessageType`)
+  - [NavMeshGenerator.h](#kenshi-navmeshgeneratorh) (`NavMeshGenerator.TaskType`)
+  - [PhysicsActual.h](#kenshi-physicsactualh) (`NxShapeFlag`, `NXU.NXU_FileType`)
+  - [PhysicsCollection.h](#kenshi-physicscollectionh) (`BuildingRotation`)
+  - [Platoon.h](#kenshi-platoonh) (`PlatoonCreationMessage`)
+  - [RootObject.h](#kenshi-rootobjecth) (`DataObjectContainer.GroupType`)
+  - [SaveFileSystem.h](#kenshi-savefilesystemh) (`SaveFileSystem.State`, `SaveFileSystem.MessageType`)
+  - [SaveManager.h](#kenshi-savemanagerh) (`SaveManager.Flags`, `SaveManager.Signal`)
+  - [ScreenLabel.h](#kenshi-screenlabelh) (`ScreenLabel.RisingSpeed`, `ScreenLabel.LabelSize`)
+  - [SensoryData.h](#kenshi-sensorydatah) (`SenseType`)
+  - [SquadManagementScreen.h](#kenshi-squadmanagementscreenh) (`PortraitData.State`)
+  - [StateBroadcastData.h](#kenshi-statebroadcastdatah) (`PersonalityTags`)
+  - [Tasker.h](#kenshi-taskerh) (`taskPriority`, `StateType`, `PermajobType`)
+  - [ToolTip.h](#kenshi-tooltiph) (`ToolTip.Type`)
+  - [Town.h](#kenshi-townh) (`TownAlarmState`, `TownType`)
+  - [TutorialGUI.h](#kenshi-tutorialguih) (`TutorialItem.State`, `TutorialGUI.HighlightItem`, `MovementMode`, `ArmourClass`)
+  - [util/YesNoMaybe.h](#kenshi-utilyesnomaybeh) (`YesNoMaybe.ynm`)
+  - [WorldEventStateQuery.h](#kenshi-worldeventstatequeryh) (`WorldStateEnum`, `WorldEventStateQuery.WarStateEnum`)
+  - [ZoneManager.h](#kenshi-zonemanagerh) (`ZoneActivationType`, `ZoneSpacialGrid.Result`, `ZoneMap.ZONE_MESSAGE`)
+  - [gui/CharacterEditWindow.h](#kenshi-guicharactereditwindowh) (`CharacterEditMode`)
+  - [Kenshi.h](#kenshi-kenshih) (`KenshiLib.BinaryVersion.KenshiPlatform`)
+  - [combat/RangedCombatClass.h](#kenshi-combatrangedcombatclassh) (`RangedCombatClass.RangedState`)
+  - [ZoneSmell.h](#kenshi-zonesmellh) (`SmellType`, `ZoneSmell.SmellMessageType`)
+- [Ogre](#ogre)
+  - [OgreAnimation.h](#ogre-ogreanimationh) (`Ogre.Animation.InterpolationMode`, `Ogre.Animation.RotationInterpolationMode`)
+  - [OgreAxisAlignedBox.h](#ogre-ogreaxisalignedboxh) (`Ogre.AxisAlignedBox.Extent`, `Ogre.AxisAlignedBox.CornerEnum`)
+  - [OgreBlendMode.h](#ogre-ogreblendmodeh) (`Ogre.SceneBlendType`, `Ogre.SceneBlendFactor`, `Ogre.SceneBlendOperation`)
+  - [OgreCommon.h](#ogre-ogrecommonh) (`Ogre.CompareFunction`, `Ogre.TextureFilterOptions`, `Ogre.FilterType`, `Ogre.FilterOptions`, `Ogre.ShadeOptions`, `Ogre.FogMode`, `Ogre.CullingMode`, `Ogre.ManualCullingMode`, `Ogre.PolygonMode`, `Ogre.FrameBufferType`, `Ogre.SceneMemoryMgrTypes`)
+  - [OgreFrustum.h](#ogre-ogrefrustumh) (`Ogre.OrientationMode`, `Ogre.ProjectionType`, `Ogre.FrustumPlane`)
+  - [OgreLight.h](#ogre-ogrelighth) (`Ogre.Light.LightTypes`)
+  - [OgreLog.h](#ogre-ogrelogh) (`Ogre.LoggingLevel`, `Ogre.LogMessageLevel`)
+  - [OgreNode.h](#ogre-ogrenodeh) (`Ogre.Node.TransformSpace`)
+  - [OgrePixelFormat.h](#ogre-ogrepixelformath) (`Ogre.PixelFormat`)
+  - [OgrePlane.h](#ogre-ogreplaneh) (`Ogre.Plane.Side`)
+  - [OgreRenderOperation.h](#ogre-ogrerenderoperationh) (`Ogre.RenderOperation.OperationType`)
+  - [OgreRenderQueue.h](#ogre-ogrerenderqueueh) (`Ogre.RenderQueueGroupID`)
+  - [OgreRenderTarget.h](#ogre-ogrerendertargeth) (`Ogre.RenderTarget.StatFlags`, `Ogre.RenderTarget.FrameBuffer`)
+  - [OgreResource.h](#ogre-ogreresourceh) (`Ogre.Resource.LoadingState`)
+  - [OgreSceneManager.h](#ogre-ogrescenemanagerh) (`Ogre.SceneManager.PrefabType`)
+  - [OgreTexture.h](#ogre-ogretextureh) (`Ogre.TextureUsage`, `Ogre.TextureType`, `Ogre.TextureMipmap`)
+- [OIS](#ois)
+  - [OIS/OISPrereqs.h](#ois-oisoisprereqsh) (`OIS.Type`, `OIS.ComponentType`)
+  - [OIS/OISKeyboard.h](#ois-oisoiskeyboardh) (`OIS.KeyCode`, `OIS.Keyboard.TextTranslationMode`, `OIS.Keyboard.Modifier`)
+  - [OIS/OISMouse.h](#ois-oisoismouseh) (`OIS.MouseButtonID`)
+  - [OIS/OISException.h](#ois-oisoisexceptionh) (`OIS.OIS_ERROR`)
+  - [OIS/OISInterface.h](#ois-oisoisinterfaceh) (`OIS.Interface.IType`)
+  - [OIS/OISInputManager.h](#ois-oisoisinputmanagerh) (`OIS.InputManager.AddOnFactories`)
+  - [OIS/OISEffect.h](#ois-oisoiseffecth) (`OIS.Effect.EForce`, `OIS.Effect.EType`, `OIS.Effect.EDirection`)
 
 ---
 
-## AI/AI.h
+## Kenshi
 
-### Table: `AI.AIAggressionOrders`
+54 header file(s), 136 enum table(s).
+
+### AI/AI.h
+
+#### Table: `AI.AIAggressionOrders`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -117,7 +140,7 @@ end
 | `AI.AIAggressionOrders.DEFENSIVE` | `1` | `AI::AIAggressionOrders::DEFENSIVE` |
 | `AI.AIAggressionOrders.EVASIVE` | `2` | `AI::AIAggressionOrders::EVASIVE` |
 
-### Table: `AI.AIManuverabilityOrders`
+#### Table: `AI.AIManuverabilityOrders`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -125,7 +148,7 @@ end
 | `AI.AIManuverabilityOrders.STAY_CLOSE` | `1` | `AI::AIManuverabilityOrders::STAY_CLOSE` |
 | `AI.AIManuverabilityOrders.ROAM_FAR` | `2` | `AI::AIManuverabilityOrders::ROAM_FAR` |
 
-### Table: `NodeType`
+#### Table: `NodeType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -137,18 +160,16 @@ end
 | `NodeType.NODE_LIGHT` | `5` | `NodeType::NODE_LIGHT` |
 | `NodeType.NODE_NULL` | `6` | `NodeType::NODE_NULL` |
 
-### Table: `TargetInfoType`
+#### Table: `TargetInfoType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `TargetInfoType.TI_TOWN` | `0` | `TargetInfoType::TI_TOWN` |
 | `TargetInfoType.TI_CHARACTER` | `1` | `TargetInfoType::TI_CHARACTER` |
 
----
+### AI/AITaskSystem.h
 
-## AI/AITaskSystem.h
-
-### Table: `OrdersReceiver.AggroType`
+#### Table: `OrdersReceiver.AggroType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -156,7 +177,7 @@ end
 | `OrdersReceiver.AggroType.AI_DEFENSIVE` | `1` | `OrdersReceiver::AggroType::AI_DEFENSIVE` |
 | `OrdersReceiver.AggroType.AI_EVASIVE` | `2` | `OrdersReceiver::AggroType::AI_EVASIVE` |
 
-### Table: `TaskEndEvent`
+#### Table: `TaskEndEvent`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -164,7 +185,7 @@ end
 | `TaskEndEvent.TEE_REMOVE_MINE_ONLY` | `1` | `TaskEndEvent::TEE_REMOVE_MINE_ONLY` |
 | `TaskEndEvent.TEE_REMOVE_WHOLE_SQUADS` | `2` | `TaskEndEvent::TEE_REMOVE_WHOLE_SQUADS` |
 
-### Table: `TaskTargetType`
+#### Table: `TaskTargetType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -174,11 +195,9 @@ end
 | `TaskTargetType.TARGET_SQUAD_MISSION` | `3` | `TaskTargetType::TARGET_SQUAD_MISSION` |
 | `TaskTargetType.TARGET_HOME_GATE` | `4` | `TaskTargetType::TARGET_HOME_GATE` |
 
----
+### AI/AIPackage.h
 
-## AI/AIPackage.h
-
-### Table: `BlackboardSignalFunctions`
+#### Table: `BlackboardSignalFunctions`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -217,11 +236,9 @@ end
 | `BlackboardSignalFunctions.WAR_ASSAULT_TOWN_CANNIBAL` | `32` | `BlackboardSignalFunctions::WAR_ASSAULT_TOWN_CANNIBAL` |
 | `BlackboardSignalFunctions.SIG_TIMED_CONTRACT` | `33` | `BlackboardSignalFunctions::SIG_TIMED_CONTRACT` |
 
----
+### Animation/AnimationClass.h
 
-## Animation/AnimationClass.h
-
-### Table: `AnimationLayerEnum`
+#### Table: `AnimationLayerEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -232,7 +249,7 @@ end
 | `AnimationLayerEnum.EARS` | `4` | `AnimationLayerEnum::EARS` |
 | `AnimationLayerEnum.ALL` | `5` | `AnimationLayerEnum::ALL` |
 
-### Table: `CharacterAnimCategory`
+#### Table: `CharacterAnimCategory`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -246,7 +263,7 @@ end
 | `CharacterAnimCategory.ANIM_ATTACKS` | `7` | `CharacterAnimCategory::ANIM_ATTACKS` |
 | `CharacterAnimCategory.ANIM_RANGED` | `8` | `CharacterAnimCategory::ANIM_RANGED` |
 
-### Table: `StanceEnum`
+#### Table: `StanceEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -255,11 +272,9 @@ end
 | `StanceEnum.PRONE` | `2` | `StanceEnum::PRONE` |
 | `StanceEnum.MIDAIR` | `3` | `StanceEnum::MIDAIR` |
 
----
+### Appearance.h
 
-## Appearance.h
-
-### Table: `MeshDataLookup.Dir`
+#### Table: `MeshDataLookup.Dir`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -267,11 +282,9 @@ end
 | `MeshDataLookup.Dir.BACK` | `1` | `MeshDataLookup::Dir::BACK` |
 | `MeshDataLookup.Dir.NUM_DIRS` | `2` | `MeshDataLookup::Dir::NUM_DIRS` |
 
----
+### AppearanceManager.h
 
-## AppearanceManager.h
-
-### Table: `AppearanceManager.DataCategory.Enum`
+#### Table: `AppearanceManager.DataCategory.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -281,18 +294,16 @@ end
 | `AppearanceManager.DataCategory.Enum.Hair` | `3` | `AppearanceManager::DataCategory::Enum::Hair` |
 | `AppearanceManager.DataCategory.Enum.Personality` | `4` | `AppearanceManager::DataCategory::Enum::Personality` |
 
-### Table: `AppearanceManager.Gender.Enum`
+#### Table: `AppearanceManager.Gender.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `AppearanceManager.Gender.Enum.MALE` | `0` | `AppearanceManager::Gender::Enum::MALE` |
 | `AppearanceManager.Gender.Enum.FEMALE` | `1` | `AppearanceManager::Gender::Enum::FEMALE` |
 
----
+### Bounty.h
 
-## Bounty.h
-
-### Table: `CrimeEnum`
+#### Table: `CrimeEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -315,11 +326,9 @@ end
 | `CrimeEnum.CRIME_UNIFORM_THEFT` | `16` | `CrimeEnum::CRIME_UNIFORM_THEFT` |
 | `CrimeEnum.CRIME_END` | `17` | `CrimeEnum::CRIME_END` |
 
----
+### Building.h
 
-## Building.h
-
-### Table: `BuildingDesignation`
+#### Table: `BuildingDesignation`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -336,7 +345,7 @@ end
 | `BuildingDesignation.BD_SLAVE_STORAGE` | `10` | `BuildingDesignation::BD_SLAVE_STORAGE` |
 | `BuildingDesignation.BD_RESIDENTIAL_SMALL` | `11` | `BuildingDesignation::BD_RESIDENTIAL_SMALL` |
 
-### Table: `BuildingClassType`
+#### Table: `BuildingClassType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -355,7 +364,7 @@ end
 | `BuildingClassType.BCTYPE_SHELL_WITH_INTERIOR` | `12` | `BuildingClassType::BCTYPE_SHELL_WITH_INTERIOR` |
 | `BuildingClassType.BCTYPE_FARM` | `13` | `BuildingClassType::BCTYPE_FARM` |
 
-### Table: `BuildingPlacementGroundType.Enum`
+#### Table: `BuildingPlacementGroundType.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -363,7 +372,7 @@ end
 | `BuildingPlacementGroundType.Enum.LAND` | `1` | `BuildingPlacementGroundType::Enum::LAND` |
 | `BuildingPlacementGroundType.Enum.WATER` | `2` | `BuildingPlacementGroundType::Enum::WATER` |
 
-### Table: `PreviewBuilding.PlacementResult`
+#### Table: `PreviewBuilding.PlacementResult`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -371,18 +380,16 @@ end
 | `PreviewBuilding.PlacementResult.PLACEMENT_OUTSIDE` | `1` | `PreviewBuilding::PlacementResult::PLACEMENT_OUTSIDE` |
 | `PreviewBuilding.PlacementResult.PLACEMENT_INVALID` | `2` | `PreviewBuilding::PlacementResult::PLACEMENT_INVALID` |
 
-### Table: `PreviewBuilding.PreviewBuildingClassType`
+#### Table: `PreviewBuilding.PreviewBuildingClassType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `PreviewBuilding.PreviewBuildingClassType.PREVIEW_NORMAL` | `0` | `PreviewBuilding::PreviewBuildingClassType::PREVIEW_NORMAL` |
 | `PreviewBuilding.PreviewBuildingClassType.PREVIEW_WALL` | `1` | `PreviewBuilding::PreviewBuildingClassType::PREVIEW_WALL` |
 
----
+### Building/DoorStuff.h
 
-## Building/DoorStuff.h
-
-### Table: `DoorState`
+#### Table: `DoorState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -391,7 +398,7 @@ end
 | `DoorState.DOORSTATE_OPENING` | `2` | `DoorState::DOORSTATE_OPENING` |
 | `DoorState.DOORSTATE_CLOSING` | `3` | `DoorState::DOORSTATE_CLOSING` |
 
-### Table: `DoorStuff.DoorStateInitial`
+#### Table: `DoorStuff.DoorStateInitial`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -400,11 +407,9 @@ end
 | `DoorStuff.DoorStateInitial.LOCKED` | `2` | `DoorStuff::DoorStateInitial::LOCKED` |
 | `DoorStuff.DoorStateInitial.BROKEN` | `3` | `DoorStuff::DoorStateInitial::BROKEN` |
 
----
+### Building/FarmBuilding.h
 
-## Building/FarmBuilding.h
-
-### Table: `CropType`
+#### Table: `CropType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -413,11 +418,9 @@ end
 | `CropType.CROP_ARID` | `2` | `CropType::CROP_ARID` |
 | `CropType.CROP_SWAMP` | `3` | `CropType::CROP_SWAMP` |
 
----
+### Building/ProductionBuilding.h
 
-## Building/ProductionBuilding.h
-
-### Table: `ProductionBuilding.ProductionState`
+#### Table: `ProductionBuilding.ProductionState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -426,11 +429,9 @@ end
 | `ProductionBuilding.ProductionState.PRODUCTION_NORMAL` | `2` | `ProductionBuilding::ProductionState::PRODUCTION_NORMAL` |
 | `ProductionBuilding.ProductionState.PRODUCTION_IMPOSSIBLE` | `3` | `ProductionBuilding::ProductionState::PRODUCTION_IMPOSSIBLE` |
 
----
+### Building/WallBuilding.h
 
-## Building/WallBuilding.h
-
-### Table: `WallSectionLinkType`
+#### Table: `WallSectionLinkType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -440,11 +441,9 @@ end
 | `WallSectionLinkType.WALLTYPE_SINGLE` | `3` | `WallSectionLinkType::WALLTYPE_SINGLE` |
 | `WallSectionLinkType.WALLTYPE_SHORT` | `4` | `WallSectionLinkType::WALLTYPE_SHORT` |
 
----
+### Campaign.h
 
-## Campaign.h
-
-### Table: `Phase`
+#### Table: `Phase`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -455,7 +454,7 @@ end
 | `Phase.ASSAULT_2_HAPPY` | `4` | `Phase::ASSAULT_2_HAPPY` |
 | `Phase.ASSAULT_2_ANGRY` | `5` | `Phase::ASSAULT_2_ANGRY` |
 
-### Table: `WarCampaignEnum`
+#### Table: `WarCampaignEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -464,11 +463,9 @@ end
 | `WarCampaignEnum.DEFEND_TOWN` | `2` | `WarCampaignEnum::DEFEND_TOWN` |
 | `WarCampaignEnum.TRADER_VISIT` | `3` | `WarCampaignEnum::TRADER_VISIT` |
 
----
+### Character.h
 
-## Character.h
-
-### Table: `ProneState`
+#### Table: `ProneState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -478,7 +475,7 @@ end
 | `ProneState.PS_PLAYING_DEAD` | `3` | `ProneState::PS_PLAYING_DEAD` |
 | `ProneState.PS_KO` | `4` | `ProneState::PS_KO` |
 
-### Table: `WaterState.Enum`
+#### Table: `WaterState.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -487,7 +484,7 @@ end
 | `WaterState.Enum.THIGH_DEEP_WATER` | `2` | `WaterState::Enum::THIGH_DEEP_WATER` |
 | `WaterState.Enum.DEEP_WATER` | `3` | `WaterState::Enum::DEEP_WATER` |
 
-### Table: `RagdollPart.Enum`
+#### Table: `RagdollPart.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -503,7 +500,7 @@ end
 | `RagdollPart.Enum.LEGS` | `48` | `RagdollPart::Enum::LEGS` |
 | `RagdollPart.Enum.ALL` | `4294934528` | `RagdollPart::Enum::ALL` |
 
-### Table: `CharacterPerceptionTags_ShortTerm`
+#### Table: `CharacterPerceptionTags_ShortTerm`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -516,7 +513,7 @@ end
 | `CharacterPerceptionTags_ShortTerm.ST_HAS_BEEN_LOOTED` | `6` | `CharacterPerceptionTags_ShortTerm::ST_HAS_BEEN_LOOTED` |
 | `CharacterPerceptionTags_ShortTerm.ST_CRIMINAL` | `7` | `CharacterPerceptionTags_ShortTerm::ST_CRIMINAL` |
 
-### Table: `CharacterPerceptionTags_LongTerm`
+#### Table: `CharacterPerceptionTags_LongTerm`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -533,7 +530,7 @@ end
 | `CharacterPerceptionTags_LongTerm.LT_I_SCREWED_THIS_GUY` | `10` | `CharacterPerceptionTags_LongTerm::LT_I_SCREWED_THIS_GUY` |
 | `CharacterPerceptionTags_LongTerm.LT_MAX` | `11` | `CharacterPerceptionTags_LongTerm::LT_MAX` |
 
-### Table: `SoundRange`
+#### Table: `SoundRange`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -541,7 +538,7 @@ end
 | `SoundRange.SOUNDRANGE_LONG` | `1000000` | `SoundRange::SOUNDRANGE_LONG` |
 | `SoundRange.SOUNDRANGE_ALWAYS` | `0` | `SoundRange::SOUNDRANGE_ALWAYS` |
 
-### Table: `SquadMemberType`
+#### Table: `SquadMemberType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -551,13 +548,13 @@ end
 | `SquadMemberType.SQUAD_SIGNALS_PLAN` | `3` | `SquadMemberType::SQUAD_SIGNALS_PLAN` |
 | `SquadMemberType.SQUAD_SLAVE` | `4` | `SquadMemberType::SQUAD_SLAVE` |
 
-### Table: `CharacterMessage`
+#### Table: `CharacterMessage`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `CharacterMessage.ATTACKING_MELEE` | `0` | `ATTACKING_MELEE` |
 
-### Table: `UseStuffState`
+#### Table: `UseStuffState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -565,7 +562,7 @@ end
 | `UseStuffState.IN_BED` | `1` | `UseStuffState::IN_BED` |
 | `UseStuffState.IN_PRISON` | `2` | `UseStuffState::IN_PRISON` |
 
-### Table: `Character.DisguiseGUIFeedback`
+#### Table: `Character.DisguiseGUIFeedback`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -573,7 +570,7 @@ end
 | `Character.DisguiseGUIFeedback.DGF_MY_SLAVE` | `1` | `Character::DisguiseGUIFeedback::DGF_MY_SLAVE` |
 | `Character.DisguiseGUIFeedback.DGF_I_HATE_YOU` | `2` | `Character::DisguiseGUIFeedback::DGF_I_HATE_YOU` |
 
-### Table: `Character.CharMessage`
+#### Table: `Character.CharMessage`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -581,11 +578,9 @@ end
 | `Character.CharMessage.CHARMESSAGE_CARRY` | `1` | `Character::CharMessage::CHARMESSAGE_CARRY` |
 | `Character.CharMessage.CHARMESSAGE_CAGE` | `2` | `Character::CharMessage::CHARMESSAGE_CAGE` |
 
----
+### CharacterStatsWindow.h
 
-## CharacterStatsWindow.h
-
-### Table: `CharacterStatsWindow.StatGroup.Group`
+#### Table: `CharacterStatsWindow.StatGroup.Group`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -598,11 +593,9 @@ end
 | `CharacterStatsWindow.StatGroup.Group.TRADES` | `6` | `CharacterStatsWindow::StatGroup::Group::TRADES` |
 | `CharacterStatsWindow.StatGroup.Group.RANGED` | `7` | `CharacterStatsWindow::StatGroup::Group::RANGED` |
 
----
+### CharMovement.h
 
-## CharMovement.h
-
-### Table: `UpdatePriority`
+#### Table: `UpdatePriority`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -610,18 +603,16 @@ end
 | `UpdatePriority.MED_PRIORITY` | `1` | `UpdatePriority::MED_PRIORITY` |
 | `UpdatePriority.HIGH_PRIORITY` | `2` | `UpdatePriority::HIGH_PRIORITY` |
 
-### Table: `NxControllerAction`
+#### Table: `NxControllerAction`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `NxControllerAction.NX_ACTION_NONE` | `0` | `NxControllerAction::NX_ACTION_NONE` |
 | `NxControllerAction.NX_ACTION_PUSH` | `1` | `NxControllerAction::NX_ACTION_PUSH` |
 
----
+### DataPanelLine.h
 
-## DataPanelLine.h
-
-### Table: `DataPanelLine.LineType`
+#### Table: `DataPanelLine.LineType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -639,11 +630,9 @@ end
 | `DataPanelLine.LineType.DPL_PROGRESS` | `11` | `DataPanelLine::LineType::DPL_PROGRESS` |
 | `DataPanelLine.LineType.DPL_CUSTOM` | `12` | `DataPanelLine::LineType::DPL_CUSTOM` |
 
----
+### Dialogue.h
 
-## Dialogue.h
-
-### Table: `TalkerEnum`
+#### Table: `TalkerEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -656,7 +645,7 @@ end
 | `TalkerEnum.T_WHOLE_SQUAD` | `6` | `TalkerEnum::T_WHOLE_SQUAD` |
 | `TalkerEnum.T_TARGET_WITH_RACE` | `7` | `TalkerEnum::T_TARGET_WITH_RACE` |
 
-### Table: `Dialogue.DT_MSG`
+#### Table: `Dialogue.DT_MSG`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -668,7 +657,7 @@ end
 | `Dialogue.DT_MSG.DT_SET_RESPONSES` | `5` | `Dialogue::DT_MSG::DT_SET_RESPONSES` |
 | `Dialogue.DT_MSG.DT_SET_NPC_REPLY` | `6` | `Dialogue::DT_MSG::DT_SET_NPC_REPLY` |
 
-### Table: `DialogActionEnum`
+#### Table: `DialogActionEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -733,11 +722,9 @@ end
 | `DialogActionEnum.DA_KNOCKOUT` | `58` | `DialogActionEnum::DA_KNOCKOUT` |
 | `DialogActionEnum.DA_END` | `59` | `DialogActionEnum::DA_END` |
 
----
+### Enums.h
 
-## Enums.h
-
-### Table: `itemType`
+#### Table: `itemType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -858,7 +845,7 @@ end
 | `itemType.OBJECT_TYPE_MAX` | `114` | `itemType::OBJECT_TYPE_MAX` |
 | `itemType.LUA_SCRIPT` | `322` | `itemType::LUA_SCRIPT` *(Added by KenshiLua)* |
 
-### Table: `BuildingFunction`
+#### Table: `BuildingFunction`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -894,7 +881,7 @@ end
 | `BuildingFunction.BF_ENGINE` | `29` | `BuildingFunction::BF_ENGINE` |
 | `BuildingFunction.BF_LIQUID_TANK` | `30` | `BuildingFunction::BF_LIQUID_TANK` |
 
-### Table: `CutDirection`
+#### Table: `CutDirection`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -909,7 +896,7 @@ end
 | `CutDirection.CUT_REAR_LEFT` | `8` | `CutDirection::CUT_REAR_LEFT` |
 | `CutDirection.CUT_REAR_RIGHT` | `9` | `CutDirection::CUT_REAR_RIGHT` |
 
-### Table: `CutOrigination`
+#### Table: `CutOrigination`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -918,7 +905,7 @@ end
 | `CutOrigination.LEFTSIDE` | `2` | `CutOrigination::LEFTSIDE` |
 | `CutOrigination.RIGHTSIDE` | `3` | `CutOrigination::RIGHTSIDE` |
 
-### Table: `HitMaterialType`
+#### Table: `HitMaterialType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -930,7 +917,7 @@ end
 | `HitMaterialType.HIT_SWORD` | `5` | `HitMaterialType::HIT_SWORD` |
 | `HitMaterialType.HIT_CHAIN` | `6` | `HitMaterialType::HIT_CHAIN` |
 
-### Table: `WeatherAffecting`
+#### Table: `WeatherAffecting`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -941,7 +928,7 @@ end
 | `WeatherAffecting.WA_GAS` | `4` | `WeatherAffecting::WA_GAS` |
 | `WeatherAffecting.WA_RAIN` | `5` | `WeatherAffecting::WA_RAIN` |
 
-### Table: `AttachSlot`
+#### Table: `AttachSlot`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -965,7 +952,7 @@ end
 | `AttachSlot.ATTACH_LEFT_LEG` | `52` | `AttachSlot::ATTACH_LEFT_LEG` |
 | `AttachSlot.ATTACH_RIGHT_LEG` | `53` | `AttachSlot::ATTACH_RIGHT_LEG` |
 
-### Table: `ItemFunction`
+#### Table: `ItemFunction`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -988,7 +975,7 @@ end
 | `ItemFunction.ITEM_AMMO` | `16` | `ItemFunction::ITEM_AMMO` |
 | `ItemFunction.ITEM_SEVERED_LIMB` | `17` | `ItemFunction::ITEM_SEVERED_LIMB` |
 
-### Table: `ArmourType`
+#### Table: `ArmourType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -997,7 +984,7 @@ end
 | `ArmourType.CHAIN` | `2` | `ArmourType::CHAIN` |
 | `ArmourType.METAL_PLATE` | `3` | `ArmourType::METAL_PLATE` |
 
-### Table: `CharacterTypeEnum`
+#### Table: `CharacterTypeEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1013,7 +1000,7 @@ end
 | `CharacterTypeEnum.OT_ADVENTURER` | `9` | `CharacterTypeEnum::OT_ADVENTURER` |
 | `CharacterTypeEnum.OT_END` | `10` | `CharacterTypeEnum::OT_END` |
 
-### Table: `SlaveStateEnum`
+#### Table: `SlaveStateEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1022,7 +1009,7 @@ end
 | `SlaveStateEnum.ESCAPING_SLAVE` | `2` | `SlaveStateEnum::ESCAPING_SLAVE` |
 | `SlaveStateEnum.EX_SLAVE` | `3` | `SlaveStateEnum::EX_SLAVE` |
 
-### Table: `TaskType`
+#### Table: `TaskType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1318,7 +1305,7 @@ end
 | `TaskType.STAY_CLOSE_TO_TARGET_ANIMAL` | `289` | `TaskType::STAY_CLOSE_TO_TARGET_ANIMAL` |
 | `TaskType.BASH_GATE_PLAYER_ORDER` | `290` | `TaskType::BASH_GATE_PLAYER_ORDER` |
 
-### Table: `WeaponCategory`
+#### Table: `WeaponCategory`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1346,7 +1333,7 @@ end
 | `WeaponCategory.ATTACK_NULL` | `21` | `WeaponCategory::ATTACK_NULL` |
 | `WeaponCategory.NUM_SKILL_TYPES` | `22` | `WeaponCategory::NUM_SKILL_TYPES` |
 
-### Table: `LeftRight`
+#### Table: `LeftRight`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1355,14 +1342,14 @@ end
 | `LeftRight.SIDE_RIGHT` | `2` | `LeftRight::SIDE_RIGHT` |
 | `LeftRight.SIDE_BOTH` | `3` | `LeftRight::SIDE_BOTH` |
 
-### Table: `MessageForB.MessageType`
+#### Table: `MessageForB.MessageType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `MessageForB.MessageType.M_UNSELECT_ALL` | `0` | `MessageForB::MessageType::M_UNSELECT_ALL` |
 | `MessageForB.MessageType.M_GIVE_TASK` | `1` | `MessageForB::MessageType::M_GIVE_TASK` |
 
-### Table: `MessageForB.StandingOrder`
+#### Table: `MessageForB.StandingOrder`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1385,14 +1372,14 @@ end
 | `MessageForB.StandingOrder.M_SET_ORDER_GROUP_SPEED` | `16` | `MessageForB::StandingOrder::M_SET_ORDER_GROUP_SPEED` |
 | `MessageForB.StandingOrder.M_SET_ORDER_RANGED` | `17` | `MessageForB::StandingOrder::M_SET_ORDER_RANGED` |
 
-### Table: `CharStats.GUIStatsDisplayMode`
+#### Table: `CharStats.GUIStatsDisplayMode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `CharStats.GUIStatsDisplayMode.GUI_STATS_NORMAL` | `0` | `CharStats::GUIStatsDisplayMode::GUI_STATS_NORMAL` |
 | `CharStats.GUIStatsDisplayMode.GUI_STATS_MARTIALARTIST` | `1` | `CharStats::GUIStatsDisplayMode::GUI_STATS_MARTIALARTIST` |
 
-### Table: `CharStats.DeadTimeState`
+#### Table: `CharStats.DeadTimeState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1404,7 +1391,7 @@ end
 | `CharStats.DeadTimeState.ATTACK_INTERRUPTED` | `5` | `CharStats::DeadTimeState::ATTACK_INTERRUPTED` |
 | `CharStats.DeadTimeState.ATTACK_MISSED` | `6` | `CharStats::DeadTimeState::ATTACK_MISSED` |
 
-### Table: `StatsEnumerated`
+#### Table: `StatsEnumerated`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1475,7 +1462,7 @@ end
 | `StatsEnumerated._encumbrance` | `64` | `StatsEnumerated::_encumbrance` |
 | `StatsEnumerated._combatSpeed` | `65` | `StatsEnumerated::_combatSpeed` |
 
-### Table: `EventTriggerEnum`
+#### Table: `EventTriggerEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1556,7 +1543,7 @@ end
 | `EventTriggerEnum.EV_CROWD_TRIGGERED` | `74` | `EventTriggerEnum::EV_CROWD_TRIGGERED` |
 | `EventTriggerEnum.EV_MAX` | `75` | `EventTriggerEnum::EV_MAX` |
 
-### Table: `DialogConditionEnum`
+#### Table: `DialogConditionEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1641,7 +1628,7 @@ end
 | `DialogConditionEnum.DC_HAS_ROBOT_LIMBS` | `79` | `DialogConditionEnum::DC_HAS_ROBOT_LIMBS` |
 | `DialogConditionEnum.DC_END` | `80` | `DialogConditionEnum::DC_END` |
 
-### Table: `ComparisonEnum`
+#### Table: `ComparisonEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1649,7 +1636,7 @@ end
 | `ComparisonEnum.CE_LESS_THAN` | `1` | `ComparisonEnum::CE_LESS_THAN` |
 | `ComparisonEnum.CE_MORE_THAN` | `2` | `ComparisonEnum::CE_MORE_THAN` |
 
-### Table: `GroundType`
+#### Table: `GroundType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1663,7 +1650,7 @@ end
 | `GroundType.GROUND_SNOW` | `7` | `GroundType::GROUND_SNOW` |
 | `GroundType.GROUND_DIRT` | `8` | `GroundType::GROUND_DIRT` |
 
-### Table: `EffectType.Enum`
+#### Table: `EffectType.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1679,7 +1666,7 @@ end
 | `EffectType.Enum.WANDERING_GAS` | `9` | `EffectType::Enum::WANDERING_GAS` |
 | `EffectType.Enum.GLOBAL_POINT` | `10` | `EffectType::Enum::GLOBAL_POINT` |
 
-### Table: `SquadType`
+#### Table: `SquadType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1687,7 +1674,7 @@ end
 | `SquadType.SQ_RESIDENT` | `1` | `SquadType::SQ_RESIDENT` |
 | `SquadType.SQ_ROAMING` | `2` | `SquadType::SQ_ROAMING` |
 
-### Table: `MoveSpeed`
+#### Table: `MoveSpeed`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1697,7 +1684,7 @@ end
 | `MoveSpeed.GROUPED` | `3` | `MoveSpeed::GROUPED` |
 | `MoveSpeed.NO_SPEED_CHANGE` | `4` | `MoveSpeed::NO_SPEED_CHANGE` |
 
-### Table: `swordStateEnum`
+#### Table: `swordStateEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1714,7 +1701,7 @@ end
 | `swordStateEnum.TARGET_PATHFINDING_STARTUP` | `10` | `swordStateEnum::TARGET_PATHFINDING_STARTUP` |
 | `swordStateEnum.TARGET_PATHFINDING` | `11` | `swordStateEnum::TARGET_PATHFINDING` |
 
-### Table: `MiningResource`
+#### Table: `MiningResource`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1726,7 +1713,7 @@ end
 | `MiningResource.WATER` | `5` | `MiningResource::WATER` |
 | `MiningResource.GROUND` | `6` | `MiningResource::GROUND` |
 
-### Table: `CursorType`
+#### Table: `CursorType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1757,7 +1744,7 @@ end
 | `CursorType.LOOT_CURSOR_RED` | `24` | `CursorType::LOOT_CURSOR_RED` |
 | `CursorType.KNOCKOUT_CURSOR` | `25` | `CursorType::KNOCKOUT_CURSOR` |
 
-### Table: `MapZoomLevel`
+#### Table: `MapZoomLevel`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1766,11 +1753,9 @@ end
 | `MapZoomLevel.ZOOM_MAX` | `2` | `MapZoomLevel::ZOOM_MAX` |
 | `MapZoomLevel.ZOOM_CHARACTERS` | `3` | `MapZoomLevel::ZOOM_CHARACTERS` |
 
----
+### FactionRelations.h
 
-## FactionRelations.h
-
-### Table: `FactionRelations.FactionEvent`
+#### Table: `FactionRelations.FactionEvent`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1788,11 +1773,9 @@ end
 | `FactionRelations.FactionEvent.KILLED_AN_ENEMY` | `11` | `FactionRelations::FactionEvent::KILLED_AN_ENEMY` |
 | `FactionRelations.FactionEvent.CAPTURED_US` | `12` | `FactionRelations::FactionEvent::CAPTURED_US` |
 
----
+### FactionWarMgr.h
 
-## FactionWarMgr.h
-
-### Table: `UnloadedPlatoonJob`
+#### Table: `UnloadedPlatoonJob`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1804,11 +1787,9 @@ end
 | `UnloadedPlatoonJob.UPJOB_TRAVEL_TARGET` | `5` | `UnloadedPlatoonJob::UPJOB_TRAVEL_TARGET` |
 | `UnloadedPlatoonJob.UPJOB_TRAVEL_TARGET_FAST` | `6` | `UnloadedPlatoonJob::UPJOB_TRAVEL_TARGET_FAST` |
 
----
+### ForgottenGUI.h
 
-## ForgottenGUI.h
-
-### Table: `TradeWindowType`
+#### Table: `TradeWindowType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1817,11 +1798,9 @@ end
 | `TradeWindowType.TW_LOOTING` | `2` | `TradeWindowType::TW_LOOTING` |
 | `TradeWindowType.TW_AUTO` | `3` | `TradeWindowType::TW_AUTO` |
 
----
+### GameData.h
 
-## GameData.h
-
-### Table: `GameData.DataType`
+#### Table: `GameData.DataType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1832,11 +1811,9 @@ end
 | `GameData.DataType.FILE` | `4` | `GameData::DataType::FILE` |
 | `GameData.DataType.STRING` | `5` | `GameData::DataType::STRING` |
 
----
+### GameWorld.h
 
-## GameWorld.h
-
-### Table: `NxShapesType`
+#### Table: `NxShapesType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1844,7 +1821,7 @@ end
 | `NxShapesType.NX_DYNAMIC_SHAPES` | `2` | `NxShapesType::NX_DYNAMIC_SHAPES` |
 | `NxShapesType.NX_ALL_SHAPES` | `3` | `NxShapesType::NX_ALL_SHAPES` |
 
-### Table: `GameWorld.SysMessageEnum`
+#### Table: `GameWorld.SysMessageEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1866,11 +1843,9 @@ end
 | `GameWorld.SysMessageEnum.SYS_DESTROY_PLATOON` | `15` | `GameWorld::SysMessageEnum::SYS_DESTROY_PLATOON` |
 | `GameWorld.SysMessageEnum.SYS_BREAK_BUILDING` | `16` | `GameWorld::SysMessageEnum::SYS_BREAK_BUILDING` |
 
----
+### Havok.h
 
-## Havok.h
-
-### Table: `hkVector4ComparisonMask.Mask`
+#### Table: `hkVector4ComparisonMask.Mask`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1895,7 +1870,7 @@ end
 | `hkVector4ComparisonMask.Mask.MASK_XYZ` | `7` | `hkVector4ComparisonMask::Mask::MASK_XYZ` |
 | `hkVector4ComparisonMask.Mask.MASK_XYZW` | `15` | `hkVector4ComparisonMask::Mask::MASK_XYZW` |
 
-### Table: `hkVectorConstant`
+#### Table: `hkVectorConstant`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -1959,25 +1934,23 @@ end
 | `hkVectorConstant.HK_QUADREAL_RAD2DEG` | `57` | `hkVectorConstant::HK_QUADREAL_RAD2DEG` |
 | `hkVectorConstant.HK_QUADREAL_END` | `58` | `hkVectorConstant::HK_QUADREAL_END` |
 
-### Table: `hkResultEnum`
+#### Table: `hkResultEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `hkResultEnum.HK_SUCCESS` | `0` | `hkResultEnum::HK_SUCCESS` |
 | `hkResultEnum.HK_FAILURE` | `1` | `hkResultEnum::HK_FAILURE` |
 
-### Table: `hkMemoryAllocator.MemoryState`
+#### Table: `hkMemoryAllocator.MemoryState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `hkMemoryAllocator.MemoryState.MEMORY_STATE_OK` | `0` | `hkMemoryAllocator::MemoryState::MEMORY_STATE_OK` |
 | `hkMemoryAllocator.MemoryState.MEMORY_STATE_OUT_OF_MEMORY` | `1` | `hkMemoryAllocator::MemoryState::MEMORY_STATE_OUT_OF_MEMORY` |
 
----
+### gui/InventoryGUI.h
 
-## gui/InventoryGUI.h
-
-### Table: `InventoryGUI.TradeResult.Enum`
+#### Table: `InventoryGUI.TradeResult.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2000,11 +1973,9 @@ end
 | `InventoryGUI.TradeResult.Enum.UNIFORMS` | `16` | `InventoryGUI::TradeResult::Enum::UNIFORMS` |
 | `InventoryGUI.TradeResult.Enum.CONTAINER_NOT_EMPTY` | `17` | `InventoryGUI::TradeResult::Enum::CONTAINER_NOT_EMPTY` |
 
----
+### HavokCharacter.h
 
-## HavokCharacter.h
-
-### Table: `HavokCharacter.CharacterState`
+#### Table: `HavokCharacter.CharacterState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2013,7 +1984,7 @@ end
 | `HavokCharacter.CharacterState.FOLLOWING_PATH` | `2` | `HavokCharacter::CharacterState::FOLLOWING_PATH` |
 | `HavokCharacter.CharacterState.MANUAL` | `3` | `HavokCharacter::CharacterState::MANUAL` |
 
-### Table: `HavokCharacter.PathState`
+#### Table: `HavokCharacter.PathState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2025,11 +1996,9 @@ end
 | `HavokCharacter.PathState.UPDATING` | `5` | `HavokCharacter::PathState::UPDATING` |
 | `HavokCharacter.PathState.BROKEN` | `6` | `HavokCharacter::PathState::BROKEN` |
 
----
+### InputHandler.h
 
-## InputHandler.h
-
-### Table: `InputHandler.Masks`
+#### Table: `InputHandler.Masks`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2039,18 +2008,16 @@ end
 | `InputHandler.Masks.ALL_MASK` | `1792` | `InputHandler::Masks::ALL_MASK` |
 | `InputHandler.Masks.NONE_MASK` | `0` | `InputHandler::Masks::NONE_MASK` |
 
-### Table: `InputHandler.GameMode`
+#### Table: `InputHandler.GameMode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `InputHandler.GameMode.GLOBAL` | `0` | `InputHandler::GameMode::GLOBAL` |
 | `InputHandler.GameMode.EDITOR` | `1` | `InputHandler::GameMode::EDITOR` |
 
----
+### Logger.h
 
-## Logger.h
-
-### Table: `Logger.Severity`
+#### Table: `Logger.Severity`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2061,11 +2028,9 @@ end
 | `Logger.Severity.Error` | `4` | `Logger::Severity::Error` |
 | `Logger.Severity.Fatal` | `5` | `Logger::Severity::Fatal` |
 
----
+### ManagementScreen.h
 
-## ManagementScreen.h
-
-### Table: `MessageLogColor`
+#### Table: `MessageLogColor`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2073,11 +2038,9 @@ end
 | `MessageLogColor.ML_PLAYER` | `1` | `MessageLogColor::ML_PLAYER` |
 | `MessageLogColor.ML_SYSTEM` | `2` | `MessageLogColor::ML_SYSTEM` |
 
----
+### MedicalSystem.h
 
-## MedicalSystem.h
-
-### Table: `LimbState`
+#### Table: `LimbState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2086,7 +2049,7 @@ end
 | `LimbState.LIMB_REPLACED` | `2` | `LimbState::LIMB_REPLACED` |
 | `LimbState.LIMB_CRUSHED` | `3` | `LimbState::LIMB_CRUSHED` |
 
-### Table: `RobotLimbs.Limb`
+#### Table: `RobotLimbs.Limb`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2096,7 +2059,7 @@ end
 | `RobotLimbs.Limb.RIGHT_LEG` | `3` | `RobotLimbs::Limb::RIGHT_LEG` |
 | `RobotLimbs.Limb.NULL_LIMB` | `4` | `RobotLimbs::Limb::NULL_LIMB` |
 
-### Table: `AttackDirection.Enum`
+#### Table: `AttackDirection.Enum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2107,7 +2070,7 @@ end
 | `AttackDirection.Enum.TOP` | `16` | `AttackDirection::Enum::TOP` |
 | `AttackDirection.Enum.BOTTOM` | `32` | `AttackDirection::Enum::BOTTOM` |
 
-### Table: `MedicalSystem.HealthPartStatus.PartType`
+#### Table: `MedicalSystem.HealthPartStatus.PartType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2116,7 +2079,7 @@ end
 | `MedicalSystem.HealthPartStatus.PartType.PART_ARM` | `2` | `MedicalSystem::HealthPartStatus::PartType::PART_ARM` |
 | `MedicalSystem.HealthPartStatus.PartType.PART_HEAD` | `3` | `MedicalSystem::HealthPartStatus::PartType::PART_HEAD` |
 
-### Table: `MedicalSystem.CollapseStage`
+#### Table: `MedicalSystem.CollapseStage`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2124,11 +2087,9 @@ end
 | `MedicalSystem.CollapseStage.COLLAPSE_BUT_NO_RAGDOLL` | `1` | `MedicalSystem::CollapseStage::COLLAPSE_BUT_NO_RAGDOLL` |
 | `MedicalSystem.CollapseStage.COLLAPSE_KO` | `2` | `MedicalSystem::CollapseStage::COLLAPSE_KO` |
 
----
+### NavMesh.h
 
-## NavMesh.h
-
-### Table: `NavMesh.State`
+#### Table: `NavMesh.State`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2138,7 +2099,7 @@ end
 | `NavMesh.State.LOADING` | `3` | `NavMesh::State::LOADING` |
 | `NavMesh.State.GENERATING` | `4` | `NavMesh::State::GENERATING` |
 
-### Table: `NavMesh.FileMode`
+#### Table: `NavMesh.FileMode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2146,7 +2107,7 @@ end
 | `NavMesh.FileMode.BASE` | `1` | `NavMesh::FileMode::BASE` |
 | `NavMesh.FileMode.USER` | `2` | `NavMesh::FileMode::USER` |
 
-### Table: `NavMesh.MessageType`
+#### Table: `NavMesh.MessageType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2156,11 +2117,9 @@ end
 | `NavMesh.MessageType.DOOR_OPEN` | `3` | `NavMesh::MessageType::DOOR_OPEN` |
 | `NavMesh.MessageType.DOOR_CLOSE` | `4` | `NavMesh::MessageType::DOOR_CLOSE` |
 
----
+### NavMeshGenerator.h
 
-## NavMeshGenerator.h
-
-### Table: `NavMeshGenerator.TaskType`
+#### Table: `NavMeshGenerator.TaskType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2170,11 +2129,9 @@ end
 | `NavMeshGenerator.TaskType.GENERATE_INTERIOR` | `3` | `NavMeshGenerator::TaskType::GENERATE_INTERIOR` |
 | `NavMeshGenerator.TaskType.GENERATE_STITCH` | `4` | `NavMeshGenerator::TaskType::GENERATE_STITCH` |
 
----
+### PhysicsActual.h
 
-## PhysicsActual.h
-
-### Table: `NxShapeFlag`
+#### Table: `NxShapeFlag`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2187,7 +2144,7 @@ end
 | `NxShapeFlag.NX_SF_FEATURE_INDICES` | `32` | `NxShapeFlag::NX_SF_FEATURE_INDICES` |
 | `NxShapeFlag.NX_SF_DISABLE_RAYCASTING` | `64` | `NxShapeFlag::NX_SF_DISABLE_RAYCASTING` |
 
-### Table: `NXU.NXU_FileType`
+#### Table: `NXU.NXU_FileType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2195,11 +2152,9 @@ end
 | `NXU.NXU_FileType.FT_XML` | `1` | `NXU::NXU_FileType::FT_XML` |
 | `NXU.NXU_FileType.FT_COLLADA` | `2` | `NXU::NXU_FileType::FT_COLLADA` |
 
----
+### PhysicsCollection.h
 
-## PhysicsCollection.h
-
-### Table: `BuildingRotation`
+#### Table: `BuildingRotation`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2211,11 +2166,9 @@ end
 | `BuildingRotation.ROTATION_TARGET` | `5` | `BuildingRotation::ROTATION_TARGET` |
 | `BuildingRotation.ROTATION_MATCH_PARENT` | `6` | `BuildingRotation::ROTATION_MATCH_PARENT` |
 
----
+### Platoon.h
 
-## Platoon.h
-
-### Table: `PlatoonCreationMessage`
+#### Table: `PlatoonCreationMessage`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2225,11 +2178,9 @@ end
 | `PlatoonCreationMessage.CM_DELETE` | `3` | `PlatoonCreationMessage::CM_DELETE` |
 | `PlatoonCreationMessage.CM_EMPTY` | `4` | `PlatoonCreationMessage::CM_EMPTY` |
 
----
+### RootObject.h
 
-## RootObject.h
-
-### Table: `DataObjectContainer.GroupType`
+#### Table: `DataObjectContainer.GroupType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2240,11 +2191,9 @@ end
 | `DataObjectContainer.GroupType.TYPE_ZONEMAP` | `4` | `DataObjectContainer::GroupType::TYPE_ZONEMAP` |
 | `DataObjectContainer.GroupType.TYPE_BUILDING_INTERIOR` | `5` | `DataObjectContainer::GroupType::TYPE_BUILDING_INTERIOR` |
 
----
+### SaveFileSystem.h
 
-## SaveFileSystem.h
-
-### Table: `SaveFileSystem.State`
+#### Table: `SaveFileSystem.State`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2252,7 +2201,7 @@ end
 | `SaveFileSystem.State.SAVING` | `1` | `SaveFileSystem::State::SAVING` |
 | `SaveFileSystem.State.COMPLETE` | `2` | `SaveFileSystem::State::COMPLETE` |
 
-### Table: `SaveFileSystem.MessageType`
+#### Table: `SaveFileSystem.MessageType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2260,11 +2209,9 @@ end
 | `SaveFileSystem.MessageType.MSG_COPY_REPLACE` | `1` | `SaveFileSystem::MessageType::MSG_COPY_REPLACE` |
 | `SaveFileSystem.MessageType.MSG_DELETE` | `2` | `SaveFileSystem::MessageType::MSG_DELETE` |
 
----
+### SaveManager.h
 
-## SaveManager.h
-
-### Table: `SaveManager.Flags`
+#### Table: `SaveManager.Flags`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2275,7 +2222,7 @@ end
 | `SaveManager.Flags.IMPORT_NPC_STATES` | `16` | `SaveManager::Flags::IMPORT_NPC_STATES` |
 | `SaveManager.Flags.IMPORT_RELATIONS` | `32` | `SaveManager::Flags::IMPORT_RELATIONS` |
 
-### Table: `SaveManager.Signal`
+#### Table: `SaveManager.Signal`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2284,11 +2231,9 @@ end
 | `SaveManager.Signal.IMPORTGAME` | `3` | `SaveManager::Signal::IMPORTGAME` |
 | `SaveManager.Signal.NEWGAME` | `4` | `SaveManager::Signal::NEWGAME` |
 
----
+### ScreenLabel.h
 
-## ScreenLabel.h
-
-### Table: `ScreenLabel.RisingSpeed`
+#### Table: `ScreenLabel.RisingSpeed`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2297,7 +2242,7 @@ end
 | `ScreenLabel.RisingSpeed.RS_NORMAL` | `2` | `ScreenLabel::RisingSpeed::RS_NORMAL` |
 | `ScreenLabel.RisingSpeed.RS_FAST` | `3` | `ScreenLabel::RisingSpeed::RS_FAST` |
 
-### Table: `ScreenLabel.LabelSize`
+#### Table: `ScreenLabel.LabelSize`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2305,11 +2250,9 @@ end
 | `ScreenLabel.LabelSize.LS_MEDIUM` | `1` | `ScreenLabel::LabelSize::LS_MEDIUM` |
 | `ScreenLabel.LabelSize.LS_LARGE` | `2` | `ScreenLabel::LabelSize::LS_LARGE` |
 
----
+### SensoryData.h
 
-## SensoryData.h
-
-### Table: `SenseType`
+#### Table: `SenseType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2330,11 +2273,9 @@ end
 | `SenseType.SENSE_CRAWLING` | `14` | `SenseType::SENSE_CRAWLING` |
 | `SenseType.SENSE_CARRIED` | `15` | `SenseType::SENSE_CARRIED` |
 
----
+### SquadManagementScreen.h
 
-## SquadManagementScreen.h
-
-### Table: `PortraitData.State`
+#### Table: `PortraitData.State`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2348,11 +2289,9 @@ end
 | `PortraitData.State.EATEN` | `64` | `PortraitData::State::EATEN` |
 | `PortraitData.State.HUNGER` | `128` | `PortraitData::State::HUNGER` |
 
----
+### StateBroadcastData.h
 
-## StateBroadcastData.h
-
-### Table: `PersonalityTags`
+#### Table: `PersonalityTags`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2373,11 +2312,9 @@ end
 | `PersonalityTags.PT_MANIACAL` | `14` | `PersonalityTags::PT_MANIACAL` |
 | `PersonalityTags.PT_END` | `15` | `PersonalityTags::PT_END` |
 
----
+### Tasker.h
 
-## Tasker.h
-
-### Table: `taskPriority`
+#### Table: `taskPriority`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2388,7 +2325,7 @@ end
 | `taskPriority.TP_OBEDIENCE` | `4` | `taskPriority::TP_OBEDIENCE` |
 | `taskPriority.TP_MAX_SIZE` | `5` | `taskPriority::TP_MAX_SIZE` |
 
-### Table: `StateType`
+#### Table: `StateType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2556,7 +2493,7 @@ end
 | `StateType.DESTINATION_IS_ACCESSIBLE_ANIMAL` | `168` | `StateType::DESTINATION_IS_ACCESSIBLE_ANIMAL` |
 | `StateType.MACHINE_HAS_INVALID_INPUTS` | `169` | `StateType::MACHINE_HAS_INVALID_INPUTS` |
 
-### Table: `PermajobType`
+#### Table: `PermajobType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2564,11 +2501,9 @@ end
 | `PermajobType.PERMAJOB_NORMAL` | `1` | `PermajobType::PERMAJOB_NORMAL` |
 | `PermajobType.PERMAJOB_HIGHCOMBAT` | `2` | `PermajobType::PERMAJOB_HIGHCOMBAT` |
 
----
+### ToolTip.h
 
-## ToolTip.h
-
-### Table: `ToolTip.Type`
+#### Table: `ToolTip.Type`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2578,11 +2513,9 @@ end
 | `ToolTip.Type.ITEM` | `3` | `ToolTip::Type::ITEM` |
 | `ToolTip.Type.HAND` | `4` | `ToolTip::Type::HAND` |
 
----
+### Town.h
 
-## Town.h
-
-### Table: `TownAlarmState`
+#### Table: `TownAlarmState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2591,7 +2524,7 @@ end
 | `TownAlarmState.ALARM_ESCAPE` | `2` | `TownAlarmState::ALARM_ESCAPE` |
 | `TownAlarmState.ALARM_ATTACK` | `3` | `TownAlarmState::ALARM_ATTACK` |
 
-### Table: `TownType`
+#### Table: `TownType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2607,11 +2540,9 @@ end
 | `TownType.TOWN_POI` | `9` | `TownType::TOWN_POI` |
 | `TownType.TOWN_NULL` | `10` | `TownType::TOWN_NULL` |
 
----
+### TutorialGUI.h
 
-## TutorialGUI.h
-
-### Table: `TutorialItem.State`
+#### Table: `TutorialItem.State`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2619,7 +2550,7 @@ end
 | `TutorialItem.State.ACTIVE` | `1` | `TutorialItem::State::ACTIVE` |
 | `TutorialItem.State.ENDED` | `2` | `TutorialItem::State::ENDED` |
 
-### Table: `TutorialGUI.HighlightItem`
+#### Table: `TutorialGUI.HighlightItem`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2659,7 +2590,7 @@ end
 | `TutorialGUI.HighlightItem.BUILDING_INVENTORY_INPUT` | `33` | `TutorialGUI::HighlightItem::BUILDING_INVENTORY_INPUT` |
 | `TutorialGUI.HighlightItem.BUILD_MODE_PANEL_BUILDINGS` | `34` | `TutorialGUI::HighlightItem::BUILD_MODE_PANEL_BUILDINGS` |
 
-### Table: `MovementMode`
+#### Table: `MovementMode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2667,7 +2598,7 @@ end
 | `MovementMode.MOVE_COMBAT` | `1` | `MovementMode::MOVE_COMBAT` |
 | `MovementMode.MOVE_DIRECTION` | `2` | `MovementMode::MOVE_DIRECTION` |
 
-### Table: `ArmourClass`
+#### Table: `ArmourClass`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2677,11 +2608,9 @@ end
 | `ArmourClass.GEAR_HEAVY` | `3` | `ArmourClass::GEAR_HEAVY` |
 | `ArmourClass.GEAR_MAX` | `4` | `ArmourClass::GEAR_MAX` |
 
----
+### util/YesNoMaybe.h
 
-## util/YesNoMaybe.h
-
-### Table: `YesNoMaybe.ynm`
+#### Table: `YesNoMaybe.ynm`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2689,11 +2618,9 @@ end
 | `YesNoMaybe.ynm.YES` | `1` | `YesNoMaybe::ynm::YES` |
 | `YesNoMaybe.ynm.MAYBE` | `2` | `YesNoMaybe::ynm::MAYBE` |
 
----
+### WorldEventStateQuery.h
 
-## WorldEventStateQuery.h
-
-### Table: `WorldStateEnum`
+#### Table: `WorldStateEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2701,7 +2628,7 @@ end
 | `WorldStateEnum.ALIVE` | `1` | `WorldStateEnum::ALIVE` |
 | `WorldStateEnum.IMPRISONED` | `2` | `WorldStateEnum::IMPRISONED` |
 
-### Table: `WorldEventStateQuery.WarStateEnum`
+#### Table: `WorldEventStateQuery.WarStateEnum`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2709,11 +2636,9 @@ end
 | `WorldEventStateQuery.WarStateEnum.WAR` | `1` | `WorldEventStateQuery::WarStateEnum::WAR` |
 | `WorldEventStateQuery.WarStateEnum.ALLIANCE` | `2` | `WorldEventStateQuery::WarStateEnum::ALLIANCE` |
 
----
+### ZoneManager.h
 
-## ZoneManager.h
-
-### Table: `ZoneActivationType`
+#### Table: `ZoneActivationType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2721,7 +2646,7 @@ end
 | `ZoneActivationType.ACTIVATION_PLAYER_CHARACTER` | `1` | `ZoneActivationType::ACTIVATION_PLAYER_CHARACTER` |
 | `ZoneActivationType.ACTIVATION_TOWN` | `2` | `ZoneActivationType::ACTIVATION_TOWN` |
 
-### Table: `ZoneSpacialGrid.Result`
+#### Table: `ZoneSpacialGrid.Result`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2730,18 +2655,16 @@ end
 | `ZoneSpacialGrid.Result.CHANGED_ZONE` | `2` | `ZoneSpacialGrid::Result::CHANGED_ZONE` |
 | `ZoneSpacialGrid.Result.UNLOADED_ZONE` | `3` | `ZoneSpacialGrid::Result::UNLOADED_ZONE` |
 
-### Table: `ZoneMap.ZONE_MESSAGE`
+#### Table: `ZoneMap.ZONE_MESSAGE`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `ZoneMap.ZONE_MESSAGE.BEING_LOADED_FALSE` | `0` | `ZoneMap::ZONE_MESSAGE::BEING_LOADED_FALSE` |
 | `ZoneMap.ZONE_MESSAGE.BEING_LOADED_TRUE` | `1` | `ZoneMap::ZONE_MESSAGE::BEING_LOADED_TRUE` |
 
----
+### gui/CharacterEditWindow.h
 
-## gui/CharacterEditWindow.h
-
-### Table: `CharacterEditMode`
+#### Table: `CharacterEditMode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2749,11 +2672,9 @@ end
 | `CharacterEditMode.EDIT_MIDGAME` | `1` | `CharacterEditMode::EDIT_MIDGAME` |
 | `CharacterEditMode.EDIT_DEBUG` | `2` | `CharacterEditMode::EDIT_DEBUG` |
 
----
+### Kenshi.h
 
-## Kenshi.h
-
-### Table: `KenshiLib.BinaryVersion.KenshiPlatform`
+#### Table: `KenshiLib.BinaryVersion.KenshiPlatform`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2761,11 +2682,9 @@ end
 | `KenshiLib.BinaryVersion.KenshiPlatform.STEAM` | `1` | `KenshiLib::BinaryVersion::KenshiPlatform::STEAM` |
 | `KenshiLib.BinaryVersion.KenshiPlatform.UNKNOWN` | `2` | `KenshiLib::BinaryVersion::KenshiPlatform::UNKNOWN` |
 
----
+### combat/RangedCombatClass.h
 
-## combat/RangedCombatClass.h
-
-### Table: `RangedCombatClass.RangedState`
+#### Table: `RangedCombatClass.RangedState`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2775,11 +2694,9 @@ end
 | `RangedCombatClass.RangedState.WAITING` | `3` | `RangedCombatClass::RangedState::WAITING` |
 | `RangedCombatClass.RangedState.THINKING` | `4` | `RangedCombatClass::RangedState::THINKING` |
 
----
+### ZoneSmell.h
 
-## ZoneSmell.h
-
-### Table: `SmellType`
+#### Table: `SmellType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2787,7 +2704,7 @@ end
 | `SmellType.SMELL_BLOOD_AND_CORPSES` | `1` | `SmellType::SMELL_BLOOD_AND_CORPSES` |
 | `SmellType.SMELL_EGG` | `2` | `SmellType::SMELL_EGG` |
 
-### Table: `ZoneSmell.SmellMessageType`
+#### Table: `ZoneSmell.SmellMessageType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2798,9 +2715,531 @@ end
 
 ---
 
-## OIS/OISPrereqs.h
+## Ogre
 
-### Table: `OIS.Type`
+16 header file(s), 36 enum table(s).
+
+### OgreAnimation.h
+
+#### Table: `Ogre.Animation.InterpolationMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.Animation.InterpolationMode.IM_LINEAR` | `0` | `Ogre::Animation::IM_LINEAR` |
+| `Ogre.Animation.InterpolationMode.IM_SPLINE` | `1` | `Ogre::Animation::IM_SPLINE` |
+
+#### Table: `Ogre.Animation.RotationInterpolationMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.Animation.RotationInterpolationMode.RIM_LINEAR` | `0` | `Ogre::Animation::RIM_LINEAR` |
+| `Ogre.Animation.RotationInterpolationMode.RIM_SPHERICAL` | `1` | `Ogre::Animation::RIM_SPHERICAL` |
+
+### OgreAxisAlignedBox.h
+
+#### Table: `Ogre.AxisAlignedBox.Extent`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.AxisAlignedBox.Extent.EXTENT_NULL` | `0` | `Ogre::AxisAlignedBox::EXTENT_NULL` |
+| `Ogre.AxisAlignedBox.Extent.EXTENT_FINITE` | `1` | `Ogre::AxisAlignedBox::EXTENT_FINITE` |
+| `Ogre.AxisAlignedBox.Extent.EXTENT_INFINITE` | `2` | `Ogre::AxisAlignedBox::EXTENT_INFINITE` |
+
+#### Table: `Ogre.AxisAlignedBox.CornerEnum`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.AxisAlignedBox.CornerEnum.FAR_LEFT_BOTTOM` | `0` | `Ogre::AxisAlignedBox::FAR_LEFT_BOTTOM` |
+| `Ogre.AxisAlignedBox.CornerEnum.FAR_LEFT_TOP` | `1` | `Ogre::AxisAlignedBox::FAR_LEFT_TOP` |
+| `Ogre.AxisAlignedBox.CornerEnum.FAR_RIGHT_TOP` | `2` | `Ogre::AxisAlignedBox::FAR_RIGHT_TOP` |
+| `Ogre.AxisAlignedBox.CornerEnum.FAR_RIGHT_BOTTOM` | `3` | `Ogre::AxisAlignedBox::FAR_RIGHT_BOTTOM` |
+| `Ogre.AxisAlignedBox.CornerEnum.NEAR_RIGHT_BOTTOM` | `7` | `Ogre::AxisAlignedBox::NEAR_RIGHT_BOTTOM` |
+| `Ogre.AxisAlignedBox.CornerEnum.NEAR_LEFT_BOTTOM` | `6` | `Ogre::AxisAlignedBox::NEAR_LEFT_BOTTOM` |
+| `Ogre.AxisAlignedBox.CornerEnum.NEAR_LEFT_TOP` | `5` | `Ogre::AxisAlignedBox::NEAR_LEFT_TOP` |
+| `Ogre.AxisAlignedBox.CornerEnum.NEAR_RIGHT_TOP` | `4` | `Ogre::AxisAlignedBox::NEAR_RIGHT_TOP` |
+
+### OgreBlendMode.h
+
+#### Table: `Ogre.SceneBlendType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.SceneBlendType.SBT_TRANSPARENT_ALPHA` | `0` | `Ogre::SBT_TRANSPARENT_ALPHA` |
+| `Ogre.SceneBlendType.SBT_TRANSPARENT_COLOUR` | `1` | `Ogre::SBT_TRANSPARENT_COLOUR` |
+| `Ogre.SceneBlendType.SBT_ADD` | `2` | `Ogre::SBT_ADD` |
+| `Ogre.SceneBlendType.SBT_MODULATE` | `3` | `Ogre::SBT_MODULATE` |
+| `Ogre.SceneBlendType.SBT_REPLACE` | `4` | `Ogre::SBT_REPLACE` |
+
+#### Table: `Ogre.SceneBlendFactor`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.SceneBlendFactor.SBF_ONE` | `0` | `Ogre::SBF_ONE` |
+| `Ogre.SceneBlendFactor.SBF_ZERO` | `1` | `Ogre::SBF_ZERO` |
+| `Ogre.SceneBlendFactor.SBF_DEST_COLOUR` | `2` | `Ogre::SBF_DEST_COLOUR` |
+| `Ogre.SceneBlendFactor.SBF_SOURCE_COLOUR` | `3` | `Ogre::SBF_SOURCE_COLOUR` |
+| `Ogre.SceneBlendFactor.SBF_ONE_MINUS_DEST_COLOUR` | `4` | `Ogre::SBF_ONE_MINUS_DEST_COLOUR` |
+| `Ogre.SceneBlendFactor.SBF_ONE_MINUS_SOURCE_COLOUR` | `5` | `Ogre::SBF_ONE_MINUS_SOURCE_COLOUR` |
+| `Ogre.SceneBlendFactor.SBF_DEST_ALPHA` | `6` | `Ogre::SBF_DEST_ALPHA` |
+| `Ogre.SceneBlendFactor.SBF_SOURCE_ALPHA` | `7` | `Ogre::SBF_SOURCE_ALPHA` |
+| `Ogre.SceneBlendFactor.SBF_ONE_MINUS_DEST_ALPHA` | `8` | `Ogre::SBF_ONE_MINUS_DEST_ALPHA` |
+| `Ogre.SceneBlendFactor.SBF_ONE_MINUS_SOURCE_ALPHA` | `9` | `Ogre::SBF_ONE_MINUS_SOURCE_ALPHA` |
+
+#### Table: `Ogre.SceneBlendOperation`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.SceneBlendOperation.SBO_ADD` | `0` | `Ogre::SBO_ADD` |
+| `Ogre.SceneBlendOperation.SBO_SUBTRACT` | `1` | `Ogre::SBO_SUBTRACT` |
+| `Ogre.SceneBlendOperation.SBO_REVERSE_SUBTRACT` | `2` | `Ogre::SBO_REVERSE_SUBTRACT` |
+| `Ogre.SceneBlendOperation.SBO_MIN` | `3` | `Ogre::SBO_MIN` |
+| `Ogre.SceneBlendOperation.SBO_MAX` | `4` | `Ogre::SBO_MAX` |
+
+### OgreCommon.h
+
+#### Table: `Ogre.CompareFunction`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.CompareFunction.CMPF_ALWAYS_FAIL` | `0` | `Ogre::CMPF_ALWAYS_FAIL` |
+| `Ogre.CompareFunction.CMPF_ALWAYS_PASS` | `1` | `Ogre::CMPF_ALWAYS_PASS` |
+| `Ogre.CompareFunction.CMPF_LESS` | `2` | `Ogre::CMPF_LESS` |
+| `Ogre.CompareFunction.CMPF_LESS_EQUAL` | `3` | `Ogre::CMPF_LESS_EQUAL` |
+| `Ogre.CompareFunction.CMPF_EQUAL` | `4` | `Ogre::CMPF_EQUAL` |
+| `Ogre.CompareFunction.CMPF_NOT_EQUAL` | `5` | `Ogre::CMPF_NOT_EQUAL` |
+| `Ogre.CompareFunction.CMPF_GREATER_EQUAL` | `6` | `Ogre::CMPF_GREATER_EQUAL` |
+| `Ogre.CompareFunction.CMPF_GREATER` | `7` | `Ogre::CMPF_GREATER` |
+
+#### Table: `Ogre.TextureFilterOptions`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.TextureFilterOptions.TFO_NONE` | `0` | `Ogre::TFO_NONE` |
+| `Ogre.TextureFilterOptions.TFO_BILINEAR` | `1` | `Ogre::TFO_BILINEAR` |
+| `Ogre.TextureFilterOptions.TFO_TRILINEAR` | `2` | `Ogre::TFO_TRILINEAR` |
+| `Ogre.TextureFilterOptions.TFO_ANISOTROPIC` | `3` | `Ogre::TFO_ANISOTROPIC` |
+
+#### Table: `Ogre.FilterType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.FilterType.FT_MIN` | `0` | `Ogre::FT_MIN` |
+| `Ogre.FilterType.FT_MAG` | `1` | `Ogre::FT_MAG` |
+| `Ogre.FilterType.FT_MIP` | `2` | `Ogre::FT_MIP` |
+
+#### Table: `Ogre.FilterOptions`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.FilterOptions.FO_NONE` | `0` | `Ogre::FO_NONE` |
+| `Ogre.FilterOptions.FO_POINT` | `1` | `Ogre::FO_POINT` |
+| `Ogre.FilterOptions.FO_LINEAR` | `2` | `Ogre::FO_LINEAR` |
+| `Ogre.FilterOptions.FO_ANISOTROPIC` | `3` | `Ogre::FO_ANISOTROPIC` |
+
+#### Table: `Ogre.ShadeOptions`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.ShadeOptions.SO_FLAT` | `0` | `Ogre::SO_FLAT` |
+| `Ogre.ShadeOptions.SO_GOURAUD` | `1` | `Ogre::SO_GOURAUD` |
+| `Ogre.ShadeOptions.SO_PHONG` | `2` | `Ogre::SO_PHONG` |
+
+#### Table: `Ogre.FogMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.FogMode.FOG_NONE` | `0` | `Ogre::FOG_NONE` |
+| `Ogre.FogMode.FOG_EXP` | `1` | `Ogre::FOG_EXP` |
+| `Ogre.FogMode.FOG_EXP2` | `2` | `Ogre::FOG_EXP2` |
+| `Ogre.FogMode.FOG_LINEAR` | `3` | `Ogre::FOG_LINEAR` |
+
+#### Table: `Ogre.CullingMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.CullingMode.CULL_NONE` | `1` | `Ogre::CULL_NONE` |
+| `Ogre.CullingMode.CULL_CLOCKWISE` | `2` | `Ogre::CULL_CLOCKWISE` |
+| `Ogre.CullingMode.CULL_ANTICLOCKWISE` | `3` | `Ogre::CULL_ANTICLOCKWISE` |
+
+#### Table: `Ogre.ManualCullingMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.ManualCullingMode.MANUAL_CULL_NONE` | `1` | `Ogre::MANUAL_CULL_NONE` |
+| `Ogre.ManualCullingMode.MANUAL_CULL_BACK` | `2` | `Ogre::MANUAL_CULL_BACK` |
+| `Ogre.ManualCullingMode.MANUAL_CULL_FRONT` | `3` | `Ogre::MANUAL_CULL_FRONT` |
+
+#### Table: `Ogre.PolygonMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.PolygonMode.PM_POINTS` | `1` | `Ogre::PM_POINTS` |
+| `Ogre.PolygonMode.PM_WIREFRAME` | `2` | `Ogre::PM_WIREFRAME` |
+| `Ogre.PolygonMode.PM_SOLID` | `3` | `Ogre::PM_SOLID` |
+
+#### Table: `Ogre.FrameBufferType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.FrameBufferType.FBT_COLOUR` | `1` | `Ogre::FBT_COLOUR` |
+| `Ogre.FrameBufferType.FBT_DEPTH` | `2` | `Ogre::FBT_DEPTH` |
+| `Ogre.FrameBufferType.FBT_STENCIL` | `4` | `Ogre::FBT_STENCIL` |
+
+#### Table: `Ogre.SceneMemoryMgrTypes`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.SceneMemoryMgrTypes.SCENE_DYNAMIC` | `0` | `Ogre::SCENE_DYNAMIC` |
+| `Ogre.SceneMemoryMgrTypes.SCENE_STATIC` | `1` | `Ogre::SCENE_STATIC` |
+| `Ogre.SceneMemoryMgrTypes.NUM_SCENE_MEMORY_MANAGER_TYPES` | `2` | `Ogre::NUM_SCENE_MEMORY_MANAGER_TYPES` |
+
+### OgreFrustum.h
+
+#### Table: `Ogre.OrientationMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.OrientationMode.OR_DEGREE_0` | `0` | `Ogre::OR_DEGREE_0` |
+| `Ogre.OrientationMode.OR_DEGREE_90` | `1` | `Ogre::OR_DEGREE_90` |
+| `Ogre.OrientationMode.OR_DEGREE_180` | `2` | `Ogre::OR_DEGREE_180` |
+| `Ogre.OrientationMode.OR_DEGREE_270` | `3` | `Ogre::OR_DEGREE_270` |
+| `Ogre.OrientationMode.OR_PORTRAIT` | `0` | `Ogre::OR_PORTRAIT` |
+| `Ogre.OrientationMode.OR_LANDSCAPERIGHT` | `1` | `Ogre::OR_LANDSCAPERIGHT` |
+| `Ogre.OrientationMode.OR_LANDSCAPELEFT` | `3` | `Ogre::OR_LANDSCAPELEFT` |
+
+#### Table: `Ogre.ProjectionType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.ProjectionType.PT_ORTHOGRAPHIC` | `0` | `Ogre::PT_ORTHOGRAPHIC` |
+| `Ogre.ProjectionType.PT_PERSPECTIVE` | `1` | `Ogre::PT_PERSPECTIVE` |
+
+#### Table: `Ogre.FrustumPlane`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.FrustumPlane.FRUSTUM_PLANE_NEAR` | `0` | `Ogre::FRUSTUM_PLANE_NEAR` |
+| `Ogre.FrustumPlane.FRUSTUM_PLANE_FAR` | `1` | `Ogre::FRUSTUM_PLANE_FAR` |
+| `Ogre.FrustumPlane.FRUSTUM_PLANE_LEFT` | `2` | `Ogre::FRUSTUM_PLANE_LEFT` |
+| `Ogre.FrustumPlane.FRUSTUM_PLANE_RIGHT` | `3` | `Ogre::FRUSTUM_PLANE_RIGHT` |
+| `Ogre.FrustumPlane.FRUSTUM_PLANE_TOP` | `4` | `Ogre::FRUSTUM_PLANE_TOP` |
+| `Ogre.FrustumPlane.FRUSTUM_PLANE_BOTTOM` | `5` | `Ogre::FRUSTUM_PLANE_BOTTOM` |
+
+### OgreLight.h
+
+#### Table: `Ogre.Light.LightTypes`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.Light.LightTypes.LT_POINT` | `0` | `Ogre::Light::LT_POINT` |
+| `Ogre.Light.LightTypes.LT_DIRECTIONAL` | `1` | `Ogre::Light::LT_DIRECTIONAL` |
+| `Ogre.Light.LightTypes.LT_SPOTLIGHT` | `2` | `Ogre::Light::LT_SPOTLIGHT` |
+
+### OgreLog.h
+
+#### Table: `Ogre.LoggingLevel`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.LoggingLevel.LL_LOW` | `1` | `Ogre::LL_LOW` |
+| `Ogre.LoggingLevel.LL_NORMAL` | `2` | `Ogre::LL_NORMAL` |
+| `Ogre.LoggingLevel.LL_BOREME` | `3` | `Ogre::LL_BOREME` |
+
+#### Table: `Ogre.LogMessageLevel`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.LogMessageLevel.LML_TRIVIAL` | `1` | `Ogre::LML_TRIVIAL` |
+| `Ogre.LogMessageLevel.LML_NORMAL` | `2` | `Ogre::LML_NORMAL` |
+| `Ogre.LogMessageLevel.LML_CRITICAL` | `3` | `Ogre::LML_CRITICAL` |
+
+### OgreNode.h
+
+#### Table: `Ogre.Node.TransformSpace`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.Node.TransformSpace.TS_LOCAL` | `0` | `Ogre::Node::TS_LOCAL` |
+| `Ogre.Node.TransformSpace.TS_PARENT` | `1` | `Ogre::Node::TS_PARENT` |
+| `Ogre.Node.TransformSpace.TS_WORLD` | `2` | `Ogre::Node::TS_WORLD` |
+
+### OgrePixelFormat.h
+
+#### Table: `Ogre.PixelFormat`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.PixelFormat.PF_UNKNOWN` | `0` | `Ogre::PF_UNKNOWN` |
+| `Ogre.PixelFormat.PF_L8` | `1` | `Ogre::PF_L8` |
+| `Ogre.PixelFormat.PF_BYTE_L` | `1` | `Ogre::PF_BYTE_L` |
+| `Ogre.PixelFormat.PF_L16` | `2` | `Ogre::PF_L16` |
+| `Ogre.PixelFormat.PF_SHORT_L` | `2` | `Ogre::PF_SHORT_L` |
+| `Ogre.PixelFormat.PF_A8` | `3` | `Ogre::PF_A8` |
+| `Ogre.PixelFormat.PF_BYTE_A` | `3` | `Ogre::PF_BYTE_A` |
+| `Ogre.PixelFormat.PF_A4L4` | `4` | `Ogre::PF_A4L4` |
+| `Ogre.PixelFormat.PF_BYTE_LA` | `5` | `Ogre::PF_BYTE_LA` |
+| `Ogre.PixelFormat.PF_R5G6B5` | `6` | `Ogre::PF_R5G6B5` |
+| `Ogre.PixelFormat.PF_B5G6R5` | `7` | `Ogre::PF_B5G6R5` |
+| `Ogre.PixelFormat.PF_R3G3B2` | `31` | `Ogre::PF_R3G3B2` |
+| `Ogre.PixelFormat.PF_A4R4G4B4` | `8` | `Ogre::PF_A4R4G4B4` |
+| `Ogre.PixelFormat.PF_A1R5G5B5` | `9` | `Ogre::PF_A1R5G5B5` |
+| `Ogre.PixelFormat.PF_R8G8B8` | `10` | `Ogre::PF_R8G8B8` |
+| `Ogre.PixelFormat.PF_B8G8R8` | `11` | `Ogre::PF_B8G8R8` |
+| `Ogre.PixelFormat.PF_A8R8G8B8` | `12` | `Ogre::PF_A8R8G8B8` |
+| `Ogre.PixelFormat.PF_A8B8G8R8` | `13` | `Ogre::PF_A8B8G8R8` |
+| `Ogre.PixelFormat.PF_B8G8R8A8` | `14` | `Ogre::PF_B8G8R8A8` |
+| `Ogre.PixelFormat.PF_R8G8B8A8` | `28` | `Ogre::PF_R8G8B8A8` |
+| `Ogre.PixelFormat.PF_X8R8G8B8` | `26` | `Ogre::PF_X8R8G8B8` |
+| `Ogre.PixelFormat.PF_X8B8G8R8` | `27` | `Ogre::PF_X8B8G8R8` |
+| `Ogre.PixelFormat.PF_BYTE_RGB` | `11` | `Ogre::PF_BYTE_RGB` |
+| `Ogre.PixelFormat.PF_BYTE_BGR` | `10` | `Ogre::PF_BYTE_BGR` |
+| `Ogre.PixelFormat.PF_BYTE_BGRA` | `12` | `Ogre::PF_BYTE_BGRA` |
+| `Ogre.PixelFormat.PF_BYTE_RGBA` | `13` | `Ogre::PF_BYTE_RGBA` |
+| `Ogre.PixelFormat.PF_A2R10G10B10` | `15` | `Ogre::PF_A2R10G10B10` |
+| `Ogre.PixelFormat.PF_A2B10G10R10` | `16` | `Ogre::PF_A2B10G10R10` |
+| `Ogre.PixelFormat.PF_DXT1` | `17` | `Ogre::PF_DXT1` |
+| `Ogre.PixelFormat.PF_DXT2` | `18` | `Ogre::PF_DXT2` |
+| `Ogre.PixelFormat.PF_DXT3` | `19` | `Ogre::PF_DXT3` |
+| `Ogre.PixelFormat.PF_DXT4` | `20` | `Ogre::PF_DXT4` |
+| `Ogre.PixelFormat.PF_DXT5` | `21` | `Ogre::PF_DXT5` |
+| `Ogre.PixelFormat.PF_FLOAT16_R` | `32` | `Ogre::PF_FLOAT16_R` |
+| `Ogre.PixelFormat.PF_FLOAT16_RGB` | `22` | `Ogre::PF_FLOAT16_RGB` |
+| `Ogre.PixelFormat.PF_FLOAT16_RGBA` | `23` | `Ogre::PF_FLOAT16_RGBA` |
+| `Ogre.PixelFormat.PF_FLOAT32_R` | `33` | `Ogre::PF_FLOAT32_R` |
+| `Ogre.PixelFormat.PF_FLOAT32_RGB` | `24` | `Ogre::PF_FLOAT32_RGB` |
+| `Ogre.PixelFormat.PF_FLOAT32_RGBA` | `25` | `Ogre::PF_FLOAT32_RGBA` |
+| `Ogre.PixelFormat.PF_FLOAT16_GR` | `35` | `Ogre::PF_FLOAT16_GR` |
+| `Ogre.PixelFormat.PF_FLOAT32_GR` | `36` | `Ogre::PF_FLOAT32_GR` |
+| `Ogre.PixelFormat.PF_DEPTH` | `29` | `Ogre::PF_DEPTH` |
+| `Ogre.PixelFormat.PF_SHORT_RGBA` | `30` | `Ogre::PF_SHORT_RGBA` |
+| `Ogre.PixelFormat.PF_SHORT_GR` | `34` | `Ogre::PF_SHORT_GR` |
+| `Ogre.PixelFormat.PF_SHORT_RGB` | `37` | `Ogre::PF_SHORT_RGB` |
+| `Ogre.PixelFormat.PF_PVRTC_RGB2` | `38` | `Ogre::PF_PVRTC_RGB2` |
+| `Ogre.PixelFormat.PF_PVRTC_RGBA2` | `39` | `Ogre::PF_PVRTC_RGBA2` |
+| `Ogre.PixelFormat.PF_PVRTC_RGB4` | `40` | `Ogre::PF_PVRTC_RGB4` |
+| `Ogre.PixelFormat.PF_PVRTC_RGBA4` | `41` | `Ogre::PF_PVRTC_RGBA4` |
+| `Ogre.PixelFormat.PF_PVRTC2_2BPP` | `42` | `Ogre::PF_PVRTC2_2BPP` |
+| `Ogre.PixelFormat.PF_PVRTC2_4BPP` | `43` | `Ogre::PF_PVRTC2_4BPP` |
+| `Ogre.PixelFormat.PF_R11G11B10_FLOAT` | `44` | `Ogre::PF_R11G11B10_FLOAT` |
+| `Ogre.PixelFormat.PF_R8_UINT` | `45` | `Ogre::PF_R8_UINT` |
+| `Ogre.PixelFormat.PF_R8G8_UINT` | `46` | `Ogre::PF_R8G8_UINT` |
+| `Ogre.PixelFormat.PF_R8G8B8_UINT` | `47` | `Ogre::PF_R8G8B8_UINT` |
+| `Ogre.PixelFormat.PF_R8G8B8A8_UINT` | `48` | `Ogre::PF_R8G8B8A8_UINT` |
+| `Ogre.PixelFormat.PF_R16_UINT` | `49` | `Ogre::PF_R16_UINT` |
+| `Ogre.PixelFormat.PF_R16G16_UINT` | `50` | `Ogre::PF_R16G16_UINT` |
+| `Ogre.PixelFormat.PF_R16G16B16_UINT` | `51` | `Ogre::PF_R16G16B16_UINT` |
+| `Ogre.PixelFormat.PF_R16G16B16A16_UINT` | `52` | `Ogre::PF_R16G16B16A16_UINT` |
+| `Ogre.PixelFormat.PF_R32_UINT` | `53` | `Ogre::PF_R32_UINT` |
+| `Ogre.PixelFormat.PF_R32G32_UINT` | `54` | `Ogre::PF_R32G32_UINT` |
+| `Ogre.PixelFormat.PF_R32G32B32_UINT` | `55` | `Ogre::PF_R32G32B32_UINT` |
+| `Ogre.PixelFormat.PF_R32G32B32A32_UINT` | `56` | `Ogre::PF_R32G32B32A32_UINT` |
+| `Ogre.PixelFormat.PF_R8_SINT` | `57` | `Ogre::PF_R8_SINT` |
+| `Ogre.PixelFormat.PF_R8G8_SINT` | `58` | `Ogre::PF_R8G8_SINT` |
+| `Ogre.PixelFormat.PF_R8G8B8_SINT` | `59` | `Ogre::PF_R8G8B8_SINT` |
+| `Ogre.PixelFormat.PF_R8G8B8A8_SINT` | `60` | `Ogre::PF_R8G8B8A8_SINT` |
+| `Ogre.PixelFormat.PF_R16_SINT` | `61` | `Ogre::PF_R16_SINT` |
+| `Ogre.PixelFormat.PF_R16G16_SINT` | `62` | `Ogre::PF_R16G16_SINT` |
+| `Ogre.PixelFormat.PF_R16G16B16_SINT` | `63` | `Ogre::PF_R16G16B16_SINT` |
+| `Ogre.PixelFormat.PF_R16G16B16A16_SINT` | `64` | `Ogre::PF_R16G16B16A16_SINT` |
+| `Ogre.PixelFormat.PF_R32_SINT` | `65` | `Ogre::PF_R32_SINT` |
+| `Ogre.PixelFormat.PF_R32G32_SINT` | `66` | `Ogre::PF_R32G32_SINT` |
+| `Ogre.PixelFormat.PF_R32G32B32_SINT` | `67` | `Ogre::PF_R32G32B32_SINT` |
+| `Ogre.PixelFormat.PF_R32G32B32A32_SINT` | `68` | `Ogre::PF_R32G32B32A32_SINT` |
+| `Ogre.PixelFormat.PF_R9G9B9E5_SHAREDEXP` | `69` | `Ogre::PF_R9G9B9E5_SHAREDEXP` |
+| `Ogre.PixelFormat.PF_BC4_UNORM` | `70` | `Ogre::PF_BC4_UNORM` |
+| `Ogre.PixelFormat.PF_BC4_SNORM` | `71` | `Ogre::PF_BC4_SNORM` |
+| `Ogre.PixelFormat.PF_BC5_UNORM` | `72` | `Ogre::PF_BC5_UNORM` |
+| `Ogre.PixelFormat.PF_BC5_SNORM` | `73` | `Ogre::PF_BC5_SNORM` |
+| `Ogre.PixelFormat.PF_BC6H_UF16` | `74` | `Ogre::PF_BC6H_UF16` |
+| `Ogre.PixelFormat.PF_BC6H_SF16` | `75` | `Ogre::PF_BC6H_SF16` |
+| `Ogre.PixelFormat.PF_BC7_UNORM` | `76` | `Ogre::PF_BC7_UNORM` |
+| `Ogre.PixelFormat.PF_BC7_UNORM_SRGB` | `77` | `Ogre::PF_BC7_UNORM_SRGB` |
+| `Ogre.PixelFormat.PF_R8` | `78` | `Ogre::PF_R8` |
+| `Ogre.PixelFormat.PF_RG8` | `79` | `Ogre::PF_RG8` |
+| `Ogre.PixelFormat.PF_R8_SNORM` | `80` | `Ogre::PF_R8_SNORM` |
+| `Ogre.PixelFormat.PF_R8G8_SNORM` | `81` | `Ogre::PF_R8G8_SNORM` |
+| `Ogre.PixelFormat.PF_R8G8B8_SNORM` | `82` | `Ogre::PF_R8G8B8_SNORM` |
+| `Ogre.PixelFormat.PF_R8G8B8A8_SNORM` | `83` | `Ogre::PF_R8G8B8A8_SNORM` |
+| `Ogre.PixelFormat.PF_R16_SNORM` | `84` | `Ogre::PF_R16_SNORM` |
+| `Ogre.PixelFormat.PF_R16G16_SNORM` | `85` | `Ogre::PF_R16G16_SNORM` |
+| `Ogre.PixelFormat.PF_R16G16B16_SNORM` | `86` | `Ogre::PF_R16G16B16_SNORM` |
+| `Ogre.PixelFormat.PF_R16G16B16A16_SNORM` | `87` | `Ogre::PF_R16G16B16A16_SNORM` |
+| `Ogre.PixelFormat.PF_ETC1_RGB8` | `88` | `Ogre::PF_ETC1_RGB8` |
+| `Ogre.PixelFormat.PF_ETC2_RGB8` | `89` | `Ogre::PF_ETC2_RGB8` |
+| `Ogre.PixelFormat.PF_ETC2_RGBA8` | `90` | `Ogre::PF_ETC2_RGBA8` |
+| `Ogre.PixelFormat.PF_ETC2_RGB8A1` | `91` | `Ogre::PF_ETC2_RGB8A1` |
+| `Ogre.PixelFormat.PF_ATC_RGB` | `92` | `Ogre::PF_ATC_RGB` |
+| `Ogre.PixelFormat.PF_ATC_RGBA_EXPLICIT_ALPHA` | `93` | `Ogre::PF_ATC_RGBA_EXPLICIT_ALPHA` |
+| `Ogre.PixelFormat.PF_ATC_RGBA_INTERPOLATED_ALPHA` | `94` | `Ogre::PF_ATC_RGBA_INTERPOLATED_ALPHA` |
+| `Ogre.PixelFormat.PF_COUNT` | `95` | `Ogre::PF_COUNT` |
+
+### OgrePlane.h
+
+#### Table: `Ogre.Plane.Side`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.Plane.Side.NO_SIDE` | `0` | `Ogre::Plane::NO_SIDE` |
+| `Ogre.Plane.Side.POSITIVE_SIDE` | `1` | `Ogre::Plane::POSITIVE_SIDE` |
+| `Ogre.Plane.Side.NEGATIVE_SIDE` | `2` | `Ogre::Plane::NEGATIVE_SIDE` |
+| `Ogre.Plane.Side.BOTH_SIDE` | `3` | `Ogre::Plane::BOTH_SIDE` |
+
+### OgreRenderOperation.h
+
+#### Table: `Ogre.RenderOperation.OperationType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.RenderOperation.OperationType.OT_POINT_LIST` | `1` | `Ogre::RenderOperation::OT_POINT_LIST` |
+| `Ogre.RenderOperation.OperationType.OT_LINE_LIST` | `2` | `Ogre::RenderOperation::OT_LINE_LIST` |
+| `Ogre.RenderOperation.OperationType.OT_LINE_STRIP` | `3` | `Ogre::RenderOperation::OT_LINE_STRIP` |
+| `Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST` | `4` | `Ogre::RenderOperation::OT_TRIANGLE_LIST` |
+| `Ogre.RenderOperation.OperationType.OT_TRIANGLE_STRIP` | `5` | `Ogre::RenderOperation::OT_TRIANGLE_STRIP` |
+| `Ogre.RenderOperation.OperationType.OT_TRIANGLE_FAN` | `6` | `Ogre::RenderOperation::OT_TRIANGLE_FAN` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_1_CONTROL_POINT` | `7` | `Ogre::RenderOperation::OT_PATCH_1_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_2_CONTROL_POINT` | `8` | `Ogre::RenderOperation::OT_PATCH_2_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_3_CONTROL_POINT` | `9` | `Ogre::RenderOperation::OT_PATCH_3_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_4_CONTROL_POINT` | `10` | `Ogre::RenderOperation::OT_PATCH_4_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_5_CONTROL_POINT` | `11` | `Ogre::RenderOperation::OT_PATCH_5_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_6_CONTROL_POINT` | `12` | `Ogre::RenderOperation::OT_PATCH_6_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_7_CONTROL_POINT` | `13` | `Ogre::RenderOperation::OT_PATCH_7_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_8_CONTROL_POINT` | `14` | `Ogre::RenderOperation::OT_PATCH_8_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_9_CONTROL_POINT` | `15` | `Ogre::RenderOperation::OT_PATCH_9_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_10_CONTROL_POINT` | `16` | `Ogre::RenderOperation::OT_PATCH_10_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_11_CONTROL_POINT` | `17` | `Ogre::RenderOperation::OT_PATCH_11_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_12_CONTROL_POINT` | `18` | `Ogre::RenderOperation::OT_PATCH_12_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_13_CONTROL_POINT` | `19` | `Ogre::RenderOperation::OT_PATCH_13_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_14_CONTROL_POINT` | `20` | `Ogre::RenderOperation::OT_PATCH_14_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_15_CONTROL_POINT` | `21` | `Ogre::RenderOperation::OT_PATCH_15_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_16_CONTROL_POINT` | `22` | `Ogre::RenderOperation::OT_PATCH_16_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_17_CONTROL_POINT` | `23` | `Ogre::RenderOperation::OT_PATCH_17_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_18_CONTROL_POINT` | `24` | `Ogre::RenderOperation::OT_PATCH_18_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_19_CONTROL_POINT` | `25` | `Ogre::RenderOperation::OT_PATCH_19_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_20_CONTROL_POINT` | `26` | `Ogre::RenderOperation::OT_PATCH_20_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_21_CONTROL_POINT` | `27` | `Ogre::RenderOperation::OT_PATCH_21_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_22_CONTROL_POINT` | `28` | `Ogre::RenderOperation::OT_PATCH_22_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_23_CONTROL_POINT` | `29` | `Ogre::RenderOperation::OT_PATCH_23_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_24_CONTROL_POINT` | `30` | `Ogre::RenderOperation::OT_PATCH_24_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_25_CONTROL_POINT` | `31` | `Ogre::RenderOperation::OT_PATCH_25_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_26_CONTROL_POINT` | `32` | `Ogre::RenderOperation::OT_PATCH_26_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_27_CONTROL_POINT` | `33` | `Ogre::RenderOperation::OT_PATCH_27_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_28_CONTROL_POINT` | `34` | `Ogre::RenderOperation::OT_PATCH_28_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_29_CONTROL_POINT` | `35` | `Ogre::RenderOperation::OT_PATCH_29_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_30_CONTROL_POINT` | `36` | `Ogre::RenderOperation::OT_PATCH_30_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_31_CONTROL_POINT` | `37` | `Ogre::RenderOperation::OT_PATCH_31_CONTROL_POINT` |
+| `Ogre.RenderOperation.OperationType.OT_PATCH_32_CONTROL_POINT` | `38` | `Ogre::RenderOperation::OT_PATCH_32_CONTROL_POINT` |
+
+### OgreRenderQueue.h
+
+#### Table: `Ogre.RenderQueueGroupID`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_BACKGROUND` | `0` | `Ogre::RENDER_QUEUE_BACKGROUND` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_SKIES_EARLY` | `5` | `Ogre::RENDER_QUEUE_SKIES_EARLY` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_1` | `10` | `Ogre::RENDER_QUEUE_1` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_2` | `20` | `Ogre::RENDER_QUEUE_2` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_WORLD_GEOMETRY_1` | `25` | `Ogre::RENDER_QUEUE_WORLD_GEOMETRY_1` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_3` | `30` | `Ogre::RENDER_QUEUE_3` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_4` | `40` | `Ogre::RENDER_QUEUE_4` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_MAIN` | `50` | `Ogre::RENDER_QUEUE_MAIN` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_6` | `60` | `Ogre::RENDER_QUEUE_6` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_7` | `70` | `Ogre::RENDER_QUEUE_7` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_WORLD_GEOMETRY_2` | `75` | `Ogre::RENDER_QUEUE_WORLD_GEOMETRY_2` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_8` | `80` | `Ogre::RENDER_QUEUE_8` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_9` | `90` | `Ogre::RENDER_QUEUE_9` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_SKIES_LATE` | `95` | `Ogre::RENDER_QUEUE_SKIES_LATE` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_OVERLAY` | `100` | `Ogre::RENDER_QUEUE_OVERLAY` |
+| `Ogre.RenderQueueGroupID.RENDER_QUEUE_MAX` | `105` | `Ogre::RENDER_QUEUE_MAX` |
+
+### OgreRenderTarget.h
+
+#### Table: `Ogre.RenderTarget.StatFlags`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.RenderTarget.StatFlags.SF_NONE` | `0` | `Ogre::RenderTarget::SF_NONE` |
+| `Ogre.RenderTarget.StatFlags.SF_FPS` | `1` | `Ogre::RenderTarget::SF_FPS` |
+| `Ogre.RenderTarget.StatFlags.SF_AVG_FPS` | `2` | `Ogre::RenderTarget::SF_AVG_FPS` |
+| `Ogre.RenderTarget.StatFlags.SF_BEST_FPS` | `4` | `Ogre::RenderTarget::SF_BEST_FPS` |
+| `Ogre.RenderTarget.StatFlags.SF_WORST_FPS` | `8` | `Ogre::RenderTarget::SF_WORST_FPS` |
+| `Ogre.RenderTarget.StatFlags.SF_TRIANGLE_COUNT` | `16` | `Ogre::RenderTarget::SF_TRIANGLE_COUNT` |
+| `Ogre.RenderTarget.StatFlags.SF_ALL` | `65535` | `Ogre::RenderTarget::SF_ALL` |
+
+#### Table: `Ogre.RenderTarget.FrameBuffer`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.RenderTarget.FrameBuffer.FB_FRONT` | `0` | `Ogre::RenderTarget::FB_FRONT` |
+| `Ogre.RenderTarget.FrameBuffer.FB_BACK` | `1` | `Ogre::RenderTarget::FB_BACK` |
+| `Ogre.RenderTarget.FrameBuffer.FB_AUTO` | `2` | `Ogre::RenderTarget::FB_AUTO` |
+
+### OgreResource.h
+
+#### Table: `Ogre.Resource.LoadingState`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.Resource.LoadingState.LOADSTATE_UNLOADED` | `0` | `Ogre::Resource::LOADSTATE_UNLOADED` |
+| `Ogre.Resource.LoadingState.LOADSTATE_LOADING` | `1` | `Ogre::Resource::LOADSTATE_LOADING` |
+| `Ogre.Resource.LoadingState.LOADSTATE_LOADED` | `2` | `Ogre::Resource::LOADSTATE_LOADED` |
+| `Ogre.Resource.LoadingState.LOADSTATE_UNLOADING` | `3` | `Ogre::Resource::LOADSTATE_UNLOADING` |
+| `Ogre.Resource.LoadingState.LOADSTATE_PREPARED` | `4` | `Ogre::Resource::LOADSTATE_PREPARED` |
+| `Ogre.Resource.LoadingState.LOADSTATE_PREPARING` | `5` | `Ogre::Resource::LOADSTATE_PREPARING` |
+
+### OgreSceneManager.h
+
+#### Table: `Ogre.SceneManager.PrefabType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.SceneManager.PrefabType.PT_PLANE` | `0` | `Ogre::SceneManager::PT_PLANE` |
+| `Ogre.SceneManager.PrefabType.PT_CUBE` | `1` | `Ogre::SceneManager::PT_CUBE` |
+| `Ogre.SceneManager.PrefabType.PT_SPHERE` | `2` | `Ogre::SceneManager::PT_SPHERE` |
+
+### OgreTexture.h
+
+#### Table: `Ogre.TextureUsage`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.TextureUsage.TU_STATIC` | `1` | `Ogre::TU_STATIC` |
+| `Ogre.TextureUsage.TU_DYNAMIC` | `2` | `Ogre::TU_DYNAMIC` |
+| `Ogre.TextureUsage.TU_WRITE_ONLY` | `4` | `Ogre::TU_WRITE_ONLY` |
+| `Ogre.TextureUsage.TU_STATIC_WRITE_ONLY` | `5` | `Ogre::TU_STATIC_WRITE_ONLY` |
+| `Ogre.TextureUsage.TU_DYNAMIC_WRITE_ONLY` | `6` | `Ogre::TU_DYNAMIC_WRITE_ONLY` |
+| `Ogre.TextureUsage.TU_DYNAMIC_WRITE_ONLY_DISCARDABLE` | `14` | `Ogre::TU_DYNAMIC_WRITE_ONLY_DISCARDABLE` |
+| `Ogre.TextureUsage.TU_AUTOMIPMAP` | `16` | `Ogre::TU_AUTOMIPMAP` |
+| `Ogre.TextureUsage.TU_RENDERTARGET` | `32` | `Ogre::TU_RENDERTARGET` |
+| `Ogre.TextureUsage.TU_DEFAULT` | `21` | `Ogre::TU_DEFAULT` |
+
+#### Table: `Ogre.TextureType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.TextureType.TEX_TYPE_1D` | `1` | `Ogre::TEX_TYPE_1D` |
+| `Ogre.TextureType.TEX_TYPE_2D` | `2` | `Ogre::TEX_TYPE_2D` |
+| `Ogre.TextureType.TEX_TYPE_3D` | `3` | `Ogre::TEX_TYPE_3D` |
+| `Ogre.TextureType.TEX_TYPE_CUBE_MAP` | `4` | `Ogre::TEX_TYPE_CUBE_MAP` |
+| `Ogre.TextureType.TEX_TYPE_2D_ARRAY` | `5` | `Ogre::TEX_TYPE_2D_ARRAY` |
+| `Ogre.TextureType.TEX_TYPE_2D_RECT` | `6` | `Ogre::TEX_TYPE_2D_RECT` |
+
+#### Table: `Ogre.TextureMipmap`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.TextureMipmap.MIP_UNLIMITED` | `2147483647` | `Ogre::MIP_UNLIMITED` |
+| `Ogre.TextureMipmap.MIP_DEFAULT` | `-1` | `Ogre::MIP_DEFAULT` |
+
+---
+
+## OIS
+
+7 header file(s), 12 enum table(s).
+
+### OIS/OISPrereqs.h
+
+#### Table: `OIS.Type`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2810,7 +3249,7 @@ end
 | `OIS.Type.OISJoyStick` | `3` | `OIS::OISJoyStick` |
 | `OIS.Type.OISTablet` | `4` | `OIS::OISTablet` |
 
-### Table: `OIS.ComponentType`
+#### Table: `OIS.ComponentType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2821,11 +3260,9 @@ end
 | `OIS.ComponentType.OIS_POV` | `4` | `OIS::OIS_POV` |
 | `OIS.ComponentType.OIS_Vector3` | `5` | `OIS::OIS_Vector3` |
 
----
+### OIS/OISKeyboard.h
 
-## OIS/OISKeyboard.h
-
-### Table: `OIS.KeyCode`
+#### Table: `OIS.KeyCode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2975,7 +3412,7 @@ end
 | `OIS.KeyCode.KC_MAIL` | `236` | `OIS::KC_MAIL` |
 | `OIS.KeyCode.KC_MEDIASELECT` | `237` | `OIS::KC_MEDIASELECT` |
 
-### Table: `OIS.Keyboard.TextTranslationMode`
+#### Table: `OIS.Keyboard.TextTranslationMode`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2983,7 +3420,7 @@ end
 | `OIS.Keyboard.TextTranslationMode.Unicode` | `1` | `OIS::Keyboard::Unicode` |
 | `OIS.Keyboard.TextTranslationMode.Ascii` | `2` | `OIS::Keyboard::Ascii` |
 
-### Table: `OIS.Keyboard.Modifier`
+#### Table: `OIS.Keyboard.Modifier`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -2991,11 +3428,9 @@ end
 | `OIS.Keyboard.Modifier.Ctrl` | `16` | `OIS::Keyboard::Ctrl` |
 | `OIS.Keyboard.Modifier.Alt` | `256` | `OIS::Keyboard::Alt` |
 
----
+### OIS/OISMouse.h
 
-## OIS/OISMouse.h
-
-### Table: `OIS.MouseButtonID`
+#### Table: `OIS.MouseButtonID`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -3008,11 +3443,9 @@ end
 | `OIS.MouseButtonID.MB_Button6` | `6` | `OIS::MB_Button6` |
 | `OIS.MouseButtonID.MB_Button7` | `7` | `OIS::MB_Button7` |
 
----
+### OIS/OISException.h
 
-## OIS/OISException.h
-
-### Table: `OIS.OIS_ERROR`
+#### Table: `OIS.OIS_ERROR`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -3026,22 +3459,18 @@ end
 | `OIS.OIS_ERROR.E_InvalidParam` | `7` | `OIS::E_InvalidParam` |
 | `OIS.OIS_ERROR.E_General` | `8` | `OIS::E_General` |
 
----
+### OIS/OISInterface.h
 
-## OIS/OISInterface.h
-
-### Table: `OIS.Interface.IType`
+#### Table: `OIS.Interface.IType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
 | `OIS.Interface.IType.ForceFeedback` | `0` | `OIS::Interface::ForceFeedback` |
 | `OIS.Interface.IType.Reserved` | `1` | `OIS::Interface::Reserved` |
 
----
+### OIS/OISInputManager.h
 
-## OIS/OISInputManager.h
-
-### Table: `OIS.InputManager.AddOnFactories`
+#### Table: `OIS.InputManager.AddOnFactories`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -3049,11 +3478,9 @@ end
 | `OIS.InputManager.AddOnFactories.AddOn_LIRC` | `1` | `OIS::InputManager::AddOn_LIRC` |
 | `OIS.InputManager.AddOnFactories.AddOn_WiiMote` | `2` | `OIS::InputManager::AddOn_WiiMote` |
 
----
+### OIS/OISEffect.h
 
-## OIS/OISEffect.h
-
-### Table: `OIS.Effect.EForce`
+#### Table: `OIS.Effect.EForce`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -3064,7 +3491,7 @@ end
 | `OIS.Effect.EForce.ConditionalForce` | `4` | `OIS::Effect::ConditionalForce` |
 | `OIS.Effect.EForce.CustomForce` | `5` | `OIS::Effect::CustomForce` |
 
-### Table: `OIS.Effect.EType`
+#### Table: `OIS.Effect.EType`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |
@@ -3082,7 +3509,7 @@ end
 | `OIS.Effect.EType.Spring` | `11` | `OIS::Effect::Spring` |
 | `OIS.Effect.EType.Custom` | `12` | `OIS::Effect::Custom` |
 
-### Table: `OIS.Effect.EDirection`
+#### Table: `OIS.Effect.EDirection`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
 | :--- | :--- | :--- |

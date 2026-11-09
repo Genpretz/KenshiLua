@@ -1,8 +1,11 @@
 """Generates tests/in_game/harness/scripts/kltest/suites/binding_inventory.lua
 from luals/generated/binding_inventory.json and registered enums.
 
-Verifies the runtime registration of every single class, method, property,
-inheritance link, global function, enum table, and constant value.
+Verifies the runtime registration of every Kenshi class, method, property,
+inheritance link, global function, enum table, and constant value. Libraries
+in the per-class layout (tools/testing/generate_binding_tests.py: MyGUI, Ogre)
+are left out; this suite is restricted to the Kenshi library until Kenshi joins
+that layout (docs/in_progress/OgreBindingsPlan.md, section 6.6).
 
 Usage:
     python tools/testing/generate_binding_suite.py
@@ -31,6 +34,9 @@ DEFAULT_OUTPUT_PATH = (
 # Add tools/docs to import path for enum parsing
 sys.path.insert(0, str(PROJECT_ROOT / "tools" / "docs"))
 import generate_enums_reference  # noqa: E402
+
+# The only library this suite still covers; the others use the per-class layout.
+LIBRARY = "Kenshi"
 
 
 def categorize_class(cls):
@@ -81,11 +87,14 @@ def generate_lua_code():
         inv = json.load(f)
 
     enum_sections = generate_enums_reference.parse_enum_bindings()
+    classes = [c for c in inv["classes"] if c.get("library", LIBRARY) == LIBRARY]
 
     # Extract and sort enums
     enums = []
     seen_enums = set()
     for section in enum_sections:
+        if section.get("library", LIBRARY) != LIBRARY:
+            continue
         for e in section.get("enums", []):
             for g in e.get("globals", []):
                 if g in seen_enums:
@@ -108,7 +117,7 @@ def generate_lua_code():
 
     # Categorize classes
     categories = {}
-    for c in inv["classes"]:
+    for c in classes:
         cat = categorize_class(c)
         methods = sorted(m["name"] for m in c.get("methods", []))
         getters = []
@@ -306,9 +315,9 @@ def generate_lua_code():
         lines.append("")
 
     # Summary audit test
-    total_classes = len(inv["classes"])
-    total_methods = sum(len(c.get("methods", [])) for c in inv["classes"])
-    total_props = sum(len(c.get("properties", [])) for c in inv["classes"])
+    total_classes = len(classes)
+    total_methods = sum(len(c.get("methods", [])) for c in classes)
+    total_props = sum(len(c.get("properties", [])) for c in classes)
 
     lines.append('    ctx.test("complete binding inventory audit totals match expected count", function(t)')
     lines.append(f"        t.assert_equal(total_verified_classes, {total_classes}, 'total verified classes')")

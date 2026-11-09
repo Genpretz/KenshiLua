@@ -29,7 +29,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import container_contracts  # noqa: E402
 import generate_definitions  # noqa: E402
-from kenshilib_headers import (  # noqa: E402
+import sdk_headers  # noqa: E402
+from sdk_headers import (  # noqa: E402
     HeaderIndex, TypeMapper, build_header_index, callback_body, cpp_target,
     expected_signature, instance_type, load_binding_sources, normalize_dual_index, reachable_body,
     split_top_level,
@@ -321,6 +322,120 @@ def is_lua_subtype(child, parent):
     return False
 
 
+def signature_variants(signature, lua_type, static):
+    """(param types, return types) per overload of an inventory signature, self excluded."""
+    variants = []
+    for overload in signature.get("overloads") or [signature]:
+        params = tuple(param["type"] for param in overload.get("params", []))
+        if "return_values" in overload:
+            returns = tuple(overload["return_values"])
+        elif overload.get("returns"):
+            returns = ("|".join(overload["returns"]),)
+        else:
+            returns = ()
+        variants.append((params, returns))
+    return variants
+
+
+def parsed_variants(field_type):
+    variants = []
+    for parsed in parse_lua_functions(field_type):
+        params = tuple(param["type"] for param in parsed["params"] if param["name"] != "self")
+        returns = tuple(item for item in parsed["returns"])
+        variants.append((params, returns))
+    return variants
+
+
+def audit_generated(binding, class_fields, static_fields, record, counts):
+    """Managed files carry exact provenance: the definitions must reproduce it.
+
+    A disagreement here is a generator bug (``provenance_mismatch``), not a
+    header-mapping question, so it gets its own blocking category. Companion
+    members without a ``// lua:`` contract are reported as ``manual_without_contract``.
+    Class-table statics and constants are declared on the ``<Type>Statics`` class.
+    """
+    lua_type = binding["lua_type"]
+    library = binding.get("library", "")
+    for method in binding.get("methods", []):
+        name = method["name"]
+        lookup = static_fields if method.get("static") else class_fields
+        field_type = lookup.get(name) or class_fields.get(name, "")
+        counts["methods"] = counts.get("methods", 0) + 1
+        base = {"class": lua_type, "member": name, "kind": "method", "lua": field_type, "library": library,
+                "generated": True}
+        if not field_type:
+            record(dict(base, category="missing_field"), ["missing_field"])
+            continue
+        signature = method.get("signature")
+        if signature is None:
+            record(dict(base, category="manual_without_contract"), ["manual_without_contract"])
+            continue
+        expected = signature_variants(signature, lua_type, method.get("static", False))
+        actual = parsed_variants(field_type)
+        if actual and set(actual) == set(expected):
+            counts["methods_matching_provenance"] = counts.get("methods_matching_provenance", 0) + 1
+            continue
+        record(dict(base, category="provenance_mismatch",
+                    expected=["fun(" + ", ".join(p) + ")" + (": " + ", ".join(r) if r else "") for p, r in expected],
+                    cpp=method.get("cpp", [])), ["provenance_mismatch"])
+    for prop in binding.get("properties", []):
+        name = prop["name"]
+        field_type = class_fields.get(name, "")
+        counts["properties"] = counts.get("properties", 0) + 1
+        base = {"class": lua_type, "member": name, "kind": "property", "lua": field_type, "library": library,
+                "generated": True}
+        expected = prop.get("type", "")
+        if not field_type:
+            record(dict(base, category="missing_field"), ["missing_field"])
+        elif not expected:
+            record(dict(base, category="manual_without_contract"), ["manual_without_contract"])
+        elif type_set(field_type) == type_set(expected):
+            counts["properties_matching_provenance"] = counts.get("properties_matching_provenance", 0) + 1
+        else:
+            record(dict(base, category="provenance_mismatch", expected=expected, cpp=prop.get("cpp_type", "")),
+                   ["provenance_mismatch"])
+    for constant in binding.get("constants", []):
+        name = constant["name"]
+        field_type = static_fields.get(name, "")
+        counts["constants"] = counts.get("constants", 0) + 1
+        base = {"class": lua_type, "member": name, "kind": "constant", "lua": field_type, "library": library,
+                "generated": True}
+        expected = constant.get("type", "")
+        if not field_type:
+            record(dict(base, category="missing_field"), ["missing_field"])
+        elif type_set(field_type) == type_set(expected):
+            counts["constants_matching_class_index"] = counts.get("constants_matching_class_index", 0) + 1
+        else:
+            record(dict(base, category="provenance_mismatch", expected=expected, cpp=constant.get("cpp", "")),
+                   ["provenance_mismatch"])
+
+
+def library_settings():
+    """Per-library header roots and known-bug files from the registry (plan 6.6)."""
+    settings = {}
+    for config in sdk_headers.library_registry(PROJECT_ROOT):
+        known_bugs = generate_definitions.resolve_catalog_path(config.luals_known_bugs) if config.luals_known_bugs else None
+        settings[config.name] = {
+            "mode": config.mode,
+            "header_root": config.header_root,
+            "known_bugs": known_bugs.relative_to(PROJECT_ROOT).as_posix() if known_bugs and known_bugs.exists() else KNOWN_BUGS_PATH.relative_to(PROJECT_ROOT).as_posix(),
+        }
+    return settings
+
+
+def load_known_bugs(settings):
+    paths = [KNOWN_BUGS_PATH]
+    for entry in settings.values():
+        path = PROJECT_ROOT / entry["known_bugs"]
+        if path not in paths and path.exists():
+            paths.append(path)
+    known_bugs = {}
+    for path in paths:
+        for item in json.loads(path.read_text(encoding="utf-8"))["members"]:
+            known_bugs[(item.get("class") or "metatable:" + item["metatable"], item["member"])] = item["reason"]
+    return known_bugs
+
+
 def build_report():
     inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
     metadata = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
@@ -337,10 +452,8 @@ def build_report():
 
     entries = []
     counts = {}
-    known_bugs = {
-        (item.get("class") or "metatable:" + item["metatable"], item["member"]): item["reason"]
-        for item in json.loads(KNOWN_BUGS_PATH.read_text(encoding="utf-8"))["members"]
-    }
+    settings = library_settings()
+    known_bugs = load_known_bugs(settings)
 
     def record(entry, categories):
         owners = [entry["class"]]
@@ -363,6 +476,9 @@ def build_report():
         lua_type = binding["lua_type"]
         # Container instances (Lektor<Character>) use their generic class.
         class_fields = fields.get(lua_type) or fields.get(lua_type.split("<")[0], {})
+        if binding.get("generated"):
+            audit_generated(binding, class_fields, fields.get(lua_type + "Statics", {}), record, counts)
+            continue
         binding_cpp = None
         for method in binding.get("methods", []):
             body = callback_body(callbacks, method["callback"], binding["binding"])
@@ -469,7 +585,7 @@ def build_report():
     blocking = {
         "type_mismatch", "any_with_header_type", "params_missing",
         "return_count_differs_from_binding", "any_without_header", "nil_only_return",
-        "container_element_untyped", "missing_field",
+        "container_element_untyped", "missing_field", "provenance_mismatch", "manual_without_contract",
     }
     summary = dict(sorted(counts.items()))
     summary["blocking_issues"] = sum(
@@ -479,8 +595,9 @@ def build_report():
         )
     )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "summary": summary,
+        "libraries": settings,
         "entries": entries,
     }
 

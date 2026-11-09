@@ -16,6 +16,11 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import generate_definitions  # noqa: E402
+import sdk_headers  # noqa: E402
+
 
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 INVENTORY_PATH = PROJECT_ROOT / "luals" / "generated" / "binding_inventory.json"
@@ -26,6 +31,15 @@ METADATA_PATH = PROJECT_ROOT / "luals" / "metadata" / "runtime.json"
 DESCRIPTION_PATH = PROJECT_ROOT / "luals" / "metadata" / "kenshilib_descriptions.json"
 MYGUI_DESCRIPTION_PATH = PROJECT_ROOT / "luals" / "metadata" / "mygui_descriptions.json"
 OUTPUT_PATH = PROJECT_ROOT / "luals" / "generated" / "coverage_report.json"
+
+
+def description_catalogs():
+    """Description catalogs of every library, as the definitions generator resolves them."""
+    paths = list(generate_definitions.description_paths())
+    for default in (DESCRIPTION_PATH, MYGUI_DESCRIPTION_PATH):
+        if default.exists() and default not in paths:
+            paths.append(default)
+    return paths
 
 
 def expand_inventory_fields(metadata, inventory):
@@ -177,17 +191,22 @@ def build_report():
     classes = {entry["name"]: entry for entry in metadata.get("classes", [])}
     globals_ = {entry["name"]: entry for entry in metadata.get("globals", [])}
     functions = {entry["name"]: entry for entry in metadata.get("functions", [])}
+    # Every library's description catalog (binding.toml [luals] descriptions), as the
+    # definitions generator merges them.
     descriptions = {}
-    if DESCRIPTION_PATH.exists():
-        descriptions = json.loads(DESCRIPTION_PATH.read_text(encoding="utf-8")).get("classes", {})
-    if MYGUI_DESCRIPTION_PATH.exists():
-        mygui_descs = json.loads(MYGUI_DESCRIPTION_PATH.read_text(encoding="utf-8")).get("classes", {})
-        for cname, cinfo in mygui_descs.items():
+    for path in description_catalogs():
+        if not path.exists():
+            continue
+        for cname, cinfo in json.loads(path.read_text(encoding="utf-8")).get("classes", {}).items():
             target = descriptions.setdefault(cname, {})
             if cinfo.get("description"):
                 target["description"] = cinfo["description"]
             target.setdefault("methods", {}).update(cinfo.get("methods", {}))
             target.setdefault("properties", {}).update(cinfo.get("properties", {}))
+    library_settings = {
+        config.name: {"require_complete": bool(config.coverage_require_complete), "mode": config.mode}
+        for config in sdk_headers.library_registry(PROJECT_ROOT)
+    }
 
     inventory_types = [entry["lua_type"] for entry in inventory["classes"]]
     if len(inventory_types) != len(set(inventory_types)):
@@ -210,12 +229,12 @@ def build_report():
         "signature_methods": 0,
         "methods_with_signatures": 0,
         "methods_with_inferred_returns": 0,
-        "methods_with_kenshilib_descriptions": 0,
+        "methods_with_descriptions": 0,
         "engine_methods": 0,
         "properties": 0,
         "covered_properties": 0,
         "properties_with_inferred_types": 0,
-        "properties_with_kenshilib_descriptions": 0,
+        "properties_with_descriptions": 0,
         "globals": 0,
         "covered_globals": 0,
         "constructors": 0,
@@ -226,6 +245,13 @@ def build_report():
         "covered_functions": 0,
     }
     bindings = []
+    # Per-library sections (plan 6.6): the same counters, grouped by binding library.
+    library_keys = ("bindings", "complete_bindings", "methods", "covered_methods", "engine_methods",
+                    "methods_with_descriptions", "properties", "covered_properties", "properties_with_descriptions")
+    per_library = {}
+
+    def library_totals(name):
+        return per_library.setdefault(name, dict.fromkeys(library_keys, 0))
 
     for entry in inventory["classes"]:
         lua_type = entry["lua_type"]
@@ -283,12 +309,13 @@ def build_report():
                 "returns" in method.get("signature", {})
                 or "return_values" in method.get("signature", {})
             )
-            # Container templates are KenshiLua's own API, not KenshiLib's.
+            # Container templates are KenshiLua's own API, not an SDK's.
             if entry.get("kind") != "template_instance":
+                documented = int(has_method_description(method["name"], documentation_sources))
                 totals["engine_methods"] += 1
-                totals["methods_with_kenshilib_descriptions"] += int(
-                    has_method_description(method["name"], documentation_sources)
-                )
+                totals["methods_with_descriptions"] += documented
+                library_totals(entry.get("library", "Kenshi"))["engine_methods"] += 1
+                library_totals(entry.get("library", "Kenshi"))["methods_with_descriptions"] += documented
 
         property_results = []
         for prop in entry.get("properties", []):
@@ -331,7 +358,17 @@ def build_report():
         totals["properties_with_inferred_types"] += sum(
             item["has_inferred_type"] for item in property_results
         )
-        totals["properties_with_kenshilib_descriptions"] += sum(
+        totals["properties_with_descriptions"] += sum(
+            item["has_kenshilib_description"] for item in property_results
+        )
+        library_section = library_totals(entry.get("library", "Kenshi"))
+        library_section["bindings"] += 1
+        library_section["complete_bindings"] += int(complete)
+        library_section["methods"] += len(method_results)
+        library_section["covered_methods"] += sum(item["covered"] for item in method_results)
+        library_section["properties"] += len(property_results)
+        library_section["covered_properties"] += sum(item["covered"] for item in property_results)
+        library_section["properties_with_descriptions"] += sum(
             item["has_kenshilib_description"] for item in property_results
         )
         totals["globals"] += len(global_results)
@@ -347,6 +384,8 @@ def build_report():
             "binding": entry["binding"],
             "lua_type": lua_type,
             "kind": entry["kind"],
+            "library": entry.get("library", "Kenshi"),
+            "generated": bool(entry.get("generated")),
             "declared": binding_declared,
             "complete": complete,
             "expected_parent": expected_parent,
@@ -360,6 +399,10 @@ def build_report():
             "methods_with_inferred_returns": sum(
                 item["has_inferred_return"] for item in method_results
             ),
+            "methods_with_descriptions": sum(
+                item["has_kenshilib_description"] for item in method_results
+            ),
+            # Old key, kept one release.
             "methods_with_kenshilib_descriptions": sum(
                 item["has_kenshilib_description"] for item in method_results
             ),
@@ -378,6 +421,10 @@ def build_report():
             "properties_with_inferred_types": sum(
                 item["has_inferred_type"] for item in property_results
             ),
+            "properties_with_descriptions": sum(
+                item["has_kenshilib_description"] for item in property_results
+            ),
+            # Old key, kept one release.
             "properties_with_kenshilib_descriptions": sum(
                 item["has_kenshilib_description"] for item in property_results
             ),
@@ -413,6 +460,22 @@ def build_report():
         not unresolved,
     ))
     summary = dict(totals)
+    # Old counter names, kept one release.
+    summary["methods_with_kenshilib_descriptions"] = totals["methods_with_descriptions"]
+    summary["properties_with_kenshilib_descriptions"] = totals["properties_with_descriptions"]
+    libraries = {}
+    for name, section in sorted(per_library.items()):
+        library_complete = section["complete_bindings"] == section["bindings"]
+        libraries[name] = dict(section, **{
+            "complete": library_complete,
+            "require_complete": library_settings.get(name, {}).get("require_complete", False),
+            "mode": library_settings.get(name, {}).get("mode", "legacy"),
+            "complete_binding_percent": percent(section["complete_bindings"], section["bindings"]),
+            "method_percent": percent(section["covered_methods"], section["methods"]),
+            "property_percent": percent(section["covered_properties"], section["properties"]),
+            "method_description_percent": percent(section["methods_with_descriptions"], section["engine_methods"]),
+            "property_description_percent": percent(section["properties_with_descriptions"], section["properties"]),
+        })
     summary.update({
         "binding_declaration_percent": percent(totals["declared_bindings"], totals["bindings"]),
         "complete_binding_percent": percent(totals["complete_bindings"], totals["bindings"]),
@@ -421,15 +484,15 @@ def build_report():
         "inferred_return_percent": percent(
             totals["methods_with_inferred_returns"], totals["signature_methods"]
         ),
-        "kenshilib_method_description_percent": percent(
-            totals["methods_with_kenshilib_descriptions"], totals["engine_methods"]
+        "method_description_percent": percent(
+            totals["methods_with_descriptions"], totals["engine_methods"]
         ),
         "property_percent": percent(totals["covered_properties"], totals["properties"]),
         "inferred_property_percent": percent(
             totals["properties_with_inferred_types"], totals["properties"]
         ),
-        "kenshilib_property_description_percent": percent(
-            totals["properties_with_kenshilib_descriptions"], totals["properties"]
+        "property_description_percent": percent(
+            totals["properties_with_descriptions"], totals["properties"]
         ),
         "global_percent": percent(totals["covered_globals"], totals["globals"]),
         "function_percent": percent(totals["covered_functions"], totals["functions"]),
@@ -442,13 +505,20 @@ def build_report():
         "metadata_globals": len(globals_),
         "metadata_functions": len(functions),
         "complete": complete,
+        "required_libraries_complete": all(
+            section["complete"] for section in libraries.values() if section["require_complete"]
+        ) and totals["covered_functions"] == totals["functions"] and not undeclared_globals and not unresolved,
     })
+    # Old percent names, kept one release.
+    summary["kenshilib_method_description_percent"] = summary["method_description_percent"]
+    summary["kenshilib_property_description_percent"] = summary["property_description_percent"]
 
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "runtime_version": inventory["runtime_version"],
         "scope": "runtime bindings represented by binding_inventory.json",
         "summary": summary,
+        "libraries": libraries,
         "bindings": bindings,
         "global_functions": function_results,
         "undeclared_runtime_globals": {name: installed[name] for name in undeclared_globals},
@@ -516,7 +586,14 @@ def main():
         print("Generated " + str(OUTPUT_PATH.relative_to(PROJECT_ROOT)))
 
     print_summary(report)
-    if args.require_complete and not report["summary"]["complete"]:
+    for name, section in sorted(report.get("libraries", {}).items()):
+        print("  {0}: {1}/{2} bindings complete, {3}/{4} methods, {5}/{6} properties{7}".format(
+            name, section["complete_bindings"], section["bindings"], section["covered_methods"], section["methods"],
+            section["covered_properties"], section["properties"],
+            "" if section["require_complete"] else " (completeness not required)"))
+    # --require-complete applies to the libraries whose binding.toml sets
+    # [luals] coverage_require_complete; the others are reported only.
+    if args.require_complete and not report["summary"]["required_libraries_complete"]:
         print("LuaLS coverage is incomplete; inspect luals/generated/coverage_report.json.")
         return 1
     return 0

@@ -43,11 +43,25 @@ def resolve_enum_value(cxx_sym, key, header_values):
     return None
 
 
+def library_of(path):
+    """Library of an enum binding file: its binding.toml, else its src/Bindings/<dir>."""
+    try:
+        sdk_headers = import_module("sdk_headers")
+        return sdk_headers.library_name_for_path(path, PROJECT_ROOT)
+    except Exception:
+        parts = path.relative_to(BINDINGS_DIR).parts
+        return parts[0] if len(parts) > 1 else "Kenshi"
+
+
 def parse_enum_bindings():
+    """Sections per header, in library then file order; each section carries its library."""
     header_values = parse_header_enums()
     sections = []
     for path in sorted(BINDINGS_DIR.rglob("*EnumBinding.cpp")):
-        sections.extend(parse_enum_binding_file(path, header_values))
+        library = library_of(path)
+        for section in parse_enum_binding_file(path, header_values):
+            section["library"] = library
+            sections.append(section)
     return sections
 
 
@@ -167,46 +181,65 @@ def generate_markdown(sections):
     md.append("end")
     md.append("```")
     md.append("")
+    # One top-level section per binding library (plan 6.6), header sections below it.
+    libraries = []
+    for sec in sections:
+        library = sec.get("library", "Kenshi")
+        if library not in libraries:
+            libraries.append(library)
+
+    def header_anchor(library, header_name):
+        return (library + "-" + header_name).lower().replace(" ", "-").replace("/", "").replace(".", "")
+
     md.append("## Table of Contents")
     md.append("")
-    for sec in sections:
-        header_name = sec["header"]
-        anchor = header_name.lower().replace(" ", "-").replace("/", "").replace(".", "")
-        globals_list = ", ".join([f"`{g}`" for e in sec["enums"] for g in e["globals"]])
-        md.append(f"- [{header_name}](#{anchor}) ({globals_list})")
+    for library in libraries:
+        md.append(f"- [{library}](#{library.lower()})")
+        for sec in sections:
+            if sec.get("library", "Kenshi") != library:
+                continue
+            header_name = sec["header"]
+            globals_list = ", ".join([f"`{g}`" for e in sec["enums"] for g in e["globals"]])
+            md.append(f"  - [{header_name}](#{header_anchor(library, header_name)}) ({globals_list})")
 
     md.append("")
     md.append("---")
     md.append("")
 
-    for sec in sections:
-        header_name = sec["header"]
-        anchor = header_name.lower().replace(" ", "-").replace("/", "").replace(".", "")
-        md.append(f"## {header_name}")
+    for library in libraries:
+        md.append(f"## {library}")
         md.append("")
-
-        for enum_info in sec["enums"]:
-            globals_str = ", ".join([f"`{g}`" for g in enum_info["globals"]]) if enum_info["globals"] else f"`{enum_info['func_name']}`"
-            md.append(f"### Table: {globals_str}")
+        library_sections = [sec for sec in sections if sec.get("library", "Kenshi") == library]
+        md.append(f"{len(library_sections)} header file(s), "
+                  f"{sum(len(s['enums']) for s in library_sections)} enum table(s).")
+        md.append("")
+        for sec in library_sections:
+            header_name = sec["header"]
+            md.append(f"### {header_name}")
             md.append("")
 
-            def format_lua_syntax(key):
-                if enum_info["globals"]:
-                    return "<br>".join([f"`{g}.{key}`" for g in enum_info["globals"]])
-                return f"`{key}`"
-
-            if enum_info["entries"]:
-                md.append("| Lua Syntax | Integer Value | C++ Enumerator |")
-                md.append("| :--- | :--- | :--- |")
-                for entry in enum_info["entries"]:
-                    int_str = str(entry["int_val"]) if entry.get("int_val") is not None else ""
-                    if entry["key"] == "LUA_SCRIPT":
-                        prefix = enum_info["globals"][0] if enum_info.get("globals") else "itemType"
-                        cxx_col = f"`{prefix}::LUA_SCRIPT` *(Added by KenshiLua)*"
-                    else:
-                        cxx_col = f"`{entry['val']}`"
-                    md.append(f"| {format_lua_syntax(entry['key'])} | `{int_str}` | {cxx_col} |")
+            for enum_info in sec["enums"]:
+                globals_str = ", ".join([f"`{g}`" for g in enum_info["globals"]]) if enum_info["globals"] else f"`{enum_info['func_name']}`"
+                md.append(f"#### Table: {globals_str}")
                 md.append("")
+
+                def format_lua_syntax(key, globals_=enum_info["globals"]):
+                    if globals_:
+                        return "<br>".join([f"`{g}.{key}`" for g in globals_])
+                    return f"`{key}`"
+
+                if enum_info["entries"]:
+                    md.append("| Lua Syntax | Integer Value | C++ Enumerator |")
+                    md.append("| :--- | :--- | :--- |")
+                    for entry in enum_info["entries"]:
+                        int_str = str(entry["int_val"]) if entry.get("int_val") is not None else ""
+                        if entry["key"] == "LUA_SCRIPT":
+                            prefix = enum_info["globals"][0] if enum_info.get("globals") else "itemType"
+                            cxx_col = f"`{prefix}::LUA_SCRIPT` *(Added by KenshiLua)*"
+                        else:
+                            cxx_col = f"`{entry['val']}`"
+                        md.append(f"| {format_lua_syntax(entry['key'])} | `{int_str}` | {cxx_col} |")
+                    md.append("")
 
         md.append("---")
         md.append("")

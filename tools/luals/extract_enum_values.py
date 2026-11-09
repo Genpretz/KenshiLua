@@ -9,16 +9,65 @@ literals, earlier enumerators, object-like and one-parameter #define macros
 value cannot be evaluated is left out, and so are the implicit ones after it, so
 a registered binding that needs it fails resolution instead of receiving a
 guessed value.
+
+Managed binding libraries (binding.toml ``mode = "managed"``) take their values
+from the committed binding model instead, where libclang already evaluated every
+enumerator; the header evaluation stays for Kenshi and MyGUI.
 """
 
 import ast
+import json
 import pathlib
 import re
+import sys
 
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 INCLUDE_DIR = PROJECT_ROOT / "extern" / "KenshiLib" / "Include"
 FCS_DEF = PROJECT_ROOT / "assets" / "config" / "fcs.def"
 BINDINGS_DIR = PROJECT_ROOT / "src" / "Bindings"
+MODELS_DIR = PROJECT_ROOT / "tools" / "bindings" / "models"
+
+
+def model_enum_values(project_root=PROJECT_ROOT, models_dir=MODELS_DIR):
+    """Enumerator values recorded in the committed models of the managed libraries.
+
+    Keys mirror the header extractor's spellings: ``Ogre::PF_BYTE_RGB``,
+    ``Ogre::PixelFormat::PF_BYTE_RGB``, ``Ogre::Node::TS_LOCAL``,
+    ``Ogre::Node::TransformSpace::TS_LOCAL``, plus the shorter ``Owner::VALUE``,
+    ``Enum::VALUE`` and bare ``VALUE`` forms. Returns (authoritative, fallback):
+    the first holds fully qualified keys that override header evaluation, the
+    second holds short spellings used only when the headers define nothing.
+    """
+    sys.path.insert(0, str(pathlib.Path(project_root) / "tools" / "bindings"))
+    try:
+        from bindgen import registry as bindgen_registry
+    except ImportError:
+        return {}, {}
+    try:
+        libraries = bindgen_registry.discover(project_root).managed()
+    except Exception:
+        return {}, {}
+    authoritative = {}
+    fallback = {}
+    for config in libraries:
+        path = pathlib.Path(models_dir) / (config.name + ".json")
+        if not path.is_file():
+            continue
+        model = json.loads(path.read_text(encoding="utf-8"))
+        for qualified, enum in model.get("enums", {}).items():
+            scope = enum.get("owner") or (qualified.rsplit("::", 1)[0] if "::" in qualified else "")
+            short_scope = scope.split("::")[-1] if scope else ""
+            for value in enum.get("values", []):
+                name, number = value["name"], value["value"]
+                if scope:
+                    authoritative[scope + "::" + name] = number
+                authoritative[qualified + "::" + name] = number
+                fallback.setdefault(name, number)
+                fallback.setdefault(enum["name"] + "::" + name, number)
+                if short_scope:
+                    fallback.setdefault(short_scope + "::" + name, number)
+                    fallback.setdefault(short_scope + "::" + enum["name"] + "::" + name, number)
+    return authoritative, fallback
 
 DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)(\([ \t]*(\w+)[ \t]*\))?[ \t]+([^\n]+)$', re.MULTILINE)
 MACRO_CALL = re.compile(r'\b(\w+)\s*\(([^()]*)\)')
@@ -277,6 +326,15 @@ def parse_header_enums(include_dir=INCLUDE_DIR):
                             enum_values[f"{enum_name}::{key}"] = current_val
                     except Exception:
                         pass
+
+    # Managed libraries: the committed model's libclang-evaluated values win for
+    # their qualified spellings (the regex above cannot follow preprocessor
+    # alternatives such as OgrePixelFormat.h's PF_BYTE_RGB).
+    if pathlib.Path(include_dir).resolve() == INCLUDE_DIR.resolve():
+        authoritative, fallback = model_enum_values()
+        enum_values.update(authoritative)
+        for key, value in fallback.items():
+            enum_values.setdefault(key, value)
 
     return enum_values
 

@@ -48,8 +48,20 @@ jobs:
           echo "LUA_LANGUAGE_SERVER=${install_dir}/bin/lua-language-server" >> "${GITHUB_ENV}"
           "${install_dir}/bin/lua-language-server" --version
 
-      - name: Test LuaLS generators
+      - name: Install binding generator dependencies
+        run: python -m pip install -r tools/bindings/requirements.txt
+
+      - name: Test LuaLS and binding generators
         run: python -m unittest discover -s tests/luals -p "test_*.py"
+
+      - name: Verify committed binding models and generated sources
+        run: python tools/bindings/generate.py check --all
+
+      - name: Verify binding source structure
+        run: python tools/bindings/check_binding_structure.py
+
+      - name: Verify generated binding test layout
+        run: python tools/testing/generate_binding_tests.py --check
 
       - name: Verify registered enum values
         run: python tools/luals/extract_enum_values.py

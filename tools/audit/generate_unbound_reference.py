@@ -1,8 +1,48 @@
 #!/usr/bin/env python3
+"""Generate docs/UnboundReference.md: the SDK types and members the bindings skip.
+
+Legacy (hand-edited) binding files are read as before. Generated files carry a
+banner naming their SDK header and skip reasons from the emitter's closed
+vocabulary, so their entries are bucketed by reason ("cannot bind" for
+``not exported from <lib>`` and ``no RVA``) and grouped per library.
+"""
 import os
+import sys
 from pathlib import Path
 import re
 import glob
+
+# The emitter's skip-reason vocabulary (tools/bindings/bindgen/emitter.py) bucketed for the report.
+REASON_BUCKETS = (
+    ("cannot bind", ("not exported from ", "no RVA", "default argument needs unexported symbol ")),
+    ("deferred type", ("returns unbound ", "not in allow list")),
+    ("unsupported type", ("unsupported return type", "unsupported arg type", "unsupported type", "raw pointer argument or return",
+                          "Ogre iterator type", "out parameter (")),
+    ("excluded by design", ("re-enters render loop", "owned by the game's startup and shutdown",
+                            "requires a C++ listener implementation", "internal API (underscore prefix)",
+                            "operator", "deprecated", "template method", "variadic", "macro-generated member (",
+                            "event (manual on/off)", "constructor on an engine-owned type")),
+    ("manual binding", ("manual dispatch in ", "manual binding (published contract) in ", "ambiguous overload: ")),
+)
+
+
+def reason_bucket(reason):
+    for bucket, prefixes in REASON_BUCKETS:
+        if any(reason.startswith(prefix) for prefix in prefixes):
+            return bucket
+    # Anything else is a free-text deny reason from binding.toml (plan 6.4).
+    return "excluded by design"
+
+
+def library_tools(project_root):
+    """sdk_headers from tools/luals, for the registry and the managed-file parsers."""
+    sys.path.insert(0, os.path.join(project_root, "tools", "luals"))
+    try:
+        import sdk_headers
+        return sdk_headers
+    except ImportError:
+        return None
+
 
 def main():
     # Paths are relative to the script's grandparent directory (project root)
@@ -10,6 +50,7 @@ def main():
     project_root = os.path.dirname(os.path.dirname(script_dir))
     bindings_dir = os.path.join(project_root, "src", "Bindings")
     output_file = os.path.join(project_root, "docs", "UnboundReference.md")
+    sdk_headers = library_tools(project_root)
 
     # 1. Discover all registered enums
     bound_enums = set()
@@ -147,6 +188,9 @@ def main():
                     with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
                         file_content = f.read()
                         lines = file_content.splitlines()
+                        library = sdk_headers.library_name_for_path(file_path, project_root) if sdk_headers else "Kenshi"
+                        managed = bool(sdk_headers and sdk_headers.is_managed_source(file_content))
+                        banner = sdk_headers.parse_banner(file_content) if managed else None
 
                         # Collect all implemented methods and static methods
                         defined_methods = set()
@@ -156,9 +200,13 @@ def main():
                             defined_methods.add(m.group(1))
                             defined_methods.add(m.group(2))
 
-                        # Identify header file for this binding
+                        # Identify header file for this binding: generated files name it in their banner.
                         header_path = None
-                        for inc_match in re.finditer(r'#include\s+["<](kenshi[/\\][^">]+)[">]', file_content, re.IGNORECASE):
+                        if banner and banner.get("header"):
+                            candidate = os.path.join(kenshilib_dir, banner["header"].replace("/", os.sep))
+                            if os.path.isfile(candidate):
+                                header_path = candidate
+                        for inc_match in [] if header_path else re.finditer(r'#include\s+["<](kenshi[/\\][^">]+)[">]', file_content, re.IGNORECASE):
                             inc_rel = inc_match.group(1).replace('\\', '/').lower()
                             if inc_rel in header_file_map:
                                 header_path = header_file_map[inc_rel]
@@ -262,6 +310,9 @@ def main():
 
                                     skipped_methods.append({
                                         'File': rel_path,
+                                        'Library': library,
+                                        'Managed': managed,
+                                        'Bucket': reason_bucket(reason) if managed else "legacy",
                                         'Type': t,
                                         'Method': method,
                                         'Reason': reason,
@@ -327,15 +378,30 @@ def main():
     md.append("")
     md.append("## Skipped Methods Detail")
     md.append("")
-    md.append("Below are methods that were skipped during binding generation:")
+    md.append("Below are methods that were skipped during binding generation, one section per binding library. "
+              "Generated libraries use the generator's closed reason vocabulary; the bucket column groups it: "
+              "\"cannot bind\" (not exported, no RVA), \"deferred type\" (an SDK type not yet bound), "
+              "\"unsupported type\", \"excluded by design\" and \"manual binding\".")
     md.append("")
-    md.append("| File | Method Name | Type / Return Type | Reason / Issue |")
-    md.append("| :--- | :--- | :--- | :--- |")
 
-    # Sort skipped methods by File, then by Method
-    sorted_methods = sorted(skipped_methods, key=lambda x: (x['File'], x['Method']))
-    for m in sorted_methods:
-        md.append(f"| {m['File']} | {m['Method']} | `{m['Type']}` | {m['Reason']} |")
+    libraries = []
+    for m in skipped_methods:
+        if m['Library'] not in libraries:
+            libraries.append(m['Library'])
+    for library in sorted(libraries):
+        methods = sorted((m for m in skipped_methods if m['Library'] == library), key=lambda x: (x['File'], x['Method']))
+        md.append(f"### {library}")
+        md.append("")
+        buckets = {}
+        for m in methods:
+            buckets[m['Bucket']] = buckets.get(m['Bucket'], 0) + 1
+        md.append(f"{len(methods)} skipped method(s): " + ", ".join(f"{name} {count}" for name, count in sorted(buckets.items())) + ".")
+        md.append("")
+        md.append("| File | Method Name | Type / Return Type | Bucket | Reason / Issue |")
+        md.append("| :--- | :--- | :--- | :--- | :--- |")
+        for m in methods:
+            md.append(f"| {m['File']} | {m['Method']} | `{m['Type']}` | {m['Bucket']} | {m['Reason']} |")
+        md.append("")
 
     # Write output file
     try:
