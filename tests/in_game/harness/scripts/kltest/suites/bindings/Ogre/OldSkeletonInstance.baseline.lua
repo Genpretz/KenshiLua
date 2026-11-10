@@ -25,7 +25,7 @@ local class = {
             lua_type = "Ogre.Skeleton",
             metatable = "KenshiLua.Ogre.Skeleton",
             custom_indexer = false,
-            methods = { "addLinkedSkeletonAnimationSource", "createBone", "getAnimation", "getBlendMode", "getBone", "getManualBonesDirty", "getNumAnimations", "getNumBones", "getRootBone", "hasBone", "hasManualBones", "optimiseAllAnimations", "removeAllLinkedSkeletonAnimationSources", "reset", "setBindingPose", "setBlendMode" },
+            methods = { "addLinkedSkeletonAnimationSource", "createAnimation", "createBone", "getAnimation", "getBlendMode", "getBone", "getManualBonesDirty", "getNumAnimations", "getNumBones", "getRootBone", "hasAnimation", "hasBone", "hasManualBones", "optimiseAllAnimations", "removeAllLinkedSkeletonAnimationSources", "removeAnimation", "reset", "setBindingPose", "setBlendMode" },
             properties = {},
         },
         {

@@ -13,7 +13,7 @@ from . import PROJECT_ROOT, MODELS_DIR, BindgenError
 
 SCHEMA_VERSION = 1
 
-LINK_STATUSES = ("exported", "inline", "rva", "missing", "unknown")
+LINK_STATUSES = ("exported", "inline", "virtual", "rva", "missing", "unknown")
 
 
 class ModelError(BindgenError):

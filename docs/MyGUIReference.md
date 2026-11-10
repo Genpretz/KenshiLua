@@ -120,6 +120,7 @@ Widgets created later, in response to something the player does, do not need thi
   - [`LayoutManager`](#layoutmanager)
   - [`PointerManager`](#pointermanager)
   - [`RenderManager`](#rendermanager)
+  - [`ResourceManager`](#resourcemanager)
   - [`SkinManager`](#skinmanager)
 - [Enumerators](#enumerators)
   - [`EnumeratorLayerSnapshot`](#enumeratorlayersnapshot)
@@ -188,17 +189,9 @@ These helper functions are available directly on the global `MyGUI` table.
 | `hidePointer` | `` | `void` | `MyGUI.hidePointer()` |
 | `showPointer` | `` | `void` | `MyGUI.showPointer()` |
 | `isPointerVisible` | `` | `boolean` | `MyGUI.isPointerVisible()` |
-| `setPointer` | `pointerName: string` | `void` | `MyGUI.setPointer(pointerName)` |
-| `clearPointer` | `` | `void` | `MyGUI.clearPointer()` |
 | `getMousePosition` | `` | `integer, integer` | `MyGUI.getMousePosition()` |
 | `loadLayout` | `filename: string, prefix: string` | `table` | `MyGUI.loadLayout(filename, prefix)` |
 | `unloadLayout` | `layoutWidgets: table` | `void` | `MyGUI.unloadLayout(layoutWidgets)` |
-| `getViewSize` | `` | `integer, integer` | `MyGUI.getViewSize()` |
-| `getViewWidth` | `` | `integer` | `MyGUI.getViewWidth()` |
-| `getViewHeight` | `` | `integer` | `MyGUI.getViewHeight()` |
-| `isSkinExist` | `skinName: string` | `boolean` | `MyGUI.isSkinExist(skinName)` |
-| `getDefaultSkin` | `widgetType: string` | `string` | `MyGUI.getDefaultSkin(widgetType)` |
-| `setDefaultSkin` | `widgetType: string, skinName: string` | `void` | `MyGUI.setDefaultSkin(widgetType, skinName)` |
 | `upLayerItem` | `widget: Widget` | `void` | `MyGUI.upLayerItem(widget)` |
 | `bringToFront` | `widget: Widget` | `void` | `MyGUI.bringToFront(widget)` |
 
@@ -1361,20 +1354,21 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `PointerManager` | `MyGUI.PointerManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.PointerManager` | `MyGUI.PointerManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.PointerManager\|nil` | `MyGUI.PointerManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.PointerManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setPointer` | `name: string` | `void` | `mgr:setPointer(name)` |
-| `clearPointer` | `` | `void` | `mgr:clearPointer()` |
-| `getVisible` | `` | `boolean` | `mgr:getVisible()` |
-| `setVisible` | `visible: boolean` | `void` | `mgr:setVisible(visible)` |
+| `setVisible` | `_visible: boolean` | `void` | `mgr:setVisible(_visible)` |
 | `isVisible` | `` | `boolean` | `mgr:isVisible()` |
+| `setPointer` | `_name: string` | `void` | `mgr:setPointer(_name)` |
+| `resetToDefaultPointer` | `` | `void` | `mgr:resetToDefaultPointer()` |
 | `getDefaultPointer` | `` | `string` | `mgr:getDefaultPointer()` |
-| `setDefaultPointer` | `name: string` | `void` | `mgr:setDefaultPointer(name)` |
+| `setDefaultPointer` | `_value: string` | `void` | `mgr:setDefaultPointer(_value)` |
 | `getLayerName` | `` | `string` | `mgr:getLayerName()` |
-| `setLayerName` | `name: string` | `void` | `mgr:setLayerName(name)` |
+| `setLayerName` | `_value: string` | `void` | `mgr:setLayerName(_value)` |
 
 ### RenderManager
 **Metatable:** `KenshiLua.MyGUI.RenderManager`  
@@ -1383,14 +1377,34 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `RenderManager` | `MyGUI.RenderManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.RenderManager` | `MyGUI.RenderManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.RenderManager\|nil` | `MyGUI.RenderManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.RenderManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getViewSize` | `` | `integer, integer` | `mgr:getViewSize()` |
-| `getViewWidth` | `` | `integer` | `mgr:getViewWidth()` |
-| `getViewHeight` | `` | `integer` | `mgr:getViewHeight()` |
+| `getViewSize` | `` | `MyGUI.IntSize` | `mgr:getViewSize()` |
+
+### ResourceManager
+**Metatable:** `KenshiLua.MyGUI.ResourceManager`  
+**Header:** `src/Bindings/MyGUI/MyGUIResourceManagerBinding.h`
+
+#### Static Methods
+| Method | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getInstance` | `` | `MyGUI.ResourceManager` | `MyGUI.ResourceManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.ResourceManager\|nil` | `MyGUI.ResourceManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.ResourceManager.getClassTypeName()` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `load` | `_file: string` | `boolean` | `mgr:load(_file)` |
+| `isExist` | `_name: string` | `boolean` | `mgr:isExist(_name)` |
+| `removeByName` | `_name: string` | `boolean` | `mgr:removeByName(_name)` |
+| `getCount` | `` | `integer` | `mgr:getCount()` |
+| `getCategoryName` | `` | `string` | `mgr:getCategoryName()` |
 
 ### SkinManager
 **Metatable:** `KenshiLua.MyGUI.SkinManager`  
@@ -1399,14 +1413,16 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `SkinManager` | `MyGUI.SkinManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.SkinManager` | `MyGUI.SkinManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.SkinManager\|nil` | `MyGUI.SkinManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.SkinManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `isExist` | `skinName: string` | `boolean` | `mgr:isExist(skinName)` |
+| `isExist` | `_name: string` | `boolean` | `mgr:isExist(_name)` |
 | `getDefaultSkin` | `` | `string` | `mgr:getDefaultSkin()` |
-| `setDefaultSkin` | `skinName: string` | `void` | `mgr:setDefaultSkin(skinName)` |
+| `setDefaultSkin` | `_value: string` | `void` | `mgr:setDefaultSkin(_value)` |
 
 ## Enumerators
 

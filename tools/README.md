@@ -36,8 +36,13 @@ python tools/bindings/check_binding_structure.py [--library ...]
 sees the STL the build uses; `KENSHILUA_LIBCLANG` points at a `libclang.dll` other than
 the wheel's. Member decisions follow `binding.toml`: allowlists, `deny = { name = "reason" }`
 entries, the out-argument rules (`out_params`, `out_scalars`, and `single_value_pointers` for
-pointers confirmed to hold one value), the unknown-pointer rule, table math types, owned value types,
-`SharedPtr` types and polymorphic push hooks. A `<Class>Binding.manual.cpp` companion next
+pointers confirmed to hold one value), the unknown-pointer rule, table math types, owned value types
+(a template instance such as `"MyGUI::types::TPoint<int>" = { lua = "IntPoint" }` binds that instance),
+`SharedPtr` types and polymorphic push hooks. A `[[classes]]` entry with `legacy = true` stays
+hand-written while its library migrates, and `binding = "<Name>Binding"` renames the C++ class and
+files when another library already has `<LuaName>Binding`; `emit` refuses such a clash. A pure
+virtual member is bound without an export, because the call goes through the object's vtable.
+A `<Class>Binding.manual.cpp` companion next
 to a generated file is picked up by `emit --all`, which makes `Register.cpp` call its
 `registerManual_<Class>`.
 

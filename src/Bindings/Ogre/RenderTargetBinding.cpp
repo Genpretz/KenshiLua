@@ -469,6 +469,24 @@ int RenderTargetBinding::writeContentsToTimestampedFile(lua_State* L)
     return luaL_error(L, "Ogre::RenderTarget::writeContentsToTimestampedFile: %s", error.c_str());
 }
 
+// Ogre::RenderTarget::requiresTextureFlipping() const -> bool  [OgreRenderTarget.h:249, virtual]
+int RenderTargetBinding::requiresTextureFlipping(lua_State* L)
+{
+    Ogre::RenderTarget* self = RenderTargetBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        bool result = self->requiresTextureFlipping();
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::RenderTarget::requiresTextureFlipping: %s", error.c_str());
+}
+
 // Ogre::RenderTarget::getTriangleCount() const -> size_t  [OgreRenderTarget.h:252, exported]
 int RenderTargetBinding::getTriangleCount(lua_State* L)
 {
@@ -660,8 +678,7 @@ Skipped methods needing manual binding:
   line 205: void addListener(...) - requires a C++ listener implementation
   line 207: void removeListener(...) - requires a C++ listener implementation
   line 209: void removeAllListeners(...) - requires a C++ listener implementation
-  line 235: void copyContentsToMemory(...) - not exported from OgreMain_x64
-  line 249: bool requiresTextureFlipping(...) - not exported from OgreMain_x64
+  line 235: void copyContentsToMemory(...) - returns unbound Ogre type Ogre::PixelBox (tier 3)
   line 307: Ogre::RenderTarget::Impl * _getImpl(...) - internal API (underscore prefix)
   line 332: void _beginUpdate(...) - internal API (underscore prefix)
   line 334: void _updateViewportCullPhase01(...) - internal API (underscore prefix)
@@ -708,6 +725,7 @@ void RenderTargetBinding::registerBinding(lua_State* L)
         { "suggestPixelFormat", RenderTargetBinding::suggestPixelFormat },
         { "writeContentsToFile", RenderTargetBinding::writeContentsToFile },
         { "writeContentsToTimestampedFile", RenderTargetBinding::writeContentsToTimestampedFile },
+        { "requiresTextureFlipping", RenderTargetBinding::requiresTextureFlipping },
         { "getTriangleCount", RenderTargetBinding::getTriangleCount },
         { "getBatchCount", RenderTargetBinding::getBatchCount },
         { "isPrimary", RenderTargetBinding::isPrimary },

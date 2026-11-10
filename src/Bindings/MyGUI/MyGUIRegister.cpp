@@ -12,6 +12,10 @@
 #include "Bindings/MyGUI/IntPointBinding.h"
 #include "Bindings/MyGUI/IntRectBinding.h"
 #include "Bindings/MyGUI/IntSizeBinding.h"
+#include "Bindings/MyGUI/PointerManagerBinding.h"
+#include "Bindings/MyGUI/RenderManagerBinding.h"
+#include "Bindings/MyGUI/MyGUIResourceManagerBinding.h"
+#include "Bindings/MyGUI/SkinManagerBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -35,6 +39,10 @@ void MyGUIBindings::registerAll(lua_State* L)
     IntPointBinding::registerBinding(L);
     IntRectBinding::registerBinding(L);
     IntSizeBinding::registerBinding(L);
+    PointerManagerBinding::registerBinding(L);
+    RenderManagerBinding::registerBinding(L);
+    MyGUIResourceManagerBinding::registerBinding(L);
+    SkinManagerBinding::registerBinding(L);
     registerInheritance(L);
     registerManual_MyGUI(L);
 }

@@ -35,6 +35,7 @@ local class = {
         { name = "isStereoEnabled", static = false },
         { name = "removeAllViewports", static = false },
         { name = "removeViewport", static = false },
+        { name = "requiresTextureFlipping", static = false },
         { name = "resetStatistics", static = false },
         { name = "setActive", static = false },
         { name = "setDepthBufferPool", static = false },

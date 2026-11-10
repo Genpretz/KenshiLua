@@ -8,8 +8,8 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 41 | 26 | 0 | 15 | 613 | 62 | 551 | 218 | 28 |
-| Ogre | 68 | 57 | 11 | 0 | 1441 | 79 | 1362 | 264 | 52 |
+| MyGUI | 42 | 27 | 0 | 15 | 624 | 72 | 552 | 221 | 39 |
+| Ogre | 68 | 57 | 11 | 0 | 1453 | 79 | 1374 | 264 | 52 |
 
 ## MyGUI
 
@@ -46,13 +46,14 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.MenuControl | menu | none | 4 | 0 | 26 | no provider |
 | MyGUI.MenuItem | menu | none | 7 | 0 | 18 | no provider |
 | MyGUI.MultiListBox | menu | none | 9 | 0 | 28 | no provider |
-| MyGUI.PointerManager | menu | lua | 3 | 0 | 10 | none |
+| MyGUI.PointerManager | menu | lua | 3 | 4 | 7 | none |
 | MyGUI.PopupMenu | menu | none | 4 | 0 | 0 | no provider |
 | MyGUI.ProgressBar | menu | none | 8 | 0 | 12 | no provider |
-| MyGUI.RenderManager | menu | lua | 3 | 0 | 4 | none |
+| MyGUI.RenderManager | menu | lua | 3 | 2 | 3 | none |
+| MyGUI.ResourceManager | menu | lua | 3 | 2 | 6 | none |
 | MyGUI.ScrollBar | menu | none | 8 | 0 | 25 | no provider |
 | MyGUI.ScrollView | menu | none | 4 | 0 | 11 | no provider |
-| MyGUI.SkinManager | menu | lua | 3 | 0 | 4 | none |
+| MyGUI.SkinManager | menu | lua | 3 | 3 | 3 | none |
 | MyGUI.TabControl | menu | none | 8 | 0 | 24 | no provider |
 | MyGUI.TabItem | menu | none | 4 | 0 | 1 | no provider |
 | MyGUI.TextBox | menu | lua | 6 | 0 | 11 | none |
@@ -92,10 +93,10 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.Math | menu | unreachable | 3 | 5 | 44 | unreachable: static-only class; its members live on the Ogre.Math class table and the hand-written cases call them |
 | Ogre.Matrix3 | menu | construct | 3 | 2 | 31 | none |
 | Ogre.Matrix4 | menu | construct | 3 | 0 | 26 | none |
-| Ogre.Mesh | game | lua | 4 | 0 | 49 | provider phase game |
+| Ogre.Mesh | game | lua | 4 | 0 | 52 | provider phase game |
 | Ogre.MeshManager | menu | lua | 4 | 0 | 14 | none |
 | Ogre.MeshPtr | game | lua | 3 | 0 | 6 | provider phase game |
-| Ogre.MovableObject | menu | lua | 5 | 0 | 45 | none |
+| Ogre.MovableObject | menu | lua | 5 | 0 | 46 | none |
 | Ogre.Node | menu | lua | 6 | 0 | 36 | none |
 | Ogre.ObjectMemoryManager | menu | unreachable | 3 | 0 | 0 | unreachable: internal to SceneManager; no bound accessor returns it yet |
 | Ogre.OldBone | game | lua | 4 | 0 | 7 | provider phase game |
@@ -109,23 +110,23 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.Ray | menu | construct | 3 | 1 | 6 | none |
 | Ogre.RenderQueue | menu | unreachable | 3 | 0 | 0 | unreachable: SceneManager::getRenderQueue is reached only during rendering |
 | Ogre.RenderSystem | menu | steps | 3 | 0 | 0 | none |
-| Ogre.RenderTarget | menu | steps | 4 | 0 | 33 | none |
+| Ogre.RenderTarget | menu | steps | 4 | 0 | 34 | none |
 | Ogre.RenderTarget_FrameStats | menu | lua | 6 | 0 | 0 | none |
-| Ogre.RenderWindow | menu | steps | 4 | 0 | 18 | none |
+| Ogre.RenderWindow | menu | steps | 4 | 0 | 19 | none |
 | Ogre.Resource | game | lua | 4 | 0 | 28 | provider phase game |
 | Ogre.ResourceGroupManager | menu | lua | 3 | 0 | 24 | none |
 | Ogre.ResourceManager | menu | lua | 3 | 0 | 13 | none |
 | Ogre.ResourcePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Root | menu | steps | 3 | 0 | 40 | none |
-| Ogre.SceneManager | menu | lua | 4 | 3 | 114 | none |
+| Ogre.SceneManager | menu | lua | 4 | 3 | 115 | none |
 | Ogre.SceneNode | menu | lua | 4 | 4 | 17 | none |
-| Ogre.Skeleton | game | steps | 4 | 0 | 16 | provider phase game |
+| Ogre.Skeleton | game | steps | 4 | 0 | 19 | provider phase game |
 | Ogre.SkeletonPtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Sphere | menu | construct | 3 | 0 | 6 | none |
 | Ogre.SubEntity | game | lua | 3 | 0 | 28 | provider phase game |
 | Ogre.SubMesh | game | lua | 6 | 0 | 17 | provider phase game, declared type any |
 | Ogre.Texture | menu | unreachable | 4 | 0 | 41 | unreachable: needs TextureManager (tier 2) |
-| Ogre.TextureManager | menu | lua | 4 | 0 | 15 | none |
+| Ogre.TextureManager | menu | lua | 4 | 0 | 17 | none |
 | Ogre.TexturePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.TextureUnitState | menu | unreachable | 3 | 0 | 0 | unreachable: needs Material technique and pass access (tier 3) |
 | Ogre.Timer | menu | lua | 3 | 1 | 4 | none |

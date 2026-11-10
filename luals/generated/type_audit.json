@@ -18911,30 +18911,6 @@
       "member": "selectedIndex"
     },
     {
-      "category": "no_header_declaration",
-      "class": "MyGUI.PointerManager",
-      "cpp": "MyGUI::PointerManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.PointerManager|nil",
-      "member": "getInstance"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.PointerManager",
-      "cpp": "MyGUI::PointerManager::clearPointer",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.PointerManager)",
-      "member": "clearPointer"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.PointerManager",
-      "cpp": "MyGUI::PointerManager::getVisible",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.PointerManager): boolean",
-      "member": "getVisible"
-    },
-    {
       "category": "unmapped_header_type",
       "class": "MyGUI.ProgressBar",
       "expected": "fun(?FlowDirection)",
@@ -18995,47 +18971,6 @@
       "kind": "property",
       "lua": "integer",
       "member": "range"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.RenderManager",
-      "cpp": "MyGUI::RenderManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.RenderManager|nil",
-      "member": "getInstance"
-    },
-    {
-      "category": "binding_shape_differs",
-      "class": "MyGUI.RenderManager",
-      "expected": "fun(): MyGUI.IntSize",
-      "header": "const IntSize& getViewSize() const = 0",
-      "issues": [
-        {
-          "actual": "integer, integer",
-          "category": "binding_shape_differs",
-          "expected": "MyGUI.IntSize",
-          "position": "return"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.RenderManager): integer, integer",
-      "member": "getViewSize"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.RenderManager",
-      "cpp": "MyGUI::RenderManager::getViewWidth",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.RenderManager): integer",
-      "member": "getViewWidth"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.RenderManager",
-      "cpp": "MyGUI::RenderManager::getViewHeight",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.RenderManager): integer",
-      "member": "getViewHeight"
     },
     {
       "category": "no_header_declaration",
@@ -19166,14 +19101,6 @@
       "kind": "method",
       "lua": "fun(self: MyGUI.ScrollView): integer, integer, integer, integer",
       "member": "getViewCoord"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.SkinManager",
-      "cpp": "MyGUI::SkinManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.SkinManager|nil",
-      "member": "getInstance"
     },
     {
       "category": "binding_shape_differs",
@@ -29084,16 +29011,16 @@
   "summary": {
     "binding_converts": 748,
     "binding_pushes_raw_pointer": 59,
-    "binding_shape_differs": 201,
+    "binding_shape_differs": 200,
     "blocking_issues": 0,
     "constants": 62,
     "constants_matching_class_index": 62,
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 480,
-    "methods": 9094,
-    "methods_matching_header": 5027,
-    "methods_matching_provenance": 1523,
-    "no_header_declaration": 161,
+    "methods": 9117,
+    "methods_matching_header": 5017,
+    "methods_matching_provenance": 1564,
+    "no_header_declaration": 154,
     "properties": 3744,
     "properties_matching_header": 3112,
     "properties_matching_provenance": 63,

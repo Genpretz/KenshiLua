@@ -364,9 +364,8 @@ class Environment:
     def binding_of(self, qualified):
         """(binding class, header relative to src/, metatable expression) for a bound class."""
         if qualified in self.library_classes:
-            lua = self.config.class_lua_name(qualified)
-            binding = lua + "Binding"
-            return binding, "%s/%sBinding.h" % (self.config.source_dir_relative[len("src/"):], lua), binding + "::getMetatableName()"
+            binding = self.config.binding_name(qualified)
+            return binding, "%s/%s.h" % (self.config.source_dir_relative[len("src/"):], binding), binding + "::getMetatableName()"
         known = self.known.get(qualified)
         if known:
             return known.binding, known.header, known.binding + "::getMetatableName()"

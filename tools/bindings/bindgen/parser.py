@@ -878,6 +878,10 @@ class Parser:
         status, evidence = self.link.status(mangled, is_inline=is_inline, rva=comment["rva"])
         if (is_template or is_template_class) and not is_inline:
             status, evidence = "unknown", {"source": "template"}
+        if not free and cursor.is_pure_virtual_method() and status in ("missing", "unknown"):
+            # A pure virtual has no body to export; a call through the object pointer goes
+            # through the vtable of the object's own class (MyGUI::RenderManager::getViewSize).
+            status, evidence = "virtual", {"source": "pure virtual, called through the vtable"}
         try:
             variadic = cursor.type.is_function_variadic()
         except Exception:

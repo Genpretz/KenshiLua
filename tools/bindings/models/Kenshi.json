@@ -25022,9 +25022,9 @@
           "line": 49,
           "link": {
             "evidence": {
-              "lib_checked": true
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?isPhysical@RootObject@@UEBA_NXZ",
           "name": "isPhysical",
@@ -25049,9 +25049,9 @@
           "line": 50,
           "link": {
             "evidence": {
-              "lib_checked": true
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setVisible@RootObject@@UEAAX_N@Z",
           "name": "setVisible",
@@ -27547,9 +27547,9 @@
           "line": 117,
           "link": {
             "evidence": {
-              "lib_checked": true
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createPhysical@RootObject@@UEAA_NXZ",
           "name": "createPhysical",
@@ -27574,9 +27574,9 @@
           "line": 118,
           "link": {
             "evidence": {
-              "lib_checked": true
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?destroyPhysical@RootObject@@UEAAXXZ",
           "name": "destroyPhysical",
@@ -29207,9 +29207,9 @@
           "line": 66,
           "link": {
             "evidence": {
-              "lib_checked": true
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?serialise@RootObjectBase@@UEAA?AVGameSaveState@@PEAVGameDataContainer@@PEAVGameData@@PEAVPosRotPair@@@Z",
           "name": "serialise",
@@ -29264,9 +29264,9 @@
           "line": 67,
           "link": {
             "evidence": {
-              "lib_checked": true
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?loadFromSerialise@RootObjectBase@@UEAAXPEAVGameSaveState@@@Z",
           "name": "loadFromSerialise",

@@ -1,82 +1,146 @@
+// GENERATED FILE - do not edit. Regenerate with: python tools/bindings/generate.py emit --library MyGUI --class RenderManager
+// Source: MyGUI_RenderManager.h class MyGUI::RenderManager
+// Model: tools/bindings/models/MyGUI.json
 #include "pch.h"
+#include <MyGUI_RenderManager.h>
 #include "Bindings/MyGUI/RenderManagerBinding.h"
+#include "Bindings/MyGUI/IntSizeBinding.h"
+#include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
 {
 
-int RenderManagerBinding::getInstance(lua_State* L)
+MyGUI::RenderManager* RenderManagerBinding::getInstance(lua_State* L, int idx)
 {
-    if (MyGUI::RenderManager::getInstancePtr())
-    {
-        return pushObject<MyGUI::RenderManager>(L, MyGUI::RenderManager::getInstancePtr(), getMetatableName());
-    }
-    lua_pushnil(L);
-    return 1;
+    return checkObject<MyGUI::RenderManager>(L, idx, RenderManagerBinding::getMetatableName());
 }
 
+// Methods
+
+// MyGUI::RenderManager::getViewSize() const -> const MyGUI::IntSize &  [MyGUI_RenderManager.h:41, virtual]
 int RenderManagerBinding::getViewSize(lua_State* L)
 {
-    if (MyGUI::RenderManager::getInstancePtr())
+    MyGUI::RenderManager* self = RenderManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        MyGUI::IntSize sz = MyGUI::RenderManager::getInstance().getViewSize();
-        lua_pushinteger(L, sz.width);
-        lua_pushinteger(L, sz.height);
-        return 2;
-    }
-    lua_pushinteger(L, 0);
-    lua_pushinteger(L, 0);
-    return 2;
-}
-
-int RenderManagerBinding::getViewWidth(lua_State* L)
-{
-    if (MyGUI::RenderManager::getInstancePtr())
-    {
-        lua_pushinteger(L, MyGUI::RenderManager::getInstance().getViewSize().width);
+        const MyGUI::types::TSize<int>& result = self->getViewSize();
+        pushValue<MyGUI::types::TSize<int> >(L, result, IntSizeBinding::getMetatableName());
         return 1;
     }
-    lua_pushinteger(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::RenderManager::getViewSize: %s", error.c_str());
 }
 
-int RenderManagerBinding::getViewHeight(lua_State* L)
+// Statics and constructors
+
+// MyGUI::Singleton::getInstance() -> MyGUI::RenderManager &  [MyGUI_Singleton.h:39, inline]
+int RenderManagerBinding::static_getInstance(lua_State* L)
 {
-    if (MyGUI::RenderManager::getInstancePtr())
+    std::string error;
+    try
     {
-        lua_pushinteger(L, MyGUI::RenderManager::getInstance().getViewSize().height);
+        MyGUI::RenderManager& result = MyGUI::RenderManager::getInstance();
+        pushObject<MyGUI::RenderManager>(L, &result, RenderManagerBinding::getMetatableName());
         return 1;
     }
-    lua_pushinteger(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstance: %s", error.c_str());
 }
 
-static int RenderManager_tostring(lua_State* L)
+// MyGUI::Singleton::getInstancePtr() -> MyGUI::RenderManager *  [MyGUI_Singleton.h:45, inline]
+int RenderManagerBinding::getInstancePtr(lua_State* L)
 {
-    void** ud = (void**)lua_touserdata(L, 1);
-    return genericTostringPtr(L, "MyGUI.RenderManager", ud ? *ud : nullptr);
+    std::string error;
+    try
+    {
+        MyGUI::RenderManager* result = MyGUI::RenderManager::getInstancePtr();
+        pushObject<MyGUI::RenderManager>(L, result, RenderManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstancePtr: %s", error.c_str());
+}
+
+// MyGUI::Singleton::getClassTypeName() -> const char *  [MyGUI_Singleton.h:50, inline]
+int RenderManagerBinding::getClassTypeName(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        const char* result = MyGUI::RenderManager::getClassTypeName();
+        lua_pushstring(L, result ? result : "");
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getClassTypeName: %s", error.c_str());
+}
+
+/*
+Skipped methods needing manual binding:
+  line 29: MyGUI::IVertexBuffer * createVertexBuffer(...) - returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3)
+  line 31: void destroyVertexBuffer(...) - returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3)
+  line 34: MyGUI::ITexture * createTexture(...) - returns unbound MyGUI type MyGUI::ITexture (tier 3)
+  line 36: void destroyTexture(...) - returns unbound MyGUI type MyGUI::ITexture (tier 3)
+  line 38: MyGUI::ITexture * getTexture(...) - returns unbound MyGUI type MyGUI::ITexture (tier 3)
+  line 44: MyGUI::VertexColourType getVertexFormat(...) - returns unbound MyGUI type MyGUI::VertexColourType (tier 3)
+  line 47: bool isFormatSupported(...) - returns unbound MyGUI type MyGUI::PixelFormat (tier 3)
+*/
+
+// Registration
+
+int RenderManagerBinding::tostring(lua_State* L)
+{
+    return genericTostringPtr(L, "MyGUI.RenderManager", (void*)getInstance(L, 1));
 }
 
 void RenderManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
-        { "__tostring", RenderManager_tostring },
-        { "__gc", noopGc },
+        { "__gc",       noopGc },
+        { "__tostring", RenderManagerBinding::tostring },
         { 0, 0 }
     };
-    static const luaL_Reg methods[] = {
-        { "getInstance",   getInstance },
-        { "getViewSize",   getViewSize },
-        { "getViewWidth",  getViewWidth },
-        { "getViewHeight", getViewHeight },
-        { 0, 0 }
-    };
-    registerClass(L, getMetatableName(), meta, methods, genericPropertyIndex, genericPropertyNewIndex);
 
-    // Register global class table for static methods
+    static const luaL_Reg methods[] = {
+        { "getViewSize", RenderManagerBinding::getViewSize },
+        { 0, 0 }
+    };
+
+    registerClass(
+        L,
+        RenderManagerBinding::getMetatableName(),
+        meta,
+        methods,
+        genericPropertyIndex,
+        genericPropertyNewIndex
+    );
+
+    luaL_getmetatable(L, RenderManagerBinding::getMetatableName());
     lua_newtable(L);
-    registerStaticMethod(L, "getInstance", getInstance);
-    setNestedClassTable(L, "MyGUI", "RenderManager");
+    lua_setfield(L, -2, "__getters");
+
+    lua_newtable(L);
+    lua_setfield(L, -2, "__setters");
+    lua_pop(L, 1);
+
+    pushGlobalTablePath(L, "MyGUI.RenderManager");
+    registerStaticMethod(L, "getInstance", RenderManagerBinding::static_getInstance);
+    registerStaticMethod(L, "getInstancePtr", RenderManagerBinding::getInstancePtr);
+    registerStaticMethod(L, "getClassTypeName", RenderManagerBinding::getClassTypeName);
     lua_pop(L, 1);
 }
 

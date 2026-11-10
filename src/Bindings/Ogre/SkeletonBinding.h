@@ -35,5 +35,8 @@ public:
     static int removeAllLinkedSkeletonAnimationSources(lua_State* L);
     static int getManualBonesDirty(lua_State* L);
     static int hasManualBones(lua_State* L);
+    static int createAnimation(lua_State* L);
+    static int hasAnimation(lua_State* L);
+    static int removeAnimation(lua_State* L);
 };
 } // namespace KenshiLua

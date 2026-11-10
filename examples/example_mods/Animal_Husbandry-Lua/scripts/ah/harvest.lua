@@ -64,7 +64,9 @@ local function rounded(value)
 end
 
 local function currentViewSize()
-    local width, height = MyGUI.getViewSize()
+    local manager = MyGUI.RenderManager.getInstancePtr()
+    local size = manager and manager:getViewSize()
+    local width, height = size and size.width, size and size.height
     if type(width) ~= "number" or width <= 0 then
         width = REFERENCE_WIDTH
     end

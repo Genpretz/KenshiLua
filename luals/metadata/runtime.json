@@ -372,56 +372,6 @@
     {
       "fields": [
         {
-          "name": "setPointer",
-          "type": "fun(self: MyGUI.PointerManager, name: string)"
-        },
-        {
-          "name": "clearPointer",
-          "type": "fun(self: MyGUI.PointerManager)"
-        },
-        {
-          "name": "getVisible",
-          "type": "fun(self: MyGUI.PointerManager): boolean"
-        },
-        {
-          "name": "setVisible",
-          "type": "fun(self: MyGUI.PointerManager, visible: boolean)"
-        },
-        {
-          "name": "isVisible",
-          "type": "fun(self: MyGUI.PointerManager): boolean"
-        },
-        {
-          "name": "getDefaultPointer",
-          "type": "fun(self: MyGUI.PointerManager): string"
-        },
-        {
-          "name": "setDefaultPointer",
-          "type": "fun(self: MyGUI.PointerManager, name: string)"
-        },
-        {
-          "name": "getLayerName",
-          "type": "fun(self: MyGUI.PointerManager): string"
-        },
-        {
-          "name": "setLayerName",
-          "type": "fun(self: MyGUI.PointerManager, name: string)"
-        }
-      ],
-      "name": "MyGUI.PointerManager"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.PointerManager|nil"
-        }
-      ],
-      "name": "MyGUI.PointerManagerStatic"
-    },
-    {
-      "fields": [
-        {
           "name": "loadLayout",
           "type": "fun(self: MyGUI.LayoutManager, filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]"
         },
@@ -440,58 +390,6 @@
         }
       ],
       "name": "MyGUI.LayoutManagerStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "getViewSize",
-          "type": "fun(self: MyGUI.RenderManager): integer, integer"
-        },
-        {
-          "name": "getViewWidth",
-          "type": "fun(self: MyGUI.RenderManager): integer"
-        },
-        {
-          "name": "getViewHeight",
-          "type": "fun(self: MyGUI.RenderManager): integer"
-        }
-      ],
-      "name": "MyGUI.RenderManager"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.RenderManager|nil"
-        }
-      ],
-      "name": "MyGUI.RenderManagerStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "isExist",
-          "type": "fun(self: MyGUI.SkinManager, name: string): boolean"
-        },
-        {
-          "name": "getDefaultSkin",
-          "type": "fun(self: MyGUI.SkinManager): string"
-        },
-        {
-          "name": "setDefaultSkin",
-          "type": "fun(self: MyGUI.SkinManager, skin: string)"
-        }
-      ],
-      "name": "MyGUI.SkinManager"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.SkinManager|nil"
-        }
-      ],
-      "name": "MyGUI.SkinManagerStatic"
     },
     {
       "fields": [
@@ -2463,14 +2361,6 @@
           "type": "fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil"
         },
         {
-          "name": "setPointer",
-          "type": "fun(name: string)"
-        },
-        {
-          "name": "clearPointer",
-          "type": "fun()"
-        },
-        {
           "name": "getMousePosition",
           "type": "fun(): integer, integer"
         },
@@ -2481,30 +2371,6 @@
         {
           "name": "unloadLayout",
           "type": "fun(widgets: MyGUI.Widget[])"
-        },
-        {
-          "name": "getViewSize",
-          "type": "fun(): integer, integer"
-        },
-        {
-          "name": "getViewWidth",
-          "type": "fun(): integer"
-        },
-        {
-          "name": "getViewHeight",
-          "type": "fun(): integer"
-        },
-        {
-          "name": "isSkinExist",
-          "type": "fun(name: string): boolean"
-        },
-        {
-          "name": "getDefaultSkin",
-          "type": "fun(): string"
-        },
-        {
-          "name": "setDefaultSkin",
-          "type": "fun(skin: string)"
         },
         {
           "name": "upLayerItem",
@@ -2560,7 +2426,7 @@
         },
         {
           "name": "PointerManager",
-          "type": "MyGUI.PointerManagerStatic"
+          "type": "MyGUI.PointerManagerStatics"
         },
         {
           "name": "ClipboardManager",
@@ -2572,11 +2438,15 @@
         },
         {
           "name": "RenderManager",
-          "type": "MyGUI.RenderManagerStatic"
+          "type": "MyGUI.RenderManagerStatics"
+        },
+        {
+          "name": "ResourceManager",
+          "type": "MyGUI.ResourceManagerStatics"
         },
         {
           "name": "SkinManager",
-          "type": "MyGUI.SkinManagerStatic"
+          "type": "MyGUI.SkinManagerStatics"
         },
         {
           "name": "LayerManager",

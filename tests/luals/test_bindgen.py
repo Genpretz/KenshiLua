@@ -165,6 +165,29 @@ class RegistryAndConfigTests(unittest.TestCase):
         self.assertEqual(("value", "MyGUI::types::TPoint<int>"), (ref.category, ref.detail))
         self.assertEqual("MyGUI::types::TPoint<int>", ref.value_type())
 
+    def test_binding_names_are_unique_across_libraries(self):
+        # MyGUI::ResourceManager beside Ogre's ResourceManagerBinding: the C++ classes share the
+        # KenshiLua namespace and the object files one directory, so the MyGUI one is renamed.
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        plan = emitter.plan_library(env, ["ResourceManager"])[0]
+        self.assertEqual("MyGUIResourceManagerBinding", plan.binding)
+        self.assertEqual("KenshiLua.MyGUI.ResourceManager", plan.metatable)
+        config.class_rules["MyGUI::ResourceManager"].binding = ""
+        plans = emitter.plan_library(env, ["ResourceManager"])
+        with self.assertRaisesRegex(BindgenError, "collides with Bindings/Ogre/ResourceManagerBinding.h"):
+            emitter.render_files(env, plans)
+
+    def test_pure_virtual_members_are_called_through_the_vtable(self):
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        record = next(m for m in model["classes"]["MyGUI::RenderManager"]["methods"] if m["name"] == "getViewSize")
+        self.assertEqual("virtual", record["link"]["status"])
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        plan = emitter.plan_library(env, ["RenderManager"])[0]
+        self.assertIn("getViewSize", {member.name for member in plan.bound_members()})
+
     def test_template_arguments_split_at_the_top_level(self):
         self.assertEqual(["ClipboardManager"], emitter.template_arguments("Singleton<ClipboardManager>"))
         self.assertEqual(["std::pair<int, int>", "bool"], emitter.template_arguments("X<std::pair<int, int>, bool>"))
@@ -204,6 +227,10 @@ class RegistryAndConfigTests(unittest.TestCase):
         path, root = self.write_config('[library]\nname = "X"\n[rules]\nout_params = "maybe"\n')
         with self.assertRaisesRegex(BindgenError, "out_params"):
             config_module.load_config(path, root)
+
+    def test_class_binding_override_must_end_in_binding(self):
+        with self.assertRaisesRegex(BindgenError, "ending in Binding"):
+            config_module.ClassRule({"name": "X::Y", "binding": "XY"}, "t")
 
     def test_template_instance_value_needs_a_lua_name(self):
         path, root = self.write_config('[library]\nname = "X"\n[types.values]\n"X::T<int>" = {}\n')

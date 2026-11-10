@@ -914,10 +914,29 @@ int MeshBinding::getNumAnimations(lua_State* L)
     return luaL_error(L, "Ogre::Mesh::getNumAnimations: %s", error.c_str());
 }
 
-// Ogre::Mesh::getAnimation(unsigned short index) const -> Ogre::Animation *  [OgreMesh.h:889, exported]
-int MeshBinding::getAnimation(lua_State* L)
+// Ogre::AnimationContainer::getAnimation(const Ogre::String & name) const -> Ogre::Animation *  [OgreAnimation.h:68, virtual]
+static int Mesh_getAnimation_0(lua_State* L, Ogre::Mesh* self, int argc)
 {
-    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    (void)argc;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        Ogre::Animation* result = self->getAnimation(name);
+        pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::getAnimation: %s", error.c_str());
+}
+
+// Ogre::Mesh::getAnimation(unsigned short index) const -> Ogre::Animation *  [OgreMesh.h:889, exported]
+static int Mesh_getAnimation_1(lua_State* L, Ogre::Mesh* self, int argc)
+{
+    (void)argc;
     std::string error;
     try
     {
@@ -931,6 +950,16 @@ int MeshBinding::getAnimation(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Mesh::getAnimation: %s", error.c_str());
+}
+
+// Overloads: getAnimation(string name) and getAnimation(integer index).
+int MeshBinding::getAnimation(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 1 && lua_type(L, 2) == LUA_TSTRING) return Mesh_getAnimation_0(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return Mesh_getAnimation_1(L, self, argc);
+    return luaL_error(L, "Ogre::AnimationContainer::getAnimation: no matching overload; expected getAnimation(string name) or getAnimation(integer index)");
 }
 
 // Ogre::Mesh::removeAllAnimations() -> void  [OgreMesh.h:892, exported]
@@ -1123,14 +1152,65 @@ int MeshBinding::removeAllPoses(lua_State* L)
     return luaL_error(L, "Ogre::Mesh::removeAllPoses: %s", error.c_str());
 }
 
+// Ogre::AnimationContainer::createAnimation(const Ogre::String & name, Ogre::Real length) -> Ogre::Animation *  [OgreAnimation.h:71, virtual]
+int MeshBinding::createAnimation(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        Ogre::Real length = (Ogre::Real)luaL_checknumber(L, 3);
+        Ogre::Animation* result = self->createAnimation(name, length);
+        pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::createAnimation: %s", error.c_str());
+}
+
+// Ogre::AnimationContainer::hasAnimation(const Ogre::String & name) const -> bool  [OgreAnimation.h:74, virtual]
+int MeshBinding::hasAnimation(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        bool result = self->hasAnimation(name);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::hasAnimation: %s", error.c_str());
+}
+
+// Ogre::AnimationContainer::removeAnimation(const Ogre::String & name) -> void  [OgreAnimation.h:77, virtual]
+int MeshBinding::removeAnimation(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        self->removeAnimation(name);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::removeAnimation: %s", error.c_str());
+}
+
 /*
 Skipped methods needing manual binding:
-  line 62: unsigned short getNumAnimations(...) - not exported from OgreMain_x64
-  line 65: Ogre::Animation * getAnimation(...) - not exported from OgreMain_x64
-  line 68: Ogre::Animation * getAnimation(...) - not exported from OgreMain_x64
-  line 71: Ogre::Animation * createAnimation(...) - not exported from OgreMain_x64
-  line 74: bool hasAnimation(...) - not exported from OgreMain_x64
-  line 77: void removeAnimation(...) - not exported from OgreMain_x64
   line 249: Ogre::ushort _getSubMeshIndex(...) - internal API (underscore prefix)
   line 281: Ogre::Mesh::SubMeshIterator getSubMeshIterator(...) - Ogre iterator type
   line 349: void _setBounds(...) - internal API (underscore prefix)
@@ -1247,6 +1327,9 @@ void MeshBinding::registerBinding(lua_State* L)
         { "getPose", MeshBinding::getPose },
         { "removePose", MeshBinding::removePose },
         { "removeAllPoses", MeshBinding::removeAllPoses },
+        { "createAnimation", MeshBinding::createAnimation },
+        { "hasAnimation", MeshBinding::hasAnimation },
+        { "removeAnimation", MeshBinding::removeAnimation },
         { 0, 0 }
     };
 

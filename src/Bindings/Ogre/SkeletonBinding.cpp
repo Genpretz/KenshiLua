@@ -273,10 +273,29 @@ int SkeletonBinding::getNumAnimations(lua_State* L)
     return luaL_error(L, "Ogre::Skeleton::getNumAnimations: %s", error.c_str());
 }
 
-// Ogre::Skeleton::getAnimation(unsigned short index) const -> Ogre::Animation *  [OgreSkeleton.h:287, exported]
-int SkeletonBinding::getAnimation(lua_State* L)
+// Ogre::AnimationContainer::getAnimation(const Ogre::String & name) const -> Ogre::Animation *  [OgreAnimation.h:68, virtual]
+static int Skeleton_getAnimation_0(lua_State* L, Ogre::Skeleton* self, int argc)
 {
-    Ogre::Skeleton* self = SkeletonBinding::getInstance(L, 1);
+    (void)argc;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        Ogre::Animation* result = self->getAnimation(name);
+        pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::getAnimation: %s", error.c_str());
+}
+
+// Ogre::Skeleton::getAnimation(unsigned short index) const -> Ogre::Animation *  [OgreSkeleton.h:287, exported]
+static int Skeleton_getAnimation_1(lua_State* L, Ogre::Skeleton* self, int argc)
+{
+    (void)argc;
     std::string error;
     try
     {
@@ -290,6 +309,16 @@ int SkeletonBinding::getAnimation(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Skeleton::getAnimation: %s", error.c_str());
+}
+
+// Overloads: getAnimation(string name) and getAnimation(integer index).
+int SkeletonBinding::getAnimation(lua_State* L)
+{
+    Ogre::Skeleton* self = SkeletonBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 1 && lua_type(L, 2) == LUA_TSTRING) return Skeleton_getAnimation_0(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return Skeleton_getAnimation_1(L, self, argc);
+    return luaL_error(L, "Ogre::AnimationContainer::getAnimation: no matching overload; expected getAnimation(string name) or getAnimation(integer index)");
 }
 
 // Ogre::Skeleton::getBlendMode() const -> Ogre::SkeletonAnimationBlendMode  [OgreSkeleton.h:291, exported]
@@ -430,14 +459,65 @@ int SkeletonBinding::hasManualBones(lua_State* L)
     return luaL_error(L, "Ogre::Skeleton::hasManualBones: %s", error.c_str());
 }
 
+// Ogre::AnimationContainer::createAnimation(const Ogre::String & name, Ogre::Real length) -> Ogre::Animation *  [OgreAnimation.h:71, virtual]
+int SkeletonBinding::createAnimation(lua_State* L)
+{
+    Ogre::Skeleton* self = SkeletonBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        Ogre::Real length = (Ogre::Real)luaL_checknumber(L, 3);
+        Ogre::Animation* result = self->createAnimation(name, length);
+        pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::createAnimation: %s", error.c_str());
+}
+
+// Ogre::AnimationContainer::hasAnimation(const Ogre::String & name) const -> bool  [OgreAnimation.h:74, virtual]
+int SkeletonBinding::hasAnimation(lua_State* L)
+{
+    Ogre::Skeleton* self = SkeletonBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        bool result = self->hasAnimation(name);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::hasAnimation: %s", error.c_str());
+}
+
+// Ogre::AnimationContainer::removeAnimation(const Ogre::String & name) -> void  [OgreAnimation.h:77, virtual]
+int SkeletonBinding::removeAnimation(lua_State* L)
+{
+    Ogre::Skeleton* self = SkeletonBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        self->removeAnimation(name);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::AnimationContainer::removeAnimation: %s", error.c_str());
+}
+
 /*
 Skipped methods needing manual binding:
-  line 62: unsigned short getNumAnimations(...) - not exported from OgreMain_x64
-  line 65: Ogre::Animation * getAnimation(...) - not exported from OgreMain_x64
-  line 68: Ogre::Animation * getAnimation(...) - not exported from OgreMain_x64
-  line 71: Ogre::Animation * createAnimation(...) - not exported from OgreMain_x64
-  line 74: bool hasAnimation(...) - not exported from OgreMain_x64
-  line 77: void removeAnimation(...) - not exported from OgreMain_x64
   line 180: Ogre::Skeleton::BoneIterator getRootBoneIterator(...) - Ogre iterator type
   line 182: Ogre::Skeleton::BoneIterator getBoneIterator(...) - Ogre iterator type
   line 183: Ogre::Skeleton::ConstBoneIterator getBoneIteratorConst(...) - Ogre iterator type
@@ -492,6 +572,9 @@ void SkeletonBinding::registerBinding(lua_State* L)
         { "removeAllLinkedSkeletonAnimationSources", SkeletonBinding::removeAllLinkedSkeletonAnimationSources },
         { "getManualBonesDirty", SkeletonBinding::getManualBonesDirty },
         { "hasManualBones", SkeletonBinding::hasManualBones },
+        { "createAnimation", SkeletonBinding::createAnimation },
+        { "hasAnimation", SkeletonBinding::hasAnimation },
+        { "removeAnimation", SkeletonBinding::removeAnimation },
         { 0, 0 }
     };
 

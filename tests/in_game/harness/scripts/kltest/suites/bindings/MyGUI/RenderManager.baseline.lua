@@ -11,10 +11,10 @@ local class = {
     class_table = "MyGUI.RenderManager",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
         { name = "getInstance", static = true },
-        { name = "getViewHeight", static = false },
+        { name = "getInstancePtr", static = true },
         { name = "getViewSize", static = false },
-        { name = "getViewWidth", static = false },
     },
     properties = {},
     chain = {},

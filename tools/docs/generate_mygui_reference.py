@@ -429,6 +429,8 @@ def parse_generated_class_file(cpp_path: pathlib.Path, content: str):
     h_content = h_file.read_text(encoding='utf-8', errors='ignore') if h_file.is_file() else ""
     meta_m = re.search(r'getMetatableName\(\)\s*\{?\s*return\s*\"([^\"]+)\"', h_content + '\n' + content)
     metatable = meta_m.group(1) if meta_m else f"KenshiLua.MyGUI.{class_name}"
+    # The file stem can differ from the Lua name (MyGUIResourceManagerBinding).
+    class_name = metatable.rsplit(".", 1)[-1]
     entry = generated_class_entry(metatable) or {}
     parent = entry.get("parent_metatable") or ""
     methods, static_methods = [], []
@@ -1170,7 +1172,8 @@ def build_reference():
     enumerator_classes = []
     layer_classes = []
 
-    manager_names = {"Gui", "InputManager", "PointerManager", "ClipboardManager", "LayoutManager", "LayerManager", "RenderManager", "SkinManager"}
+    manager_names = {"Gui", "InputManager", "PointerManager", "ClipboardManager", "LayoutManager", "LayerManager", "RenderManager",
+                     "ResourceManager", "SkinManager"}
     layer_names = {"ILayer"}
     enumerator_names = {"EnumeratorWidgetPtrSnapshot", "EnumeratorLayerSnapshot"}
 

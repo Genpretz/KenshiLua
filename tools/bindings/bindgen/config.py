@@ -2,6 +2,7 @@
 
 import fnmatch
 import pathlib
+import re
 import tomllib
 
 from . import BindgenError
@@ -83,8 +84,13 @@ class ClassRule:
     """One [[classes]] entry."""
 
     def __init__(self, entry, where):
-        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy"), where)
+        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy", "binding"), where)
         self.name = _expect(entry, "name", str, where, required=True)
+        # The C++ binding class and file stem when <LuaName>Binding is taken by another library
+        # (MyGUI::ResourceManager beside Ogre's ResourceManagerBinding).
+        self.binding = _expect(entry, "binding", str, where, default="")
+        if self.binding and not re.match(r"^[A-Za-z_]\w*Binding$", self.binding):
+            raise ConfigError("%s: binding '%s' must be an identifier ending in Binding" % (where, self.binding))
         # A class still bound by hand while its library migrates to generated bindings: parsed so
         # its type is known, never emitted, registered or checked by the generator.
         self.legacy = _expect(entry, "legacy", bool, where, default=False)
@@ -377,6 +383,13 @@ class LibraryConfig:
         if self.namespace and parts and parts[0] == self.namespace:
             parts = parts[1:]
         return "_".join(parts)
+
+    def binding_name(self, qualified):
+        """C++ binding class and file stem of a configured class."""
+        rule = self.class_rules.get(qualified)
+        if rule is not None and rule.binding:
+            return rule.binding
+        return self.class_lua_name(qualified) + "Binding"
 
     def include_line(self, header_relative):
         header_relative = header_relative.replace("\\", "/")

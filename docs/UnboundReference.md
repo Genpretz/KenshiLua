@@ -12,7 +12,7 @@ This document registers all C++ SDK classes and complex types that are currently
 | `AttachedEntity*` | 5 |
 | `AttachedObject*` | 2 |
 | `ConstantTracerT*` | 2 |
-| `DataStreamPtr&` | 4 |
+| `DataStreamPtr&` | 5 |
 | `Forests::PagedGeometry*` | 1 |
 | `Forests::TreeLoader3D*` | 1 |
 | `Harpoon*` | 2 |
@@ -403,7 +403,7 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### MyGUI
 
-34 skipped method(s): excluded by design 32, unsupported type 2.
+59 skipped method(s): deferred type 16, excluded by design 41, unsupported type 2.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -441,10 +441,35 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | operator |
 | MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | template method |
 | MyGUI/IntSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/MyGUIResourceManagerBinding.cpp | addResource | `void` | deferred type | returns unbound MyGUI type MyGUI::IResourcePtr (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | clear | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/MyGUIResourceManagerBinding.cpp | findByName | `MyGUI::IResource *` | deferred type | returns unbound MyGUI type MyGUI::IResource (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | getByName | `MyGUI::IResource *` | deferred type | returns unbound MyGUI type MyGUI::IResource (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | getEnumerator | `MyGUI::ResourceManager::EnumeratorPtr` | deferred type | returns unbound MyGUI type MyGUI::ResourceManager::EnumeratorPtr (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/MyGUIResourceManagerBinding.cpp | loadFromXmlNode | `void` | deferred type | returns unbound MyGUI type xml::ElementPtr (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | registerLoadXmlDelegate | `MyGUI::ResourceManager::LoadXmlDelegate &` | deferred type | returns unbound MyGUI type MyGUI::ResourceManager::LoadXmlDelegate (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | removeResource | `void` | deferred type | returns unbound MyGUI type MyGUI::IResourcePtr (tier 3) |
+| MyGUI/MyGUIResourceManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/MyGUIResourceManagerBinding.cpp | unregisterLoadXmlDelegate | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/PointerManagerBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/PointerManagerBinding.cpp | getByName | `MyGUI::IPointer *` | deferred type | returns unbound MyGUI type MyGUI::IPointer (tier 3) |
+| MyGUI/PointerManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/PointerManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/RenderManagerBinding.cpp | createTexture | `MyGUI::ITexture *` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
+| MyGUI/RenderManagerBinding.cpp | createVertexBuffer | `MyGUI::IVertexBuffer *` | deferred type | returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3) |
+| MyGUI/RenderManagerBinding.cpp | destroyTexture | `void` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
+| MyGUI/RenderManagerBinding.cpp | destroyVertexBuffer | `void` | deferred type | returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3) |
+| MyGUI/RenderManagerBinding.cpp | getTexture | `MyGUI::ITexture *` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
+| MyGUI/RenderManagerBinding.cpp | getVertexFormat | `MyGUI::VertexColourType` | deferred type | returns unbound MyGUI type MyGUI::VertexColourType (tier 3) |
+| MyGUI/RenderManagerBinding.cpp | isFormatSupported | `bool` | deferred type | returns unbound MyGUI type MyGUI::PixelFormat (tier 3) |
+| MyGUI/SkinManagerBinding.cpp | getByName | `MyGUI::ResourceSkin *` | deferred type | returns unbound MyGUI type MyGUI::ResourceSkin (tier 3) |
+| MyGUI/SkinManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/SkinManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
 
 ### Ogre
 
-1172 skipped method(s): cannot bind 57, deferred type 465, excluded by design 528, unsupported type 122.
+1154 skipped method(s): cannot bind 24, deferred type 474, excluded by design 529, unsupported type 127.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -577,9 +602,9 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/FrustumBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/FrustumBinding.cpp | getCustomWorldSpaceCorners | `void` | unsupported type | raw pointer argument or return |
 | Ogre/FrustumBinding.cpp | getFrustumPlanes | `const Ogre::Plane *` | unsupported type | raw pointer argument or return |
-| Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
-| Ogre/FrustumBinding.cpp | getRenderOperation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/FrustumBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/FrustumBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/FrustumBinding.cpp | getRenderSystemData | `Ogre::Renderable::RenderSystemData *` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | Ogre/FrustumBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
@@ -587,7 +612,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/FrustumBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/FrustumBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/FrustumBinding.cpp | getWorldSpaceCorners | `const Ogre::Vector3 *` | unsupported type | raw pointer argument or return |
-| Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/FrustumBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | Ogre/FrustumBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
@@ -703,9 +728,9 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ManualObjectBinding.cpp | getEdgeList | `Ogre::EdgeData *` | deferred type | returns unbound Ogre type Ogre::EdgeData (tier 3) |
 | Ogre/ManualObjectBinding.cpp | visitRenderables | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
-| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `Ogre::RenderOperation *` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getRenderSystemData | `Ogre::Renderable::RenderSystemData *` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
@@ -713,7 +738,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserAny | `const Ogre::Any &` | excluded by design | deprecated |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
-| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
@@ -788,8 +813,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MeshBinding.cpp | _updateBoundsFromVertexBuffers | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MeshBinding.cpp | _updateCompiledBoneAssignments | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MeshBinding.cpp | addBoneAssignment | `void` | deferred type | returns unbound Ogre type Ogre::VertexBoneAssignment (tier 3) |
-| Ogre/MeshBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/MeshBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/MeshBinding.cpp | getBoneAssignmentIterator | `Ogre::Mesh::BoneAssignmentIterator` | unsupported type | Ogre iterator type |
 | Ogre/MeshBinding.cpp | getBoneAssignments | `const Ogre::Mesh::VertexBoneAssignmentList &` | unsupported type | unsupported return type (Ogre::Mesh::VertexBoneAssignmentList) |
 | Ogre/MeshBinding.cpp | getEdgeList | `Ogre::EdgeData *` | deferred type | returns unbound Ogre type Ogre::EdgeData (tier 3) |
@@ -803,11 +826,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MeshBinding.cpp | getSubMeshIterator | `Ogre::Mesh::SubMeshIterator` | unsupported type | Ogre iterator type |
 | Ogre/MeshBinding.cpp | getSubMeshNameMap | `const Ogre::Mesh::SubMeshNameMap &` | unsupported type | unsupported return type (Ogre::Mesh::SubMeshNameMap) |
 | Ogre/MeshBinding.cpp | getVertexDataByTrackHandle | `Ogre::VertexData *` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
-| Ogre/MeshBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/MeshBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/MeshBinding.cpp | prepareMatricesForVertexBlend | `void` | unsupported type | raw pointer argument or return |
-| Ogre/MeshBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/MeshBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/MeshBinding.cpp | softwareVertexBlend | `void` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
 | Ogre/MeshBinding.cpp | softwareVertexMorph | `void` | deferred type | returns unbound Ogre type Ogre::HardwareVertexBufferSharedPtr (tier 3) |
 | Ogre/MeshBinding.cpp | softwareVertexPoseBlend | `void` | unsupported type | unsupported arg type (Real, const map<size_t, Vector3>::type&, const map<size_t, Vector3>::type&, VertexData*) |
@@ -845,7 +864,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MovableObjectBinding.cpp | getAnimableValueNames | `const Ogre::StringVector &` | unsupported type | unsupported return type (Ogre::StringVector) |
 | Ogre/MovableObjectBinding.cpp | getCurrentMaterialLod | `const Ogre::FastArray<unsigned char> &` | deferred type | returns unbound Ogre type Ogre::FastArray<unsigned char> (tier 3) |
 | Ogre/MovableObjectBinding.cpp | getListener | `Ogre::MovableObject::Listener *` | excluded by design | requires a C++ listener implementation |
-| Ogre/MovableObjectBinding.cpp | getMovableType | `const Ogre::String &` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/MovableObjectBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/MovableObjectBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/MovableObjectBinding.cpp | operator_call | `bool` | excluded by design | operator |
@@ -853,7 +871,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MovableObjectBinding.cpp | queryLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
 | Ogre/MovableObjectBinding.cpp | setListener | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/MovableObjectBinding.cpp | updateAllBounds | `void` | deferred type | returns unbound Ogre type Ogre::ObjectData (tier 3) |
-| Ogre/MovableObjectBinding.cpp | visitRenderables | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/MovableObjectBinding.cpp | visitRenderables | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
 | Ogre/NodeBinding.cpp | _callMemoryChangeListeners | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/NodeBinding.cpp | _getDerivedOrientation | `Ogre::Quaternion` | excluded by design | internal API (underscore prefix) |
 | Ogre/NodeBinding.cpp | _getDerivedOrientationUpdated | `Ogre::Quaternion` | excluded by design | internal API (underscore prefix) |
@@ -1129,17 +1147,15 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/RenderTargetBinding.cpp | _updateViewportRenderPhase02 | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/RenderTargetBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/RenderTargetBinding.cpp | attachDepthBuffer | `bool` | deferred type | returns unbound Ogre type DepthBuffer (tier 3) |
-| Ogre/RenderTargetBinding.cpp | copyContentsToMemory | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/RenderTargetBinding.cpp | copyContentsToMemory | `void` | deferred type | returns unbound Ogre type Ogre::PixelBox (tier 3) |
 | Ogre/RenderTargetBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
 | Ogre/RenderTargetBinding.cpp | getDepthBuffer | `DepthBuffer *` | deferred type | returns unbound Ogre type DepthBuffer (tier 3) |
 | Ogre/RenderTargetBinding.cpp | removeAllListeners | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/RenderTargetBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
-| Ogre/RenderTargetBinding.cpp | requiresTextureFlipping | `bool` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/RenderTargetBinding.cpp | swapBuffers | `void` | excluded by design | re-enters render loop |
 | Ogre/RenderWindowBinding.cpp | create | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/RenderWindowBinding.cpp | destroy | `void` | excluded by design | owned by the game's startup and shutdown |
-| Ogre/RenderWindowBinding.cpp | isClosed | `bool` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/RenderWindowBinding.cpp | reposition | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/RenderWindowBinding.cpp | reposition | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/RenderWindowBinding.cpp | resize | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/RenderWindowBinding.cpp | setFullscreen | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceBinding.cpp | _dirtyState | `void` | excluded by design | internal API (underscore prefix) |
@@ -1201,10 +1217,10 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ResourceManagerBinding.cpp | destroyResourcePool | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceManagerBinding.cpp | getResourceIterator | `Ogre::ResourceManager::ResourceMapIterator` | unsupported type | Ogre iterator type |
 | Ogre/ResourceManagerBinding.cpp | getResourcePool | `Ogre::ResourceManager::ResourcePool *` | deferred type | returns unbound Ogre type Ogre::ResourceManager::ResourcePool (tier 3) |
-| Ogre/ResourceManagerBinding.cpp | getScriptPatterns | `const Ogre::StringVector &` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ResourceManagerBinding.cpp | getScriptPatterns | `const Ogre::StringVector &` | unsupported type | unsupported return type (Ogre::StringVector) |
 | Ogre/ResourceManagerBinding.cpp | getScriptPatterns | `const Ogre::StringVector &` | unsupported type | unsupported return type (Ogre::StringVector) |
 | Ogre/ResourceManagerBinding.cpp | load | `Ogre::ResourcePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
-| Ogre/ResourceManagerBinding.cpp | parseScript | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/ResourceManagerBinding.cpp | parseScript | `void` | unsupported type | unsupported arg type (DataStreamPtr&) |
 | Ogre/ResourceManagerBinding.cpp | parseScript | `void` | unsupported type | unsupported arg type (DataStreamPtr&) |
 | Ogre/ResourceManagerBinding.cpp | prepare | `Ogre::ResourcePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/ResourceManagerBinding.cpp | reloadAll | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -1365,7 +1381,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SceneManagerBinding.cpp | getSkyPlaneGenParameters | `const Ogre::SceneManager::SkyPlaneGenParameters &` | deferred type | returns unbound Ogre type Ogre::SceneManager::SkyPlaneGenParameters (tier 3) |
 | Ogre/SceneManagerBinding.cpp | getStaticGeometry | `Ogre::StaticGeometry *` | deferred type | returns unbound Ogre type Ogre::StaticGeometry (tier 3) |
 | Ogre/SceneManagerBinding.cpp | getSuggestedViewpoint | `Ogre::ViewPoint` | deferred type | returns unbound Ogre type Ogre::ViewPoint (tier 3) |
-| Ogre/SceneManagerBinding.cpp | getTypeName | `const Ogre::String &` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/SceneManagerBinding.cpp | manualRender | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/SceneManagerBinding.cpp | manualRender | `void` | deferred type | returns unbound Ogre type Ogre::Renderable (tier 3) |
 | Ogre/SceneManagerBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
@@ -1391,16 +1406,10 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SkeletonBinding.cpp | _notifyManualBonesDirty | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/SkeletonBinding.cpp | _refreshAnimationState | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/SkeletonBinding.cpp | _updateTransforms | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/SkeletonBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/SkeletonBinding.cpp | createAnimation | `Ogre::Animation *` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/SkeletonBinding.cpp | getBoneIterator | `Ogre::Skeleton::BoneIterator` | unsupported type | Ogre iterator type |
 | Ogre/SkeletonBinding.cpp | getBoneIteratorConst | `Ogre::Skeleton::ConstBoneIterator` | unsupported type | Ogre iterator type |
 | Ogre/SkeletonBinding.cpp | getLinkedSkeletonAnimationSourceIterator | `Ogre::Skeleton::LinkedSkeletonAnimSourceIterator` | unsupported type | Ogre iterator type |
 | Ogre/SkeletonBinding.cpp | getRootBoneIterator | `Ogre::Skeleton::BoneIterator` | unsupported type | Ogre iterator type |
-| Ogre/SkeletonBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/SkeletonBinding.cpp | hasAnimation | `bool` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/SkeletonBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/SkeletonBinding.cpp | removeAnimation | `void` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/SkeletonBinding.cpp | setAnimationState | `void` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/SkeletonPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
 | Ogre/SkeletonPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
@@ -1425,8 +1434,8 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SubEntityBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/SubEntityBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/SubEntityBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
-| Ogre/SubEntityBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/SubEntityBinding.cpp | getRenderOperation | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SubEntityBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
+| Ogre/SubEntityBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/SubEntityBinding.cpp | getRenderOperation | `void` | deferred type | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | Ogre/SubEntityBinding.cpp | getRenderSystemData | `Ogre::Renderable::RenderSystemData *` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | Ogre/SubEntityBinding.cpp | getTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
@@ -1435,7 +1444,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SubEntityBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/SubEntityBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/SubEntityBinding.cpp | getVertexDataForBinding | `Ogre::VertexData *` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
-| Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/SubEntityBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | Ogre/SubEntityBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
@@ -1448,15 +1457,13 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SubMeshBinding.cpp | getBoneAssignments | `const Ogre::SubMesh::VertexBoneAssignmentList &` | unsupported type | unsupported return type (Ogre::SubMesh::VertexBoneAssignmentList) |
 | Ogre/TextureBinding.cpp | _loadImages | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/TextureBinding.cpp | createShaderAccessPoint | `void` | unsupported type | pointer not confirmed as one value (Ogre::PixelFormat * format) |
-| Ogre/TextureBinding.cpp | getBuffer | `Ogre::HardwarePixelBufferSharedPtr` | cannot bind | not exported from OgreMain_x64 |
+| Ogre/TextureBinding.cpp | getBuffer | `Ogre::HardwarePixelBufferSharedPtr` | deferred type | returns unbound Ogre type Ogre::HardwarePixelBufferSharedPtr (tier 3) |
 | Ogre/TextureBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
 | Ogre/TextureBinding.cpp | loadRawData | `void` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, PixelFormat) |
 | Ogre/TextureManagerBinding.cpp | create | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createManual | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createManual | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createOrRetrieve | `Ogre::ResourceManager::ResourceCreateOrRetrieveResult` | unsupported type | unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult) |
-| Ogre/TextureManagerBinding.cpp | getNativeFormat | `Ogre::PixelFormat` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/TextureManagerBinding.cpp | isHardwareFilteringSupported | `bool` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/TextureManagerBinding.cpp | loadRawData | `Ogre::TexturePtr` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, PixelFormat, TextureType, Real) |
 | Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
 | Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |

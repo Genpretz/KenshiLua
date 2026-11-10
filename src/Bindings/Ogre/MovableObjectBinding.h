@@ -21,6 +21,7 @@ public:
 
     static int setName(lua_State* L);
     static int getName(lua_State* L);
+    static int getMovableType(lua_State* L);
     static int getParentNode(lua_State* L);
     static int getParentSceneNode(lua_State* L);
     static int isAttached(lua_State* L);

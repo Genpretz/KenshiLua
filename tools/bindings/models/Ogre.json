@@ -3978,11 +3978,9 @@
           "line": 62,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getNumAnimations@AnimationContainer@Ogre@@UEBAGXZ",
           "name": "getNumAnimations",
@@ -4007,11 +4005,9 @@
           "line": 65,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getAnimation@AnimationContainer@Ogre@@UEBAPEAVAnimation@2@G@Z",
           "name": "getAnimation",
@@ -4046,11 +4042,9 @@
           "line": 68,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getAnimation@AnimationContainer@Ogre@@UEBAPEAVAnimation@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "getAnimation",
@@ -4093,11 +4087,9 @@
           "line": 71,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createAnimation@AnimationContainer@Ogre@@UEAAPEAVAnimation@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@M@Z",
           "name": "createAnimation",
@@ -4148,11 +4140,9 @@
           "line": 74,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?hasAnimation@AnimationContainer@Ogre@@UEBA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "hasAnimation",
@@ -4193,11 +4183,9 @@
           "line": 77,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?removeAnimation@AnimationContainer@Ogre@@UEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "removeAnimation",
@@ -6047,11 +6035,9 @@
           "line": 121,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?buildDiffList@RebaseListener@ArrayMemoryManager@Ogre@@UEAAXW4ManagerType@23@GAEBV?$vector@PEADV?$STLAllocator@PEADV?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@std@@AEAV?$vector@_JV?$allocator@_J@std@@@6@@Z",
           "name": "buildDiffList",
@@ -6121,11 +6107,9 @@
           "line": 138,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?applyRebase@RebaseListener@ArrayMemoryManager@Ogre@@UEAAXW4ManagerType@23@GAEBV?$vector@PEADV?$STLAllocator@PEADV?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@std@@AEBV?$vector@_JV?$allocator@_J@std@@@6@@Z",
           "name": "applyRebase",
@@ -6196,11 +6180,9 @@
           "line": 164,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?performCleanup@RebaseListener@ArrayMemoryManager@Ogre@@UEAAXW4ManagerType@23@GAEBV?$vector@PEADV?$STLAllocator@PEADV?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@std@@PEB_K_K3@Z",
           "name": "performCleanup",
@@ -30030,11 +30012,9 @@
           "line": 60,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getValueImpl@LodStrategy@Ogre@@MEBAMPEBVMovableObject@2@PEBVCamera@2@@Z",
           "name": "getValueImpl",
@@ -30151,11 +30131,9 @@
           "line": 70,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getBaseValue@LodStrategy@Ogre@@UEBAMXZ",
           "name": "getBaseValue",
@@ -30180,11 +30158,9 @@
           "line": 73,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?transformBias@LodStrategy@Ogre@@UEBAMM@Z",
           "name": "transformBias",
@@ -30217,11 +30193,9 @@
           "line": 75,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?lodUpdateImpl@LodStrategy@Ogre@@UEBAX_KUObjectData@2@PEBVCamera@2@M@Z",
           "name": "lodUpdateImpl",
@@ -34787,11 +34761,9 @@
           "line": 516,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?loadResource@ManualResourceLoader@Ogre@@UEAAXPEAVResource@2@@Z",
           "name": "loadResource",
@@ -54336,11 +54308,9 @@
           "line": 176,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getMovableType@MovableObject@Ogre@@UEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
           "name": "getMovableType",
@@ -54632,11 +54602,9 @@
           "line": 226,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_updateRenderQueue@MovableObject@Ogre@@UEAAXPEAVRenderQueue@2@PEAVCamera@2@PEBV42@@Z",
           "name": "_updateRenderQueue",
@@ -56349,11 +56317,9 @@
           "line": 576,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?visitRenderables@MovableObject@Ogre@@UEAAXPEAVVisitor@Renderable@2@_N@Z",
           "name": "visitRenderables",
@@ -56744,11 +56710,9 @@
           "line": 156,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createChildImpl@Node@Ogre@@MEAAPEAV12@W4SceneMemoryMgrTypes@2@@Z",
           "name": "createChildImpl",
@@ -59397,11 +59361,9 @@
           "line": 733,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_callMemoryChangeListeners@Node@Ogre@@UEAAXXZ",
           "name": "_callMemoryChangeListeners",
@@ -61332,11 +61294,9 @@
           "line": 208,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createChildImpl@OldNode@Ogre@@MEAAPEAV12@XZ",
           "name": "createChildImpl",
@@ -61362,11 +61322,9 @@
           "line": 211,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createChildImpl@OldNode@Ogre@@MEAAPEAV12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "createChildImpl",
@@ -71930,11 +71888,9 @@
           "line": 110,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getName@RenderSystem@Ogre@@UEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
           "name": "getName",
@@ -71968,11 +71924,9 @@
           "line": 114,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getFriendlyName@RenderSystem@Ogre@@UEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
           "name": "getFriendlyName",
@@ -72005,11 +71959,9 @@
           "line": 137,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getConfigOptions@RenderSystem@Ogre@@UEAAAEAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U_ConfigOption@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$STLAllocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U_ConfigOption@Ogre@@@std@@V?$CategorisedAllocPolicy@$0A@@Ogre@@@4@@std@@XZ",
           "name": "getConfigOptions",
@@ -72042,11 +71994,9 @@
           "line": 158,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setConfigOption@RenderSystem@Ogre@@UEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
           "name": "setConfigOption",
@@ -72103,11 +72053,9 @@
           "line": 162,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createHardwareOcclusionQuery@RenderSystem@Ogre@@UEAAPEAVHardwareOcclusionQuery@2@XZ",
           "name": "createHardwareOcclusionQuery",
@@ -72170,11 +72118,9 @@
           "line": 172,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?validateConfigOptions@RenderSystem@Ogre@@UEAA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
           "name": "validateConfigOptions",
@@ -72295,11 +72241,9 @@
           "line": 198,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createRenderSystemCapabilities@RenderSystem@Ogre@@UEBAPEAVRenderSystemCapabilities@2@XZ",
           "name": "createRenderSystemCapabilities",
@@ -72389,11 +72333,9 @@
           "line": 219,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?reinitialise@RenderSystem@Ogre@@UEAAXXZ",
           "name": "reinitialise",
@@ -72444,11 +72386,9 @@
           "line": 228,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setAmbientLight@RenderSystem@Ogre@@UEAAXMMM@Z",
           "name": "setAmbientLight",
@@ -72494,11 +72434,9 @@
           "line": 232,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setShadingType@RenderSystem@Ogre@@UEAAXW4ShadeOptions@2@@Z",
           "name": "setShadingType",
@@ -72532,11 +72470,9 @@
           "line": 239,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setLightingEnabled@RenderSystem@Ogre@@UEAAX_N@Z",
           "name": "setLightingEnabled",
@@ -72629,11 +72565,9 @@
           "line": 546,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_createRenderWindow@RenderSystem@Ogre@@UEAAPEAVRenderWindow@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@II_NPEBV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$STLAllocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@5@@Z",
           "name": "_createRenderWindow",
@@ -72771,11 +72705,9 @@
           "line": 572,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createMultiRenderTarget@RenderSystem@Ogre@@UEAAPEAVMultiRenderTarget@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "createMultiRenderTarget",
@@ -73112,11 +73044,9 @@
           "line": 604,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getErrorDescription@RenderSystem@Ogre@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@J@Z",
           "name": "getErrorDescription",
@@ -73447,11 +73377,9 @@
           "line": 650,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_useLights@RenderSystem@Ogre@@UEAAXAEBV?$HashedVector@ULightClosest@Ogre@@@2@G@Z",
           "name": "_useLights",
@@ -73524,11 +73452,9 @@
           "line": 655,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setWorldMatrix@RenderSystem@Ogre@@UEAAXAEBVMatrix4@2@@Z",
           "name": "_setWorldMatrix",
@@ -73609,11 +73535,9 @@
           "line": 659,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setViewMatrix@RenderSystem@Ogre@@UEAAXAEBVMatrix4@2@@Z",
           "name": "_setViewMatrix",
@@ -73649,11 +73573,9 @@
           "line": 661,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setProjectionMatrix@RenderSystem@Ogre@@UEAAXAEBVMatrix4@2@@Z",
           "name": "_setProjectionMatrix",
@@ -73841,11 +73763,9 @@
           "line": 707,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setSurfaceParams@RenderSystem@Ogre@@UEAAXAEBVColourValue@2@000MH@Z",
           "name": "_setSurfaceParams",
@@ -73929,11 +73849,9 @@
           "line": 717,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setPointSpritesEnabled@RenderSystem@Ogre@@UEAAX_N@Z",
           "name": "_setPointSpritesEnabled",
@@ -73965,11 +73883,9 @@
           "line": 729,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setPointParameters@RenderSystem@Ogre@@UEAAXM_NMMMMM@Z",
           "name": "_setPointParameters",
@@ -74043,17 +73959,9 @@
           "line": 745,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 1,
-              "near_misses": [
-                {
-                  "access": "public virtual",
-                  "export": "?_setTexture@RenderSystem@Ogre@@UEAAX_K_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
-                }
-              ],
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTexture@RenderSystem@Ogre@@UEAAX_K_NAEBV?$SharedPtr@VTexture@Ogre@@@2@@Z",
           "name": "_setTexture",
@@ -74409,11 +74317,9 @@
           "line": 787,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureCoordSet@RenderSystem@Ogre@@UEAAX_K0@Z",
           "name": "_setTextureCoordSet",
@@ -74452,11 +74358,9 @@
           "line": 796,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureCoordCalculation@RenderSystem@Ogre@@UEAAX_KW4TexCoordCalcMethod@2@PEBVFrustum@2@@Z",
           "name": "_setTextureCoordCalculation",
@@ -74508,11 +74412,9 @@
           "line": 805,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureBlendMode@RenderSystem@Ogre@@UEAAX_KAEBVLayerBlendModeEx@2@@Z",
           "name": "_setTextureBlendMode",
@@ -74617,17 +74519,9 @@
           "line": 821,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 1,
-              "near_misses": [
-                {
-                  "access": "public virtual",
-                  "export": "?_setTextureUnitFiltering@RenderSystem@Ogre@@UEAAX_KW4FilterOptions@2@11@Z"
-                }
-              ],
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureUnitFiltering@RenderSystem@Ogre@@UEAAX_KW4FilterType@2@W4FilterOptions@2@@Z",
           "name": "_setTextureUnitFiltering",
@@ -74677,11 +74571,9 @@
           "line": 827,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureUnitCompareEnabled@RenderSystem@Ogre@@UEAAX_K_N@Z",
           "name": "_setTextureUnitCompareEnabled",
@@ -74720,11 +74612,9 @@
           "line": 834,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureUnitCompareFunction@RenderSystem@Ogre@@UEAAX_KW4CompareFunction@2@@Z",
           "name": "_setTextureUnitCompareFunction",
@@ -74765,11 +74655,9 @@
           "line": 838,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureLayerAnisotropy@RenderSystem@Ogre@@UEAAX_KI@Z",
           "name": "_setTextureLayerAnisotropy",
@@ -74808,11 +74696,9 @@
           "line": 841,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureAddressingMode@RenderSystem@Ogre@@UEAAX_KAEBUUVWAddressingMode@TextureUnitState@2@@Z",
           "name": "_setTextureAddressingMode",
@@ -74855,11 +74741,9 @@
           "line": 844,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureBorderColour@RenderSystem@Ogre@@UEAAX_KAEBVColourValue@2@@Z",
           "name": "_setTextureBorderColour",
@@ -74902,11 +74786,9 @@
           "line": 854,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureMipmapBias@RenderSystem@Ogre@@UEAAX_KM@Z",
           "name": "_setTextureMipmapBias",
@@ -74945,11 +74827,9 @@
           "line": 860,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setTextureMatrix@RenderSystem@Ogre@@UEAAX_KAEBVMatrix4@2@@Z",
           "name": "_setTextureMatrix",
@@ -74992,11 +74872,9 @@
           "line": 872,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setSceneBlending@RenderSystem@Ogre@@UEAAXW4SceneBlendFactor@2@0W4SceneBlendOperation@2@@Z",
           "name": "_setSceneBlending",
@@ -75049,11 +74927,9 @@
           "line": 886,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setSeparateSceneBlending@RenderSystem@Ogre@@UEAAXW4SceneBlendFactor@2@000W4SceneBlendOperation@2@1@Z",
           "name": "_setSeparateSceneBlending",
@@ -75134,11 +75010,9 @@
           "line": 895,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setAlphaRejectSettings@RenderSystem@Ogre@@UEAAXW4CompareFunction@2@E_N@Z",
           "name": "_setAlphaRejectSettings",
@@ -75232,11 +75106,9 @@
           "line": 909,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_createDepthBufferFor@RenderSystem@Ogre@@UEAAPEAVDepthBuffer@2@PEAVRenderTarget@2@@Z",
           "name": "_createDepthBufferFor",
@@ -75307,11 +75179,9 @@
           "line": 924,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_beginFrame@RenderSystem@Ogre@@UEAAXXZ",
           "name": "_beginFrame",
@@ -75401,11 +75271,9 @@
           "line": 946,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_endFrame@RenderSystem@Ogre@@UEAAXXZ",
           "name": "_endFrame",
@@ -75429,11 +75297,9 @@
           "line": 954,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setViewport@RenderSystem@Ogre@@UEAAXPEAVViewport@2@@Z",
           "name": "_setViewport",
@@ -75496,11 +75362,9 @@
           "line": 969,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setCullingMode@RenderSystem@Ogre@@UEAAXW4CullingMode@2@@Z",
           "name": "_setCullingMode",
@@ -75564,11 +75428,9 @@
           "line": 986,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setDepthBufferParams@RenderSystem@Ogre@@UEAAX_N0W4CompareFunction@2@@Z",
           "name": "_setDepthBufferParams",
@@ -75619,11 +75481,9 @@
           "line": 992,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setDepthBufferCheckEnabled@RenderSystem@Ogre@@UEAAX_N@Z",
           "name": "_setDepthBufferCheckEnabled",
@@ -75656,11 +75516,9 @@
           "line": 997,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setDepthBufferWriteEnabled@RenderSystem@Ogre@@UEAAX_N@Z",
           "name": "_setDepthBufferWriteEnabled",
@@ -75693,11 +75551,9 @@
           "line": 1005,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setDepthBufferFunction@RenderSystem@Ogre@@UEAAXW4CompareFunction@2@@Z",
           "name": "_setDepthBufferFunction",
@@ -75732,11 +75588,9 @@
           "line": 1013,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setColourBufferWriteEnabled@RenderSystem@Ogre@@UEAAX_N000@Z",
           "name": "_setColourBufferWriteEnabled",
@@ -75789,11 +75643,9 @@
           "line": 1036,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setDepthBias@RenderSystem@Ogre@@UEAAXMM@Z",
           "name": "_setDepthBias",
@@ -75833,11 +75685,9 @@
           "line": 1048,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setFog@RenderSystem@Ogre@@UEAAXW4FogMode@2@AEBVColourValue@2@MMM@Z",
           "name": "_setFog",
@@ -76074,11 +75924,9 @@
           "line": 1072,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getColourVertexElementType@RenderSystem@Ogre@@UEBA?AW4VertexElementType@2@XZ",
           "name": "getColourVertexElementType",
@@ -76104,11 +75952,9 @@
           "line": 1080,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_convertProjectionMatrix@RenderSystem@Ogre@@UEAAXAEBVMatrix4@2@AEAV32@_N@Z",
           "name": "_convertProjectionMatrix",
@@ -76162,11 +76008,9 @@
           "line": 1089,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_makeProjectionMatrix@RenderSystem@Ogre@@UEAAXAEBVRadian@2@MMMAEAVMatrix4@2@_N@Z",
           "name": "_makeProjectionMatrix",
@@ -76241,11 +76085,9 @@
           "line": 1098,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_makeProjectionMatrix@RenderSystem@Ogre@@UEAAXMMMMMMAEAVMatrix4@2@_N@Z",
           "name": "_makeProjectionMatrix",
@@ -76330,11 +76172,9 @@
           "line": 1106,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_makeOrthoMatrix@RenderSystem@Ogre@@UEAAXAEBVRadian@2@MMMAEAVMatrix4@2@_N@Z",
           "name": "_makeOrthoMatrix",
@@ -76409,11 +76249,9 @@
           "line": 1125,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_applyObliqueDepthProjection@RenderSystem@Ogre@@UEAAXAEAVMatrix4@2@AEBVPlane@2@_N@Z",
           "name": "_applyObliqueDepthProjection",
@@ -76466,11 +76304,9 @@
           "line": 1129,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setPolygonMode@RenderSystem@Ogre@@UEAAXW4PolygonMode@2@@Z",
           "name": "_setPolygonMode",
@@ -76504,11 +76340,9 @@
           "line": 1150,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setStencilCheckEnabled@RenderSystem@Ogre@@UEAAX_N@Z",
           "name": "setStencilCheckEnabled",
@@ -76647,11 +76481,9 @@
           "line": 1217,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setVertexDeclaration@RenderSystem@Ogre@@UEAAXPEAVVertexDeclaration@2@@Z",
           "name": "setVertexDeclaration",
@@ -76685,11 +76517,9 @@
           "line": 1219,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setVertexBufferBinding@RenderSystem@Ogre@@UEAAXPEAVVertexBufferBinding@2@@Z",
           "name": "setVertexBufferBinding",
@@ -76723,11 +76553,9 @@
           "line": 1231,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setNormaliseNormals@RenderSystem@Ogre@@UEAAX_N@Z",
           "name": "setNormaliseNormals",
@@ -76988,11 +76816,9 @@
           "line": 1279,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?bindGpuProgramParameters@RenderSystem@Ogre@@UEAAXW4GpuProgramType@2@V?$SharedPtr@VGpuProgramParameters@Ogre@@@2@G@Z",
           "name": "bindGpuProgramParameters",
@@ -77045,11 +76871,9 @@
           "line": 1284,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?bindGpuProgramPassIterationParameters@RenderSystem@Ogre@@UEAAXW4GpuProgramType@2@@Z",
           "name": "bindGpuProgramPassIterationParameters",
@@ -77438,11 +77262,9 @@
           "line": 1337,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setScissorTest@RenderSystem@Ogre@@UEAAX_N_K111@Z",
           "name": "setScissorTest",
@@ -77506,11 +77328,9 @@
           "line": 1347,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?clearFrameBuffer@RenderSystem@Ogre@@UEAAXIAEBVColourValue@2@MG@Z",
           "name": "clearFrameBuffer",
@@ -77578,11 +77398,9 @@
           "line": 1359,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getHorizontalTexelOffset@RenderSystem@Ogre@@UEAAMXZ",
           "name": "getHorizontalTexelOffset",
@@ -77606,11 +77424,9 @@
           "line": 1369,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getVerticalTexelOffset@RenderSystem@Ogre@@UEAAMXZ",
           "name": "getVerticalTexelOffset",
@@ -77634,11 +77450,9 @@
           "line": 1379,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getMinimumDepthInputValue@RenderSystem@Ogre@@UEAAMXZ",
           "name": "getMinimumDepthInputValue",
@@ -77662,11 +77476,9 @@
           "line": 1388,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getMaximumDepthInputValue@RenderSystem@Ogre@@UEAAMXZ",
           "name": "getMaximumDepthInputValue",
@@ -77783,11 +77595,9 @@
           "line": 1417,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_setRenderTarget@RenderSystem@Ogre@@UEAAXPEAVRenderTarget@2@@Z",
           "name": "_setRenderTarget",
@@ -77930,11 +77740,9 @@
           "line": 1477,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?preExtraThreadsStarted@RenderSystem@Ogre@@UEAAXXZ",
           "name": "preExtraThreadsStarted",
@@ -77958,11 +77766,9 @@
           "line": 1483,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?postExtraThreadsStarted@RenderSystem@Ogre@@UEAAXXZ",
           "name": "postExtraThreadsStarted",
@@ -77986,11 +77792,9 @@
           "line": 1497,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?registerThread@RenderSystem@Ogre@@UEAAXXZ",
           "name": "registerThread",
@@ -78014,11 +77818,9 @@
           "line": 1502,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?unregisterThread@RenderSystem@Ogre@@UEAAXXZ",
           "name": "unregisterThread",
@@ -78043,11 +77845,9 @@
           "line": 1508,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getDisplayMonitorCount@RenderSystem@Ogre@@UEBAIXZ",
           "name": "getDisplayMonitorCount",
@@ -78071,11 +77871,9 @@
           "line": 1513,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?beginProfileEvent@RenderSystem@Ogre@@UEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "beginProfileEvent",
@@ -78116,11 +77914,9 @@
           "line": 1518,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?endProfileEvent@RenderSystem@Ogre@@UEAAXXZ",
           "name": "endProfileEvent",
@@ -78144,11 +77940,9 @@
           "line": 1524,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?markProfileEvent@RenderSystem@Ogre@@UEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "markProfileEvent",
@@ -78190,11 +77984,9 @@
           "line": 1528,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?hasAnisotropicMipMapFilter@RenderSystem@Ogre@@UEBA_NXZ",
           "name": "hasAnisotropicMipMapFilter",
@@ -78392,11 +78184,9 @@
           "line": 1645,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?setClipPlanesImpl@RenderSystem@Ogre@@MEAAXAEBV?$vector@VPlane@Ogre@@V?$STLAllocator@VPlane@Ogre@@V?$CategorisedAllocPolicy@$0A@@2@@2@@std@@@Z",
           "name": "setClipPlanesImpl",
@@ -78436,11 +78226,9 @@
           "line": 1648,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?initialiseFromRenderSystemCapabilities@RenderSystem@Ogre@@MEAAXPEAVRenderSystemCapabilities@2@PEAVRenderTarget@2@@Z",
           "name": "initialiseFromRenderSystemCapabilities",
@@ -79659,11 +79447,9 @@
           "line": 235,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?copyContentsToMemory@RenderTarget@Ogre@@UEAAXAEBVPixelBox@2@W4FrameBuffer@12@@Z",
           "name": "copyContentsToMemory",
@@ -79849,11 +79635,9 @@
           "line": 249,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?requiresTextureFlipping@RenderTarget@Ogre@@UEBA_NXZ",
           "name": "requiresTextureFlipping",
@@ -80772,11 +80556,9 @@
           "line": 105,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?create@RenderWindow@Ogre@@UEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@II_NPEBV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$STLAllocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@4@@Z",
           "name": "create",
@@ -80902,11 +80684,9 @@
           "line": 120,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?destroy@RenderWindow@Ogre@@UEAAXXZ",
           "name": "destroy",
@@ -80930,11 +80710,9 @@
           "line": 124,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?resize@RenderWindow@Ogre@@UEAAXII@Z",
           "name": "resize",
@@ -80999,11 +80777,9 @@
           "line": 134,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?reposition@RenderWindow@Ogre@@UEAAXHH@Z",
           "name": "reposition",
@@ -81314,11 +81090,9 @@
           "line": 186,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?isClosed@RenderWindow@Ogre@@UEBA_NXZ",
           "name": "isClosed",
@@ -81753,11 +81527,9 @@
           "line": 89,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getMaterial@Renderable@Ogre@@UEBAAEBV?$SharedPtr@VMaterial@Ogre@@@2@XZ",
           "name": "getMaterial",
@@ -81817,11 +81589,9 @@
           "line": 98,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getRenderOperation@Renderable@Ogre@@UEAAXAEAVRenderOperation@2@@Z",
           "name": "getRenderOperation",
@@ -81947,11 +81717,9 @@
           "line": 144,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getWorldTransforms@Renderable@Ogre@@UEBAXPEAVMatrix4@2@@Z",
           "name": "getWorldTransforms",
@@ -82131,11 +81899,9 @@
           "line": 211,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getSquaredViewDepth@Renderable@Ogre@@UEBAMPEBVCamera@2@@Z",
           "name": "getSquaredViewDepth",
@@ -82171,11 +81937,9 @@
           "line": 217,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLights@Renderable@Ogre@@UEBAAEBV?$HashedVector@ULightClosest@Ogre@@@2@XZ",
           "name": "getLights",
@@ -83157,11 +82921,9 @@
           "line": 202,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?loadImpl@Resource@Ogre@@MEAAXXZ",
           "name": "loadImpl",
@@ -83185,11 +82947,9 @@
           "line": 206,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?unloadImpl@Resource@Ogre@@MEAAXXZ",
           "name": "unloadImpl",
@@ -90839,11 +90599,9 @@
           "line": 526,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createImpl@ResourceManager@Ogre@@MEAAPEAVResource@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_K0_NPEAVManualResourceLoader@2@PEBV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$STLAllocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@5@@Z",
           "name": "createImpl",
@@ -99839,11 +99597,9 @@
           "line": 1177,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getTypeName@SceneManager@Ogre@@UEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
           "name": "getTypeName",
@@ -111025,11 +110781,9 @@
           "line": 71,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getScriptPatterns@ScriptLoader@Ogre@@UEBAAEBV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$STLAllocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$CategorisedAllocPolicy@$0A@@Ogre@@@Ogre@@@std@@XZ",
           "name": "getScriptPatterns",
@@ -111061,11 +110815,9 @@
           "line": 78,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?parseScript@ScriptLoader@Ogre@@UEAAXAEAV?$SharedPtr@VDataStream@Ogre@@@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "parseScript",
@@ -111120,11 +110872,9 @@
           "line": 87,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLoadingOrder@ScriptLoader@Ogre@@UEBAMXZ",
           "name": "getLoadingOrder",
@@ -119105,11 +118855,9 @@
           "line": 382,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getBuffer@Texture@Ogre@@UEAA?AVHardwarePixelBufferSharedPtr@2@_K0@Z",
           "name": "getBuffer",
@@ -119347,11 +119095,9 @@
           "line": 445,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createInternalResourcesImpl@Texture@Ogre@@MEAAXXZ",
           "name": "createInternalResourcesImpl",
@@ -119375,11 +119121,9 @@
           "line": 449,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?freeInternalResourcesImpl@Texture@Ogre@@MEAAXXZ",
           "name": "freeInternalResourcesImpl",
@@ -121035,11 +120779,9 @@
           "line": 429,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getNativeFormat@TextureManager@Ogre@@UEAA?AW4PixelFormat@2@W4TextureType@2@W432@H@Z",
           "name": "getNativeFormat",
@@ -121091,11 +120833,9 @@
           "line": 470,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?isHardwareFilteringSupported@TextureManager@Ogre@@UEAA_NW4TextureType@2@W4PixelFormat@2@H_N@Z",
           "name": "isHardwareFilteringSupported",
@@ -145004,7 +144744,7 @@
     "extern/KenshiLib/Libraries/ogre/OgreMain_x64.lib",
     "src/Bindings/Ogre/binding.toml"
   ],
-  "inputs_sha256": "4c80acb62da75bea45395b5568ba806b3a54c2051d135c9e11bfd6c481c79fc1",
+  "inputs_sha256": "c1d8d7db36fddd24f41bd5b3da440d22108bad9ed412e7e155118db5f322e839",
   "library": "Ogre",
   "parser": {
     "args": [

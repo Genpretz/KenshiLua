@@ -76,6 +76,9 @@
     "MyGUI.RenderManager": {
       "lua": "return MyGUI.RenderManager.getInstance()"
     },
+    "MyGUI.ResourceManager": {
+      "lua": "return MyGUI.ResourceManager.getInstance()"
+    },
     "MyGUI.SkinManager": {
       "lua": "return MyGUI.SkinManager.getInstance()"
     },

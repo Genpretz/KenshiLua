@@ -30,6 +30,7 @@ public:
     static int setVSyncInterval(lua_State* L);
     static int getVSyncInterval(lua_State* L);
     static int isActive(lua_State* L);
+    static int isClosed(lua_State* L);
     static int isPrimary(lua_State* L);
     static int isFullScreen(lua_State* L);
     static int getMetrics(lua_State* L);

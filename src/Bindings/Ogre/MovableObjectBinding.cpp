@@ -95,6 +95,24 @@ int MovableObjectBinding::getName(lua_State* L)
     return luaL_error(L, "Ogre::MovableObject::getName: %s", error.c_str());
 }
 
+// Ogre::MovableObject::getMovableType() const -> const Ogre::String &  [OgreMovableObject.h:176, virtual]
+int MovableObjectBinding::getMovableType(lua_State* L)
+{
+    Ogre::MovableObject* self = MovableObjectBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const Ogre::String& result = self->getMovableType();
+        lua_pushlstring(L, result.c_str(), result.size());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::MovableObject::getMovableType: %s", error.c_str());
+}
+
 // Ogre::MovableObject::getParentNode() const -> Ogre::Node *  [OgreMovableObject.h:179, inline]
 int MovableObjectBinding::getParentNode(lua_State* L)
 {
@@ -876,7 +894,6 @@ Skipped methods needing manual binding:
   line 81: bool operator_call(...) - operator
   line 165: void _notifyManager(...) - internal API (underscore prefix)
   line 167: Ogre::SceneManager * _getManager(...) - internal API (underscore prefix)
-  line 176: const Ogre::String & getMovableType(...) - not exported from OgreMain_x64
   line 185: void _notifyAttached(...) - internal API (underscore prefix)
   line 194: void _notifyParentNodeMemoryChanged(...) - internal API (underscore prefix)
   line 219: void _notifyStaticDirty(...) - internal API (underscore prefix)
@@ -897,7 +914,7 @@ Skipped methods needing manual binding:
   line 520: const Ogre::LightList & queryLights(...) - returns unbound Ogre type Ogre::LightList (tier 3)
   line 541: Ogre::LightList * _getLightList(...) - internal API (underscore prefix)
   line 543: const Ogre::FastArray<unsigned char> & getCurrentMaterialLod(...) - returns unbound Ogre type Ogre::FastArray<unsigned char> (tier 3)
-  line 576: void visitRenderables(...) - not exported from OgreMain_x64
+  line 576: void visitRenderables(...) - returns unbound Ogre type Ogre::Renderable::Visitor (tier 3)
 */
 
 /*
@@ -923,6 +940,7 @@ void MovableObjectBinding::registerBinding(lua_State* L)
     static const luaL_Reg methods[] = {
         { "setName", MovableObjectBinding::setName },
         { "getName", MovableObjectBinding::getName },
+        { "getMovableType", MovableObjectBinding::getMovableType },
         { "getParentNode", MovableObjectBinding::getParentNode },
         { "getParentSceneNode", MovableObjectBinding::getParentSceneNode },
         { "isAttached", MovableObjectBinding::isAttached },

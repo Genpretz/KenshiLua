@@ -30,6 +30,8 @@ public:
     static int setPreferredBitDepths(lua_State* L);
     static int isFormatSupported(lua_State* L);
     static int isEquivalentFormatSupported(lua_State* L);
+    static int getNativeFormat(lua_State* L);
+    static int isHardwareFilteringSupported(lua_State* L);
     static int setDefaultNumMipmaps(lua_State* L);
     static int getDefaultNumMipmaps(lua_State* L);
     static int getSingleton(lua_State* L);

@@ -94,15 +94,13 @@ Theme.CommonSkins = {
     PolygonalSkin= "PolygonalSkin"
 }
 
---- Checks if a skin or template exists in MyGUI's active engine managers.
+--- Checks if a skin or template exists in MyGUI's resources.
 --- @param skinName string The skin or template name to check
---- @return boolean True if the skin exists in SkinManager or ResourceManager
+--- @return boolean True if MyGUI's ResourceManager holds a resource of that name
 function Theme.isExist(skinName)
     if not skinName or skinName == "" then return false end
-    if MyGUI and MyGUI.isSkinExist then
-        return MyGUI.isSkinExist(skinName)
-    end
-    return false
+    local resources = MyGUI and MyGUI.ResourceManager and MyGUI.ResourceManager.getInstancePtr()
+    return resources ~= nil and resources:isExist(skinName)
 end
 
 --- Returns the default Kenshi theme skin name for a given widget type.

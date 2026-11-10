@@ -42,6 +42,7 @@ public:
     static int suggestPixelFormat(lua_State* L);
     static int writeContentsToFile(lua_State* L);
     static int writeContentsToTimestampedFile(lua_State* L);
+    static int requiresTextureFlipping(lua_State* L);
     static int getTriangleCount(lua_State* L);
     static int getBatchCount(lua_State* L);
     static int isPrimary(lua_State* L);

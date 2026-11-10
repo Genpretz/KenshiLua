@@ -2950,34 +2950,6 @@ taskPriority = {
 --- Returns the singleton MyGUI.InputManager instance, or nil if uninitialized.
 ---@field getInstance fun(): MyGUI.InputManager|nil
 
---- Singleton manager controlling mouse cursor appearance, default pointer skin, layer, and visibility.
----@class MyGUI.PointerManager
---- Sets active mouse cursor shape by pointer resource name.
----@field setPointer fun(self: MyGUI.PointerManager, name: string)
---- Resets the mouse cursor shape to the default pointer.
----@field clearPointer fun(self: MyGUI.PointerManager)
---- Returns whether the mouse cursor is currently visible.
----@field getVisible fun(self: MyGUI.PointerManager): boolean
---- Sets whether the mouse cursor is visible.
----@field setVisible fun(self: MyGUI.PointerManager, visible: boolean)
---- Returns whether the mouse cursor is currently visible.
----@field isVisible fun(self: MyGUI.PointerManager): boolean
---- Returns resource name of the default mouse pointer.
----@field getDefaultPointer fun(self: MyGUI.PointerManager): string
---- Sets resource name of the default mouse pointer.
----@field setDefaultPointer fun(self: MyGUI.PointerManager, name: string)
---- Returns name of the GUI layer where the cursor is rendered.
----@field getLayerName fun(self: MyGUI.PointerManager): string
---- Sets name of the GUI layer where the cursor is rendered.
----@field setLayerName fun(self: MyGUI.PointerManager, name: string)
---- Returns the singleton instance of PointerManager.
----@field getInstance fun(): MyGUI.PointerManager|nil
-
---- Static interface table for accessing the singleton MyGUI.PointerManager instance.
----@class MyGUI.PointerManagerStatic
---- Returns the singleton MyGUI.PointerManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.PointerManager|nil
-
 --- Singleton manager that parses and instantiates XML layout files into widget hierarchies.
 ---@class MyGUI.LayoutManager
 --- Loads an XML layout file, instantiating root widgets with an optional prefix and parent widget.
@@ -2991,38 +2963,6 @@ taskPriority = {
 ---@class MyGUI.LayoutManagerStatic
 --- Returns the singleton MyGUI.LayoutManager instance, or nil if uninitialized.
 ---@field getInstance fun(): MyGUI.LayoutManager|nil
-
---- Singleton manager handling GUI viewport rendering, display surface dimensions, and draw passes.
----@class MyGUI.RenderManager
---- Returns the current rendering viewport width and height in pixels.
----@field getViewSize fun(self: MyGUI.RenderManager): integer, integer
---- Returns the current rendering viewport width in pixels.
----@field getViewWidth fun(self: MyGUI.RenderManager): integer
---- Returns the current rendering viewport height in pixels.
----@field getViewHeight fun(self: MyGUI.RenderManager): integer
---- Returns the singleton instance of RenderManager.
----@field getInstance fun(): MyGUI.RenderManager|nil
-
---- Static interface table for accessing the singleton MyGUI.RenderManager instance.
----@class MyGUI.RenderManagerStatic
---- Returns the singleton MyGUI.RenderManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.RenderManager|nil
-
---- Singleton manager that maintains loaded widget skins, templates, and default skin assignments.
----@class MyGUI.SkinManager
---- Returns true if a skin or resource with the specified name exists.
----@field isExist fun(self: MyGUI.SkinManager, name: string): boolean
---- Returns the name of the default skin used when none is specified.
----@field getDefaultSkin fun(self: MyGUI.SkinManager): string
---- Sets the name of the default skin used when none is specified.
----@field setDefaultSkin fun(self: MyGUI.SkinManager, skin: string)
---- Returns the singleton instance of SkinManager.
----@field getInstance fun(): MyGUI.SkinManager|nil
-
---- Static interface table for accessing the singleton MyGUI.SkinManager instance.
----@class MyGUI.SkinManagerStatic
---- Returns the singleton MyGUI.SkinManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.SkinManager|nil
 
 --- Singleton manager organizing widgets into distinct rendering layers with defined Z-order and depth stacking.
 ---@class MyGUI.LayerManager
@@ -4017,28 +3957,12 @@ taskPriority = {
 ---@field createPopupMenu fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
 --- Creates a floating contextual popup menu (PopupMenu) widget with relative coordinates (0.0 to 1.0).
 ---@field createPopupMenuReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
---- Sets the current mouse cursor pointer shape by name (such as 'arrow' or 'hand').
----@field setPointer fun(name: string)
---- Clears any overridden mouse cursor pointer and restores default pointer behavior.
----@field clearPointer fun()
 --- Returns the current screen mouse cursor coordinates as two integers: x, y.
 ---@field getMousePosition fun(): integer, integer
 --- Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.
 ---@field loadLayout fun(filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]
 --- Destroys all widgets created by a previous loadLayout call.
 ---@field unloadLayout fun(widgets: MyGUI.Widget[])
---- Returns the current GUI viewport dimensions in pixels as two integers: width, height.
----@field getViewSize fun(): integer, integer
---- Returns the current GUI viewport width in pixels.
----@field getViewWidth fun(): integer
---- Returns the current GUI viewport height in pixels.
----@field getViewHeight fun(): integer
---- Returns true if a skin with the specified name is registered in the skin manager.
----@field isSkinExist fun(name: string): boolean
---- Returns the default skin name configured for the given widget type.
----@field getDefaultSkin fun(): string
---- Sets the default skin name to use when creating widgets of the given widget type.
----@field setDefaultSkin fun(skin: string)
 --- Moves the specified widget to the top of its layer rendering order within its current depth.
 ---@field upLayerItem fun(widget: MyGUI.Widget)
 --- Brings the specified widget to the front of its current layer.
@@ -4066,15 +3990,17 @@ taskPriority = {
 --- Singleton manager handling mouse and keyboard focus, capture, and event injection.
 ---@field InputManager MyGUI.InputManagerStatic
 --- Singleton manager controlling mouse cursor visibility, skin, and pointer graphics.
----@field PointerManager MyGUI.PointerManagerStatic
+---@field PointerManager MyGUI.PointerManagerStatics
 --- Singleton manager interfacing with system clipboard text transfer.
 ---@field ClipboardManager MyGUI.ClipboardManagerStatics
 --- Singleton manager parsing and instantiating XML UI layout resources.
 ---@field LayoutManager MyGUI.LayoutManagerStatic
 --- Singleton manager providing rendering viewport dimensions and texture services.
----@field RenderManager MyGUI.RenderManagerStatic
+---@field RenderManager MyGUI.RenderManagerStatics
+--- Class table of the MyGUI.ResourceManager singleton.
+---@field ResourceManager MyGUI.ResourceManagerStatics
 --- Singleton manager managing skin definitions, default skins, and skin resources.
----@field SkinManager MyGUI.SkinManagerStatic
+---@field SkinManager MyGUI.SkinManagerStatics
 --- Singleton manager managing UI rendering layers and widget z-ordering.
 ---@field LayerManager MyGUI.LayerManagerStatic
 --- Nested enum table `MyGUI.Align`.
@@ -20091,7 +20017,7 @@ taskPriority = {
 ---@field getSharedVertexDataAnimationType fun(self: Ogre.Mesh): integer
 ---@field getSharedVertexDataAnimationIncludesNormals fun(self: Ogre.Mesh): boolean
 ---@field getNumAnimations fun(self: Ogre.Mesh): integer
----@field getAnimation fun(self: Ogre.Mesh, index: integer): Ogre.Animation|nil
+---@field getAnimation (fun(self: Ogre.Mesh, name: string): Ogre.Animation|nil)|(fun(self: Ogre.Mesh, index: integer): Ogre.Animation|nil)
 ---@field removeAllAnimations fun(self: Ogre.Mesh)
 ---@field updateMaterialForAllSubMeshes fun(self: Ogre.Mesh)
 ---@field createPose fun(self: Ogre.Mesh, target: integer, name?: string): Ogre.Pose|nil
@@ -20099,6 +20025,9 @@ taskPriority = {
 ---@field getPose (fun(self: Ogre.Mesh, name: string): Ogre.Pose|nil)|(fun(self: Ogre.Mesh, index: integer): Ogre.Pose|nil)
 ---@field removePose (fun(self: Ogre.Mesh, name: string))|(fun(self: Ogre.Mesh, index: integer))
 ---@field removeAllPoses fun(self: Ogre.Mesh)
+---@field createAnimation fun(self: Ogre.Mesh, name: string, length: number): Ogre.Animation|nil
+---@field hasAnimation fun(self: Ogre.Mesh, name: string): boolean
+---@field removeAnimation fun(self: Ogre.Mesh, name: string)
 
 --- Engine class `Ogre.MeshManager`.
 ---@class Ogre.MeshManager : Ogre.ResourceManager
@@ -20167,6 +20096,7 @@ taskPriority = {
 ---@class Ogre.MovableObject
 ---@field setName fun(self: Ogre.MovableObject, name: string)
 ---@field getName fun(self: Ogre.MovableObject): string
+---@field getMovableType fun(self: Ogre.MovableObject): string
 ---@field getParentNode fun(self: Ogre.MovableObject): Ogre.Node|nil
 ---@field getParentSceneNode fun(self: Ogre.MovableObject): Ogre.SceneNode|nil
 ---@field isAttached fun(self: Ogre.MovableObject): boolean
@@ -20225,6 +20155,25 @@ taskPriority = {
 ---@field mDisableEvents boolean
 --- The MyGUI::TextBox widget displaying the multi-slider group label.
 ---@field mName MyGUI.Widget
+
+--- Singleton holding every MyGUI resource: skins, layout templates, images and fonts.
+---@class MyGUI.ResourceManager
+--- Loads a MyGUI resource XML file; returns false when it fails.
+---@field load fun(self: MyGUI.ResourceManager, _file: string): boolean
+--- Returns true when a resource of that name exists.
+---@field isExist fun(self: MyGUI.ResourceManager, _name: string): boolean
+--- Removes the named resource; returns false when none exists. Widgets still using it keep a dangling reference.
+---@field removeByName fun(self: MyGUI.ResourceManager, _name: string): boolean
+--- Returns the number of resources.
+---@field getCount fun(self: MyGUI.ResourceManager): integer
+--- Returns the XML category name resources are loaded under.
+---@field getCategoryName fun(self: MyGUI.ResourceManager): string
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.ResourceManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.ResourceManager|nil
+--- Returns the singleton's class name, `ResourceManager`.
+---@field getClassTypeName fun(): string
 
 --- Master navigation system integrating Havok AI (hkaiWorld). Manages asynchronous pathfinding queries, outdoor terrain sectors, interior building NavMesh instances, door traversal gates, and origin shifts. Interacts directly with `HavokCharacter` for character agent path following, `ZoneMap` for outdoor terrain tile streaming, `Building` for interior navigational cutouts and door states, and `ThreadClass` for dedicated background multi-threaded path calculation.
 ---@class NavMesh : ThreadClass
@@ -21237,6 +21186,31 @@ taskPriority = {
 ---@field setUnloaded fun(self: PlatoonHandleContainerList, handle: hand)
 ---@field destroy fun(self: PlatoonHandleContainerList, handle: hand)
 
+--- Singleton controlling the mouse pointer: its image, default pointer, layer and visibility.
+---@class MyGUI.PointerManager
+--- Shows or hides the mouse pointer.
+---@field setVisible fun(self: MyGUI.PointerManager, _visible: boolean)
+--- Returns true when the mouse pointer is shown.
+---@field isVisible fun(self: MyGUI.PointerManager): boolean
+--- Sets the pointer image by resource name (such as `arrow` or `hand`).
+---@field setPointer fun(self: MyGUI.PointerManager, _name: string)
+--- Restores the default pointer image.
+---@field resetToDefaultPointer fun(self: MyGUI.PointerManager)
+--- Returns the resource name of the default pointer.
+---@field getDefaultPointer fun(self: MyGUI.PointerManager): string
+--- Sets the resource name of the default pointer.
+---@field setDefaultPointer fun(self: MyGUI.PointerManager, _value: string)
+--- Returns the name of the layer the pointer is drawn on.
+---@field getLayerName fun(self: MyGUI.PointerManager): string
+--- Sets the layer the pointer is drawn on.
+---@field setLayerName fun(self: MyGUI.PointerManager, _value: string)
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.PointerManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.PointerManager|nil
+--- Returns the singleton's class name, `PointerManager`.
+---@field getClassTypeName fun(): string
+
 --- Maintains UI state, status overlays, and update triggers for a character portrait in squad lists.
 ---@class PortraitData
 --- Returns the Character instance associated with this portrait, or nil if unloaded.
@@ -21988,6 +21962,17 @@ taskPriority = {
 --- Whether open war is active with the target faction.
 ---@field war boolean
 
+--- Singleton for MyGUI's rendering; the game provides it through MyGUI's Ogre platform.
+---@class MyGUI.RenderManager
+--- Returns the size of the GUI view in pixels.
+---@field getViewSize fun(self: MyGUI.RenderManager): MyGUI.IntSize
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.RenderManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.RenderManager|nil
+--- Returns the singleton's class name, `RenderManager`.
+---@field getClassTypeName fun(): string
+
 --- Engine class `Ogre.RenderQueue`.
 ---@class Ogre.RenderQueue
 
@@ -22019,6 +22004,7 @@ taskPriority = {
 ---@field suggestPixelFormat fun(self: Ogre.RenderTarget): Ogre.PixelFormat
 ---@field writeContentsToFile fun(self: Ogre.RenderTarget, filename: string)
 ---@field writeContentsToTimestampedFile fun(self: Ogre.RenderTarget, filenamePrefix: string, filenameSuffix: string): string
+---@field requiresTextureFlipping fun(self: Ogre.RenderTarget): boolean
 ---@field getTriangleCount fun(self: Ogre.RenderTarget): integer
 ---@field getBatchCount fun(self: Ogre.RenderTarget): integer
 ---@field isPrimary fun(self: Ogre.RenderTarget): boolean
@@ -22062,6 +22048,7 @@ taskPriority = {
 ---@field setVSyncInterval fun(self: Ogre.RenderWindow, interval: integer)
 ---@field getVSyncInterval fun(self: Ogre.RenderWindow): integer
 ---@field isActive fun(self: Ogre.RenderWindow): boolean
+---@field isClosed fun(self: Ogre.RenderWindow): boolean
 ---@field isPrimary fun(self: Ogre.RenderWindow): boolean
 ---@field isFullScreen fun(self: Ogre.RenderWindow): boolean
 ---@field getMetrics fun(self: Ogre.RenderWindow): integer, integer, integer, integer, integer
@@ -22645,6 +22632,7 @@ taskPriority = {
 --- Engine class `Ogre.SceneManager`.
 ---@class Ogre.SceneManager
 ---@field getName fun(self: Ogre.SceneManager): string
+---@field getTypeName fun(self: Ogre.SceneManager): string
 ---@field getNumWorkerThreads fun(self: Ogre.SceneManager): integer
 ---@field createCamera fun(self: Ogre.SceneManager, name: string, notShadowCaster?: boolean, forCubemapping?: boolean): Ogre.Camera|nil
 ---@field findCamera fun(self: Ogre.SceneManager, name: Ogre.IdString): Ogre.Camera|nil
@@ -23195,7 +23183,7 @@ taskPriority = {
 ---@field setBindingPose fun(self: Ogre.Skeleton)
 ---@field reset fun(self: Ogre.Skeleton, resetManualBones?: boolean)
 ---@field getNumAnimations fun(self: Ogre.Skeleton): integer
----@field getAnimation fun(self: Ogre.Skeleton, index: integer): Ogre.Animation|nil
+---@field getAnimation (fun(self: Ogre.Skeleton, name: string): Ogre.Animation|nil)|(fun(self: Ogre.Skeleton, index: integer): Ogre.Animation|nil)
 ---@field getBlendMode fun(self: Ogre.Skeleton): integer
 ---@field setBlendMode fun(self: Ogre.Skeleton, state: integer)
 ---@field optimiseAllAnimations fun(self: Ogre.Skeleton, preservingIdentityNodeTracks?: boolean)
@@ -23203,6 +23191,9 @@ taskPriority = {
 ---@field removeAllLinkedSkeletonAnimationSources fun(self: Ogre.Skeleton)
 ---@field getManualBonesDirty fun(self: Ogre.Skeleton): boolean
 ---@field hasManualBones fun(self: Ogre.Skeleton): boolean
+---@field createAnimation fun(self: Ogre.Skeleton, name: string, length: number): Ogre.Animation|nil
+---@field hasAnimation fun(self: Ogre.Skeleton, name: string): boolean
+---@field removeAnimation fun(self: Ogre.Skeleton, name: string)
 
 --- Engine class `Ogre.SkeletonPtr`.
 ---@class Ogre.SkeletonPtr
@@ -23212,6 +23203,21 @@ taskPriority = {
 ---@field getPointer fun(self: Ogre.SkeletonPtr): Ogre.Skeleton|nil
 ---@field isNull fun(self: Ogre.SkeletonPtr): boolean
 ---@field setNull fun(self: Ogre.SkeletonPtr)
+
+--- Singleton holding the skin resources and the default skin.
+---@class MyGUI.SkinManager
+--- Returns true when a skin resource of that name exists. Layout templates are not skins; `ResourceManager:isExist` finds any resource.
+---@field isExist fun(self: MyGUI.SkinManager, _name: string): boolean
+--- Returns the skin used when a requested skin does not exist.
+---@field getDefaultSkin fun(self: MyGUI.SkinManager): string
+--- Sets the skin used when a requested skin does not exist.
+---@field setDefaultSkin fun(self: MyGUI.SkinManager, _value: string)
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.SkinManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.SkinManager|nil
+--- Returns the singleton's class name, `SkinManager`.
+---@field getClassTypeName fun(): string
 
 --- Customizable MyGUI slider widget displaying a descriptive label, scrollbar, and numeric value read-out.
 ---@class Slider : MyGUI.Widget
@@ -24096,6 +24102,8 @@ taskPriority = {
 ---@field setPreferredBitDepths fun(self: Ogre.TextureManager, integerBits: integer, floatBits: integer, reloadTextures?: boolean)
 ---@field isFormatSupported fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer): boolean
 ---@field isEquivalentFormatSupported fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer): boolean
+---@field getNativeFormat fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer): Ogre.PixelFormat
+---@field isHardwareFilteringSupported fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer, preciseFormatOnly?: boolean): boolean
 ---@field setDefaultNumMipmaps fun(self: Ogre.TextureManager, num: integer)
 ---@field getDefaultNumMipmaps fun(self: Ogre.TextureManager): integer
 ---@field getSingleton fun(): Ogre.TextureManager
@@ -26981,6 +26989,15 @@ taskPriority = {
 ---@field setDefaultVisibilityFlags fun(flags: integer)
 ---@field getDefaultVisibilityFlags fun(): integer
 
+--- Static functions registered on the `MyGUI.ResourceManager` global table.
+---@class MyGUI.ResourceManagerStatics
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.ResourceManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.ResourceManager|nil
+--- Returns the singleton's class name, `ResourceManager`.
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `NavMesh` global table.
 ---@class NavMeshStatics
 --- Generates a unique 32-bit hash key identifier for a building handle or zone coordinate.
@@ -27043,8 +27060,12 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.PointerManager` global table.
 ---@class MyGUI.PointerManagerStatics
---- Returns the singleton instance of PointerManager.
----@field getInstance fun(): MyGUI.PointerManager|nil
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.PointerManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.PointerManager|nil
+--- Returns the singleton's class name, `PointerManager`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `PortraitMainCellView` global table.
 ---@class PortraitMainCellViewStatics
@@ -27111,8 +27132,12 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.RenderManager` global table.
 ---@class MyGUI.RenderManagerStatics
---- Returns the singleton instance of RenderManager.
----@field getInstance fun(): MyGUI.RenderManager|nil
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.RenderManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.RenderManager|nil
+--- Returns the singleton's class name, `RenderManager`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `Ogre.RenderTarget_FrameStats` global table.
 ---@class Ogre.RenderTarget_FrameStatsStatics
@@ -27190,8 +27215,12 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.SkinManager` global table.
 ---@class MyGUI.SkinManagerStatics
---- Returns the singleton instance of SkinManager.
----@field getInstance fun(): MyGUI.SkinManager|nil
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.SkinManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.SkinManager|nil
+--- Returns the singleton's class name, `SkinManager`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `Ogre.Sphere` global table.
 ---@class Ogre.SphereStatics
@@ -27817,6 +27846,11 @@ Ogre.MeshPtr = {}
 ---@type Ogre.MovableObjectStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.MovableObject = {}
+
+--- Global table of static functions for `MyGUI.ResourceManager`.
+---@type MyGUI.ResourceManagerStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ResourceManager = {}
 
 --- Global table of static functions for `NavMesh`.
 ---@type NavMeshStatics

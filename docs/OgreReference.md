@@ -851,12 +851,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 89 | `const Ogre::MaterialPtr & getMaterial(...)` | not exported from OgreMain_x64 |
 | 95 | `Ogre::Technique * getTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
-| 98 | `void getRenderOperation(...)` | not exported from OgreMain_x64 |
-| 144 | `void getWorldTransforms(...)` | not exported from OgreMain_x64 |
-| 211 | `Ogre::Real getSquaredViewDepth(...)` | not exported from OgreMain_x64 |
-| 217 | `const Ogre::LightList & getLights(...)` | not exported from OgreMain_x64 |
+| 98 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| 144 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
+| 217 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 308 | `void _updateCustomGpuParameter(...)` | internal API (underscore prefix) |
 | 345 | `void setUserAny(...)` | deprecated |
 | 350 | `const Ogre::Any & getUserAny(...)` | deprecated |
@@ -974,7 +972,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 **From [`Ogre.MovableObject`](#ogremovableobject):**
 
 - Fields: `mGlobalIndex`, `mParentIndex`
-- Methods: `addQueryFlags`, `addVisibilityFlags`, `detachFromParent`, `getCastShadows`, `getId`, `getLightMask`, `getLocalAabb`, `getName`, `getParentNode`, `getParentSceneNode`, `getQueryFlags`, `getReceivesShadows`, `getRenderingDistance`, `getRenderingMinPixelSize`, `getRenderQueueGroup`, `getVisibilityFlags`, `getVisible`, `getWorldAabb`, `getWorldAabbUpdated`, `getWorldRadius`, `getWorldRadiusUpdated`, `instanceBatchCullFrustumThreaded`, `isAttached`, `isDebugDisplayEnabled`, `isStatic`, `isVisible`, `removeQueryFlags`, `removeVisibilityFlags`, `setCastShadows`, `setDebugDisplayEnabled`, `setLightMask`, `setLocalAabb`, `setName`, `setQueryFlags`, `setRenderingDistance`, `setRenderingMinPixelSize`, `setRenderQueueGroup`, `setRenderQueueGroupAndPriority`, `setStatic`, `setVisibilityFlags`, `setVisible`
+- Methods: `addQueryFlags`, `addVisibilityFlags`, `detachFromParent`, `getCastShadows`, `getId`, `getLightMask`, `getLocalAabb`, `getMovableType`, `getName`, `getParentNode`, `getParentSceneNode`, `getQueryFlags`, `getReceivesShadows`, `getRenderingDistance`, `getRenderingMinPixelSize`, `getRenderQueueGroup`, `getVisibilityFlags`, `getVisible`, `getWorldAabb`, `getWorldAabbUpdated`, `getWorldRadius`, `getWorldRadiusUpdated`, `instanceBatchCullFrustumThreaded`, `isAttached`, `isDebugDisplayEnabled`, `isStatic`, `isVisible`, `removeQueryFlags`, `removeVisibilityFlags`, `setCastShadows`, `setDebugDisplayEnabled`, `setLightMask`, `setLocalAabb`, `setName`, `setQueryFlags`, `setRenderingDistance`, `setRenderingMinPixelSize`, `setRenderQueueGroup`, `setRenderQueueGroupAndPriority`, `setStatic`, `setVisibilityFlags`, `setVisible`
 - Static methods: `getDefaultQueryFlags`, `getDefaultVisibilityFlags`, `setDefaultQueryFlags`, `setDefaultVisibilityFlags`
 
 ### Skipped Members
@@ -1290,12 +1288,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 89 | `const Ogre::MaterialPtr & getMaterial(...)` | not exported from OgreMain_x64 |
 | 95 | `Ogre::Technique * getTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
-| 98 | `void getRenderOperation(...)` | not exported from OgreMain_x64 |
-| 144 | `void getWorldTransforms(...)` | not exported from OgreMain_x64 |
-| 211 | `Ogre::Real getSquaredViewDepth(...)` | not exported from OgreMain_x64 |
-| 217 | `const Ogre::LightList & getLights(...)` | not exported from OgreMain_x64 |
+| 98 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| 144 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
+| 217 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 308 | `void _updateCustomGpuParameter(...)` | internal API (underscore prefix) |
 | 345 | `void setUserAny(...)` | deprecated |
 | 350 | `const Ogre::Any & getUserAny(...)` | deprecated |
@@ -1775,7 +1771,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getSharedVertexDataAnimationType | `` | `integer` | `OgreMesh.h:852` | `obj:getSharedVertexDataAnimationType()` |
 | getSharedVertexDataAnimationIncludesNormals | `` | `boolean` | `OgreMesh.h:855` | `obj:getSharedVertexDataAnimationIncludesNormals()` |
 | getNumAnimations | `` | `integer` | `OgreMesh.h:885` | `obj:getNumAnimations()` |
-| getAnimation | `index: integer` | `Ogre.Animation\|nil` | `OgreMesh.h:889` | `obj:getAnimation(index)` |
+| getAnimation [1] | `name: string` | `Ogre.Animation\|nil` | `OgreAnimation.h:68` | `obj:getAnimation(name)` |
+| getAnimation [2] | `index: integer` | `Ogre.Animation\|nil` | `OgreMesh.h:889` | `obj:getAnimation(index)` |
 | removeAllAnimations | `` | `void` | `OgreMesh.h:892` | `obj:removeAllAnimations()` |
 | updateMaterialForAllSubMeshes | `` | `void` | `OgreMesh.h:910` | `obj:updateMaterialForAllSubMeshes()` |
 | createPose | `target: integer, name?: string` | `Ogre.Pose\|nil` | `OgreMesh.h:929` | `obj:createPose(target, name)` |
@@ -1785,6 +1782,9 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | removePose [1] | `name: string` | `void` | `OgreMesh.h:945` | `obj:removePose(name)` |
 | removePose [2] | `index: integer` | `void` | `OgreMesh.h:940` | `obj:removePose(index)` |
 | removeAllPoses | `` | `void` | `OgreMesh.h:947` | `obj:removeAllPoses()` |
+| createAnimation | `name: string, length: number` | `Ogre.Animation\|nil` | `OgreAnimation.h:71` | `obj:createAnimation(name, length)` |
+| hasAnimation | `name: string` | `boolean` | `OgreAnimation.h:74` | `obj:hasAnimation(name)` |
+| removeAnimation | `name: string` | `void` | `OgreAnimation.h:77` | `obj:removeAnimation(name)` |
 
 ### Inherited Members
 **From [`Ogre.Resource`](#ogreresource):**
@@ -1795,12 +1795,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 62 | `unsigned short getNumAnimations(...)` | not exported from OgreMain_x64 |
-| 65 | `Ogre::Animation * getAnimation(...)` | not exported from OgreMain_x64 |
-| 68 | `Ogre::Animation * getAnimation(...)` | not exported from OgreMain_x64 |
-| 71 | `Ogre::Animation * createAnimation(...)` | not exported from OgreMain_x64 |
-| 74 | `bool hasAnimation(...)` | not exported from OgreMain_x64 |
-| 77 | `void removeAnimation(...)` | not exported from OgreMain_x64 |
 | 249 | `Ogre::ushort _getSubMeshIndex(...)` | internal API (underscore prefix) |
 | 281 | `Ogre::Mesh::SubMeshIterator getSubMeshIterator(...)` | Ogre iterator type |
 | 349 | `void _setBounds(...)` | internal API (underscore prefix) |
@@ -1891,7 +1885,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 367 | `Ogre::PatchMeshPtr createBezierPatch(...)` | unsupported return type (Ogre::PatchMeshPtr) |
 | 428 | `void setListener(...)` | requires a C++ listener implementation |
 | 432 | `Ogre::MeshSerializerListener * getListener(...)` | requires a C++ listener implementation |
-| 516 | `void loadResource(...)` | not exported from OgreMain_x64 |
 
 ## Ogre.MeshPtr
 **Header:** `extern/KenshiLib/Include/ogre/OgreSharedPtr.h`
@@ -1948,6 +1941,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|---|---|
 | setName | `name: string` | `void` | `OgreMovableObject.h:170` | `obj:setName(name)` |
 | getName | `` | `string` | `OgreMovableObject.h:173` | `obj:getName()` |
+| getMovableType | `` | `string` | `OgreMovableObject.h:176` | `obj:getMovableType()` |
 | getParentNode | `` | `Ogre.Node\|nil` | `OgreMovableObject.h:179` | `obj:getParentNode()` |
 | getParentSceneNode | `` | `Ogre.SceneNode\|nil` | `OgreMovableObject.h:181` | `obj:getParentSceneNode()` |
 | isAttached | `` | `boolean` | `OgreMovableObject.h:188` | `obj:isAttached()` |
@@ -2003,7 +1997,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 81 | `bool operator_call(...)` | operator |
 | 165 | `void _notifyManager(...)` | internal API (underscore prefix) |
 | 167 | `Ogre::SceneManager * _getManager(...)` | internal API (underscore prefix) |
-| 176 | `const Ogre::String & getMovableType(...)` | not exported from OgreMain_x64 |
 | 185 | `void _notifyAttached(...)` | internal API (underscore prefix) |
 | 194 | `void _notifyParentNodeMemoryChanged(...)` | internal API (underscore prefix) |
 | 219 | `void _notifyStaticDirty(...)` | internal API (underscore prefix) |
@@ -2024,7 +2017,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 520 | `const Ogre::LightList & queryLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 541 | `Ogre::LightList * _getLightList(...)` | internal API (underscore prefix) |
 | 543 | `const Ogre::FastArray<unsigned char> & getCurrentMaterialLod(...)` | returns unbound Ogre type Ogre::FastArray<unsigned char> (tier 3) |
-| 576 | `void visitRenderables(...)` | not exported from OgreMain_x64 |
+| 576 | `void visitRenderables(...)` | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
 | 65 | `const Ogre::FastArray<Ogre::Real> c_DefaultLodMesh` | returns unbound Ogre type Ogre::FastArray<Ogre::Real> (tier 3) |
 
 ## Ogre.Node
@@ -2286,7 +2279,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Inherited Members
 **From [`Ogre.Skeleton`](#ogreskeleton):**
 
-- Methods: `createBone`, `getBlendMode`, `getBone`, `getManualBonesDirty`, `getNumBones`, `getRootBone`, `hasBone`, `hasManualBones`, `optimiseAllAnimations`, `reset`, `setBindingPose`, `setBlendMode`
+- Methods: `createAnimation`, `createBone`, `getBlendMode`, `getBone`, `getManualBonesDirty`, `getNumBones`, `getRootBone`, `hasAnimation`, `hasBone`, `hasManualBones`, `optimiseAllAnimations`, `removeAnimation`, `reset`, `setBindingPose`, `setBlendMode`
 
 **From [`Ogre.Resource`](#ogreresource):**
 
@@ -2784,6 +2777,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | suggestPixelFormat | `` | `Ogre.PixelFormat` | `OgreRenderTarget.h:240` | `obj:suggestPixelFormat()` |
 | writeContentsToFile | `filename: string` | `void` | `OgreRenderTarget.h:243` | `obj:writeContentsToFile(filename)` |
 | writeContentsToTimestampedFile | `filenamePrefix: string, filenameSuffix: string` | `string` | `OgreRenderTarget.h:247` | `obj:writeContentsToTimestampedFile(filenamePrefix, filenameSuffix)` |
+| requiresTextureFlipping | `` | `boolean` | `OgreRenderTarget.h:249` | `obj:requiresTextureFlipping()` |
 | getTriangleCount | `` | `integer` | `OgreRenderTarget.h:252` | `obj:getTriangleCount()` |
 | getBatchCount | `` | `integer` | `OgreRenderTarget.h:254` | `obj:getBatchCount()` |
 | isPrimary | `` | `boolean` | `OgreRenderTarget.h:262` | `obj:isPrimary()` |
@@ -2806,8 +2800,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 205 | `void addListener(...)` | requires a C++ listener implementation |
 | 207 | `void removeListener(...)` | requires a C++ listener implementation |
 | 209 | `void removeAllListeners(...)` | requires a C++ listener implementation |
-| 235 | `void copyContentsToMemory(...)` | not exported from OgreMain_x64 |
-| 249 | `bool requiresTextureFlipping(...)` | not exported from OgreMain_x64 |
+| 235 | `void copyContentsToMemory(...)` | returns unbound Ogre type Ogre::PixelBox (tier 3) |
 | 307 | `Ogre::RenderTarget::Impl * _getImpl(...)` | internal API (underscore prefix) |
 | 332 | `void _beginUpdate(...)` | internal API (underscore prefix) |
 | 334 | `void _updateViewportCullPhase01(...)` | internal API (underscore prefix) |
@@ -2853,6 +2846,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | setVSyncInterval | `interval: integer` | `void` | `OgreRenderWindow.h:172` | `obj:setVSyncInterval(interval)` |
 | getVSyncInterval | `` | `integer` | `OgreRenderWindow.h:177` | `obj:getVSyncInterval()` |
 | isActive | `` | `boolean` | `OgreRenderWindow.h:182` | `obj:isActive()` |
+| isClosed | `` | `boolean` | `OgreRenderWindow.h:186` | `obj:isClosed()` |
 | isPrimary | `` | `boolean` | `OgreRenderWindow.h:194` | `obj:isPrimary()` |
 | isFullScreen | `` | `boolean` | `OgreRenderWindow.h:198` | `obj:isFullScreen()` |
 | getMetrics | `` | `integer, integer, integer, integer, integer` | `OgreRenderWindow.h:203` | `obj:getMetrics()` |
@@ -2864,7 +2858,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Inherited Members
 **From [`Ogre.RenderTarget`](#ogrerendertarget):**
 
-- Methods: `addViewport`, `detachDepthBuffer`, `getBatchCount`, `getColourDepth`, `getDepthBufferPool`, `getFSAA`, `getFSAAHint`, `getHeight`, `getName`, `getNumViewports`, `getPriority`, `getStatistics`, `getTriangleCount`, `getViewport`, `getWidth`, `isFsaaResolveDirty`, `isHardwareGammaEnabled`, `isStereoEnabled`, `removeAllViewports`, `removeViewport`, `resetStatistics`, `setActive`, `setDepthBufferPool`, `setFSAA`, `setFsaaResolveDirty`, `setPriority`, `writeContentsToFile`, `writeContentsToTimestampedFile`
+- Methods: `addViewport`, `detachDepthBuffer`, `getBatchCount`, `getColourDepth`, `getDepthBufferPool`, `getFSAA`, `getFSAAHint`, `getHeight`, `getName`, `getNumViewports`, `getPriority`, `getStatistics`, `getTriangleCount`, `getViewport`, `getWidth`, `isFsaaResolveDirty`, `isHardwareGammaEnabled`, `isStereoEnabled`, `removeAllViewports`, `removeViewport`, `requiresTextureFlipping`, `resetStatistics`, `setActive`, `setDepthBufferPool`, `setFSAA`, `setFsaaResolveDirty`, `setPriority`, `writeContentsToFile`, `writeContentsToTimestampedFile`
 
 ### Skipped Members
 | Header Line | Declaration | Reason |
@@ -2873,8 +2867,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 115 | `void setFullscreen(...)` | owned by the game's startup and shutdown |
 | 120 | `void destroy(...)` | owned by the game's startup and shutdown |
 | 124 | `void resize(...)` | owned by the game's startup and shutdown |
-| 134 | `void reposition(...)` | not exported from OgreMain_x64 |
-| 186 | `bool isClosed(...)` | not exported from OgreMain_x64 |
+| 134 | `void reposition(...)` | owned by the game's startup and shutdown |
 
 ## Ogre.Resource
 **Header:** `extern/KenshiLib/Include/ogre/OgreResource.h`
@@ -3054,9 +3047,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 71 | `const Ogre::StringVector & getScriptPatterns(...)` | not exported from OgreMain_x64 |
-| 78 | `void parseScript(...)` | not exported from OgreMain_x64 |
-| 87 | `Ogre::Real getLoadingOrder(...)` | not exported from OgreMain_x64 |
+| 71 | `const Ogre::StringVector & getScriptPatterns(...)` | unsupported return type (Ogre::StringVector) |
+| 78 | `void parseScript(...)` | unsupported arg type (Ogre::DataStreamPtr) |
 | 146 | `Ogre::ResourcePtr createResource(...)` | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | 164 | `Ogre::ResourceManager::ResourceCreateOrRetrieveResult createOrRetrieve(...)` | unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult) |
 | 213 | `void unloadAll(...)` | owned by the game's startup and shutdown |
@@ -3233,6 +3225,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
 | getName | `` | `string` | `OgreSceneManager.h:1169` | `obj:getName()` |
+| getTypeName | `` | `string` | `OgreSceneManager.h:1177` | `obj:getTypeName()` |
 | getNumWorkerThreads | `` | `integer` | `OgreSceneManager.h:1179` | `obj:getNumWorkerThreads()` |
 | createCamera | `name: string, notShadowCaster?: boolean, forCubemapping?: boolean` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1197` | `obj:createCamera(name, notShadowCaster, forCubemapping)` |
 | findCamera | `name: Ogre.IdString` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1205` | `obj:findCamera(name)` |
@@ -3368,7 +3361,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|
 | 917 | `Ogre::SceneManager::RenderContext * _pauseRendering(...)` | internal API (underscore prefix) |
 | 921 | `void _resumeRendering(...)` | internal API (underscore prefix) |
-| 1177 | `const Ogre::String & getTypeName(...)` | not exported from OgreMain_x64 |
 | 1231 | `void destroyAllCameras(...)` | owned by the game's startup and shutdown |
 | 1245 | `const Ogre::LightListInfo & getGlobalLightList(...)` | returns unbound Ogre type Ogre::LightListInfo (tier 3) |
 | 1249 | `const Ogre::PlaneList & getLightClippingPlanes(...)` | unsupported return type (Ogre::PlaneList) |
@@ -3549,7 +3541,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | setBindingPose | `` | `void` | `OgreSkeleton.h:197` | `obj:setBindingPose()` |
 | reset | `resetManualBones?: boolean` | `void` | `OgreSkeleton.h:208` | `obj:reset(resetManualBones)` |
 | getNumAnimations | `` | `integer` | `OgreSkeleton.h:280` | `obj:getNumAnimations()` |
-| getAnimation | `index: integer` | `Ogre.Animation\|nil` | `OgreSkeleton.h:287` | `obj:getAnimation(index)` |
+| getAnimation [1] | `name: string` | `Ogre.Animation\|nil` | `OgreAnimation.h:68` | `obj:getAnimation(name)` |
+| getAnimation [2] | `index: integer` | `Ogre.Animation\|nil` | `OgreSkeleton.h:287` | `obj:getAnimation(index)` |
 | getBlendMode | `` | `integer` | `OgreSkeleton.h:291` | `obj:getBlendMode()` |
 | setBlendMode | `state: integer` | `void` | `OgreSkeleton.h:293` | `obj:setBlendMode(state)` |
 | optimiseAllAnimations | `preservingIdentityNodeTracks?: boolean` | `void` | `OgreSkeleton.h:303` | `obj:optimiseAllAnimations(preservingIdentityNodeTracks)` |
@@ -3557,6 +3550,9 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | removeAllLinkedSkeletonAnimationSources | `` | `void` | `OgreSkeleton.h:341` | `obj:removeAllLinkedSkeletonAnimationSources()` |
 | getManualBonesDirty | `` | `boolean` | `OgreSkeleton.h:357` | `obj:getManualBonesDirty()` |
 | hasManualBones | `` | `boolean` | `OgreSkeleton.h:359` | `obj:hasManualBones()` |
+| createAnimation | `name: string, length: number` | `Ogre.Animation\|nil` | `OgreAnimation.h:71` | `obj:createAnimation(name, length)` |
+| hasAnimation | `name: string` | `boolean` | `OgreAnimation.h:74` | `obj:hasAnimation(name)` |
+| removeAnimation | `name: string` | `void` | `OgreAnimation.h:77` | `obj:removeAnimation(name)` |
 
 ### Inherited Members
 **From [`Ogre.Resource`](#ogreresource):**
@@ -3567,12 +3563,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 62 | `unsigned short getNumAnimations(...)` | not exported from OgreMain_x64 |
-| 65 | `Ogre::Animation * getAnimation(...)` | not exported from OgreMain_x64 |
-| 68 | `Ogre::Animation * getAnimation(...)` | not exported from OgreMain_x64 |
-| 71 | `Ogre::Animation * createAnimation(...)` | not exported from OgreMain_x64 |
-| 74 | `bool hasAnimation(...)` | not exported from OgreMain_x64 |
-| 77 | `void removeAnimation(...)` | not exported from OgreMain_x64 |
 | 180 | `Ogre::Skeleton::BoneIterator getRootBoneIterator(...)` | Ogre iterator type |
 | 182 | `Ogre::Skeleton::BoneIterator getBoneIterator(...)` | Ogre iterator type |
 | 183 | `Ogre::Skeleton::ConstBoneIterator getBoneIteratorConst(...)` | Ogre iterator type |
@@ -3696,19 +3686,17 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 89 | `const Ogre::MaterialPtr & getMaterial(...)` | not exported from OgreMain_x64 |
 | 95 | `Ogre::Technique * getTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
-| 98 | `void getRenderOperation(...)` | not exported from OgreMain_x64 |
-| 144 | `void getWorldTransforms(...)` | not exported from OgreMain_x64 |
+| 98 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
+| 144 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | 149 | `Ogre::Technique * getTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
 | 153 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
 | 182 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | 189 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 201 | `Ogre::VertexData * _getSkelAnimVertexData(...)` | internal API (underscore prefix) |
 | 210 | `Ogre::VertexData * _getSoftwareVertexAnimVertexData(...)` | internal API (underscore prefix) |
-| 211 | `Ogre::Real getSquaredViewDepth(...)` | not exported from OgreMain_x64 |
 | 215 | `Ogre::VertexData * _getHardwareVertexAnimVertexData(...)` | internal API (underscore prefix) |
-| 217 | `const Ogre::LightList & getLights(...)` | not exported from OgreMain_x64 |
+| 217 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 219 | `Ogre::TempBlendedBufferInfo * _getSkelAnimTempBufferInfo(...)` | internal API (underscore prefix) |
 | 223 | `Ogre::TempBlendedBufferInfo * _getVertexAnimTempBufferInfo(...)` | internal API (underscore prefix) |
 | 224 | `const Ogre::TempBlendedBufferInfo * _getVertexAnimTempBufferInfo(...)` | internal API (underscore prefix) |
@@ -3837,7 +3825,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|
 | 295 | `void loadRawData(...)` | unsupported arg type (Ogre::DataStreamPtr) |
 | 303 | `void _loadImages(...)` | internal API (underscore prefix) |
-| 382 | `Ogre::HardwarePixelBufferSharedPtr getBuffer(...)` | not exported from OgreMain_x64 |
+| 382 | `Ogre::HardwarePixelBufferSharedPtr getBuffer(...)` | returns unbound Ogre type Ogre::HardwarePixelBufferSharedPtr (tier 3) |
 | 396 | `void getCustomAttribute(...)` | raw pointer argument or return |
 | 406 | `void createShaderAccessPoint(...)` | pointer not confirmed as one value (Ogre::PixelFormat * format) |
 
@@ -3862,6 +3850,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | setPreferredBitDepths | `integerBits: integer, floatBits: integer, reloadTextures?: boolean` | `void` | `OgreTextureManager.h:401` | `obj:setPreferredBitDepths(integerBits, floatBits, reloadTextures)` |
 | isFormatSupported | `ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer` | `boolean` | `OgreTextureManager.h:419` | `obj:isFormatSupported(ttype, format, usage)` |
 | isEquivalentFormatSupported | `ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer` | `boolean` | `OgreTextureManager.h:424` | `obj:isEquivalentFormatSupported(ttype, format, usage)` |
+| getNativeFormat | `ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer` | `Ogre.PixelFormat` | `OgreTextureManager.h:429` | `obj:getNativeFormat(ttype, format, usage)` |
+| isHardwareFilteringSupported | `ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer, preciseFormatOnly?: boolean` | `boolean` | `OgreTextureManager.h:470` | `obj:isHardwareFilteringSupported(ttype, format, usage, preciseFormatOnly)` |
 | setDefaultNumMipmaps | `num: integer` | `void` | `OgreTextureManager.h:481` | `obj:setDefaultNumMipmaps(num)` |
 | getDefaultNumMipmaps | `` | `integer` | `OgreTextureManager.h:485` | `obj:getDefaultNumMipmaps()` |
 
@@ -3884,8 +3874,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 248 | `Ogre::TexturePtr loadRawData(...)` | unsupported arg type (Ogre::DataStreamPtr) |
 | 302 | `Ogre::TexturePtr createManual(...)` | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | 355 | `Ogre::TexturePtr createManual(...)` | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
-| 429 | `Ogre::PixelFormat getNativeFormat(...)` | not exported from OgreMain_x64 |
-| 470 | `bool isHardwareFilteringSupported(...)` | not exported from OgreMain_x64 |
 
 ## Ogre.TexturePtr
 **Header:** `extern/KenshiLib/Include/ogre/OgreSharedPtr.h`

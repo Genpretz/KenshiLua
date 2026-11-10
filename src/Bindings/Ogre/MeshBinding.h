@@ -68,5 +68,8 @@ public:
     static int getPose(lua_State* L);
     static int removePose(lua_State* L);
     static int removeAllPoses(lua_State* L);
+    static int createAnimation(lua_State* L);
+    static int hasAnimation(lua_State* L);
+    static int removeAnimation(lua_State* L);
 };
 } // namespace KenshiLua

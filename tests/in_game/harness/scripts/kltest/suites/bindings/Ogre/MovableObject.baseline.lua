@@ -20,6 +20,7 @@ local class = {
         { name = "getId", static = false },
         { name = "getLightMask", static = false },
         { name = "getLocalAabb", static = false },
+        { name = "getMovableType", static = false },
         { name = "getName", static = false },
         { name = "getParentNode", static = false },
         { name = "getParentSceneNode", static = false },

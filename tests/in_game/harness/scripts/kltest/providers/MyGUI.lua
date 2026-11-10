@@ -180,6 +180,13 @@ M.types = {
             return MyGUI.RenderManager.getInstance()
         end,
     },
+    ["MyGUI.ResourceManager"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.ResourceManager.getInstance()
+        end,
+    },
     ["MyGUI.SkinManager"] = {
         kind = "lua",
         phase = "menu",

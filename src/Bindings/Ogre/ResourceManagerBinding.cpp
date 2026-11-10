@@ -378,9 +378,8 @@ int ResourceManagerBinding::getVerbose(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 71: const Ogre::StringVector & getScriptPatterns(...) - not exported from OgreMain_x64
-  line 78: void parseScript(...) - not exported from OgreMain_x64
-  line 87: Ogre::Real getLoadingOrder(...) - not exported from OgreMain_x64
+  line 71: const Ogre::StringVector & getScriptPatterns(...) - unsupported return type (Ogre::StringVector)
+  line 78: void parseScript(...) - unsupported arg type (Ogre::DataStreamPtr)
   line 146: Ogre::ResourcePtr createResource(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 164: Ogre::ResourceManager::ResourceCreateOrRetrieveResult createOrRetrieve(...) - unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult)
   line 213: void unloadAll(...) - owned by the game's startup and shutdown

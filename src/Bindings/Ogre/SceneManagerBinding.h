@@ -20,6 +20,7 @@ public:
     static int tostring(lua_State* L);
 
     static int getName(lua_State* L);
+    static int getTypeName(lua_State* L);
     static int getNumWorkerThreads(lua_State* L);
     static int createCamera(lua_State* L);
     static int findCamera(lua_State* L);

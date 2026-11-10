@@ -394,6 +394,56 @@ int TextureManagerBinding::isEquivalentFormatSupported(lua_State* L)
     return luaL_error(L, "Ogre::TextureManager::isEquivalentFormatSupported: %s", error.c_str());
 }
 
+// Ogre::TextureManager::getNativeFormat(Ogre::TextureType ttype, Ogre::PixelFormat format, int usage) -> Ogre::PixelFormat  [OgreTextureManager.h:429, virtual]
+int TextureManagerBinding::getNativeFormat(lua_State* L)
+{
+    Ogre::TextureManager* self = TextureManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::TextureType ttype = (Ogre::TextureType)luaL_checkinteger(L, 2);
+        Ogre::PixelFormat format = (Ogre::PixelFormat)luaL_checkinteger(L, 3);
+        int usage = (int)luaL_checkinteger(L, 4);
+        Ogre::PixelFormat result = self->getNativeFormat(ttype, format, usage);
+        lua_pushinteger(L, (lua_Integer)result);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::TextureManager::getNativeFormat: %s", error.c_str());
+}
+
+// Ogre::TextureManager::isHardwareFilteringSupported(Ogre::TextureType ttype, Ogre::PixelFormat format, int usage, bool preciseFormatOnly = false) -> bool  [OgreTextureManager.h:470, virtual]
+int TextureManagerBinding::isHardwareFilteringSupported(lua_State* L)
+{
+    Ogre::TextureManager* self = TextureManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        Ogre::TextureType ttype = (Ogre::TextureType)luaL_checkinteger(L, 2);
+        Ogre::PixelFormat format = (Ogre::PixelFormat)luaL_checkinteger(L, 3);
+        int usage = (int)luaL_checkinteger(L, 4);
+        if (argc >= 4)
+        {
+            bool preciseFormatOnly = lua_toboolean(L, 5) != 0;
+            bool result = self->isHardwareFilteringSupported(ttype, format, usage, preciseFormatOnly);
+            lua_pushboolean(L, result ? 1 : 0);
+            return 1;
+        }
+        bool result = self->isHardwareFilteringSupported(ttype, format, usage);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::TextureManager::isHardwareFilteringSupported: %s", error.c_str());
+}
+
 // Ogre::TextureManager::setDefaultNumMipmaps(size_t num) -> void  [OgreTextureManager.h:481, exported]
 int TextureManagerBinding::setDefaultNumMipmaps(lua_State* L)
 {
@@ -473,8 +523,6 @@ Skipped methods needing manual binding:
   line 248: Ogre::TexturePtr loadRawData(...) - unsupported arg type (Ogre::DataStreamPtr)
   line 302: Ogre::TexturePtr createManual(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 355: Ogre::TexturePtr createManual(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
-  line 429: Ogre::PixelFormat getNativeFormat(...) - not exported from OgreMain_x64
-  line 470: bool isHardwareFilteringSupported(...) - not exported from OgreMain_x64
 */
 
 // Registration
@@ -504,6 +552,8 @@ void TextureManagerBinding::registerBinding(lua_State* L)
         { "setPreferredBitDepths", TextureManagerBinding::setPreferredBitDepths },
         { "isFormatSupported", TextureManagerBinding::isFormatSupported },
         { "isEquivalentFormatSupported", TextureManagerBinding::isEquivalentFormatSupported },
+        { "getNativeFormat", TextureManagerBinding::getNativeFormat },
+        { "isHardwareFilteringSupported", TextureManagerBinding::isHardwareFilteringSupported },
         { "setDefaultNumMipmaps", TextureManagerBinding::setDefaultNumMipmaps },
         { "getDefaultNumMipmaps", TextureManagerBinding::getDefaultNumMipmaps },
         { 0, 0 }

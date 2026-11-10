@@ -631,7 +631,6 @@ Skipped methods needing manual binding:
   line 367: Ogre::PatchMeshPtr createBezierPatch(...) - unsupported return type (Ogre::PatchMeshPtr)
   line 428: void setListener(...) - requires a C++ listener implementation
   line 432: Ogre::MeshSerializerListener * getListener(...) - requires a C++ listener implementation
-  line 516: void loadResource(...) - not exported from OgreMain_x64
 */
 
 // Registration

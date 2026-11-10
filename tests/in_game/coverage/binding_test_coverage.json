@@ -1180,14 +1180,19 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 10,
+        "methods": 11,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 4,
+        "covered_members": [
+          "getInstance",
+          "isVisible",
+          "setDefaultPointer",
+          "setVisible"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/PointerManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.PointerManager",
@@ -1199,16 +1204,13 @@
       },
       "suite_file": "MyGUI/PointerManager",
       "uncovered_members": [
-        "clearPointer",
+        "getClassTypeName",
         "getDefaultPointer",
-        "getInstance",
+        "getInstancePtr",
         "getLayerName",
-        "getVisible",
-        "isVisible",
-        "setDefaultPointer",
+        "resetToDefaultPointer",
         "setLayerName",
-        "setPointer",
-        "setVisible"
+        "setPointer"
       ],
       "untyped_properties": []
     },
@@ -1285,9 +1287,11 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getViewSize"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/RenderManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.RenderManager",
@@ -1299,10 +1303,45 @@
       },
       "suite_file": "MyGUI/RenderManager",
       "uncovered_members": [
+        "getClassTypeName",
         "getInstance",
-        "getViewHeight",
-        "getViewSize",
-        "getViewWidth"
+        "getInstancePtr"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 8,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 2,
+        "covered_members": [
+          "getCount",
+          "isExist"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ResourceManager.lua"
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ResourceManager",
+      "metatable": "KenshiLua.MyGUI.ResourceManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "MyGUI/ResourceManager",
+      "uncovered_members": [
+        "getCategoryName",
+        "getClassTypeName",
+        "getInstance",
+        "getInstancePtr",
+        "load",
+        "removeByName"
       ],
       "untyped_properties": []
     },
@@ -1399,14 +1438,18 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 4,
+        "methods": 6,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "getDefaultSkin",
+          "isExist",
+          "setDefaultSkin"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/SkinManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.SkinManager",
@@ -1418,10 +1461,9 @@
       },
       "suite_file": "MyGUI/SkinManager",
       "uncovered_members": [
-        "getDefaultSkin",
+        "getClassTypeName",
         "getInstance",
-        "isExist",
-        "setDefaultSkin"
+        "getInstancePtr"
       ],
       "untyped_properties": []
     },
@@ -1925,7 +1967,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 110,
+        "inherited": 111,
         "methods": 62,
         "properties": 0
       },
@@ -2142,7 +2184,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 43,
+        "inherited": 44,
         "methods": 41,
         "properties": 0
       },
@@ -2215,7 +2257,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 43,
+        "inherited": 44,
         "methods": 67,
         "properties": 0
       },
@@ -2398,7 +2440,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 43,
+        "inherited": 44,
         "methods": 0,
         "properties": 0
       },
@@ -2426,7 +2468,7 @@
       "baseline": {
         "cases": 6,
         "enums": 1,
-        "inherited": 43,
+        "inherited": 44,
         "methods": 40,
         "properties": 1
       },
@@ -2593,7 +2635,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 43,
+        "inherited": 44,
         "methods": 30,
         "properties": 0
       },
@@ -3036,7 +3078,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 27,
-        "methods": 49,
+        "methods": 52,
         "properties": 0
       },
       "blockers": [
@@ -3061,6 +3103,7 @@
         "buildTangentVectors",
         "clearBoneAssignments",
         "clone",
+        "createAnimation",
         "createPose",
         "createSubMesh",
         "destroySubMesh",
@@ -3083,6 +3126,7 @@
         "getSkeletonName",
         "getSubMesh",
         "getVertexBufferUsage",
+        "hasAnimation",
         "hasManualLodLevel",
         "hasSkeleton",
         "hasVertexAnimation",
@@ -3095,6 +3139,7 @@
         "prepareForShadowVolume",
         "removeAllAnimations",
         "removeAllPoses",
+        "removeAnimation",
         "removeLodLevels",
         "removePose",
         "setAutoBuildEdgeLists",
@@ -3190,7 +3235,7 @@
         "cases": 5,
         "enums": 0,
         "inherited": 0,
-        "methods": 45,
+        "methods": 46,
         "properties": 2
       },
       "blockers": [],
@@ -3218,6 +3263,7 @@
         "getId",
         "getLightMask",
         "getLocalAabb",
+        "getMovableType",
         "getName",
         "getParentNode",
         "getParentSceneNode",
@@ -3458,7 +3504,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 43,
+        "inherited": 46,
         "methods": 7,
         "properties": 0
       },
@@ -3783,7 +3829,7 @@
         "cases": 4,
         "enums": 2,
         "inherited": 0,
-        "methods": 33,
+        "methods": 34,
         "properties": 0
       },
       "blockers": [],
@@ -3826,6 +3872,7 @@
         "isStereoEnabled",
         "removeAllViewports",
         "removeViewport",
+        "requiresTextureFlipping",
         "resetStatistics",
         "setActive",
         "setDepthBufferPool",
@@ -3868,8 +3915,8 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 33,
-        "methods": 18,
+        "inherited": 34,
+        "methods": 19,
         "properties": 0
       },
       "blockers": [],
@@ -3892,6 +3939,7 @@
         "getVSyncInterval",
         "getViewPointToPixelScale",
         "isActive",
+        "isClosed",
         "isDeactivatedOnFocusChange",
         "isFullScreen",
         "isHidden",
@@ -4162,7 +4210,7 @@
         "cases": 4,
         "enums": 1,
         "inherited": 0,
-        "methods": 117,
+        "methods": 118,
         "properties": 0
       },
       "blockers": [],
@@ -4248,6 +4296,7 @@
         "getSkyDomeNode",
         "getSkyPlaneNode",
         "getSpecialCaseRenderQueueMode",
+        "getTypeName",
         "getVisibilityMask",
         "getWorldGeometryRenderQueue",
         "hasAnimation",
@@ -4356,7 +4405,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 27,
-        "methods": 16,
+        "methods": 19,
         "properties": 0
       },
       "blockers": [
@@ -4378,6 +4427,7 @@
       "suite_file": "Ogre/Skeleton",
       "uncovered_members": [
         "addLinkedSkeletonAnimationSource",
+        "createAnimation",
         "createBone",
         "getAnimation",
         "getBlendMode",
@@ -4386,10 +4436,12 @@
         "getNumAnimations",
         "getNumBones",
         "getRootBone",
+        "hasAnimation",
         "hasBone",
         "hasManualBones",
         "optimiseAllAnimations",
         "removeAllLinkedSkeletonAnimationSources",
+        "removeAnimation",
         "reset",
         "setBindingPose",
         "setBlendMode"
@@ -4643,7 +4695,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 13,
-        "methods": 15,
+        "methods": 17,
         "properties": 0
       },
       "blockers": [],
@@ -4664,12 +4716,14 @@
       "uncovered_members": [
         "getByName",
         "getDefaultNumMipmaps",
+        "getNativeFormat",
         "getPreferredFloatBitDepth",
         "getPreferredIntegerBitDepth",
         "getSingleton",
         "getSingletonPtr",
         "isEquivalentFormatSupported",
         "isFormatSupported",
+        "isHardwareFilteringSupported",
         "load",
         "loadImage",
         "prepare",
@@ -4998,10 +5052,10 @@
   "inventory": "luals/generated/binding_inventory.json",
   "libraries": {
     "MyGUI": {
-      "baseline_cases": 218,
-      "classes": 41,
-      "covered_members": 62,
-      "handwritten_cases": 28,
+      "baseline_cases": 221,
+      "classes": 42,
+      "covered_members": 72,
+      "handwritten_cases": 39,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.FlowDirection",
@@ -5011,11 +5065,11 @@
         "MyGUI.ResizingPolicy",
         "MyGUI.WidgetStyle"
       ],
-      "members": 613,
+      "members": 624,
       "no_provider": 15,
-      "uncovered_members": 551,
+      "uncovered_members": 552,
       "unreachable": 0,
-      "with_provider": 26
+      "with_provider": 27
     },
     "Ogre": {
       "baseline_cases": 264,
@@ -5049,9 +5103,9 @@
         "Ogre.TextureType",
         "Ogre.TextureUsage"
       ],
-      "members": 1441,
+      "members": 1453,
       "no_provider": 0,
-      "uncovered_members": 1362,
+      "uncovered_members": 1374,
       "unreachable": 11,
       "with_provider": 57
     }

@@ -15298,11 +15298,9 @@
           "line": 40,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createChildItemNode@ILayer@MyGUI@@UEAAPEAVILayerNode@2@XZ",
           "name": "createChildItemNode",
@@ -15328,11 +15326,9 @@
           "line": 41,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?destroyChildItemNode@ILayer@MyGUI@@UEAAXPEAVILayerNode@2@@Z",
           "name": "destroyChildItemNode",
@@ -15366,11 +15362,9 @@
           "line": 44,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?upChildItemNode@ILayer@MyGUI@@UEAAXPEAVILayerNode@2@@Z",
           "name": "upChildItemNode",
@@ -15405,11 +15399,9 @@
           "line": 47,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getEnumerator@ILayer@MyGUI@@UEBA?AV?$Enumerator@V?$vector@PEAVILayerNode@MyGUI@@V?$allocator@PEAVILayerNode@MyGUI@@@std@@@std@@@2@XZ",
           "name": "getEnumerator",
@@ -15439,11 +15431,9 @@
           "line": 49,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLayerNodeCount@ILayer@MyGUI@@UEBA_KXZ",
           "name": "getLayerNodeCount",
@@ -15468,11 +15458,9 @@
           "line": 51,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLayerNodeAt@ILayer@MyGUI@@UEBAPEAVILayerNode@2@_K@Z",
           "name": "getLayerNodeAt",
@@ -15507,11 +15495,9 @@
           "line": 54,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLayerItemByPoint@ILayer@MyGUI@@UEBAPEAVILayerItem@2@HH@Z",
           "name": "getLayerItemByPoint",
@@ -15553,11 +15539,9 @@
           "line": 57,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getPosition@ILayer@MyGUI@@UEBA?AU?$TPoint@H@types@2@HH@Z",
           "name": "getPosition",
@@ -15602,11 +15586,9 @@
           "line": 60,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getSize@ILayer@MyGUI@@UEBAAEBU?$TSize@H@types@2@XZ",
           "name": "getSize",
@@ -15637,11 +15619,9 @@
           "line": 63,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?renderToTarget@ILayer@MyGUI@@UEAAXPEAVIRenderTarget@2@_N@Z",
           "name": "renderToTarget",
@@ -15682,11 +15662,9 @@
           "line": 65,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?resizeView@ILayer@MyGUI@@UEAAXAEBU?$TSize@H@types@2@@Z",
           "name": "resizeView",
@@ -15770,11 +15748,9 @@
           "line": 24,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLayerItemByPoint@ILayerItem@MyGUI@@UEBAPEAV12@HH@Z",
           "name": "getLayerItemByPoint",
@@ -15816,11 +15792,9 @@
           "line": 25,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getLayerItemCoord@ILayerItem@MyGUI@@UEBAAEBU?$TCoord@H@types@2@XZ",
           "name": "getLayerItemCoord",
@@ -15851,11 +15825,9 @@
           "line": 27,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?resizeLayerItemView@ILayerItem@MyGUI@@UEAAXAEBU?$TSize@H@types@2@0@Z",
           "name": "resizeLayerItemView",
@@ -15908,11 +15880,9 @@
           "line": 29,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?attachItemToNode@ILayerItem@MyGUI@@UEAAXPEAVILayer@2@PEAVILayerNode@2@@Z",
           "name": "attachItemToNode",
@@ -15955,11 +15925,9 @@
           "line": 30,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?detachFromLayer@ILayerItem@MyGUI@@UEAAXXZ",
           "name": "detachFromLayer",
@@ -15983,11 +15951,9 @@
           "line": 31,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?upLayerItem@ILayerItem@MyGUI@@UEAAXXZ",
           "name": "upLayerItem",
@@ -16613,11 +16579,9 @@
           "line": 24,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?textureInvalidate@ITextureInvalidateListener@MyGUI@@UEAAXPEAVITexture@2@@Z",
           "name": "textureInvalidate",
@@ -16692,11 +16656,9 @@
           "line": 20,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?_unlinkWidget@IUnlinkWidget@MyGUI@@UEAAXPEAVWidget@2@@Z",
           "name": "_unlinkWidget",
@@ -39217,11 +39179,9 @@
           "line": 29,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createVertexBuffer@RenderManager@MyGUI@@UEAAPEAVIVertexBuffer@2@XZ",
           "name": "createVertexBuffer",
@@ -39247,11 +39207,9 @@
           "line": 31,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?destroyVertexBuffer@RenderManager@MyGUI@@UEAAXPEAVIVertexBuffer@2@@Z",
           "name": "destroyVertexBuffer",
@@ -39285,11 +39243,9 @@
           "line": 34,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?createTexture@RenderManager@MyGUI@@UEAAPEAVITexture@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "createTexture",
@@ -39332,11 +39288,9 @@
           "line": 36,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?destroyTexture@RenderManager@MyGUI@@UEAAXPEAVITexture@2@@Z",
           "name": "destroyTexture",
@@ -39370,11 +39324,9 @@
           "line": 38,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getTexture@RenderManager@MyGUI@@UEAAPEAVITexture@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
           "name": "getTexture",
@@ -39418,11 +39370,9 @@
           "line": 41,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getViewSize@RenderManager@MyGUI@@UEBAAEBU?$TSize@H@types@2@XZ",
           "name": "getViewSize",
@@ -39453,11 +39403,9 @@
           "line": 44,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 0,
-              "source": "def"
+              "source": "pure virtual, called through the vtable"
             },
-            "status": "missing"
+            "status": "virtual"
           },
           "mangled": "?getVertexFormat@RenderManager@MyGUI@@UEAA?AUVertexColourType@2@XZ",
           "name": "getVertexFormat",
@@ -39648,6 +39596,921 @@
       "namespace": "MyGUI",
       "qualified": "MyGUI::RenderManager",
       "typedefs": {}
+    },
+    "MyGUI::ResourceManager": {
+      "bases": [
+        {
+          "access": "public",
+          "name": "MyGUI::Singleton",
+          "type": "Singleton<ResourceManager>"
+        },
+        {
+          "access": "public",
+          "name": "MyGUI::MemberObsolete",
+          "type": "MemberObsolete<ResourceManager>"
+        }
+      ],
+      "enums": [],
+      "fields": [
+        {
+          "access": "private",
+          "base": "std::map",
+          "base_kind": "class",
+          "canonical": "std::map<std::basic_string<char>, MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version> >",
+          "line": 80,
+          "name": "mMapLoadXmlDelegate",
+          "pointer": 0,
+          "template_args": [
+            "std::basic_string<char>",
+            "MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version>",
+            "std::less<std::basic_string<char> >",
+            "std::allocator<std::pair<const std::basic_string<char>, MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version> > >"
+          ],
+          "type": "MyGUI::ResourceManager::MapLoadXmlDelegate"
+        },
+        {
+          "access": "private",
+          "base": "std::map",
+          "base_kind": "class",
+          "canonical": "std::map<std::basic_string<char>, MyGUI::IResource *>",
+          "line": 82,
+          "name": "mResources",
+          "pointer": 0,
+          "template_args": [
+            "std::basic_string<char>",
+            "MyGUI::IResource *",
+            "std::less<std::basic_string<char> >",
+            "std::allocator<std::pair<const std::basic_string<char>, MyGUI::IResource *> >"
+          ],
+          "type": "MyGUI::ResourceManager::MapResource"
+        },
+        {
+          "access": "private",
+          "base": "std::vector",
+          "base_kind": "class",
+          "canonical": "std::vector<MyGUI::IResource *>",
+          "line": 85,
+          "name": "mRemovedResoures",
+          "pointer": 0,
+          "template_args": [
+            "MyGUI::IResource *",
+            "std::allocator<MyGUI::IResource *>"
+          ],
+          "type": "MyGUI::ResourceManager::VectorResource"
+        },
+        {
+          "access": "private",
+          "canonical": "bool",
+          "line": 87,
+          "name": "mIsInitialise",
+          "pointer": 0,
+          "type": "bool"
+        },
+        {
+          "access": "private",
+          "base": "std::basic_string",
+          "base_kind": "class",
+          "canonical": "std::basic_string<char>",
+          "line": 88,
+          "name": "mCategoryName",
+          "pointer": 0,
+          "template_args": [
+            "char",
+            "std::char_traits<char>",
+            "std::allocator<char>"
+          ],
+          "type": "std::string"
+        },
+        {
+          "access": "private",
+          "base": "std::basic_string",
+          "base_kind": "class",
+          "canonical": "std::basic_string<char>",
+          "line": 89,
+          "name": "mXmlListTagName",
+          "pointer": 0,
+          "template_args": [
+            "char",
+            "std::char_traits<char>",
+            "std::allocator<char>"
+          ],
+          "type": "std::string"
+        }
+      ],
+      "header": "MyGUI_ResourceManager.h",
+      "kind": "class",
+      "line": 21,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 26,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "??0ResourceManager@MyGUI@@QEAA@XZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "??0ResourceManager@MyGUI@@QEAA@XZ",
+          "name": "ResourceManager",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 28,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?initialise@ResourceManager@MyGUI@@QEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?initialise@ResourceManager@MyGUI@@QEAAXXZ",
+          "name": "initialise",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 29,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?shutdown@ResourceManager@MyGUI@@QEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?shutdown@ResourceManager@MyGUI@@QEAAXXZ",
+          "name": "shutdown",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 33,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?load@ResourceManager@MyGUI@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?load@ResourceManager@MyGUI@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "load",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_file",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 35,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?loadFromXmlNode@ResourceManager@MyGUI@@QEAAXPEAVElement@xml@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VVersion@2@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?loadFromXmlNode@ResourceManager@MyGUI@@QEAAXPEAVElement@xml@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VVersion@2@@Z",
+          "name": "loadFromXmlNode",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "MyGUI::xml::Element",
+              "base_kind": "class",
+              "canonical": "MyGUI::xml::Element *",
+              "name": "_node",
+              "pointee_canonical": "MyGUI::xml::Element",
+              "pointer": 1,
+              "type": "xml::ElementPtr"
+            },
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_file",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            },
+            {
+              "base": "MyGUI::Version",
+              "base_kind": "class",
+              "canonical": "MyGUI::Version",
+              "name": "_version",
+              "pointee_canonical": "MyGUI::Version",
+              "pointer": 0,
+              "type": "MyGUI::Version"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 38,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?addResource@ResourceManager@MyGUI@@QEAAXPEAVIResource@2@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?addResource@ResourceManager@MyGUI@@QEAAXPEAVIResource@2@@Z",
+          "name": "addResource",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "MyGUI::IResource",
+              "base_kind": "class",
+              "canonical": "MyGUI::IResource *",
+              "name": "_item",
+              "pointee_canonical": "MyGUI::IResource",
+              "pointer": 1,
+              "type": "MyGUI::IResourcePtr"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 41,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?removeResource@ResourceManager@MyGUI@@QEAAXPEAVIResource@2@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?removeResource@ResourceManager@MyGUI@@QEAAXPEAVIResource@2@@Z",
+          "name": "removeResource",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "MyGUI::IResource",
+              "base_kind": "class",
+              "canonical": "MyGUI::IResource *",
+              "name": "_item",
+              "pointee_canonical": "MyGUI::IResource",
+              "pointer": 1,
+              "type": "MyGUI::IResourcePtr"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 46,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?registerLoadXmlDelegate@ResourceManager@MyGUI@@QEAAAEAV?$CDelegate3@PEAVElement@xml@MyGUI@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VVersion@3@@delegates@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?registerLoadXmlDelegate@ResourceManager@MyGUI@@QEAAAEAV?$CDelegate3@PEAVElement@xml@MyGUI@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VVersion@3@@delegates@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "registerLoadXmlDelegate",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_key",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::delegates::CDelegate3",
+            "base_kind": "class",
+            "canonical": "MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version> &",
+            "pointee_canonical": "MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "template_args": [
+              "MyGUI::xml::Element *",
+              "const std::basic_string<char> &",
+              "MyGUI::Version"
+            ],
+            "type": "MyGUI::ResourceManager::LoadXmlDelegate &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 49,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?unregisterLoadXmlDelegate@ResourceManager@MyGUI@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?unregisterLoadXmlDelegate@ResourceManager@MyGUI@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "unregisterLoadXmlDelegate",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_key",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 52,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?isExist@ResourceManager@MyGUI@@QEBA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?isExist@ResourceManager@MyGUI@@QEBA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "isExist",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_name",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 55,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?findByName@ResourceManager@MyGUI@@QEBAPEAVIResource@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?findByName@ResourceManager@MyGUI@@QEBAPEAVIResource@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "findByName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_name",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::IResource",
+            "base_kind": "class",
+            "canonical": "MyGUI::IResource *",
+            "pointee_canonical": "MyGUI::IResource",
+            "pointer": 1,
+            "type": "MyGUI::IResource *"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 58,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?getByName@ResourceManager@MyGUI@@QEBAPEAVIResource@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getByName@ResourceManager@MyGUI@@QEBAPEAVIResource@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z",
+          "name": "getByName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_name",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            },
+            {
+              "canonical": "bool",
+              "default": "true",
+              "name": "_throw",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::IResource",
+            "base_kind": "class",
+            "canonical": "MyGUI::IResource *",
+            "pointee_canonical": "MyGUI::IResource",
+            "pointer": 1,
+            "type": "MyGUI::IResource *"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 60,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?removeByName@ResourceManager@MyGUI@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?removeByName@ResourceManager@MyGUI@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "removeByName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_name",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 62,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?clear@ResourceManager@MyGUI@@QEAAXXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?clear@ResourceManager@MyGUI@@QEAAXXZ",
+          "name": "clear",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 67,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?getEnumerator@ResourceManager@MyGUI@@QEBA?AV?$Enumerator@V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVIResource@MyGUI@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVIResource@MyGUI@@@std@@@2@@std@@@2@XZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getEnumerator@ResourceManager@MyGUI@@QEBA?AV?$Enumerator@V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVIResource@MyGUI@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVIResource@MyGUI@@@std@@@2@@std@@@2@XZ",
+          "name": "getEnumerator",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "base": "MyGUI::Enumerator",
+            "base_kind": "class",
+            "canonical": "MyGUI::Enumerator<std::map<std::basic_string<char>, MyGUI::IResource *> >",
+            "pointee_canonical": "MyGUI::Enumerator<std::map<std::basic_string<char>, MyGUI::IResource *> >",
+            "pointer": 0,
+            "template_args": [
+              "std::map<std::basic_string<char>, MyGUI::IResource *>"
+            ],
+            "type": "MyGUI::ResourceManager::EnumeratorPtr"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 69,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?getCount@ResourceManager@MyGUI@@QEBA_KXZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getCount@ResourceManager@MyGUI@@QEBA_KXZ",
+          "name": "getCount",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "canonical": "unsigned long long",
+            "pointee_canonical": "unsigned long long",
+            "pointer": 0,
+            "type": "size_t"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 71,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?getCategoryName@ResourceManager@MyGUI@@QEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+            },
+            "status": "exported"
+          },
+          "mangled": "?getCategoryName@ResourceManager@MyGUI@@QEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "getCategoryName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "const std::basic_string<char> &",
+            "const": true,
+            "pointee_canonical": "const std::basic_string<char>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "const std::string &"
+          }
+        },
+        {
+          "access": "private",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 74,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?_loadList@ResourceManager@MyGUI@@AEAAXPEAVElement@xml@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VVersion@2@@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?_loadList@ResourceManager@MyGUI@@AEAAXPEAVElement@xml@2@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VVersion@2@@Z",
+          "name": "_loadList",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "MyGUI::xml::Element",
+              "base_kind": "class",
+              "canonical": "MyGUI::xml::Element *",
+              "name": "_node",
+              "pointee_canonical": "MyGUI::xml::Element",
+              "pointer": 1,
+              "type": "xml::ElementPtr"
+            },
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_file",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            },
+            {
+              "base": "MyGUI::Version",
+              "base_kind": "class",
+              "canonical": "MyGUI::Version",
+              "name": "_version",
+              "pointee_canonical": "MyGUI::Version",
+              "pointer": 0,
+              "type": "MyGUI::Version"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "private",
+          "declared_in": "MyGUI::ResourceManager",
+          "header": "MyGUI_ResourceManager.h",
+          "line": 75,
+          "link": {
+            "evidence": {
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?_loadImplement@ResourceManager@MyGUI@@AEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N00@Z"
+            },
+            "status": "exported"
+          },
+          "mangled": "?_loadImplement@ResourceManager@MyGUI@@AEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N00@Z",
+          "name": "_loadImplement",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResourceManager",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_file",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            },
+            {
+              "canonical": "bool",
+              "name": "_match",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
+            },
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_type",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            },
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_instance",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        }
+      ],
+      "name": "ResourceManager",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::ResourceManager",
+      "typedefs": {
+        "EnumeratorPtr": "MyGUI::Enumerator<std::map<std::basic_string<char>, MyGUI::IResource *> >",
+        "LoadXmlDelegate": "MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version>",
+        "MapLoadXmlDelegate": "std::map<std::basic_string<char>, MyGUI::delegates::CDelegate3<MyGUI::xml::Element *, const std::basic_string<char> &, MyGUI::Version> >",
+        "MapResource": "std::map<std::basic_string<char>, MyGUI::IResource *>",
+        "VectorResource": "std::vector<MyGUI::IResource *>"
+      }
     },
     "MyGUI::ScrollBar": {
       "bases": [
@@ -69006,7 +69869,7 @@
     "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib",
     "src/Bindings/MyGUI/binding.toml"
   ],
-  "inputs_sha256": "348a052fef91464d26bda37315b62d0fd27254161afaea2fa203f68f3ddfc78a",
+  "inputs_sha256": "9d188d9eb449ad796dd5773d74933f66a7da561cf4bb2703f4eaa26376a5e56a",
   "library": "MyGUI",
   "parser": {
     "args": [

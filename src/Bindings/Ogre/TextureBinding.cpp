@@ -773,7 +773,7 @@ int TextureBinding::convertToImage(lua_State* L)
 Skipped methods needing manual binding:
   line 295: void loadRawData(...) - unsupported arg type (Ogre::DataStreamPtr)
   line 303: void _loadImages(...) - internal API (underscore prefix)
-  line 382: Ogre::HardwarePixelBufferSharedPtr getBuffer(...) - not exported from OgreMain_x64
+  line 382: Ogre::HardwarePixelBufferSharedPtr getBuffer(...) - returns unbound Ogre type Ogre::HardwarePixelBufferSharedPtr (tier 3)
   line 396: void getCustomAttribute(...) - raw pointer argument or return
   line 406: void createShaderAccessPoint(...) - pointer not confirmed as one value (Ogre::PixelFormat * format)
 */

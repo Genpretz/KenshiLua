@@ -125345,11 +125345,24 @@
         {
           "callback": "MeshBinding::getAnimation",
           "cpp": [
+            "Ogre::AnimationContainer::getAnimation(const Ogre::String&) const",
             "Ogre::Mesh::getAnimation(unsigned short) const"
           ],
           "name": "getAnimation",
           "signature": {
             "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "Ogre.Animation|nil"
+                ]
+              },
               {
                 "params": [
                   {
@@ -125365,9 +125378,9 @@
             ],
             "params": [
               {
-                "name": "index",
+                "name": "name",
                 "optional": false,
-                "type": "integer"
+                "type": "integer|string"
               }
             ],
             "returns": [
@@ -125587,6 +125600,117 @@
               }
             ],
             "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MeshBinding::createAnimation",
+          "cpp": [
+            "Ogre::AnimationContainer::createAnimation(const Ogre::String&, Ogre::Real)"
+          ],
+          "name": "createAnimation",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "length",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": [
+                  "Ogre.Animation|nil"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "length",
+                "optional": false,
+                "type": "number"
+              }
+            ],
+            "returns": [
+              "Ogre.Animation|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MeshBinding::hasAnimation",
+          "cpp": [
+            "Ogre::AnimationContainer::hasAnimation(const Ogre::String&) const"
+          ],
+          "name": "hasAnimation",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MeshBinding::removeAnimation",
+          "cpp": [
+            "Ogre::AnimationContainer::removeAnimation(const Ogre::String&)"
+          ],
+          "name": "removeAnimation",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
             "returns": [],
             "type_source": "provenance"
           },
@@ -127313,6 +127437,29 @@
             "Ogre::MovableObject::getName() const"
           ],
           "name": "getName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MovableObjectBinding::getMovableType",
+          "cpp": [
+            "Ogre::MovableObject::getMovableType() const"
+          ],
+          "name": "getMovableType",
           "signature": {
             "overloads": [
               {
@@ -129068,6 +129215,249 @@
         "src/Lua/RegisterBindings.cpp"
       ],
       "source": "src/Bindings/MyGUI/MyGUIBinding.cpp"
+    },
+    {
+      "binding": "MyGUIResourceManagerBinding",
+      "cpp_type": "MyGUI::ResourceManager",
+      "generated": true,
+      "global_names": [
+        "MyGUI.ResourceManager"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_ResourceManager.h",
+      "kind": "class",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ResourceManager",
+      "metatable": "KenshiLua.MyGUI.ResourceManager",
+      "methods": [
+        {
+          "callback": "MyGUIResourceManagerBinding::load",
+          "cpp": [
+            "MyGUI::ResourceManager::load(const std::string&)"
+          ],
+          "name": "load",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_file",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_file",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::isExist",
+          "cpp": [
+            "MyGUI::ResourceManager::isExist(const std::string&) const"
+          ],
+          "name": "isExist",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::removeByName",
+          "cpp": [
+            "MyGUI::ResourceManager::removeByName(const std::string&)"
+          ],
+          "name": "removeByName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::getCount",
+          "cpp": [
+            "MyGUI::ResourceManager::getCount() const"
+          ],
+          "name": "getCount",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::getCategoryName",
+          "cpp": [
+            "MyGUI::ResourceManager::getCategoryName() const"
+          ],
+          "name": "getCategoryName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::static_getInstance",
+          "cpp": [
+            "MyGUI::Singleton::getInstance()"
+          ],
+          "name": "getInstance",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.ResourceManager"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.ResourceManager"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::getInstancePtr",
+          "cpp": [
+            "MyGUI::Singleton::getInstancePtr()"
+          ],
+          "name": "getInstancePtr",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.ResourceManager|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.ResourceManager|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "MyGUIResourceManagerBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Singleton::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/MyGUIResourceManagerBinding.cpp"
     },
     {
       "binding": "NavInstanceBinding",
@@ -143408,32 +143798,91 @@
     },
     {
       "binding": "PointerManagerBinding",
-      "generated": false,
+      "cpp_type": "MyGUI::PointerManager",
+      "generated": true,
       "global_names": [
         "MyGUI.PointerManager"
       ],
       "has_constructor": false,
+      "header": "MyGUI_PointerManager.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.PointerManager",
       "metatable": "KenshiLua.MyGUI.PointerManager",
       "methods": [
         {
-          "callback": "getInstance",
-          "name": "getInstance",
+          "callback": "PointerManagerBinding::setVisible",
+          "cpp": [
+            "MyGUI::PointerManager::setVisible(bool)"
+          ],
+          "name": "setVisible",
           "signature": {
-            "params": [],
-            "returns": [
-              "MyGUI.PointerManager",
-              "nil"
-            ]
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_visible",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_visible",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
           },
-          "static": true
+          "static": false
         },
         {
-          "callback": "setPointer",
+          "callback": "PointerManagerBinding::isVisible",
+          "cpp": [
+            "MyGUI::PointerManager::isVisible() const"
+          ],
+          "name": "isVisible",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "PointerManagerBinding::setPointer",
+          "cpp": [
+            "MyGUI::PointerManager::setPointer(const std::string&)"
+          ],
           "name": "setPointer",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_name",
@@ -143442,69 +143891,71 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "clearPointer",
-          "name": "clearPointer",
+          "callback": "PointerManagerBinding::resetToDefaultPointer",
+          "cpp": [
+            "MyGUI::PointerManager::resetToDefaultPointer()"
+          ],
+          "name": "resetToDefaultPointer",
           "signature": {
-            "params": [],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "getVisible",
-          "name": "getVisible",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setVisible",
-          "name": "setVisible",
-          "signature": {
-            "params": [
+            "overloads": [
               {
-                "name": "_visible",
-                "optional": true,
-                "type": "boolean"
+                "params": [],
+                "returns": []
               }
             ],
+            "params": [],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "isVisible",
-          "name": "isVisible",
-          "signature": {
-            "params": []
-          },
-          "static": false
-        },
-        {
-          "callback": "getDefaultPointer",
+          "callback": "PointerManagerBinding::getDefaultPointer",
+          "cpp": [
+            "MyGUI::PointerManager::getDefaultPointer() const"
+          ],
           "name": "getDefaultPointer",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "string"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setDefaultPointer",
+          "callback": "PointerManagerBinding::setDefaultPointer",
+          "cpp": [
+            "MyGUI::PointerManager::setDefaultPointer(const std::string&)"
+          ],
           "name": "setDefaultPointer",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_value",
@@ -143513,25 +143964,52 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getLayerName",
+          "callback": "PointerManagerBinding::getLayerName",
+          "cpp": [
+            "MyGUI::PointerManager::getLayerName() const"
+          ],
           "name": "getLayerName",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "string"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setLayerName",
+          "callback": "PointerManagerBinding::setLayerName",
+          "cpp": [
+            "MyGUI::PointerManager::setLayerName(const std::string&)"
+          ],
           "name": "setLayerName",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_value",
@@ -143540,16 +144018,85 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
+        },
+        {
+          "callback": "PointerManagerBinding::static_getInstance",
+          "cpp": [
+            "MyGUI::Singleton::getInstance()"
+          ],
+          "name": "getInstance",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.PointerManager"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.PointerManager"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "PointerManagerBinding::getInstancePtr",
+          "cpp": [
+            "MyGUI::Singleton::getInstancePtr()"
+          ],
+          "name": "getInstancePtr",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.PointerManager|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.PointerManager|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "PointerManagerBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Singleton::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
       "source": "src/Bindings/MyGUI/PointerManagerBinding.cpp"
     },
@@ -150767,69 +151314,116 @@
     },
     {
       "binding": "RenderManagerBinding",
-      "generated": false,
+      "cpp_type": "MyGUI::RenderManager",
+      "generated": true,
       "global_names": [
         "MyGUI.RenderManager"
       ],
       "has_constructor": false,
+      "header": "MyGUI_RenderManager.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.RenderManager",
       "metatable": "KenshiLua.MyGUI.RenderManager",
       "methods": [
         {
-          "callback": "getInstance",
-          "name": "getInstance",
+          "callback": "RenderManagerBinding::getViewSize",
+          "cpp": [
+            "MyGUI::RenderManager::getViewSize() const"
+          ],
+          "name": "getViewSize",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "MyGUI.RenderManager",
-              "nil"
-            ]
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RenderManagerBinding::static_getInstance",
+          "cpp": [
+            "MyGUI::Singleton::getInstance()"
+          ],
+          "name": "getInstance",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.RenderManager"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.RenderManager"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         },
         {
-          "callback": "getViewSize",
-          "name": "getViewSize",
+          "callback": "RenderManagerBinding::getInstancePtr",
+          "cpp": [
+            "MyGUI::Singleton::getInstancePtr()"
+          ],
+          "name": "getInstancePtr",
           "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer"
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.RenderManager|nil"
+                ]
+              }
             ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "getViewWidth",
-          "name": "getViewWidth",
-          "signature": {
             "params": [],
             "returns": [
-              "integer"
-            ]
+              "MyGUI.RenderManager|nil"
+            ],
+            "type_source": "provenance"
           },
-          "static": false
+          "static": true
         },
         {
-          "callback": "getViewHeight",
-          "name": "getViewHeight",
+          "callback": "RenderManagerBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Singleton::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "integer"
-            ]
+              "string"
+            ],
+            "type_source": "provenance"
           },
-          "static": false
+          "static": true
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
       "source": "src/Bindings/MyGUI/RenderManagerBinding.cpp"
     },
@@ -151515,6 +152109,29 @@
             ],
             "returns": [
               "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RenderTargetBinding::requiresTextureFlipping",
+          "cpp": [
+            "Ogre::RenderTarget::requiresTextureFlipping() const"
+          ],
+          "name": "requiresTextureFlipping",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
             ],
             "type_source": "provenance"
           },
@@ -152239,6 +152856,29 @@
             "Ogre::RenderWindow::isActive() const"
           ],
           "name": "isActive",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RenderWindowBinding::isClosed",
+          "cpp": [
+            "Ogre::RenderWindow::isClosed() const"
+          ],
+          "name": "isClosed",
           "signature": {
             "overloads": [
               {
@@ -162923,6 +163563,29 @@
           "static": false
         },
         {
+          "callback": "SceneManagerBinding::getTypeName",
+          "cpp": [
+            "Ogre::SceneManager::getTypeName() const"
+          ],
+          "name": "getTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "SceneManagerBinding::getNumWorkerThreads",
           "cpp": [
             "Ogre::SceneManager::getNumWorkerThreads() const"
@@ -171592,11 +172255,24 @@
         {
           "callback": "SkeletonBinding::getAnimation",
           "cpp": [
+            "Ogre::AnimationContainer::getAnimation(const Ogre::String&) const",
             "Ogre::Skeleton::getAnimation(unsigned short) const"
           ],
           "name": "getAnimation",
           "signature": {
             "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "Ogre.Animation|nil"
+                ]
+              },
               {
                 "params": [
                   {
@@ -171612,9 +172288,9 @@
             ],
             "params": [
               {
-                "name": "index",
+                "name": "name",
                 "optional": false,
-                "type": "integer"
+                "type": "integer|string"
               }
             ],
             "returns": [
@@ -171814,6 +172490,117 @@
             "type_source": "provenance"
           },
           "static": false
+        },
+        {
+          "callback": "SkeletonBinding::createAnimation",
+          "cpp": [
+            "Ogre::AnimationContainer::createAnimation(const Ogre::String&, Ogre::Real)"
+          ],
+          "name": "createAnimation",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "length",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": [
+                  "Ogre.Animation|nil"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "length",
+                "optional": false,
+                "type": "number"
+              }
+            ],
+            "returns": [
+              "Ogre.Animation|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "SkeletonBinding::hasAnimation",
+          "cpp": [
+            "Ogre::AnimationContainer::hasAnimation(const Ogre::String&) const"
+          ],
+          "name": "hasAnimation",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "SkeletonBinding::removeAnimation",
+          "cpp": [
+            "Ogre::AnimationContainer::removeAnimation(const Ogre::String&)"
+          ],
+          "name": "removeAnimation",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
         }
       ],
       "parent_binding": "ResourceBinding",
@@ -171993,32 +172780,39 @@
     },
     {
       "binding": "SkinManagerBinding",
-      "generated": false,
+      "cpp_type": "MyGUI::SkinManager",
+      "generated": true,
       "global_names": [
         "MyGUI.SkinManager"
       ],
       "has_constructor": false,
+      "header": "MyGUI_SkinManager.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.SkinManager",
       "metatable": "KenshiLua.MyGUI.SkinManager",
       "methods": [
         {
-          "callback": "getInstance",
-          "name": "getInstance",
-          "signature": {
-            "params": [],
-            "returns": [
-              "MyGUI.SkinManager",
-              "nil"
-            ]
-          },
-          "static": true
-        },
-        {
-          "callback": "isExist",
+          "callback": "SkinManagerBinding::isExist",
+          "cpp": [
+            "MyGUI::SkinManager::isExist(const std::string&) const"
+          ],
           "name": "isExist",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_name",
@@ -172029,25 +172823,52 @@
             "returns": [
               "boolean"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getDefaultSkin",
+          "callback": "SkinManagerBinding::getDefaultSkin",
+          "cpp": [
+            "MyGUI::SkinManager::getDefaultSkin() const"
+          ],
           "name": "getDefaultSkin",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "string"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setDefaultSkin",
+          "callback": "SkinManagerBinding::setDefaultSkin",
+          "cpp": [
+            "MyGUI::SkinManager::setDefaultSkin(const std::string&)"
+          ],
           "name": "setDefaultSkin",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_value",
@@ -172056,16 +172877,85 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
+        },
+        {
+          "callback": "SkinManagerBinding::static_getInstance",
+          "cpp": [
+            "MyGUI::Singleton::getInstance()"
+          ],
+          "name": "getInstance",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.SkinManager"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.SkinManager"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "SkinManagerBinding::getInstancePtr",
+          "cpp": [
+            "MyGUI::Singleton::getInstancePtr()"
+          ],
+          "name": "getInstancePtr",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.SkinManager|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.SkinManager|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "SkinManagerBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Singleton::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
       "source": "src/Bindings/MyGUI/SkinManagerBinding.cpp"
     },
@@ -180870,6 +181760,126 @@
                 "name": "usage",
                 "optional": false,
                 "type": "integer"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureManagerBinding::getNativeFormat",
+          "cpp": [
+            "Ogre::TextureManager::getNativeFormat(Ogre::TextureType, Ogre::PixelFormat, int)"
+          ],
+          "name": "getNativeFormat",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "ttype",
+                    "optional": false,
+                    "type": "Ogre.TextureType"
+                  },
+                  {
+                    "name": "format",
+                    "optional": false,
+                    "type": "Ogre.PixelFormat"
+                  },
+                  {
+                    "name": "usage",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": [
+                  "Ogre.PixelFormat"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ttype",
+                "optional": false,
+                "type": "Ogre.TextureType"
+              },
+              {
+                "name": "format",
+                "optional": false,
+                "type": "Ogre.PixelFormat"
+              },
+              {
+                "name": "usage",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [
+              "Ogre.PixelFormat"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureManagerBinding::isHardwareFilteringSupported",
+          "cpp": [
+            "Ogre::TextureManager::isHardwareFilteringSupported(Ogre::TextureType, Ogre::PixelFormat, int, bool)"
+          ],
+          "name": "isHardwareFilteringSupported",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "ttype",
+                    "optional": false,
+                    "type": "Ogre.TextureType"
+                  },
+                  {
+                    "name": "format",
+                    "optional": false,
+                    "type": "Ogre.PixelFormat"
+                  },
+                  {
+                    "name": "usage",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "preciseFormatOnly",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ttype",
+                "optional": false,
+                "type": "Ogre.TextureType"
+              },
+              {
+                "name": "format",
+                "optional": false,
+                "type": "Ogre.PixelFormat"
+              },
+              {
+                "name": "usage",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "preciseFormatOnly",
+                "optional": true,
+                "type": "boolean"
               }
             ],
             "returns": [

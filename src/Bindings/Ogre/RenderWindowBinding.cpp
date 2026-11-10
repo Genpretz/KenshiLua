@@ -218,6 +218,24 @@ int RenderWindowBinding::isActive(lua_State* L)
     return luaL_error(L, "Ogre::RenderWindow::isActive: %s", error.c_str());
 }
 
+// Ogre::RenderWindow::isClosed() const -> bool  [OgreRenderWindow.h:186, virtual]
+int RenderWindowBinding::isClosed(lua_State* L)
+{
+    Ogre::RenderWindow* self = RenderWindowBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        bool result = self->isClosed();
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::RenderWindow::isClosed: %s", error.c_str());
+}
+
 // Ogre::RenderWindow::isPrimary() const -> bool  [OgreRenderWindow.h:194, exported]
 int RenderWindowBinding::isPrimary(lua_State* L)
 {
@@ -359,8 +377,7 @@ Skipped methods needing manual binding:
   line 115: void setFullscreen(...) - owned by the game's startup and shutdown
   line 120: void destroy(...) - owned by the game's startup and shutdown
   line 124: void resize(...) - owned by the game's startup and shutdown
-  line 134: void reposition(...) - not exported from OgreMain_x64
-  line 186: bool isClosed(...) - not exported from OgreMain_x64
+  line 134: void reposition(...) - owned by the game's startup and shutdown
 */
 
 // Registration
@@ -390,6 +407,7 @@ void RenderWindowBinding::registerBinding(lua_State* L)
         { "setVSyncInterval", RenderWindowBinding::setVSyncInterval },
         { "getVSyncInterval", RenderWindowBinding::getVSyncInterval },
         { "isActive", RenderWindowBinding::isActive },
+        { "isClosed", RenderWindowBinding::isClosed },
         { "isPrimary", RenderWindowBinding::isPrimary },
         { "isFullScreen", RenderWindowBinding::isFullScreen },
         { "getMetrics", RenderWindowBinding::getMetrics },

@@ -57,6 +57,24 @@ int SceneManagerBinding::getName(lua_State* L)
     return luaL_error(L, "Ogre::SceneManager::getName: %s", error.c_str());
 }
 
+// Ogre::SceneManager::getTypeName() const -> const Ogre::String &  [OgreSceneManager.h:1177, virtual]
+int SceneManagerBinding::getTypeName(lua_State* L)
+{
+    Ogre::SceneManager* self = SceneManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const Ogre::String& result = self->getTypeName();
+        lua_pushlstring(L, result.c_str(), result.size());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::SceneManager::getTypeName: %s", error.c_str());
+}
+
 // Ogre::SceneManager::getNumWorkerThreads() const -> size_t  [OgreSceneManager.h:1179, inline]
 int SceneManagerBinding::getNumWorkerThreads(lua_State* L)
 {
@@ -2591,7 +2609,6 @@ static int SceneManager_class_index(lua_State* L)
 Skipped methods needing manual binding:
   line 917: Ogre::SceneManager::RenderContext * _pauseRendering(...) - internal API (underscore prefix)
   line 921: void _resumeRendering(...) - internal API (underscore prefix)
-  line 1177: const Ogre::String & getTypeName(...) - not exported from OgreMain_x64
   line 1231: void destroyAllCameras(...) - owned by the game's startup and shutdown
   line 1245: const Ogre::LightListInfo & getGlobalLightList(...) - returns unbound Ogre type Ogre::LightListInfo (tier 3)
   line 1249: const Ogre::PlaneList & getLightClippingPlanes(...) - unsupported return type (Ogre::PlaneList)
@@ -2722,6 +2739,7 @@ void SceneManagerBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "getName", SceneManagerBinding::getName },
+        { "getTypeName", SceneManagerBinding::getTypeName },
         { "getNumWorkerThreads", SceneManagerBinding::getNumWorkerThreads },
         { "createCamera", SceneManagerBinding::createCamera },
         { "findCamera", SceneManagerBinding::findCamera },

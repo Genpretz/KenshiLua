@@ -931,6 +931,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClInclude Include="src\Bindings\MyGUI\MyGUIBinding.h" />
     <ClInclude Include="src\Bindings\MyGUI\MyGUIEnumBinding.h" />
     <ClInclude Include="src\Bindings\MyGUI\MyGuiCallbacks.h" />
+    <ClInclude Include="src\Bindings\MyGUI\MyGUIResourceManagerBinding.h" />
     <ClInclude Include="src\Bindings\MyGUI\MyGuiTypes.h" />
     <ClInclude Include="src\Bindings\MyGUI\MyGUIBindings.h" />
     <ClInclude Include="src\Bindings\MyGUI\PointerManagerBinding.h" />
@@ -1514,6 +1515,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClCompile Include="src\Bindings\MyGUI\MyGUIEnumBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MyGuiCallbacks.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MyGUIRegister.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\MyGUIResourceManagerBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MyGuiTypes.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\PointerManagerBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\ProgressBarBinding.cpp" />

@@ -455,12 +455,10 @@ int ManualObject_ManualObjectSectionBinding::getHlmsCasterHash(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 89: const Ogre::MaterialPtr & getMaterial(...) - not exported from OgreMain_x64
   line 95: Ogre::Technique * getTechnique(...) - returns unbound Ogre type Ogre::Technique (tier 3)
-  line 98: void getRenderOperation(...) - not exported from OgreMain_x64
-  line 144: void getWorldTransforms(...) - not exported from OgreMain_x64
-  line 211: Ogre::Real getSquaredViewDepth(...) - not exported from OgreMain_x64
-  line 217: const Ogre::LightList & getLights(...) - not exported from OgreMain_x64
+  line 98: void getRenderOperation(...) - returns unbound Ogre type Ogre::RenderOperation (tier 3)
+  line 144: void getWorldTransforms(...) - pointer not confirmed as one value (Ogre::Matrix4 * xform)
+  line 217: const Ogre::LightList & getLights(...) - returns unbound Ogre type Ogre::LightList (tier 3)
   line 308: void _updateCustomGpuParameter(...) - internal API (underscore prefix)
   line 345: void setUserAny(...) - deprecated
   line 350: const Ogre::Any & getUserAny(...) - deprecated

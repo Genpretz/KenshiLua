@@ -20,7 +20,6 @@
             "description": "Global MyGUI API table providing widget factory functions, layout loading, mouse pointer controls, clipboard utilities, screen dimensions, and access to core submodules.",
             "methods": {
                 "bringToFront": "Brings the specified widget to the front of its current layer.",
-                "clearPointer": "Clears any overridden mouse cursor pointer and restores default pointer behavior.",
                 "createButton": "Creates a Button widget with integer pixel coordinates.",
                 "createButtonReal": "Creates a Button widget with relative coordinates (0.0 to 1.0).",
                 "createCanvas": "Creates a dynamic texture rendering canvas (Canvas) widget with integer pixel coordinates.",
@@ -61,17 +60,10 @@
                 "destroyWidgets": "Destroys a list of widgets, removing each from its parent and layer and freeing resources.",
                 "findWidget": "Finds an existing widget by its unique string name across all layers.",
                 "findWidgetT": "Finds an existing widget by its unique string name and wraps it in its specific widget class.",
-                "getDefaultSkin": "Returns the default skin name configured for the given widget type.",
                 "getMousePosition": "Returns the current screen mouse cursor coordinates as two integers: x, y.",
-                "getViewHeight": "Returns the current GUI viewport height in pixels.",
-                "getViewSize": "Returns the current GUI viewport dimensions in pixels as two integers: width, height.",
-                "getViewWidth": "Returns the current GUI viewport width in pixels.",
                 "hidePointer": "Hides the graphical mouse cursor pointer.",
                 "isPointerVisible": "Returns true if the graphical mouse cursor pointer is currently visible.",
-                "isSkinExist": "Returns true if a skin with the specified name is registered in the skin manager.",
                 "loadLayout": "Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.",
-                "setDefaultSkin": "Sets the default skin name to use when creating widgets of the given widget type.",
-                "setPointer": "Sets the current mouse cursor pointer shape by name (such as 'arrow' or 'hand').",
                 "showPointer": "Shows the graphical mouse cursor pointer.",
                 "unloadLayout": "Destroys all widgets created by a previous loadLayout call.",
                 "upLayerItem": "Moves the specified widget to the top of its layer rendering order within its current depth."
@@ -93,7 +85,8 @@
                 "LayoutManager": "Singleton manager parsing and instantiating XML UI layout resources.",
                 "PointerManager": "Singleton manager controlling mouse cursor visibility, skin, and pointer graphics.",
                 "RenderManager": "Singleton manager providing rendering viewport dimensions and texture services.",
-                "SkinManager": "Singleton manager managing skin definitions, default skins, and skin resources."
+                "SkinManager": "Singleton manager managing skin definitions, default skins, and skin resources.",
+                "ResourceManager": "Class table of the MyGUI.ResourceManager singleton."
             }
         },
         "MyGUI.Button": {
@@ -733,25 +726,19 @@
             }
         },
         "MyGUI.PointerManager": {
-            "description": "Singleton manager controlling mouse cursor appearance, default pointer skin, layer, and visibility.",
+            "description": "Singleton controlling the mouse pointer: its image, default pointer, layer and visibility.",
             "methods": {
-                "clearPointer": "Resets the mouse cursor shape to the default pointer.",
-                "getDefaultPointer": "Returns resource name of the default mouse pointer.",
-                "getInstance": "Returns the singleton instance of PointerManager.",
-                "getLayerName": "Returns name of the GUI layer where the cursor is rendered.",
-                "getVisible": "Returns whether the mouse cursor is currently visible.",
-                "isVisible": "Returns whether the mouse cursor is currently visible.",
-                "setDefaultPointer": "Sets resource name of the default mouse pointer.",
-                "setLayerName": "Sets name of the GUI layer where the cursor is rendered.",
-                "setPointer": "Sets active mouse cursor shape by pointer resource name.",
-                "setVisible": "Sets whether the mouse cursor is visible."
-            },
-            "properties": {}
-        },
-        "MyGUI.PointerManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.PointerManager instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.PointerManager instance, or nil if uninitialized."
+                "getClassTypeName": "Returns the singleton's class name, `PointerManager`.",
+                "getDefaultPointer": "Returns the resource name of the default pointer.",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
+                "getLayerName": "Returns the name of the layer the pointer is drawn on.",
+                "isVisible": "Returns true when the mouse pointer is shown.",
+                "resetToDefaultPointer": "Restores the default pointer image.",
+                "setDefaultPointer": "Sets the resource name of the default pointer.",
+                "setLayerName": "Sets the layer the pointer is drawn on.",
+                "setPointer": "Sets the pointer image by resource name (such as `arrow` or `hand`).",
+                "setVisible": "Shows or hides the mouse pointer."
             },
             "properties": {}
         },
@@ -780,19 +767,12 @@
             }
         },
         "MyGUI.RenderManager": {
-            "description": "Singleton manager handling GUI viewport rendering, display surface dimensions, and draw passes.",
+            "description": "Singleton for MyGUI's rendering; the game provides it through MyGUI's Ogre platform.",
             "methods": {
-                "getInstance": "Returns the singleton instance of RenderManager.",
-                "getViewHeight": "Returns the current rendering viewport height in pixels.",
-                "getViewSize": "Returns the current rendering viewport width and height in pixels.",
-                "getViewWidth": "Returns the current rendering viewport width in pixels."
-            },
-            "properties": {}
-        },
-        "MyGUI.RenderManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.RenderManager instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.RenderManager instance, or nil if uninitialized."
+                "getClassTypeName": "Returns the singleton's class name, `RenderManager`.",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
+                "getViewSize": "Returns the size of the GUI view in pixels."
             },
             "properties": {}
         },
@@ -846,19 +826,14 @@
             "properties": {}
         },
         "MyGUI.SkinManager": {
-            "description": "Singleton manager that maintains loaded widget skins, templates, and default skin assignments.",
+            "description": "Singleton holding the skin resources and the default skin.",
             "methods": {
-                "getDefaultSkin": "Returns the name of the default skin used when none is specified.",
-                "getInstance": "Returns the singleton instance of SkinManager.",
-                "isExist": "Returns true if a skin or resource with the specified name exists.",
-                "setDefaultSkin": "Sets the name of the default skin used when none is specified."
-            },
-            "properties": {}
-        },
-        "MyGUI.SkinManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.SkinManager instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.SkinManager instance, or nil if uninitialized."
+                "getClassTypeName": "Returns the singleton's class name, `SkinManager`.",
+                "getDefaultSkin": "Returns the skin used when a requested skin does not exist.",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
+                "isExist": "Returns true when a skin resource of that name exists. Layout templates are not skins; `ResourceManager:isExist` finds any resource.",
+                "setDefaultSkin": "Sets the skin used when a requested skin does not exist."
             },
             "properties": {}
         },
@@ -1028,6 +1003,20 @@
                 "movable": "Whether the window can be moved by dragging its title bar.",
                 "snap": "Whether the window snaps to screen or parent boundaries when dragged."
             }
+        },
+        "MyGUI.ResourceManager": {
+            "description": "Singleton holding every MyGUI resource: skins, layout templates, images and fonts.",
+            "methods": {
+                "getCategoryName": "Returns the XML category name resources are loaded under.",
+                "getClassTypeName": "Returns the singleton's class name, `ResourceManager`.",
+                "getCount": "Returns the number of resources.",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
+                "isExist": "Returns true when a resource of that name exists.",
+                "load": "Loads a MyGUI resource XML file; returns false when it fails.",
+                "removeByName": "Removes the named resource; returns false when none exists. Widgets still using it keep a dangling reference."
+            },
+            "properties": {}
         }
     }
 }

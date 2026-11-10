@@ -11,8 +11,10 @@ local class = {
     class_table = "MyGUI.SkinManager",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
         { name = "getDefaultSkin", static = false },
         { name = "getInstance", static = true },
+        { name = "getInstancePtr", static = true },
         { name = "isExist", static = false },
         { name = "setDefaultSkin", static = false },
     },

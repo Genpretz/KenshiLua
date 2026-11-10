@@ -77,6 +77,7 @@ local class = {
         { name = "getSkyDomeNode", static = false },
         { name = "getSkyPlaneNode", static = false },
         { name = "getSpecialCaseRenderQueueMode", static = false },
+        { name = "getTypeName", static = false },
         { name = "getVisibilityMask", static = false },
         { name = "getWorldGeometryRenderQueue", static = false },
         { name = "hasAnimation", static = false },

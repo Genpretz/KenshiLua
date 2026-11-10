@@ -49,7 +49,8 @@ deny_patterns = ["_*"]
 exceptions = "MyGUI::Exception"
 
 [types]
-singletons = ["MyGUI::ClipboardManager"]
+singletons = ["MyGUI::ClipboardManager", "MyGUI::ResourceManager", "MyGUI::SkinManager", "MyGUI::PointerManager",
+              "MyGUI::RenderManager"]
 scalar_aliases = ["MyGUI::uint8", "MyGUI::uint16", "MyGUI::uint32", "MyGUI::uint", "MyGUI::Char"]
 
 [types.strings."std::string"]
@@ -192,15 +193,27 @@ legacy = true
 
 [[classes]]
 name = "MyGUI::PointerManager"
-legacy = true
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::RenderManager"
-legacy = true
+
+[[classes]]
+name = "MyGUI::ResourceManager"
+binding = "MyGUIResourceManagerBinding"
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
+clear = "owned by the game's startup and shutdown"
+unregisterLoadXmlDelegate = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::SkinManager"
-legacy = true
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::ILayer"

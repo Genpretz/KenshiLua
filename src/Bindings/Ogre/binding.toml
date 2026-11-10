@@ -328,6 +328,7 @@ name = "Ogre::RenderWindow"
 create = "owned by the game's startup and shutdown"
 destroy = "owned by the game's startup and shutdown"
 resize = "owned by the game's startup and shutdown"
+reposition = "owned by the game's startup and shutdown"
 setFullscreen = "owned by the game's startup and shutdown"
 
 [[classes]]

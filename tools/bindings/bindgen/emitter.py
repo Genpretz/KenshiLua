@@ -34,7 +34,7 @@ SKIP_REASONS = [
     "default argument needs unexported symbol ", "macro-generated member (", "internal API (underscore prefix)",
     "deprecated", "template method", "variadic", "event (manual on/off)", "re-enters render loop",
     "owned by the game's startup and shutdown", "requires a C++ listener implementation",
-    "raw pointer argument or return", "Ogre iterator type", "returns unbound Ogre type ", "not in allow list",
+    "raw pointer argument or return", "Ogre iterator type", "returns unbound ", "not in allow list",
     "constructor on an engine-owned type", "protected or private", "unsupported type",
 ]
 
@@ -186,14 +186,14 @@ class Group:
 
 
 class ClassPlan:
-    def __init__(self, env, qualified, record, rule, kind, lua_name, metatable, wrapped=None, element=None):
+    def __init__(self, env, qualified, record, rule, kind, lua_name, metatable, wrapped=None, element=None, binding=None):
         self.env = env
         self.qualified = qualified
         self.record = record
         self.rule = rule
         self.kind = kind            # table | value | borrowed | shared_ptr
         self.lua_name = lua_name
-        self.binding = lua_name + "Binding"
+        self.binding = binding or lua_name + "Binding"
         self.metatable = metatable
         self.wrapped = wrapped or qualified      # C++ type stored in the userdata
         self.element = element                  # SharedPtr element
@@ -318,7 +318,7 @@ class Planner:
         kind = self.class_kind(qualified)
         lua_name = self.config.class_lua_name(qualified)
         plan = ClassPlan(self.env, qualified, record, rule, kind, lua_name, self.config.metatable(lua_name),
-                         wrapped=cpp03(qualified))
+                         wrapped=cpp03(qualified), binding=self.config.binding_name(qualified))
         self.populate(plan, record, template, substitutions=substitutions)
         return plan
 
@@ -2309,7 +2309,19 @@ def plan_library(env, classes=None):
     return plans
 
 
+def check_binding_names(env, plans):
+    """A binding class or file stem must be unique across libraries: the classes share the
+    KenshiLua namespace and the object files share one intermediate directory."""
+    own_dir = env.config.source_dir_relative[len("src/"):]
+    for plan in plans:
+        for known in env.known.values():
+            if known.binding == plan.binding and not known.header.startswith(own_dir + "/"):
+                raise EmitError("%s for %s collides with %s; set binding = \"%s%s\" on its [[classes]] entry"
+                                % (plan.binding, plan.qualified, known.header, env.config.name, plan.binding))
+
+
 def render_files(env, plans, models_dir=MODELS_DIR, out_dir=None):
+    check_binding_names(env, plans)
     files = {}
     for plan in plans:
         renderer = Renderer(env, plan, models_dir, out_dir)
