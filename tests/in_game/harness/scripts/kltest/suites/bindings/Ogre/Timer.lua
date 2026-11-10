@@ -1,5 +1,9 @@
 local runner = require("kltest.runner")
 
+-- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
+-- each engine call are left to the runner (as in harness_self_test.lua).
+---@diagnostic disable: need-check-nil
+
 -- Hand-written cases for Ogre.Timer, reached through the Root singleton.
 runner.register_menu_suite("bindings/Ogre/Timer/cases", function(ctx)
     ctx.test("Ogre.Timer.getMilliseconds: the root timer advances across frames", function(t)

@@ -1,5 +1,9 @@
 local runner = require("kltest.runner")
 
+-- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
+-- each engine call are left to the runner (as in harness_self_test.lua).
+---@diagnostic disable: need-check-nil
+
 -- Hand-written cases for Ogre.MaterialManager: the resource manager singletons, a lookup of Ogre's
 -- built-in material and the ResourceManager members inherited by every manager.
 runner.register_menu_suite("bindings/Ogre/MaterialManager/cases", function(ctx)

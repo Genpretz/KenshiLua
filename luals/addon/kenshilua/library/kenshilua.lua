@@ -12371,19 +12371,19 @@ taskPriority = {
 
 --- Engine class `Ogre.Aabb`.
 ---@class Ogre.Aabb
----@field setExtents fun(self: Ogre.Aabb, min: Ogre.Vector3, max: Ogre.Vector3)
+---@field setExtents fun(self: Ogre.Aabb, min: Ogre.Vector3|{x: number, y: number, z: number}|number[], max: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getMinimum fun(self: Ogre.Aabb): Ogre.Vector3
 ---@field getMaximum fun(self: Ogre.Aabb): Ogre.Vector3
 ---@field getSize fun(self: Ogre.Aabb): Ogre.Vector3
----@field merge (fun(self: Ogre.Aabb, rhs: Ogre.Aabb))|(fun(self: Ogre.Aabb, points: Ogre.Vector3))
----@field transformAffine fun(self: Ogre.Aabb, matrix: Ogre.Matrix4)
+---@field merge (fun(self: Ogre.Aabb, rhs: Ogre.Aabb))|(fun(self: Ogre.Aabb, points: Ogre.Vector3|{x: number, y: number, z: number}|number[]))
+---@field transformAffine fun(self: Ogre.Aabb, matrix: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion)
 ---@field intersects fun(self: Ogre.Aabb, b2: Ogre.Aabb): boolean
 ---@field volume fun(self: Ogre.Aabb): number
----@field contains (fun(self: Ogre.Aabb, other: Ogre.Aabb): boolean)|(fun(self: Ogre.Aabb, v: Ogre.Vector3): boolean)
----@field distance fun(self: Ogre.Aabb, v: Ogre.Vector3): number
+---@field contains (fun(self: Ogre.Aabb, other: Ogre.Aabb): boolean)|(fun(self: Ogre.Aabb, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean)
+---@field distance fun(self: Ogre.Aabb, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
 ---@field getRadius fun(self: Ogre.Aabb): number
 ---@field getRadiusOrigin fun(self: Ogre.Aabb): number
----@field newFromExtents fun(min: Ogre.Vector3, max: Ogre.Vector3): Ogre.Aabb
+---@field newFromExtents fun(min: Ogre.Vector3|{x: number, y: number, z: number}|number[], max: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Aabb
 ---@field mCenter Ogre.Vector3
 ---@field mHalfSize Ogre.Vector3
 
@@ -13671,34 +13671,34 @@ taskPriority = {
 ---@class Ogre.AxisAlignedBox
 ---@field getMinimum fun(self: Ogre.AxisAlignedBox): Ogre.Vector3
 ---@field getMaximum fun(self: Ogre.AxisAlignedBox): Ogre.Vector3
----@field setMinimum (fun(self: Ogre.AxisAlignedBox, vec: Ogre.Vector3))|(fun(self: Ogre.AxisAlignedBox, x: number, y: number, z: number))
+---@field setMinimum (fun(self: Ogre.AxisAlignedBox, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.AxisAlignedBox, x: number, y: number, z: number))
 ---@field setMinimumX fun(self: Ogre.AxisAlignedBox, x: number)
 ---@field setMinimumY fun(self: Ogre.AxisAlignedBox, y: number)
 ---@field setMinimumZ fun(self: Ogre.AxisAlignedBox, z: number)
----@field setMaximum (fun(self: Ogre.AxisAlignedBox, vec: Ogre.Vector3))|(fun(self: Ogre.AxisAlignedBox, x: number, y: number, z: number))
+---@field setMaximum (fun(self: Ogre.AxisAlignedBox, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.AxisAlignedBox, x: number, y: number, z: number))
 ---@field setMaximumX fun(self: Ogre.AxisAlignedBox, x: number)
 ---@field setMaximumY fun(self: Ogre.AxisAlignedBox, y: number)
 ---@field setMaximumZ fun(self: Ogre.AxisAlignedBox, z: number)
----@field setExtents (fun(self: Ogre.AxisAlignedBox, min: Ogre.Vector3, max: Ogre.Vector3))|(fun(self: Ogre.AxisAlignedBox, mx: number, my: number, mz: number, Mx: number, My: number, Mz: number))
+---@field setExtents (fun(self: Ogre.AxisAlignedBox, min: Ogre.Vector3|{x: number, y: number, z: number}|number[], max: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.AxisAlignedBox, mx: number, my: number, mz: number, Mx: number, My: number, Mz: number))
 ---@field getCorner fun(self: Ogre.AxisAlignedBox, cornerToGet: Ogre.AxisAlignedBox.CornerEnum): Ogre.Vector3
----@field merge (fun(self: Ogre.AxisAlignedBox, rhs: Ogre.AxisAlignedBox))|(fun(self: Ogre.AxisAlignedBox, point: Ogre.Vector3))
----@field transform fun(self: Ogre.AxisAlignedBox, matrix: Ogre.Matrix4)
----@field transformAffine fun(self: Ogre.AxisAlignedBox, m: Ogre.Matrix4)
+---@field merge (fun(self: Ogre.AxisAlignedBox, rhs: Ogre.AxisAlignedBox))|(fun(self: Ogre.AxisAlignedBox, point: Ogre.Vector3|{x: number, y: number, z: number}|number[]))
+---@field transform fun(self: Ogre.AxisAlignedBox, matrix: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion)
+---@field transformAffine fun(self: Ogre.AxisAlignedBox, m: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion)
 ---@field setNull fun(self: Ogre.AxisAlignedBox)
 ---@field isNull fun(self: Ogre.AxisAlignedBox): boolean
 ---@field isFinite fun(self: Ogre.AxisAlignedBox): boolean
 ---@field setInfinite fun(self: Ogre.AxisAlignedBox)
 ---@field isInfinite fun(self: Ogre.AxisAlignedBox): boolean
----@field intersects (fun(self: Ogre.AxisAlignedBox, b2: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.AxisAlignedBox, s: Ogre.Sphere): boolean)|(fun(self: Ogre.AxisAlignedBox, p: Ogre.Plane): boolean)|(fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3): boolean)
+---@field intersects (fun(self: Ogre.AxisAlignedBox, b2: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.AxisAlignedBox, s: Ogre.Sphere): boolean)|(fun(self: Ogre.AxisAlignedBox, p: Ogre.Plane): boolean)|(fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean)
 ---@field intersection fun(self: Ogre.AxisAlignedBox, b2: Ogre.AxisAlignedBox): Ogre.AxisAlignedBox
 ---@field volume fun(self: Ogre.AxisAlignedBox): number
----@field scale fun(self: Ogre.AxisAlignedBox, s: Ogre.Vector3)
+---@field scale fun(self: Ogre.AxisAlignedBox, s: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getCenter fun(self: Ogre.AxisAlignedBox): Ogre.Vector3
 ---@field getSize fun(self: Ogre.AxisAlignedBox): Ogre.Vector3
 ---@field getHalfSize fun(self: Ogre.AxisAlignedBox): Ogre.Vector3
----@field contains (fun(self: Ogre.AxisAlignedBox, other: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3): boolean)
----@field squaredDistance fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3): number
----@field distance fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3): number
+---@field contains (fun(self: Ogre.AxisAlignedBox, other: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean)
+---@field squaredDistance fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
+---@field distance fun(self: Ogre.AxisAlignedBox, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
 ---@field operator_eq fun(self: Ogre.AxisAlignedBox, rhs: Ogre.AxisAlignedBox): boolean
 --- Nested enum table `Ogre.AxisAlignedBox.CornerEnum`.
 ---@field CornerEnum Ogre.AxisAlignedBox.CornerEnum
@@ -14124,22 +14124,22 @@ taskPriority = {
 ---@field getSceneManager fun(self: Ogre.Camera): Ogre.SceneManager|nil
 ---@field setPolygonMode fun(self: Ogre.Camera, sd: Ogre.PolygonMode)
 ---@field getPolygonMode fun(self: Ogre.Camera): Ogre.PolygonMode
----@field setPosition (fun(self: Ogre.Camera, vec: Ogre.Vector3))|(fun(self: Ogre.Camera, x: number, y: number, z: number))
+---@field setPosition (fun(self: Ogre.Camera, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Camera, x: number, y: number, z: number))
 ---@field getPosition fun(self: Ogre.Camera): Ogre.Vector3
----@field move fun(self: Ogre.Camera, vec: Ogre.Vector3)
----@field moveRelative fun(self: Ogre.Camera, vec: Ogre.Vector3)
----@field setDirection (fun(self: Ogre.Camera, vec: Ogre.Vector3))|(fun(self: Ogre.Camera, x: number, y: number, z: number))
+---@field move fun(self: Ogre.Camera, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[])
+---@field moveRelative fun(self: Ogre.Camera, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[])
+---@field setDirection (fun(self: Ogre.Camera, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Camera, x: number, y: number, z: number))
 ---@field getDirection fun(self: Ogre.Camera): Ogre.Vector3
 ---@field getUp fun(self: Ogre.Camera): Ogre.Vector3
 ---@field getRight fun(self: Ogre.Camera): Ogre.Vector3
----@field lookAt (fun(self: Ogre.Camera, targetPoint: Ogre.Vector3))|(fun(self: Ogre.Camera, x: number, y: number, z: number))
----@field roll fun(self: Ogre.Camera, angle: Ogre.Radian)
----@field yaw fun(self: Ogre.Camera, angle: Ogre.Radian)
----@field pitch fun(self: Ogre.Camera, angle: Ogre.Radian)
----@field rotate (fun(self: Ogre.Camera, q: Ogre.Quaternion))|(fun(self: Ogre.Camera, axis: Ogre.Vector3, angle: Ogre.Radian))
----@field setFixedYawAxis fun(self: Ogre.Camera, useFixed: boolean, fixedAxis?: Ogre.Vector3)
+---@field lookAt (fun(self: Ogre.Camera, targetPoint: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Camera, x: number, y: number, z: number))
+---@field roll fun(self: Ogre.Camera, angle: Ogre.Radian|Ogre.Degree)
+---@field yaw fun(self: Ogre.Camera, angle: Ogre.Radian|Ogre.Degree)
+---@field pitch fun(self: Ogre.Camera, angle: Ogre.Radian|Ogre.Degree)
+---@field rotate (fun(self: Ogre.Camera, q: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Camera, axis: Ogre.Vector3|{x: number, y: number, z: number}|number[], angle: Ogre.Radian|Ogre.Degree))
+---@field setFixedYawAxis fun(self: Ogre.Camera, useFixed: boolean, fixedAxis?: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getOrientation fun(self: Ogre.Camera): Ogre.Quaternion
----@field setOrientation fun(self: Ogre.Camera, q: Ogre.Quaternion)
+---@field setOrientation fun(self: Ogre.Camera, q: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[])
 ---@field getDerivedOrientation fun(self: Ogre.Camera): Ogre.Quaternion
 ---@field getDerivedPosition fun(self: Ogre.Camera): Ogre.Vector3
 ---@field getDerivedDirection fun(self: Ogre.Camera): Ogre.Vector3
@@ -14151,7 +14151,7 @@ taskPriority = {
 ---@field getRealUp fun(self: Ogre.Camera): Ogre.Vector3
 ---@field getRealRight fun(self: Ogre.Camera): Ogre.Vector3
 ---@field getMovableType fun(self: Ogre.Camera): string
----@field setAutoTracking fun(self: Ogre.Camera, enabled: boolean, target?: Ogre.SceneNode|nil, offset?: Ogre.Vector3)
+---@field setAutoTracking fun(self: Ogre.Camera, enabled: boolean, target?: Ogre.SceneNode|nil, offset?: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field setLodBias fun(self: Ogre.Camera, factor?: number)
 ---@field getLodBias fun(self: Ogre.Camera): number
 ---@field setLodCamera fun(self: Ogre.Camera, lodCam: Ogre.Camera)
@@ -14168,7 +14168,7 @@ taskPriority = {
 ---@field getAutoAspectRatio fun(self: Ogre.Camera): boolean
 ---@field setCullingFrustum fun(self: Ogre.Camera, frustum: Ogre.Frustum)
 ---@field getCullingFrustum fun(self: Ogre.Camera): Ogre.Frustum|nil
----@field isVisible (fun(self: Ogre.Camera, bound: Ogre.AxisAlignedBox): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Camera, bound: Ogre.Sphere): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Camera, vert: Ogre.Vector3): boolean, Ogre.FrustumPlane)
+---@field isVisible (fun(self: Ogre.Camera, bound: Ogre.AxisAlignedBox): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Camera, bound: Ogre.Sphere): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Camera, vert: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean, Ogre.FrustumPlane)
 ---@field getFrustumPlane fun(self: Ogre.Camera, plane: integer): Ogre.Plane
 ---@field projectSphere fun(self: Ogre.Camera, sphere: Ogre.Sphere): boolean, number, number, number, number
 ---@field getNearClipDistance fun(self: Ogre.Camera): number
@@ -14966,7 +14966,13 @@ taskPriority = {
 
 --- Engine class `Ogre.ColourValue`.
 ---@class Ogre.ColourValue
----@field operator_eq fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue): boolean
+---@operator add(Ogre.ColourValue): Ogre.ColourValue
+---@operator sub(Ogre.ColourValue): Ogre.ColourValue
+---@operator mul(Ogre.ColourValue): Ogre.ColourValue
+---@operator mul(number): Ogre.ColourValue
+---@operator div(Ogre.ColourValue): Ogre.ColourValue
+---@operator div(number): Ogre.ColourValue
+---@field operator_eq fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): boolean
 ---@field getAsRGBA fun(self: Ogre.ColourValue): integer
 ---@field getAsARGB fun(self: Ogre.ColourValue): integer
 ---@field getAsBGRA fun(self: Ogre.ColourValue): integer
@@ -14978,12 +14984,12 @@ taskPriority = {
 ---@field saturate fun(self: Ogre.ColourValue)
 ---@field saturateCopy fun(self: Ogre.ColourValue): Ogre.ColourValue
 ---@field operator_index fun(self: Ogre.ColourValue, i: integer): number
----@field operator_add fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue): Ogre.ColourValue
----@field operator_sub fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue): Ogre.ColourValue
----@field operator_mul (fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue): Ogre.ColourValue)|(fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue)
----@field operator_div (fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue): Ogre.ColourValue)|(fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue)
----@field operator_add_assign fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue): Ogre.ColourValue
----@field operator_sub_assign fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue): Ogre.ColourValue
+---@field operator_add fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue
+---@field operator_sub fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue
+---@field operator_mul (fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue)|(fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue)
+---@field operator_div (fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue)|(fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue)
+---@field operator_add_assign fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue
+---@field operator_sub_assign fun(self: Ogre.ColourValue, rkVector: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue
 ---@field operator_mul_assign fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue
 ---@field operator_div_assign fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue
 ---@field setHSB fun(self: Ogre.ColourValue, hue: number, saturation: number, brightness: number)
@@ -15412,7 +15418,7 @@ taskPriority = {
 ---@field isValid fun(self: Ogre.CompositorWorkspace): boolean
 ---@field setEnabled fun(self: Ogre.CompositorWorkspace, bEnabled: boolean)
 ---@field getEnabled fun(self: Ogre.CompositorWorkspace): boolean
----@field findCamera fun(self: Ogre.CompositorWorkspace, cameraName: Ogre.IdString): Ogre.Camera|nil
+---@field findCamera fun(self: Ogre.CompositorWorkspace, cameraName: Ogre.IdString|string|integer): Ogre.Camera|nil
 ---@field getDefaultCamera fun(self: Ogre.CompositorWorkspace): Ogre.Camera|nil
 ---@field getSceneManager fun(self: Ogre.CompositorWorkspace): Ogre.SceneManager|nil
 ---@field getFinalTarget fun(self: Ogre.CompositorWorkspace): Ogre.RenderTarget|nil
@@ -16127,21 +16133,27 @@ taskPriority = {
 
 --- Engine class `Ogre.Degree`.
 ---@class Ogre.Degree
+---@operator add(Ogre.Degree|Ogre.Radian): Ogre.Degree
+---@operator sub(Ogre.Degree|Ogre.Radian): Ogre.Degree
+---@operator mul(Ogre.Degree|Ogre.Radian): Ogre.Degree
+---@operator mul(number): Ogre.Degree
+---@operator div(number): Ogre.Degree
+---@operator unm: Ogre.Degree
 ---@field valueDegrees fun(self: Ogre.Degree): number
 ---@field valueRadians fun(self: Ogre.Degree): number
 ---@field valueAngleUnits fun(self: Ogre.Degree): number
----@field operator_add (fun(self: Ogre.Degree, d: Ogre.Degree): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian): Ogre.Degree)
----@field operator_add_assign (fun(self: Ogre.Degree, d: Ogre.Degree): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian): Ogre.Degree)
+---@field operator_add (fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian|Ogre.Degree): Ogre.Degree)
+---@field operator_add_assign (fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian|Ogre.Degree): Ogre.Degree)
 ---@field operator_unm fun(self: Ogre.Degree): Ogre.Degree
----@field operator_sub (fun(self: Ogre.Degree, d: Ogre.Degree): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian): Ogre.Degree)
----@field operator_sub_assign (fun(self: Ogre.Degree, d: Ogre.Degree): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian): Ogre.Degree)
----@field operator_mul (fun(self: Ogre.Degree, f: Ogre.Degree): Ogre.Degree)|(fun(self: Ogre.Degree, f: number): Ogre.Degree)
+---@field operator_sub (fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian|Ogre.Degree): Ogre.Degree)
+---@field operator_sub_assign (fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(self: Ogre.Degree, r: Ogre.Radian|Ogre.Degree): Ogre.Degree)
+---@field operator_mul (fun(self: Ogre.Degree, f: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(self: Ogre.Degree, f: number): Ogre.Degree)
 ---@field operator_mul_assign fun(self: Ogre.Degree, f: number): Ogre.Degree
 ---@field operator_div fun(self: Ogre.Degree, f: number): Ogre.Degree
 ---@field operator_div_assign fun(self: Ogre.Degree, f: number): Ogre.Degree
----@field operator_lt fun(self: Ogre.Degree, d: Ogre.Degree): boolean
----@field operator_le fun(self: Ogre.Degree, d: Ogre.Degree): boolean
----@field operator_eq fun(self: Ogre.Degree, d: Ogre.Degree): boolean
+---@field operator_lt fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): boolean
+---@field operator_le fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): boolean
+---@field operator_eq fun(self: Ogre.Degree, d: Ogre.Degree|Ogre.Radian): boolean
 
 --- Queued message structure (TownBase::DelayedSpawnMsg) used during town generation to defer spawning items, creature nests, or building occupants.
 ---@class DelayedSpawnMsg
@@ -16940,6 +16952,12 @@ taskPriority = {
 
 --- A position and size in floating-point units (MyGUI `types::TCoord`). Construct with `MyGUI.FloatCoord(left, top, width, height)` or from a point and a size.
 ---@class MyGUI.FloatCoord
+---@operator add(MyGUI.FloatCoord): MyGUI.FloatCoord
+---@operator add(MyGUI.FloatPoint): MyGUI.FloatCoord
+---@operator add(MyGUI.FloatSize): MyGUI.FloatCoord
+---@operator sub(MyGUI.FloatCoord): MyGUI.FloatCoord
+---@operator sub(MyGUI.FloatPoint): MyGUI.FloatCoord
+---@operator sub(MyGUI.FloatSize): MyGUI.FloatCoord
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatCoord): MyGUI.FloatCoord
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -16983,6 +17001,8 @@ taskPriority = {
 
 --- A 2D point in floating-point units (MyGUI `types::TPoint`). Construct with `MyGUI.FloatPoint(left, top)`.
 ---@class MyGUI.FloatPoint
+---@operator add(MyGUI.FloatPoint): MyGUI.FloatPoint
+---@operator sub(MyGUI.FloatPoint): MyGUI.FloatPoint
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.FloatPoint, _obj: MyGUI.FloatPoint): MyGUI.FloatPoint
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -17012,6 +17032,8 @@ taskPriority = {
 
 --- A rectangle by its edges in floating-point units (MyGUI `types::TRect`). Construct with `MyGUI.FloatRect(left, top, right, bottom)`.
 ---@class MyGUI.FloatRect
+---@operator add(MyGUI.FloatRect): MyGUI.FloatRect
+---@operator sub(MyGUI.FloatRect): MyGUI.FloatRect
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.FloatRect, _obj: MyGUI.FloatRect): MyGUI.FloatRect
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -17053,6 +17075,8 @@ taskPriority = {
 
 --- A 2D size in floating-point units (MyGUI `types::TSize`). Construct with `MyGUI.FloatSize(width, height)`.
 ---@class MyGUI.FloatSize
+---@operator add(MyGUI.FloatSize): MyGUI.FloatSize
+---@operator sub(MyGUI.FloatSize): MyGUI.FloatSize
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.FloatSize, _obj: MyGUI.FloatSize): MyGUI.FloatSize
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -17314,7 +17338,7 @@ taskPriority = {
 
 --- Engine class `Ogre.Frustum`.
 ---@class Ogre.Frustum : Ogre.MovableObject
----@field setFOVy fun(self: Ogre.Frustum, fovy: Ogre.Radian)
+---@field setFOVy fun(self: Ogre.Frustum, fovy: Ogre.Radian|Ogre.Degree)
 ---@field getFOVy fun(self: Ogre.Frustum): Ogre.Radian
 ---@field setNearClipDistance fun(self: Ogre.Frustum, nearDist: number)
 ---@field getNearClipDistance fun(self: Ogre.Frustum): number
@@ -17322,7 +17346,7 @@ taskPriority = {
 ---@field getFarClipDistance fun(self: Ogre.Frustum): number
 ---@field setAspectRatio fun(self: Ogre.Frustum, ratio: number)
 ---@field getAspectRatio fun(self: Ogre.Frustum): number
----@field setFrustumOffset (fun(self: Ogre.Frustum, horizontal?: number, vertical?: number))|(fun(self: Ogre.Frustum, offset: Ogre.Vector2))
+---@field setFrustumOffset (fun(self: Ogre.Frustum, horizontal?: number, vertical?: number))|(fun(self: Ogre.Frustum, offset: Ogre.Vector2|{x: number, y: number}|number[]))
 ---@field getFrustumOffset fun(self: Ogre.Frustum): Ogre.Vector2
 ---@field setFocalLength fun(self: Ogre.Frustum, focalLength?: number)
 ---@field getFocalLength fun(self: Ogre.Frustum): number
@@ -17333,13 +17357,13 @@ taskPriority = {
 ---@field getProjectionMatrixWithRSDepth fun(self: Ogre.Frustum): Ogre.Matrix4
 ---@field getProjectionMatrix fun(self: Ogre.Frustum): Ogre.Matrix4
 ---@field getViewMatrix fun(self: Ogre.Frustum): Ogre.Matrix4
----@field calcViewMatrixRelative fun(self: Ogre.Frustum, relPos: Ogre.Vector3, matToUpdate: Ogre.Matrix4)
----@field setCustomViewMatrix fun(self: Ogre.Frustum, enable: boolean, viewMatrix?: Ogre.Matrix4)
+---@field calcViewMatrixRelative fun(self: Ogre.Frustum, relPos: Ogre.Vector3|{x: number, y: number, z: number}|number[], matToUpdate: Ogre.Matrix4)
+---@field setCustomViewMatrix fun(self: Ogre.Frustum, enable: boolean, viewMatrix?: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion)
 ---@field isCustomViewMatrixEnabled fun(self: Ogre.Frustum): boolean
----@field setCustomProjectionMatrix fun(self: Ogre.Frustum, enable: boolean, projectionMatrix?: Ogre.Matrix4)
+---@field setCustomProjectionMatrix fun(self: Ogre.Frustum, enable: boolean, projectionMatrix?: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion)
 ---@field isCustomProjectionMatrixEnabled fun(self: Ogre.Frustum): boolean
 ---@field getFrustumPlane fun(self: Ogre.Frustum, plane: integer): Ogre.Plane
----@field isVisible (fun(self: Ogre.Frustum, bound: Ogre.AxisAlignedBox): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Frustum, bound: Ogre.Sphere): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Frustum, vert: Ogre.Vector3): boolean, Ogre.FrustumPlane)
+---@field isVisible (fun(self: Ogre.Frustum, bound: Ogre.AxisAlignedBox): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Frustum, bound: Ogre.Sphere): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Frustum, vert: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean, Ogre.FrustumPlane)
 ---@field getBoundingBox fun(self: Ogre.Frustum): Ogre.AxisAlignedBox
 ---@field getMovableType fun(self: Ogre.Frustum): string
 ---@field getMaterial fun(self: Ogre.Frustum): Ogre.MaterialPtr
@@ -17373,7 +17397,7 @@ taskPriority = {
 ---@field setUseIdentityView fun(self: Ogre.Frustum, useIdentityView: boolean)
 ---@field getUseIdentityView fun(self: Ogre.Frustum): boolean
 ---@field getCastsShadows fun(self: Ogre.Frustum): boolean
----@field setCustomParameter fun(self: Ogre.Frustum, index: integer, value: Ogre.Vector4)
+---@field setCustomParameter fun(self: Ogre.Frustum, index: integer, value: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[])
 ---@field removeCustomParameter fun(self: Ogre.Frustum, index: integer)
 ---@field hasCustomParameter fun(self: Ogre.Frustum, index: integer): boolean
 ---@field getCustomParameter fun(self: Ogre.Frustum, index: integer): Ogre.Vector4
@@ -17856,10 +17880,11 @@ taskPriority = {
 
 --- Engine class `Ogre.IdString`.
 ---@class Ogre.IdString
----@field operator_add_assign fun(self: Ogre.IdString, idString: Ogre.IdString)
----@field operator_add fun(self: Ogre.IdString, idString: Ogre.IdString): Ogre.IdString
----@field operator_lt fun(self: Ogre.IdString, idString: Ogre.IdString): boolean
----@field operator_eq fun(self: Ogre.IdString, idString: Ogre.IdString): boolean
+---@operator add(Ogre.IdString|string|integer): Ogre.IdString
+---@field operator_add_assign fun(self: Ogre.IdString, idString: Ogre.IdString|string|integer)
+---@field operator_add fun(self: Ogre.IdString, idString: Ogre.IdString|string|integer): Ogre.IdString
+---@field operator_lt fun(self: Ogre.IdString, idString: Ogre.IdString|string|integer): boolean
+---@field operator_eq fun(self: Ogre.IdString, idString: Ogre.IdString|string|integer): boolean
 ---@field getFriendlyText fun(self: Ogre.IdString): string
 ---@field getReleaseText fun(self: Ogre.IdString): string
 ---@field mHash integer
@@ -17975,6 +18000,12 @@ taskPriority = {
 
 --- A position and size in integer pixels (MyGUI `types::TCoord`). Construct with `MyGUI.IntCoord(left, top, width, height)` or from a point and a size.
 ---@class MyGUI.IntCoord
+---@operator add(MyGUI.IntCoord): MyGUI.IntCoord
+---@operator add(MyGUI.IntPoint): MyGUI.IntCoord
+---@operator add(MyGUI.IntSize): MyGUI.IntCoord
+---@operator sub(MyGUI.IntCoord): MyGUI.IntCoord
+---@operator sub(MyGUI.IntPoint): MyGUI.IntCoord
+---@operator sub(MyGUI.IntSize): MyGUI.IntCoord
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.IntCoord, _obj: MyGUI.IntCoord): MyGUI.IntCoord
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -18018,6 +18049,8 @@ taskPriority = {
 
 --- A 2D point in integer pixels (MyGUI `types::TPoint`). Construct with `MyGUI.IntPoint(left, top)`.
 ---@class MyGUI.IntPoint
+---@operator add(MyGUI.IntPoint): MyGUI.IntPoint
+---@operator sub(MyGUI.IntPoint): MyGUI.IntPoint
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.IntPoint, _obj: MyGUI.IntPoint): MyGUI.IntPoint
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -18047,6 +18080,8 @@ taskPriority = {
 
 --- A rectangle by its edges in integer pixels (MyGUI `types::TRect`). Construct with `MyGUI.IntRect(left, top, right, bottom)`.
 ---@class MyGUI.IntRect
+---@operator add(MyGUI.IntRect): MyGUI.IntRect
+---@operator sub(MyGUI.IntRect): MyGUI.IntRect
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.IntRect, _obj: MyGUI.IntRect): MyGUI.IntRect
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -18088,6 +18123,8 @@ taskPriority = {
 
 --- A 2D size in integer pixels (MyGUI `types::TSize`). Construct with `MyGUI.IntSize(width, height)`.
 ---@class MyGUI.IntSize
+---@operator add(MyGUI.IntSize): MyGUI.IntSize
+---@operator sub(MyGUI.IntSize): MyGUI.IntSize
 --- Subtracts the argument from this value in place (C++ `operator-=`).
 ---@field operator_sub_assign fun(self: MyGUI.IntSize, _obj: MyGUI.IntSize): MyGUI.IntSize
 --- Adds the argument to this value in place (C++ `operator+=`).
@@ -18675,9 +18712,9 @@ taskPriority = {
 ---@field setType fun(self: Ogre.Light, type: Ogre.Light.LightTypes)
 ---@field getType fun(self: Ogre.Light): Ogre.Light.LightTypes
 ---@field setSpotAabb fun(self: Ogre.Light)
----@field setDiffuseColour (fun(self: Ogre.Light, colour: Ogre.ColourValue))|(fun(self: Ogre.Light, red: number, green: number, blue: number))
+---@field setDiffuseColour (fun(self: Ogre.Light, colour: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.Light, red: number, green: number, blue: number))
 ---@field getDiffuseColour fun(self: Ogre.Light): Ogre.ColourValue
----@field setSpecularColour (fun(self: Ogre.Light, colour: Ogre.ColourValue))|(fun(self: Ogre.Light, red: number, green: number, blue: number))
+---@field setSpecularColour (fun(self: Ogre.Light, colour: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.Light, red: number, green: number, blue: number))
 ---@field getSpecularColour fun(self: Ogre.Light): Ogre.ColourValue
 ---@field setAttenuationBasedOnRadius fun(self: Ogre.Light, radius: number, lumThreshold: number)
 ---@field setAttenuation fun(self: Ogre.Light, range: number, constant: number, linear: number, quadratic: number)
@@ -18685,14 +18722,14 @@ taskPriority = {
 ---@field getAttenuationConstant fun(self: Ogre.Light): number
 ---@field getAttenuationLinear fun(self: Ogre.Light): number
 ---@field getAttenuationQuadric fun(self: Ogre.Light): number
----@field setDirection fun(self: Ogre.Light, vec: Ogre.Vector3)
+---@field setDirection fun(self: Ogre.Light, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getDirection fun(self: Ogre.Light): Ogre.Vector3
----@field setSpotlightRange fun(self: Ogre.Light, innerAngle: Ogre.Radian, outerAngle: Ogre.Radian, falloff?: number)
+---@field setSpotlightRange fun(self: Ogre.Light, innerAngle: Ogre.Radian|Ogre.Degree, outerAngle: Ogre.Radian|Ogre.Degree, falloff?: number)
 ---@field getSpotlightInnerAngle fun(self: Ogre.Light): Ogre.Radian
 ---@field getSpotlightOuterAngle fun(self: Ogre.Light): Ogre.Radian
 ---@field getSpotlightFalloff fun(self: Ogre.Light): number
----@field setSpotlightInnerAngle fun(self: Ogre.Light, val: Ogre.Radian)
----@field setSpotlightOuterAngle fun(self: Ogre.Light, val: Ogre.Radian)
+---@field setSpotlightInnerAngle fun(self: Ogre.Light, val: Ogre.Radian|Ogre.Degree)
+---@field setSpotlightOuterAngle fun(self: Ogre.Light, val: Ogre.Radian|Ogre.Degree)
 ---@field setSpotlightFalloff fun(self: Ogre.Light, val: number)
 ---@field setSpotlightNearClipDistance fun(self: Ogre.Light, nearClip: number)
 ---@field getSpotlightNearClipDistance fun(self: Ogre.Light): number
@@ -18710,7 +18747,7 @@ taskPriority = {
 ---@field getShadowNearClipDistance fun(self: Ogre.Light): number
 ---@field setShadowFarClipDistance fun(self: Ogre.Light, farClip: number)
 ---@field getShadowFarClipDistance fun(self: Ogre.Light): number
----@field setCustomParameter fun(self: Ogre.Light, index: integer, value: Ogre.Vector4)
+---@field setCustomParameter fun(self: Ogre.Light, index: integer, value: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[])
 ---@field getCustomParameter fun(self: Ogre.Light, index: integer): Ogre.Vector4
 ---@field tempSquareDist number
 --- Nested enum table `Ogre.Light.LightTypes`.
@@ -19278,11 +19315,11 @@ taskPriority = {
 ---@field setDynamic fun(self: Ogre.ManualObject, dyn: boolean)
 ---@field getDynamic fun(self: Ogre.ManualObject): boolean
 ---@field beginUpdate fun(self: Ogre.ManualObject, sectionIndex: integer)
----@field position (fun(self: Ogre.ManualObject, pos: Ogre.Vector3))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number))
----@field normal (fun(self: Ogre.ManualObject, norm: Ogre.Vector3))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number))
----@field tangent (fun(self: Ogre.ManualObject, tan: Ogre.Vector3))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number))
----@field textureCoord (fun(self: Ogre.ManualObject, uv: Ogre.Vector2))|(fun(self: Ogre.ManualObject, uvw: Ogre.Vector3))|(fun(self: Ogre.ManualObject, xyzw: Ogre.Vector4))|(fun(self: Ogre.ManualObject, u: number))|(fun(self: Ogre.ManualObject, u: number, v: number))|(fun(self: Ogre.ManualObject, u: number, v: number, w: number))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number, w: number))
----@field colour (fun(self: Ogre.ManualObject, col: Ogre.ColourValue))|(fun(self: Ogre.ManualObject, r: number, g: number, b: number, a?: number))
+---@field position (fun(self: Ogre.ManualObject, pos: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number))
+---@field normal (fun(self: Ogre.ManualObject, norm: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number))
+---@field tangent (fun(self: Ogre.ManualObject, tan: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number))
+---@field textureCoord (fun(self: Ogre.ManualObject, uv: Ogre.Vector2|{x: number, y: number}|number[]))|(fun(self: Ogre.ManualObject, uvw: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.ManualObject, xyzw: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]))|(fun(self: Ogre.ManualObject, u: number))|(fun(self: Ogre.ManualObject, u: number, v: number))|(fun(self: Ogre.ManualObject, u: number, v: number, w: number))|(fun(self: Ogre.ManualObject, x: number, y: number, z: number, w: number))
+---@field colour (fun(self: Ogre.ManualObject, col: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.ManualObject, r: number, g: number, b: number, a?: number))
 ---@field index fun(self: Ogre.ManualObject, idx: integer)
 ---@field triangle fun(self: Ogre.ManualObject, i1: integer, i2: integer, i3: integer)
 ---@field quad fun(self: Ogre.ManualObject, i1: integer, i2: integer, i3: integer, i4: integer)
@@ -19319,7 +19356,7 @@ taskPriority = {
 ---@field setUseIdentityView fun(self: Ogre.ManualObject_ManualObjectSection, useIdentityView: boolean)
 ---@field getUseIdentityView fun(self: Ogre.ManualObject_ManualObjectSection): boolean
 ---@field getCastsShadows fun(self: Ogre.ManualObject_ManualObjectSection): boolean
----@field setCustomParameter fun(self: Ogre.ManualObject_ManualObjectSection, index: integer, value: Ogre.Vector4)
+---@field setCustomParameter fun(self: Ogre.ManualObject_ManualObjectSection, index: integer, value: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[])
 ---@field removeCustomParameter fun(self: Ogre.ManualObject_ManualObjectSection, index: integer)
 ---@field hasCustomParameter fun(self: Ogre.ManualObject_ManualObjectSection, index: integer): boolean
 ---@field getCustomParameter fun(self: Ogre.ManualObject_ManualObjectSection, index: integer): Ogre.Vector4
@@ -19496,11 +19533,11 @@ taskPriority = {
 ---@field copyDetailsTo fun(self: Ogre.Material, mat: Ogre.MaterialPtr)
 ---@field compile fun(self: Ogre.Material, autoManageTextureUnits?: boolean)
 ---@field setPointSize fun(self: Ogre.Material, ps: number)
----@field setAmbient (fun(self: Ogre.Material, ambient: Ogre.ColourValue))|(fun(self: Ogre.Material, red: number, green: number, blue: number))
----@field setDiffuse (fun(self: Ogre.Material, diffuse: Ogre.ColourValue))|(fun(self: Ogre.Material, red: number, green: number, blue: number, alpha: number))
----@field setSpecular (fun(self: Ogre.Material, specular: Ogre.ColourValue))|(fun(self: Ogre.Material, red: number, green: number, blue: number, alpha: number))
+---@field setAmbient (fun(self: Ogre.Material, ambient: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.Material, red: number, green: number, blue: number))
+---@field setDiffuse (fun(self: Ogre.Material, diffuse: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.Material, red: number, green: number, blue: number, alpha: number))
+---@field setSpecular (fun(self: Ogre.Material, specular: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.Material, red: number, green: number, blue: number, alpha: number))
 ---@field setShininess fun(self: Ogre.Material, val: number)
----@field setSelfIllumination (fun(self: Ogre.Material, selfIllum: Ogre.ColourValue))|(fun(self: Ogre.Material, red: number, green: number, blue: number))
+---@field setSelfIllumination (fun(self: Ogre.Material, selfIllum: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}))|(fun(self: Ogre.Material, red: number, green: number, blue: number))
 ---@field setDepthCheckEnabled fun(self: Ogre.Material, enabled: boolean)
 ---@field setDepthWriteEnabled fun(self: Ogre.Material, enabled: boolean)
 ---@field setDepthFunction fun(self: Ogre.Material, func: Ogre.CompareFunction)
@@ -19508,7 +19545,7 @@ taskPriority = {
 ---@field setManualCullingMode fun(self: Ogre.Material, mode: Ogre.ManualCullingMode)
 ---@field setLightingEnabled fun(self: Ogre.Material, enabled: boolean)
 ---@field setShadingMode fun(self: Ogre.Material, mode: Ogre.ShadeOptions)
----@field setFog fun(self: Ogre.Material, overrideScene: boolean, mode?: Ogre.FogMode, colour?: Ogre.ColourValue, expDensity?: number, linearStart?: number, linearEnd?: number)
+---@field setFog fun(self: Ogre.Material, overrideScene: boolean, mode?: Ogre.FogMode, colour?: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}, expDensity?: number, linearStart?: number, linearEnd?: number)
 ---@field setDepthBias fun(self: Ogre.Material, constantBias: number, slopeScaleBias: number)
 ---@field setTextureFiltering fun(self: Ogre.Material, filterType: Ogre.TextureFilterOptions)
 ---@field setTextureAnisotropy fun(self: Ogre.Material, maxAniso: integer)
@@ -19546,30 +19583,30 @@ taskPriority = {
 ---@field ICeil fun(fValue: number): integer
 ---@field IFloor fun(fValue: number): integer
 ---@field ISign fun(iValue: integer): integer
----@field Abs (fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: number): number)
+---@field Abs (fun(dValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(rValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(fValue: number): number)
 ---@field ACos fun(fValue: number): Ogre.Radian
 ---@field ASin fun(fValue: number): Ogre.Radian
 ---@field ATan fun(fValue: number): Ogre.Radian
 ---@field ATan2 fun(fY: number, fX: number): Ogre.Radian
 ---@field Ceil fun(fValue: number): number
 ---@field isNaN fun(f: number): boolean
----@field Cos (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Cos (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
 ---@field Exp fun(fValue: number): number
 ---@field Floor fun(fValue: number): number
 ---@field Log fun(fValue: number): number
 ---@field Log2 fun(fValue: number): number
 ---@field LogN fun(base: number, fValue: number): number
 ---@field Pow fun(fBase: number, fExponent: number): number
----@field Sign (fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field Sign (fun(rValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(dValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(fValue: number): number)
 ---@field saturate fun(t: number): number
----@field Sin (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Sin (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
 ---@field Sqr fun(fValue: number): number
----@field Sqrt (fun(fValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field Sqrt (fun(fValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(fValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(fValue: number): number)
 ---@field InvSqrt fun(fValue: number): number
 ---@field UnitRandom fun(): number
 ---@field RangeRandom fun(fLow: number, fHigh: number): number
 ---@field SymmetricRandom fun(): number
----@field Tan (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Tan (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
 ---@field DegreesToRadians fun(degrees: number): number
 ---@field RadiansToDegrees fun(radians: number): number
 ---@field setAngleUnit fun(unit: integer)
@@ -19578,69 +19615,82 @@ taskPriority = {
 ---@field RadiansToAngleUnits fun(radians: number): number
 ---@field AngleUnitsToDegrees fun(units: number): number
 ---@field DegreesToAngleUnits fun(degrees: number): number
----@field pointInTri2D fun(p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2): boolean
----@field pointInTri3D fun(p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3): boolean
----@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
+---@field pointInTri2D fun(p: Ogre.Vector2|{x: number, y: number}|number[], a: Ogre.Vector2|{x: number, y: number}|number[], b: Ogre.Vector2|{x: number, y: number}|number[], c: Ogre.Vector2|{x: number, y: number}|number[]): boolean
+---@field pointInTri3D fun(p: Ogre.Vector3|{x: number, y: number, z: number}|number[], a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], normal: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean
+---@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], normal: Ogre.Vector3|{x: number, y: number, z: number}|number[], positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
 ---@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
----@field calculateTangentSpaceVector fun(position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
+---@field calculateTangentSpaceVector fun(position1: Ogre.Vector3|{x: number, y: number, z: number}|number[], position2: Ogre.Vector3|{x: number, y: number, z: number}|number[], position3: Ogre.Vector3|{x: number, y: number, z: number}|number[], u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
 ---@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
----@field calculateFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
----@field calculateBasicFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
----@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
----@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
+---@field calculateFaceNormal fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
+---@field calculateBasicFaceNormal fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
+---@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
 ---@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
----@field makeViewMatrix fun(position: Ogre.Vector3, orientation: Ogre.Quaternion, reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
+---@field makeViewMatrix fun(position: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
 ---@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
 
 --- Engine class `Ogre.Matrix3`.
 ---@class Ogre.Matrix3
+---@operator add(Ogre.Matrix3): Ogre.Matrix3
+---@operator sub(Ogre.Matrix3): Ogre.Matrix3
+---@operator mul(Ogre.Matrix3): Ogre.Matrix3
+---@operator mul(Ogre.Vector3): Ogre.Vector3
+---@operator mul(number): Ogre.Matrix3
+---@operator unm: Ogre.Matrix3
 ---@field swap fun(self: Ogre.Matrix3, other: Ogre.Matrix3)
 ---@field GetColumn fun(self: Ogre.Matrix3, iCol: integer): Ogre.Vector3
----@field SetColumn fun(self: Ogre.Matrix3, iCol: integer, vec: Ogre.Vector3)
----@field FromAxes fun(self: Ogre.Matrix3, xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3)
+---@field SetColumn fun(self: Ogre.Matrix3, iCol: integer, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[])
+---@field FromAxes fun(self: Ogre.Matrix3, xAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], yAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], zAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field operator_eq fun(self: Ogre.Matrix3, rkMatrix: Ogre.Matrix3): boolean
 ---@field operator_add fun(self: Ogre.Matrix3, rkMatrix: Ogre.Matrix3): Ogre.Matrix3
 ---@field operator_sub fun(self: Ogre.Matrix3, rkMatrix: Ogre.Matrix3): Ogre.Matrix3
----@field operator_mul (fun(self: Ogre.Matrix3, rkMatrix: Ogre.Matrix3): Ogre.Matrix3)|(fun(self: Ogre.Matrix3, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Matrix3, fScalar: number): Ogre.Matrix3)
+---@field operator_mul (fun(self: Ogre.Matrix3, rkMatrix: Ogre.Matrix3): Ogre.Matrix3)|(fun(self: Ogre.Matrix3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Matrix3, fScalar: number): Ogre.Matrix3)
 ---@field operator_unm fun(self: Ogre.Matrix3): Ogre.Matrix3
 ---@field Transpose fun(self: Ogre.Matrix3): Ogre.Matrix3
 ---@field Inverse (fun(self: Ogre.Matrix3, fTolerance?: number): Ogre.Matrix3)|(fun(self: Ogre.Matrix3, rkInverse: Ogre.Matrix3, fTolerance?: number): boolean)
 ---@field Determinant fun(self: Ogre.Matrix3): number
 ---@field SingularValueDecomposition fun(self: Ogre.Matrix3, rkL: Ogre.Matrix3, rkS: Ogre.Vector3, rkR: Ogre.Matrix3)
----@field SingularValueComposition fun(self: Ogre.Matrix3, rkL: Ogre.Matrix3, rkS: Ogre.Vector3, rkR: Ogre.Matrix3)
+---@field SingularValueComposition fun(self: Ogre.Matrix3, rkL: Ogre.Matrix3, rkS: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkR: Ogre.Matrix3)
 ---@field Orthonormalize fun(self: Ogre.Matrix3)
 ---@field QDUDecomposition fun(self: Ogre.Matrix3, rkQ: Ogre.Matrix3, rkD: Ogre.Vector3, rkU: Ogre.Vector3)
 ---@field SpectralNorm fun(self: Ogre.Matrix3): number
 ---@field ToAngleAxis (fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3, rfAngle: Ogre.Radian))|(fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3, rfAngle: Ogre.Degree))
----@field FromAngleAxis fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3, fRadians: Ogre.Radian)
+---@field FromAngleAxis fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], fRadians: Ogre.Radian|Ogre.Degree)
 ---@field ToEulerAnglesXYZ fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
 ---@field ToEulerAnglesXZY fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
 ---@field ToEulerAnglesYXZ fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
 ---@field ToEulerAnglesYZX fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
 ---@field ToEulerAnglesZXY fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
 ---@field ToEulerAnglesZYX fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
----@field FromEulerAnglesXYZ fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
----@field FromEulerAnglesXZY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
----@field FromEulerAnglesYXZ fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
----@field FromEulerAnglesYZX fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
----@field FromEulerAnglesZXY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
----@field FromEulerAnglesZYX fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
+---@field FromEulerAnglesXYZ fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
+---@field FromEulerAnglesXZY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
+---@field FromEulerAnglesYXZ fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
+---@field FromEulerAnglesYZX fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
+---@field FromEulerAnglesZXY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
+---@field FromEulerAnglesZYX fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
 ---@field hasScale fun(self: Ogre.Matrix3): boolean
----@field TensorProduct fun(rkU: Ogre.Vector3, rkV: Ogre.Vector3, rkProduct: Ogre.Matrix3)
+---@field TensorProduct fun(rkU: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkV: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkProduct: Ogre.Matrix3)
 
 --- Engine class `Ogre.Matrix4`.
 ---@class Ogre.Matrix4
+---@operator add(Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@operator sub(Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@operator mul(Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@operator mul(Ogre.Plane): Ogre.Plane
+---@operator mul(Ogre.Vector3): Ogre.Vector3
+---@operator mul(Ogre.Vector4): Ogre.Vector4
+---@operator mul(number): Ogre.Matrix4
 ---@field swap fun(self: Ogre.Matrix4, other: Ogre.Matrix4)
----@field concatenate fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
----@field operator_mul (fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4)|(fun(self: Ogre.Matrix4, p: Ogre.Plane): Ogre.Plane)|(fun(self: Ogre.Matrix4, v: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Matrix4, v: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Matrix4, scalar: number): Ogre.Matrix4)
----@field operator_add fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
----@field operator_sub fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
----@field operator_eq fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): boolean
+---@field concatenate fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@field operator_mul (fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4)|(fun(self: Ogre.Matrix4, p: Ogre.Plane): Ogre.Plane)|(fun(self: Ogre.Matrix4, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Matrix4, v: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Matrix4, scalar: number): Ogre.Matrix4)
+---@field operator_add fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@field operator_sub fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@field operator_eq fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): boolean
 ---@field transpose fun(self: Ogre.Matrix4): Ogre.Matrix4
----@field setTrans fun(self: Ogre.Matrix4, v: Ogre.Vector3)
+---@field setTrans fun(self: Ogre.Matrix4, v: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getTrans fun(): Ogre.Vector3
----@field makeTrans (fun(self: Ogre.Matrix4, v: Ogre.Vector3))|(fun(self: Ogre.Matrix4, tx: number, ty: number, tz: number))
----@field setScale fun(self: Ogre.Matrix4, v: Ogre.Vector3)
+---@field makeTrans (fun(self: Ogre.Matrix4, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Matrix4, tx: number, ty: number, tz: number))
+---@field setScale fun(self: Ogre.Matrix4, v: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field extract3x3Matrix fun(self: Ogre.Matrix4, m3x3: Ogre.Matrix3)
 ---@field hasScale fun(self: Ogre.Matrix4): boolean
 ---@field hasNegativeScale fun(self: Ogre.Matrix4): boolean
@@ -19648,14 +19698,14 @@ taskPriority = {
 ---@field adjoint fun(self: Ogre.Matrix4): Ogre.Matrix4
 ---@field determinant fun(self: Ogre.Matrix4): number
 ---@field inverse fun(self: Ogre.Matrix4): Ogre.Matrix4
----@field makeTransform fun(self: Ogre.Matrix4, position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion)
----@field makeInverseTransform fun(self: Ogre.Matrix4, position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion)
+---@field makeTransform fun(self: Ogre.Matrix4, position: Ogre.Vector3|{x: number, y: number, z: number}|number[], scale: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[])
+---@field makeInverseTransform fun(self: Ogre.Matrix4, position: Ogre.Vector3|{x: number, y: number, z: number}|number[], scale: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[])
 ---@field decomposition fun(self: Ogre.Matrix4, position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion)
 ---@field isAffine fun(self: Ogre.Matrix4): boolean
 ---@field inverseAffine fun(self: Ogre.Matrix4): Ogre.Matrix4
----@field concatenateAffine fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
----@field transformAffine (fun(self: Ogre.Matrix4, v: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Matrix4, v: Ogre.Vector4): Ogre.Vector4)
----@field getScale (fun(v: Ogre.Vector3): Ogre.Matrix4)|(fun(s_x: number, s_y: number, s_z: number): Ogre.Matrix4)
+---@field concatenateAffine fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@field transformAffine (fun(self: Ogre.Matrix4, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Matrix4, v: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)
+---@field getScale (fun(v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Matrix4)|(fun(s_x: number, s_y: number, s_z: number): Ogre.Matrix4)
 
 --- Locomotion filter that smooths 2D horizontal movement vectors across frames using a pair of 1D median filters.
 ---@class MedianFilter2DVector
@@ -20032,9 +20082,9 @@ taskPriority = {
 ---@field getByName fun(self: Ogre.MeshManager, name: string, groupName?: string): Ogre.MeshPtr
 ---@field prepare fun(self: Ogre.MeshManager, filename: string, groupName: string, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexBufferShadowed?: boolean, indexBufferShadowed?: boolean): Ogre.MeshPtr
 ---@field load fun(self: Ogre.MeshManager, filename: string, groupName: string, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexBufferShadowed?: boolean, indexBufferShadowed?: boolean): Ogre.MeshPtr
----@field createPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
----@field createCurvedIllusionPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, curvature: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3, orientation?: Ogre.Quaternion, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean, ySegmentsToKeep?: integer): Ogre.MeshPtr
----@field createCurvedPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, bow?: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
+---@field createPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
+---@field createCurvedIllusionPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, curvature: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean, ySegmentsToKeep?: integer): Ogre.MeshPtr
+---@field createCurvedPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, bow?: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
 ---@field setPrepareAllMeshesForShadowVolumes fun(self: Ogre.MeshManager, enable: boolean)
 ---@field getPrepareAllMeshesForShadowVolumes fun(self: Ogre.MeshManager): boolean
 ---@field getBoundsPaddingFactor fun(self: Ogre.MeshManager): number
@@ -20473,33 +20523,33 @@ taskPriority = {
 ---@field setStatic fun(self: Ogre.Node, bStatic: boolean): boolean
 ---@field getDepthLevel fun(self: Ogre.Node): integer
 ---@field getOrientation fun(self: Ogre.Node): Ogre.Quaternion
----@field setOrientation (fun(self: Ogre.Node, q: Ogre.Quaternion))|(fun(self: Ogre.Node, w: number, x: number, y: number, z: number))
+---@field setOrientation (fun(self: Ogre.Node, q: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Node, w: number, x: number, y: number, z: number))
 ---@field resetOrientation fun(self: Ogre.Node)
----@field setPosition (fun(self: Ogre.Node, pos: Ogre.Vector3))|(fun(self: Ogre.Node, x: number, y: number, z: number))
+---@field setPosition (fun(self: Ogre.Node, pos: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Node, x: number, y: number, z: number))
 ---@field getPosition fun(self: Ogre.Node): Ogre.Vector3
----@field setScale (fun(self: Ogre.Node, scale: Ogre.Vector3))|(fun(self: Ogre.Node, x: number, y: number, z: number))
+---@field setScale (fun(self: Ogre.Node, scale: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Node, x: number, y: number, z: number))
 ---@field getScale fun(self: Ogre.Node): Ogre.Vector3
 ---@field setInheritOrientation fun(self: Ogre.Node, inherit: boolean)
 ---@field getInheritOrientation fun(self: Ogre.Node): boolean
 ---@field setInheritScale fun(self: Ogre.Node, inherit: boolean)
 ---@field getInheritScale fun(self: Ogre.Node): boolean
----@field scale (fun(self: Ogre.Node, scale: Ogre.Vector3))|(fun(self: Ogre.Node, x: number, y: number, z: number))
----@field translate (fun(self: Ogre.Node, d: Ogre.Vector3, relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, axes: Ogre.Matrix3, move: Ogre.Vector3, relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, axes: Ogre.Matrix3, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace))
----@field roll fun(self: Ogre.Node, angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace)
----@field pitch fun(self: Ogre.Node, angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace)
----@field yaw fun(self: Ogre.Node, angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace)
----@field rotate (fun(self: Ogre.Node, q: Ogre.Quaternion, relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, axis: Ogre.Vector3, angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace))
+---@field scale (fun(self: Ogre.Node, scale: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Node, x: number, y: number, z: number))
+---@field translate (fun(self: Ogre.Node, d: Ogre.Vector3|{x: number, y: number, z: number}|number[], relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, axes: Ogre.Matrix3, move: Ogre.Vector3|{x: number, y: number, z: number}|number[], relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, axes: Ogre.Matrix3, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace))
+---@field roll fun(self: Ogre.Node, angle: Ogre.Radian|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace)
+---@field pitch fun(self: Ogre.Node, angle: Ogre.Radian|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace)
+---@field yaw fun(self: Ogre.Node, angle: Ogre.Radian|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace)
+---@field rotate (fun(self: Ogre.Node, q: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], relativeTo?: Ogre.Node.TransformSpace))|(fun(self: Ogre.Node, axis: Ogre.Vector3|{x: number, y: number, z: number}|number[], angle: Ogre.Radian|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace))
 ---@field getLocalAxes fun(self: Ogre.Node): Ogre.Matrix3
----@field createChild fun(self: Ogre.Node, sceneType?: Ogre.SceneMemoryMgrTypes, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion): Ogre.Node|nil
+---@field createChild fun(self: Ogre.Node, sceneType?: Ogre.SceneMemoryMgrTypes, translate?: Ogre.Vector3|{x: number, y: number, z: number}|number[], rotate?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Node|nil
 ---@field addChild fun(self: Ogre.Node, child: Ogre.Node)
 ---@field numChildren fun(self: Ogre.Node): integer
 ---@field getChild fun(self: Ogre.Node, index: integer): Ogre.Node|nil
 ---@field removeChild fun(self: Ogre.Node, child: Ogre.Node)
 ---@field removeAllChildren fun(self: Ogre.Node)
----@field convertWorldToLocalPosition fun(self: Ogre.Node, worldPos: Ogre.Vector3): Ogre.Vector3
----@field convertLocalToWorldPosition fun(self: Ogre.Node, localPos: Ogre.Vector3): Ogre.Vector3
----@field convertWorldToLocalOrientation fun(self: Ogre.Node, worldOrientation: Ogre.Quaternion): Ogre.Quaternion
----@field convertLocalToWorldOrientation fun(self: Ogre.Node, localOrientation: Ogre.Quaternion): Ogre.Quaternion
+---@field convertWorldToLocalPosition fun(self: Ogre.Node, worldPos: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field convertLocalToWorldPosition fun(self: Ogre.Node, localPos: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field convertWorldToLocalOrientation fun(self: Ogre.Node, worldOrientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
+---@field convertLocalToWorldOrientation fun(self: Ogre.Node, localOrientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
 ---@field getSquaredViewDepth fun(self: Ogre.Node, cam: Ogre.Camera): number
 ---@field getId fun(self: Ogre.Node): integer
 ---@field mGlobalIndex integer
@@ -20533,7 +20583,7 @@ taskPriority = {
 
 --- Engine class `Ogre.OldBone`.
 ---@class Ogre.OldBone : Ogre.OldNode
----@field createChild fun(self: Ogre.OldBone, handle: integer, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion): Ogre.OldBone|nil
+---@field createChild fun(self: Ogre.OldBone, handle: integer, translate?: Ogre.Vector3|{x: number, y: number, z: number}|number[], rotate?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.OldBone|nil
 ---@field getHandle fun(self: Ogre.OldBone): integer
 ---@field setBindingPose fun(self: Ogre.OldBone)
 ---@field reset fun(self: Ogre.OldBone)
@@ -20546,24 +20596,24 @@ taskPriority = {
 ---@field getName fun(self: Ogre.OldNode): string
 ---@field getParent fun(self: Ogre.OldNode): Ogre.OldNode|nil
 ---@field getOrientation fun(self: Ogre.OldNode): Ogre.Quaternion
----@field setOrientation (fun(self: Ogre.OldNode, q: Ogre.Quaternion))|(fun(self: Ogre.OldNode, w: number, x: number, y: number, z: number))
+---@field setOrientation (fun(self: Ogre.OldNode, q: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]))|(fun(self: Ogre.OldNode, w: number, x: number, y: number, z: number))
 ---@field resetOrientation fun(self: Ogre.OldNode)
----@field setPosition (fun(self: Ogre.OldNode, pos: Ogre.Vector3))|(fun(self: Ogre.OldNode, x: number, y: number, z: number))
+---@field setPosition (fun(self: Ogre.OldNode, pos: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.OldNode, x: number, y: number, z: number))
 ---@field getPosition fun(self: Ogre.OldNode): Ogre.Vector3
----@field setScale (fun(self: Ogre.OldNode, scale: Ogre.Vector3))|(fun(self: Ogre.OldNode, x: number, y: number, z: number))
+---@field setScale (fun(self: Ogre.OldNode, scale: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.OldNode, x: number, y: number, z: number))
 ---@field getScale fun(self: Ogre.OldNode): Ogre.Vector3
 ---@field setInheritOrientation fun(self: Ogre.OldNode, inherit: boolean)
 ---@field getInheritOrientation fun(self: Ogre.OldNode): boolean
 ---@field setInheritScale fun(self: Ogre.OldNode, inherit: boolean)
 ---@field getInheritScale fun(self: Ogre.OldNode): boolean
----@field scale (fun(self: Ogre.OldNode, scale: Ogre.Vector3))|(fun(self: Ogre.OldNode, x: number, y: number, z: number))
----@field translate (fun(self: Ogre.OldNode, d: Ogre.Vector3, relativeTo?: integer))|(fun(self: Ogre.OldNode, axes: Ogre.Matrix3, move: Ogre.Vector3, relativeTo?: integer))|(fun(self: Ogre.OldNode, x: number, y: number, z: number, relativeTo?: integer))|(fun(self: Ogre.OldNode, axes: Ogre.Matrix3, x: number, y: number, z: number, relativeTo?: integer))
----@field roll fun(self: Ogre.OldNode, angle: Ogre.Radian, relativeTo?: integer)
----@field pitch fun(self: Ogre.OldNode, angle: Ogre.Radian, relativeTo?: integer)
----@field yaw fun(self: Ogre.OldNode, angle: Ogre.Radian, relativeTo?: integer)
----@field rotate (fun(self: Ogre.OldNode, q: Ogre.Quaternion, relativeTo?: integer))|(fun(self: Ogre.OldNode, axis: Ogre.Vector3, angle: Ogre.Radian, relativeTo?: integer))
+---@field scale (fun(self: Ogre.OldNode, scale: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.OldNode, x: number, y: number, z: number))
+---@field translate (fun(self: Ogre.OldNode, d: Ogre.Vector3|{x: number, y: number, z: number}|number[], relativeTo?: integer))|(fun(self: Ogre.OldNode, axes: Ogre.Matrix3, move: Ogre.Vector3|{x: number, y: number, z: number}|number[], relativeTo?: integer))|(fun(self: Ogre.OldNode, x: number, y: number, z: number, relativeTo?: integer))|(fun(self: Ogre.OldNode, axes: Ogre.Matrix3, x: number, y: number, z: number, relativeTo?: integer))
+---@field roll fun(self: Ogre.OldNode, angle: Ogre.Radian|Ogre.Degree, relativeTo?: integer)
+---@field pitch fun(self: Ogre.OldNode, angle: Ogre.Radian|Ogre.Degree, relativeTo?: integer)
+---@field yaw fun(self: Ogre.OldNode, angle: Ogre.Radian|Ogre.Degree, relativeTo?: integer)
+---@field rotate (fun(self: Ogre.OldNode, q: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], relativeTo?: integer))|(fun(self: Ogre.OldNode, axis: Ogre.Vector3|{x: number, y: number, z: number}|number[], angle: Ogre.Radian|Ogre.Degree, relativeTo?: integer))
 ---@field getLocalAxes fun(self: Ogre.OldNode): Ogre.Matrix3
----@field createChild (fun(self: Ogre.OldNode, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion): Ogre.OldNode|nil)|(fun(self: Ogre.OldNode, name: string, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion): Ogre.OldNode|nil)
+---@field createChild (fun(self: Ogre.OldNode, translate?: Ogre.Vector3|{x: number, y: number, z: number}|number[], rotate?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.OldNode|nil)|(fun(self: Ogre.OldNode, name: string, translate?: Ogre.Vector3|{x: number, y: number, z: number}|number[], rotate?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.OldNode|nil)
 ---@field addChild fun(self: Ogre.OldNode, child: Ogre.OldNode)
 ---@field numChildren fun(self: Ogre.OldNode): integer
 ---@field getChild (fun(self: Ogre.OldNode, name: string): Ogre.OldNode|nil)|(fun(self: Ogre.OldNode, index: integer): Ogre.OldNode|nil)
@@ -20572,10 +20622,10 @@ taskPriority = {
 ---@field setInitialState fun(self: Ogre.OldNode)
 ---@field resetToInitialState fun(self: Ogre.OldNode)
 ---@field getInitialPosition fun(self: Ogre.OldNode): Ogre.Vector3
----@field convertWorldToLocalPosition fun(self: Ogre.OldNode, worldPos: Ogre.Vector3): Ogre.Vector3
----@field convertLocalToWorldPosition fun(self: Ogre.OldNode, localPos: Ogre.Vector3): Ogre.Vector3
----@field convertWorldToLocalOrientation fun(self: Ogre.OldNode, worldOrientation: Ogre.Quaternion): Ogre.Quaternion
----@field convertLocalToWorldOrientation fun(self: Ogre.OldNode, localOrientation: Ogre.Quaternion): Ogre.Quaternion
+---@field convertWorldToLocalPosition fun(self: Ogre.OldNode, worldPos: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field convertLocalToWorldPosition fun(self: Ogre.OldNode, localPos: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field convertWorldToLocalOrientation fun(self: Ogre.OldNode, worldOrientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
+---@field convertLocalToWorldOrientation fun(self: Ogre.OldNode, localOrientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
 ---@field getInitialOrientation fun(self: Ogre.OldNode): Ogre.Quaternion
 ---@field getInitialScale fun(self: Ogre.OldNode): Ogre.Vector3
 ---@field getSquaredViewDepth fun(self: Ogre.OldNode, cam: Ogre.Camera): number
@@ -21160,10 +21210,10 @@ taskPriority = {
 
 --- Engine class `Ogre.Plane`.
 ---@class Ogre.Plane
----@field getSide (fun(self: Ogre.Plane, rkBox: Ogre.AxisAlignedBox): Ogre.Plane.Side)|(fun(self: Ogre.Plane, rkPoint: Ogre.Vector3): Ogre.Plane.Side)|(fun(self: Ogre.Plane, centre: Ogre.Vector3, halfSize: Ogre.Vector3): Ogre.Plane.Side)
----@field getDistance fun(self: Ogre.Plane, rkPoint: Ogre.Vector3): number
----@field redefine (fun(self: Ogre.Plane, rkNormal: Ogre.Vector3, rkPoint: Ogre.Vector3))|(fun(self: Ogre.Plane, rkPoint0: Ogre.Vector3, rkPoint1: Ogre.Vector3, rkPoint2: Ogre.Vector3))
----@field projectVector fun(self: Ogre.Plane, v: Ogre.Vector3): Ogre.Vector3
+---@field getSide (fun(self: Ogre.Plane, rkBox: Ogre.AxisAlignedBox): Ogre.Plane.Side)|(fun(self: Ogre.Plane, rkPoint: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Plane.Side)|(fun(self: Ogre.Plane, centre: Ogre.Vector3|{x: number, y: number, z: number}|number[], halfSize: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Plane.Side)
+---@field getDistance fun(self: Ogre.Plane, rkPoint: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
+---@field redefine (fun(self: Ogre.Plane, rkNormal: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkPoint: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.Plane, rkPoint0: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkPoint1: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkPoint2: Ogre.Vector3|{x: number, y: number, z: number}|number[]))
+---@field projectVector fun(self: Ogre.Plane, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
 ---@field normalise fun(self: Ogre.Plane): number
 ---@field operator_eq fun(self: Ogre.Plane, rhs: Ogre.Plane): boolean
 ---@field d number
@@ -21710,23 +21760,29 @@ taskPriority = {
 
 --- Engine class `Ogre.Quaternion`.
 ---@class Ogre.Quaternion
+---@operator add(Ogre.Quaternion): Ogre.Quaternion
+---@operator sub(Ogre.Quaternion): Ogre.Quaternion
+---@operator mul(Ogre.Quaternion): Ogre.Quaternion
+---@operator mul(Ogre.Vector3): Ogre.Vector3
+---@operator mul(number): Ogre.Quaternion
+---@operator unm: Ogre.Quaternion
 ---@field swap fun(self: Ogre.Quaternion, other: Ogre.Quaternion)
 ---@field operator_index fun(self: Ogre.Quaternion, i: integer): number
 ---@field FromRotationMatrix fun(self: Ogre.Quaternion, kRot: Ogre.Matrix3)
 ---@field ToRotationMatrix fun(self: Ogre.Quaternion, kRot: Ogre.Matrix3)
----@field FromAngleAxis fun(self: Ogre.Quaternion, rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3)
+---@field FromAngleAxis fun(self: Ogre.Quaternion, rfAngle: Ogre.Radian|Ogre.Degree, rkAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field ToAngleAxis (fun(self: Ogre.Quaternion, rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3))|(fun(self: Ogre.Quaternion, dAngle: Ogre.Degree, rkAxis: Ogre.Vector3))
----@field FromAxes fun(self: Ogre.Quaternion, xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3)
+---@field FromAxes fun(self: Ogre.Quaternion, xAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], yAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], zAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field ToAxes fun(self: Ogre.Quaternion, xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3)
 ---@field xAxis fun(self: Ogre.Quaternion): Ogre.Vector3
 ---@field yAxis fun(self: Ogre.Quaternion): Ogre.Vector3
 ---@field zAxis fun(self: Ogre.Quaternion): Ogre.Vector3
----@field operator_add fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion): Ogre.Quaternion
----@field operator_sub fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion): Ogre.Quaternion
----@field operator_mul (fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion): Ogre.Quaternion)|(fun(self: Ogre.Quaternion, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Quaternion, fScalar: number): Ogre.Quaternion)
+---@field operator_add fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
+---@field operator_sub fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
+---@field operator_mul (fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion)|(fun(self: Ogre.Quaternion, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Quaternion, fScalar: number): Ogre.Quaternion)
 ---@field operator_unm fun(self: Ogre.Quaternion): Ogre.Quaternion
----@field operator_eq fun(self: Ogre.Quaternion, rhs: Ogre.Quaternion): boolean
----@field Dot fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion): number
+---@field operator_eq fun(self: Ogre.Quaternion, rhs: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): boolean
+---@field Dot fun(self: Ogre.Quaternion, rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): number
 ---@field Norm fun(self: Ogre.Quaternion): number
 ---@field normalise fun(self: Ogre.Quaternion): number
 ---@field Inverse fun(self: Ogre.Quaternion): Ogre.Quaternion
@@ -21736,14 +21792,14 @@ taskPriority = {
 ---@field getRoll fun(self: Ogre.Quaternion, reprojectAxis?: boolean): Ogre.Radian
 ---@field getPitch fun(self: Ogre.Quaternion, reprojectAxis?: boolean): Ogre.Radian
 ---@field getYaw fun(self: Ogre.Quaternion, reprojectAxis?: boolean): Ogre.Radian
----@field equals fun(self: Ogre.Quaternion, rhs: Ogre.Quaternion, tolerance: Ogre.Radian): boolean
----@field orientationEquals fun(self: Ogre.Quaternion, other: Ogre.Quaternion, tolerance?: number): boolean
+---@field equals fun(self: Ogre.Quaternion, rhs: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], tolerance: Ogre.Radian|Ogre.Degree): boolean
+---@field orientationEquals fun(self: Ogre.Quaternion, other: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], tolerance?: number): boolean
 ---@field isNaN fun(self: Ogre.Quaternion): boolean
----@field Slerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
----@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, iExtraSpins: integer): Ogre.Quaternion
----@field Intermediate fun(rkQ0: Ogre.Quaternion, rkQ1: Ogre.Quaternion, rkQ2: Ogre.Quaternion, rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
----@field Squad fun(fT: number, rkP: Ogre.Quaternion, rkA: Ogre.Quaternion, rkB: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
----@field nlerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
+---@field Slerp fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
+---@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], iExtraSpins: integer): Ogre.Quaternion
+---@field Intermediate fun(rkQ0: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ1: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ2: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
+---@field Squad fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkA: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkB: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
+---@field nlerp fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
 ---@field w number
 ---@field x number
 ---@field y number
@@ -21837,21 +21893,27 @@ taskPriority = {
 
 --- Engine class `Ogre.Radian`.
 ---@class Ogre.Radian
+---@operator add(Ogre.Radian|Ogre.Degree): Ogre.Radian
+---@operator sub(Ogre.Radian|Ogre.Degree): Ogre.Radian
+---@operator mul(Ogre.Radian|Ogre.Degree): Ogre.Radian
+---@operator mul(number): Ogre.Radian
+---@operator div(number): Ogre.Radian
+---@operator unm: Ogre.Radian
 ---@field valueDegrees fun(self: Ogre.Radian): number
 ---@field valueRadians fun(self: Ogre.Radian): number
 ---@field valueAngleUnits fun(self: Ogre.Radian): number
----@field operator_add (fun(self: Ogre.Radian, r: Ogre.Radian): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree): Ogre.Radian)
----@field operator_add_assign (fun(self: Ogre.Radian, r: Ogre.Radian): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree): Ogre.Radian)
+---@field operator_add (fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree|Ogre.Radian): Ogre.Radian)
+---@field operator_add_assign (fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree|Ogre.Radian): Ogre.Radian)
 ---@field operator_unm fun(self: Ogre.Radian): Ogre.Radian
----@field operator_sub (fun(self: Ogre.Radian, r: Ogre.Radian): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree): Ogre.Radian)
----@field operator_sub_assign (fun(self: Ogre.Radian, r: Ogre.Radian): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree): Ogre.Radian)
----@field operator_mul (fun(self: Ogre.Radian, f: Ogre.Radian): Ogre.Radian)|(fun(self: Ogre.Radian, f: number): Ogre.Radian)
+---@field operator_sub (fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree|Ogre.Radian): Ogre.Radian)
+---@field operator_sub_assign (fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(self: Ogre.Radian, d: Ogre.Degree|Ogre.Radian): Ogre.Radian)
+---@field operator_mul (fun(self: Ogre.Radian, f: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(self: Ogre.Radian, f: number): Ogre.Radian)
 ---@field operator_mul_assign fun(self: Ogre.Radian, f: number): Ogre.Radian
 ---@field operator_div fun(self: Ogre.Radian, f: number): Ogre.Radian
 ---@field operator_div_assign fun(self: Ogre.Radian, f: number): Ogre.Radian
----@field operator_lt fun(self: Ogre.Radian, r: Ogre.Radian): boolean
----@field operator_le fun(self: Ogre.Radian, r: Ogre.Radian): boolean
----@field operator_eq fun(self: Ogre.Radian, r: Ogre.Radian): boolean
+---@field operator_lt fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): boolean
+---@field operator_le fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): boolean
+---@field operator_eq fun(self: Ogre.Radian, r: Ogre.Radian|Ogre.Degree): boolean
 
 --- Blends skeleton bones toward a target animation using per-bone tracks and elapsed/duration state.
 ---@class RagdollAnimation
@@ -21927,9 +21989,10 @@ taskPriority = {
 
 --- Engine class `Ogre.Ray`.
 ---@class Ogre.Ray
----@field setOrigin fun(self: Ogre.Ray, origin: Ogre.Vector3)
+---@operator mul(number): Ogre.Vector3
+---@field setOrigin fun(self: Ogre.Ray, origin: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getOrigin fun(self: Ogre.Ray): Ogre.Vector3
----@field setDirection fun(self: Ogre.Ray, dir: Ogre.Vector3)
+---@field setDirection fun(self: Ogre.Ray, dir: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getDirection fun(self: Ogre.Ray): Ogre.Vector3
 ---@field getPoint fun(self: Ogre.Ray, t: number): Ogre.Vector3
 ---@field operator_mul fun(self: Ogre.Ray, t: number): Ogre.Vector3
@@ -22228,7 +22291,7 @@ taskPriority = {
 ---@field resourceExists fun(self: Ogre.ResourceGroupManager, group: string, filename: string): boolean
 ---@field resourceExistsInAnyGroup fun(self: Ogre.ResourceGroupManager, filename: string): boolean
 ---@field findGroupContainingResource fun(self: Ogre.ResourceGroupManager, filename: string): string
----@field resourceModifiedTime fun(self: Ogre.ResourceGroupManager, group: string, filename: string): ?time_t
+---@field resourceModifiedTime fun(self: Ogre.ResourceGroupManager, group: string, filename: string): integer
 ---@field deleteResource fun(self: Ogre.ResourceGroupManager, filename: string, groupName?: string, locationPattern?: string)
 ---@field deleteMatchingResources fun(self: Ogre.ResourceGroupManager, filePattern: string, groupName?: string, locationPattern?: string)
 ---@field setWorldResourceGroupName fun(self: Ogre.ResourceGroupManager, groupName: string)
@@ -22351,7 +22414,7 @@ taskPriority = {
 ---@field endRenderingQueued fun(self: Ogre.Root): boolean
 ---@field addResourceLocation fun(self: Ogre.Root, name: string, locType: string, groupName?: string, recursive?: boolean)
 ---@field removeResourceLocation fun(self: Ogre.Root, name: string, groupName?: string)
----@field convertColourValue fun(self: Ogre.Root, colour: Ogre.ColourValue): integer
+---@field convertColourValue fun(self: Ogre.Root, colour: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): integer
 ---@field getAutoCreatedWindow fun(self: Ogre.Root): Ogre.RenderWindow|nil
 ---@field detachRenderTarget (fun(self: Ogre.Root, pWin: Ogre.RenderTarget): Ogre.RenderTarget|nil)|(fun(self: Ogre.Root, name: string): Ogre.RenderTarget|nil)
 ---@field destroyRenderTarget (fun(self: Ogre.Root, target: Ogre.RenderTarget))|(fun(self: Ogre.Root, name: string))
@@ -22637,8 +22700,8 @@ taskPriority = {
 ---@field getTypeName fun(self: Ogre.SceneManager): string
 ---@field getNumWorkerThreads fun(self: Ogre.SceneManager): integer
 ---@field createCamera fun(self: Ogre.SceneManager, name: string, notShadowCaster?: boolean, forCubemapping?: boolean): Ogre.Camera|nil
----@field findCamera fun(self: Ogre.SceneManager, name: Ogre.IdString): Ogre.Camera|nil
----@field findCameraNoThrow fun(self: Ogre.SceneManager, name: Ogre.IdString): Ogre.Camera|nil
+---@field findCamera fun(self: Ogre.SceneManager, name: Ogre.IdString|string|integer): Ogre.Camera|nil
+---@field findCameraNoThrow fun(self: Ogre.SceneManager, name: Ogre.IdString|string|integer): Ogre.Camera|nil
 ---@field destroyCamera fun(self: Ogre.SceneManager, cam: Ogre.Camera)
 ---@field createLight fun(self: Ogre.SceneManager): Ogre.Light|nil
 ---@field clearFrameData fun(self: Ogre.SceneManager)
@@ -22654,7 +22717,7 @@ taskPriority = {
 ---@field getNumCompositorTextures fun(self: Ogre.SceneManager): integer
 ---@field createManualObject fun(self: Ogre.SceneManager, sceneType?: Ogre.SceneMemoryMgrTypes): Ogre.ManualObject|nil
 ---@field destroyManualObject fun(self: Ogre.SceneManager, obj: Ogre.ManualObject)
----@field setAmbientLight fun(self: Ogre.SceneManager, colour: Ogre.ColourValue)
+---@field setAmbientLight fun(self: Ogre.SceneManager, colour: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number})
 ---@field getAmbientLight fun(self: Ogre.SceneManager): Ogre.ColourValue
 ---@field prepareWorldGeometry fun(self: Ogre.SceneManager, filename: string)
 ---@field setWorldGeometry fun(self: Ogre.SceneManager, filename: string)
@@ -22670,15 +22733,15 @@ taskPriority = {
 ---@field setSkyPlaneEnabled fun(self: Ogre.SceneManager, enable: boolean)
 ---@field isSkyPlaneEnabled fun(self: Ogre.SceneManager): boolean
 ---@field getSkyPlaneNode fun(self: Ogre.SceneManager): Ogre.SceneNode|nil
----@field setSkyBox fun(self: Ogre.SceneManager, enable: boolean, materialName: string, distance?: number, drawFirst?: boolean, orientation?: Ogre.Quaternion, groupName?: string)
+---@field setSkyBox fun(self: Ogre.SceneManager, enable: boolean, materialName: string, distance?: number, drawFirst?: boolean, orientation?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], groupName?: string)
 ---@field setSkyBoxEnabled fun(self: Ogre.SceneManager, enable: boolean)
 ---@field isSkyBoxEnabled fun(self: Ogre.SceneManager): boolean
 ---@field getSkyBoxNode fun(self: Ogre.SceneManager): Ogre.SceneNode|nil
----@field setSkyDome fun(self: Ogre.SceneManager, enable: boolean, materialName: string, curvature?: number, tiling?: number, distance?: number, drawFirst?: boolean, orientation?: Ogre.Quaternion, xsegments?: integer, ysegments?: integer, ysegments_keep?: integer, groupName?: string)
+---@field setSkyDome fun(self: Ogre.SceneManager, enable: boolean, materialName: string, curvature?: number, tiling?: number, distance?: number, drawFirst?: boolean, orientation?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], xsegments?: integer, ysegments?: integer, ysegments_keep?: integer, groupName?: string)
 ---@field setSkyDomeEnabled fun(self: Ogre.SceneManager, enable: boolean)
 ---@field isSkyDomeEnabled fun(self: Ogre.SceneManager): boolean
 ---@field getSkyDomeNode fun(self: Ogre.SceneManager): Ogre.SceneNode|nil
----@field setFog fun(self: Ogre.SceneManager, mode?: Ogre.FogMode, colour?: Ogre.ColourValue, expDensity?: number, linearStart?: number, linearEnd?: number)
+---@field setFog fun(self: Ogre.SceneManager, mode?: Ogre.FogMode, colour?: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}, expDensity?: number, linearStart?: number, linearEnd?: number)
 ---@field getFogMode fun(self: Ogre.SceneManager): Ogre.FogMode
 ---@field getFogColour fun(self: Ogre.SceneManager): Ogre.ColourValue
 ---@field getFogStart fun(self: Ogre.SceneManager): number
@@ -22705,7 +22768,7 @@ taskPriority = {
 ---@field getWorldGeometryRenderQueue fun(self: Ogre.SceneManager): integer
 ---@field showBoundingBoxes fun(self: Ogre.SceneManager, bShow: boolean)
 ---@field getShowBoundingBoxes fun(self: Ogre.SceneManager): boolean
----@field setShadowColour fun(self: Ogre.SceneManager, colour: Ogre.ColourValue)
+---@field setShadowColour fun(self: Ogre.SceneManager, colour: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number})
 ---@field getShadowColour fun(self: Ogre.SceneManager): Ogre.ColourValue
 ---@field setShadowDirectionalLightExtrusionDistance fun(self: Ogre.SceneManager, dist: number)
 ---@field getShadowDirectionalLightExtrusionDistance fun(self: Ogre.SceneManager): number
@@ -22724,9 +22787,9 @@ taskPriority = {
 ---@field hasStaticGeometry fun(self: Ogre.SceneManager, name: string): boolean
 ---@field destroyStaticGeometry fun(self: Ogre.SceneManager, name: string)
 ---@field createInstanceManager fun(self: Ogre.SceneManager, customName: string, meshName: string, groupName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): Ogre.InstanceManager|nil
----@field getInstanceManager fun(self: Ogre.SceneManager, name: Ogre.IdString): Ogre.InstanceManager|nil
----@field hasInstanceManager fun(self: Ogre.SceneManager, managerName: Ogre.IdString): boolean
----@field destroyInstanceManager (fun(self: Ogre.SceneManager, instanceManager: Ogre.InstanceManager))|(fun(self: Ogre.SceneManager, name: Ogre.IdString))
+---@field getInstanceManager fun(self: Ogre.SceneManager, name: Ogre.IdString|string|integer): Ogre.InstanceManager|nil
+---@field hasInstanceManager fun(self: Ogre.SceneManager, managerName: Ogre.IdString|string|integer): boolean
+---@field destroyInstanceManager (fun(self: Ogre.SceneManager, instanceManager: Ogre.InstanceManager))|(fun(self: Ogre.SceneManager, name: Ogre.IdString|string|integer))
 ---@field getNumInstancesPerBatch fun(self: Ogre.SceneManager, meshName: string, groupName: string, materialName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): integer
 ---@field createInstancedEntity fun(self: Ogre.SceneManager, materialName: string, managerName: string): Ogre.InstancedEntity|nil
 ---@field destroyInstancedEntity fun(self: Ogre.SceneManager, instancedEntity: Ogre.InstancedEntity)
@@ -22748,7 +22811,7 @@ taskPriority = {
 ---@field getCameraInProgress fun(self: Ogre.SceneManager): Ogre.Camera|nil
 ---@field getCurrentCastersBox fun(self: Ogre.SceneManager): Ogre.AxisAlignedBox
 ---@field getMinMaxDepthRange fun(self: Ogre.SceneManager, shadowMapCamera: Ogre.Frustum): number, number
----@field setRelativeOrigin fun(self: Ogre.SceneManager, relativeOrigin: Ogre.Vector3, bPermanent: boolean)
+---@field setRelativeOrigin fun(self: Ogre.SceneManager, relativeOrigin: Ogre.Vector3|{x: number, y: number, z: number}|number[], bPermanent: boolean)
 ---@field getRelativeOrigin fun(self: Ogre.SceneManager): Ogre.Vector3
 ---@field waitForPendingUserScalableTask fun(self: Ogre.SceneManager)
 --- Nested enum table `Ogre.SceneManager.PrefabType`.
@@ -22765,13 +22828,13 @@ taskPriority = {
 ---@field getCreator fun(self: Ogre.SceneNode): Ogre.SceneManager|nil
 ---@field removeAndDestroyChild fun(self: Ogre.SceneNode, sceneNode: Ogre.SceneNode)
 ---@field removeAndDestroyAllChildren fun(self: Ogre.SceneNode)
----@field createChildSceneNode fun(self: Ogre.SceneNode, sceneType?: Ogre.SceneMemoryMgrTypes, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion): Ogre.SceneNode|nil
----@field setFixedYawAxis fun(self: Ogre.SceneNode, useFixed: boolean, fixedAxis?: Ogre.Vector3)
+---@field createChildSceneNode fun(self: Ogre.SceneNode, sceneType?: Ogre.SceneMemoryMgrTypes, translate?: Ogre.Vector3|{x: number, y: number, z: number}|number[], rotate?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.SceneNode|nil
+---@field setFixedYawAxis fun(self: Ogre.SceneNode, useFixed: boolean, fixedAxis?: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field isYawFixed fun(self: Ogre.SceneNode): boolean
----@field yaw fun(self: Ogre.SceneNode, angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace)
----@field setDirection (fun(self: Ogre.SceneNode, vec: Ogre.Vector3, relativeTo?: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3))|(fun(self: Ogre.SceneNode, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3))
----@field lookAt fun(self: Ogre.SceneNode, targetPoint: Ogre.Vector3, relativeTo: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3)
----@field setAutoTracking fun(self: Ogre.SceneNode, enabled: boolean, target?: Ogre.SceneNode|nil, localDirectionVector?: Ogre.Vector3, offset?: Ogre.Vector3)
+---@field yaw fun(self: Ogre.SceneNode, angle: Ogre.Radian|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace)
+---@field setDirection (fun(self: Ogre.SceneNode, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[], relativeTo?: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[]))|(fun(self: Ogre.SceneNode, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[]))
+---@field lookAt fun(self: Ogre.SceneNode, targetPoint: Ogre.Vector3|{x: number, y: number, z: number}|number[], relativeTo: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[])
+---@field setAutoTracking fun(self: Ogre.SceneNode, enabled: boolean, target?: Ogre.SceneNode|nil, localDirectionVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], offset?: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field getParentSceneNode fun(self: Ogre.SceneNode): Ogre.SceneNode|nil
 ---@field setVisible fun(self: Ogre.SceneNode, visible: boolean, cascade?: boolean)
 ---@field flipVisibility fun(self: Ogre.SceneNode, cascade?: boolean)
@@ -23279,8 +23342,8 @@ taskPriority = {
 ---@field getRadius fun(self: Ogre.Sphere): number
 ---@field setRadius fun(self: Ogre.Sphere, radius: number)
 ---@field getCenter fun(self: Ogre.Sphere): Ogre.Vector3
----@field setCenter fun(self: Ogre.Sphere, center: Ogre.Vector3)
----@field intersects (fun(self: Ogre.Sphere, s: Ogre.Sphere): boolean)|(fun(self: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(self: Ogre.Sphere, v: Ogre.Vector3): boolean)
+---@field setCenter fun(self: Ogre.Sphere, center: Ogre.Vector3|{x: number, y: number, z: number}|number[])
+---@field intersects (fun(self: Ogre.Sphere, s: Ogre.Sphere): boolean)|(fun(self: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(self: Ogre.Sphere, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean)
 ---@field merge fun(self: Ogre.Sphere, oth: Ogre.Sphere)
 
 --- Game startup splash screen manager controlling logo sequences, fade animations, and skip inputs.
@@ -23592,7 +23655,7 @@ taskPriority = {
 ---@field getUseIdentityProjection fun(self: Ogre.SubEntity): boolean
 ---@field setUseIdentityView fun(self: Ogre.SubEntity, useIdentityView: boolean)
 ---@field getUseIdentityView fun(self: Ogre.SubEntity): boolean
----@field setCustomParameter fun(self: Ogre.SubEntity, index: integer, value: Ogre.Vector4)
+---@field setCustomParameter fun(self: Ogre.SubEntity, index: integer, value: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[])
 ---@field removeCustomParameter fun(self: Ogre.SubEntity, index: integer)
 ---@field hasCustomParameter fun(self: Ogre.SubEntity, index: integer): boolean
 ---@field getCustomParameter fun(self: Ogre.SubEntity, index: integer): Ogre.Vector4
@@ -25430,77 +25493,91 @@ taskPriority = {
 
 --- Engine class `Ogre.Vector2`.
 ---@class Ogre.Vector2
+---@operator add(Ogre.Vector2): Ogre.Vector2
+---@operator sub(Ogre.Vector2): Ogre.Vector2
+---@operator mul(Ogre.Vector2): Ogre.Vector2
+---@operator mul(number): Ogre.Vector2
+---@operator div(Ogre.Vector2): Ogre.Vector2
+---@operator div(number): Ogre.Vector2
+---@operator unm: Ogre.Vector2
 ---@field swap fun(self: Ogre.Vector2, other: Ogre.Vector2)
 ---@field operator_index fun(self: Ogre.Vector2, i: integer): number
----@field operator_eq fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): boolean
----@field operator_add fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2
----@field operator_sub fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2
----@field operator_mul (fun(self: Ogre.Vector2, rhs: Ogre.Vector2): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
----@field operator_div (fun(self: Ogre.Vector2, rhs: Ogre.Vector2): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
+---@field operator_eq fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): boolean
+---@field operator_add fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2
+---@field operator_sub fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2
+---@field operator_mul (fun(self: Ogre.Vector2, rhs: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
+---@field operator_div (fun(self: Ogre.Vector2, rhs: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
 ---@field operator_unm fun(self: Ogre.Vector2): Ogre.Vector2
----@field operator_add_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScaler: number): Ogre.Vector2)
----@field operator_sub_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScaler: number): Ogre.Vector2)
----@field operator_mul_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
----@field operator_div_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
+---@field operator_add_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScaler: number): Ogre.Vector2)
+---@field operator_sub_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScaler: number): Ogre.Vector2)
+---@field operator_mul_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
+---@field operator_div_assign (fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2)|(fun(self: Ogre.Vector2, fScalar: number): Ogre.Vector2)
 ---@field length fun(self: Ogre.Vector2): number
 ---@field squaredLength fun(self: Ogre.Vector2): number
----@field distance fun(self: Ogre.Vector2, rhs: Ogre.Vector2): number
----@field squaredDistance fun(self: Ogre.Vector2, rhs: Ogre.Vector2): number
----@field dotProduct fun(self: Ogre.Vector2, vec: Ogre.Vector2): number
+---@field distance fun(self: Ogre.Vector2, rhs: Ogre.Vector2|{x: number, y: number}|number[]): number
+---@field squaredDistance fun(self: Ogre.Vector2, rhs: Ogre.Vector2|{x: number, y: number}|number[]): number
+---@field dotProduct fun(self: Ogre.Vector2, vec: Ogre.Vector2|{x: number, y: number}|number[]): number
 ---@field normalise fun(self: Ogre.Vector2): number
----@field midPoint fun(self: Ogre.Vector2, vec: Ogre.Vector2): Ogre.Vector2
----@field operator_lt fun(self: Ogre.Vector2, rhs: Ogre.Vector2): boolean
----@field makeFloor fun(self: Ogre.Vector2, cmp: Ogre.Vector2)
----@field makeCeil fun(self: Ogre.Vector2, cmp: Ogre.Vector2)
+---@field midPoint fun(self: Ogre.Vector2, vec: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2
+---@field operator_lt fun(self: Ogre.Vector2, rhs: Ogre.Vector2|{x: number, y: number}|number[]): boolean
+---@field makeFloor fun(self: Ogre.Vector2, cmp: Ogre.Vector2|{x: number, y: number}|number[])
+---@field makeCeil fun(self: Ogre.Vector2, cmp: Ogre.Vector2|{x: number, y: number}|number[])
 ---@field perpendicular fun(self: Ogre.Vector2): Ogre.Vector2
----@field crossProduct fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): number
----@field randomDeviant fun(self: Ogre.Vector2, angle: Ogre.Radian): Ogre.Vector2
+---@field crossProduct fun(self: Ogre.Vector2, rkVector: Ogre.Vector2|{x: number, y: number}|number[]): number
+---@field randomDeviant fun(self: Ogre.Vector2, angle: Ogre.Radian|Ogre.Degree): Ogre.Vector2
 ---@field isZeroLength fun(self: Ogre.Vector2): boolean
 ---@field normalisedCopy fun(self: Ogre.Vector2): Ogre.Vector2
----@field reflect fun(self: Ogre.Vector2, normal: Ogre.Vector2): Ogre.Vector2
+---@field reflect fun(self: Ogre.Vector2, normal: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2
 ---@field isNaN fun(self: Ogre.Vector2): boolean
----@field angleBetween fun(self: Ogre.Vector2, other: Ogre.Vector2): Ogre.Radian
----@field angleTo fun(self: Ogre.Vector2, other: Ogre.Vector2): Ogre.Radian
+---@field angleBetween fun(self: Ogre.Vector2, other: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Radian
+---@field angleTo fun(self: Ogre.Vector2, other: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Radian
 ---@field x number
 ---@field y number
 
 --- Three-component vector. Lua tables with `x`, `y`, `z` fields are accepted wherever a `Ogre.Vector3` is expected; values returned from the engine are tables carrying the `KenshiLua.Ogre.Vector3` metatable.
 ---@class Ogre.Vector3
+---@operator add(Ogre.Vector3): Ogre.Vector3
+---@operator sub(Ogre.Vector3): Ogre.Vector3
+---@operator mul(Ogre.Vector3): Ogre.Vector3
+---@operator mul(number): Ogre.Vector3
+---@operator div(Ogre.Vector3): Ogre.Vector3
+---@operator div(number): Ogre.Vector3
+---@operator unm: Ogre.Vector3
 ---@field swap fun(self: Ogre.Vector3, other: Ogre.Vector3)
 ---@field operator_index fun(self: Ogre.Vector3, i: integer): number
----@field operator_eq fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): boolean
----@field operator_add fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3
----@field operator_sub fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3
----@field operator_mul (fun(self: Ogre.Vector3, rhs: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
----@field operator_div (fun(self: Ogre.Vector3, rhs: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
+---@field operator_eq fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean
+---@field operator_add fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field operator_sub fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field operator_mul (fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
+---@field operator_div (fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
 ---@field operator_unm fun(self: Ogre.Vector3): Ogre.Vector3
----@field operator_add_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
----@field operator_sub_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
----@field operator_mul_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
----@field operator_div_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
+---@field operator_add_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
+---@field operator_sub_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
+---@field operator_mul_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
+---@field operator_div_assign (fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Vector3, fScalar: number): Ogre.Vector3)
 ---@field length fun(self: Ogre.Vector3): number
 ---@field squaredLength fun(self: Ogre.Vector3): number
----@field distance fun(self: Ogre.Vector3, rhs: Ogre.Vector3): number
----@field squaredDistance fun(self: Ogre.Vector3, rhs: Ogre.Vector3): number
----@field dotProduct fun(self: Ogre.Vector3, vec: Ogre.Vector3): number
----@field absDotProduct fun(self: Ogre.Vector3, vec: Ogre.Vector3): number
+---@field distance fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
+---@field squaredDistance fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
+---@field dotProduct fun(self: Ogre.Vector3, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
+---@field absDotProduct fun(self: Ogre.Vector3, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
 ---@field normalise fun(self: Ogre.Vector3): number
----@field crossProduct fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3
----@field midPoint fun(self: Ogre.Vector3, vec: Ogre.Vector3): Ogre.Vector3
----@field operator_lt fun(self: Ogre.Vector3, rhs: Ogre.Vector3): boolean
----@field makeFloor fun(self: Ogre.Vector3, cmp: Ogre.Vector3)
----@field makeCeil fun(self: Ogre.Vector3, cmp: Ogre.Vector3)
+---@field crossProduct fun(self: Ogre.Vector3, rkVector: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field midPoint fun(self: Ogre.Vector3, vec: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field operator_lt fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean
+---@field makeFloor fun(self: Ogre.Vector3, cmp: Ogre.Vector3|{x: number, y: number, z: number}|number[])
+---@field makeCeil fun(self: Ogre.Vector3, cmp: Ogre.Vector3|{x: number, y: number, z: number}|number[])
 ---@field makeAbs fun(self: Ogre.Vector3)
 ---@field perpendicular fun(self: Ogre.Vector3): Ogre.Vector3
----@field randomDeviant fun(self: Ogre.Vector3, angle: Ogre.Radian, up?: Ogre.Vector3): Ogre.Vector3
----@field angleBetween fun(self: Ogre.Vector3, dest: Ogre.Vector3): Ogre.Radian
----@field getRotationTo fun(self: Ogre.Vector3, dest: Ogre.Vector3, fallbackAxis?: Ogre.Vector3): Ogre.Quaternion
+---@field randomDeviant fun(self: Ogre.Vector3, angle: Ogre.Radian|Ogre.Degree, up?: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field angleBetween fun(self: Ogre.Vector3, dest: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Radian
+---@field getRotationTo fun(self: Ogre.Vector3, dest: Ogre.Vector3|{x: number, y: number, z: number}|number[], fallbackAxis?: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Quaternion
 ---@field isZeroLength fun(self: Ogre.Vector3): boolean
 ---@field normalisedCopy fun(self: Ogre.Vector3): Ogre.Vector3
----@field reflect fun(self: Ogre.Vector3, normal: Ogre.Vector3): Ogre.Vector3
----@field positionEquals fun(self: Ogre.Vector3, rhs: Ogre.Vector3, tolerance?: number): boolean
----@field positionCloses fun(self: Ogre.Vector3, rhs: Ogre.Vector3, tolerance?: number): boolean
----@field directionEquals fun(self: Ogre.Vector3, rhs: Ogre.Vector3, tolerance: Ogre.Radian): boolean
+---@field reflect fun(self: Ogre.Vector3, normal: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field positionEquals fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[], tolerance?: number): boolean
+---@field positionCloses fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[], tolerance?: number): boolean
+---@field directionEquals fun(self: Ogre.Vector3, rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[], tolerance: Ogre.Radian|Ogre.Degree): boolean
 ---@field isNaN fun(self: Ogre.Vector3): boolean
 ---@field primaryAxis fun(self: Ogre.Vector3): Ogre.Vector3
 ---@field x number
@@ -25509,19 +25586,26 @@ taskPriority = {
 
 --- Engine class `Ogre.Vector4`.
 ---@class Ogre.Vector4
+---@operator add(Ogre.Vector4): Ogre.Vector4
+---@operator sub(Ogre.Vector4): Ogre.Vector4
+---@operator mul(Ogre.Vector4): Ogre.Vector4
+---@operator mul(number): Ogre.Vector4
+---@operator div(Ogre.Vector4): Ogre.Vector4
+---@operator div(number): Ogre.Vector4
+---@operator unm: Ogre.Vector4
 ---@field swap fun(self: Ogre.Vector4, other: Ogre.Vector4)
 ---@field operator_index fun(self: Ogre.Vector4, i: integer): number
----@field operator_eq fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): boolean
----@field operator_add fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4
----@field operator_sub fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4
----@field operator_mul (fun(self: Ogre.Vector4, rhs: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
----@field operator_div (fun(self: Ogre.Vector4, rhs: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
+---@field operator_eq fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): boolean
+---@field operator_add fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4
+---@field operator_sub fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4
+---@field operator_mul (fun(self: Ogre.Vector4, rhs: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
+---@field operator_div (fun(self: Ogre.Vector4, rhs: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
 ---@field operator_unm fun(self: Ogre.Vector4): Ogre.Vector4
----@field operator_add_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
----@field operator_sub_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
----@field operator_mul_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
----@field operator_div_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
----@field dotProduct fun(self: Ogre.Vector4, vec: Ogre.Vector4): number
+---@field operator_add_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
+---@field operator_sub_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
+---@field operator_mul_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
+---@field operator_div_assign (fun(self: Ogre.Vector4, rkVector: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)|(fun(self: Ogre.Vector4, fScalar: number): Ogre.Vector4)
+---@field dotProduct fun(self: Ogre.Vector4, vec: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): number
 ---@field isNaN fun(self: Ogre.Vector4): boolean
 ---@field w number
 ---@field x number
@@ -25530,7 +25614,7 @@ taskPriority = {
 
 --- Engine class `Ogre.Viewport`.
 ---@class Ogre.Viewport
----@field clear fun(self: Ogre.Viewport, buffers?: integer, colour?: Ogre.ColourValue, depth?: number, stencil?: integer)
+---@field clear fun(self: Ogre.Viewport, buffers?: integer, colour?: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}, depth?: number, stencil?: integer)
 ---@field getTarget fun(self: Ogre.Viewport): Ogre.RenderTarget|nil
 ---@field getLeft fun(self: Ogre.Viewport): number
 ---@field getTop fun(self: Ogre.Viewport): number
@@ -25553,7 +25637,7 @@ taskPriority = {
 ---@field getVisibilityMask fun(self: Ogre.Viewport): integer
 ---@field setRenderQueueInvocationSequenceName fun(self: Ogre.Viewport, sequenceName: string)
 ---@field getRenderQueueInvocationSequenceName fun(self: Ogre.Viewport): string
----@field pointOrientedToScreen (fun(self: Ogre.Viewport, v: Ogre.Vector2, orientationMode: integer, outv: Ogre.Vector2))|(fun(self: Ogre.Viewport, orientedX: number, orientedY: number, orientationMode: integer): number, number)
+---@field pointOrientedToScreen (fun(self: Ogre.Viewport, v: Ogre.Vector2|{x: number, y: number}|number[], orientationMode: integer, outv: Ogre.Vector2))|(fun(self: Ogre.Viewport, orientedX: number, orientedY: number, orientationMode: integer): number, number)
 ---@field setDrawBuffer fun(self: Ogre.Viewport, colourBuffer: integer)
 ---@field getDrawBuffer fun(self: Ogre.Viewport): integer
 ---@field setDefaultOrientationMode fun(orientationMode: Ogre.OrientationMode)
@@ -26545,8 +26629,8 @@ taskPriority = {
 ---@class Ogre.AabbStatics
 ---@overload fun(): Ogre.Aabb
 ---@overload fun(other: Ogre.Aabb): Ogre.Aabb
----@overload fun(center: Ogre.Vector3, halfSize: Ogre.Vector3): Ogre.Aabb
----@field newFromExtents fun(min: Ogre.Vector3, max: Ogre.Vector3): Ogre.Aabb
+---@overload fun(center: Ogre.Vector3|{x: number, y: number, z: number}|number[], halfSize: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Aabb
+---@field newFromExtents fun(min: Ogre.Vector3|{x: number, y: number, z: number}|number[], max: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Aabb
 ---@field BOX_INFINITE Ogre.Aabb
 ---@field BOX_NULL Ogre.Aabb
 ---@field BOX_ZERO Ogre.Aabb
@@ -26579,7 +26663,7 @@ taskPriority = {
 ---@overload fun(): Ogre.AxisAlignedBox
 ---@overload fun(rkBox: Ogre.AxisAlignedBox): Ogre.AxisAlignedBox
 ---@overload fun(e: Ogre.AxisAlignedBox.Extent): Ogre.AxisAlignedBox
----@overload fun(min: Ogre.Vector3, max: Ogre.Vector3): Ogre.AxisAlignedBox
+---@overload fun(min: Ogre.Vector3|{x: number, y: number, z: number}|number[], max: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.AxisAlignedBox
 ---@overload fun(mx: number, my: number, mz: number, Mx: number, My: number, Mz: number): Ogre.AxisAlignedBox
 ---@field BOX_NULL Ogre.AxisAlignedBox
 ---@field BOX_INFINITE Ogre.AxisAlignedBox
@@ -26652,7 +26736,7 @@ taskPriority = {
 --- Static functions registered on the `Ogre.ColourValue` global table.
 ---@class Ogre.ColourValueStatics
 ---@overload fun(red?: number, green?: number, blue?: number, alpha?: number): Ogre.ColourValue
----@overload fun(other: Ogre.ColourValue): Ogre.ColourValue
+---@overload fun(other: Ogre.ColourValue|{r?: number, g?: number, b?: number, a?: number}): Ogre.ColourValue
 ---@field ZERO Ogre.ColourValue
 ---@field Black Ogre.ColourValue
 ---@field White Ogre.ColourValue
@@ -26690,8 +26774,8 @@ taskPriority = {
 --- Static functions registered on the `Ogre.Degree` global table.
 ---@class Ogre.DegreeStatics
 ---@overload fun(d?: number): Ogre.Degree
----@overload fun(r: Ogre.Radian): Ogre.Degree
----@overload fun(other: Ogre.Degree): Ogre.Degree
+---@overload fun(r: Ogre.Radian|Ogre.Degree): Ogre.Degree
+---@overload fun(other: Ogre.Degree|Ogre.Radian): Ogre.Degree
 
 --- Static functions registered on the `MyGUI.FloatCoord` global table.
 ---@class MyGUI.FloatCoordStatics
@@ -26752,7 +26836,7 @@ taskPriority = {
 --- Static functions registered on the `Ogre.IdString` global table.
 ---@class Ogre.IdStringStatics
 ---@overload fun(): Ogre.IdString
----@overload fun(other: Ogre.IdString): Ogre.IdString
+---@overload fun(other: Ogre.IdString|string|integer): Ogre.IdString
 ---@overload fun(string: string): Ogre.IdString
 ---@overload fun(value: integer): Ogre.IdString
 ---@field Seed integer
@@ -26912,30 +26996,30 @@ taskPriority = {
 ---@field ICeil fun(fValue: number): integer
 ---@field IFloor fun(fValue: number): integer
 ---@field ISign fun(iValue: integer): integer
----@field Abs (fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: number): number)
+---@field Abs (fun(dValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(rValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(fValue: number): number)
 ---@field ACos fun(fValue: number): Ogre.Radian
 ---@field ASin fun(fValue: number): Ogre.Radian
 ---@field ATan fun(fValue: number): Ogre.Radian
 ---@field ATan2 fun(fY: number, fX: number): Ogre.Radian
 ---@field Ceil fun(fValue: number): number
 ---@field isNaN fun(f: number): boolean
----@field Cos (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Cos (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
 ---@field Exp fun(fValue: number): number
 ---@field Floor fun(fValue: number): number
 ---@field Log fun(fValue: number): number
 ---@field Log2 fun(fValue: number): number
 ---@field LogN fun(base: number, fValue: number): number
 ---@field Pow fun(fBase: number, fExponent: number): number
----@field Sign (fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field Sign (fun(rValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(dValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(fValue: number): number)
 ---@field saturate fun(t: number): number
----@field Sin (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Sin (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
 ---@field Sqr fun(fValue: number): number
----@field Sqrt (fun(fValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field Sqrt (fun(fValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(fValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(fValue: number): number)
 ---@field InvSqrt fun(fValue: number): number
 ---@field UnitRandom fun(): number
 ---@field RangeRandom fun(fLow: number, fHigh: number): number
 ---@field SymmetricRandom fun(): number
----@field Tan (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Tan (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
 ---@field DegreesToRadians fun(degrees: number): number
 ---@field RadiansToDegrees fun(radians: number): number
 ---@field setAngleUnit fun(unit: integer)
@@ -26944,18 +27028,18 @@ taskPriority = {
 ---@field RadiansToAngleUnits fun(radians: number): number
 ---@field AngleUnitsToDegrees fun(units: number): number
 ---@field DegreesToAngleUnits fun(degrees: number): number
----@field pointInTri2D fun(p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2): boolean
----@field pointInTri3D fun(p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3): boolean
----@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
+---@field pointInTri2D fun(p: Ogre.Vector2|{x: number, y: number}|number[], a: Ogre.Vector2|{x: number, y: number}|number[], b: Ogre.Vector2|{x: number, y: number}|number[], c: Ogre.Vector2|{x: number, y: number}|number[]): boolean
+---@field pointInTri3D fun(p: Ogre.Vector3|{x: number, y: number, z: number}|number[], a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], normal: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean
+---@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], normal: Ogre.Vector3|{x: number, y: number, z: number}|number[], positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
 ---@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
----@field calculateTangentSpaceVector fun(position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
+---@field calculateTangentSpaceVector fun(position1: Ogre.Vector3|{x: number, y: number, z: number}|number[], position2: Ogre.Vector3|{x: number, y: number, z: number}|number[], position3: Ogre.Vector3|{x: number, y: number, z: number}|number[], u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
 ---@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
----@field calculateFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
----@field calculateBasicFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
----@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
----@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
+---@field calculateFaceNormal fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
+---@field calculateBasicFaceNormal fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
+---@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
+---@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
 ---@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
----@field makeViewMatrix fun(position: Ogre.Vector3, orientation: Ogre.Quaternion, reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
+---@field makeViewMatrix fun(position: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
 ---@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
 ---@field LOG2 number
 ---@field POS_INFINITY number
@@ -26971,7 +27055,7 @@ taskPriority = {
 ---@overload fun(): Ogre.Matrix3
 ---@overload fun(rkMatrix: Ogre.Matrix3): Ogre.Matrix3
 ---@overload fun(fEntry00: number, fEntry01: number, fEntry02: number, fEntry10: number, fEntry11: number, fEntry12: number, fEntry20: number, fEntry21: number, fEntry22: number): Ogre.Matrix3
----@field TensorProduct fun(rkU: Ogre.Vector3, rkV: Ogre.Vector3, rkProduct: Ogre.Matrix3)
+---@field TensorProduct fun(rkU: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkV: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkProduct: Ogre.Matrix3)
 ---@field EPSILON number
 ---@field ZERO Ogre.Matrix3
 ---@field IDENTITY Ogre.Matrix3
@@ -26980,11 +27064,11 @@ taskPriority = {
 ---@class Ogre.Matrix4Statics
 ---@overload fun(): Ogre.Matrix4
 ---@overload fun(m3x3: Ogre.Matrix3): Ogre.Matrix4
----@overload fun(other: Ogre.Matrix4): Ogre.Matrix4
----@overload fun(rot: Ogre.Quaternion): Ogre.Matrix4
+---@overload fun(other: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
+---@overload fun(rot: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Matrix4
 ---@overload fun(m00: number, m01: number, m02: number, m03: number, m10: number, m11: number, m12: number, m13: number, m20: number, m21: number, m22: number, m23: number, m30: number, m31: number, m32: number, m33: number): Ogre.Matrix4
 ---@field getTrans fun(): Ogre.Vector3
----@field getScale (fun(v: Ogre.Vector3): Ogre.Matrix4)|(fun(s_x: number, s_y: number, s_z: number): Ogre.Matrix4)
+---@field getScale (fun(v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Matrix4)|(fun(s_x: number, s_y: number, s_z: number): Ogre.Matrix4)
 ---@field ZERO Ogre.Matrix4
 ---@field ZEROAFFINE Ogre.Matrix4
 ---@field IDENTITY Ogre.Matrix4
@@ -27063,9 +27147,9 @@ taskPriority = {
 ---@class Ogre.PlaneStatics
 ---@overload fun(): Ogre.Plane
 ---@overload fun(rhs: Ogre.Plane): Ogre.Plane
----@overload fun(rkNormal: Ogre.Vector3, rkPoint: Ogre.Vector3): Ogre.Plane
----@overload fun(rkNormal: Ogre.Vector3, fConstant: number): Ogre.Plane
----@overload fun(rkPoint0: Ogre.Vector3, rkPoint1: Ogre.Vector3, rkPoint2: Ogre.Vector3): Ogre.Plane
+---@overload fun(rkNormal: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkPoint: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Plane
+---@overload fun(rkNormal: Ogre.Vector3|{x: number, y: number, z: number}|number[], fConstant: number): Ogre.Plane
+---@overload fun(rkPoint0: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkPoint1: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkPoint2: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Plane
 ---@overload fun(a: number, b: number, c: number, d: number): Ogre.Plane
 --- Nested enum table `Ogre.Plane.Side`.
 ---@field Side Ogre.Plane.Side
@@ -27118,15 +27202,15 @@ taskPriority = {
 ---@class Ogre.QuaternionStatics
 ---@overload fun(): Ogre.Quaternion
 ---@overload fun(rot: Ogre.Matrix3): Ogre.Quaternion
----@overload fun(other: Ogre.Quaternion): Ogre.Quaternion
----@overload fun(rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3): Ogre.Quaternion
----@overload fun(xaxis: Ogre.Vector3, yaxis: Ogre.Vector3, zaxis: Ogre.Vector3): Ogre.Quaternion
+---@overload fun(other: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[]): Ogre.Quaternion
+---@overload fun(rfAngle: Ogre.Radian|Ogre.Degree, rkAxis: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Quaternion
+---@overload fun(xaxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], yaxis: Ogre.Vector3|{x: number, y: number, z: number}|number[], zaxis: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Quaternion
 ---@overload fun(fW: number, fX: number, fY: number, fZ: number): Ogre.Quaternion
----@field Slerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
----@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, iExtraSpins: integer): Ogre.Quaternion
----@field Intermediate fun(rkQ0: Ogre.Quaternion, rkQ1: Ogre.Quaternion, rkQ2: Ogre.Quaternion, rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
----@field Squad fun(fT: number, rkP: Ogre.Quaternion, rkA: Ogre.Quaternion, rkB: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
----@field nlerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
+---@field Slerp fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
+---@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], iExtraSpins: integer): Ogre.Quaternion
+---@field Intermediate fun(rkQ0: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ1: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ2: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
+---@field Squad fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkA: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkB: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
+---@field nlerp fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
 ---@field msEpsilon number
 ---@field ZERO Ogre.Quaternion
 ---@field IDENTITY Ogre.Quaternion
@@ -27139,14 +27223,14 @@ taskPriority = {
 --- Static functions registered on the `Ogre.Radian` global table.
 ---@class Ogre.RadianStatics
 ---@overload fun(r?: number): Ogre.Radian
----@overload fun(d: Ogre.Degree): Ogre.Radian
----@overload fun(other: Ogre.Radian): Ogre.Radian
+---@overload fun(d: Ogre.Degree|Ogre.Radian): Ogre.Radian
+---@overload fun(other: Ogre.Radian|Ogre.Degree): Ogre.Radian
 
 --- Static functions registered on the `Ogre.Ray` global table.
 ---@class Ogre.RayStatics
 ---@overload fun(): Ogre.Ray
 ---@overload fun(other: Ogre.Ray): Ogre.Ray
----@overload fun(origin: Ogre.Vector3, direction: Ogre.Vector3): Ogre.Ray
+---@overload fun(origin: Ogre.Vector3|{x: number, y: number, z: number}|number[], direction: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Ray
 
 --- Static functions registered on the `MyGUI.RenderManager` global table.
 ---@class MyGUI.RenderManagerStatics
@@ -27244,7 +27328,7 @@ taskPriority = {
 ---@class Ogre.SphereStatics
 ---@overload fun(): Ogre.Sphere
 ---@overload fun(other: Ogre.Sphere): Ogre.Sphere
----@overload fun(center: Ogre.Vector3, radius: number): Ogre.Sphere
+---@overload fun(center: Ogre.Vector3|{x: number, y: number, z: number}|number[], radius: number): Ogre.Sphere
 
 --- Static functions registered on the `SquadCellView` global table.
 ---@class SquadCellViewStatics
@@ -27290,7 +27374,7 @@ taskPriority = {
 --- Static functions registered on the `Ogre.Vector2` global table.
 ---@class Ogre.Vector2Statics
 ---@overload fun(): Ogre.Vector2
----@overload fun(other: Ogre.Vector2): Ogre.Vector2
+---@overload fun(other: Ogre.Vector2|{x: number, y: number}|number[]): Ogre.Vector2
 ---@overload fun(scaler: number): Ogre.Vector2
 ---@overload fun(fX: number, fY: number): Ogre.Vector2
 ---@field ZERO Ogre.Vector2
@@ -27303,7 +27387,7 @@ taskPriority = {
 --- Static functions registered on the `Ogre.Vector3` global table.
 ---@class Ogre.Vector3Statics
 ---@overload fun(): Ogre.Vector3
----@overload fun(other: Ogre.Vector3): Ogre.Vector3
+---@overload fun(other: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
 ---@overload fun(scaler: number): Ogre.Vector3
 ---@overload fun(fX: number, fY: number, fZ: number): Ogre.Vector3
 ---@field ZERO Ogre.Vector3
@@ -27318,8 +27402,8 @@ taskPriority = {
 --- Static functions registered on the `Ogre.Vector4` global table.
 ---@class Ogre.Vector4Statics
 ---@overload fun(): Ogre.Vector4
----@overload fun(rhs: Ogre.Vector3): Ogre.Vector4
----@overload fun(other: Ogre.Vector4): Ogre.Vector4
+---@overload fun(rhs: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
+---@overload fun(other: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4
 ---@overload fun(scaler: number): Ogre.Vector4
 ---@overload fun(fX: number, fY: number, fZ: number, fW: number): Ogre.Vector4
 ---@field ZERO Ogre.Vector4
@@ -27452,6 +27536,68 @@ taskPriority = {
 ---@field TextureType Ogre.TextureType
 --- Nested enum table `Ogre.TextureUsage`.
 ---@field TextureUsage Ogre.TextureUsage
+--- Class table `Ogre.Aabb`.
+---@field Aabb Ogre.AabbStatics
+--- Class table `Ogre.ColourValue`.
+---@field ColourValue Ogre.ColourValueStatics
+--- Class table `Ogre.Degree`.
+---@field Degree Ogre.DegreeStatics
+--- Class table `Ogre.Frustum`.
+---@field Frustum Ogre.FrustumStatics
+--- Class table `Ogre.IdString`.
+---@field IdString Ogre.IdStringStatics
+--- Class table `Ogre.LogManager`.
+---@field LogManager Ogre.LogManagerStatics
+--- Class table `Ogre.MaterialManager`.
+---@field MaterialManager Ogre.MaterialManagerStatics
+--- Class table `Ogre.MaterialPtr`.
+---@field MaterialPtr Ogre.MaterialPtrStatics
+--- Class table `Ogre.Math`.
+---@field Math Ogre.MathStatics
+--- Class table `Ogre.Matrix3`.
+---@field Matrix3 Ogre.Matrix3Statics
+--- Class table `Ogre.Matrix4`.
+---@field Matrix4 Ogre.Matrix4Statics
+--- Class table `Ogre.MeshManager`.
+---@field MeshManager Ogre.MeshManagerStatics
+--- Class table `Ogre.MeshPtr`.
+---@field MeshPtr Ogre.MeshPtrStatics
+--- Class table `Ogre.MovableObject`.
+---@field MovableObject Ogre.MovableObjectStatics
+--- Class table `Ogre.OldNode`.
+---@field OldNode Ogre.OldNodeStatics
+--- Class table `Ogre.PlaneBoundedVolume`.
+---@field PlaneBoundedVolume Ogre.PlaneBoundedVolumeStatics
+--- Class table `Ogre.Quaternion`.
+---@field Quaternion Ogre.QuaternionStatics
+--- Class table `Ogre.Radian`.
+---@field Radian Ogre.RadianStatics
+--- Class table `Ogre.Ray`.
+---@field Ray Ogre.RayStatics
+--- Class table `Ogre.RenderTarget_FrameStats`.
+---@field RenderTarget_FrameStats Ogre.RenderTarget_FrameStatsStatics
+--- Class table `Ogre.ResourceGroupManager`.
+---@field ResourceGroupManager Ogre.ResourceGroupManagerStatics
+--- Class table `Ogre.ResourcePtr`.
+---@field ResourcePtr Ogre.ResourcePtrStatics
+--- Class table `Ogre.Root`.
+---@field Root Ogre.RootStatics
+--- Class table `Ogre.SkeletonPtr`.
+---@field SkeletonPtr Ogre.SkeletonPtrStatics
+--- Class table `Ogre.Sphere`.
+---@field Sphere Ogre.SphereStatics
+--- Class table `Ogre.TextureManager`.
+---@field TextureManager Ogre.TextureManagerStatics
+--- Class table `Ogre.TexturePtr`.
+---@field TexturePtr Ogre.TexturePtrStatics
+--- Class table `Ogre.Vector2`.
+---@field Vector2 Ogre.Vector2Statics
+--- Class table `Ogre.Vector3`.
+---@field Vector3 Ogre.Vector3Statics
+--- Class table `Ogre.Vector4`.
+---@field Vector4 Ogre.Vector4Statics
+--- Class table `Ogre.Viewport`.
+---@field Viewport Ogre.ViewportStatics
 
 --- Namespace table enclosing nested `Ogre.RenderOperation` enums.
 ---@class Ogre.RenderOperation

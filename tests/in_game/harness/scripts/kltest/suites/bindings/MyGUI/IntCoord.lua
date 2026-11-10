@@ -27,9 +27,8 @@ runner.register_menu_suite("bindings/MyGUI/IntCoord/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.IntCoord.left: hand-written widget methods accept the generated value", function(t)
-        local widget = MyGUI.Gui.getInstance():createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default,
-            "Window", "kltest_intcoord_widget")
-        t.assert_not_nil(widget, "widget created")
+        local widget = assert(MyGUI.Gui.getInstance():createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16,
+            MyGUI.Align.Default, "Window", "kltest_intcoord_widget"), "widget created")
         local ok, err = pcall(function()
             widget:setCoord(MyGUI.IntCoord(5, 6, 70, 80))
             local left, top, width, height = widget:getCoord()

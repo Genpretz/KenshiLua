@@ -1,5 +1,9 @@
 local runner = require("kltest.runner")
 
+-- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
+-- each engine call are left to the runner (as in harness_self_test.lua).
+---@diagnostic disable: need-check-nil
+
 -- Hand-written cases for Ogre.SceneNode on the renderer's root node: child creation, transform
 -- round trips through the table math types, Radian arguments and the parent chain.
 local function scene_manager()
@@ -16,7 +20,7 @@ runner.register_menu_suite("bindings/Ogre/SceneNode/cases", function(ctx)
         t.assert_not_nil(root, "root scene node")
         t.assert_match(tostring(root), "Ogre.SceneNode", "root node is typed")
         local before = root:numChildren()
-        local child = root:createChildSceneNode()
+        local child = assert(root:createChildSceneNode())
         t.assert_not_nil(child, "child node")
         t.assert_equal(root:numChildren(), before + 1, "child count grows")
         child:setPosition(Ogre.Vector3(1, 2, 3))
@@ -33,13 +37,14 @@ runner.register_menu_suite("bindings/Ogre/SceneNode/cases", function(ctx)
     end)
 
     ctx.test("Ogre.SceneNode.yaw: Radian or Degree arguments, plain numbers rejected", function(t)
-        local child = root_node():createChildSceneNode()
+        local child = assert(root_node():createChildSceneNode())
         child:yaw(Ogre.Degree(90))
         local q = child:getOrientation()
         t.assert_equal(type(q), "table", "orientation is a quaternion table")
         t.assert_near(q:getYaw():valueDegrees(), 90, 1e-3, "yawed by 90 degrees")
         child:yaw(Ogre.Radian(-math.pi / 2))
         t.assert_near(child:getOrientation():getYaw():valueDegrees(), 0, 1e-3, "yawed back")
+        ---@diagnostic disable-next-line: param-type-mismatch -- the wrong argument is the point of the case
         local ok, err = pcall(function() child:yaw(1.5) end)
         t.assert_true(not ok, "a plain number is not a Radian")
         t.assert_match(err, "Radian", "error names the expected type")
@@ -50,7 +55,7 @@ runner.register_menu_suite("bindings/Ogre/SceneNode/cases", function(ctx)
 
     ctx.test("Ogre.SceneNode.getParentSceneNode: parent chain and identity", function(t)
         local root = root_node()
-        local child = root:createChildSceneNode()
+        local child = assert(root:createChildSceneNode())
         local parent = child:getParentSceneNode()
         t.assert_not_nil(parent, "parent")
         t.assert_equal(parent:getId(), root:getId(), "parent is the root node")
@@ -61,7 +66,7 @@ runner.register_menu_suite("bindings/Ogre/SceneNode/cases", function(ctx)
     end)
 
     ctx.test("Ogre.SceneNode.setScale: scale and visibility toggles", function(t)
-        local child = root_node():createChildSceneNode()
+        local child = assert(root_node():createChildSceneNode())
         child:setScale(Ogre.Vector3(2, 2, 2))
         t.assert_near(child:getScale().x, 2, 1e-6, "scale vector")
         child:setScale(3, 3, 3)

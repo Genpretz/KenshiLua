@@ -1,5 +1,9 @@
 local runner = require("kltest.runner")
 
+-- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
+-- each engine call are left to the runner (as in harness_self_test.lua).
+---@diagnostic disable: need-check-nil
+
 -- Hand-written cases for Ogre.Entity on the player character's body: typed results from the Kenshi
 -- appearance consumers, shared pointers to resources, the resource downcast registry, the skeleton
 -- and the world bounding box.

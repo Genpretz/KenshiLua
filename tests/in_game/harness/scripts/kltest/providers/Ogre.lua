@@ -1,5 +1,7 @@
 -- GENERATED FILE - do not edit. Regenerate with: python tools/testing/generate_binding_tests.py --library Ogre
 -- Runtime form of tests/in_game/harness/providers/Ogre.json.
+-- Provider chains run in game, where a nil engine object fails the case.
+---@diagnostic disable: need-check-nil
 
 local M = {}
 M.library = "Ogre"

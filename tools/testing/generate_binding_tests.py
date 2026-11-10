@@ -830,6 +830,8 @@ def render_provider_lua(library, pmap, paths):
         "-- GENERATED FILE - do not edit. Regenerate with: python {0} --library {1}".format(TOOL_RELATIVE, library)
     )
     lines.append("-- Runtime form of {0}.".format(paths.relative(paths.providers_dir / (library + ".json"))))
+    lines.append("-- Provider chains run in game, where a nil engine object fails the case.")
+    lines.append("---@diagnostic disable: need-check-nil")
     lines.append("")
     lines.append("local M = {}")
     lines.append("M.library = {0}".format(lua_string(library)))

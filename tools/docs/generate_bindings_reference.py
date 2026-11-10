@@ -1565,12 +1565,17 @@ def format_cpp_signature(signature) -> str:
     )
     return f"{signature['owner']}::{signature['name']}({params}){' const' if signature['const'] else ''}"
 
+def without_table_literals(lua_type: str) -> str:
+    """The plain-table forms a table math type also accepts ({x: number, ...}|number[]) are in the
+    preamble once; the tables name the class only."""
+    return "|".join(part for part in lua_type.split("|") if not part.startswith("{") and not part.endswith("[]"))
+
 def provenance_overload(signature, mapper, config, static: bool):
     """One documented overload from a provenance line, typed as the LuaLS definitions type it."""
     contract = sdk_headers.provenance_signature(signature, mapper, static=static, out_params=config.out_params, out_scalars=config.out_scalars)
     return {
         "args": [
-            {"name": param["name"] + ("?" if param.get("optional") else ""), "type": param["type"]}
+            {"name": param["name"] + ("?" if param.get("optional") else ""), "type": without_table_literals(param["type"])}
             for param in contract["params"]
         ],
         "ret_type": ", ".join(contract.get("return_values") or contract["returns"]) or "void",

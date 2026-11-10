@@ -1,5 +1,9 @@
 local runner = require("kltest.runner")
 
+-- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
+-- each engine call are left to the runner (as in harness_self_test.lua).
+---@diagnostic disable: need-check-nil
+
 -- Hand-written cases for Ogre.Aabb: the owned snapshot a Kenshi consumer returns (Character:getAABB
 -- used to be a live lightuserdata pointer), its fields and the minimum/maximum helpers.
 runner.register_game_suite("bindings/Ogre/Aabb/cases", function(ctx)

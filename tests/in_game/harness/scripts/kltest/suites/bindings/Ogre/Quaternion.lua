@@ -54,6 +54,7 @@ runner.register_menu_suite("bindings/Ogre/Quaternion/cases", function(ctx)
         local degrees = Ogre.Degree()
         q:ToAngleAxis(degrees, axis)
         t.assert_near(degrees:valueDegrees(), 90, 1e-3, "the Degree overload fills a Degree")
+        ---@diagnostic disable-next-line: missing-parameter -- the missing arguments are the point of the case
         local ok = pcall(function() return q:ToAngleAxis() end)
         t.assert_true(not ok, "the objects to fill are required, as in C++")
     end)

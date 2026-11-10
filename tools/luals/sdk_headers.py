@@ -68,7 +68,7 @@ def local_lua_argument_readers(text, body):
 INTEGER_TYPES = {
     "int", "unsigned", "unsigned int", "signed", "signed int", "short", "unsigned short",
     "long", "unsigned long", "long long", "unsigned long long", "__int64", "unsigned __int64",
-    "char", "signed char", "unsigned char", "size_t", "uint8", "uint16", "uint32", "uint64",
+    "char", "signed char", "unsigned char", "size_t", "time_t", "uint8", "uint16", "uint32", "uint64",
     "int8", "int16", "int32", "int64", "uint8_t", "uint16_t", "uint32_t", "uint64_t",
     "int8_t", "int16_t", "int32_t", "int64_t", "DWORD", "UINT", "BYTE", "WORD", "uint",
     "Ogre::uint", "Ogre::uint8", "Ogre::uint16", "Ogre::uint32", "Ogre::ushort",
@@ -940,6 +940,7 @@ class LibraryTypeMapper:
         # every enum, so an enum without a registered Lua table maps to integer.
         self.model_typedefs = (model or {}).get("typedefs", {})
         self.model_enums = set((model or {}).get("enums", {}))
+        self.model_classes = (model or {}).get("classes", {})
         self.number_aliases = {name for name in config.scalar_aliases if name.endswith("Real")}
         self.integer_aliases = set(config.scalar_aliases) - self.number_aliases
         self.string_types = set(STRING_TYPES) | set(config.strings)
@@ -958,6 +959,37 @@ class LibraryTypeMapper:
         if "::" not in name and self.config.namespace:
             return self.config.namespace + "::" + name
         return name
+
+    def accepted_type(self, cpp_type, lua_type):
+        """An argument's Lua type widened by what its reader also accepts: the types C++ converts
+        to it implicitly (a Degree where a Radian is expected, plan 4.2) and, for a table math
+        type, the plain tables configured as its luals_literal."""
+        text = normalize_type(cpp_type)
+        if "*" in text or (text.endswith("&") and not re.search(r"\bconst\b", text)):
+            return lua_type
+        base = re.sub(r"\b(?:const|volatile|struct|class)\s*", "", text).rstrip("& ").strip()
+        qualified = next((name for name in (base, self.qualify(base)) if name in self.model_classes), None)
+        parts = lua_type.split("|")
+        extra = []
+        if qualified in self.value_types:
+            for method in self.model_classes[qualified].get("methods", []):
+                if (not method.get("ctor") or method.get("explicit") or method.get("template")
+                        or method.get("access", "public") != "public" or len(method.get("params", [])) != 1):
+                    continue
+                source, _ = self.lua_type(method["params"][0]["type"])
+                # The same sources the emitter's converting_sources reads: value and table types,
+                # strings and numbers; an enum or a borrowed object is not converted.
+                readable = set(self.value_types.values()) | set(self.table_types.values()) | {"string", "integer", "number"}
+                if source in readable:
+                    extra.append(source)
+        if qualified in self.table_types:
+            literal = self.config.tables[qualified].get("luals_literal", "")
+            if literal:
+                extra.append(literal)
+        for item in extra:
+            if item not in parts:
+                parts.append(item)
+        return "|".join(parts)
 
     def is_scalar(self, lua_type):
         """Lua types a call cannot change in place: number, boolean and enum values."""
@@ -1070,6 +1102,7 @@ def provenance_signature(signature, mapper, static=False, out_params="skip", out
                     "optional": param.get("default") is not None,
                 })
                 continue
+        lua_type = mapper.accepted_type(param["type"], lua_type)
         if nullable and param.get("default") in ("0", "NULL", "nullptr"):
             lua_type = lua_type + "|nil"
         params.append({

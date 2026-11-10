@@ -43,6 +43,7 @@ runner.register_menu_suite("bindings/Ogre/Radian/cases", function(ctx)
     end)
 
     ctx.test("Ogre.Radian.operator_sub: a plain number is rejected where a Radian is expected", function(t)
+        ---@diagnostic disable-next-line: param-type-mismatch -- the wrong argument is the point of the case
         local ok, err = pcall(function() return Ogre.Radian(1):operator_sub(0.5) end)
         t.assert_true(not ok, "number is not an implicit Radian")
         t.assert_match(err, "Radian", "error names the expected type")

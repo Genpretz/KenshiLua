@@ -1,5 +1,7 @@
 -- GENERATED FILE - do not edit. Regenerate with: python tools/testing/generate_binding_tests.py --library MyGUI
 -- Runtime form of tests/in_game/harness/providers/MyGUI.json.
+-- Provider chains run in game, where a nil engine object fails the case.
+---@diagnostic disable: need-check-nil
 
 local M = {}
 M.library = "MyGUI"

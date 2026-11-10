@@ -422,6 +422,46 @@ def function_type(signature, lua_type, with_self):
     return method_type
 
 
+LUA_OPERATORS = ("add", "sub", "mul", "div", "mod", "unm")
+
+
+def generated_operators(source, lua_type):
+    """``---@operator`` lines for the arithmetic metamethods a generated class registers
+    (operator_add is __add), one per C++ overload, so ``a + b`` and ``-a`` keep their type."""
+    operators = []
+    methods = {method["name"]: method for method in source.get("methods", [])}
+    for name in LUA_OPERATORS:
+        method = methods.get("operator_" + name)
+        if not method or method.get("static") or not method.get("signature"):
+            continue
+        signature = method["signature"]
+        for overload in signature.get("overloads") or [signature]:
+            returns = overload.get("returns") or []
+            params = overload.get("params", [])
+            if not returns or len(params) > 1:
+                continue
+            if name == "unm":
+                if not params:
+                    operators.append("unm: " + "|".join(returns))
+                continue
+            if len(params) == 1:
+                # Operators take objects; a plain-table form would make LuaLS match the wrong
+                # overload (Quaternion * Vector3 resolving as Quaternion * Quaternion).
+                argument = "|".join(part for part in params[0]["type"].split("|")
+                                    if not part.startswith("{") and not part.endswith("[]"))
+                operators.append("%s(%s): %s" % (name, argument, "|".join(returns)))
+    # Overloads can widen to the same argument type (Degree + Degree, Degree + Radian).
+    unique, seen = [], set()
+    for line in operators:
+        name, _, rest = line.partition("(")
+        argument, _, result = rest.partition("): ")
+        key = (name, frozenset(argument.split("|")), result)
+        if key not in seen:
+            seen.add(key)
+            unique.append(line)
+    return unique
+
+
 def expand_inventory_fields(metadata, all_descriptions):
     """Expand inventory-backed classes into conservative LuaLS fields.
 
@@ -488,6 +528,10 @@ def expand_inventory_fields(metadata, all_descriptions):
             return None
 
         fields = class_entry.setdefault("fields", [])
+        if source.get("generated") and not static_only and "operators" not in class_entry:
+            operators = generated_operators(source, lua_type)
+            if operators:
+                class_entry["operators"] = operators
         override = override_by_inventory.get(inventory_name, {})
         override_fields = override.get("staticFields" if static_only else "fields", [])
         existing_names = {field["name"] for field in fields}
@@ -828,17 +872,28 @@ def generate(metadata, version, global_enums, nested_enums, event_names):
     # Standalone parent classes for nested enums
     for parent, fields in nested_table_fields.items():
         if parent not in classes_by_name and parent not in globals_by_name:
+            parent_fields = [
+                {
+                    "name": f,
+                    "type": fields[f],
+                    "description": "Nested enum table `{0}`.".format(fields[f]),
+                }
+                for f in sorted(fields.keys())
+            ]
+            # Class tables assigned under the namespace (Ogre.Aabb = {}) are its fields too, or
+            # LuaLS reports the assignment as a field injected into the namespace.
+            for name in sorted(globals_by_name):
+                owner, _, field = name.rpartition(".")
+                if owner == parent and field not in fields:
+                    parent_fields.append({
+                        "name": field,
+                        "type": globals_by_name[name]["type"],
+                        "description": "Class table `{0}`.".format(name),
+                    })
             parent_entry = {
                 "name": parent,
                 "description": "Namespace table enclosing nested `{0}` enums.".format(parent),
-                "fields": [
-                    {
-                        "name": f,
-                        "type": fields[f],
-                        "description": "Nested enum table `{0}`.".format(fields[f]),
-                    }
-                    for f in sorted(fields.keys())
-                ],
+                "fields": parent_fields,
             }
             emit_class(lines, parent_entry)
 

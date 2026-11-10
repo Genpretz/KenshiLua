@@ -260,7 +260,7 @@ class LibraryConfig:
             swhere = "%s tables.'%s'" % (twhere, cpp)
             if not isinstance(spec, dict):
                 raise ConfigError(swhere + " must be a table")
-            _unknown_keys(spec, ("lua", "push", "read", "check", "store", "fields"), swhere)
+            _unknown_keys(spec, ("lua", "push", "read", "check", "store", "fields", "luals_literal"), swhere)
             self.tables[cpp] = {
                 "lua": _expect(spec, "lua", str, swhere, required=True),
                 "push": _expect(spec, "push", str, swhere, required=True),
@@ -269,6 +269,9 @@ class LibraryConfig:
                 # Writes a value back into the table at an index; needed by out_params = "fill".
                 "store": _expect(spec, "store", str, swhere, default=""),
                 "fields": _string_list(spec, "fields", swhere),
+                # The plain Lua tables the reader also accepts, as a LuaLS type, so the definitions
+                # take {x = 1, y = 2, z = 3} where the class is expected.
+                "luals_literal": _expect(spec, "luals_literal", str, swhere, default=""),
             }
         self.values = {}
         for cpp, spec in _expect(types, "values", dict, twhere, default={}).items():

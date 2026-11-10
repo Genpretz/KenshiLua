@@ -1,5 +1,9 @@
 local runner = require("kltest.runner")
 
+-- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
+-- each engine call are left to the runner (as in harness_self_test.lua).
+---@diagnostic disable: need-check-nil
+
 -- Hand-written cases for Ogre.Material: copyDetailsTo fills a MaterialPtr argument, as in C++.
 -- The case clones Ogre's built-in material and removes the clone again.
 runner.register_menu_suite("bindings/Ogre/Material/cases", function(ctx)

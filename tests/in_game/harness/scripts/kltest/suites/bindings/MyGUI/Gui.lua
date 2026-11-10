@@ -10,10 +10,11 @@ runner.register_menu_suite("bindings/MyGUI/Gui/cases", function(ctx)
     ctx.test("MyGUI.Gui.createWidgetT: both C++ overloads create a root widget", function(t)
         local gui = MyGUI.Gui.getInstance()
         t.assert_equal(MyGUI.Gui.getClassTypeName(), "Gui", "singleton class name")
-        local byCoord = create(gui, "kltest_gui_coord")
-        local byInts = gui:createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default, "Window", "kltest_gui_ints")
-        local relative = gui:createWidgetRealT("Widget", "PanelEmpty", MyGUI.FloatCoord(0, 0, 0.1, 0.1),
-            MyGUI.Align.Default, "Window", "kltest_gui_real")
+        local byCoord = assert(create(gui, "kltest_gui_coord"))
+        local byInts = assert(gui:createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default, "Window",
+            "kltest_gui_ints"))
+        local relative = assert(gui:createWidgetRealT("Widget", "PanelEmpty", MyGUI.FloatCoord(0, 0, 0.1, 0.1),
+            MyGUI.Align.Default, "Window", "kltest_gui_real"))
         local ok, err = pcall(function()
             t.assert_match(tostring(byCoord), "MyGUI.Widget", "IntCoord overload")
             t.assert_equal(byInts:getName(), "kltest_gui_ints", "left, top, width, height overload")

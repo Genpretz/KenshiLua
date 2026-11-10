@@ -96,6 +96,7 @@ runner.register_menu_suite("bindings/Ogre/Vector3/cases", function(ctx)
 
     ctx.test("Ogre.Vector3.positionEquals: extra fields on the table keep working", function(t)
         local v = Ogre.Vector3(1, 2, 3)
+        ---@diagnostic disable-next-line: inject-field -- a vector is a plain table; scripts may add fields
         v.tag = "marker"
         t.assert_equal(v.tag, "marker", "scripts can annotate the value")
         t.assert_true(v:positionEquals(Ogre.Vector3(1, 2, 3), 1e-6), "annotation does not affect the value")

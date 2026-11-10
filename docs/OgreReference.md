@@ -139,7 +139,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getSize | `` | `Ogre.Vector3` | `Math/Simple/C/OgreAabb.h:112` | `obj:getSize()` |
 | merge [1] | `rhs: Ogre.Aabb` | `void` | `Math/Simple/C/OgreAabb.h:117` | `obj:merge(rhs)` |
 | merge [2] | `points: Ogre.Vector3` | `void` | `Math/Simple/C/OgreAabb.h:120` | `obj:merge(points)` |
-| transformAffine | `matrix: Ogre.Matrix4` | `void` | `Math/Simple/C/OgreAabb.h:133` | `obj:transformAffine(matrix)` |
+| transformAffine | `matrix: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `void` | `Math/Simple/C/OgreAabb.h:133` | `obj:transformAffine(matrix)` |
 | intersects | `b2: Ogre.Aabb` | `boolean` | `Math/Simple/C/OgreAabb.h:136` | `obj:intersects(b2)` |
 | volume | `` | `number` | `Math/Simple/C/OgreAabb.h:142` | `obj:volume()` |
 | contains [1] | `other: Ogre.Aabb` | `boolean` | `Math/Simple/C/OgreAabb.h:145` | `obj:contains(other)` |
@@ -347,8 +347,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getCorner | `cornerToGet: Ogre.AxisAlignedBox.CornerEnum` | `Ogre.Vector3` | `OgreAxisAlignedBox.h:328` | `obj:getCorner(cornerToGet)` |
 | merge [1] | `rhs: Ogre.AxisAlignedBox` | `void` | `OgreAxisAlignedBox.h:378` | `obj:merge(rhs)` |
 | merge [2] | `point: Ogre.Vector3` | `void` | `OgreAxisAlignedBox.h:410` | `obj:merge(point)` |
-| transform | `matrix: Ogre.Matrix4` | `void` | `OgreAxisAlignedBox.h:439` | `obj:transform(matrix)` |
-| transformAffine | `m: Ogre.Matrix4` | `void` | `OgreAxisAlignedBox.h:506` | `obj:transformAffine(m)` |
+| transform | `matrix: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `void` | `OgreAxisAlignedBox.h:439` | `obj:transform(matrix)` |
+| transformAffine | `m: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `void` | `OgreAxisAlignedBox.h:506` | `obj:transformAffine(m)` |
 | setNull | `` | `void` | `OgreAxisAlignedBox.h:528` | `obj:setNull()` |
 | isNull | `` | `boolean` | `OgreAxisAlignedBox.h:535` | `obj:isNull()` |
 | isFinite | `` | `boolean` | `OgreAxisAlignedBox.h:542` | `obj:isFinite()` |
@@ -417,11 +417,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getRight | `` | `Ogre.Vector3` | `OgreCamera.h:276` | `obj:getRight()` |
 | lookAt [1] | `targetPoint: Ogre.Vector3` | `void` | `OgreCamera.h:286` | `obj:lookAt(targetPoint)` |
 | lookAt [2] | `x: number, y: number, z: number` | `void` | `OgreCamera.h:299` | `obj:lookAt(x, y, z)` |
-| roll | `angle: Ogre.Radian` | `void` | `OgreCamera.h:303` | `obj:roll(angle)` |
-| yaw | `angle: Ogre.Radian` | `void` | `OgreCamera.h:307` | `obj:yaw(angle)` |
-| pitch | `angle: Ogre.Radian` | `void` | `OgreCamera.h:311` | `obj:pitch(angle)` |
+| roll | `angle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreCamera.h:303` | `obj:roll(angle)` |
+| yaw | `angle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreCamera.h:307` | `obj:yaw(angle)` |
+| pitch | `angle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreCamera.h:311` | `obj:pitch(angle)` |
 | rotate [1] | `q: Ogre.Quaternion` | `void` | `OgreCamera.h:319` | `obj:rotate(q)` |
-| rotate [2] | `axis: Ogre.Vector3, angle: Ogre.Radian` | `void` | `OgreCamera.h:315` | `obj:rotate(axis, angle)` |
+| rotate [2] | `axis: Ogre.Vector3, angle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreCamera.h:315` | `obj:rotate(axis, angle)` |
 | setFixedYawAxis | `useFixed: boolean, fixedAxis?: Ogre.Vector3` | `void` | `OgreCamera.h:340` | `obj:setFixedYawAxis(useFixed, fixedAxis)` |
 | getOrientation | `` | `Ogre.Quaternion` | `OgreCamera.h:345` | `obj:getOrientation()` |
 | setOrientation | `q: Ogre.Quaternion` | `void` | `OgreCamera.h:349` | `obj:setOrientation(q)` |
@@ -585,7 +585,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | isValid | `` | `boolean` | `Compositor/OgreCompositorWorkspace.h:135` | `obj:isValid()` |
 | setEnabled | `bEnabled: boolean` | `void` | `Compositor/OgreCompositorWorkspace.h:137` | `obj:setEnabled(bEnabled)` |
 | getEnabled | `` | `boolean` | `Compositor/OgreCompositorWorkspace.h:138` | `obj:getEnabled()` |
-| findCamera | `cameraName: Ogre.IdString` | `Ogre.Camera\|nil` | `Compositor/OgreCompositorWorkspace.h:239` | `obj:findCamera(cameraName)` |
+| findCamera | `cameraName: Ogre.IdString\|string\|integer` | `Ogre.Camera\|nil` | `Compositor/OgreCompositorWorkspace.h:239` | `obj:findCamera(cameraName)` |
 | getDefaultCamera | `` | `Ogre.Camera\|nil` | `Compositor/OgreCompositorWorkspace.h:242` | `obj:getDefaultCamera()` |
 | getSceneManager | `` | `Ogre.SceneManager\|nil` | `Compositor/OgreCompositorWorkspace.h:244` | `obj:getSceneManager()` |
 | getFinalTarget | `` | `Ogre.RenderTarget\|nil` | `Compositor/OgreCompositorWorkspace.h:247` | `obj:getFinalTarget()` |
@@ -627,30 +627,30 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | valueDegrees | `` | `number` | `OgreMath.h:111` | `obj:valueDegrees()` |
 | valueRadians | `` | `number` | `OgreMath.h:112` | `obj:valueRadians()` |
 | valueAngleUnits | `` | `number` | `OgreMath.h:113` | `obj:valueAngleUnits()` |
-| operator_add [1] | `d: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:116` | `obj:operator_add(d)` |
-| operator_add [2] | `r: Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:117` | `obj:operator_add(r)` |
-| operator_add_assign [1] | `d: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:118` | `obj:operator_add_assign(d)` |
-| operator_add_assign [2] | `r: Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:119` | `obj:operator_add_assign(r)` |
+| operator_add [1] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:116` | `obj:operator_add(d)` |
+| operator_add [2] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:117` | `obj:operator_add(r)` |
+| operator_add_assign [1] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:118` | `obj:operator_add_assign(d)` |
+| operator_add_assign [2] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:119` | `obj:operator_add_assign(r)` |
 | operator_unm | `` | `Ogre.Degree` | `OgreMath.h:120` | `obj:operator_unm()` |
-| operator_sub [1] | `d: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:121` | `obj:operator_sub(d)` |
-| operator_sub [2] | `r: Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:122` | `obj:operator_sub(r)` |
-| operator_sub_assign [1] | `d: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:123` | `obj:operator_sub_assign(d)` |
-| operator_sub_assign [2] | `r: Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:124` | `obj:operator_sub_assign(r)` |
-| operator_mul [1] | `f: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:126` | `obj:operator_mul(f)` |
+| operator_sub [1] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:121` | `obj:operator_sub(d)` |
+| operator_sub [2] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:122` | `obj:operator_sub(r)` |
+| operator_sub_assign [1] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:123` | `obj:operator_sub_assign(d)` |
+| operator_sub_assign [2] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:124` | `obj:operator_sub_assign(r)` |
+| operator_mul [1] | `f: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:126` | `obj:operator_mul(f)` |
 | operator_mul [2] | `f: number` | `Ogre.Degree` | `OgreMath.h:125` | `obj:operator_mul(f)` |
 | operator_mul_assign | `f: number` | `Ogre.Degree` | `OgreMath.h:127` | `obj:operator_mul_assign(f)` |
 | operator_div | `f: number` | `Ogre.Degree` | `OgreMath.h:128` | `obj:operator_div(f)` |
 | operator_div_assign | `f: number` | `Ogre.Degree` | `OgreMath.h:129` | `obj:operator_div_assign(f)` |
-| operator_lt | `d: Ogre.Degree` | `boolean` | `OgreMath.h:131` | `obj:operator_lt(d)` |
-| operator_le | `d: Ogre.Degree` | `boolean` | `OgreMath.h:132` | `obj:operator_le(d)` |
-| operator_eq | `d: Ogre.Degree` | `boolean` | `OgreMath.h:133` | `obj:operator_eq(d)` |
+| operator_lt | `d: Ogre.Degree\|Ogre.Radian` | `boolean` | `OgreMath.h:131` | `obj:operator_lt(d)` |
+| operator_le | `d: Ogre.Degree\|Ogre.Radian` | `boolean` | `OgreMath.h:132` | `obj:operator_le(d)` |
+| operator_eq | `d: Ogre.Degree\|Ogre.Radian` | `boolean` | `OgreMath.h:133` | `obj:operator_eq(d)` |
 
 ### Constructors
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
 | Ogre.Degree [1] | `d?: number` | `Ogre.Degree` | `OgreMath.h:105` | `local obj = Ogre.Degree(d)` |
-| Ogre.Degree [2] | `r: Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:106` | `local obj = Ogre.Degree(r)` |
-| Ogre.Degree [3] | `other: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:100` | `local obj = Ogre.Degree(other)` |
+| Ogre.Degree [2] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:106` | `local obj = Ogre.Degree(r)` |
+| Ogre.Degree [3] | `other: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:100` | `local obj = Ogre.Degree(other)` |
 
 ### Skipped Members
 | Header Line | Declaration | Reason |
@@ -765,7 +765,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
-| setFOVy | `fovy: Ogre.Radian` | `void` | `OgreFrustum.h:212` | `obj:setFOVy(fovy)` |
+| setFOVy | `fovy: Ogre.Radian\|Ogre.Degree` | `void` | `OgreFrustum.h:212` | `obj:setFOVy(fovy)` |
 | getFOVy | `` | `Ogre.Radian` | `OgreFrustum.h:216` | `obj:getFOVy()` |
 | setNearClipDistance | `nearDist: number` | `void` | `OgreFrustum.h:229` | `obj:setNearClipDistance(nearDist)` |
 | getNearClipDistance | `` | `number` | `OgreFrustum.h:233` | `obj:getNearClipDistance()` |
@@ -786,9 +786,9 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getProjectionMatrix | `` | `Ogre.Matrix4` | `OgreFrustum.h:358` | `obj:getProjectionMatrix()` |
 | getViewMatrix | `` | `Ogre.Matrix4` | `OgreFrustum.h:362` | `obj:getViewMatrix()` |
 | calcViewMatrixRelative | `relPos: Ogre.Vector3, matToUpdate: Ogre.Matrix4` | `void` | `OgreFrustum.h:368` | `obj:calcViewMatrixRelative(relPos, matToUpdate)` |
-| setCustomViewMatrix | `enable: boolean, viewMatrix?: Ogre.Matrix4` | `void` | `OgreFrustum.h:387` | `obj:setCustomViewMatrix(enable, viewMatrix)` |
+| setCustomViewMatrix | `enable: boolean, viewMatrix?: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `void` | `OgreFrustum.h:387` | `obj:setCustomViewMatrix(enable, viewMatrix)` |
 | isCustomViewMatrixEnabled | `` | `boolean` | `OgreFrustum.h:390` | `obj:isCustomViewMatrixEnabled()` |
-| setCustomProjectionMatrix | `enable: boolean, projectionMatrix?: Ogre.Matrix4` | `void` | `OgreFrustum.h:414` | `obj:setCustomProjectionMatrix(enable, projectionMatrix)` |
+| setCustomProjectionMatrix | `enable: boolean, projectionMatrix?: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `void` | `OgreFrustum.h:414` | `obj:setCustomProjectionMatrix(enable, projectionMatrix)` |
 | isCustomProjectionMatrixEnabled | `` | `boolean` | `OgreFrustum.h:417` | `obj:isCustomProjectionMatrixEnabled()` |
 | getFrustumPlane | `plane: integer` | `Ogre.Plane` | `OgreFrustum.h:433` | `obj:getFrustumPlane(plane)` |
 | isVisible [1] | `bound: Ogre.AxisAlignedBox` | `boolean, Ogre.FrustumPlane` | `OgreFrustum.h:446` | `obj:isVisible(bound)` |
@@ -891,10 +891,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
-| operator_add_assign | `idString: Ogre.IdString` | `void` | `OgreIdString.h:207` | `obj:operator_add_assign(idString)` |
-| operator_add | `idString: Ogre.IdString` | `Ogre.IdString` | `OgreIdString.h:217` | `obj:operator_add(idString)` |
-| operator_lt | `idString: Ogre.IdString` | `boolean` | `OgreIdString.h:224` | `obj:operator_lt(idString)` |
-| operator_eq | `idString: Ogre.IdString` | `boolean` | `OgreIdString.h:235` | `obj:operator_eq(idString)` |
+| operator_add_assign | `idString: Ogre.IdString\|string\|integer` | `void` | `OgreIdString.h:207` | `obj:operator_add_assign(idString)` |
+| operator_add | `idString: Ogre.IdString\|string\|integer` | `Ogre.IdString` | `OgreIdString.h:217` | `obj:operator_add(idString)` |
+| operator_lt | `idString: Ogre.IdString\|string\|integer` | `boolean` | `OgreIdString.h:224` | `obj:operator_lt(idString)` |
+| operator_eq | `idString: Ogre.IdString\|string\|integer` | `boolean` | `OgreIdString.h:235` | `obj:operator_eq(idString)` |
 | getFriendlyText | `` | `string` | `OgreIdString.h:256` | `obj:getFriendlyText()` |
 | getReleaseText | `` | `string` | `OgreIdString.h:278` | `obj:getReleaseText()` |
 
@@ -907,7 +907,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
 | Ogre.IdString [1] | `` | `Ogre.IdString` | `OgreIdString.h:104` | `local obj = Ogre.IdString()` |
-| Ogre.IdString [2] | `other: Ogre.IdString` | `Ogre.IdString` | `OgreIdString.h:94` | `local obj = Ogre.IdString(other)` |
+| Ogre.IdString [2] | `other: Ogre.IdString\|string\|integer` | `Ogre.IdString` | `OgreIdString.h:94` | `local obj = Ogre.IdString(other)` |
 | Ogre.IdString [3] | `string: string` | `Ogre.IdString` | `OgreIdString.h:111` | `local obj = Ogre.IdString(string)` |
 | Ogre.IdString [4] | `value: integer` | `Ogre.IdString` | `OgreIdString.h:123` | `local obj = Ogre.IdString(value)` |
 
@@ -1063,12 +1063,12 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getAttenuationQuadric | `` | `number` | `OgreLight.h:222` | `obj:getAttenuationQuadric()` |
 | setDirection | `vec: Ogre.Vector3` | `void` | `OgreLight.h:230` | `obj:setDirection(vec)` |
 | getDirection | `` | `Ogre.Vector3` | `OgreLight.h:237` | `obj:getDirection()` |
-| setSpotlightRange | `innerAngle: Ogre.Radian, outerAngle: Ogre.Radian, falloff?: number` | `void` | `OgreLight.h:251` | `obj:setSpotlightRange(innerAngle, outerAngle, falloff)` |
+| setSpotlightRange | `innerAngle: Ogre.Radian\|Ogre.Degree, outerAngle: Ogre.Radian\|Ogre.Degree, falloff?: number` | `void` | `OgreLight.h:251` | `obj:setSpotlightRange(innerAngle, outerAngle, falloff)` |
 | getSpotlightInnerAngle | `` | `Ogre.Radian` | `OgreLight.h:255` | `obj:getSpotlightInnerAngle()` |
 | getSpotlightOuterAngle | `` | `Ogre.Radian` | `OgreLight.h:259` | `obj:getSpotlightOuterAngle()` |
 | getSpotlightFalloff | `` | `number` | `OgreLight.h:263` | `obj:getSpotlightFalloff()` |
-| setSpotlightInnerAngle | `val: Ogre.Radian` | `void` | `OgreLight.h:267` | `obj:setSpotlightInnerAngle(val)` |
-| setSpotlightOuterAngle | `val: Ogre.Radian` | `void` | `OgreLight.h:271` | `obj:setSpotlightOuterAngle(val)` |
+| setSpotlightInnerAngle | `val: Ogre.Radian\|Ogre.Degree` | `void` | `OgreLight.h:267` | `obj:setSpotlightInnerAngle(val)` |
+| setSpotlightOuterAngle | `val: Ogre.Radian\|Ogre.Degree` | `void` | `OgreLight.h:271` | `obj:setSpotlightOuterAngle(val)` |
 | setSpotlightFalloff | `val: number` | `void` | `OgreLight.h:275` | `obj:setSpotlightFalloff(val)` |
 | setSpotlightNearClipDistance | `nearClip: number` | `void` | `OgreLight.h:283` | `obj:setSpotlightNearClipDistance(nearClip)` |
 | getSpotlightNearClipDistance | `` | `number` | `OgreLight.h:288` | `obj:getSpotlightNearClipDistance()` |
@@ -1484,8 +1484,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | ICeil | `fValue: number` | `integer` | `OgreMath.h:252` | `Ogre.Math.ICeil(fValue)` |
 | IFloor | `fValue: number` | `integer` | `OgreMath.h:253` | `Ogre.Math.IFloor(fValue)` |
 | ISign | `iValue: integer` | `integer` | `OgreMath.h:254` | `Ogre.Math.ISign(iValue)` |
-| Abs [1] | `dValue: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:266` | `Ogre.Math.Abs(dValue)` |
-| Abs [2] | `rValue: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:272` | `Ogre.Math.Abs(rValue)` |
+| Abs [1] | `dValue: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:266` | `Ogre.Math.Abs(dValue)` |
+| Abs [2] | `rValue: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:272` | `Ogre.Math.Abs(rValue)` |
 | Abs [3] | `fValue: number` | `number` | `OgreMath.h:260` | `Ogre.Math.Abs(fValue)` |
 | ACos | `fValue: number` | `Ogre.Radian` | `OgreMath.h:278` | `Ogre.Math.ACos(fValue)` |
 | ASin | `fValue: number` | `Ogre.Radian` | `OgreMath.h:284` | `Ogre.Math.ASin(fValue)` |
@@ -1493,7 +1493,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | ATan2 | `fY: number, fX: number` | `Ogre.Radian` | `OgreMath.h:298` | `Ogre.Math.ATan2(fY, fX)` |
 | Ceil | `fValue: number` | `number` | `OgreMath.h:306` | `Ogre.Math.Ceil(fValue)` |
 | isNaN | `f: number` | `boolean` | `OgreMath.h:307` | `Ogre.Math.isNaN(f)` |
-| Cos [1] | `fValue: Ogre.Radian, useTables?: boolean` | `number` | `OgreMath.h:321` | `Ogre.Math.Cos(fValue, useTables)` |
+| Cos [1] | `fValue: Ogre.Radian\|Ogre.Degree, useTables?: boolean` | `number` | `OgreMath.h:321` | `Ogre.Math.Cos(fValue, useTables)` |
 | Cos [2] | `fValue: number, useTables?: boolean` | `number` | `OgreMath.h:331` | `Ogre.Math.Cos(fValue, useTables)` |
 | Exp | `fValue: number` | `number` | `OgreMath.h:335` | `Ogre.Math.Exp(fValue)` |
 | Floor | `fValue: number` | `number` | `OgreMath.h:343` | `Ogre.Math.Floor(fValue)` |
@@ -1501,21 +1501,21 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Log2 | `fValue: number` | `number` | `OgreMath.h:350` | `Ogre.Math.Log2(fValue)` |
 | LogN | `base: number, fValue: number` | `number` | `OgreMath.h:352` | `Ogre.Math.LogN(base, fValue)` |
 | Pow | `fBase: number, fExponent: number` | `number` | `OgreMath.h:354` | `Ogre.Math.Pow(fBase, fExponent)` |
-| Sign [1] | `rValue: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:357` | `Ogre.Math.Sign(rValue)` |
-| Sign [2] | `dValue: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:361` | `Ogre.Math.Sign(dValue)` |
+| Sign [1] | `rValue: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:357` | `Ogre.Math.Sign(rValue)` |
+| Sign [2] | `dValue: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:361` | `Ogre.Math.Sign(dValue)` |
 | Sign [3] | `fValue: number` | `number` | `OgreMath.h:356` | `Ogre.Math.Sign(fValue)` |
 | saturate | `t: number` | `number` | `OgreMath.h:367` | `Ogre.Math.saturate(t)` |
-| Sin [1] | `fValue: Ogre.Radian, useTables?: boolean` | `number` | `OgreMath.h:399` | `Ogre.Math.Sin(fValue, useTables)` |
+| Sin [1] | `fValue: Ogre.Radian\|Ogre.Degree, useTables?: boolean` | `number` | `OgreMath.h:399` | `Ogre.Math.Sin(fValue, useTables)` |
 | Sin [2] | `fValue: number, useTables?: boolean` | `number` | `OgreMath.h:409` | `Ogre.Math.Sin(fValue, useTables)` |
 | Sqr | `fValue: number` | `number` | `OgreMath.h:417` | `Ogre.Math.Sqr(fValue)` |
-| Sqrt [1] | `fValue: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:431` | `Ogre.Math.Sqrt(fValue)` |
-| Sqrt [2] | `fValue: Ogre.Degree` | `Ogre.Degree` | `OgreMath.h:439` | `Ogre.Math.Sqrt(fValue)` |
+| Sqrt [1] | `fValue: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:431` | `Ogre.Math.Sqrt(fValue)` |
+| Sqrt [2] | `fValue: Ogre.Degree\|Ogre.Radian` | `Ogre.Degree` | `OgreMath.h:439` | `Ogre.Math.Sqrt(fValue)` |
 | Sqrt [3] | `fValue: number` | `number` | `OgreMath.h:423` | `Ogre.Math.Sqrt(fValue)` |
 | InvSqrt | `fValue: number` | `number` | `OgreMath.h:446` | `Ogre.Math.InvSqrt(fValue)` |
 | UnitRandom | `` | `number` | `OgreMath.h:452` | `Ogre.Math.UnitRandom()` |
 | RangeRandom | `fLow: number, fHigh: number` | `number` | `OgreMath.h:462` | `Ogre.Math.RangeRandom(fLow, fHigh)` |
 | SymmetricRandom | `` | `number` | `OgreMath.h:468` | `Ogre.Math.SymmetricRandom()` |
-| Tan [1] | `fValue: Ogre.Radian, useTables?: boolean` | `number` | `OgreMath.h:479` | `Ogre.Math.Tan(fValue, useTables)` |
+| Tan [1] | `fValue: Ogre.Radian\|Ogre.Degree, useTables?: boolean` | `number` | `OgreMath.h:479` | `Ogre.Math.Tan(fValue, useTables)` |
 | Tan [2] | `fValue: number, useTables?: boolean` | `number` | `OgreMath.h:489` | `Ogre.Math.Tan(fValue, useTables)` |
 | DegreesToRadians | `degrees: number` | `number` | `OgreMath.h:493` | `Ogre.Math.DegreesToRadians(degrees)` |
 | RadiansToDegrees | `radians: number` | `number` | `OgreMath.h:494` | `Ogre.Math.RadiansToDegrees(radians)` |
@@ -1600,19 +1600,19 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | SpectralNorm | `` | `number` | `OgreMatrix3.h:199` | `obj:SpectralNorm()` |
 | ToAngleAxis [1] | `rkAxis: Ogre.Vector3, rfAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:202` | `obj:ToAngleAxis(rkAxis, rfAngle)` |
 | ToAngleAxis [2] | `rkAxis: Ogre.Vector3, rfAngle: Ogre.Degree` | `void` | `OgreMatrix3.h:203` | `obj:ToAngleAxis(rkAxis, rfAngle)` |
-| FromAngleAxis | `rkAxis: Ogre.Vector3, fRadians: Ogre.Radian` | `void` | `OgreMatrix3.h:208` | `obj:FromAngleAxis(rkAxis, fRadians)` |
+| FromAngleAxis | `rkAxis: Ogre.Vector3, fRadians: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:208` | `obj:FromAngleAxis(rkAxis, fRadians)` |
 | ToEulerAnglesXYZ | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:213` | `obj:ToEulerAnglesXYZ(rfYAngle, rfPAngle, rfRAngle)` |
 | ToEulerAnglesXZY | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:215` | `obj:ToEulerAnglesXZY(rfYAngle, rfPAngle, rfRAngle)` |
 | ToEulerAnglesYXZ | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:217` | `obj:ToEulerAnglesYXZ(rfYAngle, rfPAngle, rfRAngle)` |
 | ToEulerAnglesYZX | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:219` | `obj:ToEulerAnglesYZX(rfYAngle, rfPAngle, rfRAngle)` |
 | ToEulerAnglesZXY | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:221` | `obj:ToEulerAnglesZXY(rfYAngle, rfPAngle, rfRAngle)` |
 | ToEulerAnglesZYX | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:223` | `obj:ToEulerAnglesZYX(rfYAngle, rfPAngle, rfRAngle)` |
-| FromEulerAnglesXYZ | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:225` | `obj:FromEulerAnglesXYZ(fYAngle, fPAngle, fRAngle)` |
-| FromEulerAnglesXZY | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:226` | `obj:FromEulerAnglesXZY(fYAngle, fPAngle, fRAngle)` |
-| FromEulerAnglesYXZ | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:227` | `obj:FromEulerAnglesYXZ(fYAngle, fPAngle, fRAngle)` |
-| FromEulerAnglesYZX | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:228` | `obj:FromEulerAnglesYZX(fYAngle, fPAngle, fRAngle)` |
-| FromEulerAnglesZXY | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:229` | `obj:FromEulerAnglesZXY(fYAngle, fPAngle, fRAngle)` |
-| FromEulerAnglesZYX | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:230` | `obj:FromEulerAnglesZYX(fYAngle, fPAngle, fRAngle)` |
+| FromEulerAnglesXYZ | `fYAngle: Ogre.Radian\|Ogre.Degree, fPAngle: Ogre.Radian\|Ogre.Degree, fRAngle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:225` | `obj:FromEulerAnglesXYZ(fYAngle, fPAngle, fRAngle)` |
+| FromEulerAnglesXZY | `fYAngle: Ogre.Radian\|Ogre.Degree, fPAngle: Ogre.Radian\|Ogre.Degree, fRAngle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:226` | `obj:FromEulerAnglesXZY(fYAngle, fPAngle, fRAngle)` |
+| FromEulerAnglesYXZ | `fYAngle: Ogre.Radian\|Ogre.Degree, fPAngle: Ogre.Radian\|Ogre.Degree, fRAngle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:227` | `obj:FromEulerAnglesYXZ(fYAngle, fPAngle, fRAngle)` |
+| FromEulerAnglesYZX | `fYAngle: Ogre.Radian\|Ogre.Degree, fPAngle: Ogre.Radian\|Ogre.Degree, fRAngle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:228` | `obj:FromEulerAnglesYZX(fYAngle, fPAngle, fRAngle)` |
+| FromEulerAnglesZXY | `fYAngle: Ogre.Radian\|Ogre.Degree, fPAngle: Ogre.Radian\|Ogre.Degree, fRAngle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:229` | `obj:FromEulerAnglesZXY(fYAngle, fPAngle, fRAngle)` |
+| FromEulerAnglesZYX | `fYAngle: Ogre.Radian\|Ogre.Degree, fPAngle: Ogre.Radian\|Ogre.Degree, fRAngle: Ogre.Radian\|Ogre.Degree` | `void` | `OgreMatrix3.h:230` | `obj:FromEulerAnglesZYX(fYAngle, fPAngle, fRAngle)` |
 | hasScale | `` | `boolean` | `OgreMatrix3.h:239` | `obj:hasScale()` |
 
 ### Static Methods
@@ -1655,15 +1655,15 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
 | swap | `other: Ogre.Matrix4` | `void` | `OgreMatrix4.h:149` | `obj:swap(other)` |
-| concatenate | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:218` | `obj:concatenate(m2)` |
-| operator_mul [1] | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:247` | `obj:operator_mul(m2)` |
+| concatenate | `m2: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:218` | `obj:concatenate(m2)` |
+| operator_mul [1] | `m2: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:247` | `obj:operator_mul(m2)` |
 | operator_mul [2] | `p: Ogre.Plane` | `Ogre.Plane` | `OgreMatrix4.h:282` | `obj:operator_mul(p)` |
 | operator_mul [3] | `v: Ogre.Vector3` | `Ogre.Vector3` | `OgreMatrix4.h:261` | `obj:operator_mul(v)` |
 | operator_mul [4] | `v: Ogre.Vector4` | `Ogre.Vector4` | `OgreMatrix4.h:273` | `obj:operator_mul(v)` |
 | operator_mul [5] | `scalar: number` | `Ogre.Matrix4` | `OgreMatrix4.h:561` | `obj:operator_mul(scalar)` |
-| operator_add | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:299` | `obj:operator_add(m2)` |
-| operator_sub | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:328` | `obj:operator_sub(m2)` |
-| operator_eq | `m2: Ogre.Matrix4` | `boolean` | `OgreMatrix4.h:356` | `obj:operator_eq(m2)` |
+| operator_add | `m2: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:299` | `obj:operator_add(m2)` |
+| operator_sub | `m2: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:328` | `obj:operator_sub(m2)` |
+| operator_eq | `m2: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `boolean` | `OgreMatrix4.h:356` | `obj:operator_eq(m2)` |
 | transpose | `` | `Ogre.Matrix4` | `OgreMatrix4.h:389` | `obj:transpose()` |
 | setTrans | `v: Ogre.Vector3` | `void` | `OgreMatrix4.h:404` | `obj:setTrans(v)` |
 | getTrans | `` | `Ogre.Vector3` | `OgreMatrix4.h:413` | `obj:getTrans()` |
@@ -1682,7 +1682,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | decomposition | `position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion` | `void` | `OgreMatrix4.h:610` | `obj:decomposition(position, scale, orientation)` |
 | isAffine | `` | `boolean` | `OgreMatrix4.h:617` | `obj:isAffine()` |
 | inverseAffine | `` | `Ogre.Matrix4` | `OgreMatrix4.h:626` | `obj:inverseAffine()` |
-| concatenateAffine | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:632` | `obj:concatenateAffine(m2)` |
+| concatenateAffine | `m2: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:632` | `obj:concatenateAffine(m2)` |
 | transformAffine [1] | `v: Ogre.Vector3` | `Ogre.Vector3` | `OgreMatrix4.h:662` | `obj:transformAffine(v)` |
 | transformAffine [2] | `v: Ogre.Vector4` | `Ogre.Vector4` | `OgreMatrix4.h:676` | `obj:transformAffine(v)` |
 
@@ -1705,7 +1705,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|---|---|
 | Ogre.Matrix4 [1] | `` | `Ogre.Matrix4` | `OgreMatrix4.h:98` | `local obj = Ogre.Matrix4()` |
 | Ogre.Matrix4 [2] | `m3x3: Ogre.Matrix3` | `Ogre.Matrix4` | `OgreMatrix4.h:129` | `local obj = Ogre.Matrix4(m3x3)` |
-| Ogre.Matrix4 [3] | `other: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:79` | `local obj = Ogre.Matrix4(other)` |
+| Ogre.Matrix4 [3] | `other: Ogre.Matrix4\|Ogre.Matrix3\|Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:79` | `local obj = Ogre.Matrix4(other)` |
 | Ogre.Matrix4 [4] | `rot: Ogre.Quaternion` | `Ogre.Matrix4` | `OgreMatrix4.h:138` | `local obj = Ogre.Matrix4(rot)` |
 | Ogre.Matrix4 [5] | `m00: number, m01: number, m02: number, m03: number, m10: number, m11: number, m12: number, m13: number, m20: number, m21: number, m22: number, m23: number, m30: number, m31: number, m32: number, m33: number` | `Ogre.Matrix4` | `OgreMatrix4.h:102` | `local obj = Ogre.Matrix4(m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33)` |
 
@@ -2062,11 +2062,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | translate [2] | `axes: Ogre.Matrix3, move: Ogre.Vector3, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:458` | `obj:translate(axes, move, relativeTo)` |
 | translate [3] | `x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:438` | `obj:translate(x, y, z, relativeTo)` |
 | translate [4] | `axes: Ogre.Matrix3, x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:482` | `obj:translate(axes, x, y, z, relativeTo)` |
-| roll | `angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:486` | `obj:roll(angle, relativeTo)` |
-| pitch | `angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:490` | `obj:pitch(angle, relativeTo)` |
-| yaw | `angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:494` | `obj:yaw(angle, relativeTo)` |
+| roll | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:486` | `obj:roll(angle, relativeTo)` |
+| pitch | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:490` | `obj:pitch(angle, relativeTo)` |
+| yaw | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:494` | `obj:yaw(angle, relativeTo)` |
 | rotate [1] | `q: Ogre.Quaternion, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:502` | `obj:rotate(q, relativeTo)` |
-| rotate [2] | `axis: Ogre.Vector3, angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:498` | `obj:rotate(axis, angle, relativeTo)` |
+| rotate [2] | `axis: Ogre.Vector3, angle: Ogre.Radian\|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreNode.h:498` | `obj:rotate(axis, angle, relativeTo)` |
 | getLocalAxes | `` | `Ogre.Matrix3` | `OgreNode.h:506` | `obj:getLocalAxes()` |
 | createChild | `sceneType?: Ogre.SceneMemoryMgrTypes, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion` | `Ogre.Node\|nil` | `OgreNode.h:514` | `obj:createChild(sceneType, translate, rotate)` |
 | addChild | `child: Ogre.Node` | `void` | `OgreNode.h:523` | `obj:addChild(child)` |
@@ -2202,11 +2202,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | translate [2] | `axes: Ogre.Matrix3, move: Ogre.Vector3, relativeTo?: integer` | `void` | `OgreOldNode.h:464` | `obj:translate(axes, move, relativeTo)` |
 | translate [3] | `x: number, y: number, z: number, relativeTo?: integer` | `void` | `OgreOldNode.h:444` | `obj:translate(x, y, z, relativeTo)` |
 | translate [4] | `axes: Ogre.Matrix3, x: number, y: number, z: number, relativeTo?: integer` | `void` | `OgreOldNode.h:488` | `obj:translate(axes, x, y, z, relativeTo)` |
-| roll | `angle: Ogre.Radian, relativeTo?: integer` | `void` | `OgreOldNode.h:492` | `obj:roll(angle, relativeTo)` |
-| pitch | `angle: Ogre.Radian, relativeTo?: integer` | `void` | `OgreOldNode.h:496` | `obj:pitch(angle, relativeTo)` |
-| yaw | `angle: Ogre.Radian, relativeTo?: integer` | `void` | `OgreOldNode.h:500` | `obj:yaw(angle, relativeTo)` |
+| roll | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: integer` | `void` | `OgreOldNode.h:492` | `obj:roll(angle, relativeTo)` |
+| pitch | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: integer` | `void` | `OgreOldNode.h:496` | `obj:pitch(angle, relativeTo)` |
+| yaw | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: integer` | `void` | `OgreOldNode.h:500` | `obj:yaw(angle, relativeTo)` |
 | rotate [1] | `q: Ogre.Quaternion, relativeTo?: integer` | `void` | `OgreOldNode.h:508` | `obj:rotate(q, relativeTo)` |
-| rotate [2] | `axis: Ogre.Vector3, angle: Ogre.Radian, relativeTo?: integer` | `void` | `OgreOldNode.h:504` | `obj:rotate(axis, angle, relativeTo)` |
+| rotate [2] | `axis: Ogre.Vector3, angle: Ogre.Radian\|Ogre.Degree, relativeTo?: integer` | `void` | `OgreOldNode.h:504` | `obj:rotate(axis, angle, relativeTo)` |
 | getLocalAxes | `` | `Ogre.Matrix3` | `OgreOldNode.h:512` | `obj:getLocalAxes()` |
 | createChild [1] | `translate?: Ogre.Vector3, rotate?: Ogre.Quaternion` | `Ogre.OldNode\|nil` | `OgreOldNode.h:520` | `obj:createChild(translate, rotate)` |
 | createChild [2] | `name: string, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion` | `Ogre.OldNode\|nil` | `OgreOldNode.h:533` | `obj:createChild(name, translate, rotate)` |
@@ -2415,7 +2415,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | operator_index | `i: integer` | `number` | `OgreQuaternion.h:108` | `obj:operator_index(i)` |
 | FromRotationMatrix | `kRot: Ogre.Matrix3` | `void` | `OgreQuaternion.h:135` | `obj:FromRotationMatrix(kRot)` |
 | ToRotationMatrix | `kRot: Ogre.Matrix3` | `void` | `OgreQuaternion.h:136` | `obj:ToRotationMatrix(kRot)` |
-| FromAngleAxis | `rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:140` | `obj:FromAngleAxis(rfAngle, rkAxis)` |
+| FromAngleAxis | `rfAngle: Ogre.Radian\|Ogre.Degree, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:140` | `obj:FromAngleAxis(rfAngle, rkAxis)` |
 | ToAngleAxis [1] | `rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:141` | `obj:ToAngleAxis(rfAngle, rkAxis)` |
 | ToAngleAxis [2] | `dAngle: Ogre.Degree, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:142` | `obj:ToAngleAxis(dAngle, rkAxis)` |
 | FromAxes | `xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:151` | `obj:FromAxes(xAxis, yAxis, zAxis)` |
@@ -2440,7 +2440,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getRoll | `reprojectAxis?: boolean` | `Ogre.Radian` | `OgreQuaternion.h:221` | `obj:getRoll(reprojectAxis)` |
 | getPitch | `reprojectAxis?: boolean` | `Ogre.Radian` | `OgreQuaternion.h:231` | `obj:getPitch(reprojectAxis)` |
 | getYaw | `reprojectAxis?: boolean` | `Ogre.Radian` | `OgreQuaternion.h:241` | `obj:getYaw(reprojectAxis)` |
-| equals | `rhs: Ogre.Quaternion, tolerance: Ogre.Radian` | `boolean` | `OgreQuaternion.h:247` | `obj:equals(rhs, tolerance)` |
+| equals | `rhs: Ogre.Quaternion, tolerance: Ogre.Radian\|Ogre.Degree` | `boolean` | `OgreQuaternion.h:247` | `obj:equals(rhs, tolerance)` |
 | orientationEquals | `other: Ogre.Quaternion, tolerance?: number` | `boolean` | `OgreQuaternion.h:257` | `obj:orientationEquals(other, tolerance)` |
 | isNaN | `` | `boolean` | `OgreQuaternion.h:323` | `obj:isNaN()` |
 
@@ -2466,7 +2466,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Ogre.Quaternion [1] | `` | `Ogre.Quaternion` | `OgreQuaternion.h:60` | `local obj = Ogre.Quaternion()` |
 | Ogre.Quaternion [2] | `rot: Ogre.Matrix3` | `Ogre.Quaternion` | `OgreQuaternion.h:72` | `local obj = Ogre.Quaternion(rot)` |
 | Ogre.Quaternion [3] | `other: Ogre.Quaternion` | `Ogre.Quaternion` | `OgreQuaternion.h:56` | `local obj = Ogre.Quaternion(other)` |
-| Ogre.Quaternion [4] | `rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3` | `Ogre.Quaternion` | `OgreQuaternion.h:77` | `local obj = Ogre.Quaternion(rfAngle, rkAxis)` |
+| Ogre.Quaternion [4] | `rfAngle: Ogre.Radian\|Ogre.Degree, rkAxis: Ogre.Vector3` | `Ogre.Quaternion` | `OgreQuaternion.h:77` | `local obj = Ogre.Quaternion(rfAngle, rkAxis)` |
 | Ogre.Quaternion [5] | `xaxis: Ogre.Vector3, yaxis: Ogre.Vector3, zaxis: Ogre.Vector3` | `Ogre.Quaternion` | `OgreQuaternion.h:82` | `local obj = Ogre.Quaternion(xaxis, yaxis, zaxis)` |
 | Ogre.Quaternion [6] | `fW: number, fX: number, fY: number, fZ: number` | `Ogre.Quaternion` | `OgreQuaternion.h:65` | `local obj = Ogre.Quaternion(fW, fX, fY, fZ)` |
 
@@ -2496,30 +2496,30 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | valueDegrees | `` | `number` | `OgreMath.h:60` | `obj:valueDegrees()` |
 | valueRadians | `` | `number` | `OgreMath.h:61` | `obj:valueRadians()` |
 | valueAngleUnits | `` | `number` | `OgreMath.h:62` | `obj:valueAngleUnits()` |
-| operator_add [1] | `r: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:65` | `obj:operator_add(r)` |
-| operator_add [2] | `d: Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:66` | `obj:operator_add(d)` |
-| operator_add_assign [1] | `r: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:67` | `obj:operator_add_assign(r)` |
-| operator_add_assign [2] | `d: Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:68` | `obj:operator_add_assign(d)` |
+| operator_add [1] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:65` | `obj:operator_add(r)` |
+| operator_add [2] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:66` | `obj:operator_add(d)` |
+| operator_add_assign [1] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:67` | `obj:operator_add_assign(r)` |
+| operator_add_assign [2] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:68` | `obj:operator_add_assign(d)` |
 | operator_unm | `` | `Ogre.Radian` | `OgreMath.h:69` | `obj:operator_unm()` |
-| operator_sub [1] | `r: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:70` | `obj:operator_sub(r)` |
-| operator_sub [2] | `d: Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:71` | `obj:operator_sub(d)` |
-| operator_sub_assign [1] | `r: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:72` | `obj:operator_sub_assign(r)` |
-| operator_sub_assign [2] | `d: Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:73` | `obj:operator_sub_assign(d)` |
-| operator_mul [1] | `f: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:75` | `obj:operator_mul(f)` |
+| operator_sub [1] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:70` | `obj:operator_sub(r)` |
+| operator_sub [2] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:71` | `obj:operator_sub(d)` |
+| operator_sub_assign [1] | `r: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:72` | `obj:operator_sub_assign(r)` |
+| operator_sub_assign [2] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:73` | `obj:operator_sub_assign(d)` |
+| operator_mul [1] | `f: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:75` | `obj:operator_mul(f)` |
 | operator_mul [2] | `f: number` | `Ogre.Radian` | `OgreMath.h:74` | `obj:operator_mul(f)` |
 | operator_mul_assign | `f: number` | `Ogre.Radian` | `OgreMath.h:76` | `obj:operator_mul_assign(f)` |
 | operator_div | `f: number` | `Ogre.Radian` | `OgreMath.h:77` | `obj:operator_div(f)` |
 | operator_div_assign | `f: number` | `Ogre.Radian` | `OgreMath.h:78` | `obj:operator_div_assign(f)` |
-| operator_lt | `r: Ogre.Radian` | `boolean` | `OgreMath.h:80` | `obj:operator_lt(r)` |
-| operator_le | `r: Ogre.Radian` | `boolean` | `OgreMath.h:81` | `obj:operator_le(r)` |
-| operator_eq | `r: Ogre.Radian` | `boolean` | `OgreMath.h:82` | `obj:operator_eq(r)` |
+| operator_lt | `r: Ogre.Radian\|Ogre.Degree` | `boolean` | `OgreMath.h:80` | `obj:operator_lt(r)` |
+| operator_le | `r: Ogre.Radian\|Ogre.Degree` | `boolean` | `OgreMath.h:81` | `obj:operator_le(r)` |
+| operator_eq | `r: Ogre.Radian\|Ogre.Degree` | `boolean` | `OgreMath.h:82` | `obj:operator_eq(r)` |
 
 ### Constructors
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
 | Ogre.Radian [1] | `r?: number` | `Ogre.Radian` | `OgreMath.h:54` | `local obj = Ogre.Radian(r)` |
-| Ogre.Radian [2] | `d: Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:55` | `local obj = Ogre.Radian(d)` |
-| Ogre.Radian [3] | `other: Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:49` | `local obj = Ogre.Radian(other)` |
+| Ogre.Radian [2] | `d: Ogre.Degree\|Ogre.Radian` | `Ogre.Radian` | `OgreMath.h:55` | `local obj = Ogre.Radian(d)` |
+| Ogre.Radian [3] | `other: Ogre.Radian\|Ogre.Degree` | `Ogre.Radian` | `OgreMath.h:49` | `local obj = Ogre.Radian(other)` |
 
 ### Skipped Members
 | Header Line | Declaration | Reason |
@@ -2951,7 +2951,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | resourceExists | `group: string, filename: string` | `boolean` | `OgreResourceGroupManager.h:821` | `obj:resourceExists(group, filename)` |
 | resourceExistsInAnyGroup | `filename: string` | `boolean` | `OgreResourceGroupManager.h:826` | `obj:resourceExistsInAnyGroup(filename)` |
 | findGroupContainingResource | `filename: string` | `string` | `OgreResourceGroupManager.h:834` | `obj:findGroupContainingResource(filename)` |
-| resourceModifiedTime | `group: string, filename: string` | `?time_t` | `OgreResourceGroupManager.h:849` | `obj:resourceModifiedTime(group, filename)` |
+| resourceModifiedTime | `group: string, filename: string` | `integer` | `OgreResourceGroupManager.h:849` | `obj:resourceModifiedTime(group, filename)` |
 | deleteResource | `filename: string, groupName?: string, locationPattern?: string` | `void` | `OgreResourceGroupManager.h:890` | `obj:deleteResource(filename, groupName, locationPattern)` |
 | deleteMatchingResources | `filePattern: string, groupName?: string, locationPattern?: string` | `void` | `OgreResourceGroupManager.h:902` | `obj:deleteMatchingResources(filePattern, groupName, locationPattern)` |
 | setWorldResourceGroupName | `groupName: string` | `void` | `OgreResourceGroupManager.h:918` | `obj:setWorldResourceGroupName(groupName)` |
@@ -3228,8 +3228,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getTypeName | `` | `string` | `OgreSceneManager.h:1177` | `obj:getTypeName()` |
 | getNumWorkerThreads | `` | `integer` | `OgreSceneManager.h:1179` | `obj:getNumWorkerThreads()` |
 | createCamera | `name: string, notShadowCaster?: boolean, forCubemapping?: boolean` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1197` | `obj:createCamera(name, notShadowCaster, forCubemapping)` |
-| findCamera | `name: Ogre.IdString` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1205` | `obj:findCamera(name)` |
-| findCameraNoThrow | `name: Ogre.IdString` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1213` | `obj:findCameraNoThrow(name)` |
+| findCamera | `name: Ogre.IdString\|string\|integer` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1205` | `obj:findCamera(name)` |
+| findCameraNoThrow | `name: Ogre.IdString\|string\|integer` | `Ogre.Camera\|nil` | `OgreSceneManager.h:1213` | `obj:findCameraNoThrow(name)` |
 | destroyCamera | `cam: Ogre.Camera` | `void` | `OgreSceneManager.h:1223` | `obj:destroyCamera(cam)` |
 | createLight | `` | `Ogre.Light\|nil` | `OgreSceneManager.h:1240` | `obj:createLight()` |
 | clearFrameData | `` | `void` | `OgreSceneManager.h:1243` | `obj:clearFrameData()` |
@@ -3317,10 +3317,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | hasStaticGeometry | `name: string` | `boolean` | `OgreSceneManager.h:2785` | `obj:hasStaticGeometry(name)` |
 | destroyStaticGeometry | `name: string` | `void` | `OgreSceneManager.h:2789` | `obj:destroyStaticGeometry(name)` |
 | createInstanceManager | `customName: string, meshName: string, groupName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer` | `Ogre.InstanceManager\|nil` | `OgreSceneManager.h:2811` | `obj:createInstanceManager(customName, meshName, groupName, technique, numInstancesPerBatch, flags, subMeshIdx)` |
-| getInstanceManager | `name: Ogre.IdString` | `Ogre.InstanceManager\|nil` | `OgreSceneManager.h:2820` | `obj:getInstanceManager(name)` |
-| hasInstanceManager | `managerName: Ogre.IdString` | `boolean` | `OgreSceneManager.h:2823` | `obj:hasInstanceManager(managerName)` |
+| getInstanceManager | `name: Ogre.IdString\|string\|integer` | `Ogre.InstanceManager\|nil` | `OgreSceneManager.h:2820` | `obj:getInstanceManager(name)` |
+| hasInstanceManager | `managerName: Ogre.IdString\|string\|integer` | `boolean` | `OgreSceneManager.h:2823` | `obj:hasInstanceManager(managerName)` |
 | destroyInstanceManager [1] | `instanceManager: Ogre.InstanceManager` | `void` | `OgreSceneManager.h:2832` | `obj:destroyInstanceManager(instanceManager)` |
-| destroyInstanceManager [2] | `name: Ogre.IdString` | `void` | `OgreSceneManager.h:2831` | `obj:destroyInstanceManager(name)` |
+| destroyInstanceManager [2] | `name: Ogre.IdString\|string\|integer` | `void` | `OgreSceneManager.h:2831` | `obj:destroyInstanceManager(name)` |
 | getNumInstancesPerBatch | `meshName: string, groupName: string, materialName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer` | `integer` | `OgreSceneManager.h:2848` | `obj:getNumInstancesPerBatch(meshName, groupName, materialName, technique, numInstancesPerBatch, flags, subMeshIdx)` |
 | createInstancedEntity | `materialName: string, managerName: string` | `Ogre.InstancedEntity\|nil` | `OgreSceneManager.h:2865` | `obj:createInstancedEntity(materialName, managerName)` |
 | destroyInstancedEntity | `instancedEntity: Ogre.InstancedEntity` | `void` | `OgreSceneManager.h:2872` | `obj:destroyInstancedEntity(instancedEntity)` |
@@ -3492,7 +3492,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | createChildSceneNode | `sceneType?: Ogre.SceneMemoryMgrTypes, translate?: Ogre.Vector3, rotate?: Ogre.Quaternion` | `Ogre.SceneNode\|nil` | `OgreSceneNode.h:192` | `obj:createChildSceneNode(sceneType, translate, rotate)` |
 | setFixedYawAxis | `useFixed: boolean, fixedAxis?: Ogre.Vector3` | `void` | `OgreSceneNode.h:213` | `obj:setFixedYawAxis(useFixed, fixedAxis)` |
 | isYawFixed | `` | `boolean` | `OgreSceneNode.h:215` | `obj:isYawFixed()` |
-| yaw | `angle: Ogre.Radian, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreSceneNode.h:219` | `obj:yaw(angle, relativeTo)` |
+| yaw | `angle: Ogre.Radian\|Ogre.Degree, relativeTo?: Ogre.Node.TransformSpace` | `void` | `OgreSceneNode.h:219` | `obj:yaw(angle, relativeTo)` |
 | setDirection [1] | `vec: Ogre.Vector3, relativeTo?: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3` | `void` | `OgreSceneNode.h:244` | `obj:setDirection(vec, relativeTo, localDirectionVector)` |
 | setDirection [2] | `x: number, y: number, z: number, relativeTo?: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3` | `void` | `OgreSceneNode.h:230` | `obj:setDirection(x, y, z, relativeTo, localDirectionVector)` |
 | lookAt | `targetPoint: Ogre.Vector3, relativeTo: Ogre.Node.TransformSpace, localDirectionVector?: Ogre.Vector3` | `void` | `OgreSceneNode.h:252` | `obj:lookAt(targetPoint, relativeTo, localDirectionVector)` |
@@ -4100,7 +4100,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | makeCeil | `cmp: Ogre.Vector2` | `void` | `OgreVector2.h:474` | `obj:makeCeil(cmp)` |
 | perpendicular | `` | `Ogre.Vector2` | `OgreVector2.h:487` | `obj:perpendicular()` |
 | crossProduct | `rkVector: Ogre.Vector2` | `number` | `OgreVector2.h:495` | `obj:crossProduct(rkVector)` |
-| randomDeviant | `angle: Ogre.Radian` | `Ogre.Vector2` | `OgreVector2.h:512` | `obj:randomDeviant(angle)` |
+| randomDeviant | `angle: Ogre.Radian\|Ogre.Degree` | `Ogre.Vector2` | `OgreVector2.h:512` | `obj:randomDeviant(angle)` |
 | isZeroLength | `` | `boolean` | `OgreVector2.h:522` | `obj:isZeroLength()` |
 | normalisedCopy | `` | `Ogre.Vector2` | `OgreVector2.h:531` | `obj:normalisedCopy()` |
 | reflect | `normal: Ogre.Vector2` | `Ogre.Vector2` | `OgreVector2.h:541` | `obj:reflect(normal)` |
@@ -4190,7 +4190,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | makeCeil | `cmp: Ogre.Vector3` | `void` | `OgreVector3.h:551` | `obj:makeCeil(cmp)` |
 | makeAbs | `` | `void` | `OgreVector3.h:559` | `obj:makeAbs()` |
 | perpendicular | `` | `Ogre.Vector3` | `OgreVector3.h:573` | `obj:perpendicular()` |
-| randomDeviant | `angle: Ogre.Radian, up?: Ogre.Vector3` | `Ogre.Vector3` | `OgreVector3.h:610` | `obj:randomDeviant(angle, up)` |
+| randomDeviant | `angle: Ogre.Radian\|Ogre.Degree, up?: Ogre.Vector3` | `Ogre.Vector3` | `OgreVector3.h:610` | `obj:randomDeviant(angle, up)` |
 | angleBetween | `dest: Ogre.Vector3` | `Ogre.Radian` | `OgreVector3.h:640` | `obj:angleBetween(dest)` |
 | getRotationTo | `dest: Ogre.Vector3, fallbackAxis?: Ogre.Vector3` | `Ogre.Quaternion` | `OgreVector3.h:662` | `obj:getRotationTo(dest, fallbackAxis)` |
 | isZeroLength | `` | `boolean` | `OgreVector3.h:713` | `obj:isZeroLength()` |
@@ -4198,7 +4198,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | reflect | `normal: Ogre.Vector3` | `Ogre.Vector3` | `OgreVector3.h:732` | `obj:reflect(normal)` |
 | positionEquals | `rhs: Ogre.Vector3, tolerance?: number` | `boolean` | `OgreVector3.h:743` | `obj:positionEquals(rhs, tolerance)` |
 | positionCloses | `rhs: Ogre.Vector3, tolerance?: number` | `boolean` | `OgreVector3.h:757` | `obj:positionCloses(rhs, tolerance)` |
-| directionEquals | `rhs: Ogre.Vector3, tolerance: Ogre.Radian` | `boolean` | `OgreVector3.h:770` | `obj:directionEquals(rhs, tolerance)` |
+| directionEquals | `rhs: Ogre.Vector3, tolerance: Ogre.Radian\|Ogre.Degree` | `boolean` | `OgreVector3.h:770` | `obj:directionEquals(rhs, tolerance)` |
 | isNaN | `` | `boolean` | `OgreVector3.h:781` | `obj:isNaN()` |
 | primaryAxis | `` | `Ogre.Vector3` | `OgreVector3.h:787` | `obj:primaryAxis()` |
 
