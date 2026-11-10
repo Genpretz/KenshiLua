@@ -5,6 +5,7 @@
 dofile("kltest/suites/bindings/MyGUI/Button.baseline.lua")
 dofile("kltest/suites/bindings/MyGUI/Canvas.baseline.lua")
 dofile("kltest/suites/bindings/MyGUI/ClipboardManager.baseline.lua")
+require("kltest.suites.bindings.MyGUI.ClipboardManager")
 dofile("kltest/suites/bindings/MyGUI/Colour.baseline.lua")
 dofile("kltest/suites/bindings/MyGUI/ComboBox.baseline.lua")
 dofile("kltest/suites/bindings/MyGUI/DDContainer.baseline.lua")

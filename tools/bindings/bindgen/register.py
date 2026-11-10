@@ -136,7 +136,8 @@ def render_register(env, plans, models_dir=MODELS_DIR):
     lines.extend(banner_lines(config, None, models_dir, all_classes=True))
     lines.append('#include "pch.h"')
     lines.append('#include "%s"' % library_header(config))
-    lines.append('#include "%s/%s.h"' % (config.source_dir_relative[len("src/"):], stem))
+    if config.generate_enums:
+        lines.append('#include "%s/%s.h"' % (config.source_dir_relative[len("src/"):], stem))
     for plan in ordered:
         lines.append('#include "%s/%s.h"' % (config.source_dir_relative[len("src/"):], plan.binding))
     lines.append('#include "Lua/BindingHelpers.h"')
@@ -167,7 +168,8 @@ def render_register(env, plans, models_dir=MODELS_DIR):
         lines.append("    %s::registerBinding(L);" % plan.binding)
         if plan.manual:
             lines.append("    registerManual_%s(L);" % plan.lua_name)
-    lines.append("    register%sEnumBindings(L);" % config.name)
+    if config.generate_enums:
+        lines.append("    register%sEnumBindings(L);" % config.name)
     lines.append("    registerInheritance(L);")
     lines.append("    registerManual_%s(L);" % config.name)
     lines.append("}")

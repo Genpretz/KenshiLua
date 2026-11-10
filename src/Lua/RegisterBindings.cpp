@@ -316,6 +316,7 @@
 #include "Bindings/Kenshi/MotionFilterBinding.h"
 #include "Bindings/Kenshi/MustEndWithSemiColonBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/MyGUIBindings.h"
 #include "Bindings/Kenshi/NavInstanceBinding.h"
 #include "Bindings/Kenshi/NavMeshBinding.h"
 #include "Bindings/Kenshi/NavMeshGeneratorBinding.h"
@@ -917,6 +918,7 @@ void LuaBindings::registerClasses(lua_State* L)
     MultiSliderBinding::registerBinding(L);
     MustEndWithSemiColonBinding::registerBinding(L);
     MyGUIBinding::registerBinding(L);
+    MyGUIBindings::registerAll(L);
     NavInstanceBinding::registerBinding(L);
     NavMeshBinding::registerBinding(L);
     NavMeshGeneratorBinding::registerBinding(L);

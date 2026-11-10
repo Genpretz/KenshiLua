@@ -42,7 +42,7 @@ def command_parse(args, registry):
              len(model["typedefs"]), len(model["free_functions"])))
     print("diagnostics: %d error(s), %d fatal(s), %d warning(s)"
           % (diagnostics["errors"], diagnostics["fatals"], diagnostics["warnings"]))
-    for key, count in sorted(diagnostics["by_category"].items()):
+    for key, count in sorted(diagnostics.get("by_category", {}).items()):
         print("  %-24s %d" % (key, count))
     shown = 0
     for entry in parser.diagnostics:

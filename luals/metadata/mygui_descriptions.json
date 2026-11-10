@@ -66,7 +66,6 @@
                 "destroyWidgets": "Destroys a list of widgets, removing each from its parent and layer and freeing resources.",
                 "findWidget": "Finds an existing widget by its unique string name across all layers.",
                 "findWidgetT": "Finds an existing widget by its unique string name and wraps it in its specific widget class.",
-                "getClipboardText": "Retrieves the current text content from the system clipboard.",
                 "getDefaultSkin": "Returns the default skin name configured for the given widget type.",
                 "getMousePosition": "Returns the current screen mouse cursor coordinates as two integers: x, y.",
                 "getViewHeight": "Returns the current GUI viewport height in pixels.",
@@ -76,7 +75,6 @@
                 "isPointerVisible": "Returns true if the graphical mouse cursor pointer is currently visible.",
                 "isSkinExist": "Returns true if a skin with the specified name is registered in the skin manager.",
                 "loadLayout": "Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.",
-                "setClipboardText": "Copies a text string to the system clipboard.",
                 "setDefaultSkin": "Sets the default skin name to use when creating widgets of the given widget type.",
                 "setPointer": "Sets the current mouse cursor pointer shape by name (such as 'arrow' or 'hand').",
                 "showPointer": "Shows the graphical mouse cursor pointer.",
@@ -145,17 +143,16 @@
             "methods": {
                 "clearClipboardData": "Clears clipboard data for the specified data type identifier.",
                 "getClipboardData": "Retrieves clipboard data string for the specified data type identifier.",
-                "getInstance": "Returns the singleton instance of ClipboardManager.",
-                "getText": "Retrieves text content from the system clipboard.",
-                "setClipboardData": "Sets clipboard data for the specified data type identifier (such as 'Text').",
-                "setText": "Sets text content in the system clipboard."
+                "setClipboardData": "Sets clipboard data for the specified data type identifier (such as 'Text')."
             },
             "properties": {}
         },
         "MyGUI.ClipboardManagerStatic": {
             "description": "Static interface table for accessing the singleton MyGUI.ClipboardManager instance.",
             "methods": {
-                "getInstance": "Returns the singleton MyGUI.ClipboardManager instance, or nil if uninitialized."
+                "getClassTypeName": "Returns the singleton's class name, `ClipboardManager`.",
+                "getInstance": "Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created."
             },
             "properties": {}
         },

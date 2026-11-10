@@ -794,7 +794,15 @@
       "fields": [
         {
           "name": "getInstance",
+          "type": "fun(): MyGUI.ClipboardManager"
+        },
+        {
+          "name": "getInstancePtr",
           "type": "fun(): MyGUI.ClipboardManager|nil"
+        },
+        {
+          "name": "getClassTypeName",
+          "type": "fun(): string"
         }
       ],
       "name": "MyGUI.ClipboardManagerStatic"
@@ -2873,14 +2881,6 @@
         {
           "name": "getViewHeight",
           "type": "fun(): integer"
-        },
-        {
-          "name": "setClipboardText",
-          "type": "fun(text: string)"
-        },
-        {
-          "name": "getClipboardText",
-          "type": "fun(): string"
         },
         {
           "name": "isSkinExist",

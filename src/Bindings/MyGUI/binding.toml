@@ -1,13 +1,14 @@
-# MyGUI binding library configuration. The MyGUI bindings are hand-written and stay
-# as they are (OgreBindingsPlan.md section 5): this file provides registry metadata so
-# the docs, LuaLS and testing tools know the library, and the structure check reports
-# their shape without enforcing it.
+# MyGUI binding library configuration (docs/in_progress/OgreBindingsPlan.md section 5).
+# The library is migrating class by class from hand-written to generated bindings that follow
+# MyGUI's C++ API. A [[classes]] entry with legacy = true keeps its hand-written binding until
+# it is migrated; the generator parses it for types but never emits or registers it.
+#   python tools/bindings/generate.py parse --library MyGUI
 
 [library]
 name = "MyGUI"
 lua_table = "MyGUI"
 metatable_prefix = "KenshiLua.MyGUI."
-registration_root = "MyGUIBinding::registerBinding"
+registration_root = "MyGUIBindings::registerAll"
 namespace = "MyGUI"
 description = "MyGUI 3.2.3 widgets and GUI managers"
 
@@ -29,17 +30,25 @@ lib = "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib"
 library_name = "MyGUIEngine_x64"
 
 [output]
-mode = "legacy"
+mode = "managed"
+register_file = "MyGUIRegister.cpp"
 enum_file = "MyGUIEnumBinding.cpp"
 luals_descriptions = "luals/metadata/mygui_descriptions.json"
 docs_reference = "docs/MyGUIReference.md"
 
 [rules]
 unknown_pointer = "skip"
-out_params = "skip"
+# An argument a call fills is passed and filled as in C++. Returning number slots after the
+# result (out_scalars = "return") is approved for Ogre only so far.
+out_params = "fill"
+out_scalars = "skip"
+static_methods = "class_table"
+constructors = "value_types_only"
 deny_patterns = ["_*"]
+exceptions = "MyGUI::Exception"
 
 [types]
+singletons = ["MyGUI::ClipboardManager"]
 scalar_aliases = ["MyGUI::uint8", "MyGUI::uint16", "MyGUI::uint32", "MyGUI::uint", "MyGUI::Char"]
 
 [types.strings."std::string"]
@@ -69,3 +78,131 @@ required_globals = ["MyGUI"]
 [luals]
 descriptions = "luals/metadata/mygui_descriptions.json"
 coverage_require_complete = true
+
+# Classes bound today; the allowlist the regeneration (OgreBindingsPlan.md step 5) works through.
+
+[[classes]]
+name = "MyGUI::Widget"
+legacy = true
+
+[[classes]]
+name = "MyGUI::Button"
+legacy = true
+
+[[classes]]
+name = "MyGUI::Canvas"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ComboBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::DDContainer"
+legacy = true
+
+[[classes]]
+name = "MyGUI::EditBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ImageBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ItemBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ListBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::MenuBar"
+legacy = true
+
+[[classes]]
+name = "MyGUI::MenuControl"
+legacy = true
+
+[[classes]]
+name = "MyGUI::MenuItem"
+legacy = true
+
+[[classes]]
+name = "MyGUI::MultiListBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::PopupMenu"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ProgressBar"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ScrollBar"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ScrollView"
+legacy = true
+
+[[classes]]
+name = "MyGUI::TabControl"
+legacy = true
+
+[[classes]]
+name = "MyGUI::TabItem"
+legacy = true
+
+[[classes]]
+name = "MyGUI::TextBox"
+legacy = true
+
+[[classes]]
+name = "MyGUI::Window"
+legacy = true
+
+[[classes]]
+name = "MyGUI::Gui"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ClipboardManager"
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
+
+[[classes]]
+name = "MyGUI::InputManager"
+legacy = true
+
+[[classes]]
+name = "MyGUI::LayerManager"
+legacy = true
+
+[[classes]]
+name = "MyGUI::LayoutManager"
+legacy = true
+
+[[classes]]
+name = "MyGUI::PointerManager"
+legacy = true
+
+[[classes]]
+name = "MyGUI::RenderManager"
+legacy = true
+
+[[classes]]
+name = "MyGUI::SkinManager"
+legacy = true
+
+[[classes]]
+name = "MyGUI::ILayer"
+legacy = true
+
+[[classes]]
+name = "MyGUI::Colour"
+legacy = true

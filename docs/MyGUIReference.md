@@ -188,8 +188,6 @@ These helper functions are available directly on the global `MyGUI` table.
 | `getViewSize` | `` | `integer, integer` | `MyGUI.getViewSize()` |
 | `getViewWidth` | `` | `integer` | `MyGUI.getViewWidth()` |
 | `getViewHeight` | `` | `integer` | `MyGUI.getViewHeight()` |
-| `setClipboardText` | `text: string, type: string` | `void` | `MyGUI.setClipboardText(text, type)` |
-| `getClipboardText` | `type: string` | `string` | `MyGUI.getClipboardText(type)` |
 | `isSkinExist` | `skinName: string` | `boolean` | `MyGUI.isSkinExist(skinName)` |
 | `getDefaultSkin` | `widgetType: string` | `string` | `MyGUI.getDefaultSkin(widgetType)` |
 | `setDefaultSkin` | `widgetType: string, skinName: string` | `void` | `MyGUI.setDefaultSkin(widgetType, skinName)` |
@@ -1035,16 +1033,16 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `ClipboardManager` | `MyGUI.ClipboardManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.ClipboardManager` | `MyGUI.ClipboardManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.ClipboardManager\|nil` | `MyGUI.ClipboardManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.ClipboardManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setClipboardData` | `` | `void` | `mgr:setClipboardData()` |
-| `clearClipboardData` | `` | `void` | `mgr:clearClipboardData()` |
-| `getClipboardData` | `` | `string` | `mgr:getClipboardData()` |
-| `setText` | `` | `void` | `mgr:setText()` |
-| `getText` | `` | `string` | `mgr:getText()` |
+| `setClipboardData` | `_type: string, _data: string` | `void` | `mgr:setClipboardData(_type, _data)` |
+| `clearClipboardData` | `_type: string` | `void` | `mgr:clearClipboardData(_type)` |
+| `getClipboardData` | `_type: string` | `string` | `mgr:getClipboardData(_type)` |
 
 ### Gui
 **Metatable:** `KenshiLua.MyGUI.Gui`  

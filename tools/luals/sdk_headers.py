@@ -844,6 +844,12 @@ def lua_name_of_function(binding, function, class_prefix):
     if binding:
         if function == "construct":
             return "constructor", class_prefix
+        # The emitter prefixes a dispatcher whose Lua name clashes with another C++ member of the
+        # binding class (a static beside an instance method, or getInstance beside the receiver
+        # accessor); the Lua name is the unprefixed one.
+        for prefix in ("static_", "method_"):
+            if function.startswith(prefix):
+                return "method", function[len(prefix):]
         return "method", function
     if class_prefix and function.startswith(class_prefix + "_"):
         rest = function[len(class_prefix) + 1:]

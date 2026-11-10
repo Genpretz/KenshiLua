@@ -3188,17 +3188,20 @@ taskPriority = {
 ---@field clearClipboardData fun(self: MyGUI.ClipboardManager, dataType: string)
 --- Retrieves clipboard data string for the specified data type identifier.
 ---@field getClipboardData fun(self: MyGUI.ClipboardManager, dataType: string): string
---- Sets text content in the system clipboard.
 ---@field setText fun(self: MyGUI.ClipboardManager, text: string)
---- Retrieves text content from the system clipboard.
 ---@field getText fun(self: MyGUI.ClipboardManager): string
---- Returns the singleton instance of ClipboardManager.
----@field getInstance fun(): MyGUI.ClipboardManager|nil
+---@field getInstance fun(): MyGUI.ClipboardManager
+---@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
+---@field getClassTypeName fun(): string
 
 --- Static interface table for accessing the singleton MyGUI.ClipboardManager instance.
 ---@class MyGUI.ClipboardManagerStatic
---- Returns the singleton MyGUI.ClipboardManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.ClipboardManager|nil
+--- Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.ClipboardManager
+--- Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
+--- Returns the singleton's class name, `ClipboardManager`.
+---@field getClassTypeName fun(): string
 
 --- Singleton manager that parses and instantiates XML layout files into widget hierarchies.
 ---@class MyGUI.LayoutManager
@@ -4255,10 +4258,6 @@ taskPriority = {
 ---@field getViewWidth fun(): integer
 --- Returns the current GUI viewport height in pixels.
 ---@field getViewHeight fun(): integer
---- Copies a text string to the system clipboard.
----@field setClipboardText fun(text: string)
---- Retrieves the current text content from the system clipboard.
----@field getClipboardText fun(): string
 --- Returns true if a skin with the specified name is registered in the skin manager.
 ---@field isSkinExist fun(name: string): boolean
 --- Returns the default skin name configured for the given widget type.
@@ -26517,8 +26516,9 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.ClipboardManager` global table.
 ---@class MyGUI.ClipboardManagerStatics
---- Returns the singleton instance of ClipboardManager.
----@field getInstance fun(): MyGUI.ClipboardManager|nil
+---@field getInstance fun(): MyGUI.ClipboardManager
+---@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `MyGUI.Colour` global table.
 ---@class MyGUI.ColourStatics

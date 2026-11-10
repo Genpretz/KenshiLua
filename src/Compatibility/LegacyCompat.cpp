@@ -779,6 +779,59 @@ namespace KenshiLua
             // Global MyGUI Polyfills
             // ========================================================================
 
+            // One-release aliases left by the MyGUI regeneration (OgreBindingsPlan.md section 5): the
+            // generated bindings follow MyGUI's C++ API, so each invented name logs one warning per
+            // script naming the C++ form, then keeps its old behaviour. Remove after the warning release.
+            static int clipboardSetText(lua_State* L, int idx)
+            {
+                const char* text = luaL_checkstring(L, idx);
+                if (MyGUI::ClipboardManager::getInstancePtr())
+                {
+                    MyGUI::ClipboardManager::getInstance().setClipboardData("Text", text);
+                }
+                return 0;
+            }
+
+            static int clipboardGetText(lua_State* L)
+            {
+                if (MyGUI::ClipboardManager::getInstancePtr())
+                {
+                    const std::string data = MyGUI::ClipboardManager::getInstance().getClipboardData("Text");
+                    lua_pushlstring(L, data.c_str(), data.size());
+                    return 1;
+                }
+                lua_pushstring(L, "");
+                return 1;
+            }
+
+            static int lua_compat_clipboardManagerSetText(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    "ClipboardManager:setText(text)", "ClipboardManager:setClipboardData(\"Text\", text)");
+                return clipboardSetText(L, 2);
+            }
+
+            static int lua_compat_clipboardManagerGetText(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    "ClipboardManager:getText()", "ClipboardManager:getClipboardData(\"Text\")");
+                return clipboardGetText(L);
+            }
+
+            static int lua_compat_setClipboardText(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    "MyGUI.setClipboardText(text)", "MyGUI.ClipboardManager.getInstance():setClipboardData(\"Text\", text)");
+                return clipboardSetText(L, 1);
+            }
+
+            static int lua_compat_getClipboardText(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    "MyGUI.getClipboardText()", "MyGUI.ClipboardManager.getInstance():getClipboardData(\"Text\")");
+                return clipboardGetText(L);
+            }
+
             static int lua_compat_resetKeyFocus(lua_State* L)
             {
                 if (MyGUI::InputManager::getInstancePtr())
@@ -1549,6 +1602,8 @@ namespace KenshiLua
                 installGlobalIfMissing("setPointerVisible", lua_compat_setPointerVisible);
                 installGlobalIfMissing("isResourceExist", lua_compat_isResourceExist);
                 installGlobalIfMissing("loadResource", lua_compat_loadResource);
+                installGlobalIfMissing("setClipboardText", lua_compat_setClipboardText);
+                installGlobalIfMissing("getClipboardText", lua_compat_getClipboardText);
 
                 // createWidget adapter
                 lua_getfield(L, -1, "createWidget");
@@ -1568,6 +1623,17 @@ namespace KenshiLua
                 {
                     lua_pop(L, 1);
                 }
+            }
+            lua_pop(L, 1);
+
+            // Deprecated names on classes the regeneration has replaced.
+            luaL_getmetatable(L, "KenshiLua.MyGUI.ClipboardManager");
+            if (lua_istable(L, -1))
+            {
+                lua_pushcfunction(L, lua_compat_clipboardManagerSetText);
+                lua_setfield(L, -2, "setText");
+                lua_pushcfunction(L, lua_compat_clipboardManagerGetText);
+                lua_setfield(L, -2, "getText");
             }
             lua_pop(L, 1);
 

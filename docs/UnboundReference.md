@@ -399,6 +399,15 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/ZoneMapBinding.cpp | getTerrainMaterial_DX11 | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
 | Kenshi/ZoneMapBinding.cpp | materialCallback | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
 
+### MyGUI
+
+2 skipped method(s): excluded by design 2.
+
+| File | Method Name | Type / Return Type | Bucket | Reason / Issue |
+| :--- | :--- | :--- | :--- | :--- |
+| MyGUI/ClipboardManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/ClipboardManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+
 ### Ogre
 
 1172 skipped method(s): cannot bind 57, deferred type 465, excluded by design 528, unsupported type 122.

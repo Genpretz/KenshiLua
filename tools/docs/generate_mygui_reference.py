@@ -15,6 +15,7 @@ Output: `docs/MyGUIReference.md`
 """
 
 import os
+import json
 import re
 import pathlib
 
@@ -455,8 +456,51 @@ def parse_global_enums(enum_cpp_path: pathlib.Path):
 
     return enums
 
+def generated_class_entry(metatable: str):
+    """Inventory entry of a generated MyGUI class; its signatures come from provenance lines."""
+    inventory_path = PROJECT_ROOT / "luals" / "generated" / "binding_inventory.json"
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    return next((c for c in inventory["classes"] if c.get("metatable") == metatable), None)
+
+
+def generated_member(method):
+    signature = method.get("signature") or {}
+    args = [
+        {"name": param["name"] + ("?" if param.get("optional") else ""), "type": escape_table_cell(param["type"])}
+        for param in signature.get("params", [])
+    ]
+    returns = signature.get("return_values") or signature.get("returns") or []
+    return {"lua_name": method["name"], "args": args, "ret_type": escape_table_cell(", ".join(returns)) or "void"}
+
+
+def parse_generated_class_file(cpp_path: pathlib.Path, content: str):
+    """A class the generator emits (OgreBindingsPlan.md step 5): document it from the inventory."""
+    stem = cpp_path.stem
+    class_name = stem.replace("Binding", "")
+    h_file = cpp_path.with_suffix('.h')
+    h_content = h_file.read_text(encoding='utf-8', errors='ignore') if h_file.is_file() else ""
+    meta_m = re.search(r'getMetatableName\(\)\s*\{?\s*return\s*\"([^\"]+)\"', h_content + '\n' + content)
+    metatable = meta_m.group(1) if meta_m else f"KenshiLua.MyGUI.{class_name}"
+    entry = generated_class_entry(metatable) or {}
+    parent = entry.get("parent_metatable") or ""
+    methods, static_methods = [], []
+    for method in entry.get("methods", []):
+        (static_methods if method.get("static") else methods).append(generated_member(method))
+    return {
+        "class_name": class_name,
+        "metatable": metatable,
+        "header": f"src/Bindings/MyGUI/{stem}.h",
+        "parent_class": parent.rsplit(".", 1)[-1] if parent else None,
+        "fields": [],
+        "methods": methods,
+        "static_methods": static_methods,
+    }
+
+
 def parse_mygui_class_file(cpp_path: pathlib.Path):
     content = cpp_path.read_text(encoding='utf-8', errors='ignore')
+    if "GENERATED FILE - do not edit" in content[:400]:
+        return parse_generated_class_file(cpp_path, content)
     stem = cpp_path.stem
     class_name = stem.replace("Binding", "")
     
@@ -704,7 +748,7 @@ def append_plain_class(lines, c, var):
         lines.append("|---|---|---|---|")
         for meth in c['methods']:
             args_str = ", ".join([f"{a['name']}: {a['type']}" for a in meth['args']])
-            call_args = ", ".join([a['name'] for a in meth['args']])
+            call_args = ", ".join([a['name'].rstrip('?') for a in meth['args']])
             example = f"`{var}:{meth['lua_name']}({call_args})`"
             lines.append(f"| `{meth['lua_name']}` | `{args_str}` | `{meth['ret_type']}` | {example} |")
         lines.append("")
@@ -1058,7 +1102,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
             lines.append("|---|---|---|---|")
             for meth in m['methods']:
                 args_str = ", ".join([f"{a['name']}: {a['type']}" for a in meth['args']])
-                call_args = ", ".join([a['name'] for a in meth['args']])
+                call_args = ", ".join([a['name'].rstrip('?') for a in meth['args']])
                 example = f"`mgr:{meth['lua_name']}({call_args})`"
                 lines.append(f"| `{meth['lua_name']}` | `{args_str}` | `{meth['ret_type']}` | {example} |")
             lines.append("")

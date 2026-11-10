@@ -83,8 +83,11 @@ class ClassRule:
     """One [[classes]] entry."""
 
     def __init__(self, entry, where):
-        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind"), where)
+        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy"), where)
         self.name = _expect(entry, "name", str, where, required=True)
+        # A class still bound by hand while its library migrates to generated bindings: parsed so
+        # its type is known, never emitted, registered or checked by the generator.
+        self.legacy = _expect(entry, "legacy", bool, where, default=False)
         self.allow = _string_list(entry, "allow", where, default=None) if "allow" in entry else None
         deny = _expect(entry, "deny", dict, where, default={})
         for key, reason in deny.items():
@@ -312,6 +315,9 @@ class LibraryConfig:
             self.classes.append(rule)
         self.class_rules = {rule.name: rule for rule in self.classes}
 
+        # The enum file is generated only when the library has an [enums] section; a library that
+        # keeps a hand-written enum file omits it.
+        self.generate_enums = "enums" in data
         enums = _expect(data, "enums", dict, where, default={})
         _unknown_keys(enums, ("include",), where + " [enums]")
         self.enum_include = _string_list(enums, "include", where + " [enums]")

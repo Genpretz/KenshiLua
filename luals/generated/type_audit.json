@@ -18008,30 +18008,6 @@
     },
     {
       "category": "no_header_declaration",
-      "class": "MyGUI.ClipboardManager",
-      "cpp": "MyGUI::ClipboardManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.ClipboardManager|nil",
-      "member": "getInstance"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.ClipboardManager",
-      "cpp": "MyGUI::ClipboardManager::setText",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.ClipboardManager, text: string)",
-      "member": "setText"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.ClipboardManager",
-      "cpp": "MyGUI::ClipboardManager::getText",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.ClipboardManager): string",
-      "member": "getText"
-    },
-    {
-      "category": "no_header_declaration",
       "class": "MyGUI.Colour",
       "cpp": "char::new",
       "kind": "method",
@@ -29518,7 +29494,7 @@
     "MyGUI": {
       "header_root": "extern/KenshiLib/Include/mygui",
       "known_bugs": "luals/metadata/known_binding_bugs.json",
-      "mode": "legacy"
+      "mode": "managed"
     },
     "Ogre": {
       "header_root": "extern/KenshiLib/Include/ogre",
@@ -29537,9 +29513,9 @@
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 480,
     "methods": 8993,
-    "methods_matching_header": 5031,
-    "methods_matching_provenance": 1406,
-    "no_header_declaration": 223,
+    "methods_matching_header": 5028,
+    "methods_matching_provenance": 1412,
+    "no_header_declaration": 220,
     "properties": 3770,
     "properties_matching_header": 3116,
     "properties_matching_provenance": 35,

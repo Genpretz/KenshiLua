@@ -1,108 +1,186 @@
+// GENERATED FILE - do not edit. Regenerate with: python tools/bindings/generate.py emit --library MyGUI --class ClipboardManager
+// Source: MyGUI_ClipboardManager.h class MyGUI::ClipboardManager
+// Model: tools/bindings/models/MyGUI.json
 #include "pch.h"
+#include <MyGUI_ClipboardManager.h>
 #include "Bindings/MyGUI/ClipboardManagerBinding.h"
+#include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
 {
 
-int ClipboardManagerBinding::getInstance(lua_State* L)
+MyGUI::ClipboardManager* ClipboardManagerBinding::getInstance(lua_State* L, int idx)
 {
-    if (MyGUI::ClipboardManager::getInstancePtr())
-    {
-        return pushObject<MyGUI::ClipboardManager>(L, MyGUI::ClipboardManager::getInstancePtr(), getMetatableName());
-    }
-    lua_pushnil(L);
-    return 1;
+    return checkObject<MyGUI::ClipboardManager>(L, idx, ClipboardManagerBinding::getMetatableName());
 }
 
+// Methods
+
+// MyGUI::ClipboardManager::setClipboardData(const std::string & _type, const std::string & _data) -> void  [MyGUI_ClipboardManager.h:33, exported]
 int ClipboardManagerBinding::setClipboardData(lua_State* L)
 {
-    int idx = lua_isuserdata(L, 1) ? 2 : 1;
-    const char* type = luaL_checkstring(L, idx);
-    const char* data = luaL_checkstring(L, idx + 1);
-    if (MyGUI::ClipboardManager::getInstancePtr())
+    MyGUI::ClipboardManager* self = ClipboardManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        MyGUI::ClipboardManager::getInstance().setClipboardData(type, data);
+        const char* _type = luaL_checkstring(L, 2);
+        const char* _data = luaL_checkstring(L, 3);
+        self->setClipboardData(_type, _data);
+        return 0;
     }
-    return 0;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ClipboardManager::setClipboardData: %s", error.c_str());
 }
 
+// MyGUI::ClipboardManager::clearClipboardData(const std::string & _type) -> void  [MyGUI_ClipboardManager.h:38, exported]
 int ClipboardManagerBinding::clearClipboardData(lua_State* L)
 {
-    int idx = lua_isuserdata(L, 1) ? 2 : 1;
-    const char* type = luaL_checkstring(L, idx);
-    if (MyGUI::ClipboardManager::getInstancePtr())
+    MyGUI::ClipboardManager* self = ClipboardManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        MyGUI::ClipboardManager::getInstance().clearClipboardData(type);
+        const char* _type = luaL_checkstring(L, 2);
+        self->clearClipboardData(_type);
+        return 0;
     }
-    return 0;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ClipboardManager::clearClipboardData: %s", error.c_str());
 }
 
+// MyGUI::ClipboardManager::getClipboardData(const std::string & _type) -> std::string  [MyGUI_ClipboardManager.h:43, exported]
 int ClipboardManagerBinding::getClipboardData(lua_State* L)
 {
-    int idx = lua_isuserdata(L, 1) ? 2 : 1;
-    const char* type = luaL_checkstring(L, idx);
-    if (MyGUI::ClipboardManager::getInstancePtr())
+    MyGUI::ClipboardManager* self = ClipboardManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        std::string d = MyGUI::ClipboardManager::getInstance().getClipboardData(type);
-        lua_pushstring(L, d.c_str());
+        const char* _type = luaL_checkstring(L, 2);
+        std::string result = self->getClipboardData(_type);
+        lua_pushlstring(L, result.c_str(), result.size());
         return 1;
     }
-    lua_pushstring(L, "");
-    return 1;
-}
-
-int ClipboardManagerBinding::setText(lua_State* L)
-{
-    int idx = lua_isuserdata(L, 1) ? 2 : 1;
-    const char* text = luaL_checkstring(L, idx);
-    if (MyGUI::ClipboardManager::getInstancePtr())
+    catch (const MyGUI::Exception& e)
     {
-        MyGUI::ClipboardManager::getInstance().setClipboardData("Text", text);
+        error = e.what();
     }
-    return 0;
+    return luaL_error(L, "MyGUI::ClipboardManager::getClipboardData: %s", error.c_str());
 }
 
-int ClipboardManagerBinding::getText(lua_State* L)
+// Statics and constructors
+
+// MyGUI::Singleton::getInstance() -> MyGUI::ClipboardManager &  [MyGUI_Singleton.h:39, inline]
+int ClipboardManagerBinding::static_getInstance(lua_State* L)
 {
-    if (MyGUI::ClipboardManager::getInstancePtr())
+    std::string error;
+    try
     {
-        std::string d = MyGUI::ClipboardManager::getInstance().getClipboardData("Text");
-        lua_pushstring(L, d.c_str());
+        MyGUI::ClipboardManager& result = MyGUI::ClipboardManager::getInstance();
+        pushObject<MyGUI::ClipboardManager>(L, &result, ClipboardManagerBinding::getMetatableName());
         return 1;
     }
-    lua_pushstring(L, "");
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstance: %s", error.c_str());
 }
 
-static int ClipboardManager_tostring(lua_State* L)
+// MyGUI::Singleton::getInstancePtr() -> MyGUI::ClipboardManager *  [MyGUI_Singleton.h:45, inline]
+int ClipboardManagerBinding::getInstancePtr(lua_State* L)
 {
-    void** ud = (void**)lua_touserdata(L, 1);
-    return genericTostringPtr(L, "MyGUI.ClipboardManager", ud ? *ud : nullptr);
+    std::string error;
+    try
+    {
+        MyGUI::ClipboardManager* result = MyGUI::ClipboardManager::getInstancePtr();
+        pushObject<MyGUI::ClipboardManager>(L, result, ClipboardManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstancePtr: %s", error.c_str());
+}
+
+// MyGUI::Singleton::getClassTypeName() -> const char *  [MyGUI_Singleton.h:50, inline]
+int ClipboardManagerBinding::getClassTypeName(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        const char* result = MyGUI::ClipboardManager::getClassTypeName();
+        lua_pushstring(L, result ? result : "");
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getClassTypeName: %s", error.c_str());
+}
+
+/*
+Skipped methods needing manual binding:
+  line 26: void initialise(...) - owned by the game's startup and shutdown
+  line 27: void shutdown(...) - owned by the game's startup and shutdown
+*/
+
+/*
+Skipped properties needing manual binding:
+  line 51: eventClipboardChanged (delegates::CMultiDelegate2<const std::string &, const std::string &>) - event (manual on/off)
+  line 59: eventClipboardRequested (delegates::CMultiDelegate2<const std::string &, std::string &>) - event (manual on/off)
+*/
+
+// Registration
+
+int ClipboardManagerBinding::tostring(lua_State* L)
+{
+    return genericTostringPtr(L, "MyGUI.ClipboardManager", (void*)getInstance(L, 1));
 }
 
 void ClipboardManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
-        { "__tostring", ClipboardManager_tostring },
-        { "__gc", noopGc },
+        { "__gc",       noopGc },
+        { "__tostring", ClipboardManagerBinding::tostring },
         { 0, 0 }
     };
-    static const luaL_Reg methods[] = {
-        { "getInstance",        getInstance },
-        { "setClipboardData",   setClipboardData },
-        { "clearClipboardData", clearClipboardData },
-        { "getClipboardData",   getClipboardData },
-        { "setText",            setText },
-        { "getText",            getText },
-        { 0, 0 }
-    };
-    registerClass(L, getMetatableName(), meta, methods, genericPropertyIndex, genericPropertyNewIndex);
 
-    // Register global class table for static methods
+    static const luaL_Reg methods[] = {
+        { "setClipboardData", ClipboardManagerBinding::setClipboardData },
+        { "clearClipboardData", ClipboardManagerBinding::clearClipboardData },
+        { "getClipboardData", ClipboardManagerBinding::getClipboardData },
+        { 0, 0 }
+    };
+
+    registerClass(
+        L,
+        ClipboardManagerBinding::getMetatableName(),
+        meta,
+        methods,
+        genericPropertyIndex,
+        genericPropertyNewIndex
+    );
+
+    luaL_getmetatable(L, ClipboardManagerBinding::getMetatableName());
     lua_newtable(L);
-    registerStaticMethod(L, "getInstance", getInstance);
-    setNestedClassTable(L, "MyGUI", "ClipboardManager");
+    lua_setfield(L, -2, "__getters");
+
+    lua_newtable(L);
+    lua_setfield(L, -2, "__setters");
+    lua_pop(L, 1);
+
+    pushGlobalTablePath(L, "MyGUI.ClipboardManager");
+    registerStaticMethod(L, "getInstance", ClipboardManagerBinding::static_getInstance);
+    registerStaticMethod(L, "getInstancePtr", ClipboardManagerBinding::getInstancePtr);
+    registerStaticMethod(L, "getClassTypeName", ClipboardManagerBinding::getClassTypeName);
     lua_pop(L, 1);
 }
 

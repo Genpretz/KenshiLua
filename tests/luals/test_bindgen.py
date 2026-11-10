@@ -125,10 +125,32 @@ def compare_golden(test, directory_name, files):
 
 
 class RegistryAndConfigTests(unittest.TestCase):
+    def test_mygui_migrates_class_by_class(self):
+        # OgreBindingsPlan.md step 5: unmigrated classes keep their hand-written bindings, and the
+        # hand-written enum file stays because MyGUI has no [enums] section.
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        legacy = {rule.name for rule in config.classes if rule.legacy}
+        self.assertIn("MyGUI::Widget", legacy)
+        self.assertNotIn("MyGUI::ClipboardManager", legacy)
+        self.assertFalse(config.generate_enums)
+        self.assertTrue(registry_module.discover(PROJECT_ROOT).get("Ogre").generate_enums)
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        planned = {plan.qualified for plan in emitter.plan_library(env)}
+        self.assertIn("MyGUI::ClipboardManager", planned)
+        self.assertFalse(planned & legacy)
+        with self.assertRaisesRegex(BindgenError, "still hand-written"):
+            emitter.plan_library(env, ["Widget"])
+
+    def test_template_arguments_split_at_the_top_level(self):
+        self.assertEqual(["ClipboardManager"], emitter.template_arguments("Singleton<ClipboardManager>"))
+        self.assertEqual(["std::pair<int, int>", "bool"], emitter.template_arguments("X<std::pair<int, int>, bool>"))
+        self.assertEqual([], emitter.template_arguments("Plain"))
+
     def test_real_registry_lists_the_three_libraries_with_their_modes(self):
         registry = registry_module.discover(PROJECT_ROOT)
         modes = {library.name: library.mode for library in registry}
-        self.assertEqual({"Kenshi": "scaffold", "MyGUI": "legacy", "Ogre": "managed"}, modes)
+        self.assertEqual({"Kenshi": "scaffold", "MyGUI": "managed", "Ogre": "managed"}, modes)
         ogre = registry.get("Ogre")
         self.assertEqual("KenshiLua.Ogre.SceneNode", ogre.metatable("SceneNode"))
         self.assertEqual("Ogre.SceneNode", ogre.lua_type("SceneNode"))

@@ -375,7 +375,25 @@ class Planner:
             if self.env.is_bound(name) and not is_first:
                 # A bound non-first base cannot be the metatable parent; flatten its public members.
                 pass
-            self.collect_members(plan, base_record, owner, name, members, fields, substitutions, first=False, seen=seen)
+            # A templated base (MyGUI::Singleton<ClipboardManager>) contributes its members with its
+            # template parameters replaced by the arguments this class gives it.
+            base_substitutions = substitutions
+            params = base_record.get("template_params") or []
+            args = template_arguments(base.get("type", ""))
+            if params and len(args) == len(params):
+                base_substitutions = dict(substitutions or {})
+                for param, arg in zip(params, args):
+                    base_substitutions[param] = self.qualify_template_argument(arg, owner)
+            self.collect_members(plan, base_record, owner, name, members, fields, base_substitutions, first=False, seen=seen)
+
+    def qualify_template_argument(self, argument, owner):
+        argument = argument.strip()
+        if owner == argument or owner.endswith("::" + argument):
+            return owner
+        namespace = self.config.namespace
+        if namespace and (namespace + "::" + argument) in self.model["classes"]:
+            return namespace + "::" + argument
+        return argument
 
     def add_implicit_copy_constructor(self, plan, record, qualified, members):
         """Value and table types construct from their own Lua form through the implicit copy constructor."""
@@ -775,8 +793,12 @@ class Planner:
         # class table, instance methods on the metatable); only the C++ dispatcher needs a distinct
         # identifier inside the binding class.
         for lua_name, group in plan.static_groups.items():
-            if lua_name in plan.groups:
+            # getInstance is also the managed binding's receiver accessor (getInstance(L, idx)).
+            if lua_name in plan.groups or lua_name == "getInstance":
                 group.cpp_name = "static_" + lua_name
+        for lua_name, group in plan.groups.items():
+            if lua_name == "getInstance":
+                group.cpp_name = "method_" + lua_name
         for group in list(plan.all_groups()):
             self.check_group(plan, group)
         plan.groups = collections.OrderedDict((k, g) for k, g in plan.groups.items() if g.members)
@@ -964,6 +986,28 @@ def first_real_base_index(record, config):
         if not config.is_ignored_base(base.get("name", "")):
             return index
     return -1
+
+
+def template_arguments(spelling):
+    """``Singleton<ClipboardManager>`` -> ["ClipboardManager"]; [] when the spelling has none."""
+    start = spelling.find("<")
+    if start < 0 or not spelling.rstrip().endswith(">"):
+        return []
+    inner = spelling[start + 1:spelling.rstrip().rfind(">")]
+    args, depth, current = [], 0, ""
+    for char in inner:
+        if char == "<":
+            depth += 1
+        elif char == ">":
+            depth -= 1
+        if char == "," and depth == 0:
+            args.append(current.strip())
+            current = ""
+            continue
+        current += char
+    if current.strip():
+        args.append(current.strip())
+    return args
 
 
 def substitute(record, substitutions, template_name=""):
@@ -1269,7 +1313,13 @@ class Renderer:
         if member.kind == "ctor":
             return "%s(%s)" % (self.receiver_type(), args)
         if member.kind == "static":
-            return "%s::%s(%s)" % (cpp03(member.declared_in if not plan.kind == "shared_ptr" else plan.wrapped), member.name, args)
+            owner = member.declared_in if not plan.kind == "shared_ptr" else plan.wrapped
+            declaring = self.env.model["classes"].get(member.declared_in, {})
+            if declaring.get("template_params") and plan.kind != "shared_ptr":
+                # A static of a templated base (MyGUI::Singleton<T>::getInstance) is called
+                # through the class that instantiates it.
+                owner = plan.qualified
+            return "%s::%s(%s)" % (cpp03(owner), member.name, args)
         if record.get("operator") and not record.get("conversion"):
             symbol = record["name"][len("operator"):].strip()
             operands = len(member.params)
@@ -2200,7 +2250,7 @@ def plan_library(env, classes=None):
     plans = []
     if classes is None:
         for rule in config.classes:
-            if rule.name == env.shared_ptr_template:
+            if rule.name == env.shared_ptr_template or rule.legacy:
                 continue
             plans.append(planner.plan_class(rule.name))
         for typedef in config.shared_ptr:
@@ -2218,6 +2268,9 @@ def plan_library(env, classes=None):
         qualified = find_class(env.model, name, config.namespace)
         if config.mode == "managed" and qualified not in env.library_classes:
             raise EmitError("class %s is not in the %s allowlist (binding.toml [[classes]])" % (qualified, config.name))
+        rule = config.class_rules.get(qualified)
+        if rule is not None and rule.legacy:
+            raise EmitError("class %s is still hand-written (legacy = true in binding.toml)" % qualified)
         plans.append(planner.plan_class(qualified))
     return plans
 
@@ -2246,7 +2299,8 @@ def emit_library(config, model, project_root=PROJECT_ROOT, classes=None, all_cla
     files = render_files(env, plans, models_dir, None if out_dir == config.source_dir else out_dir)
     if all_classes and config.mode == "managed":
         files.update(register_module.render_register(env, plans, models_dir))
-        files.update(register_module.render_enum_files(env, models_dir))
+        if config.generate_enums:
+            files.update(register_module.render_enum_files(env, models_dir))
     for name, text in sorted(files.items()):
         path = out_dir / name
         if config.mode == "scaffold" and path.exists() and out_dir == config.source_dir:
@@ -2293,7 +2347,8 @@ def check_library(config, model, project_root=PROJECT_ROOT, models_dir=MODELS_DI
     plans = plan_library(env, None)
     files = render_files(env, plans, models_dir, None)
     files.update(register_module.render_register(env, plans, models_dir))
-    files.update(register_module.render_enum_files(env, models_dir))
+    if config.generate_enums:
+        files.update(register_module.render_enum_files(env, models_dir))
     problems = []
     for name, text in sorted(files.items()):
         path = config.source_dir / name

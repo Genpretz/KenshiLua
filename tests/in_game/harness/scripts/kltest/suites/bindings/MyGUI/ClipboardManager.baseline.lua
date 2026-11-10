@@ -12,11 +12,11 @@ local class = {
     custom_indexer = false,
     methods = {
         { name = "clearClipboardData", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getClipboardData", static = false },
         { name = "getInstance", static = true },
-        { name = "getText", static = false },
+        { name = "getInstancePtr", static = true },
         { name = "setClipboardData", static = false },
-        { name = "setText", static = false },
     },
     properties = {},
     chain = {},

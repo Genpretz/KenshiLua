@@ -1136,8 +1136,13 @@ def library_configs():
     return {config.name: config for config in sdk_headers.library_registry(PROJECT_ROOT)}
 
 def managed_configs():
-    """Libraries whose sources the generator emits, in registry order."""
-    return [config for config in sdk_headers.library_registry(PROJECT_ROOT) if config.mode == "managed"]
+    """Libraries whose sources the generator emits, in registry order.
+
+    A library still migrating from hand-written bindings (any [[classes]] entry with legacy = true,
+    MyGUI during OgreBindingsPlan.md step 5) keeps its own reference generator until it is done.
+    """
+    return [config for config in sdk_headers.library_registry(PROJECT_ROOT)
+            if config.mode == "managed" and not any(rule.legacy for rule in config.classes)]
 
 def library_of(path: pathlib.Path) -> str:
     return sdk_headers.library_name_for_path(path, PROJECT_ROOT)

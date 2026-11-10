@@ -53125,32 +53125,42 @@
     },
     {
       "binding": "ClipboardManagerBinding",
-      "generated": false,
+      "cpp_type": "MyGUI::ClipboardManager",
+      "generated": true,
       "global_names": [
         "MyGUI.ClipboardManager"
       ],
       "has_constructor": false,
+      "header": "MyGUI_ClipboardManager.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.ClipboardManager",
       "metatable": "KenshiLua.MyGUI.ClipboardManager",
       "methods": [
         {
-          "callback": "getInstance",
-          "name": "getInstance",
-          "signature": {
-            "params": [],
-            "returns": [
-              "MyGUI.ClipboardManager",
-              "nil"
-            ]
-          },
-          "static": true
-        },
-        {
-          "callback": "setClipboardData",
+          "callback": "ClipboardManagerBinding::setClipboardData",
+          "cpp": [
+            "MyGUI::ClipboardManager::setClipboardData(const std::string&, const std::string&)"
+          ],
           "name": "setClipboardData",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_data",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_type",
@@ -53164,14 +53174,29 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "clearClipboardData",
+          "callback": "ClipboardManagerBinding::clearClipboardData",
+          "cpp": [
+            "MyGUI::ClipboardManager::clearClipboardData(const std::string&)"
+          ],
           "name": "clearClipboardData",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_type",
@@ -53180,14 +53205,31 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getClipboardData",
+          "callback": "ClipboardManagerBinding::getClipboardData",
+          "cpp": [
+            "MyGUI::ClipboardManager::getClipboardData(const std::string&)"
+          ],
           "name": "getClipboardData",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_type",
@@ -53198,42 +53240,85 @@
             "returns": [
               "string"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setText",
-          "name": "setText",
+          "callback": "ClipboardManagerBinding::static_getInstance",
+          "cpp": [
+            "MyGUI::Singleton::getInstance()"
+          ],
+          "name": "getInstance",
           "signature": {
-            "params": [
+            "overloads": [
               {
-                "name": "arg1",
-                "optional": false,
-                "type": "string"
+                "params": [],
+                "returns": [
+                  "MyGUI.ClipboardManager"
+                ]
               }
             ],
-            "returns": []
+            "params": [],
+            "returns": [
+              "MyGUI.ClipboardManager"
+            ],
+            "type_source": "provenance"
           },
-          "static": false
+          "static": true
         },
         {
-          "callback": "getText",
-          "name": "getText",
+          "callback": "ClipboardManagerBinding::getInstancePtr",
+          "cpp": [
+            "MyGUI::Singleton::getInstancePtr()"
+          ],
+          "name": "getInstancePtr",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.ClipboardManager|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.ClipboardManager|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "ClipboardManagerBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Singleton::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "string"
-            ]
+            ],
+            "type_source": "provenance"
           },
-          "static": false
+          "static": true
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
       "source": "src/Bindings/MyGUI/ClipboardManagerBinding.cpp"
     },
@@ -228892,6 +228977,11 @@
         "library": "Kenshi",
         "root": "LuaBindings::registerClasses",
         "source": "src/Lua/RegisterBindings.cpp"
+      },
+      {
+        "library": "MyGUI",
+        "root": "MyGUIBindings::registerAll",
+        "source": "src/Bindings/MyGUI/MyGUIRegister.cpp"
       },
       {
         "library": "Ogre",

@@ -105,6 +105,7 @@
     <ClCompile Include="src\Bindings\MyGUI\MenuItemBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MultiListBoxBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MyGuiCallbacks.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\MyGUIRegister.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MyGuiTypes.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\PointerManagerBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\ProgressBarBinding.cpp" />
@@ -1115,6 +1116,7 @@
     <ClInclude Include="src\Bindings\MyGUI\MyGUIEnumBinding.h" />
     <ClInclude Include="src\Bindings\MyGUI\MyGuiCallbacks.h" />
     <ClInclude Include="src\Bindings\MyGUI\MyGuiTypes.h" />
+    <ClInclude Include="src\Bindings\MyGUI\MyGUIBindings.h" />
     <ClInclude Include="src\Bindings\MyGUI\PointerManagerBinding.h" />
     <ClInclude Include="src\Bindings\MyGUI\ProgressBarBinding.h" />
     <ClInclude Include="src\Bindings\MyGUI\PopupMenuBinding.h" />

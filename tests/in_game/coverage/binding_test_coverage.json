@@ -85,9 +85,13 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "getClipboardData",
+          "getInstance",
+          "setClipboardData"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ClipboardManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ClipboardManager",
@@ -100,11 +104,8 @@
       "suite_file": "MyGUI/ClipboardManager",
       "uncovered_members": [
         "clearClipboardData",
-        "getClipboardData",
-        "getInstance",
-        "getText",
-        "setClipboardData",
-        "setText"
+        "getClassTypeName",
+        "getInstancePtr"
       ],
       "untyped_properties": []
     },
@@ -5001,8 +5002,8 @@
     "MyGUI": {
       "baseline_cases": 244,
       "classes": 41,
-      "covered_members": 25,
-      "handwritten_cases": 0,
+      "covered_members": 28,
+      "handwritten_cases": 3,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.FlowDirection",
@@ -5014,7 +5015,7 @@
       ],
       "members": 538,
       "no_provider": 15,
-      "uncovered_members": 513,
+      "uncovered_members": 510,
       "unreachable": 0,
       "with_provider": 26
     },

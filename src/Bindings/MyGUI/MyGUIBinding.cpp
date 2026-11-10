@@ -29,7 +29,6 @@
 #include "Bindings/MyGUI/GuiBinding.h"
 #include "Bindings/MyGUI/InputManagerBinding.h"
 #include "Bindings/MyGUI/PointerManagerBinding.h"
-#include "Bindings/MyGUI/ClipboardManagerBinding.h"
 #include "Bindings/MyGUI/LayoutManagerBinding.h"
 #include "Bindings/MyGUI/RenderManagerBinding.h"
 #include "Bindings/MyGUI/SkinManagerBinding.h"
@@ -1010,16 +1009,6 @@ static int global_getViewHeight(lua_State* L)
     return RenderManagerBinding::getViewHeight(L);
 }
 
-static int global_setClipboardText(lua_State* L)
-{
-    return ClipboardManagerBinding::setText(L);
-}
-
-static int global_getClipboardText(lua_State* L)
-{
-    return ClipboardManagerBinding::getText(L);
-}
-
 static int global_isSkinExist(lua_State* L)
 {
     return SkinManagerBinding::isExist(L);
@@ -1038,6 +1027,13 @@ static int global_setDefaultSkin(lua_State* L)
 static int global_upLayerItem(lua_State* L)
 {
     return WidgetBinding::upLayerItem(L);
+}
+
+// Called last by the generated MyGUIRegister.cpp. Library-wide hand-written registration for the
+// generated MyGUI classes goes here; their deprecated aliases live in Compatibility/LegacyCompat.cpp.
+void registerManual_MyGUI(lua_State* L)
+{
+    (void)L;
 }
 
 // ============================================================================
@@ -1098,7 +1094,6 @@ void MyGUIBinding::registerBinding(lua_State* L)
     GuiBinding::registerBinding(L);            CHECK_BINDING_STACK(L, "GuiBinding");
     InputManagerBinding::registerBinding(L);   CHECK_BINDING_STACK(L, "InputManagerBinding");
     PointerManagerBinding::registerBinding(L); CHECK_BINDING_STACK(L, "PointerManagerBinding");
-    ClipboardManagerBinding::registerBinding(L); CHECK_BINDING_STACK(L, "ClipboardManagerBinding");
     LayoutManagerBinding::registerBinding(L);  CHECK_BINDING_STACK(L, "LayoutManagerBinding");
     RenderManagerBinding::registerBinding(L);  CHECK_BINDING_STACK(L, "RenderManagerBinding");
     SkinManagerBinding::registerBinding(L);    CHECK_BINDING_STACK(L, "SkinManagerBinding");
@@ -1165,8 +1160,6 @@ void MyGUIBinding::registerBinding(lua_State* L)
         { "getViewSize",            global_getViewSize },
         { "getViewWidth",           global_getViewWidth },
         { "getViewHeight",          global_getViewHeight },
-        { "setClipboardText",       global_setClipboardText },
-        { "getClipboardText",       global_getClipboardText },
         { "isSkinExist",            global_isSkinExist },
         { "getDefaultSkin",         global_getDefaultSkin },
         { "setDefaultSkin",         global_setDefaultSkin },
