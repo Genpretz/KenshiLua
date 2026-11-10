@@ -10,7 +10,7 @@
 #include "Bindings/Kenshi/InventorySectionBinding.h"
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntSizeBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"

@@ -4,7 +4,7 @@
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/InventorySectionBinding.h"
 #include "Bindings/Kenshi/ItemBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntPointBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 

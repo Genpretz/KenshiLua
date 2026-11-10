@@ -4,7 +4,7 @@
 #include "Bindings/MyGUI/MyGUIBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/TextBoxBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntCoordBinding.h"
 
 #include <kenshi/gui/ContextMenu.h>
 #include "ContextMenuGUIBinding.h"

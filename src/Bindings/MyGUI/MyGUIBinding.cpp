@@ -2,7 +2,6 @@
 #include "Bindings/MyGUI/MyGUIBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/MyGuiCallbacks.h"
-#include "Bindings/MyGUI/TypesBinding.h"
 #include "Bindings/MyGUI/EnumeratorWidgetPtrSnapshotBinding.h"
 #include "Bindings/MyGUI/EnumeratorLayerSnapshotBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
@@ -1054,16 +1053,7 @@ void MyGUIBinding::registerBinding(lua_State* L)
         } \
     } while (false)
 
-    // 1. Register value types
-    IntPointBinding::registerBinding(L);       CHECK_BINDING_STACK(L, "IntPointBinding");
-    IntSizeBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "IntSizeBinding");
-    IntCoordBinding::registerBinding(L);       CHECK_BINDING_STACK(L, "IntCoordBinding");
-    IntRectBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "IntRectBinding");
-    FloatPointBinding::registerBinding(L);     CHECK_BINDING_STACK(L, "FloatPointBinding");
-    FloatSizeBinding::registerBinding(L);      CHECK_BINDING_STACK(L, "FloatSizeBinding");
-    FloatCoordBinding::registerBinding(L);     CHECK_BINDING_STACK(L, "FloatCoordBinding");
-    FloatRectBinding::registerBinding(L);      CHECK_BINDING_STACK(L, "FloatRectBinding");
-    ColourBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "ColourBinding");
+    // 1. Register enumerator snapshots (the value types are generated; see MyGUIRegister.cpp)
     EnumeratorWidgetPtrSnapshotBinding::registerBinding(L); CHECK_BINDING_STACK(L, "EnumeratorWidgetPtrSnapshotBinding");
     EnumeratorLayerSnapshotBinding::registerBinding(L); CHECK_BINDING_STACK(L, "EnumeratorLayerSnapshotBinding");
 

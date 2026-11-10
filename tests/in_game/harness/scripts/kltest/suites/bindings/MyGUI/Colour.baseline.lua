@@ -9,19 +9,18 @@ local class = {
     short_name = "Colour",
     metatable = "KenshiLua.MyGUI.Colour",
     class_table = "MyGUI.Colour",
-    custom_indexer = true,
+    custom_indexer = false,
     methods = {
-        { name = "new", static = true },
+        { name = "clear", static = false },
+        { name = "operator_eq", static = false },
         { name = "parse", static = true },
+        { name = "print", static = false },
+        { name = "set", static = false },
     },
     properties = {
-        { name = "a", readable = true, writable = true },
         { name = "alpha", readable = true, writable = true },
-        { name = "b", readable = true, writable = true },
         { name = "blue", readable = true, writable = true },
-        { name = "g", readable = true, writable = true },
         { name = "green", readable = true, writable = true },
-        { name = "r", readable = true, writable = true },
         { name = "red", readable = true, writable = true },
     },
     chain = {},
@@ -43,21 +42,9 @@ runner.register_menu_suite("bindings/MyGUI/Colour/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.Colour.a: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["a"], { kind = "any" }, "MyGUI.Colour.a")
-        end)
-    end)
-
     ctx.test("MyGUI.Colour.alpha: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
             baseline.expect_lua_type(t, inst["alpha"], { kind = "primitive", name = "number" }, "MyGUI.Colour.alpha")
-        end)
-    end)
-
-    ctx.test("MyGUI.Colour.b: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["b"], { kind = "any" }, "MyGUI.Colour.b")
         end)
     end)
 
@@ -67,21 +54,9 @@ runner.register_menu_suite("bindings/MyGUI/Colour/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.Colour.g: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["g"], { kind = "any" }, "MyGUI.Colour.g")
-        end)
-    end)
-
     ctx.test("MyGUI.Colour.green: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
             baseline.expect_lua_type(t, inst["green"], { kind = "primitive", name = "number" }, "MyGUI.Colour.green")
-        end)
-    end)
-
-    ctx.test("MyGUI.Colour.r: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["r"], { kind = "any" }, "MyGUI.Colour.r")
         end)
     end)
 

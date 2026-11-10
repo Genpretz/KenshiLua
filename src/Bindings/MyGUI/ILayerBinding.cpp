@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Bindings/MyGUI/ILayerBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntPointBinding.h"
+#include "Bindings/MyGUI/IntSizeBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua

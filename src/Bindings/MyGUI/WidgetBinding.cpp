@@ -2,7 +2,6 @@
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/MyGuiCallbacks.h"
-#include "Bindings/MyGUI/TypesBinding.h"
 #include "Bindings/MyGUI/EnumeratorWidgetPtrSnapshotBinding.h"
 #include "Lua/BindingHelpers.h"
 

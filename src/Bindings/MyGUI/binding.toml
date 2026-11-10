@@ -60,15 +60,17 @@ read = "luaL_checkstring(L, {idx})"
 push = "lua_pushstring(L, {expr}.asUTF8_c_str());"
 read = "luaL_checkstring(L, {idx})"
 
-[types.value_names]
-"MyGUI::types::TPoint<int>" = "IntPoint"
-"MyGUI::types::TSize<int>" = "IntSize"
-"MyGUI::types::TCoord<int>" = "IntCoord"
-"MyGUI::types::TRect<int>" = "IntRect"
-"MyGUI::types::TPoint<float>" = "FloatPoint"
-"MyGUI::types::TSize<float>" = "FloatSize"
-"MyGUI::types::TCoord<float>" = "FloatCoord"
-"MyGUI::types::TRect<float>" = "FloatRect"
+# Copied values. A template instance is named after its MyGUI typedef (MyGUI_Types.h).
+[types.values]
+"MyGUI::types::TPoint<int>" = { lua = "IntPoint" }
+"MyGUI::types::TSize<int>" = { lua = "IntSize" }
+"MyGUI::types::TCoord<int>" = { lua = "IntCoord" }
+"MyGUI::types::TRect<int>" = { lua = "IntRect" }
+"MyGUI::types::TPoint<float>" = { lua = "FloatPoint" }
+"MyGUI::types::TSize<float>" = { lua = "FloatSize" }
+"MyGUI::types::TCoord<float>" = { lua = "FloatCoord" }
+"MyGUI::types::TRect<float>" = { lua = "FloatRect" }
+"MyGUI::Colour" = { lua = "Colour" }
 
 [types.polymorphic_push]
 "MyGUI::Widget" = { push = "MyGUIBindings::pushWidget", check = "MyGUIBindings::checkWidget<{type}>", header = "Bindings/MyGUI/MyGuiTypes.h" }
@@ -206,4 +208,27 @@ legacy = true
 
 [[classes]]
 name = "MyGUI::Colour"
-legacy = true
+
+[[classes]]
+name = "MyGUI::types::TPoint<int>"
+
+[[classes]]
+name = "MyGUI::types::TSize<int>"
+
+[[classes]]
+name = "MyGUI::types::TCoord<int>"
+
+[[classes]]
+name = "MyGUI::types::TRect<int>"
+
+[[classes]]
+name = "MyGUI::types::TPoint<float>"
+
+[[classes]]
+name = "MyGUI::types::TSize<float>"
+
+[[classes]]
+name = "MyGUI::types::TCoord<float>"
+
+[[classes]]
+name = "MyGUI::types::TRect<float>"

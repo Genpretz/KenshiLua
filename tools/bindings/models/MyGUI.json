@@ -58768,6 +58768,3323 @@
       "namespace": "MyGUI::delegates",
       "qualified": "MyGUI::delegates::IDelegateUnlink",
       "typedefs": {}
+    },
+    "MyGUI::types::TCoord": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 22,
+          "name": "left",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 23,
+          "name": "top",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 24,
+          "name": "width",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 25,
+          "name": "height",
+          "pointer": 0,
+          "type": "T"
+        }
+      ],
+      "header": "MyGUI_TCoord.h",
+      "is_template": true,
+      "kind": "class",
+      "line": 20,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 27,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TCoord<T>",
+          "overload_count": 4,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 35,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TCoord<T>",
+          "overload_count": 4,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_left",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_top",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_width",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_height",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 43,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TCoord<T>",
+          "overload_count": 4,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 51,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TCoord<T>",
+          "overload_count": 4,
+          "overload_index": 3,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "template",
+              "canonical": "const TPoint<type-parameter-0-0> &",
+              "const": true,
+              "name": "_point",
+              "pointee_canonical": "const TPoint<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TPoint<T> &"
+            },
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "template",
+              "canonical": "const TSize<type-parameter-0-0> &",
+              "const": true,
+              "name": "_size",
+              "pointee_canonical": "const TSize<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 59,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T> &",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TCoord<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 68,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T> &",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TCoord<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 77,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 3,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 82,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 3,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "template",
+              "canonical": "const TPoint<type-parameter-0-0> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 87,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 3,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "template",
+              "canonical": "const TSize<type-parameter-0-0> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 92,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 3,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 97,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 3,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "template",
+              "canonical": "const TPoint<type-parameter-0-0> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 102,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 3,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "template",
+              "canonical": "const TSize<type-parameter-0-0> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 107,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 4,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T> &",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TCoord<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 117,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 4,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T> &",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TCoord<T> &"
+          },
+          "template": true
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 126,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 4,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "template",
+              "canonical": "const TPoint<type-parameter-0-0> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T> &",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TCoord<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 133,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 4,
+          "overload_index": 3,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "template",
+              "canonical": "const TSize<type-parameter-0-0> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T> &",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TCoord<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 140,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator==",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 145,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator!=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "const TCoord<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 150,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "right",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "canonical": "type-parameter-0-0",
+            "pointee_canonical": "type-parameter-0-0",
+            "pointer": 0,
+            "type": "T"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 155,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "bottom",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "canonical": "type-parameter-0-0",
+            "pointee_canonical": "type-parameter-0-0",
+            "pointer": 0,
+            "type": "T"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 160,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "clear",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 165,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "set",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_left",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_top",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_width",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_height",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 173,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "swap",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TCoord",
+              "base_kind": "struct",
+              "canonical": "TCoord<T> &",
+              "name": "_value",
+              "pointee_canonical": "TCoord<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "MyGUI::types::TCoord<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 180,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "empty",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 185,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "point",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "template",
+            "canonical": "TPoint<type-parameter-0-0>",
+            "pointee_canonical": "TPoint<type-parameter-0-0>",
+            "pointer": 0,
+            "template_args": [
+              "type-parameter-0-0"
+            ],
+            "type": "MyGUI::types::TPoint<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 190,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "size",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "template",
+            "canonical": "TSize<type-parameter-0-0>",
+            "pointee_canonical": "TSize<type-parameter-0-0>",
+            "pointer": 0,
+            "template_args": [
+              "type-parameter-0-0"
+            ],
+            "type": "MyGUI::types::TSize<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 195,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "inside",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "template",
+              "canonical": "const TPoint<type-parameter-0-0> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const TPoint<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 200,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TCoord",
+          "header": "MyGUI_TCoord.h",
+          "inline": true,
+          "line": 207,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TCoord",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TCoord",
+            "base_kind": "struct",
+            "canonical": "TCoord<T>",
+            "pointee_canonical": "TCoord<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TCoord<T>"
+          },
+          "static": true
+        }
+      ],
+      "name": "TCoord",
+      "namespace": "MyGUI::types",
+      "qualified": "MyGUI::types::TCoord",
+      "template_params": [
+        "T"
+      ],
+      "typedefs": {}
+    },
+    "MyGUI::types::TPoint": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 20,
+          "name": "left",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 21,
+          "name": "top",
+          "pointer": 0,
+          "type": "T"
+        }
+      ],
+      "header": "MyGUI_TPoint.h",
+      "is_template": true,
+      "kind": "class",
+      "line": 18,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 23,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TPoint<T>",
+          "overload_count": 3,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 29,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TPoint<T>",
+          "overload_count": 3,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_left",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_top",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 35,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TPoint<T>",
+          "overload_count": 3,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 41,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T> &",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TPoint<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 48,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T> &",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TPoint<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 55,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T>",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TPoint<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 60,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T>",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TPoint<T>"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 65,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T> &",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TPoint<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 73,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TPoint",
+          "params": [],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T> &",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TPoint<T> &"
+          },
+          "template": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 80,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator==",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 85,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator!=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "const TPoint<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 90,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "clear",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 95,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "set",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_left",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_top",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 101,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "swap",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "struct",
+              "canonical": "TPoint<T> &",
+              "name": "_value",
+              "pointee_canonical": "TPoint<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 108,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "empty",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 113,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TPoint",
+          "header": "MyGUI_TPoint.h",
+          "inline": true,
+          "line": 120,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TPoint",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TPoint",
+            "base_kind": "struct",
+            "canonical": "TPoint<T>",
+            "pointee_canonical": "TPoint<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TPoint<T>"
+          },
+          "static": true
+        }
+      ],
+      "name": "TPoint",
+      "namespace": "MyGUI::types",
+      "qualified": "MyGUI::types::TPoint",
+      "template_params": [
+        "T"
+      ],
+      "typedefs": {}
+    },
+    "MyGUI::types::TRect": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 20,
+          "name": "left",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 21,
+          "name": "top",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 22,
+          "name": "right",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 23,
+          "name": "bottom",
+          "pointer": 0,
+          "type": "T"
+        }
+      ],
+      "header": "MyGUI_TRect.h",
+      "is_template": true,
+      "kind": "class",
+      "line": 18,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 25,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TRect<T>",
+          "overload_count": 3,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 33,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TRect<T>",
+          "overload_count": 3,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_left",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_top",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_right",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_bottom",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 41,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TRect<T>",
+          "overload_count": 3,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 49,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T> &",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TRect<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 58,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T> &",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TRect<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 67,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T>",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TRect<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 72,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T>",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TRect<T>"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 77,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T> &",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TRect<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 87,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T> &",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TRect<T> &"
+          },
+          "template": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 96,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator==",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 101,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator!=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 106,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "width",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "canonical": "type-parameter-0-0",
+            "pointee_canonical": "type-parameter-0-0",
+            "pointer": 0,
+            "type": "T"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 111,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "height",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "canonical": "type-parameter-0-0",
+            "pointee_canonical": "type-parameter-0-0",
+            "pointer": 0,
+            "type": "T"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 116,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "clear",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 121,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "set",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_left",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_top",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_right",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_bottom",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 129,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "swap",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "TRect<T> &",
+              "name": "_value",
+              "pointee_canonical": "TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 136,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "empty",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 141,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "inside",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 146,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "intersect",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TRect",
+              "base_kind": "struct",
+              "canonical": "const TRect<T> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const TRect<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TRect<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 151,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "inside",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "MyGUI::types::TPoint",
+              "base_kind": "template",
+              "canonical": "const TPoint<type-parameter-0-0> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const TPoint<type-parameter-0-0>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "type-parameter-0-0"
+              ],
+              "type": "const MyGUI::types::TPoint<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 156,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TRect",
+          "header": "MyGUI_TRect.h",
+          "inline": true,
+          "line": 163,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TRect",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TRect",
+            "base_kind": "struct",
+            "canonical": "TRect<T>",
+            "pointee_canonical": "TRect<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TRect<T>"
+          },
+          "static": true
+        }
+      ],
+      "name": "TRect",
+      "namespace": "MyGUI::types",
+      "qualified": "MyGUI::types::TRect",
+      "template_params": [
+        "T"
+      ],
+      "typedefs": {}
+    },
+    "MyGUI::types::TSize": {
+      "bases": [],
+      "enums": [],
+      "fields": [
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 20,
+          "name": "width",
+          "pointer": 0,
+          "type": "T"
+        },
+        {
+          "access": "public",
+          "canonical": "type-parameter-0-0",
+          "line": 21,
+          "name": "height",
+          "pointer": 0,
+          "type": "T"
+        }
+      ],
+      "header": "MyGUI_TSize.h",
+      "is_template": true,
+      "kind": "class",
+      "line": 18,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 23,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TSize<T>",
+          "overload_count": 3,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 29,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TSize<T>",
+          "overload_count": 3,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_width",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_height",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 35,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "TSize<T>",
+          "overload_count": 3,
+          "overload_index": 2,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 41,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T> &",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TSize<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 48,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T> &",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TSize<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 55,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator-",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T>",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TSize<T>"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 60,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator+",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T>",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TSize<T>"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 65,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T> &",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TSize<T> &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 73,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator=",
+          "operator": true,
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "MyGUI::types::TSize",
+          "params": [],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T> &",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::types::TSize<T> &"
+          },
+          "template": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 80,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator==",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 85,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "operator!=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "const TSize<T> &",
+              "const": true,
+              "name": "_obj",
+              "pointee_canonical": "const TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 90,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "clear",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 95,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "set",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_width",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            },
+            {
+              "canonical": "const type-parameter-0-0 &",
+              "const": true,
+              "name": "_height",
+              "pointee_canonical": "const type-parameter-0-0",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const T &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 101,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "swap",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "MyGUI::types::TSize",
+              "base_kind": "struct",
+              "canonical": "TSize<T> &",
+              "name": "_value",
+              "pointee_canonical": "TSize<T>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "MyGUI::types::TSize<T> &"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointee_canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 108,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "empty",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 113,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::types::TSize",
+          "header": "MyGUI_TSize.h",
+          "inline": true,
+          "line": 120,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::types::TSize",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::types::TSize",
+            "base_kind": "struct",
+            "canonical": "TSize<T>",
+            "pointee_canonical": "TSize<T>",
+            "pointer": 0,
+            "type": "MyGUI::types::TSize<T>"
+          },
+          "static": true
+        }
+      ],
+      "name": "TSize",
+      "namespace": "MyGUI::types",
+      "qualified": "MyGUI::types::TSize",
+      "template_params": [
+        "T"
+      ],
+      "typedefs": {}
     }
   },
   "diagnostics": {
@@ -65689,7 +69006,7 @@
     "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib",
     "src/Bindings/MyGUI/binding.toml"
   ],
-  "inputs_sha256": "6016238a0c9369420645e4509d14d4f0141680a5e7d32ad2744cd4180a691715",
+  "inputs_sha256": "348a052fef91464d26bda37315b62d0fd27254161afaea2fa203f68f3ddfc78a",
   "library": "MyGUI",
   "parser": {
     "args": [

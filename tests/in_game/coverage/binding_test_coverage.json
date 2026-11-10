@@ -111,19 +111,22 @@
     },
     {
       "baseline": {
-        "cases": 11,
+        "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 2,
-        "properties": 8
+        "methods": 5,
+        "properties": 4
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 4,
+        "covered_members": [
+          "alpha",
+          "parse",
+          "print",
+          "red"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Colour.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.Colour",
@@ -135,19 +138,11 @@
       },
       "suite_file": "MyGUI/Colour",
       "uncovered_members": [
-        "a",
-        "b",
-        "g",
-        "new",
-        "parse",
-        "r"
+        "clear",
+        "operator_eq",
+        "set"
       ],
-      "untyped_properties": [
-        "a",
-        "b",
-        "g",
-        "r"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
@@ -354,19 +349,20 @@
     },
     {
       "baseline": {
-        "cases": 11,
+        "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 8
+        "methods": 16,
+        "properties": 4
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "point",
+          "width"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/FloatCoord.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatCoord",
@@ -378,42 +374,40 @@
       },
       "suite_file": "MyGUI/FloatCoord",
       "uncovered_members": [
-        "h",
-        "height",
-        "left",
-        "new",
-        "top",
-        "w",
-        "width",
-        "x",
-        "y"
+        "bottom",
+        "clear",
+        "empty",
+        "inside",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "right",
+        "set",
+        "size",
+        "swap"
       ],
-      "untyped_properties": [
-        "h",
-        "height",
-        "left",
-        "top",
-        "w",
-        "width",
-        "x",
-        "y"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 5,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 4
+        "methods": 11,
+        "properties": 2
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "left",
+          "top"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/FloatPoint.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatPoint",
@@ -425,34 +419,36 @@
       },
       "suite_file": "MyGUI/FloatPoint",
       "uncovered_members": [
-        "left",
-        "new",
-        "top",
-        "x",
-        "y"
+        "clear",
+        "empty",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "set",
+        "swap"
       ],
-      "untyped_properties": [
-        "left",
-        "top",
-        "x",
-        "y"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 9,
+        "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 6
+        "methods": 15,
+        "properties": 4
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "left",
+          "width"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/FloatRect.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatRect",
@@ -464,38 +460,39 @@
       },
       "suite_file": "MyGUI/FloatRect",
       "uncovered_members": [
-        "bottom",
+        "clear",
+        "empty",
         "height",
-        "left",
-        "new",
-        "right",
-        "top",
-        "width"
+        "inside",
+        "intersect",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "set",
+        "swap"
       ],
-      "untyped_properties": [
-        "bottom",
-        "height",
-        "left",
-        "right",
-        "top",
-        "width"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 5,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 4
+        "methods": 11,
+        "properties": 2
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "height",
+          "width"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/FloatSize.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatSize",
@@ -507,18 +504,19 @@
       },
       "suite_file": "MyGUI/FloatSize",
       "uncovered_members": [
-        "h",
-        "height",
-        "new",
-        "w",
-        "width"
+        "clear",
+        "empty",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "set",
+        "swap"
       ],
-      "untyped_properties": [
-        "h",
-        "height",
-        "w",
-        "width"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
@@ -675,19 +673,22 @@
     },
     {
       "baseline": {
-        "cases": 13,
+        "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 10
+        "methods": 16,
+        "properties": 4
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 4,
+        "covered_members": [
+          "left",
+          "operator_add",
+          "point",
+          "width"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/IntCoord.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.IntCoord",
@@ -699,46 +700,41 @@
       },
       "suite_file": "MyGUI/IntCoord",
       "uncovered_members": [
-        "h",
-        "height",
-        "left",
-        "new",
-        "point",
+        "bottom",
+        "clear",
+        "empty",
+        "inside",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "right",
+        "set",
         "size",
-        "top",
-        "w",
-        "width",
-        "x",
-        "y"
+        "swap"
       ],
-      "untyped_properties": [
-        "h",
-        "height",
-        "left",
-        "point",
-        "size",
-        "top",
-        "w",
-        "width",
-        "x",
-        "y"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 5,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 4
+        "methods": 11,
+        "properties": 2
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 4,
+        "covered_members": [
+          "left",
+          "operator_add",
+          "parse",
+          "top"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/IntPoint.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.IntPoint",
@@ -750,34 +746,35 @@
       },
       "suite_file": "MyGUI/IntPoint",
       "uncovered_members": [
-        "left",
-        "new",
-        "top",
-        "x",
-        "y"
+        "clear",
+        "empty",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "print",
+        "set",
+        "swap"
       ],
-      "untyped_properties": [
-        "left",
-        "top",
-        "x",
-        "y"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 9,
+        "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 6
+        "methods": 15,
+        "properties": 4
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "inside",
+          "left",
+          "width"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/IntRect.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.IntRect",
@@ -789,38 +786,38 @@
       },
       "suite_file": "MyGUI/IntRect",
       "uncovered_members": [
-        "bottom",
+        "clear",
+        "empty",
         "height",
-        "left",
-        "new",
-        "right",
-        "top",
-        "width"
+        "intersect",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "set",
+        "swap"
       ],
-      "untyped_properties": [
-        "bottom",
-        "height",
-        "left",
-        "right",
-        "top",
-        "width"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 5,
         "enums": 0,
         "inherited": 0,
-        "methods": 1,
-        "properties": 4
+        "methods": 11,
+        "properties": 2
       },
-      "blockers": [
-        "declared type any"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "height",
+          "width"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/IntSize.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.IntSize",
@@ -832,18 +829,19 @@
       },
       "suite_file": "MyGUI/IntSize",
       "uncovered_members": [
-        "h",
-        "height",
-        "new",
-        "w",
-        "width"
+        "clear",
+        "empty",
+        "operator_add",
+        "operator_add_assign",
+        "operator_eq",
+        "operator_sub",
+        "operator_sub_assign",
+        "parse",
+        "print",
+        "set",
+        "swap"
       ],
-      "untyped_properties": [
-        "h",
-        "height",
-        "w",
-        "width"
-      ]
+      "untyped_properties": []
     },
     {
       "baseline": {
@@ -5000,10 +4998,10 @@
   "inventory": "luals/generated/binding_inventory.json",
   "libraries": {
     "MyGUI": {
-      "baseline_cases": 244,
+      "baseline_cases": 218,
       "classes": 41,
-      "covered_members": 28,
-      "handwritten_cases": 3,
+      "covered_members": 62,
+      "handwritten_cases": 28,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.FlowDirection",
@@ -5013,9 +5011,9 @@
         "MyGUI.ResizingPolicy",
         "MyGUI.WidgetStyle"
       ],
-      "members": 538,
+      "members": 613,
       "no_provider": 15,
-      "uncovered_members": 510,
+      "uncovered_members": 551,
       "unreachable": 0,
       "with_provider": 26
     },

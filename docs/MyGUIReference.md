@@ -208,155 +208,364 @@ Value structs used throughout MyGUI for coordinates, dimensions, bounds, and col
 
 ### IntPoint
 **Metatable:** `KenshiLua.MyGUI.IntPoint`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/IntPointBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `left / x` | `integer` | RW | `pt.left = 10 or pt.x = 10` |
-| `top / y` | `integer` | RW | `pt.top = 20 or pt.y = 20` |
+| `left` | `integer` | RW | `value.left` |
+| `top` | `integer` | RW | `value.top` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.IntPoint()` |
+| `_obj: MyGUI.IntPoint` | `MyGUI.IntPoint(_obj)` |
+| `_left: integer, _top: integer` | `MyGUI.IntPoint(_left, _top)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.IntPoint` | `MyGUI.IntPoint` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.IntPoint` | `MyGUI.IntPoint` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntPoint` | `MyGUI.IntPoint` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntPoint` | `MyGUI.IntPoint` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.IntPoint` | `boolean` | `value:operator_eq(_obj)` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_left: integer, _top: integer` | `void` | `value:set(_left, _top)` |
+| `swap` | `_value: MyGUI.IntPoint` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `left: integer, top: integer` | `IntPoint` | `MyGUI.IntPoint.new(left, top)` |
+| `parse` | `_value: string` | `MyGUI.IntPoint` | `MyGUI.IntPoint.parse(_value)` |
 
 ### IntSize
 **Metatable:** `KenshiLua.MyGUI.IntSize`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/IntSizeBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `width / w` | `integer` | RW | `sz.width = 100 or sz.w = 100` |
-| `height / h` | `integer` | RW | `sz.height = 50 or sz.h = 50` |
+| `height` | `integer` | RW | `value.height` |
+| `width` | `integer` | RW | `value.width` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.IntSize()` |
+| `_obj: MyGUI.IntSize` | `MyGUI.IntSize(_obj)` |
+| `_width: integer, _height: integer` | `MyGUI.IntSize(_width, _height)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.IntSize` | `MyGUI.IntSize` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.IntSize` | `MyGUI.IntSize` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntSize` | `MyGUI.IntSize` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntSize` | `MyGUI.IntSize` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.IntSize` | `boolean` | `value:operator_eq(_obj)` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_width: integer, _height: integer` | `void` | `value:set(_width, _height)` |
+| `swap` | `_value: MyGUI.IntSize` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `w: integer, h: integer` | `IntSize` | `MyGUI.IntSize.new(w, h)` |
+| `parse` | `_value: string` | `MyGUI.IntSize` | `MyGUI.IntSize.parse(_value)` |
 
 ### IntCoord
 **Metatable:** `KenshiLua.MyGUI.IntCoord`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/IntCoordBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `left / x` | `integer` | RW | `coord.left = 10 or coord.x = 10` |
-| `top / y` | `integer` | RW | `coord.top = 20 or coord.y = 20` |
-| `width / w` | `integer` | RW | `coord.width = 100 or coord.w = 100` |
-| `height / h` | `integer` | RW | `coord.height = 50 or coord.h = 50` |
-| `point` | `IntPoint` | R | `local pt = coord.point` |
-| `size` | `IntSize` | R | `local sz = coord.size` |
+| `height` | `integer` | RW | `value.height` |
+| `left` | `integer` | RW | `value.left` |
+| `top` | `integer` | RW | `value.top` |
+| `width` | `integer` | RW | `value.width` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.IntCoord()` |
+| `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord(_obj)` |
+| `_point: MyGUI.IntPoint, _size: MyGUI.IntSize` | `MyGUI.IntCoord(_point, _size)` |
+| `_left: integer, _top: integer, _width: integer, _height: integer` | `MyGUI.IntCoord(_left, _top, _width, _height)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntCoord\|MyGUI.IntPoint\|MyGUI.IntSize` | `MyGUI.IntCoord` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntCoord\|MyGUI.IntPoint\|MyGUI.IntSize` | `MyGUI.IntCoord` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.IntCoord` | `boolean` | `value:operator_eq(_obj)` |
+| `right` | `` | `integer` | `value:right()` |
+| `bottom` | `` | `integer` | `value:bottom()` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `value:set(_left, _top, _width, _height)` |
+| `swap` | `_value: MyGUI.IntCoord` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `point` | `` | `MyGUI.IntPoint` | `value:point()` |
+| `size` | `` | `MyGUI.IntSize` | `value:size()` |
+| `inside` | `_value: MyGUI.IntPoint` | `boolean` | `value:inside(_value)` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `left: integer, top: integer, width: integer, height: integer` | `IntCoord` | `MyGUI.IntCoord.new(left, top, width, height)` |
+| `parse` | `_value: string` | `MyGUI.IntCoord` | `MyGUI.IntCoord.parse(_value)` |
 
 ### IntRect
 **Metatable:** `KenshiLua.MyGUI.IntRect`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/IntRectBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `left` | `integer` | RW | `rect.left = 0` |
-| `top` | `integer` | RW | `rect.top = 0` |
-| `right` | `integer` | RW | `rect.right = 100` |
-| `bottom` | `integer` | RW | `rect.bottom = 100` |
-| `width` | `integer` | R | `local w = rect.width` |
-| `height` | `integer` | R | `local h = rect.height` |
+| `bottom` | `integer` | RW | `value.bottom` |
+| `left` | `integer` | RW | `value.left` |
+| `right` | `integer` | RW | `value.right` |
+| `top` | `integer` | RW | `value.top` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.IntRect()` |
+| `_obj: MyGUI.IntRect` | `MyGUI.IntRect(_obj)` |
+| `_left: integer, _top: integer, _right: integer, _bottom: integer` | `MyGUI.IntRect(_left, _top, _right, _bottom)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.IntRect` | `MyGUI.IntRect` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.IntRect` | `MyGUI.IntRect` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntRect` | `MyGUI.IntRect` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntRect` | `MyGUI.IntRect` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.IntRect` | `boolean` | `value:operator_eq(_obj)` |
+| `width` | `` | `integer` | `value:width()` |
+| `height` | `` | `integer` | `value:height()` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_left: integer, _top: integer, _right: integer, _bottom: integer` | `void` | `value:set(_left, _top, _right, _bottom)` |
+| `swap` | `_value: MyGUI.IntRect` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `inside` | `_value: MyGUI.IntPoint\|MyGUI.IntRect` | `boolean` | `value:inside(_value)` |
+| `intersect` | `_value: MyGUI.IntRect` | `boolean` | `value:intersect(_value)` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `left: integer, top: integer, right: integer, bottom: integer` | `IntRect` | `MyGUI.IntRect.new(left, top, right, bottom)` |
+| `parse` | `_value: string` | `MyGUI.IntRect` | `MyGUI.IntRect.parse(_value)` |
 
 ### FloatPoint
 **Metatable:** `KenshiLua.MyGUI.FloatPoint`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/FloatPointBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `left / x` | `number` | RW | `pt.left = 0.1 or pt.x = 0.1` |
-| `top / y` | `number` | RW | `pt.top = 0.2 or pt.y = 0.2` |
+| `left` | `number` | RW | `value.left` |
+| `top` | `number` | RW | `value.top` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.FloatPoint()` |
+| `_obj: MyGUI.FloatPoint` | `MyGUI.FloatPoint(_obj)` |
+| `_left: number, _top: number` | `MyGUI.FloatPoint(_left, _top)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.FloatPoint` | `MyGUI.FloatPoint` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.FloatPoint` | `MyGUI.FloatPoint` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatPoint` | `MyGUI.FloatPoint` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatPoint` | `MyGUI.FloatPoint` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.FloatPoint` | `boolean` | `value:operator_eq(_obj)` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_left: number, _top: number` | `void` | `value:set(_left, _top)` |
+| `swap` | `_value: MyGUI.FloatPoint` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `left: number, top: number` | `FloatPoint` | `MyGUI.FloatPoint.new(left, top)` |
+| `parse` | `_value: string` | `MyGUI.FloatPoint` | `MyGUI.FloatPoint.parse(_value)` |
 
 ### FloatSize
 **Metatable:** `KenshiLua.MyGUI.FloatSize`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/FloatSizeBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `width / w` | `number` | RW | `sz.width = 0.5 or sz.w = 0.5` |
-| `height / h` | `number` | RW | `sz.height = 0.3 or sz.h = 0.3` |
+| `height` | `number` | RW | `value.height` |
+| `width` | `number` | RW | `value.width` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.FloatSize()` |
+| `_obj: MyGUI.FloatSize` | `MyGUI.FloatSize(_obj)` |
+| `_width: number, _height: number` | `MyGUI.FloatSize(_width, _height)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.FloatSize` | `MyGUI.FloatSize` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.FloatSize` | `MyGUI.FloatSize` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatSize` | `MyGUI.FloatSize` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatSize` | `MyGUI.FloatSize` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.FloatSize` | `boolean` | `value:operator_eq(_obj)` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_width: number, _height: number` | `void` | `value:set(_width, _height)` |
+| `swap` | `_value: MyGUI.FloatSize` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `w: number, h: number` | `FloatSize` | `MyGUI.FloatSize.new(w, h)` |
+| `parse` | `_value: string` | `MyGUI.FloatSize` | `MyGUI.FloatSize.parse(_value)` |
 
 ### FloatCoord
 **Metatable:** `KenshiLua.MyGUI.FloatCoord`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/FloatCoordBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `left / x` | `number` | RW | `coord.left = 0.1 or coord.x = 0.1` |
-| `top / y` | `number` | RW | `coord.top = 0.1 or coord.y = 0.1` |
-| `width / w` | `number` | RW | `coord.width = 0.8 or coord.w = 0.8` |
-| `height / h` | `number` | RW | `coord.height = 0.8 or coord.h = 0.8` |
+| `height` | `number` | RW | `value.height` |
+| `left` | `number` | RW | `value.left` |
+| `top` | `number` | RW | `value.top` |
+| `width` | `number` | RW | `value.width` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.FloatCoord()` |
+| `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord(_obj)` |
+| `_point: MyGUI.FloatPoint, _size: MyGUI.FloatSize` | `MyGUI.FloatCoord(_point, _size)` |
+| `_left: number, _top: number, _width: number, _height: number` | `MyGUI.FloatCoord(_left, _top, _width, _height)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatCoord\|MyGUI.FloatPoint\|MyGUI.FloatSize` | `MyGUI.FloatCoord` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatCoord\|MyGUI.FloatPoint\|MyGUI.FloatSize` | `MyGUI.FloatCoord` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.FloatCoord` | `boolean` | `value:operator_eq(_obj)` |
+| `right` | `` | `number` | `value:right()` |
+| `bottom` | `` | `number` | `value:bottom()` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_left: number, _top: number, _width: number, _height: number` | `void` | `value:set(_left, _top, _width, _height)` |
+| `swap` | `_value: MyGUI.FloatCoord` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `point` | `` | `MyGUI.FloatPoint` | `value:point()` |
+| `size` | `` | `MyGUI.FloatSize` | `value:size()` |
+| `inside` | `_value: MyGUI.FloatPoint` | `boolean` | `value:inside(_value)` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `left: number, top: number, width: number, height: number` | `FloatCoord` | `MyGUI.FloatCoord.new(left, top, width, height)` |
+| `parse` | `_value: string` | `MyGUI.FloatCoord` | `MyGUI.FloatCoord.parse(_value)` |
 
 ### FloatRect
 **Metatable:** `KenshiLua.MyGUI.FloatRect`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/FloatRectBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `left` | `number` | RW | `rect.left = 0.0` |
-| `top` | `number` | RW | `rect.top = 0.0` |
-| `right` | `number` | RW | `rect.right = 1.0` |
-| `bottom` | `number` | RW | `rect.bottom = 1.0` |
-| `width` | `number` | R | `local w = rect.width` |
-| `height` | `number` | R | `local h = rect.height` |
+| `bottom` | `number` | RW | `value.bottom` |
+| `left` | `number` | RW | `value.left` |
+| `right` | `number` | RW | `value.right` |
+| `top` | `number` | RW | `value.top` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.FloatRect()` |
+| `_obj: MyGUI.FloatRect` | `MyGUI.FloatRect(_obj)` |
+| `_left: number, _top: number, _right: number, _bottom: number` | `MyGUI.FloatRect(_left, _top, _right, _bottom)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_sub_assign` | `_obj: MyGUI.FloatRect` | `MyGUI.FloatRect` | `value:operator_sub_assign(_obj)` |
+| `operator_add_assign` | `_obj: MyGUI.FloatRect` | `MyGUI.FloatRect` | `value:operator_add_assign(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatRect` | `MyGUI.FloatRect` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatRect` | `MyGUI.FloatRect` | `value:operator_add(_obj)` |
+| `operator_eq` | `_obj: MyGUI.FloatRect` | `boolean` | `value:operator_eq(_obj)` |
+| `width` | `` | `number` | `value:width()` |
+| `height` | `` | `number` | `value:height()` |
+| `clear` | `` | `void` | `value:clear()` |
+| `set` | `_left: number, _top: number, _right: number, _bottom: number` | `void` | `value:set(_left, _top, _right, _bottom)` |
+| `swap` | `_value: MyGUI.FloatRect` | `void` | `value:swap(_value)` |
+| `empty` | `` | `boolean` | `value:empty()` |
+| `inside` | `_value: MyGUI.FloatPoint\|MyGUI.FloatRect` | `boolean` | `value:inside(_value)` |
+| `intersect` | `_value: MyGUI.FloatRect` | `boolean` | `value:intersect(_value)` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `left: number, top: number, right: number, bottom: number` | `FloatRect` | `MyGUI.FloatRect.new(left, top, right, bottom)` |
+| `parse` | `_value: string` | `MyGUI.FloatRect` | `MyGUI.FloatRect.parse(_value)` |
 
 ### Colour
 **Metatable:** `KenshiLua.MyGUI.Colour`  
-**Header:** `src/Bindings/MyGUI/TypesBinding.h`
+**Header:** `src/Bindings/MyGUI/ColourBinding.h`
 
 #### Properties
 | Property | Type | R/W | Example |
 |---|---|---|---|
-| `red / r` | `number` | RW | `col.red = 1.0 or col.r = 1.0` |
-| `green / g` | `number` | RW | `col.green = 0.5 or col.g = 0.5` |
-| `blue / b` | `number` | RW | `col.blue = 0.0 or col.b = 0.0` |
-| `alpha / a` | `number` | RW | `col.alpha = 1.0 or col.a = 1.0` |
+| `alpha` | `number` | RW | `value.alpha` |
+| `blue` | `number` | RW | `value.blue` |
+| `green` | `number` | RW | `value.green` |
+| `red` | `number` | RW | `value.red` |
+
+#### Constants
+Each read returns a fresh copy, so a script cannot change the constant.
+
+| Constant | Type | Example |
+|---|---|---|
+| `Zero` | `MyGUI.Colour` | `MyGUI.Colour.Zero` |
+| `Black` | `MyGUI.Colour` | `MyGUI.Colour.Black` |
+| `White` | `MyGUI.Colour` | `MyGUI.Colour.White` |
+| `Red` | `MyGUI.Colour` | `MyGUI.Colour.Red` |
+| `Green` | `MyGUI.Colour` | `MyGUI.Colour.Green` |
+| `Blue` | `MyGUI.Colour` | `MyGUI.Colour.Blue` |
+
+#### Constructors
+| Arguments | Example |
+|---|---|
+| `` | `MyGUI.Colour()` |
+| `other: MyGUI.Colour` | `MyGUI.Colour(other)` |
+| `_value: string` | `MyGUI.Colour(_value)` |
+| `_red: number, _green: number, _blue: number, _alpha?: number` | `MyGUI.Colour(_red, _green, _blue, _alpha)` |
+
+#### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `operator_eq` | `_value: MyGUI.Colour` | `boolean` | `value:operator_eq(_value)` |
+| `set` | `_red: number, _green: number, _blue: number, _alpha?: number` | `void` | `value:set(_red, _green, _blue, _alpha)` |
+| `clear` | `` | `void` | `value:clear()` |
+| `print` | `` | `string` | `value:print()` |
 
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `new` | `r: number, g: number, b: number, a: number` | `Colour` | `MyGUI.Colour.new(r, g, b, a)` |
-| `parse` | `str: string` | `Colour` | `MyGUI.Colour.parse(str)` |
+| `parse` | `_value: string` | `MyGUI.Colour` | `MyGUI.Colour.parse(_value)` |
 
 ## Layout Wrappers
 
@@ -402,9 +611,9 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 | `enabled` | `boolean` | RW | `w.enabled = false` |
 | `alpha` | `number` | RW | `w.alpha = 0.85` |
 | `align` | `Align` | RW | `w.align = MyGUI.Align.Center` |
-| `position` | `IntPoint` | RW | `w.position = MyGUI.IntPoint.new(100, 50)` |
-| `size` | `IntSize` | RW | `w.size = MyGUI.IntSize.new(200, 100)` |
-| `coord` | `IntCoord` | RW | `w.coord = MyGUI.IntCoord.new(10, 10, 300, 200)` |
+| `position` | `IntPoint` | RW | `w.position = MyGUI.IntPoint(100, 50)` |
+| `size` | `IntSize` | RW | `w.size = MyGUI.IntSize(200, 100)` |
+| `coord` | `IntCoord` | RW | `w.coord = MyGUI.IntCoord(10, 10, 300, 200)` |
 | `pointer` | `string` | RW | `w.pointer = 'hand'` |
 | `depth` | `integer` | RW | `w.depth = 10` |
 | `needKeyFocus` | `boolean` | RW | `w.needKeyFocus = true` |
@@ -982,8 +1191,8 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 | `caption` | `string` | RW | `tb.caption = 'Hello World'` |
 | `text` | `string` | RW | `tb.text = 'Hello World'` |
 | `textShadow` | `boolean` | RW | `tb.textShadow = true` |
-| `textShadowColour` | `Colour` | RW | `tb.textShadowColour = MyGUI.Colour.new(0, 0, 0, 1)` |
-| `textColour` | `Colour` | RW | `tb.textColour = MyGUI.Colour.new(1, 1, 1, 1)` |
+| `textShadowColour` | `Colour` | RW | `tb.textShadowColour = MyGUI.Colour(0, 0, 0, 1)` |
+| `textColour` | `Colour` | RW | `tb.textColour = MyGUI.Colour(1, 1, 1, 1)` |
 
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -1009,8 +1218,8 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 | Property | Type | R/W | Example |
 |---|---|---|---|
 | `autoAlpha` | `boolean` | RW | `win.autoAlpha = true` |
-| `minSize` | `IntSize` | RW | `win.minSize = MyGUI.IntSize.new(100, 100)` |
-| `maxSize` | `IntSize` | RW | `win.maxSize = MyGUI.IntSize.new(800, 600)` |
+| `minSize` | `IntSize` | RW | `win.minSize = MyGUI.IntSize(100, 100)` |
+| `maxSize` | `IntSize` | RW | `win.maxSize = MyGUI.IntSize(800, 600)` |
 
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |

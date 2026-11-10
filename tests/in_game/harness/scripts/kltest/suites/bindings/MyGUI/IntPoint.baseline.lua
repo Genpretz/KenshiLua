@@ -9,15 +9,23 @@ local class = {
     short_name = "IntPoint",
     metatable = "KenshiLua.MyGUI.IntPoint",
     class_table = "MyGUI.IntPoint",
-    custom_indexer = true,
+    custom_indexer = false,
     methods = {
-        { name = "new", static = true },
+        { name = "clear", static = false },
+        { name = "empty", static = false },
+        { name = "operator_add", static = false },
+        { name = "operator_add_assign", static = false },
+        { name = "operator_eq", static = false },
+        { name = "operator_sub", static = false },
+        { name = "operator_sub_assign", static = false },
+        { name = "parse", static = true },
+        { name = "print", static = false },
+        { name = "set", static = false },
+        { name = "swap", static = false },
     },
     properties = {
         { name = "left", readable = true, writable = true },
         { name = "top", readable = true, writable = true },
-        { name = "x", readable = true, writable = true },
-        { name = "y", readable = true, writable = true },
     },
     chain = {},
     enums = {},
@@ -38,27 +46,15 @@ runner.register_menu_suite("bindings/MyGUI/IntPoint/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.IntPoint.left: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntPoint.left: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["left"], { kind = "any" }, "MyGUI.IntPoint.left")
+            baseline.expect_lua_type(t, inst["left"], { kind = "primitive", name = "number" }, "MyGUI.IntPoint.left")
         end)
     end)
 
-    ctx.test("MyGUI.IntPoint.top: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntPoint.top: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["top"], { kind = "any" }, "MyGUI.IntPoint.top")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntPoint.x: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["x"], { kind = "any" }, "MyGUI.IntPoint.x")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntPoint.y: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["y"], { kind = "any" }, "MyGUI.IntPoint.y")
+            baseline.expect_lua_type(t, inst["top"], { kind = "primitive", name = "number" }, "MyGUI.IntPoint.top")
         end)
     end)
 end, { exclude_from = { "smoke" } })

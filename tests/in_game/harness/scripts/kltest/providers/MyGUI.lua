@@ -36,7 +36,7 @@ M.types = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.Colour.new(0.25, 0.5, 0.75, 1.0)
+            return MyGUI.Colour(0.25, 0.5, 0.75, 1.0)
         end,
     },
     ["MyGUI.EditBox"] = {
@@ -69,28 +69,28 @@ M.types = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.FloatCoord.new(0.1, 0.2, 0.3, 0.4)
+            return MyGUI.FloatCoord(0.1, 0.2, 0.3, 0.4)
         end,
     },
     ["MyGUI.FloatPoint"] = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.FloatPoint.new(0.1, 0.2)
+            return MyGUI.FloatPoint(0.1, 0.2)
         end,
     },
     ["MyGUI.FloatRect"] = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.FloatRect.new(0.1, 0.2, 0.3, 0.4)
+            return MyGUI.FloatRect(0.1, 0.2, 0.3, 0.4)
         end,
     },
     ["MyGUI.FloatSize"] = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.FloatSize.new(0.3, 0.4)
+            return MyGUI.FloatSize(0.3, 0.4)
         end,
     },
     ["MyGUI.Gui"] = {
@@ -118,28 +118,28 @@ M.types = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.IntCoord.new(1, 2, 3, 4)
+            return MyGUI.IntCoord(1, 2, 3, 4)
         end,
     },
     ["MyGUI.IntPoint"] = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.IntPoint.new(1, 2)
+            return MyGUI.IntPoint(1, 2)
         end,
     },
     ["MyGUI.IntRect"] = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.IntRect.new(1, 2, 3, 4)
+            return MyGUI.IntRect(1, 2, 3, 4)
         end,
     },
     ["MyGUI.IntSize"] = {
         kind = "construct",
         phase = "menu",
         get = function()
-            return MyGUI.IntSize.new(3, 4)
+            return MyGUI.IntSize(3, 4)
         end,
     },
     ["MyGUI.LayerManager"] = {

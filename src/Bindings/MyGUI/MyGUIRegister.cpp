@@ -3,6 +3,15 @@
 #include "pch.h"
 #include "Bindings/MyGUI/MyGUIBindings.h"
 #include "Bindings/MyGUI/ClipboardManagerBinding.h"
+#include "Bindings/MyGUI/ColourBinding.h"
+#include "Bindings/MyGUI/FloatCoordBinding.h"
+#include "Bindings/MyGUI/FloatPointBinding.h"
+#include "Bindings/MyGUI/FloatRectBinding.h"
+#include "Bindings/MyGUI/FloatSizeBinding.h"
+#include "Bindings/MyGUI/IntCoordBinding.h"
+#include "Bindings/MyGUI/IntPointBinding.h"
+#include "Bindings/MyGUI/IntRectBinding.h"
+#include "Bindings/MyGUI/IntSizeBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -17,6 +26,15 @@ static void registerInheritance(lua_State* L)
 void MyGUIBindings::registerAll(lua_State* L)
 {
     ClipboardManagerBinding::registerBinding(L);
+    ColourBinding::registerBinding(L);
+    FloatCoordBinding::registerBinding(L);
+    FloatPointBinding::registerBinding(L);
+    FloatRectBinding::registerBinding(L);
+    FloatSizeBinding::registerBinding(L);
+    IntCoordBinding::registerBinding(L);
+    IntPointBinding::registerBinding(L);
+    IntRectBinding::registerBinding(L);
+    IntSizeBinding::registerBinding(L);
     registerInheritance(L);
     registerManual_MyGUI(L);
 }

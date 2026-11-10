@@ -9,21 +9,30 @@ local class = {
     short_name = "IntCoord",
     metatable = "KenshiLua.MyGUI.IntCoord",
     class_table = "MyGUI.IntCoord",
-    custom_indexer = true,
+    custom_indexer = false,
     methods = {
-        { name = "new", static = true },
+        { name = "bottom", static = false },
+        { name = "clear", static = false },
+        { name = "empty", static = false },
+        { name = "inside", static = false },
+        { name = "operator_add", static = false },
+        { name = "operator_add_assign", static = false },
+        { name = "operator_eq", static = false },
+        { name = "operator_sub", static = false },
+        { name = "operator_sub_assign", static = false },
+        { name = "parse", static = true },
+        { name = "point", static = false },
+        { name = "print", static = false },
+        { name = "right", static = false },
+        { name = "set", static = false },
+        { name = "size", static = false },
+        { name = "swap", static = false },
     },
     properties = {
-        { name = "h", readable = true, writable = true },
         { name = "height", readable = true, writable = true },
         { name = "left", readable = true, writable = true },
-        { name = "point", readable = true, writable = false },
-        { name = "size", readable = true, writable = false },
         { name = "top", readable = true, writable = true },
-        { name = "w", readable = true, writable = true },
         { name = "width", readable = true, writable = true },
-        { name = "x", readable = true, writable = true },
-        { name = "y", readable = true, writable = true },
     },
     chain = {},
     enums = {},
@@ -44,63 +53,27 @@ runner.register_menu_suite("bindings/MyGUI/IntCoord/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.IntCoord.h: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntCoord.height: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["h"], { kind = "any" }, "MyGUI.IntCoord.h")
+            baseline.expect_lua_type(t, inst["height"], { kind = "primitive", name = "number" }, "MyGUI.IntCoord.height")
         end)
     end)
 
-    ctx.test("MyGUI.IntCoord.height: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntCoord.left: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["height"], { kind = "any" }, "MyGUI.IntCoord.height")
+            baseline.expect_lua_type(t, inst["left"], { kind = "primitive", name = "number" }, "MyGUI.IntCoord.left")
         end)
     end)
 
-    ctx.test("MyGUI.IntCoord.left: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntCoord.top: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["left"], { kind = "any" }, "MyGUI.IntCoord.left")
+            baseline.expect_lua_type(t, inst["top"], { kind = "primitive", name = "number" }, "MyGUI.IntCoord.top")
         end)
     end)
 
-    ctx.test("MyGUI.IntCoord.point: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntCoord.width: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["point"], { kind = "any" }, "MyGUI.IntCoord.point")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntCoord.size: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["size"], { kind = "any" }, "MyGUI.IntCoord.size")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntCoord.top: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["top"], { kind = "any" }, "MyGUI.IntCoord.top")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntCoord.w: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["w"], { kind = "any" }, "MyGUI.IntCoord.w")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntCoord.width: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["width"], { kind = "any" }, "MyGUI.IntCoord.width")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntCoord.x: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["x"], { kind = "any" }, "MyGUI.IntCoord.x")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntCoord.y: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["y"], { kind = "any" }, "MyGUI.IntCoord.y")
+            baseline.expect_lua_type(t, inst["width"], { kind = "primitive", name = "number" }, "MyGUI.IntCoord.width")
         end)
     end)
 end, { exclude_from = { "smoke" } })

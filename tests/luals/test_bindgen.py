@@ -142,6 +142,29 @@ class RegistryAndConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(BindgenError, "still hand-written"):
             emitter.plan_library(env, ["Widget"])
 
+    def test_template_instance_binds_as_its_typedef(self):
+        # MyGUI::types::TCoord<int> is bound as IntCoord: the template's record with T replaced by
+        # int, including the dependent TPoint<type-parameter-0-0> arguments libclang reports.
+        from bindgen.typemap import TypeRef
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        plan = emitter.plan_library(env, ["IntCoord"])[0]
+        self.assertEqual("MyGUI::types::TCoord<int>", plan.qualified)
+        self.assertEqual("KenshiLua.MyGUI.IntCoord", plan.metatable)
+        self.assertEqual("value", plan.kind)
+        bound = {member.name: member for member in plan.bound_members()}
+        self.assertEqual(("value", "MyGUI::types::TPoint<int>"), (bound["point"].ret.category, bound["point"].ret.detail))
+        self.assertIn("inside", bound)
+        self.assertFalse(any(member.flattened for member in bound.values()))
+        self.assertEqual(plan.qualified, emitter.plan_library(env, ["MyGUI::types::TCoord<int>"])[0].qualified)
+        # A typedef spelling outside the template names the same instance, spelled out in full.
+        ref = TypeRef({"type": "const MyGUI::IntPoint &", "canonical": "const MyGUI::types::TPoint<int> &",
+                       "base": "MyGUI::types::TPoint", "base_kind": "struct", "template_args": ["int"],
+                       "const": True, "reference": "lvalue", "pointer": 0}, env)
+        self.assertEqual(("value", "MyGUI::types::TPoint<int>"), (ref.category, ref.detail))
+        self.assertEqual("MyGUI::types::TPoint<int>", ref.value_type())
+
     def test_template_arguments_split_at_the_top_level(self):
         self.assertEqual(["ClipboardManager"], emitter.template_arguments("Singleton<ClipboardManager>"))
         self.assertEqual(["std::pair<int, int>", "bool"], emitter.template_arguments("X<std::pair<int, int>, bool>"))
@@ -180,6 +203,11 @@ class RegistryAndConfigTests(unittest.TestCase):
             config_module.load_config(path, root)
         path, root = self.write_config('[library]\nname = "X"\n[rules]\nout_params = "maybe"\n')
         with self.assertRaisesRegex(BindgenError, "out_params"):
+            config_module.load_config(path, root)
+
+    def test_template_instance_value_needs_a_lua_name(self):
+        path, root = self.write_config('[library]\nname = "X"\n[types.values]\n"X::T<int>" = {}\n')
+        with self.assertRaisesRegex(BindgenError, "needs a lua name"):
             config_module.load_config(path, root)
 
     def test_out_scalars_needs_the_fill_rule(self):

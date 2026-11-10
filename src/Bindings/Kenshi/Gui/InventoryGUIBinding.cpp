@@ -18,7 +18,7 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntCoordBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"

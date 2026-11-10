@@ -215,352 +215,6 @@
     {
       "fields": [
         {
-          "name": "left",
-          "type": "integer"
-        },
-        {
-          "name": "x",
-          "type": "integer"
-        },
-        {
-          "name": "top",
-          "type": "integer"
-        },
-        {
-          "name": "y",
-          "type": "integer"
-        }
-      ],
-      "name": "MyGUI.IntPoint"
-    },
-    {
-      "fields": [
-        {
-          "name": "width",
-          "type": "integer"
-        },
-        {
-          "name": "w",
-          "type": "integer"
-        },
-        {
-          "name": "height",
-          "type": "integer"
-        },
-        {
-          "name": "h",
-          "type": "integer"
-        }
-      ],
-      "name": "MyGUI.IntSize"
-    },
-    {
-      "fields": [
-        {
-          "name": "left",
-          "type": "integer"
-        },
-        {
-          "name": "x",
-          "type": "integer"
-        },
-        {
-          "name": "top",
-          "type": "integer"
-        },
-        {
-          "name": "y",
-          "type": "integer"
-        },
-        {
-          "name": "width",
-          "type": "integer"
-        },
-        {
-          "name": "w",
-          "type": "integer"
-        },
-        {
-          "name": "height",
-          "type": "integer"
-        },
-        {
-          "name": "h",
-          "type": "integer"
-        },
-        {
-          "name": "point",
-          "type": "MyGUI.IntPoint"
-        },
-        {
-          "name": "size",
-          "type": "MyGUI.IntSize"
-        }
-      ],
-      "name": "MyGUI.IntCoord"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(left?: integer, top?: integer): MyGUI.IntPoint"
-        }
-      ],
-      "name": "MyGUI.IntPointConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(width?: integer, height?: integer): MyGUI.IntSize"
-        }
-      ],
-      "name": "MyGUI.IntSizeConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(left?: integer, top?: integer, width?: integer, height?: integer): MyGUI.IntCoord"
-        }
-      ],
-      "name": "MyGUI.IntCoordConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "left",
-          "type": "integer"
-        },
-        {
-          "name": "top",
-          "type": "integer"
-        },
-        {
-          "name": "right",
-          "type": "integer"
-        },
-        {
-          "name": "bottom",
-          "type": "integer"
-        },
-        {
-          "name": "width",
-          "type": "integer"
-        },
-        {
-          "name": "height",
-          "type": "integer"
-        }
-      ],
-      "name": "MyGUI.IntRect"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(left?: integer, top?: integer, right?: integer, bottom?: integer): MyGUI.IntRect"
-        }
-      ],
-      "name": "MyGUI.IntRectConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "left",
-          "type": "number"
-        },
-        {
-          "name": "x",
-          "type": "number"
-        },
-        {
-          "name": "top",
-          "type": "number"
-        },
-        {
-          "name": "y",
-          "type": "number"
-        }
-      ],
-      "name": "MyGUI.FloatPoint"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(left?: number, top?: number): MyGUI.FloatPoint"
-        }
-      ],
-      "name": "MyGUI.FloatPointConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "width",
-          "type": "number"
-        },
-        {
-          "name": "w",
-          "type": "number"
-        },
-        {
-          "name": "height",
-          "type": "number"
-        },
-        {
-          "name": "h",
-          "type": "number"
-        }
-      ],
-      "name": "MyGUI.FloatSize"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(width?: number, height?: number): MyGUI.FloatSize"
-        }
-      ],
-      "name": "MyGUI.FloatSizeConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "left",
-          "type": "number"
-        },
-        {
-          "name": "x",
-          "type": "number"
-        },
-        {
-          "name": "top",
-          "type": "number"
-        },
-        {
-          "name": "y",
-          "type": "number"
-        },
-        {
-          "name": "width",
-          "type": "number"
-        },
-        {
-          "name": "w",
-          "type": "number"
-        },
-        {
-          "name": "height",
-          "type": "number"
-        },
-        {
-          "name": "h",
-          "type": "number"
-        }
-      ],
-      "name": "MyGUI.FloatCoord"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(left?: number, top?: number, width?: number, height?: number): MyGUI.FloatCoord"
-        }
-      ],
-      "name": "MyGUI.FloatCoordConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "left",
-          "type": "number"
-        },
-        {
-          "name": "top",
-          "type": "number"
-        },
-        {
-          "name": "right",
-          "type": "number"
-        },
-        {
-          "name": "bottom",
-          "type": "number"
-        },
-        {
-          "name": "width",
-          "type": "number"
-        },
-        {
-          "name": "height",
-          "type": "number"
-        }
-      ],
-      "name": "MyGUI.FloatRect"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(left?: number, top?: number, right?: number, bottom?: number): MyGUI.FloatRect"
-        }
-      ],
-      "name": "MyGUI.FloatRectConstructor"
-    },
-    {
-      "fields": [
-        {
-          "name": "red",
-          "type": "number"
-        },
-        {
-          "name": "r",
-          "type": "number"
-        },
-        {
-          "name": "green",
-          "type": "number"
-        },
-        {
-          "name": "g",
-          "type": "number"
-        },
-        {
-          "name": "blue",
-          "type": "number"
-        },
-        {
-          "name": "b",
-          "type": "number"
-        },
-        {
-          "name": "alpha",
-          "type": "number"
-        },
-        {
-          "name": "a",
-          "type": "number"
-        }
-      ],
-      "name": "MyGUI.Colour"
-    },
-    {
-      "fields": [
-        {
-          "name": "new",
-          "type": "fun(red?: number, green?: number, blue?: number, alpha?: number): MyGUI.Colour"
-        },
-        {
-          "name": "parse",
-          "type": "fun(value: string): MyGUI.Colour"
-        }
-      ],
-      "name": "MyGUI.ColourConstructor"
-    },
-    {
-      "fields": [
-        {
           "name": "createWidget",
           "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
         },
@@ -764,48 +418,6 @@
         }
       ],
       "name": "MyGUI.PointerManagerStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "setClipboardData",
-          "type": "fun(self: MyGUI.ClipboardManager, dataType: string, data: string)"
-        },
-        {
-          "name": "clearClipboardData",
-          "type": "fun(self: MyGUI.ClipboardManager, dataType: string)"
-        },
-        {
-          "name": "getClipboardData",
-          "type": "fun(self: MyGUI.ClipboardManager, dataType: string): string"
-        },
-        {
-          "name": "setText",
-          "type": "fun(self: MyGUI.ClipboardManager, text: string)"
-        },
-        {
-          "name": "getText",
-          "type": "fun(self: MyGUI.ClipboardManager): string"
-        }
-      ],
-      "name": "MyGUI.ClipboardManager"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.ClipboardManager"
-        },
-        {
-          "name": "getInstancePtr",
-          "type": "fun(): MyGUI.ClipboardManager|nil"
-        },
-        {
-          "name": "getClassTypeName",
-          "type": "fun(): string"
-        }
-      ],
-      "name": "MyGUI.ClipboardManagerStatic"
     },
     {
       "fields": [
@@ -2904,39 +2516,39 @@
         },
         {
           "name": "IntPoint",
-          "type": "MyGUI.IntPointConstructor"
+          "type": "MyGUI.IntPointStatics"
         },
         {
           "name": "IntSize",
-          "type": "MyGUI.IntSizeConstructor"
+          "type": "MyGUI.IntSizeStatics"
         },
         {
           "name": "IntCoord",
-          "type": "MyGUI.IntCoordConstructor"
+          "type": "MyGUI.IntCoordStatics"
         },
         {
           "name": "IntRect",
-          "type": "MyGUI.IntRectConstructor"
+          "type": "MyGUI.IntRectStatics"
         },
         {
           "name": "FloatPoint",
-          "type": "MyGUI.FloatPointConstructor"
+          "type": "MyGUI.FloatPointStatics"
         },
         {
           "name": "FloatSize",
-          "type": "MyGUI.FloatSizeConstructor"
+          "type": "MyGUI.FloatSizeStatics"
         },
         {
           "name": "FloatCoord",
-          "type": "MyGUI.FloatCoordConstructor"
+          "type": "MyGUI.FloatCoordStatics"
         },
         {
           "name": "FloatRect",
-          "type": "MyGUI.FloatRectConstructor"
+          "type": "MyGUI.FloatRectStatics"
         },
         {
           "name": "Colour",
-          "type": "MyGUI.ColourConstructor"
+          "type": "MyGUI.ColourStatics"
         },
         {
           "name": "Gui",
@@ -2952,7 +2564,7 @@
         },
         {
           "name": "ClipboardManager",
-          "type": "MyGUI.ClipboardManagerStatic"
+          "type": "MyGUI.ClipboardManagerStatics"
         },
         {
           "name": "LayoutManager",
@@ -6857,33 +6469,8 @@
     },
     {
       "initialValue": "{}",
-      "name": "ClipboardManager",
-      "type": "MyGUI.ClipboardManagerStatic"
-    },
-    {
-      "initialValue": "{}",
       "name": "Events",
       "type": "KenshiLua.Events"
-    },
-    {
-      "initialValue": "{}",
-      "name": "FloatCoord",
-      "type": "MyGUI.FloatCoordConstructor"
-    },
-    {
-      "initialValue": "{}",
-      "name": "FloatPoint",
-      "type": "MyGUI.FloatPointConstructor"
-    },
-    {
-      "initialValue": "{}",
-      "name": "FloatRect",
-      "type": "MyGUI.FloatRectConstructor"
-    },
-    {
-      "initialValue": "{}",
-      "name": "FloatSize",
-      "type": "MyGUI.FloatSizeConstructor"
     },
     {
       "initialValue": "{}",

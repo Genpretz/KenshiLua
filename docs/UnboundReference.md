@@ -116,6 +116,8 @@ This document registers all C++ SDK classes and complex types that are currently
 | `lektor<NxActor*>*` | 2 |
 | `lektor<PhysicsCollection::LightEnt const*>&` | 1 |
 | `lektor<std::pair<std::string, bool> >` | 1 |
+| `std::istream &` | 1 |
+| `std::ostream &` | 1 |
 | `ushort` | 2 |
 | `vector<Vector4>::type*` | 1 |
 
@@ -401,12 +403,44 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### MyGUI
 
-2 skipped method(s): excluded by design 2.
+34 skipped method(s): excluded by design 32, unsupported type 2.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
 | MyGUI/ClipboardManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/ClipboardManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/ColourBinding.cpp | operatorShiftLeft | `std::ostream &` | unsupported type | unsupported return type (std::ostream) |
+| MyGUI/ColourBinding.cpp | operatorShiftRight | `std::istream &` | unsupported type | unsupported return type (std::istream) |
+| MyGUI/ColourBinding.cpp | operator_assign | `MyGUI::Colour &` | excluded by design | operator |
+| MyGUI/ColourBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | operator |
+| MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | template method |
+| MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | operator |
+| MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | operator |
+| MyGUI/FloatCoordBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/FloatPointBinding.cpp | operator_assign | `MyGUI::types::TPoint<float> &` | excluded by design | operator |
+| MyGUI/FloatPointBinding.cpp | operator_assign | `MyGUI::types::TPoint<float> &` | excluded by design | template method |
+| MyGUI/FloatPointBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/FloatRectBinding.cpp | operator_assign | `MyGUI::types::TRect<float> &` | excluded by design | operator |
+| MyGUI/FloatRectBinding.cpp | operator_assign | `MyGUI::types::TRect<float> &` | excluded by design | template method |
+| MyGUI/FloatRectBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/FloatSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<float> &` | excluded by design | operator |
+| MyGUI/FloatSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<float> &` | excluded by design | template method |
+| MyGUI/FloatSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | operator |
+| MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | template method |
+| MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | operator |
+| MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | operator |
+| MyGUI/IntCoordBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/IntPointBinding.cpp | operator_assign | `MyGUI::types::TPoint<int> &` | excluded by design | operator |
+| MyGUI/IntPointBinding.cpp | operator_assign | `MyGUI::types::TPoint<int> &` | excluded by design | template method |
+| MyGUI/IntPointBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/IntRectBinding.cpp | operator_assign | `MyGUI::types::TRect<int> &` | excluded by design | operator |
+| MyGUI/IntRectBinding.cpp | operator_assign | `MyGUI::types::TRect<int> &` | excluded by design | template method |
+| MyGUI/IntRectBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | operator |
+| MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | template method |
+| MyGUI/IntSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
 
 ### Ogre
 

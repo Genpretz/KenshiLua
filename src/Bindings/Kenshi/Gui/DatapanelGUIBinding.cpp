@@ -17,7 +17,7 @@
 #include "Bindings/Kenshi/Gui/DataPanelLine_TextBinding.h"
 #include "Bindings/Kenshi/Gui/DataPanelLine_TextEditableBinding.h"
 #include "Bindings/Kenshi/Gui/GUIWindowBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntCoordBinding.h"
 #include "Bindings/MyGUI/ButtonBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/Util/StringPairBinding.h"

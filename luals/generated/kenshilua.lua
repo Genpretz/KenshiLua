@@ -2865,208 +2865,6 @@ taskPriority = {
 --- Returns the report of the samples collected so far without stopping the profiler.
 ---@field profileDump fun(): string
 
---- Represents a 2D integer pixel coordinate point with horizontal and vertical components.
----@class MyGUI.IntPoint
---- Horizontal pixel coordinate.
----@field left integer
---- Horizontal pixel coordinate alias for left.
----@field x integer
---- Vertical pixel coordinate.
----@field top integer
---- Vertical pixel coordinate alias for top.
----@field y integer
---- Constructs a new coordinate value instance in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer): MyGUI.IntPoint
-
---- Represents a 2D integer pixel size with width and height dimensions.
----@class MyGUI.IntSize
---- Width dimension in pixels.
----@field width integer
---- Width dimension alias for width.
----@field w integer
---- Height dimension in pixels.
----@field height integer
---- Height dimension alias for height.
----@field h integer
---- Constructs a new dimension value instance in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer): MyGUI.IntSize
-
---- Represents a 2D integer pixel position and size combined into a bounding coordinate box.
----@class MyGUI.IntCoord
---- Horizontal pixel position of the top-left corner.
----@field left integer
---- Horizontal pixel position alias for left.
----@field x integer
---- Vertical pixel position of the top-left corner.
----@field top integer
---- Vertical pixel position alias for top.
----@field y integer
---- Width dimension in pixels.
----@field width integer
---- Width dimension alias for width.
----@field w integer
---- Height dimension in pixels.
----@field height integer
---- Height dimension alias for height.
----@field h integer
---- Position component as an IntPoint.
----@field point MyGUI.IntPoint
---- Dimension component as an IntSize.
----@field size MyGUI.IntSize
---- Constructs a new bounding coordinate instance (position and size) in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer, arg3?: integer, arg4?: integer): MyGUI.IntCoord
-
---- Factory and constructor table for creating MyGUI.IntPoint value instances.
----@class MyGUI.IntPointConstructor
---- Constructs a new IntPoint with the specified horizontal and vertical pixel coordinates (defaults to 0, 0).
----@field new fun(left?: integer, top?: integer): MyGUI.IntPoint
-
---- Factory and constructor table for creating MyGUI.IntSize value instances.
----@class MyGUI.IntSizeConstructor
---- Constructs a new IntSize with the specified pixel width and height (defaults to 0, 0).
----@field new fun(width?: integer, height?: integer): MyGUI.IntSize
-
---- Factory and constructor table for creating MyGUI.IntCoord value instances.
----@class MyGUI.IntCoordConstructor
---- Constructs a new IntCoord with the specified pixel left, top, width, and height (defaults to 0, 0, 0, 0).
----@field new fun(left?: integer, top?: integer, width?: integer, height?: integer): MyGUI.IntCoord
-
---- Represents an integer pixel bounding rectangle defined by left, top, right, and bottom borders.
----@class MyGUI.IntRect
---- Left border coordinate in pixels.
----@field left integer
---- Top border coordinate in pixels.
----@field top integer
---- Right border coordinate in pixels.
----@field right integer
---- Bottom border coordinate in pixels.
----@field bottom integer
---- Calculated width of the rectangle in pixels (right - left).
----@field width integer
---- Calculated height of the rectangle in pixels (bottom - top).
----@field height integer
---- Constructs a new bounding rectangle instance (left, top, right, bottom) in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer, arg3?: integer, arg4?: integer): MyGUI.IntRect
-
---- Factory and constructor table for creating MyGUI.IntRect value instances.
----@class MyGUI.IntRectConstructor
---- Constructs a new IntRect with the specified pixel left, top, right, and bottom coordinates (defaults to 0, 0, 0, 0).
----@field new fun(left?: integer, top?: integer, right?: integer, bottom?: integer): MyGUI.IntRect
-
---- Represents a 2D relative floating-point coordinate point normalized from 0.0 to 1.0.
----@class MyGUI.FloatPoint
---- Relative horizontal coordinate (0.0 to 1.0).
----@field left number
---- Relative horizontal coordinate alias for left.
----@field x number
---- Relative vertical coordinate (0.0 to 1.0).
----@field top number
---- Relative vertical coordinate alias for top.
----@field y number
---- Constructs a new coordinate value instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number): MyGUI.FloatPoint
-
---- Factory and constructor table for creating MyGUI.FloatPoint value instances.
----@class MyGUI.FloatPointConstructor
---- Constructs a new FloatPoint with the specified relative left and top coordinates (defaults to 0.0, 0.0).
----@field new fun(left?: number, top?: number): MyGUI.FloatPoint
-
---- Represents a 2D relative floating-point size normalized from 0.0 to 1.0.
----@class MyGUI.FloatSize
---- Relative width dimension (0.0 to 1.0).
----@field width number
---- Relative width dimension alias for width.
----@field w number
---- Relative height dimension (0.0 to 1.0).
----@field height number
---- Relative height dimension alias for height.
----@field h number
---- Constructs a new dimension value instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number): MyGUI.FloatSize
-
---- Factory and constructor table for creating MyGUI.FloatSize value instances.
----@class MyGUI.FloatSizeConstructor
---- Constructs a new FloatSize with the specified relative width and height dimensions (defaults to 0.0, 0.0).
----@field new fun(width?: number, height?: number): MyGUI.FloatSize
-
---- Represents a 2D relative floating-point position and size normalized from 0.0 to 1.0.
----@class MyGUI.FloatCoord
---- Relative horizontal position of the top-left corner (0.0 to 1.0).
----@field left number
---- Relative horizontal position alias for left.
----@field x number
---- Relative vertical position of the top-left corner (0.0 to 1.0).
----@field top number
---- Relative vertical position alias for top.
----@field y number
---- Relative width dimension (0.0 to 1.0).
----@field width number
---- Relative width dimension alias for width.
----@field w number
---- Relative height dimension (0.0 to 1.0).
----@field height number
---- Relative height dimension alias for height.
----@field h number
---- Constructs a new bounding coordinate instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number, arg3?: number, arg4?: number): MyGUI.FloatCoord
-
---- Factory and constructor table for creating MyGUI.FloatCoord value instances.
----@class MyGUI.FloatCoordConstructor
---- Constructs a new FloatCoord with the specified relative left, top, width, and height values (defaults to 0.0, 0.0, 0.0, 0.0).
----@field new fun(left?: number, top?: number, width?: number, height?: number): MyGUI.FloatCoord
-
---- Represents a relative floating-point bounding rectangle defined by left, top, right, and bottom borders.
----@class MyGUI.FloatRect
---- Relative left border coordinate (0.0 to 1.0).
----@field left number
---- Relative top border coordinate (0.0 to 1.0).
----@field top number
---- Relative right border coordinate (0.0 to 1.0).
----@field right number
---- Relative bottom border coordinate (0.0 to 1.0).
----@field bottom number
---- Calculated relative width (right - left).
----@field width number
---- Calculated relative height (bottom - top).
----@field height number
---- Constructs a new bounding rectangle instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number, arg3?: number, arg4?: number): MyGUI.FloatRect
-
---- Factory and constructor table for creating MyGUI.FloatRect value instances.
----@class MyGUI.FloatRectConstructor
---- Constructs a new FloatRect with the specified relative left, top, right, and bottom coordinates (defaults to 0.0, 0.0, 0.0, 0.0).
----@field new fun(left?: number, top?: number, right?: number, bottom?: number): MyGUI.FloatRect
-
---- Represents an RGBA color value with floating-point red, green, blue, and alpha channels normalized from 0.0 to 1.0.
----@class MyGUI.Colour
---- Red channel intensity (0.0 to 1.0).
----@field red number
---- Red channel intensity alias for red.
----@field r number
---- Green channel intensity (0.0 to 1.0).
----@field green number
---- Green channel intensity alias for green.
----@field g number
---- Blue channel intensity (0.0 to 1.0).
----@field blue number
---- Blue channel intensity alias for blue.
----@field b number
---- Alpha opacity channel (0.0 transparent to 1.0 fully opaque).
----@field alpha number
---- Alpha opacity channel alias for alpha.
----@field a number
---- Constructs a new Colour instance with the given red, green, blue, and alpha channel floats (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number, arg3?: number, arg4?: number): MyGUI.Colour
---- Parses a hex or decimal color string into a Colour instance.
----@field parse fun(_value: string): MyGUI.Colour
-
---- Factory and constructor table for creating and parsing MyGUI.Colour value instances.
----@class MyGUI.ColourConstructor
---- Constructs a new Colour with the specified red, green, blue, and alpha channel floats (defaults to 1.0, 1.0, 1.0, 1.0).
----@field new fun(red?: number, green?: number, blue?: number, alpha?: number): MyGUI.Colour
---- Parses a color from a string format such as hex '#RRGGBB', '#RRGGBBAA', or decimal 'r g b [a]'.
----@field parse fun(value: string): MyGUI.Colour
-
 --- Root GUI system manager providing widget creation, lookup, hierarchy enumeration, and pointer controls.
 ---@class MyGUI.Gui
 --- Creates a new widget using absolute pixel coordinates and attaches it to a layer or parent widget.
@@ -3179,29 +2977,6 @@ taskPriority = {
 ---@class MyGUI.PointerManagerStatic
 --- Returns the singleton MyGUI.PointerManager instance, or nil if uninitialized.
 ---@field getInstance fun(): MyGUI.PointerManager|nil
-
---- Singleton manager providing access to clipboard data, text copying, and pasting.
----@class MyGUI.ClipboardManager
---- Sets clipboard data for the specified data type identifier (such as 'Text').
----@field setClipboardData fun(self: MyGUI.ClipboardManager, dataType: string, data: string)
---- Clears clipboard data for the specified data type identifier.
----@field clearClipboardData fun(self: MyGUI.ClipboardManager, dataType: string)
---- Retrieves clipboard data string for the specified data type identifier.
----@field getClipboardData fun(self: MyGUI.ClipboardManager, dataType: string): string
----@field setText fun(self: MyGUI.ClipboardManager, text: string)
----@field getText fun(self: MyGUI.ClipboardManager): string
----@field getInstance fun(): MyGUI.ClipboardManager
----@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
----@field getClassTypeName fun(): string
-
---- Static interface table for accessing the singleton MyGUI.ClipboardManager instance.
----@class MyGUI.ClipboardManagerStatic
---- Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.ClipboardManager
---- Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
---- Returns the singleton's class name, `ClipboardManager`.
----@field getClassTypeName fun(): string
 
 --- Singleton manager that parses and instantiates XML layout files into widget hierarchies.
 ---@class MyGUI.LayoutManager
@@ -4269,23 +4044,23 @@ taskPriority = {
 --- Brings the specified widget to the front of its current layer.
 ---@field bringToFront fun(widget: MyGUI.Widget)
 --- Constructor and static methods for integer 2D point values.
----@field IntPoint MyGUI.IntPointConstructor
+---@field IntPoint MyGUI.IntPointStatics
 --- Constructor and static methods for integer 2D size values.
----@field IntSize MyGUI.IntSizeConstructor
+---@field IntSize MyGUI.IntSizeStatics
 --- Constructor and static methods for integer 2D coordinate rectangle values.
----@field IntCoord MyGUI.IntCoordConstructor
+---@field IntCoord MyGUI.IntCoordStatics
 --- Constructor and static methods for integer 2D bounding rectangle values.
----@field IntRect MyGUI.IntRectConstructor
+---@field IntRect MyGUI.IntRectStatics
 --- Constructor and static methods for floating-point relative 2D point values.
----@field FloatPoint MyGUI.FloatPointConstructor
+---@field FloatPoint MyGUI.FloatPointStatics
 --- Constructor and static methods for floating-point relative 2D size values.
----@field FloatSize MyGUI.FloatSizeConstructor
+---@field FloatSize MyGUI.FloatSizeStatics
 --- Constructor and static methods for floating-point relative 2D coordinate values.
----@field FloatCoord MyGUI.FloatCoordConstructor
+---@field FloatCoord MyGUI.FloatCoordStatics
 --- Constructor and static methods for floating-point relative 2D bounding rectangle values.
----@field FloatRect MyGUI.FloatRectConstructor
+---@field FloatRect MyGUI.FloatRectStatics
 --- Constructor, parser, and static methods for RGBA color values.
----@field Colour MyGUI.ColourConstructor
+---@field Colour MyGUI.ColourStatics
 --- Singleton manager providing core MyGUI subsystem operations and root widget instantiation.
 ---@field Gui MyGUI.GuiStatic
 --- Singleton manager handling mouse and keyboard focus, capture, and event injection.
@@ -4293,7 +4068,7 @@ taskPriority = {
 --- Singleton manager controlling mouse cursor visibility, skin, and pointer graphics.
 ---@field PointerManager MyGUI.PointerManagerStatic
 --- Singleton manager interfacing with system clipboard text transfer.
----@field ClipboardManager MyGUI.ClipboardManagerStatic
+---@field ClipboardManager MyGUI.ClipboardManagerStatics
 --- Singleton manager parsing and instantiating XML UI layout resources.
 ---@field LayoutManager MyGUI.LayoutManagerStatic
 --- Singleton manager providing rendering viewport dimensions and texture services.
@@ -15364,6 +15139,42 @@ taskPriority = {
 --- Direction value stored by the circling combat state.
 ---@field circlingDirection number
 
+--- Singleton manager providing access to clipboard data, text copying, and pasting.
+---@class MyGUI.ClipboardManager
+--- Sets clipboard data for the specified data type identifier (such as 'Text').
+---@field setClipboardData fun(self: MyGUI.ClipboardManager, _type: string, _data: string)
+--- Clears clipboard data for the specified data type identifier.
+---@field clearClipboardData fun(self: MyGUI.ClipboardManager, _type: string)
+--- Retrieves clipboard data string for the specified data type identifier.
+---@field getClipboardData fun(self: MyGUI.ClipboardManager, _type: string): string
+--- Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.ClipboardManager
+--- Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
+--- Returns the singleton's class name, `ClipboardManager`.
+---@field getClassTypeName fun(): string
+
+--- An RGBA colour with channels from 0 to 1 (MyGUI `Colour`). Construct with `MyGUI.Colour(red, green, blue, alpha)`, alpha defaulting to 1, or from a string as `parse` reads it.
+---@class MyGUI.Colour
+--- Returns true when every channel equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.Colour, _value: MyGUI.Colour): boolean
+--- Sets the channels; alpha defaults to 1.
+---@field set fun(self: MyGUI.Colour, _red: number, _green: number, _blue: number, _alpha?: number)
+--- Sets every channel to 0.
+---@field clear fun(self: MyGUI.Colour)
+--- Returns the channels as a space-separated string.
+---@field print fun(self: MyGUI.Colour): string
+--- Returns the colour read from `#RRGGBB` or from `red green blue [alpha]`, or `MyGUI.Colour.Zero` when it does not parse.
+---@field parse fun(_value: string): MyGUI.Colour
+--- Opacity, 0 transparent to 1 opaque.
+---@field alpha number
+--- Blue channel, 0 to 1.
+---@field blue number
+--- Green channel, 0 to 1.
+---@field green number
+--- Red channel, 0 to 1.
+---@field red number
+
 --- Engine class `Ogre.ColourValue`.
 ---@class Ogre.ColourValue
 ---@field operator_eq fun(self: Ogre.ColourValue, rhs: Ogre.ColourValue): boolean
@@ -17338,6 +17149,148 @@ taskPriority = {
 --- Visual scaling factor applied to this sub-plant instance.
 ---@field scale number
 
+--- A position and size in floating-point units (MyGUI `types::TCoord`). Construct with `MyGUI.FloatCoord(left, top, width, height)` or from a point and a size.
+---@class MyGUI.FloatCoord
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatCoord): MyGUI.FloatCoord
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatCoord): MyGUI.FloatCoord
+--- Returns the coord moved back by a point, shrunk by a size, or minus another coord field by field (C++ `operator-`; also `-`).
+---@field operator_sub (fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatCoord): MyGUI.FloatCoord)|(fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatPoint): MyGUI.FloatCoord)|(fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatSize): MyGUI.FloatCoord)
+--- Returns the coord moved by a point, grown by a size, or added field by field to another coord (C++ `operator+`; also `+`).
+---@field operator_add (fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatCoord): MyGUI.FloatCoord)|(fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatPoint): MyGUI.FloatCoord)|(fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatSize): MyGUI.FloatCoord)
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.FloatCoord, _obj: MyGUI.FloatCoord): boolean
+--- Returns `left + width`.
+---@field right fun(self: MyGUI.FloatCoord): number
+--- Returns `top + height`.
+---@field bottom fun(self: MyGUI.FloatCoord): number
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.FloatCoord)
+--- Sets `left`, `top`, `width` and `height`.
+---@field set fun(self: MyGUI.FloatCoord, _left: number, _top: number, _width: number, _height: number)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.FloatCoord, _value: MyGUI.FloatCoord)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.FloatCoord): boolean
+--- Returns the position as a point.
+---@field point fun(self: MyGUI.FloatCoord): MyGUI.FloatPoint
+--- Returns the size.
+---@field size fun(self: MyGUI.FloatCoord): MyGUI.FloatSize
+--- Returns true when the point lies inside the coord.
+---@field inside fun(self: MyGUI.FloatCoord, _value: MyGUI.FloatPoint): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.FloatCoord): string
+--- Returns the coord read from a string of four numbers, or a zero coord when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatCoord
+--- Height.
+---@field height number
+--- Horizontal position of the top-left corner.
+---@field left number
+--- Vertical position of the top-left corner.
+---@field top number
+--- Width.
+---@field width number
+
+--- A 2D point in floating-point units (MyGUI `types::TPoint`). Construct with `MyGUI.FloatPoint(left, top)`.
+---@class MyGUI.FloatPoint
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.FloatPoint, _obj: MyGUI.FloatPoint): MyGUI.FloatPoint
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.FloatPoint, _obj: MyGUI.FloatPoint): MyGUI.FloatPoint
+--- Returns this value minus the argument (C++ `operator-`; also the `-` operator).
+---@field operator_sub fun(self: MyGUI.FloatPoint, _obj: MyGUI.FloatPoint): MyGUI.FloatPoint
+--- Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).
+---@field operator_add fun(self: MyGUI.FloatPoint, _obj: MyGUI.FloatPoint): MyGUI.FloatPoint
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.FloatPoint, _obj: MyGUI.FloatPoint): boolean
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.FloatPoint)
+--- Sets `left` and `top`.
+---@field set fun(self: MyGUI.FloatPoint, _left: number, _top: number)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.FloatPoint, _value: MyGUI.FloatPoint)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.FloatPoint): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.FloatPoint): string
+--- Returns the point read from a string of two numbers, or a zero point when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatPoint
+--- Horizontal coordinate.
+---@field left number
+--- Vertical coordinate.
+---@field top number
+
+--- A rectangle by its edges in floating-point units (MyGUI `types::TRect`). Construct with `MyGUI.FloatRect(left, top, right, bottom)`.
+---@class MyGUI.FloatRect
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.FloatRect, _obj: MyGUI.FloatRect): MyGUI.FloatRect
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.FloatRect, _obj: MyGUI.FloatRect): MyGUI.FloatRect
+--- Returns this value minus the argument (C++ `operator-`; also the `-` operator).
+---@field operator_sub fun(self: MyGUI.FloatRect, _obj: MyGUI.FloatRect): MyGUI.FloatRect
+--- Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).
+---@field operator_add fun(self: MyGUI.FloatRect, _obj: MyGUI.FloatRect): MyGUI.FloatRect
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.FloatRect, _obj: MyGUI.FloatRect): boolean
+--- Returns `right - left`.
+---@field width fun(self: MyGUI.FloatRect): number
+--- Returns `bottom - top`.
+---@field height fun(self: MyGUI.FloatRect): number
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.FloatRect)
+--- Sets `left`, `top`, `right` and `bottom`.
+---@field set fun(self: MyGUI.FloatRect, _left: number, _top: number, _right: number, _bottom: number)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.FloatRect, _value: MyGUI.FloatRect)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.FloatRect): boolean
+--- Returns true when the point, or the whole rectangle given, lies inside this rectangle.
+---@field inside (fun(self: MyGUI.FloatRect, _value: MyGUI.FloatRect): boolean)|(fun(self: MyGUI.FloatRect, _value: MyGUI.FloatPoint): boolean)
+--- Returns true when the rectangle overlaps this one.
+---@field intersect fun(self: MyGUI.FloatRect, _value: MyGUI.FloatRect): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.FloatRect): string
+--- Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatRect
+--- Bottom edge.
+---@field bottom number
+--- Left edge.
+---@field left number
+--- Right edge.
+---@field right number
+--- Top edge.
+---@field top number
+
+--- A 2D size in floating-point units (MyGUI `types::TSize`). Construct with `MyGUI.FloatSize(width, height)`.
+---@class MyGUI.FloatSize
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.FloatSize, _obj: MyGUI.FloatSize): MyGUI.FloatSize
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.FloatSize, _obj: MyGUI.FloatSize): MyGUI.FloatSize
+--- Returns this value minus the argument (C++ `operator-`; also the `-` operator).
+---@field operator_sub fun(self: MyGUI.FloatSize, _obj: MyGUI.FloatSize): MyGUI.FloatSize
+--- Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).
+---@field operator_add fun(self: MyGUI.FloatSize, _obj: MyGUI.FloatSize): MyGUI.FloatSize
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.FloatSize, _obj: MyGUI.FloatSize): boolean
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.FloatSize)
+--- Sets `width` and `height`.
+---@field set fun(self: MyGUI.FloatSize, _width: number, _height: number)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.FloatSize, _value: MyGUI.FloatSize)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.FloatSize): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.FloatSize): string
+--- Returns the size read from a string of two numbers, or a zero size when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatSize
+--- Height.
+---@field height number
+--- Width.
+---@field width number
+
 --- Floating screen-space progress bar widget displayed above characters or interactive objects.
 ---@class FloatingProgressBar : ScreenLabelInterface
 --- Updates the progress fill ratio from a numeric value.
@@ -18143,6 +18096,148 @@ taskPriority = {
 
 --- Engine class `Ogre.InstancedEntity`.
 ---@class Ogre.InstancedEntity : Ogre.MovableObject
+
+--- A position and size in integer pixels (MyGUI `types::TCoord`). Construct with `MyGUI.IntCoord(left, top, width, height)` or from a point and a size.
+---@class MyGUI.IntCoord
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.IntCoord, _obj: MyGUI.IntCoord): MyGUI.IntCoord
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.IntCoord, _obj: MyGUI.IntCoord): MyGUI.IntCoord
+--- Returns the coord moved back by a point, shrunk by a size, or minus another coord field by field (C++ `operator-`; also `-`).
+---@field operator_sub (fun(self: MyGUI.IntCoord, _obj: MyGUI.IntCoord): MyGUI.IntCoord)|(fun(self: MyGUI.IntCoord, _obj: MyGUI.IntPoint): MyGUI.IntCoord)|(fun(self: MyGUI.IntCoord, _obj: MyGUI.IntSize): MyGUI.IntCoord)
+--- Returns the coord moved by a point, grown by a size, or added field by field to another coord (C++ `operator+`; also `+`).
+---@field operator_add (fun(self: MyGUI.IntCoord, _obj: MyGUI.IntCoord): MyGUI.IntCoord)|(fun(self: MyGUI.IntCoord, _obj: MyGUI.IntPoint): MyGUI.IntCoord)|(fun(self: MyGUI.IntCoord, _obj: MyGUI.IntSize): MyGUI.IntCoord)
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.IntCoord, _obj: MyGUI.IntCoord): boolean
+--- Returns `left + width`.
+---@field right fun(self: MyGUI.IntCoord): integer
+--- Returns `top + height`.
+---@field bottom fun(self: MyGUI.IntCoord): integer
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.IntCoord)
+--- Sets `left`, `top`, `width` and `height`.
+---@field set fun(self: MyGUI.IntCoord, _left: integer, _top: integer, _width: integer, _height: integer)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.IntCoord, _value: MyGUI.IntCoord)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.IntCoord): boolean
+--- Returns the position as a point.
+---@field point fun(self: MyGUI.IntCoord): MyGUI.IntPoint
+--- Returns the size.
+---@field size fun(self: MyGUI.IntCoord): MyGUI.IntSize
+--- Returns true when the point lies inside the coord.
+---@field inside fun(self: MyGUI.IntCoord, _value: MyGUI.IntPoint): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.IntCoord): string
+--- Returns the coord read from a string of four numbers, or a zero coord when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntCoord
+--- Height.
+---@field height integer
+--- Horizontal position of the top-left corner.
+---@field left integer
+--- Vertical position of the top-left corner.
+---@field top integer
+--- Width.
+---@field width integer
+
+--- A 2D point in integer pixels (MyGUI `types::TPoint`). Construct with `MyGUI.IntPoint(left, top)`.
+---@class MyGUI.IntPoint
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.IntPoint, _obj: MyGUI.IntPoint): MyGUI.IntPoint
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.IntPoint, _obj: MyGUI.IntPoint): MyGUI.IntPoint
+--- Returns this value minus the argument (C++ `operator-`; also the `-` operator).
+---@field operator_sub fun(self: MyGUI.IntPoint, _obj: MyGUI.IntPoint): MyGUI.IntPoint
+--- Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).
+---@field operator_add fun(self: MyGUI.IntPoint, _obj: MyGUI.IntPoint): MyGUI.IntPoint
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.IntPoint, _obj: MyGUI.IntPoint): boolean
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.IntPoint)
+--- Sets `left` and `top`.
+---@field set fun(self: MyGUI.IntPoint, _left: integer, _top: integer)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.IntPoint, _value: MyGUI.IntPoint)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.IntPoint): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.IntPoint): string
+--- Returns the point read from a string of two numbers, or a zero point when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntPoint
+--- Horizontal coordinate.
+---@field left integer
+--- Vertical coordinate.
+---@field top integer
+
+--- A rectangle by its edges in integer pixels (MyGUI `types::TRect`). Construct with `MyGUI.IntRect(left, top, right, bottom)`.
+---@class MyGUI.IntRect
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.IntRect, _obj: MyGUI.IntRect): MyGUI.IntRect
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.IntRect, _obj: MyGUI.IntRect): MyGUI.IntRect
+--- Returns this value minus the argument (C++ `operator-`; also the `-` operator).
+---@field operator_sub fun(self: MyGUI.IntRect, _obj: MyGUI.IntRect): MyGUI.IntRect
+--- Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).
+---@field operator_add fun(self: MyGUI.IntRect, _obj: MyGUI.IntRect): MyGUI.IntRect
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.IntRect, _obj: MyGUI.IntRect): boolean
+--- Returns `right - left`.
+---@field width fun(self: MyGUI.IntRect): integer
+--- Returns `bottom - top`.
+---@field height fun(self: MyGUI.IntRect): integer
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.IntRect)
+--- Sets `left`, `top`, `right` and `bottom`.
+---@field set fun(self: MyGUI.IntRect, _left: integer, _top: integer, _right: integer, _bottom: integer)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.IntRect, _value: MyGUI.IntRect)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.IntRect): boolean
+--- Returns true when the point, or the whole rectangle given, lies inside this rectangle.
+---@field inside (fun(self: MyGUI.IntRect, _value: MyGUI.IntRect): boolean)|(fun(self: MyGUI.IntRect, _value: MyGUI.IntPoint): boolean)
+--- Returns true when the rectangle overlaps this one.
+---@field intersect fun(self: MyGUI.IntRect, _value: MyGUI.IntRect): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.IntRect): string
+--- Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntRect
+--- Bottom edge.
+---@field bottom integer
+--- Left edge.
+---@field left integer
+--- Right edge.
+---@field right integer
+--- Top edge.
+---@field top integer
+
+--- A 2D size in integer pixels (MyGUI `types::TSize`). Construct with `MyGUI.IntSize(width, height)`.
+---@class MyGUI.IntSize
+--- Subtracts the argument from this value in place (C++ `operator-=`).
+---@field operator_sub_assign fun(self: MyGUI.IntSize, _obj: MyGUI.IntSize): MyGUI.IntSize
+--- Adds the argument to this value in place (C++ `operator+=`).
+---@field operator_add_assign fun(self: MyGUI.IntSize, _obj: MyGUI.IntSize): MyGUI.IntSize
+--- Returns this value minus the argument (C++ `operator-`; also the `-` operator).
+---@field operator_sub fun(self: MyGUI.IntSize, _obj: MyGUI.IntSize): MyGUI.IntSize
+--- Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).
+---@field operator_add fun(self: MyGUI.IntSize, _obj: MyGUI.IntSize): MyGUI.IntSize
+--- Returns true when every field equals the argument's (C++ `operator==`; also `==`).
+---@field operator_eq fun(self: MyGUI.IntSize, _obj: MyGUI.IntSize): boolean
+--- Sets every field to 0.
+---@field clear fun(self: MyGUI.IntSize)
+--- Sets `width` and `height`.
+---@field set fun(self: MyGUI.IntSize, _width: integer, _height: integer)
+--- Exchanges the fields of this value and the argument.
+---@field swap fun(self: MyGUI.IntSize, _value: MyGUI.IntSize)
+--- Returns true when every field is 0.
+---@field empty fun(self: MyGUI.IntSize): boolean
+--- Returns the fields as a space-separated string, the form `parse` reads.
+---@field print fun(self: MyGUI.IntSize): string
+--- Returns the size read from a string of two numbers, or a zero size when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntSize
+--- Height.
+---@field height integer
+--- Width.
+---@field width integer
 
 --- Developer and editor GUI window for inspecting, editing, saving, and loading building interior and exterior furniture layouts.
 ---@class InteriorModeButtonWindow : BaseLayout
@@ -26516,16 +26611,33 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.ClipboardManager` global table.
 ---@class MyGUI.ClipboardManagerStatics
+--- Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.
 ---@field getInstance fun(): MyGUI.ClipboardManager
+--- Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created.
 ---@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
+--- Returns the singleton's class name, `ClipboardManager`.
 ---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `MyGUI.Colour` global table.
 ---@class MyGUI.ColourStatics
---- Constructs a new Colour instance with the given red, green, blue, and alpha channel floats (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number, arg3?: number, arg4?: number): MyGUI.Colour
---- Parses a hex or decimal color string into a Colour instance.
+---@overload fun(): MyGUI.Colour
+---@overload fun(other: MyGUI.Colour): MyGUI.Colour
+---@overload fun(_value: string): MyGUI.Colour
+---@overload fun(_red: number, _green: number, _blue: number, _alpha?: number): MyGUI.Colour
+--- Returns the colour read from `#RRGGBB` or from `red green blue [alpha]`, or `MyGUI.Colour.Zero` when it does not parse.
 ---@field parse fun(_value: string): MyGUI.Colour
+--- All channels 0, a fresh copy.
+---@field Zero MyGUI.Colour
+--- Opaque black, a fresh copy.
+---@field Black MyGUI.Colour
+--- Opaque white, a fresh copy.
+---@field White MyGUI.Colour
+--- Opaque red, a fresh copy.
+---@field Red MyGUI.Colour
+--- Opaque green, a fresh copy.
+---@field Green MyGUI.Colour
+--- Opaque blue, a fresh copy.
+---@field Blue MyGUI.Colour
 
 --- Static functions registered on the `Ogre.ColourValue` global table.
 ---@class Ogre.ColourValueStatics
@@ -26573,23 +26685,36 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.FloatCoord` global table.
 ---@class MyGUI.FloatCoordStatics
---- Constructs a new bounding coordinate instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number, arg3?: number, arg4?: number): MyGUI.FloatCoord
+---@overload fun(): MyGUI.FloatCoord
+---@overload fun(_obj: MyGUI.FloatCoord): MyGUI.FloatCoord
+---@overload fun(_point: MyGUI.FloatPoint, _size: MyGUI.FloatSize): MyGUI.FloatCoord
+---@overload fun(_left: number, _top: number, _width: number, _height: number): MyGUI.FloatCoord
+--- Returns the coord read from a string of four numbers, or a zero coord when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatCoord
 
 --- Static functions registered on the `MyGUI.FloatPoint` global table.
 ---@class MyGUI.FloatPointStatics
---- Constructs a new coordinate value instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number): MyGUI.FloatPoint
+---@overload fun(): MyGUI.FloatPoint
+---@overload fun(_obj: MyGUI.FloatPoint): MyGUI.FloatPoint
+---@overload fun(_left: number, _top: number): MyGUI.FloatPoint
+--- Returns the point read from a string of two numbers, or a zero point when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatPoint
 
 --- Static functions registered on the `MyGUI.FloatRect` global table.
 ---@class MyGUI.FloatRectStatics
---- Constructs a new bounding rectangle instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number, arg3?: number, arg4?: number): MyGUI.FloatRect
+---@overload fun(): MyGUI.FloatRect
+---@overload fun(_obj: MyGUI.FloatRect): MyGUI.FloatRect
+---@overload fun(_left: number, _top: number, _right: number, _bottom: number): MyGUI.FloatRect
+--- Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatRect
 
 --- Static functions registered on the `MyGUI.FloatSize` global table.
 ---@class MyGUI.FloatSizeStatics
---- Constructs a new dimension value instance in normalized float units (0.0 to 1.0).
----@field new fun(arg1?: number, arg2?: number): MyGUI.FloatSize
+---@overload fun(): MyGUI.FloatSize
+---@overload fun(_obj: MyGUI.FloatSize): MyGUI.FloatSize
+---@overload fun(_width: number, _height: number): MyGUI.FloatSize
+--- Returns the size read from a string of two numbers, or a zero size when it does not parse.
+---@field parse fun(_value: string): MyGUI.FloatSize
 
 --- Static functions registered on the `FoliageSystem` global table.
 ---@class FoliageSystemStatics
@@ -26630,23 +26755,36 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.IntCoord` global table.
 ---@class MyGUI.IntCoordStatics
---- Constructs a new bounding coordinate instance (position and size) in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer, arg3?: integer, arg4?: integer): MyGUI.IntCoord
+---@overload fun(): MyGUI.IntCoord
+---@overload fun(_obj: MyGUI.IntCoord): MyGUI.IntCoord
+---@overload fun(_point: MyGUI.IntPoint, _size: MyGUI.IntSize): MyGUI.IntCoord
+---@overload fun(_left: integer, _top: integer, _width: integer, _height: integer): MyGUI.IntCoord
+--- Returns the coord read from a string of four numbers, or a zero coord when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntCoord
 
 --- Static functions registered on the `MyGUI.IntPoint` global table.
 ---@class MyGUI.IntPointStatics
---- Constructs a new coordinate value instance in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer): MyGUI.IntPoint
+---@overload fun(): MyGUI.IntPoint
+---@overload fun(_obj: MyGUI.IntPoint): MyGUI.IntPoint
+---@overload fun(_left: integer, _top: integer): MyGUI.IntPoint
+--- Returns the point read from a string of two numbers, or a zero point when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntPoint
 
 --- Static functions registered on the `MyGUI.IntRect` global table.
 ---@class MyGUI.IntRectStatics
---- Constructs a new bounding rectangle instance (left, top, right, bottom) in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer, arg3?: integer, arg4?: integer): MyGUI.IntRect
+---@overload fun(): MyGUI.IntRect
+---@overload fun(_obj: MyGUI.IntRect): MyGUI.IntRect
+---@overload fun(_left: integer, _top: integer, _right: integer, _bottom: integer): MyGUI.IntRect
+--- Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntRect
 
 --- Static functions registered on the `MyGUI.IntSize` global table.
 ---@class MyGUI.IntSizeStatics
---- Constructs a new dimension value instance in integer pixel units.
----@field new fun(arg1?: integer, arg2?: integer): MyGUI.IntSize
+---@overload fun(): MyGUI.IntSize
+---@overload fun(_obj: MyGUI.IntSize): MyGUI.IntSize
+---@overload fun(_width: integer, _height: integer): MyGUI.IntSize
+--- Returns the size read from a string of two numbers, or a zero size when it does not parse.
+---@field parse fun(_value: string): MyGUI.IntSize
 
 --- Static functions registered on the `InteriorModeButtonWindow` global table.
 ---@class InteriorModeButtonWindowStatics
@@ -27308,35 +27446,10 @@ Building = {}
 ---@diagnostic disable-next-line: missing-fields
 CharStats = {}
 
---- Global table exposing the MyGUI clipboard-manager singleton.
----@type MyGUI.ClipboardManagerStatic
----@diagnostic disable-next-line: missing-fields
-ClipboardManager = {}
-
 --- Registers Lua handlers for engine events. An event's engine hook is installed when its first handler is registered.
 ---@type KenshiLua.Events
 ---@diagnostic disable-next-line: missing-fields
 Events = {}
-
---- Global alias of MyGUI.FloatCoord.
----@type MyGUI.FloatCoordConstructor
----@diagnostic disable-next-line: missing-fields
-FloatCoord = {}
-
---- Global alias of MyGUI.FloatPoint.
----@type MyGUI.FloatPointConstructor
----@diagnostic disable-next-line: missing-fields
-FloatPoint = {}
-
---- Global alias of MyGUI.FloatRect.
----@type MyGUI.FloatRectConstructor
----@diagnostic disable-next-line: missing-fields
-FloatRect = {}
-
---- Global alias of MyGUI.FloatSize.
----@type MyGUI.FloatSizeConstructor
----@diagnostic disable-next-line: missing-fields
-FloatSize = {}
 
 --- Static utility table for HavokCharacter physics controllers.
 ---@type HavokCharacterStatic

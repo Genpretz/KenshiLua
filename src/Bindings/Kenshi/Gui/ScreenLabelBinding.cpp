@@ -6,7 +6,7 @@
 #include "ScreenLabelInterfaceBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/ColourBinding.h"
 
 namespace KenshiLua
 {

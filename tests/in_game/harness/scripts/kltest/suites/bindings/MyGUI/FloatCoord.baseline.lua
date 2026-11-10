@@ -9,19 +9,30 @@ local class = {
     short_name = "FloatCoord",
     metatable = "KenshiLua.MyGUI.FloatCoord",
     class_table = "MyGUI.FloatCoord",
-    custom_indexer = true,
+    custom_indexer = false,
     methods = {
-        { name = "new", static = true },
+        { name = "bottom", static = false },
+        { name = "clear", static = false },
+        { name = "empty", static = false },
+        { name = "inside", static = false },
+        { name = "operator_add", static = false },
+        { name = "operator_add_assign", static = false },
+        { name = "operator_eq", static = false },
+        { name = "operator_sub", static = false },
+        { name = "operator_sub_assign", static = false },
+        { name = "parse", static = true },
+        { name = "point", static = false },
+        { name = "print", static = false },
+        { name = "right", static = false },
+        { name = "set", static = false },
+        { name = "size", static = false },
+        { name = "swap", static = false },
     },
     properties = {
-        { name = "h", readable = true, writable = true },
         { name = "height", readable = true, writable = true },
         { name = "left", readable = true, writable = true },
         { name = "top", readable = true, writable = true },
-        { name = "w", readable = true, writable = true },
         { name = "width", readable = true, writable = true },
-        { name = "x", readable = true, writable = true },
-        { name = "y", readable = true, writable = true },
     },
     chain = {},
     enums = {},
@@ -42,51 +53,27 @@ runner.register_menu_suite("bindings/MyGUI/FloatCoord/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.FloatCoord.h: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.FloatCoord.height: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["h"], { kind = "any" }, "MyGUI.FloatCoord.h")
+            baseline.expect_lua_type(t, inst["height"], { kind = "primitive", name = "number" }, "MyGUI.FloatCoord.height")
         end)
     end)
 
-    ctx.test("MyGUI.FloatCoord.height: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.FloatCoord.left: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["height"], { kind = "any" }, "MyGUI.FloatCoord.height")
+            baseline.expect_lua_type(t, inst["left"], { kind = "primitive", name = "number" }, "MyGUI.FloatCoord.left")
         end)
     end)
 
-    ctx.test("MyGUI.FloatCoord.left: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.FloatCoord.top: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["left"], { kind = "any" }, "MyGUI.FloatCoord.left")
+            baseline.expect_lua_type(t, inst["top"], { kind = "primitive", name = "number" }, "MyGUI.FloatCoord.top")
         end)
     end)
 
-    ctx.test("MyGUI.FloatCoord.top: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.FloatCoord.width: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["top"], { kind = "any" }, "MyGUI.FloatCoord.top")
-        end)
-    end)
-
-    ctx.test("MyGUI.FloatCoord.w: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["w"], { kind = "any" }, "MyGUI.FloatCoord.w")
-        end)
-    end)
-
-    ctx.test("MyGUI.FloatCoord.width: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["width"], { kind = "any" }, "MyGUI.FloatCoord.width")
-        end)
-    end)
-
-    ctx.test("MyGUI.FloatCoord.x: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["x"], { kind = "any" }, "MyGUI.FloatCoord.x")
-        end)
-    end)
-
-    ctx.test("MyGUI.FloatCoord.y: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["y"], { kind = "any" }, "MyGUI.FloatCoord.y")
+            baseline.expect_lua_type(t, inst["width"], { kind = "primitive", name = "number" }, "MyGUI.FloatCoord.width")
         end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -8,7 +8,7 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 41 | 26 | 0 | 15 | 538 | 28 | 510 | 244 | 3 |
+| MyGUI | 41 | 26 | 0 | 15 | 613 | 62 | 551 | 218 | 28 |
 | Ogre | 68 | 57 | 11 | 0 | 1441 | 79 | 1362 | 264 | 52 |
 
 ## MyGUI
@@ -20,24 +20,24 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.Button | menu | lua | 6 | 0 | 5 | none |
 | MyGUI.Canvas | menu | none | 4 | 0 | 17 | no provider |
 | MyGUI.ClipboardManager | menu | lua | 3 | 3 | 3 | none |
-| MyGUI.Colour | menu | construct | 11 | 0 | 6 | declared type any |
+| MyGUI.Colour | menu | construct | 7 | 4 | 3 | none |
 | MyGUI.ComboBox | menu | none | 10 | 0 | 29 | no provider |
 | MyGUI.DDContainer | menu | none | 4 | 0 | 3 | no provider |
 | MyGUI.EditBox | menu | lua | 7 | 0 | 34 | none |
 | MyGUI.EnumeratorLayerSnapshot | menu | lua | 3 | 0 | 2 | none |
 | MyGUI.EnumeratorWidgetPtrSnapshot | menu | steps | 3 | 0 | 2 | none |
-| MyGUI.FloatCoord | menu | construct | 11 | 0 | 9 | declared type any |
-| MyGUI.FloatPoint | menu | construct | 7 | 0 | 5 | declared type any |
-| MyGUI.FloatRect | menu | construct | 9 | 0 | 7 | declared type any |
-| MyGUI.FloatSize | menu | construct | 7 | 0 | 5 | declared type any |
+| MyGUI.FloatCoord | menu | construct | 7 | 2 | 15 | none |
+| MyGUI.FloatPoint | menu | construct | 5 | 2 | 11 | none |
+| MyGUI.FloatRect | menu | construct | 7 | 2 | 14 | none |
+| MyGUI.FloatSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.Gui | menu | steps | 3 | 0 | 11 | none |
 | MyGUI.ILayer | menu | lua | 3 | 0 | 4 | none |
 | MyGUI.ImageBox | menu | none | 4 | 0 | 11 | no provider |
 | MyGUI.InputManager | menu | lua | 3 | 0 | 20 | none |
-| MyGUI.IntCoord | menu | construct | 13 | 0 | 11 | declared type any |
-| MyGUI.IntPoint | menu | construct | 7 | 0 | 5 | declared type any |
-| MyGUI.IntRect | menu | construct | 9 | 0 | 7 | declared type any |
-| MyGUI.IntSize | menu | construct | 7 | 0 | 5 | declared type any |
+| MyGUI.IntCoord | menu | construct | 7 | 4 | 14 | none |
+| MyGUI.IntPoint | menu | construct | 5 | 4 | 9 | none |
+| MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
+| MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.ItemBox | menu | none | 4 | 0 | 14 | no provider |
 | MyGUI.LayerManager | menu | lua | 3 | 0 | 11 | none |
 | MyGUI.LayoutManager | menu | lua | 3 | 0 | 3 | none |

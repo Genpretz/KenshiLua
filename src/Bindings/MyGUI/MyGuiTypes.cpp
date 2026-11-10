@@ -23,7 +23,11 @@
 #include "Bindings/MyGUI/PopupMenuBinding.h"
 #include "Bindings/MyGUI/MenuControlBinding.h"
 #include "Bindings/MyGUI/MenuItemBinding.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/IntPointBinding.h"
+#include "Bindings/MyGUI/IntSizeBinding.h"
+#include "Bindings/MyGUI/IntCoordBinding.h"
+#include "Bindings/MyGUI/IntRectBinding.h"
+#include "Bindings/MyGUI/ColourBinding.h"
 #include "Bindings/MyGUI/EnumeratorWidgetPtrSnapshotBinding.h"
 #include "Lua/BindingHelpers.h"
 #include <algorithm>

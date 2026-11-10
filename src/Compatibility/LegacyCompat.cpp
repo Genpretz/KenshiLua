@@ -832,6 +832,128 @@ namespace KenshiLua
                 return clipboardGetText(L);
             }
 
+            // Short field names the hand-written value types accepted beside MyGUI's own
+            // (IntPoint.x for left). The generated getters run without upvalues, so the alias is
+            // resolved in __index and __newindex before the generic property dispatch.
+            struct ValueFieldAlias
+            {
+                const char* metatable;
+                const char* legacy;
+                const char* field;
+            };
+
+            static const ValueFieldAlias g_valueFieldAliases[] = {
+                { "KenshiLua.MyGUI.IntPoint", "x", "left" },
+                { "KenshiLua.MyGUI.IntPoint", "y", "top" },
+                { "KenshiLua.MyGUI.FloatPoint", "x", "left" },
+                { "KenshiLua.MyGUI.FloatPoint", "y", "top" },
+                { "KenshiLua.MyGUI.IntSize", "w", "width" },
+                { "KenshiLua.MyGUI.IntSize", "h", "height" },
+                { "KenshiLua.MyGUI.FloatSize", "w", "width" },
+                { "KenshiLua.MyGUI.FloatSize", "h", "height" },
+                { "KenshiLua.MyGUI.IntCoord", "x", "left" },
+                { "KenshiLua.MyGUI.IntCoord", "y", "top" },
+                { "KenshiLua.MyGUI.IntCoord", "w", "width" },
+                { "KenshiLua.MyGUI.IntCoord", "h", "height" },
+                { "KenshiLua.MyGUI.FloatCoord", "x", "left" },
+                { "KenshiLua.MyGUI.FloatCoord", "y", "top" },
+                { "KenshiLua.MyGUI.FloatCoord", "w", "width" },
+                { "KenshiLua.MyGUI.FloatCoord", "h", "height" },
+                { "KenshiLua.MyGUI.Colour", "r", "red" },
+                { "KenshiLua.MyGUI.Colour", "g", "green" },
+                { "KenshiLua.MyGUI.Colour", "b", "blue" },
+                { "KenshiLua.MyGUI.Colour", "a", "alpha" }
+            };
+
+            static const ValueFieldAlias* findValueFieldAlias(lua_State* L, int objectIndex)
+            {
+                if (lua_type(L, 2) != LUA_TSTRING || !lua_getmetatable(L, objectIndex))
+                    return nullptr;
+                const char* key = lua_tostring(L, 2);
+                lua_getfield(L, -1, "__name");
+                const char* name = lua_tostring(L, -1);
+                const ValueFieldAlias* found = nullptr;
+                for (size_t i = 0; name && i < sizeof(g_valueFieldAliases) / sizeof(g_valueFieldAliases[0]); ++i)
+                {
+                    const ValueFieldAlias& alias = g_valueFieldAliases[i];
+                    if (strcmp(name, alias.metatable) == 0 && strcmp(key, alias.legacy) == 0)
+                    {
+                        found = &alias;
+                        break;
+                    }
+                }
+                lua_pop(L, 2);
+                return found;
+            }
+
+            static void warnValueFieldAlias(lua_State* L, const ValueFieldAlias& alias)
+            {
+                const std::string type(alias.metatable + strlen("KenshiLua."));
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated field",
+                    type + "." + alias.legacy, type + "." + alias.field);
+            }
+
+            static int lua_compat_valueIndex(lua_State* L)
+            {
+                if (const ValueFieldAlias* alias = findValueFieldAlias(L, 1))
+                {
+                    warnValueFieldAlias(L, *alias);
+                    lua_settop(L, 1);
+                    lua_pushstring(L, alias->field);
+                }
+                return genericPropertyIndex(L);
+            }
+
+            static int lua_compat_valueNewIndex(lua_State* L)
+            {
+                if (const ValueFieldAlias* alias = findValueFieldAlias(L, 1))
+                {
+                    warnValueFieldAlias(L, *alias);
+                    lua_pushstring(L, alias->field);
+                    lua_replace(L, 2);
+                }
+                return genericPropertyNewIndex(L);
+            }
+
+            // MyGUI.IntPoint.new(left, top) and the other value constructors: every argument was
+            // optional, defaulting to 0 (1 for Colour). The C++ form is MyGUI.IntPoint(left, top).
+            struct ValueConstructorAlias
+            {
+                const char* name;
+                const char* params;
+                int argc;
+                lua_Number defaultValue;
+            };
+
+            static const ValueConstructorAlias g_valueConstructorAliases[] = {
+                { "IntPoint", "left, top", 2, 0 },
+                { "IntSize", "width, height", 2, 0 },
+                { "IntCoord", "left, top, width, height", 4, 0 },
+                { "IntRect", "left, top, right, bottom", 4, 0 },
+                { "FloatPoint", "left, top", 2, 0 },
+                { "FloatSize", "width, height", 2, 0 },
+                { "FloatCoord", "left, top, width, height", 4, 0 },
+                { "FloatRect", "left, top, right, bottom", 4, 0 },
+                { "Colour", "red, green, blue, alpha", 4, 1 }
+            };
+
+            // Upvalues: 1 = the class table, 2 = the index into g_valueConstructorAliases.
+            static int lua_compat_valueNew(lua_State* L)
+            {
+                const ValueConstructorAlias& alias = g_valueConstructorAliases[lua_tointeger(L, lua_upvalueindex(2))];
+                const std::string type = std::string("MyGUI.") + alias.name;
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    type + ".new(" + alias.params + ")", type + "(" + alias.params + ")");
+                lua_Number values[4];
+                for (int i = 0; i < alias.argc; ++i)
+                    values[i] = luaL_optnumber(L, i + 1, alias.defaultValue);
+                lua_pushvalue(L, lua_upvalueindex(1));
+                for (int i = 0; i < alias.argc; ++i)
+                    lua_pushnumber(L, values[i]);
+                lua_call(L, alias.argc, 1);
+                return 1;
+            }
+
             static int lua_compat_resetKeyFocus(lua_State* L)
             {
                 if (MyGUI::InputManager::getInstancePtr())
@@ -1636,6 +1758,43 @@ namespace KenshiLua
                 lua_setfield(L, -2, "getText");
             }
             lua_pop(L, 1);
+
+            // Runs before any value is pushed, so the owned metatables pushValue derives later
+            // copy these __index and __newindex functions.
+            for (size_t i = 0; i < sizeof(g_valueConstructorAliases) / sizeof(g_valueConstructorAliases[0]); ++i)
+            {
+                const std::string metatable = std::string("KenshiLua.MyGUI.") + g_valueConstructorAliases[i].name;
+                luaL_getmetatable(L, metatable.c_str());
+                if (lua_istable(L, -1))
+                {
+                    lua_pushcfunction(L, lua_compat_valueIndex);
+                    lua_setfield(L, -2, "__index");
+                    lua_pushcfunction(L, lua_compat_valueNewIndex);
+                    lua_setfield(L, -2, "__newindex");
+                }
+                lua_pop(L, 1);
+
+                lua_getglobal(L, "MyGUI");
+                if (lua_istable(L, -1))
+                {
+                    lua_getfield(L, -1, g_valueConstructorAliases[i].name);
+                    if (lua_istable(L, -1))
+                    {
+                        lua_getfield(L, -1, "new");
+                        const bool hasNew = !lua_isnil(L, -1);
+                        lua_pop(L, 1);
+                        if (!hasNew)
+                        {
+                            lua_pushvalue(L, -1);
+                            lua_pushinteger(L, (lua_Integer)i);
+                            lua_pushcclosure(L, lua_compat_valueNew, 2);
+                            lua_setfield(L, -2, "new");
+                        }
+                    }
+                    lua_pop(L, 1);
+                }
+                lua_pop(L, 1);
+            }
 
             // 2. Metatable methods across all MyGUI widget types
             static const char* const s_widgetMetatables[] = {

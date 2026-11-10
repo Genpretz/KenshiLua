@@ -53324,52 +53324,254 @@
     },
     {
       "binding": "ColourBinding",
-      "generated": false,
+      "constants": [
+        {
+          "cpp": "MyGUI::Colour::Zero",
+          "name": "Zero",
+          "type": "MyGUI.Colour",
+          "type_source": "class_index"
+        },
+        {
+          "cpp": "MyGUI::Colour::Black",
+          "name": "Black",
+          "type": "MyGUI.Colour",
+          "type_source": "class_index"
+        },
+        {
+          "cpp": "MyGUI::Colour::White",
+          "name": "White",
+          "type": "MyGUI.Colour",
+          "type_source": "class_index"
+        },
+        {
+          "cpp": "MyGUI::Colour::Red",
+          "name": "Red",
+          "type": "MyGUI.Colour",
+          "type_source": "class_index"
+        },
+        {
+          "cpp": "MyGUI::Colour::Green",
+          "name": "Green",
+          "type": "MyGUI.Colour",
+          "type_source": "class_index"
+        },
+        {
+          "cpp": "MyGUI::Colour::Blue",
+          "name": "Blue",
+          "type": "MyGUI.Colour",
+          "type_source": "class_index"
+        }
+      ],
+      "constructors": [
+        [],
+        [
+          {
+            "name": "other",
+            "optional": false,
+            "type": "MyGUI.Colour"
+          }
+        ],
+        [
+          {
+            "name": "_value",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        [
+          {
+            "name": "_red",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_green",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_blue",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_alpha",
+            "optional": true,
+            "type": "number"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::Colour",
+      "generated": true,
       "global_names": [
         "MyGUI.Colour"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_Colour.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.Colour",
       "metatable": "KenshiLua.MyGUI.Colour",
       "methods": [
         {
-          "callback": "Colour_new",
-          "name": "new",
+          "callback": "ColourBinding::operator_eq",
+          "cpp": [
+            "MyGUI::Colour::operator==(const MyGUI::Colour&) const"
+          ],
+          "name": "operator_eq",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.Colour"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.Colour"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ColourBinding::set",
+          "cpp": [
+            "MyGUI::Colour::set(float, float, float, float)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_red",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_green",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_blue",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_alpha",
+                    "optional": true,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_red",
+                "optional": false,
                 "type": "number"
               },
               {
-                "name": "arg2",
-                "optional": true,
+                "name": "_green",
+                "optional": false,
                 "type": "number"
               },
               {
-                "name": "arg3",
-                "optional": true,
+                "name": "_blue",
+                "optional": false,
                 "type": "number"
               },
               {
-                "name": "arg4",
+                "name": "_alpha",
                 "optional": true,
                 "type": "number"
               }
             ],
-            "returns": [
-              "MyGUI.Colour"
-            ]
+            "returns": [],
+            "type_source": "provenance"
           },
-          "static": true
+          "static": false
         },
         {
-          "callback": "Colour_parse",
+          "callback": "ColourBinding::clear",
+          "cpp": [
+            "MyGUI::Colour::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ColourBinding::print",
+          "cpp": [
+            "MyGUI::Colour::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ColourBinding::parse",
+          "cpp": [
+            "MyGUI::Colour::parse(const std::string&)"
+          ],
           "name": "parse",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Colour"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_value",
@@ -53380,7 +53582,7 @@
             "returns": [
               "MyGUI.Colour"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -53390,49 +53592,37 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "a"
-        },
-        {
-          "access": "readwrite",
+          "cpp_type": "float",
           "name": "alpha",
           "type": "number",
-          "type_source": "header"
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "b"
-        },
-        {
-          "access": "readwrite",
+          "cpp_type": "float",
           "name": "blue",
           "type": "number",
-          "type_source": "header"
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "g"
-        },
-        {
-          "access": "readwrite",
+          "cpp_type": "float",
           "name": "green",
           "type": "number",
-          "type_source": "header"
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "r"
-        },
-        {
-          "access": "readwrite",
+          "cpp_type": "float",
           "name": "red",
           "type": "number",
-          "type_source": "header"
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/ColourBinding.cpp"
     },
     {
       "binding": "ColourValueBinding",
@@ -76283,45 +76473,605 @@
     },
     {
       "binding": "FloatCoordBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.FloatCoord"
+          }
+        ],
+        [
+          {
+            "name": "_point",
+            "optional": false,
+            "type": "MyGUI.FloatPoint"
+          },
+          {
+            "name": "_size",
+            "optional": false,
+            "type": "MyGUI.FloatSize"
+          }
+        ],
+        [
+          {
+            "name": "_left",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_top",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_width",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_height",
+            "optional": false,
+            "type": "number"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TCoord<float>",
+      "generated": true,
       "global_names": [
         "MyGUI.FloatCoord"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TCoord.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatCoord",
       "metatable": "KenshiLua.MyGUI.FloatCoord",
       "methods": [
         {
-          "callback": "FloatCoord_new",
-          "name": "new",
+          "callback": "FloatCoordBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TCoord::operator-=(const MyGUI::types::TCoord<float>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg3",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg4",
-                "optional": true,
-                "type": "number"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatCoord"
               }
             ],
             "returns": [
               "MyGUI.FloatCoord"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TCoord::operator+=(const MyGUI::types::TCoord<float>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatCoord"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TCoord::operator-(const MyGUI::types::TCoord<float>&) const",
+            "MyGUI::types::TCoord::operator-(const MyGUI::types::TPoint<float>&) const",
+            "MyGUI::types::TCoord::operator-(const MyGUI::types::TSize<float>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatCoord|MyGUI.FloatPoint|MyGUI.FloatSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TCoord::operator+(const MyGUI::types::TCoord<float>&) const",
+            "MyGUI::types::TCoord::operator+(const MyGUI::types::TPoint<float>&) const",
+            "MyGUI::types::TCoord::operator+(const MyGUI::types::TSize<float>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatCoord|MyGUI.FloatPoint|MyGUI.FloatSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TCoord::operator==(const MyGUI::types::TCoord<float>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatCoord"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::right",
+          "cpp": [
+            "MyGUI::types::TCoord::right() const"
+          ],
+          "name": "right",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "number"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "number"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::bottom",
+          "cpp": [
+            "MyGUI::types::TCoord::bottom() const"
+          ],
+          "name": "bottom",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "number"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "number"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::clear",
+          "cpp": [
+            "MyGUI::types::TCoord::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::set",
+          "cpp": [
+            "MyGUI::types::TCoord::set(const float&, const float&, const float&, const float&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_left",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_top",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_width",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_height",
+                "optional": false,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::swap",
+          "cpp": [
+            "MyGUI::types::TCoord::swap(MyGUI::types::TCoord<float>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatCoord"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::empty",
+          "cpp": [
+            "MyGUI::types::TCoord::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::point",
+          "cpp": [
+            "MyGUI::types::TCoord::point() const"
+          ],
+          "name": "point",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.FloatPoint"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.FloatPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::size",
+          "cpp": [
+            "MyGUI::types::TCoord::size() const"
+          ],
+          "name": "size",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.FloatSize"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.FloatSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::inside",
+          "cpp": [
+            "MyGUI::types::TCoord::inside(const MyGUI::types::TPoint<float>&) const"
+          ],
+          "name": "inside",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::print",
+          "cpp": [
+            "MyGUI::types::TCoord::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatCoordBinding::parse",
+          "cpp": [
+            "MyGUI::types::TCoord::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatCoord"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -76331,73 +77081,418 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "h"
+          "cpp_type": "float",
+          "name": "height",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "height"
+          "cpp_type": "float",
+          "name": "left",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "left"
+          "cpp_type": "float",
+          "name": "top",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "top"
-        },
-        {
-          "access": "readwrite",
-          "name": "w"
-        },
-        {
-          "access": "readwrite",
-          "name": "width"
-        },
-        {
-          "access": "readwrite",
-          "name": "x"
-        },
-        {
-          "access": "readwrite",
-          "name": "y"
+          "cpp_type": "float",
+          "name": "width",
+          "type": "number",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/FloatCoordBinding.cpp"
     },
     {
       "binding": "FloatPointBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.FloatPoint"
+          }
+        ],
+        [
+          {
+            "name": "_left",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_top",
+            "optional": false,
+            "type": "number"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TPoint<float>",
+      "generated": true,
       "global_names": [
         "MyGUI.FloatPoint"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TPoint.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatPoint",
       "metatable": "KenshiLua.MyGUI.FloatPoint",
       "methods": [
         {
-          "callback": "FloatPoint_new",
-          "name": "new",
+          "callback": "FloatPointBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TPoint::operator-=(const MyGUI::types::TPoint<float>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatPoint"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "number"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
               }
             ],
             "returns": [
               "MyGUI.FloatPoint"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TPoint::operator+=(const MyGUI::types::TPoint<float>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TPoint::operator-(const MyGUI::types::TPoint<float>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TPoint::operator+(const MyGUI::types::TPoint<float>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TPoint::operator==(const MyGUI::types::TPoint<float>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::clear",
+          "cpp": [
+            "MyGUI::types::TPoint::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::set",
+          "cpp": [
+            "MyGUI::types::TPoint::set(const float&, const float&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_left",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_top",
+                "optional": false,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::swap",
+          "cpp": [
+            "MyGUI::types::TPoint::swap(MyGUI::types::TPoint<float>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatPoint"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::empty",
+          "cpp": [
+            "MyGUI::types::TPoint::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::print",
+          "cpp": [
+            "MyGUI::types::TPoint::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatPointBinding::parse",
+          "cpp": [
+            "MyGUI::types::TPoint::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatPoint"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -76407,67 +77502,563 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "left"
+          "cpp_type": "float",
+          "name": "left",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "top"
-        },
-        {
-          "access": "readwrite",
-          "name": "x"
-        },
-        {
-          "access": "readwrite",
-          "name": "y"
+          "cpp_type": "float",
+          "name": "top",
+          "type": "number",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/FloatPointBinding.cpp"
     },
     {
       "binding": "FloatRectBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.FloatRect"
+          }
+        ],
+        [
+          {
+            "name": "_left",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_top",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_right",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_bottom",
+            "optional": false,
+            "type": "number"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TRect<float>",
+      "generated": true,
       "global_names": [
         "MyGUI.FloatRect"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TRect.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatRect",
       "metatable": "KenshiLua.MyGUI.FloatRect",
       "methods": [
         {
-          "callback": "FloatRect_new",
-          "name": "new",
+          "callback": "FloatRectBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TRect::operator-=(const MyGUI::types::TRect<float>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatRect"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg3",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg4",
-                "optional": true,
-                "type": "number"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
               }
             ],
             "returns": [
               "MyGUI.FloatRect"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TRect::operator+=(const MyGUI::types::TRect<float>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TRect::operator-(const MyGUI::types::TRect<float>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TRect::operator+(const MyGUI::types::TRect<float>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TRect::operator==(const MyGUI::types::TRect<float>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::width",
+          "cpp": [
+            "MyGUI::types::TRect::width() const"
+          ],
+          "name": "width",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "number"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "number"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::height",
+          "cpp": [
+            "MyGUI::types::TRect::height() const"
+          ],
+          "name": "height",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "number"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "number"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::clear",
+          "cpp": [
+            "MyGUI::types::TRect::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::set",
+          "cpp": [
+            "MyGUI::types::TRect::set(const float&, const float&, const float&, const float&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_right",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_bottom",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_left",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_top",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_right",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_bottom",
+                "optional": false,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::swap",
+          "cpp": [
+            "MyGUI::types::TRect::swap(MyGUI::types::TRect<float>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::empty",
+          "cpp": [
+            "MyGUI::types::TRect::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::inside",
+          "cpp": [
+            "MyGUI::types::TRect::inside(const MyGUI::types::TRect<float>&) const",
+            "MyGUI::types::TRect::inside(const MyGUI::types::TPoint<float>&) const"
+          ],
+          "name": "inside",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatPoint|MyGUI.FloatRect"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::intersect",
+          "cpp": [
+            "MyGUI::types::TRect::intersect(const MyGUI::types::TRect<float>&) const"
+          ],
+          "name": "intersect",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatRect"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatRect"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::print",
+          "cpp": [
+            "MyGUI::types::TRect::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatRectBinding::parse",
+          "cpp": [
+            "MyGUI::types::TRect::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatRect"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -76477,65 +78068,418 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "bottom"
-        },
-        {
-          "access": "readonly",
-          "name": "height"
-        },
-        {
-          "access": "readwrite",
-          "name": "left"
+          "cpp_type": "float",
+          "name": "bottom",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "right"
+          "cpp_type": "float",
+          "name": "left",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "top"
+          "cpp_type": "float",
+          "name": "right",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
-          "access": "readonly",
-          "name": "width"
+          "access": "readwrite",
+          "cpp_type": "float",
+          "name": "top",
+          "type": "number",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/FloatRectBinding.cpp"
     },
     {
       "binding": "FloatSizeBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.FloatSize"
+          }
+        ],
+        [
+          {
+            "name": "_width",
+            "optional": false,
+            "type": "number"
+          },
+          {
+            "name": "_height",
+            "optional": false,
+            "type": "number"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TSize<float>",
+      "generated": true,
       "global_names": [
         "MyGUI.FloatSize"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TSize.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.FloatSize",
       "metatable": "KenshiLua.MyGUI.FloatSize",
       "methods": [
         {
-          "callback": "FloatSize_new",
-          "name": "new",
+          "callback": "FloatSizeBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TSize::operator-=(const MyGUI::types::TSize<float>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatSize"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "number"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "number"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatSize"
               }
             ],
             "returns": [
               "MyGUI.FloatSize"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TSize::operator+=(const MyGUI::types::TSize<float>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TSize::operator-(const MyGUI::types::TSize<float>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TSize::operator+(const MyGUI::types::TSize<float>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TSize::operator==(const MyGUI::types::TSize<float>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.FloatSize"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::clear",
+          "cpp": [
+            "MyGUI::types::TSize::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::set",
+          "cpp": [
+            "MyGUI::types::TSize::set(const float&, const float&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_width",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "_height",
+                "optional": false,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::swap",
+          "cpp": [
+            "MyGUI::types::TSize::swap(MyGUI::types::TSize<float>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatSize"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::empty",
+          "cpp": [
+            "MyGUI::types::TSize::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::print",
+          "cpp": [
+            "MyGUI::types::TSize::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FloatSizeBinding::parse",
+          "cpp": [
+            "MyGUI::types::TSize::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FloatSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.FloatSize"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -76545,25 +78489,23 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "h"
+          "cpp_type": "float",
+          "name": "height",
+          "type": "number",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "height"
-        },
-        {
-          "access": "readwrite",
-          "name": "w"
-        },
-        {
-          "access": "readwrite",
-          "name": "width"
+          "cpp_type": "float",
+          "name": "width",
+          "type": "number",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/FloatSizeBinding.cpp"
     },
     {
       "binding": "FloatingProgressBarBinding",
@@ -93025,45 +94967,605 @@
     },
     {
       "binding": "IntCoordBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.IntCoord"
+          }
+        ],
+        [
+          {
+            "name": "_point",
+            "optional": false,
+            "type": "MyGUI.IntPoint"
+          },
+          {
+            "name": "_size",
+            "optional": false,
+            "type": "MyGUI.IntSize"
+          }
+        ],
+        [
+          {
+            "name": "_left",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_top",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_width",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_height",
+            "optional": false,
+            "type": "integer"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TCoord<int>",
+      "generated": true,
       "global_names": [
         "MyGUI.IntCoord"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TCoord.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.IntCoord",
       "metatable": "KenshiLua.MyGUI.IntCoord",
       "methods": [
         {
-          "callback": "IntCoord_new",
-          "name": "new",
+          "callback": "IntCoordBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TCoord::operator-=(const MyGUI::types::TCoord<int>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg3",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg4",
-                "optional": true,
-                "type": "integer"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntCoord"
               }
             ],
             "returns": [
               "MyGUI.IntCoord"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TCoord::operator+=(const MyGUI::types::TCoord<int>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntCoord"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TCoord::operator-(const MyGUI::types::TCoord<int>&) const",
+            "MyGUI::types::TCoord::operator-(const MyGUI::types::TPoint<int>&) const",
+            "MyGUI::types::TCoord::operator-(const MyGUI::types::TSize<int>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntCoord|MyGUI.IntPoint|MyGUI.IntSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TCoord::operator+(const MyGUI::types::TCoord<int>&) const",
+            "MyGUI::types::TCoord::operator+(const MyGUI::types::TPoint<int>&) const",
+            "MyGUI::types::TCoord::operator+(const MyGUI::types::TSize<int>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntCoord|MyGUI.IntPoint|MyGUI.IntSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TCoord::operator==(const MyGUI::types::TCoord<int>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntCoord"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::right",
+          "cpp": [
+            "MyGUI::types::TCoord::right() const"
+          ],
+          "name": "right",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::bottom",
+          "cpp": [
+            "MyGUI::types::TCoord::bottom() const"
+          ],
+          "name": "bottom",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::clear",
+          "cpp": [
+            "MyGUI::types::TCoord::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::set",
+          "cpp": [
+            "MyGUI::types::TCoord::set(const int&, const int&, const int&, const int&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_left",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_top",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_width",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_height",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::swap",
+          "cpp": [
+            "MyGUI::types::TCoord::swap(MyGUI::types::TCoord<int>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntCoord"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::empty",
+          "cpp": [
+            "MyGUI::types::TCoord::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::point",
+          "cpp": [
+            "MyGUI::types::TCoord::point() const"
+          ],
+          "name": "point",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::size",
+          "cpp": [
+            "MyGUI::types::TCoord::size() const"
+          ],
+          "name": "size",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::inside",
+          "cpp": [
+            "MyGUI::types::TCoord::inside(const MyGUI::types::TPoint<int>&) const"
+          ],
+          "name": "inside",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::print",
+          "cpp": [
+            "MyGUI::types::TCoord::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntCoordBinding::parse",
+          "cpp": [
+            "MyGUI::types::TCoord::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -93073,81 +95575,418 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "h"
+          "cpp_type": "int",
+          "name": "height",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "height"
+          "cpp_type": "int",
+          "name": "left",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "left"
-        },
-        {
-          "access": "readonly",
-          "name": "point"
-        },
-        {
-          "access": "readonly",
-          "name": "size"
+          "cpp_type": "int",
+          "name": "top",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "top"
-        },
-        {
-          "access": "readwrite",
-          "name": "w"
-        },
-        {
-          "access": "readwrite",
-          "name": "width"
-        },
-        {
-          "access": "readwrite",
-          "name": "x"
-        },
-        {
-          "access": "readwrite",
-          "name": "y"
+          "cpp_type": "int",
+          "name": "width",
+          "type": "integer",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/IntCoordBinding.cpp"
     },
     {
       "binding": "IntPointBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.IntPoint"
+          }
+        ],
+        [
+          {
+            "name": "_left",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_top",
+            "optional": false,
+            "type": "integer"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TPoint<int>",
+      "generated": true,
       "global_names": [
         "MyGUI.IntPoint"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TPoint.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.IntPoint",
       "metatable": "KenshiLua.MyGUI.IntPoint",
       "methods": [
         {
-          "callback": "IntPoint_new",
-          "name": "new",
+          "callback": "IntPointBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TPoint::operator-=(const MyGUI::types::TPoint<int>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "integer"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
               }
             ],
             "returns": [
               "MyGUI.IntPoint"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TPoint::operator+=(const MyGUI::types::TPoint<int>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TPoint::operator-(const MyGUI::types::TPoint<int>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TPoint::operator+(const MyGUI::types::TPoint<int>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TPoint::operator==(const MyGUI::types::TPoint<int>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::clear",
+          "cpp": [
+            "MyGUI::types::TPoint::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::set",
+          "cpp": [
+            "MyGUI::types::TPoint::set(const int&, const int&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_left",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_top",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::swap",
+          "cpp": [
+            "MyGUI::types::TPoint::swap(MyGUI::types::TPoint<int>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::empty",
+          "cpp": [
+            "MyGUI::types::TPoint::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::print",
+          "cpp": [
+            "MyGUI::types::TPoint::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntPointBinding::parse",
+          "cpp": [
+            "MyGUI::types::TPoint::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -93157,67 +95996,563 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "left"
+          "cpp_type": "int",
+          "name": "left",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "top"
-        },
-        {
-          "access": "readwrite",
-          "name": "x"
-        },
-        {
-          "access": "readwrite",
-          "name": "y"
+          "cpp_type": "int",
+          "name": "top",
+          "type": "integer",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/IntPointBinding.cpp"
     },
     {
       "binding": "IntRectBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.IntRect"
+          }
+        ],
+        [
+          {
+            "name": "_left",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_top",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_right",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_bottom",
+            "optional": false,
+            "type": "integer"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TRect<int>",
+      "generated": true,
       "global_names": [
         "MyGUI.IntRect"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TRect.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.IntRect",
       "metatable": "KenshiLua.MyGUI.IntRect",
       "methods": [
         {
-          "callback": "IntRect_new",
-          "name": "new",
+          "callback": "IntRectBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TRect::operator-=(const MyGUI::types::TRect<int>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntRect"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg3",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg4",
-                "optional": true,
-                "type": "integer"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntRect"
               }
             ],
             "returns": [
               "MyGUI.IntRect"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TRect::operator+=(const MyGUI::types::TRect<int>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntRect"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TRect::operator-(const MyGUI::types::TRect<int>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntRect"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TRect::operator+(const MyGUI::types::TRect<int>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntRect"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TRect::operator==(const MyGUI::types::TRect<int>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntRect"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::width",
+          "cpp": [
+            "MyGUI::types::TRect::width() const"
+          ],
+          "name": "width",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::height",
+          "cpp": [
+            "MyGUI::types::TRect::height() const"
+          ],
+          "name": "height",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::clear",
+          "cpp": [
+            "MyGUI::types::TRect::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::set",
+          "cpp": [
+            "MyGUI::types::TRect::set(const int&, const int&, const int&, const int&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_right",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_bottom",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_left",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_top",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_right",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_bottom",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::swap",
+          "cpp": [
+            "MyGUI::types::TRect::swap(MyGUI::types::TRect<int>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntRect"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::empty",
+          "cpp": [
+            "MyGUI::types::TRect::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::inside",
+          "cpp": [
+            "MyGUI::types::TRect::inside(const MyGUI::types::TRect<int>&) const",
+            "MyGUI::types::TRect::inside(const MyGUI::types::TPoint<int>&) const"
+          ],
+          "name": "inside",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntPoint|MyGUI.IntRect"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::intersect",
+          "cpp": [
+            "MyGUI::types::TRect::intersect(const MyGUI::types::TRect<int>&) const"
+          ],
+          "name": "intersect",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntRect"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntRect"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::print",
+          "cpp": [
+            "MyGUI::types::TRect::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntRectBinding::parse",
+          "cpp": [
+            "MyGUI::types::TRect::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntRect"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntRect"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -93227,65 +96562,418 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "bottom"
-        },
-        {
-          "access": "readonly",
-          "name": "height"
-        },
-        {
-          "access": "readwrite",
-          "name": "left"
+          "cpp_type": "int",
+          "name": "bottom",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "right"
+          "cpp_type": "int",
+          "name": "left",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "top"
+          "cpp_type": "int",
+          "name": "right",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
-          "access": "readonly",
-          "name": "width"
+          "access": "readwrite",
+          "cpp_type": "int",
+          "name": "top",
+          "type": "integer",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/IntRectBinding.cpp"
     },
     {
       "binding": "IntSizeBinding",
-      "generated": false,
+      "constructors": [
+        [],
+        [
+          {
+            "name": "_obj",
+            "optional": false,
+            "type": "MyGUI.IntSize"
+          }
+        ],
+        [
+          {
+            "name": "_width",
+            "optional": false,
+            "type": "integer"
+          },
+          {
+            "name": "_height",
+            "optional": false,
+            "type": "integer"
+          }
+        ]
+      ],
+      "cpp_type": "MyGUI::types::TSize<int>",
+      "generated": true,
       "global_names": [
         "MyGUI.IntSize"
       ],
-      "has_constructor": false,
+      "has_constructor": true,
+      "header": "MyGUI_TSize.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.IntSize",
       "metatable": "KenshiLua.MyGUI.IntSize",
       "methods": [
         {
-          "callback": "IntSize_new",
-          "name": "new",
+          "callback": "IntSizeBinding::operator_sub_assign",
+          "cpp": [
+            "MyGUI::types::TSize::operator-=(const MyGUI::types::TSize<int>&)"
+          ],
+          "name": "operator_sub_assign",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
-                "optional": true,
-                "type": "integer"
-              },
-              {
-                "name": "arg2",
-                "optional": true,
-                "type": "integer"
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntSize"
               }
             ],
             "returns": [
               "MyGUI.IntSize"
-            ]
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::operator_add_assign",
+          "cpp": [
+            "MyGUI::types::TSize::operator+=(const MyGUI::types::TSize<int>&)"
+          ],
+          "name": "operator_add_assign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::operator_sub",
+          "cpp": [
+            "MyGUI::types::TSize::operator-(const MyGUI::types::TSize<int>&) const"
+          ],
+          "name": "operator_sub",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::operator_add",
+          "cpp": [
+            "MyGUI::types::TSize::operator+(const MyGUI::types::TSize<int>&) const"
+          ],
+          "name": "operator_add",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntSize"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::operator_eq",
+          "cpp": [
+            "MyGUI::types::TSize::operator==(const MyGUI::types::TSize<int>&) const"
+          ],
+          "name": "operator_eq",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_obj",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_obj",
+                "optional": false,
+                "type": "MyGUI.IntSize"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::clear",
+          "cpp": [
+            "MyGUI::types::TSize::clear()"
+          ],
+          "name": "clear",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::set",
+          "cpp": [
+            "MyGUI::types::TSize::set(const int&, const int&)"
+          ],
+          "name": "set",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_width",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "_height",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::swap",
+          "cpp": [
+            "MyGUI::types::TSize::swap(MyGUI::types::TSize<int>&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.IntSize"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::empty",
+          "cpp": [
+            "MyGUI::types::TSize::empty() const"
+          ],
+          "name": "empty",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::print",
+          "cpp": [
+            "MyGUI::types::TSize::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "IntSizeBinding::parse",
+          "cpp": [
+            "MyGUI::types::TSize::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
           },
           "static": true
         }
@@ -93295,25 +96983,23 @@
       "properties": [
         {
           "access": "readwrite",
-          "name": "h"
+          "cpp_type": "int",
+          "name": "height",
+          "type": "integer",
+          "type_source": "provenance"
         },
         {
           "access": "readwrite",
-          "name": "height"
-        },
-        {
-          "access": "readwrite",
-          "name": "w"
-        },
-        {
-          "access": "readwrite",
-          "name": "width"
+          "cpp_type": "int",
+          "name": "width",
+          "type": "integer",
+          "type_source": "provenance"
         }
       ],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
-      "source": "src/Bindings/MyGUI/TypesBinding.cpp"
+      "source": "src/Bindings/MyGUI/IntSizeBinding.cpp"
     },
     {
       "binding": "InteriorModeButtonWindowBinding",

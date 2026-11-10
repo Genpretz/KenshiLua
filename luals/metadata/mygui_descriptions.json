@@ -7,11 +7,6 @@
         "MyGUI.WidgetEventName": "Canonical MyGUI widget event names used with widget:on and widget:off."
     },
     "globals": {
-        "ClipboardManager": "Global table exposing the MyGUI clipboard-manager singleton.",
-        "FloatCoord": "Global alias of MyGUI.FloatCoord.",
-        "FloatPoint": "Global alias of MyGUI.FloatPoint.",
-        "FloatRect": "Global alias of MyGUI.FloatRect.",
-        "FloatSize": "Global alias of MyGUI.FloatSize.",
         "MyGUI": "Global MyGUI factory and utility table. Widgets returned from its factories are engine-owned."
     },
     "enums": {},
@@ -142,44 +137,35 @@
             "description": "Singleton manager providing access to clipboard data, text copying, and pasting.",
             "methods": {
                 "clearClipboardData": "Clears clipboard data for the specified data type identifier.",
+                "getClassTypeName": "Returns the singleton's class name, `ClipboardManager`.",
                 "getClipboardData": "Retrieves clipboard data string for the specified data type identifier.",
+                "getInstance": "Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created.",
                 "setClipboardData": "Sets clipboard data for the specified data type identifier (such as 'Text')."
             },
             "properties": {}
         },
-        "MyGUI.ClipboardManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.ClipboardManager instance.",
-            "methods": {
-                "getClassTypeName": "Returns the singleton's class name, `ClipboardManager`.",
-                "getInstance": "Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.",
-                "getInstancePtr": "Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created."
-            },
-            "properties": {}
-        },
         "MyGUI.Colour": {
-            "description": "Represents an RGBA color value with floating-point red, green, blue, and alpha channels normalized from 0.0 to 1.0.",
+            "description": "An RGBA colour with channels from 0 to 1 (MyGUI `Colour`). Construct with `MyGUI.Colour(red, green, blue, alpha)`, alpha defaulting to 1, or from a string as `parse` reads it.",
             "methods": {
-                "new": "Constructs a new Colour instance with the given red, green, blue, and alpha channel floats (0.0 to 1.0).",
-                "parse": "Parses a hex or decimal color string into a Colour instance."
+                "clear": "Sets every channel to 0.",
+                "operator_eq": "Returns true when every channel equals the argument's (C++ `operator==`; also `==`).",
+                "parse": "Returns the colour read from `#RRGGBB` or from `red green blue [alpha]`, or `MyGUI.Colour.Zero` when it does not parse.",
+                "print": "Returns the channels as a space-separated string.",
+                "set": "Sets the channels; alpha defaults to 1."
             },
             "properties": {
-                "a": "Alpha opacity channel alias for alpha.",
-                "alpha": "Alpha opacity channel (0.0 transparent to 1.0 fully opaque).",
-                "b": "Blue channel intensity alias for blue.",
-                "blue": "Blue channel intensity (0.0 to 1.0).",
-                "g": "Green channel intensity alias for green.",
-                "green": "Green channel intensity (0.0 to 1.0).",
-                "r": "Red channel intensity alias for red.",
-                "red": "Red channel intensity (0.0 to 1.0)."
+                "red": "Red channel, 0 to 1.",
+                "green": "Green channel, 0 to 1.",
+                "blue": "Blue channel, 0 to 1.",
+                "alpha": "Opacity, 0 transparent to 1 opaque.",
+                "Zero": "All channels 0, a fresh copy.",
+                "Black": "Opaque black, a fresh copy.",
+                "White": "Opaque white, a fresh copy.",
+                "Red": "Opaque red, a fresh copy.",
+                "Green": "Opaque green, a fresh copy.",
+                "Blue": "Opaque blue, a fresh copy."
             }
-        },
-        "MyGUI.ColourConstructor": {
-            "description": "Factory and constructor table for creating and parsing MyGUI.Colour value instances.",
-            "methods": {
-                "new": "Constructs a new Colour with the specified red, green, blue, and alpha channel floats (defaults to 1.0, 1.0, 1.0, 1.0).",
-                "parse": "Parses a color from a string format such as hex '#RRGGBB', '#RRGGBBAA', or decimal 'r g b [a]'."
-            },
-            "properties": {}
         },
         "MyGUI.ComboBox": {
             "description": "Drop-down selection widget combining a text display or edit field with a collapsible list of selectable items.",
@@ -287,86 +273,97 @@
             "properties": {}
         },
         "MyGUI.FloatCoord": {
-            "description": "Represents a 2D relative floating-point position and size normalized from 0.0 to 1.0.",
+            "description": "A position and size in floating-point units (MyGUI `types::TCoord`). Construct with `MyGUI.FloatCoord(left, top, width, height)` or from a point and a size.",
             "methods": {
-                "new": "Constructs a new bounding coordinate instance in normalized float units (0.0 to 1.0)."
+                "bottom": "Returns `top + height`.",
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "inside": "Returns true when the point lies inside the coord.",
+                "operator_add": "Returns the coord moved by a point, grown by a size, or added field by field to another coord (C++ `operator+`; also `+`).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns the coord moved back by a point, shrunk by a size, or minus another coord field by field (C++ `operator-`; also `-`).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the coord read from a string of four numbers, or a zero coord when it does not parse.",
+                "point": "Returns the position as a point.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "right": "Returns `left + width`.",
+                "set": "Sets `left`, `top`, `width` and `height`.",
+                "size": "Returns the size.",
+                "swap": "Exchanges the fields of this value and the argument."
             },
             "properties": {
-                "h": "Relative height dimension alias for height.",
-                "height": "Relative height dimension (0.0 to 1.0).",
-                "left": "Relative horizontal position of the top-left corner (0.0 to 1.0).",
-                "top": "Relative vertical position of the top-left corner (0.0 to 1.0).",
-                "w": "Relative width dimension alias for width.",
-                "width": "Relative width dimension (0.0 to 1.0).",
-                "x": "Relative horizontal position alias for left.",
-                "y": "Relative vertical position alias for top."
+                "left": "Horizontal position of the top-left corner.",
+                "top": "Vertical position of the top-left corner.",
+                "width": "Width.",
+                "height": "Height."
             }
-        },
-        "MyGUI.FloatCoordConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.FloatCoord value instances.",
-            "methods": {
-                "new": "Constructs a new FloatCoord with the specified relative left, top, width, and height values (defaults to 0.0, 0.0, 0.0, 0.0)."
-            },
-            "properties": {}
         },
         "MyGUI.FloatPoint": {
-            "description": "Represents a 2D relative floating-point coordinate point normalized from 0.0 to 1.0.",
+            "description": "A 2D point in floating-point units (MyGUI `types::TPoint`). Construct with `MyGUI.FloatPoint(left, top)`.",
             "methods": {
-                "new": "Constructs a new coordinate value instance in normalized float units (0.0 to 1.0)."
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "operator_add": "Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns this value minus the argument (C++ `operator-`; also the `-` operator).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the point read from a string of two numbers, or a zero point when it does not parse.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "set": "Sets `left` and `top`.",
+                "swap": "Exchanges the fields of this value and the argument."
             },
             "properties": {
-                "left": "Relative horizontal coordinate (0.0 to 1.0).",
-                "top": "Relative vertical coordinate (0.0 to 1.0).",
-                "x": "Relative horizontal coordinate alias for left.",
-                "y": "Relative vertical coordinate alias for top."
+                "left": "Horizontal coordinate.",
+                "top": "Vertical coordinate."
             }
-        },
-        "MyGUI.FloatPointConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.FloatPoint value instances.",
-            "methods": {
-                "new": "Constructs a new FloatPoint with the specified relative left and top coordinates (defaults to 0.0, 0.0)."
-            },
-            "properties": {}
         },
         "MyGUI.FloatRect": {
-            "description": "Represents a relative floating-point bounding rectangle defined by left, top, right, and bottom borders.",
+            "description": "A rectangle by its edges in floating-point units (MyGUI `types::TRect`). Construct with `MyGUI.FloatRect(left, top, right, bottom)`.",
             "methods": {
-                "new": "Constructs a new bounding rectangle instance in normalized float units (0.0 to 1.0)."
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "height": "Returns `bottom - top`.",
+                "inside": "Returns true when the point, or the whole rectangle given, lies inside this rectangle.",
+                "intersect": "Returns true when the rectangle overlaps this one.",
+                "operator_add": "Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns this value minus the argument (C++ `operator-`; also the `-` operator).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "set": "Sets `left`, `top`, `right` and `bottom`.",
+                "swap": "Exchanges the fields of this value and the argument.",
+                "width": "Returns `right - left`."
             },
             "properties": {
-                "bottom": "Relative bottom border coordinate (0.0 to 1.0).",
-                "height": "Calculated relative height (bottom - top).",
-                "left": "Relative left border coordinate (0.0 to 1.0).",
-                "right": "Relative right border coordinate (0.0 to 1.0).",
-                "top": "Relative top border coordinate (0.0 to 1.0).",
-                "width": "Calculated relative width (right - left)."
+                "left": "Left edge.",
+                "top": "Top edge.",
+                "right": "Right edge.",
+                "bottom": "Bottom edge."
             }
-        },
-        "MyGUI.FloatRectConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.FloatRect value instances.",
-            "methods": {
-                "new": "Constructs a new FloatRect with the specified relative left, top, right, and bottom coordinates (defaults to 0.0, 0.0, 0.0, 0.0)."
-            },
-            "properties": {}
         },
         "MyGUI.FloatSize": {
-            "description": "Represents a 2D relative floating-point size normalized from 0.0 to 1.0.",
+            "description": "A 2D size in floating-point units (MyGUI `types::TSize`). Construct with `MyGUI.FloatSize(width, height)`.",
             "methods": {
-                "new": "Constructs a new dimension value instance in normalized float units (0.0 to 1.0)."
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "operator_add": "Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns this value minus the argument (C++ `operator-`; also the `-` operator).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the size read from a string of two numbers, or a zero size when it does not parse.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "set": "Sets `width` and `height`.",
+                "swap": "Exchanges the fields of this value and the argument."
             },
             "properties": {
-                "h": "Relative height dimension alias for height.",
-                "height": "Relative height dimension (0.0 to 1.0).",
-                "w": "Relative width dimension alias for width.",
-                "width": "Relative width dimension (0.0 to 1.0)."
+                "width": "Width.",
+                "height": "Height."
             }
-        },
-        "MyGUI.FloatSizeConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.FloatSize value instances.",
-            "methods": {
-                "new": "Constructs a new FloatSize with the specified relative width and height dimensions (defaults to 0.0, 0.0)."
-            },
-            "properties": {}
         },
         "MyGUI.Gui": {
             "description": "Root GUI system manager providing widget creation, lookup, hierarchy enumeration, and pointer controls.",
@@ -453,88 +450,97 @@
             "properties": {}
         },
         "MyGUI.IntCoord": {
-            "description": "Represents a 2D integer pixel position and size combined into a bounding coordinate box.",
+            "description": "A position and size in integer pixels (MyGUI `types::TCoord`). Construct with `MyGUI.IntCoord(left, top, width, height)` or from a point and a size.",
             "methods": {
-                "new": "Constructs a new bounding coordinate instance (position and size) in integer pixel units."
+                "bottom": "Returns `top + height`.",
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "inside": "Returns true when the point lies inside the coord.",
+                "operator_add": "Returns the coord moved by a point, grown by a size, or added field by field to another coord (C++ `operator+`; also `+`).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns the coord moved back by a point, shrunk by a size, or minus another coord field by field (C++ `operator-`; also `-`).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the coord read from a string of four numbers, or a zero coord when it does not parse.",
+                "point": "Returns the position as a point.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "right": "Returns `left + width`.",
+                "set": "Sets `left`, `top`, `width` and `height`.",
+                "size": "Returns the size.",
+                "swap": "Exchanges the fields of this value and the argument."
             },
             "properties": {
-                "h": "Height dimension alias for height.",
-                "height": "Height dimension in pixels.",
-                "left": "Horizontal pixel position of the top-left corner.",
-                "point": "Position component as an IntPoint.",
-                "size": "Dimension component as an IntSize.",
-                "top": "Vertical pixel position of the top-left corner.",
-                "w": "Width dimension alias for width.",
-                "width": "Width dimension in pixels.",
-                "x": "Horizontal pixel position alias for left.",
-                "y": "Vertical pixel position alias for top."
+                "left": "Horizontal position of the top-left corner.",
+                "top": "Vertical position of the top-left corner.",
+                "width": "Width.",
+                "height": "Height."
             }
-        },
-        "MyGUI.IntCoordConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.IntCoord value instances.",
-            "methods": {
-                "new": "Constructs a new IntCoord with the specified pixel left, top, width, and height (defaults to 0, 0, 0, 0)."
-            },
-            "properties": {}
         },
         "MyGUI.IntPoint": {
-            "description": "Represents a 2D integer pixel coordinate point with horizontal and vertical components.",
+            "description": "A 2D point in integer pixels (MyGUI `types::TPoint`). Construct with `MyGUI.IntPoint(left, top)`.",
             "methods": {
-                "new": "Constructs a new coordinate value instance in integer pixel units."
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "operator_add": "Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns this value minus the argument (C++ `operator-`; also the `-` operator).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the point read from a string of two numbers, or a zero point when it does not parse.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "set": "Sets `left` and `top`.",
+                "swap": "Exchanges the fields of this value and the argument."
             },
             "properties": {
-                "left": "Horizontal pixel coordinate.",
-                "top": "Vertical pixel coordinate.",
-                "x": "Horizontal pixel coordinate alias for left.",
-                "y": "Vertical pixel coordinate alias for top."
+                "left": "Horizontal coordinate.",
+                "top": "Vertical coordinate."
             }
-        },
-        "MyGUI.IntPointConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.IntPoint value instances.",
-            "methods": {
-                "new": "Constructs a new IntPoint with the specified horizontal and vertical pixel coordinates (defaults to 0, 0)."
-            },
-            "properties": {}
         },
         "MyGUI.IntRect": {
-            "description": "Represents an integer pixel bounding rectangle defined by left, top, right, and bottom borders.",
+            "description": "A rectangle by its edges in integer pixels (MyGUI `types::TRect`). Construct with `MyGUI.IntRect(left, top, right, bottom)`.",
             "methods": {
-                "new": "Constructs a new bounding rectangle instance (left, top, right, bottom) in integer pixel units."
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "height": "Returns `bottom - top`.",
+                "inside": "Returns true when the point, or the whole rectangle given, lies inside this rectangle.",
+                "intersect": "Returns true when the rectangle overlaps this one.",
+                "operator_add": "Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns this value minus the argument (C++ `operator-`; also the `-` operator).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "set": "Sets `left`, `top`, `right` and `bottom`.",
+                "swap": "Exchanges the fields of this value and the argument.",
+                "width": "Returns `right - left`."
             },
             "properties": {
-                "bottom": "Bottom border coordinate in pixels.",
-                "height": "Calculated height of the rectangle in pixels (bottom - top).",
-                "left": "Left border coordinate in pixels.",
-                "right": "Right border coordinate in pixels.",
-                "top": "Top border coordinate in pixels.",
-                "width": "Calculated width of the rectangle in pixels (right - left)."
+                "left": "Left edge.",
+                "top": "Top edge.",
+                "right": "Right edge.",
+                "bottom": "Bottom edge."
             }
-        },
-        "MyGUI.IntRectConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.IntRect value instances.",
-            "methods": {
-                "new": "Constructs a new IntRect with the specified pixel left, top, right, and bottom coordinates (defaults to 0, 0, 0, 0)."
-            },
-            "properties": {}
         },
         "MyGUI.IntSize": {
-            "description": "Represents a 2D integer pixel size with width and height dimensions.",
+            "description": "A 2D size in integer pixels (MyGUI `types::TSize`). Construct with `MyGUI.IntSize(width, height)`.",
             "methods": {
-                "new": "Constructs a new dimension value instance in integer pixel units."
+                "clear": "Sets every field to 0.",
+                "empty": "Returns true when every field is 0.",
+                "operator_add": "Returns the sum of this value and the argument (C++ `operator+`; also the `+` operator).",
+                "operator_add_assign": "Adds the argument to this value in place (C++ `operator+=`).",
+                "operator_eq": "Returns true when every field equals the argument's (C++ `operator==`; also `==`).",
+                "operator_sub": "Returns this value minus the argument (C++ `operator-`; also the `-` operator).",
+                "operator_sub_assign": "Subtracts the argument from this value in place (C++ `operator-=`).",
+                "parse": "Returns the size read from a string of two numbers, or a zero size when it does not parse.",
+                "print": "Returns the fields as a space-separated string, the form `parse` reads.",
+                "set": "Sets `width` and `height`.",
+                "swap": "Exchanges the fields of this value and the argument."
             },
             "properties": {
-                "h": "Height dimension alias for height.",
-                "height": "Height dimension in pixels.",
-                "w": "Width dimension alias for width.",
-                "width": "Width dimension in pixels."
+                "width": "Width.",
+                "height": "Height."
             }
-        },
-        "MyGUI.IntSizeConstructor": {
-            "description": "Factory and constructor table for creating MyGUI.IntSize value instances.",
-            "methods": {
-                "new": "Constructs a new IntSize with the specified pixel width and height (defaults to 0, 0)."
-            },
-            "properties": {}
         },
         "MyGUI.ItemBox": {
             "description": "Scrollable grid or list widget of customizable items supporting selection and drag-and-drop.",

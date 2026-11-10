@@ -13,7 +13,7 @@
 #include "Bindings/Kenshi/Util/OgreFastArrayBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
-#include "Bindings/MyGUI/TypesBinding.h"
+#include "Bindings/MyGUI/ColourBinding.h"
 #include "Bindings/MyGUI/ScrollViewBinding.h"
 #include "Bindings/MyGUI/ImageBoxBinding.h"
 

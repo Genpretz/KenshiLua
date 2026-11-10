@@ -92,7 +92,8 @@ class Member:
 
     @property
     def flattened(self):
-        return self.declared_in != self.owner
+        # A template instance's own members are declared in the template, not inherited.
+        return self.declared_in not in (self.owner, self.owner.split("<", 1)[0])
 
     @property
     def is_const(self):
@@ -299,13 +300,26 @@ class Planner:
 
     def plan_class(self, qualified):
         record = self.model["classes"].get(qualified)
+        template, substitutions = qualified, None
+        if record is None and "<" in qualified:
+            # A configured template instance (MyGUI::types::TPoint<int>) is the template's
+            # record with its parameters replaced by the instance's arguments.
+            template = qualified.split("<", 1)[0]
+            record = self.model["classes"].get(template)
+            params = (record or {}).get("template_params") or []
+            args = template_arguments(qualified)
+            if record is not None and len(params) != len(args):
+                raise EmitError("template instance %s gives %d argument(s); %s takes %d"
+                                % (qualified, len(args), template, len(params)))
+            substitutions = dict(zip(params, args))
         if record is None:
             raise EmitError("class %s is not in the model" % qualified)
         rule = self.config.class_rules.get(qualified) or default_rule(qualified)
         kind = self.class_kind(qualified)
         lua_name = self.config.class_lua_name(qualified)
-        plan = ClassPlan(self.env, qualified, record, rule, kind, lua_name, self.config.metatable(lua_name))
-        self.populate(plan, record, qualified, substitutions=None)
+        plan = ClassPlan(self.env, qualified, record, rule, kind, lua_name, self.config.metatable(lua_name),
+                         wrapped=cpp03(qualified))
+        self.populate(plan, record, template, substitutions=substitutions)
         return plan
 
     def plan_shared_ptr(self, typedef_name):
@@ -329,9 +343,10 @@ class Planner:
     def populate(self, plan, record, qualified, substitutions):
         members = []
         fields = []
-        self.collect_members(plan, record, qualified, qualified, members, fields, substitutions, first=True, seen=set())
+        owner = plan.qualified if plan.kind != "shared_ptr" else qualified
+        self.collect_members(plan, record, owner, qualified, members, fields, substitutions, first=True, seen=set())
         if plan.kind in ("table", "value"):
-            self.add_implicit_copy_constructor(plan, record, qualified, members)
+            self.add_implicit_copy_constructor(plan, record, plan.qualified, members)
         for member in members:
             self.decide_member(plan, member, substitutions)
         self.add_reversed_operators(plan, members)
@@ -352,11 +367,14 @@ class Planner:
                 continue
             kind = "ctor" if method.get("ctor") else ("static" if method.get("static") else "method")
             member = Member(method, kind, owner, declared_in)
+            params = record.get("template_params") or []
             if substitutions:
-                member.record = substitute(method, substitutions, declared_in)
+                member.record = substitute(method, substitutions, declared_in, params)
             members.append(member)
         for field in record.get("fields", []):
-            ref = TypeRef(substitute(field, substitutions, declared_in) if substitutions else field, self.env, owner)
+            params = record.get("template_params") or []
+            ref = TypeRef(substitute(field, substitutions, declared_in, params) if substitutions else field,
+                          self.env, owner)
             fields.append(FieldPlan(field, owner, declared_in, ref))
         if plan.kind == "shared_ptr":
             return
@@ -1010,12 +1028,24 @@ def template_arguments(spelling):
     return args
 
 
-def substitute(record, substitutions, template_name=""):
-    """Replace template parameter names in a method/field record (SharedPtr<T> -> SharedPtr<Material>)."""
+def substitute(record, substitutions, template_name="", params=()):
+    """Replace template parameter names in a method/field record (SharedPtr<T> -> SharedPtr<Material>).
+
+    params are the declaring template's parameters in order: libclang spells a dependent
+    template argument by position (TPoint<type-parameter-0-0>), not by name."""
+    def positional(match):
+        index = int(match.group(2))
+        if match.group(1) == "0" and index < len(params) and params[index] in substitutions:
+            return substitutions[params[index]]
+        return match.group(0)
+
     def fix_type(info):
         if not isinstance(info, dict):
             return info
         info = dict(info)
+        if params and info.get("template_args"):
+            info["template_args"] = [re.sub(r"type-parameter-(\d+)-(\d+)", positional, arg)
+                                     for arg in info["template_args"]]
         spelling = info.get("type", "")
         if template_name and info.get("base") == template_name and not info.get("template_args"):
             # A dependent SharedPtr<T> inside the template reports no template arguments.
@@ -2265,7 +2295,11 @@ def plan_library(env, classes=None):
         if shared:
             plans.append(planner.plan_shared_ptr(shared))
             continue
-        qualified = find_class(env.model, name, config.namespace)
+        # Configured classes first: a template instance is named by its qualified spelling or Lua name.
+        qualified = next((rule.name for rule in config.classes
+                          if name in (rule.name, config.class_lua_name(rule.name))), None)
+        if qualified is None:
+            qualified = find_class(env.model, name, config.namespace)
         if config.mode == "managed" and qualified not in env.library_classes:
             raise EmitError("class %s is not in the %s allowlist (binding.toml [[classes]])" % (qualified, config.name))
         rule = config.class_rules.get(qualified)

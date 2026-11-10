@@ -164,9 +164,9 @@ KNOWN_PROPERTIES = {
         ("enabled", "boolean", "RW", "w.enabled = false"),
         ("alpha", "number", "RW", "w.alpha = 0.85"),
         ("align", "Align", "RW", "w.align = MyGUI.Align.Center"),
-        ("position", "IntPoint", "RW", "w.position = MyGUI.IntPoint.new(100, 50)"),
-        ("size", "IntSize", "RW", "w.size = MyGUI.IntSize.new(200, 100)"),
-        ("coord", "IntCoord", "RW", "w.coord = MyGUI.IntCoord.new(10, 10, 300, 200)"),
+        ("position", "IntPoint", "RW", "w.position = MyGUI.IntPoint(100, 50)"),
+        ("size", "IntSize", "RW", "w.size = MyGUI.IntSize(200, 100)"),
+        ("coord", "IntCoord", "RW", "w.coord = MyGUI.IntCoord(10, 10, 300, 200)"),
         ("pointer", "string", "RW", "w.pointer = 'hand'"),
         ("depth", "integer", "RW", "w.depth = 10"),
         ("needKeyFocus", "boolean", "RW", "w.needKeyFocus = true"),
@@ -190,8 +190,8 @@ KNOWN_PROPERTIES = {
         ("caption", "string", "RW", "tb.caption = 'Hello World'"),
         ("text", "string", "RW", "tb.text = 'Hello World'"),
         ("textShadow", "boolean", "RW", "tb.textShadow = true"),
-        ("textShadowColour", "Colour", "RW", "tb.textShadowColour = MyGUI.Colour.new(0, 0, 0, 1)"),
-        ("textColour", "Colour", "RW", "tb.textColour = MyGUI.Colour.new(1, 1, 1, 1)"),
+        ("textShadowColour", "Colour", "RW", "tb.textShadowColour = MyGUI.Colour(0, 0, 0, 1)"),
+        ("textColour", "Colour", "RW", "tb.textColour = MyGUI.Colour(1, 1, 1, 1)"),
     ],
     "EditBox": [
         ("overflowToTheLeft", "boolean", "RW", "eb.overflowToTheLeft = false"),
@@ -204,8 +204,8 @@ KNOWN_PROPERTIES = {
     ],
     "Window": [
         ("autoAlpha", "boolean", "RW", "win.autoAlpha = true"),
-        ("minSize", "IntSize", "RW", "win.minSize = MyGUI.IntSize.new(100, 100)"),
-        ("maxSize", "IntSize", "RW", "win.maxSize = MyGUI.IntSize.new(800, 600)"),
+        ("minSize", "IntSize", "RW", "win.minSize = MyGUI.IntSize(100, 100)"),
+        ("maxSize", "IntSize", "RW", "win.maxSize = MyGUI.IntSize(800, 600)"),
     ],
     "ListBox": [
         ("itemCount", "integer", "R", "local count = lb.itemCount"),
@@ -242,58 +242,6 @@ KNOWN_PROPERTIES = {
         ("itemId", "string", "RW", "mi.itemId = 'FILE_OPEN'"),
         ("itemType", "MenuItemType", "RW", "mi.itemType = MyGUI.MenuItemType.Normal"),
         ("itemIndex", "integer", "R", "local idx = mi.itemIndex"),
-    ],
-    "IntPoint": [
-        ("left / x", "integer", "RW", "pt.left = 10 or pt.x = 10"),
-        ("top / y", "integer", "RW", "pt.top = 20 or pt.y = 20"),
-    ],
-    "IntSize": [
-        ("width / w", "integer", "RW", "sz.width = 100 or sz.w = 100"),
-        ("height / h", "integer", "RW", "sz.height = 50 or sz.h = 50"),
-    ],
-    "IntCoord": [
-        ("left / x", "integer", "RW", "coord.left = 10 or coord.x = 10"),
-        ("top / y", "integer", "RW", "coord.top = 20 or coord.y = 20"),
-        ("width / w", "integer", "RW", "coord.width = 100 or coord.w = 100"),
-        ("height / h", "integer", "RW", "coord.height = 50 or coord.h = 50"),
-        ("point", "IntPoint", "R", "local pt = coord.point"),
-        ("size", "IntSize", "R", "local sz = coord.size"),
-    ],
-    "IntRect": [
-        ("left", "integer", "RW", "rect.left = 0"),
-        ("top", "integer", "RW", "rect.top = 0"),
-        ("right", "integer", "RW", "rect.right = 100"),
-        ("bottom", "integer", "RW", "rect.bottom = 100"),
-        ("width", "integer", "R", "local w = rect.width"),
-        ("height", "integer", "R", "local h = rect.height"),
-    ],
-    "FloatPoint": [
-        ("left / x", "number", "RW", "pt.left = 0.1 or pt.x = 0.1"),
-        ("top / y", "number", "RW", "pt.top = 0.2 or pt.y = 0.2"),
-    ],
-    "FloatSize": [
-        ("width / w", "number", "RW", "sz.width = 0.5 or sz.w = 0.5"),
-        ("height / h", "number", "RW", "sz.height = 0.3 or sz.h = 0.3"),
-    ],
-    "FloatCoord": [
-        ("left / x", "number", "RW", "coord.left = 0.1 or coord.x = 0.1"),
-        ("top / y", "number", "RW", "coord.top = 0.1 or coord.y = 0.1"),
-        ("width / w", "number", "RW", "coord.width = 0.8 or coord.w = 0.8"),
-        ("height / h", "number", "RW", "coord.height = 0.8 or coord.h = 0.8"),
-    ],
-    "FloatRect": [
-        ("left", "number", "RW", "rect.left = 0.0"),
-        ("top", "number", "RW", "rect.top = 0.0"),
-        ("right", "number", "RW", "rect.right = 1.0"),
-        ("bottom", "number", "RW", "rect.bottom = 1.0"),
-        ("width", "number", "R", "local w = rect.width"),
-        ("height", "number", "R", "local h = rect.height"),
-    ],
-    "Colour": [
-        ("red / r", "number", "RW", "col.red = 1.0 or col.r = 1.0"),
-        ("green / g", "number", "RW", "col.green = 0.5 or col.g = 0.5"),
-        ("blue / b", "number", "RW", "col.blue = 0.0 or col.b = 0.0"),
-        ("alpha / a", "number", "RW", "col.alpha = 1.0 or col.a = 1.0"),
     ],
 }
 
@@ -486,12 +434,27 @@ def parse_generated_class_file(cpp_path: pathlib.Path, content: str):
     methods, static_methods = [], []
     for method in entry.get("methods", []):
         (static_methods if method.get("static") else methods).append(generated_member(method))
+    fields = [
+        {"lua_name": prop["name"], "type": escape_table_cell(prop.get("type", "any")),
+         "rw": "RW" if prop.get("access") == "readwrite" else "R", "example": f"value.{prop['name']}"}
+        for prop in entry.get("properties", [])
+    ]
+    constructors = [
+        [{"name": param["name"] + ("?" if param.get("optional") else ""), "type": escape_table_cell(param["type"])}
+         for param in params]
+        for params in entry.get("constructors", [])
+    ] if entry.get("has_constructor") else []
     return {
         "class_name": class_name,
         "metatable": metatable,
         "header": f"src/Bindings/MyGUI/{stem}.h",
         "parent_class": parent.rsplit(".", 1)[-1] if parent else None,
-        "fields": [],
+        "fields": fields,
+        "constants": [
+            {"name": constant["name"], "type": escape_table_cell(constant.get("type", "any"))}
+            for constant in entry.get("constants", [])
+        ],
+        "constructors": constructors,
         "methods": methods,
         "static_methods": static_methods,
     }
@@ -577,45 +540,15 @@ def parse_mygui_class_file(cpp_path: pathlib.Path):
         "static_methods": static_methods
     }
 
-def parse_types_file(types_cpp_path: pathlib.Path):
-    content = types_cpp_path.read_text(encoding='utf-8', errors='ignore')
-    type_names = ["IntPoint", "IntSize", "IntCoord", "IntRect", "FloatPoint", "FloatSize", "FloatCoord", "FloatRect", "Colour"]
+VALUE_TYPE_NAMES = ["IntPoint", "IntSize", "IntCoord", "IntRect", "FloatPoint", "FloatSize", "FloatCoord", "FloatRect", "Colour"]
+
+
+def parse_value_types():
+    """The generated value types (MyGUI types::TPoint<int> and the others), in the order MyGUI declares them."""
     type_classes = []
-    
-    for tname in type_names:
-        metatable = f"KenshiLua.MyGUI.{tname}"
-        fields = KNOWN_PROPERTIES.get(tname, [])
-        field_list = [{"lua_name": f[0], "type": f[1], "rw": f[2], "example": f[3]} for f in fields]
-        
-        static_methods = []
-        # Find new/parse
-        new_body = find_function_body(content, f"{tname}_new")
-        if new_body:
-            args = extract_args_from_body(new_body, is_static=True)
-            static_methods.append({
-                "lua_name": "new",
-                "args": args,
-                "ret_type": tname
-            })
-        if tname == "Colour":
-            parse_body = find_function_body(content, "Colour_parse")
-            if parse_body:
-                args = extract_args_from_body(parse_body, is_static=True)
-                static_methods.append({
-                    "lua_name": "parse",
-                    "args": args,
-                    "ret_type": "Colour"
-                })
-                
-        type_classes.append({
-            "class_name": tname,
-            "metatable": metatable,
-            "header": "src/Bindings/MyGUI/TypesBinding.h",
-            "parent_class": None,
-            "fields": field_list,
-            "methods": [],
-            "static_methods": static_methods
-        })
+    for name in VALUE_TYPE_NAMES:
+        cpp = MYGUI_DIR / f"{name}Binding.cpp"
+        type_classes.append(parse_generated_class_file(cpp, cpp.read_text(encoding="utf-8", errors="ignore")))
     return type_classes
 
 EVENT_CALLBACKS = [
@@ -964,13 +897,43 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
                 lines.append(f"| `{f['lua_name']}` | `{f['type']}` | {f['rw']} | `{f['example']}` |")
             lines.append("")
 
+        if t.get('constants'):
+            lines.append("#### Constants")
+            lines.append("Each read returns a fresh copy, so a script cannot change the constant.")
+            lines.append("")
+            lines.append("| Constant | Type | Example |")
+            lines.append("|---|---|---|")
+            for constant in t['constants']:
+                lines.append(f"| `{constant['name']}` | `{constant['type']}` | `MyGUI.{cname}.{constant['name']}` |")
+            lines.append("")
+
+        if t.get('constructors'):
+            lines.append("#### Constructors")
+            lines.append("| Arguments | Example |")
+            lines.append("|---|---|")
+            for params in t['constructors']:
+                args_str = ", ".join(f"{a['name']}: {a['type']}" for a in params)
+                call_args = ", ".join(a['name'].rstrip('?') for a in params)
+                lines.append(f"| `{args_str}` | `MyGUI.{cname}({call_args})` |")
+            lines.append("")
+
+        if t.get('methods'):
+            lines.append("#### Methods")
+            lines.append("| Lua Name | Arguments | Return Type | Example |")
+            lines.append("|---|---|---|---|")
+            for m in t['methods']:
+                args_str = ", ".join(f"{a['name']}: {a['type']}" for a in m['args'])
+                call_args = ", ".join(a['name'].rstrip('?') for a in m['args'])
+                lines.append(f"| `{m['lua_name']}` | `{args_str}` | `{m['ret_type']}` | `value:{m['lua_name']}({call_args})` |")
+            lines.append("")
+
         if t['static_methods']:
             lines.append("#### Static Methods")
             lines.append("| Method | Arguments | Return Type | Example |")
             lines.append("|---|---|---|---|")
             for m in t['static_methods']:
                 args_str = ", ".join([f"{a['name']}: {a['type']}" for a in m['args']])
-                call_args = ", ".join([a['name'] for a in m['args']])
+                call_args = ", ".join([a['name'].rstrip('?') for a in m['args']])
                 example = f"`MyGUI.{cname}.{m['lua_name']}({call_args})`"
                 lines.append(f"| `{m['lua_name']}` | `{args_str}` | `{m['ret_type']}` | {example} |")
             lines.append("")
@@ -1196,11 +1159,10 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
 def build_reference():
     """Build the MyGUI reference text without modifying the committed output."""
     mygui_cpp_path = MYGUI_DIR / "MyGUIBinding.cpp"
-    types_cpp_path = MYGUI_DIR / "TypesBinding.cpp"
-    
+
     global_methods = parse_global_methods(mygui_cpp_path)
     global_enums = parse_global_enums(MYGUI_ENUM_BINDING)
-    type_classes = parse_types_file(types_cpp_path)
+    type_classes = parse_value_types()
     layout_classes = [parse_base_layout_class()]
     
     widget_classes = []
@@ -1213,7 +1175,9 @@ def build_reference():
     enumerator_names = {"EnumeratorWidgetPtrSnapshot", "EnumeratorLayerSnapshot"}
 
     for cpp in sorted(MYGUI_DIR.glob("*Binding.cpp")):
-        if cpp.name in ("MyGUIBinding.cpp", "TypesBinding.cpp", MYGUI_ENUM_BINDING.name):
+        if cpp.name in ("MyGUIBinding.cpp", MYGUI_ENUM_BINDING.name):
+            continue
+        if cpp.stem[:-len("Binding")] in VALUE_TYPE_NAMES:
             continue
         c_info = parse_mygui_class_file(cpp)
         if c_info['class_name'] in manager_names:

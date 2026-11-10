@@ -45,6 +45,16 @@ def strip_cv_ref(spelling):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def template_instance(config, base, template_args):
+    """MyGUI::types::TPoint with ["int"] -> "MyGUI::types::TPoint<int>" when that instance is configured."""
+    if not base or not template_args:
+        return ""
+    name = "%s<%s>" % (base, ", ".join(arg.strip() for arg in template_args))
+    if name in config.values or name in config.tables or name in config.class_rules:
+        return name
+    return ""
+
+
 def value_spelling(spelling):
     """Type spelling usable for a local variable: no references, no top-level const."""
     text = spelling.strip()
@@ -122,6 +132,14 @@ class TypeRef:
         self.const = record.get("const", False)
         self.array = record.get("array")
         self.template_args = record.get("template_args", [])
+        instance = template_instance(env.config, self.base, self.template_args)
+        if instance:
+            # const IntPoint & and TPoint<int> & both name the configured instance; generated
+            # code spells it out in full.
+            bare = strip_cv_ref(self.spelling)
+            self.spelling = self.spelling.replace(bare, instance, 1) if bare else instance
+            self.base = instance
+            self.template_args = []
         self.owner = owner
         self.category, self.detail = self.classify()
 

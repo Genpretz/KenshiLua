@@ -223,7 +223,7 @@ class LibraryConfig:
         self.ignore_bases = _string_list(rules, "ignore_bases", rwhere)
 
         types = _expect(data, "types", dict, where, default={})
-        _unknown_keys(types, ("strings", "scalar_aliases", "tables", "values", "value_names", "shared_ptr",
+        _unknown_keys(types, ("strings", "scalar_aliases", "tables", "values", "shared_ptr",
                               "polymorphic_push", "singletons", "special"), where + " [types]")
         twhere = where + " [types]"
         strings = _expect(types, "strings", dict, twhere, default=None)
@@ -258,15 +258,12 @@ class LibraryConfig:
             if not isinstance(spec, dict):
                 raise ConfigError(swhere + " must be a table")
             _unknown_keys(spec, ("lua", "static_assert_size"), swhere)
+            if "<" in cpp and "lua" not in spec:
+                raise ConfigError(swhere + " is a template instance and needs a lua name")
             self.values[cpp] = {
                 "lua": _expect(spec, "lua", str, swhere, default=cpp.split("::")[-1]),
                 "static_assert_size": _expect(spec, "static_assert_size", int, swhere, default=0),
             }
-        self.value_names = {}
-        for cpp, lua in _expect(types, "value_names", dict, twhere, default={}).items():
-            if not isinstance(lua, str):
-                raise ConfigError("%s value_names.'%s' must be a string" % (twhere, cpp))
-            self.value_names[cpp] = lua
         self.shared_ptr = {}
         for cpp, spec in _expect(types, "shared_ptr", dict, twhere, default={}).items():
             swhere = "%s shared_ptr.'%s'" % (twhere, cpp)
@@ -369,7 +366,13 @@ class LibraryConfig:
         return self.metatable(lua_name)[len("KenshiLua."):]
 
     def class_lua_name(self, qualified):
-        """Ogre::ManualObject::ManualObjectSection -> ManualObject_ManualObjectSection."""
+        """Ogre::ManualObject::ManualObjectSection -> ManualObject_ManualObjectSection.
+
+        A configured value or table type uses its lua name, which is how a template instance
+        (MyGUI::types::TPoint<int>) gets the name of its C++ typedef (IntPoint)."""
+        spec = self.values.get(qualified) or self.tables.get(qualified)
+        if spec:
+            return spec["lua"]
         parts = qualified.split("::")
         if self.namespace and parts and parts[0] == self.namespace:
             parts = parts[1:]

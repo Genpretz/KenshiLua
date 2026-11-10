@@ -9,17 +9,29 @@ local class = {
     short_name = "IntRect",
     metatable = "KenshiLua.MyGUI.IntRect",
     class_table = "MyGUI.IntRect",
-    custom_indexer = true,
+    custom_indexer = false,
     methods = {
-        { name = "new", static = true },
+        { name = "clear", static = false },
+        { name = "empty", static = false },
+        { name = "height", static = false },
+        { name = "inside", static = false },
+        { name = "intersect", static = false },
+        { name = "operator_add", static = false },
+        { name = "operator_add_assign", static = false },
+        { name = "operator_eq", static = false },
+        { name = "operator_sub", static = false },
+        { name = "operator_sub_assign", static = false },
+        { name = "parse", static = true },
+        { name = "print", static = false },
+        { name = "set", static = false },
+        { name = "swap", static = false },
+        { name = "width", static = false },
     },
     properties = {
         { name = "bottom", readable = true, writable = true },
-        { name = "height", readable = true, writable = false },
         { name = "left", readable = true, writable = true },
         { name = "right", readable = true, writable = true },
         { name = "top", readable = true, writable = true },
-        { name = "width", readable = true, writable = false },
     },
     chain = {},
     enums = {},
@@ -40,39 +52,27 @@ runner.register_menu_suite("bindings/MyGUI/IntRect/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.IntRect.bottom: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntRect.bottom: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["bottom"], { kind = "any" }, "MyGUI.IntRect.bottom")
+            baseline.expect_lua_type(t, inst["bottom"], { kind = "primitive", name = "number" }, "MyGUI.IntRect.bottom")
         end)
     end)
 
-    ctx.test("MyGUI.IntRect.height: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntRect.left: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["height"], { kind = "any" }, "MyGUI.IntRect.height")
+            baseline.expect_lua_type(t, inst["left"], { kind = "primitive", name = "number" }, "MyGUI.IntRect.left")
         end)
     end)
 
-    ctx.test("MyGUI.IntRect.left: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntRect.right: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["left"], { kind = "any" }, "MyGUI.IntRect.left")
+            baseline.expect_lua_type(t, inst["right"], { kind = "primitive", name = "number" }, "MyGUI.IntRect.right")
         end)
     end)
 
-    ctx.test("MyGUI.IntRect.right: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.IntRect.top: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["right"], { kind = "any" }, "MyGUI.IntRect.right")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntRect.top: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["top"], { kind = "any" }, "MyGUI.IntRect.top")
-        end)
-    end)
-
-    ctx.test("MyGUI.IntRect.width: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["width"], { kind = "any" }, "MyGUI.IntRect.width")
+            baseline.expect_lua_type(t, inst["top"], { kind = "primitive", name = "number" }, "MyGUI.IntRect.top")
         end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -9,15 +9,23 @@ local class = {
     short_name = "FloatPoint",
     metatable = "KenshiLua.MyGUI.FloatPoint",
     class_table = "MyGUI.FloatPoint",
-    custom_indexer = true,
+    custom_indexer = false,
     methods = {
-        { name = "new", static = true },
+        { name = "clear", static = false },
+        { name = "empty", static = false },
+        { name = "operator_add", static = false },
+        { name = "operator_add_assign", static = false },
+        { name = "operator_eq", static = false },
+        { name = "operator_sub", static = false },
+        { name = "operator_sub_assign", static = false },
+        { name = "parse", static = true },
+        { name = "print", static = false },
+        { name = "set", static = false },
+        { name = "swap", static = false },
     },
     properties = {
         { name = "left", readable = true, writable = true },
         { name = "top", readable = true, writable = true },
-        { name = "x", readable = true, writable = true },
-        { name = "y", readable = true, writable = true },
     },
     chain = {},
     enums = {},
@@ -38,27 +46,15 @@ runner.register_menu_suite("bindings/MyGUI/FloatPoint/baseline", function(ctx)
         end)
     end)
 
-    ctx.test("MyGUI.FloatPoint.left: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.FloatPoint.left: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["left"], { kind = "any" }, "MyGUI.FloatPoint.left")
+            baseline.expect_lua_type(t, inst["left"], { kind = "primitive", name = "number" }, "MyGUI.FloatPoint.left")
         end)
     end)
 
-    ctx.test("MyGUI.FloatPoint.top: readable (declared type any) or nil", function(t)
+    ctx.test("MyGUI.FloatPoint.top: number or nil", function(t)
         baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["top"], { kind = "any" }, "MyGUI.FloatPoint.top")
-        end)
-    end)
-
-    ctx.test("MyGUI.FloatPoint.x: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["x"], { kind = "any" }, "MyGUI.FloatPoint.x")
-        end)
-    end)
-
-    ctx.test("MyGUI.FloatPoint.y: readable (declared type any) or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["y"], { kind = "any" }, "MyGUI.FloatPoint.y")
+            baseline.expect_lua_type(t, inst["top"], { kind = "primitive", name = "number" }, "MyGUI.FloatPoint.top")
         end)
     end)
 end, { exclude_from = { "smoke" } })
