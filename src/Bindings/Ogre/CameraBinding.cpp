@@ -12,6 +12,7 @@
 #include "Bindings/Ogre/Matrix3Binding.h"
 #include "Bindings/Ogre/Matrix4Binding.h"
 #include "Bindings/Ogre/PlaneBinding.h"
+#include "Bindings/Ogre/PlaneBoundedVolumeBinding.h"
 #include "Bindings/Ogre/RadianBinding.h"
 #include "Bindings/Ogre/RayBinding.h"
 #include "Bindings/Ogre/SceneManagerBinding.h"
@@ -840,6 +841,36 @@ int CameraBinding::getCameraToViewportRay(lua_State* L)
     return luaL_error(L, "Ogre::Camera::getCameraToViewportRay: %s", error.c_str());
 }
 
+// Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real screenLeft, Ogre::Real screenTop, Ogre::Real screenRight, Ogre::Real screenBottom, bool includeFarPlane = false) -> Ogre::PlaneBoundedVolume  [OgreCamera.h:516, exported]
+int CameraBinding::getCameraToViewportBoxVolume(lua_State* L)
+{
+    Ogre::Camera* self = CameraBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        Ogre::Real screenLeft = (Ogre::Real)luaL_checknumber(L, 2);
+        Ogre::Real screenTop = (Ogre::Real)luaL_checknumber(L, 3);
+        Ogre::Real screenRight = (Ogre::Real)luaL_checknumber(L, 4);
+        Ogre::Real screenBottom = (Ogre::Real)luaL_checknumber(L, 5);
+        if (argc >= 5)
+        {
+            bool includeFarPlane = lua_toboolean(L, 6) != 0;
+            Ogre::PlaneBoundedVolume result = self->getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom, includeFarPlane);
+            pushValue<Ogre::PlaneBoundedVolume>(L, result, PlaneBoundedVolumeBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::PlaneBoundedVolume result = self->getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom);
+        pushValue<Ogre::PlaneBoundedVolume>(L, result, PlaneBoundedVolumeBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::getCameraToViewportBoxVolume: %s", error.c_str());
+}
+
 // Ogre::Camera::setWindow(Ogre::Real left, Ogre::Real top, Ogre::Real right, Ogre::Real bottom) -> void  [OgreCamera.h:551, exported]
 int CameraBinding::setWindow(lua_State* L)
 {
@@ -1300,8 +1331,7 @@ Skipped methods needing manual binding:
   line 401: const Ogre::Vector3 & _getCachedDerivedPosition(...) - internal API (underscore prefix)
   line 420: void getWorldTransforms(...) - out parameter (Ogre::Matrix4 * mat)
   line 504: void getCameraToViewportRay(...) - out parameter (Ogre::Ray * outRay)
-  line 516: Ogre::PlaneBoundedVolume getCameraToViewportBoxVolume(...) - returns unbound Ogre type Ogre::PlaneBoundedVolume (tier 3)
-  line 530: void getCameraToViewportBoxVolume(...) - returns unbound Ogre type Ogre::PlaneBoundedVolume (tier 3)
+  line 530: void getCameraToViewportBoxVolume(...) - out parameter (Ogre::PlaneBoundedVolume * outVolume)
   line 535: Ogre::Real _getLodBiasInverse(...) - internal API (underscore prefix)
   line 539: void _autoTrack(...) - internal API (underscore prefix)
   line 557: const Ogre::vector<Ogre::Plane>::type & getWindowPlanes(...) - unsupported return type (Ogre::vector<Ogre::Plane>::type)
@@ -1368,6 +1398,7 @@ void CameraBinding::registerBinding(lua_State* L)
         { "setLodCamera", CameraBinding::setLodCamera },
         { "getLodCamera", CameraBinding::getLodCamera },
         { "getCameraToViewportRay", CameraBinding::getCameraToViewportRay },
+        { "getCameraToViewportBoxVolume", CameraBinding::getCameraToViewportBoxVolume },
         { "setWindow", CameraBinding::setWindow },
         { "resetWindow", CameraBinding::resetWindow },
         { "isWindowSet", CameraBinding::isWindowSet },

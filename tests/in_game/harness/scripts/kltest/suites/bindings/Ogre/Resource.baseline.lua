@@ -15,6 +15,7 @@ local class = {
         { name = "changeGroupOwnership", static = false },
         { name = "cleanupDictionary", static = true },
         { name = "escalateLoading", static = false },
+        { name = "getCreator", static = false },
         { name = "getGroup", static = false },
         { name = "getHandle", static = false },
         { name = "getLoadingState", static = false },

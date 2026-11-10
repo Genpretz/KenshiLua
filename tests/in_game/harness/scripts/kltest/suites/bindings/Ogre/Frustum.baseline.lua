@@ -34,6 +34,7 @@ local class = {
         { name = "getOrientationMode", static = false },
         { name = "getOrthoWindowHeight", static = false },
         { name = "getOrthoWindowWidth", static = false },
+        { name = "getPlaneBoundedVolume", static = false },
         { name = "getPolygonModeOverrideable", static = false },
         { name = "getPositionForViewUpdate", static = false },
         { name = "getProjectionMatrix", static = false },

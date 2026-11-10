@@ -12,6 +12,7 @@
 #include "Bindings/Ogre/MaterialPtrBinding.h"
 #include "Bindings/Ogre/RenderSystemBinding.h"
 #include "Bindings/Ogre/SceneManagerBinding.h"
+#include "Bindings/Ogre/SubMeshBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
 
@@ -84,6 +85,24 @@ int SubEntityBinding::setMaterial(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::SubEntity::setMaterial: %s", error.c_str());
+}
+
+// Ogre::SubEntity::getSubMesh() const -> Ogre::SubMesh *  [OgreSubEntity.h:138, exported]
+int SubEntityBinding::getSubMesh(lua_State* L)
+{
+    Ogre::SubEntity* self = SubEntityBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::SubMesh* result = self->getSubMesh();
+        pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::SubEntity::getSubMesh: %s", error.c_str());
 }
 
 // Ogre::SubEntity::getParent() const -> Ogre::Entity *  [OgreSubEntity.h:141, inline]
@@ -530,7 +549,6 @@ Skipped methods needing manual binding:
   line 89: const Ogre::MaterialPtr & getMaterial(...) - not exported from OgreMain_x64
   line 95: Ogre::Technique * getTechnique(...) - returns unbound Ogre type Ogre::Technique (tier 3)
   line 98: void getRenderOperation(...) - not exported from OgreMain_x64
-  line 138: Ogre::SubMesh * getSubMesh(...) - returns unbound Ogre type Ogre::SubMesh (tier 3)
   line 144: void getWorldTransforms(...) - not exported from OgreMain_x64
   line 149: Ogre::Technique * getTechnique(...) - returns unbound Ogre type Ogre::Technique (tier 3)
   line 153: void getRenderOperation(...) - returns unbound Ogre type Ogre::RenderOperation (tier 3)
@@ -579,6 +597,7 @@ void SubEntityBinding::registerBinding(lua_State* L)
         { "getMaterialName", SubEntityBinding::getMaterialName },
         { "setMaterialName", SubEntityBinding::setMaterialName },
         { "setMaterial", SubEntityBinding::setMaterial },
+        { "getSubMesh", SubEntityBinding::getSubMesh },
         { "getParent", SubEntityBinding::getParent },
         { "getMaterial", SubEntityBinding::getMaterial },
         { "setIndexDataStartIndex", SubEntityBinding::setIndexDataStartIndex },

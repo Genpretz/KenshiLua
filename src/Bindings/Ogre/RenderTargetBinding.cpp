@@ -7,6 +7,7 @@
 #include <ogre/OgreRenderTarget.h>
 #include <ogre/OgreException.h>
 #include "Bindings/Ogre/RenderTargetBinding.h"
+#include "Bindings/Ogre/RenderTarget_FrameStatsBinding.h"
 #include "Bindings/Ogre/ViewportBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
@@ -280,6 +281,24 @@ int RenderTargetBinding::removeAllViewports(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::RenderTarget::removeAllViewports: %s", error.c_str());
+}
+
+// Ogre::RenderTarget::getStatistics() const -> const Ogre::RenderTarget::FrameStats &  [OgreRenderTarget.h:180, exported]
+int RenderTargetBinding::getStatistics(lua_State* L)
+{
+    Ogre::RenderTarget* self = RenderTargetBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const Ogre::RenderTarget::FrameStats& result = self->getStatistics();
+        pushValue<Ogre::RenderTarget::FrameStats>(L, result, RenderTarget_FrameStatsBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::RenderTarget::getStatistics: %s", error.c_str());
 }
 
 // Ogre::RenderTarget::resetStatistics() -> void  [OgreRenderTarget.h:184, exported]
@@ -615,7 +634,6 @@ Skipped methods needing manual binding:
   line 118: bool attachDepthBuffer(...) - returns unbound Ogre type DepthBuffer (tier 3)
   line 126: void _detachDepthBuffer(...) - internal API (underscore prefix)
   line 136: void swapBuffers(...) - re-enters render loop
-  line 180: const Ogre::RenderTarget::FrameStats & getStatistics(...) - returns unbound Ogre type Ogre::RenderTarget::FrameStats (tier 3)
   line 195: void getCustomAttribute(...) - raw pointer argument or return
   line 205: void addListener(...) - requires a C++ listener implementation
   line 207: void removeListener(...) - requires a C++ listener implementation
@@ -658,6 +676,7 @@ void RenderTargetBinding::registerBinding(lua_State* L)
         { "getViewport", RenderTargetBinding::getViewport },
         { "removeViewport", RenderTargetBinding::removeViewport },
         { "removeAllViewports", RenderTargetBinding::removeAllViewports },
+        { "getStatistics", RenderTargetBinding::getStatistics },
         { "resetStatistics", RenderTargetBinding::resetStatistics },
         { "setPriority", RenderTargetBinding::setPriority },
         { "getPriority", RenderTargetBinding::getPriority },

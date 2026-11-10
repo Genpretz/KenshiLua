@@ -22,6 +22,7 @@ local class = {
         { name = "getName", static = false },
         { name = "getNumViewports", static = false },
         { name = "getPriority", static = false },
+        { name = "getStatistics", static = false },
         { name = "getTriangleCount", static = false },
         { name = "getViewport", static = false },
         { name = "getWidth", static = false },

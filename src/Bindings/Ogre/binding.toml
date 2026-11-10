@@ -60,7 +60,8 @@ ignore_bases = ["Ogre::AllocatedObject", "Ogre::*Alloc", "Ogre::*AlignedAlloc", 
 scalar_aliases = ["Ogre::Real", "Ogre::uint8", "Ogre::uint16", "Ogre::uint32", "Ogre::uint64", "Ogre::int8",
                   "Ogre::int16", "Ogre::int32", "Ogre::int64", "Ogre::uint", "Ogre::ushort", "Ogre::ulong",
                   "Ogre::uchar", "Ogre::IdType", "Ogre::RGBA", "Ogre::ARGB", "Ogre::ABGR", "Ogre::BGRA"]
-singletons = ["Ogre::Root", "Ogre::LogManager"]
+singletons = ["Ogre::Root", "Ogre::LogManager", "Ogre::MaterialManager", "Ogre::TextureManager", "Ogre::MeshManager",
+              "Ogre::ResourceGroupManager"]
 
 [types.strings."std::string"]
 push = "lua_pushlstring(L, {expr}.c_str(), {expr}.size());"
@@ -112,6 +113,8 @@ fields = ["r", "g", "b", "a"]
 "Ogre::Matrix3" = { lua = "Matrix3" }
 "Ogre::Matrix4" = { lua = "Matrix4" }
 "Ogre::IdString" = { lua = "IdString", static_assert_size = 4 }
+"Ogre::PlaneBoundedVolume" = { lua = "PlaneBoundedVolume" }
+"Ogre::RenderTarget::FrameStats" = { lua = "RenderTarget_FrameStats" }
 
 [types.shared_ptr]
 "Ogre::MaterialPtr" = { element = "Ogre::Material", lua = "MaterialPtr" }
@@ -402,6 +405,60 @@ allow = []
 name = "Ogre::CompositorWorkspace"
 allow = ["isValid", "getEnabled", "setEnabled", "getDefinitionName", "getSceneManager", "getDefaultCamera",
          "getFinalTarget", "findCamera"]
+
+# Tier 2 (section 4.1): resource managers as singletons, sub-meshes, the timer, frame statistics,
+# plane-bounded volumes and the Math statics. FloatRect (a TRect<float> instantiation) waits for a
+# template value rule.
+[[classes]]
+name = "Ogre::ResourceManager"
+[classes.deny]
+removeAll = "owned by the game's startup and shutdown"
+unloadAll = "owned by the game's startup and shutdown"
+reloadAll = "owned by the game's startup and shutdown"
+unloadUnreferencedResources = "owned by the game's startup and shutdown"
+reloadUnreferencedResources = "owned by the game's startup and shutdown"
+destroyAllResourcePools = "owned by the game's startup and shutdown"
+destroyResourcePool = "owned by the game's startup and shutdown"
+
+[[classes]]
+name = "Ogre::MaterialManager"
+deny = { addListener = "requires a C++ listener implementation", removeListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::TextureManager"
+
+[[classes]]
+name = "Ogre::MeshManager"
+deny = { setListener = "requires a C++ listener implementation", getListener = "requires a C++ listener implementation" }
+
+[[classes]]
+name = "Ogre::ResourceGroupManager"
+[classes.deny]
+shutdownAll = "owned by the game's startup and shutdown"
+destroyResourceGroup = "owned by the game's startup and shutdown"
+clearResourceGroup = "owned by the game's startup and shutdown"
+unloadResourceGroup = "owned by the game's startup and shutdown"
+unloadUnreferencedResourcesInGroup = "owned by the game's startup and shutdown"
+removeResourceLocation = "owned by the game's startup and shutdown"
+addResourceGroupListener = "requires a C++ listener implementation"
+removeResourceGroupListener = "requires a C++ listener implementation"
+setLoadingListener = "requires a C++ listener implementation"
+getLoadingListener = "requires a C++ listener implementation"
+
+[[classes]]
+name = "Ogre::SubMesh"
+
+[[classes]]
+name = "Ogre::Timer"
+
+[[classes]]
+name = "Ogre::RenderTarget::FrameStats"
+
+[[classes]]
+name = "Ogre::PlaneBoundedVolume"
+
+[[classes]]
+name = "Ogre::Math"
 
 [validate]
 required_classes = []

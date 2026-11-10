@@ -7,6 +7,7 @@
 #include <ogre/OgreResource.h>
 #include <ogre/OgreException.h>
 #include "Bindings/Ogre/ResourceBinding.h"
+#include "Bindings/Ogre/ResourceManagerBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
 
@@ -405,6 +406,24 @@ int ResourceBinding::changeGroupOwnership(lua_State* L)
     return luaL_error(L, "Ogre::Resource::changeGroupOwnership: %s", error.c_str());
 }
 
+// Ogre::Resource::getCreator() -> Ogre::ResourceManager *  [OgreResource.h:415, inline]
+int ResourceBinding::getCreator(lua_State* L)
+{
+    Ogre::Resource* self = ResourceBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::ResourceManager* result = self->getCreator();
+        pushObject<Ogre::ResourceManager>(L, result, ResourceManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Resource::getCreator: %s", error.c_str());
+}
+
 // Ogre::Resource::getOrigin() const -> const Ogre::String &  [OgreResource.h:422, inline]
 int ResourceBinding::getOrigin(lua_State* L)
 {
@@ -525,7 +544,6 @@ Skipped methods needing manual binding:
   line 302: void copyParametersTo(...) - returns unbound Ogre type Ogre::StringInterface (tier 3)
   line 395: void addListener(...) - requires a C++ listener implementation
   line 400: void removeListener(...) - requires a C++ listener implementation
-  line 415: Ogre::ResourceManager * getCreator(...) - returns unbound Ogre type Ogre::ResourceManager (tier 3)
   line 424: void _notifyOrigin(...) - internal API (underscore prefix)
   line 440: void _dirtyState(...) - internal API (underscore prefix)
   line 451: void _fireLoadingComplete(...) - internal API (underscore prefix)
@@ -575,6 +593,7 @@ void ResourceBinding::registerBinding(lua_State* L)
         { "escalateLoading", ResourceBinding::escalateLoading },
         { "getGroup", ResourceBinding::getGroup },
         { "changeGroupOwnership", ResourceBinding::changeGroupOwnership },
+        { "getCreator", ResourceBinding::getCreator },
         { "getOrigin", ResourceBinding::getOrigin },
         { "getStateCount", ResourceBinding::getStateCount },
         { "calculateSize", ResourceBinding::calculateSize },

@@ -176,12 +176,23 @@ M.types = {
             return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getSubEntity(0):getMaterial():get()
         end,
     },
+    ["Ogre.MaterialManager"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.MaterialManager.getSingletonPtr()
+        end,
+    },
     ["Ogre.MaterialPtr"] = {
         kind = "lua",
         phase = "game",
         get = function(_ctx, _providers)
             return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getSubEntity(0):getMaterial()
         end,
+    },
+    ["Ogre.Math"] = {
+        kind = "unreachable",
+        reason = "static-only class; its members live on the Ogre.Math class table and the hand-written cases call them",
     },
     ["Ogre.Matrix3"] = {
         kind = "construct",
@@ -202,6 +213,13 @@ M.types = {
         phase = "game",
         get = function(_ctx, _providers)
             return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getMesh():get()
+        end,
+    },
+    ["Ogre.MeshManager"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.MeshManager.getSingletonPtr()
         end,
     },
     ["Ogre.MeshPtr"] = {
@@ -259,6 +277,13 @@ M.types = {
             return Ogre.Plane()
         end,
     },
+    ["Ogre.PlaneBoundedVolume"] = {
+        kind = "construct",
+        phase = "menu",
+        get = function()
+            return Ogre.PlaneBoundedVolume()
+        end,
+    },
     ["Ogre.Pose"] = {
         kind = "unreachable",
         reason = "needs a Mesh with poses",
@@ -304,6 +329,13 @@ M.types = {
             { name = "getAutoCreatedWindow", call = true },
         },
     },
+    ["Ogre.RenderTarget_FrameStats"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.Root.getSingletonPtr():getAutoCreatedWindow():getStatistics()
+        end,
+    },
     ["Ogre.RenderWindow"] = {
         kind = "steps",
         phase = "menu",
@@ -317,6 +349,20 @@ M.types = {
         phase = "game",
         get = function(_ctx, _providers)
             return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getMesh():get()
+        end,
+    },
+    ["Ogre.ResourceGroupManager"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.ResourceGroupManager.getSingletonPtr()
+        end,
+    },
+    ["Ogre.ResourceManager"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.MaterialManager.getSingletonPtr()
         end,
     },
     ["Ogre.ResourcePtr"] = {
@@ -376,9 +422,23 @@ M.types = {
             return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getSubEntity(0)
         end,
     },
+    ["Ogre.SubMesh"] = {
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getMesh():get():getSubMesh(0)
+        end,
+    },
     ["Ogre.Texture"] = {
         kind = "unreachable",
         reason = "needs TextureManager (tier 2)",
+    },
+    ["Ogre.TextureManager"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.TextureManager.getSingletonPtr()
+        end,
     },
     ["Ogre.TexturePtr"] = {
         kind = "construct",
@@ -390,6 +450,13 @@ M.types = {
     ["Ogre.TextureUnitState"] = {
         kind = "unreachable",
         reason = "needs Material technique and pass access (tier 3)",
+    },
+    ["Ogre.Timer"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return Ogre.Root.getSingletonPtr():getTimer()
+        end,
     },
     ["Ogre.Vector2"] = {
         kind = "construct",

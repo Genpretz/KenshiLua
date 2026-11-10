@@ -24333,15 +24333,6 @@
       "member": "startPos"
     },
     {
-      "category": "unmapped_header_type",
-      "class": "SelectionBox",
-      "expected": "?Ogre::PlaneBoundedVolume",
-      "header": "Ogre::PlaneBoundedVolume",
-      "kind": "property",
-      "lua": "any",
-      "member": "volume"
-    },
-    {
       "category": "binding_shape_differs",
       "class": "SenseItr",
       "expected": "fun()",
@@ -29541,17 +29532,17 @@
     "binding_pushes_raw_pointer": 59,
     "binding_shape_differs": 201,
     "blocking_issues": 0,
-    "constants": 43,
-    "constants_matching_class_index": 43,
+    "constants": 56,
+    "constants_matching_class_index": 56,
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 480,
-    "methods": 8796,
+    "methods": 8953,
     "methods_matching_header": 5031,
-    "methods_matching_provenance": 1209,
+    "methods_matching_provenance": 1366,
     "no_header_declaration": 223,
-    "properties": 3763,
-    "properties_matching_header": 3115,
-    "properties_matching_provenance": 28,
-    "unmapped_header_type": 353
+    "properties": 3770,
+    "properties_matching_header": 3116,
+    "properties_matching_provenance": 35,
+    "unmapped_header_type": 352
   }
 }

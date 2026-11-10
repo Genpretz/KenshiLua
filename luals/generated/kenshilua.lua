@@ -14594,6 +14594,7 @@ taskPriority = {
 ---@field setLodCamera fun(self: Ogre.Camera, lodCam: Ogre.Camera)
 ---@field getLodCamera fun(self: Ogre.Camera): Ogre.Camera|nil
 ---@field getCameraToViewportRay fun(self: Ogre.Camera, screenx: number, screeny: number): Ogre.Ray
+---@field getCameraToViewportBoxVolume fun(self: Ogre.Camera, screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, includeFarPlane?: boolean): Ogre.PlaneBoundedVolume
 ---@field setWindow fun(self: Ogre.Camera, left: number, top: number, right: number, bottom: number)
 ---@field resetWindow fun(self: Ogre.Camera)
 ---@field isWindowSet fun(self: Ogre.Camera): boolean
@@ -17613,6 +17614,7 @@ taskPriority = {
 ---@field isCustomNearClipPlaneEnabled fun(self: Ogre.Frustum): boolean
 ---@field getPositionForViewUpdate fun(self: Ogre.Frustum): Ogre.Vector3
 ---@field getOrientationForViewUpdate fun(self: Ogre.Frustum): Ogre.Quaternion
+---@field getPlaneBoundedVolume fun(self: Ogre.Frustum): Ogre.PlaneBoundedVolume
 ---@field setOrientationMode fun(self: Ogre.Frustum, orientationMode: Ogre.OrientationMode)
 ---@field getOrientationMode fun(self: Ogre.Frustum): Ogre.OrientationMode
 ---@field preRender fun(self: Ogre.Frustum, sm: Ogre.SceneManager, rsys: Ogre.RenderSystem): boolean
@@ -19489,6 +19491,20 @@ taskPriority = {
 ---@field touch fun(self: Ogre.Material)
 ---@field getCompilationRequired fun(self: Ogre.Material): boolean
 
+--- Engine class `Ogre.MaterialManager`.
+---@class Ogre.MaterialManager : Ogre.ResourceManager
+---@field getByName fun(self: Ogre.MaterialManager, name: string, groupName?: string): Ogre.MaterialPtr
+---@field initialise fun(self: Ogre.MaterialManager)
+---@field setDefaultTextureFiltering (fun(self: Ogre.MaterialManager, fo: Ogre.TextureFilterOptions))|(fun(self: Ogre.MaterialManager, ftype: Ogre.FilterType, opts: Ogre.FilterOptions))|(fun(self: Ogre.MaterialManager, minFilter: Ogre.FilterOptions, magFilter: Ogre.FilterOptions, mipFilter: Ogre.FilterOptions))
+---@field getDefaultTextureFiltering fun(self: Ogre.MaterialManager, ftype: Ogre.FilterType): Ogre.FilterOptions
+---@field setDefaultAnisotropy fun(self: Ogre.MaterialManager, maxAniso: integer)
+---@field getDefaultAnisotropy fun(self: Ogre.MaterialManager): integer
+---@field getDefaultSettings fun(self: Ogre.MaterialManager): Ogre.MaterialPtr
+---@field getActiveScheme fun(self: Ogre.MaterialManager): string
+---@field setActiveScheme fun(self: Ogre.MaterialManager, schemeName: string)
+---@field getSingleton fun(): Ogre.MaterialManager
+---@field getSingletonPtr fun(): Ogre.MaterialManager|nil
+
 --- Engine class `Ogre.MaterialPtr`.
 ---@class Ogre.MaterialPtr
 ---@field get fun(self: Ogre.MaterialPtr): Ogre.Material|nil
@@ -19497,6 +19513,57 @@ taskPriority = {
 ---@field getPointer fun(self: Ogre.MaterialPtr): Ogre.Material|nil
 ---@field isNull fun(self: Ogre.MaterialPtr): boolean
 ---@field setNull fun(self: Ogre.MaterialPtr)
+
+--- Engine class `Ogre.Math`.
+---@class Ogre.Math
+---@field IAbs fun(iValue: integer): integer
+---@field ICeil fun(fValue: number): integer
+---@field IFloor fun(fValue: number): integer
+---@field ISign fun(iValue: integer): integer
+---@field Abs (fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: number): number)
+---@field ACos fun(fValue: number): Ogre.Radian
+---@field ASin fun(fValue: number): Ogre.Radian
+---@field ATan fun(fValue: number): Ogre.Radian
+---@field ATan2 fun(fY: number, fX: number): Ogre.Radian
+---@field Ceil fun(fValue: number): number
+---@field isNaN fun(f: number): boolean
+---@field Cos (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Exp fun(fValue: number): number
+---@field Floor fun(fValue: number): number
+---@field Log fun(fValue: number): number
+---@field Log2 fun(fValue: number): number
+---@field LogN fun(base: number, fValue: number): number
+---@field Pow fun(fBase: number, fExponent: number): number
+---@field Sign (fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field saturate fun(t: number): number
+---@field Sin (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Sqr fun(fValue: number): number
+---@field Sqrt (fun(fValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field InvSqrt fun(fValue: number): number
+---@field UnitRandom fun(): number
+---@field RangeRandom fun(fLow: number, fHigh: number): number
+---@field SymmetricRandom fun(): number
+---@field Tan (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field DegreesToRadians fun(degrees: number): number
+---@field RadiansToDegrees fun(radians: number): number
+---@field setAngleUnit fun(unit: integer)
+---@field getAngleUnit fun(): integer
+---@field AngleUnitsToRadians fun(units: number): number
+---@field RadiansToAngleUnits fun(radians: number): number
+---@field AngleUnitsToDegrees fun(units: number): number
+---@field DegreesToAngleUnits fun(degrees: number): number
+---@field pointInTri2D fun(p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2): boolean
+---@field pointInTri3D fun(p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3): boolean
+---@field intersects (fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)
+---@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
+---@field calculateTangentSpaceVector fun(position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
+---@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
+---@field calculateFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
+---@field calculateBasicFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
+---@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
+---@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
+---@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
+---@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
 
 --- Engine class `Ogre.Matrix3`.
 ---@class Ogre.Matrix3
@@ -19866,9 +19933,11 @@ taskPriority = {
 
 --- Engine class `Ogre.Mesh`.
 ---@class Ogre.Mesh : Ogre.Resource
+---@field createSubMesh (fun(self: Ogre.Mesh): Ogre.SubMesh|nil)|(fun(self: Ogre.Mesh, name: string): Ogre.SubMesh|nil)
 ---@field nameSubMesh fun(self: Ogre.Mesh, name: string, index: integer)
 ---@field unnameSubMesh fun(self: Ogre.Mesh, name: string)
 ---@field getNumSubMeshes fun(self: Ogre.Mesh): integer
+---@field getSubMesh (fun(self: Ogre.Mesh, name: string): Ogre.SubMesh|nil)|(fun(self: Ogre.Mesh, index: integer): Ogre.SubMesh|nil)
 ---@field destroySubMesh (fun(self: Ogre.Mesh, name: string))|(fun(self: Ogre.Mesh, index: integer))
 ---@field clone fun(self: Ogre.Mesh, newName: string, newGroup?: string): Ogre.MeshPtr
 ---@field getBounds fun(self: Ogre.Mesh): Ogre.AxisAlignedBox
@@ -19912,6 +19981,23 @@ taskPriority = {
 ---@field getPose (fun(self: Ogre.Mesh, name: string): Ogre.Pose|nil)|(fun(self: Ogre.Mesh, index: integer): Ogre.Pose|nil)
 ---@field removePose (fun(self: Ogre.Mesh, name: string))|(fun(self: Ogre.Mesh, index: integer))
 ---@field removeAllPoses fun(self: Ogre.Mesh)
+
+--- Engine class `Ogre.MeshManager`.
+---@class Ogre.MeshManager : Ogre.ResourceManager
+---@field getByName fun(self: Ogre.MeshManager, name: string, groupName?: string): Ogre.MeshPtr
+---@field prepare fun(self: Ogre.MeshManager, filename: string, groupName: string, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexBufferShadowed?: boolean, indexBufferShadowed?: boolean): Ogre.MeshPtr
+---@field load fun(self: Ogre.MeshManager, filename: string, groupName: string, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexBufferShadowed?: boolean, indexBufferShadowed?: boolean): Ogre.MeshPtr
+---@field createPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
+---@field createCurvedIllusionPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, curvature: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3, orientation?: Ogre.Quaternion, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean, ySegmentsToKeep?: integer): Ogre.MeshPtr
+---@field createCurvedPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, bow?: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
+---@field setPrepareAllMeshesForShadowVolumes fun(self: Ogre.MeshManager, enable: boolean)
+---@field getPrepareAllMeshesForShadowVolumes fun(self: Ogre.MeshManager): boolean
+---@field getBoundsPaddingFactor fun(self: Ogre.MeshManager): number
+---@field setBoundsPaddingFactor fun(self: Ogre.MeshManager, paddingFactor: number)
+---@field loadResource fun(self: Ogre.MeshManager, res: Ogre.Resource)
+---@field prepareResource fun(self: Ogre.MeshManager, resource: Ogre.Resource)
+---@field getSingleton fun(): Ogre.MeshManager
+---@field getSingletonPtr fun(): Ogre.MeshManager|nil
 
 --- Engine class `Ogre.MeshPtr`.
 ---@class Ogre.MeshPtr
@@ -21020,6 +21106,11 @@ taskPriority = {
 --- Nested enum table `Ogre.Plane.Side`.
 ---@field Side Ogre.Plane.Side
 
+--- Engine class `Ogre.PlaneBoundedVolume`.
+---@class Ogre.PlaneBoundedVolume
+---@field intersects (fun(self: Ogre.PlaneBoundedVolume, box: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.PlaneBoundedVolume, sphere: Ogre.Sphere): boolean)
+---@field outside Ogre.Plane.Side
+
 --- Container-handle registry that resolves characters, platoons, and active platoons.
 ---@class PlatoonHandleContainerList : HandleContainerList
 ---@field getCharacterOrZero fun(self: PlatoonHandleContainerList, handle: hand): RootObject|nil
@@ -21794,6 +21885,7 @@ taskPriority = {
 ---@field getViewport fun(self: Ogre.RenderTarget, index: integer): Ogre.Viewport|nil
 ---@field removeViewport fun(self: Ogre.RenderTarget, vp: Ogre.Viewport)
 ---@field removeAllViewports fun(self: Ogre.RenderTarget)
+---@field getStatistics fun(self: Ogre.RenderTarget): Ogre.RenderTarget_FrameStats
 ---@field resetStatistics fun(self: Ogre.RenderTarget)
 ---@field setPriority fun(self: Ogre.RenderTarget, priority: integer)
 ---@field getPriority fun(self: Ogre.RenderTarget): integer
@@ -21816,6 +21908,12 @@ taskPriority = {
 ---@field FrameBuffer Ogre.RenderTarget.FrameBuffer
 --- Nested enum table `Ogre.RenderTarget.StatFlags`.
 ---@field StatFlags Ogre.RenderTarget.StatFlags
+
+--- Engine class `Ogre.RenderTarget_FrameStats`.
+---@class Ogre.RenderTarget_FrameStats
+---@field batchCount integer
+---@field triangleCount integer
+---@field vBlankMissCount integer
 
 --- Offscreen renderer for item, building, and character preview textures, with camera/scene setup and texture save/load helpers.
 ---@class RenderToTextureotron
@@ -21989,6 +22087,7 @@ taskPriority = {
 ---@field escalateLoading fun(self: Ogre.Resource)
 ---@field getGroup fun(self: Ogre.Resource): string
 ---@field changeGroupOwnership fun(self: Ogre.Resource, newGroup: string)
+---@field getCreator fun(self: Ogre.Resource): Ogre.ResourceManager|nil
 ---@field getOrigin fun(self: Ogre.Resource): string
 ---@field getStateCount fun(self: Ogre.Resource): integer
 ---@field calculateSize fun(self: Ogre.Resource): integer
@@ -21997,6 +22096,33 @@ taskPriority = {
 ---@field cleanupDictionary fun()
 --- Nested enum table `Ogre.Resource.LoadingState`.
 ---@field LoadingState Ogre.Resource.LoadingState
+
+--- Engine class `Ogre.ResourceGroupManager`.
+---@class Ogre.ResourceGroupManager
+---@field createResourceGroup fun(self: Ogre.ResourceGroupManager, name: string, inGlobalPool?: boolean)
+---@field initialiseResourceGroup fun(self: Ogre.ResourceGroupManager, name: string)
+---@field initialiseAllResourceGroups fun(self: Ogre.ResourceGroupManager)
+---@field prepareResourceGroup fun(self: Ogre.ResourceGroupManager, name: string, prepareMainResources?: boolean, prepareWorldGeom?: boolean)
+---@field loadResourceGroup fun(self: Ogre.ResourceGroupManager, name: string, loadMainResources?: boolean, loadWorldGeom?: boolean)
+---@field isResourceGroupInitialised fun(self: Ogre.ResourceGroupManager, name: string): boolean
+---@field isResourceGroupLoaded fun(self: Ogre.ResourceGroupManager, name: string): boolean
+---@field resourceGroupExists fun(self: Ogre.ResourceGroupManager, name: string): boolean
+---@field addResourceLocation fun(self: Ogre.ResourceGroupManager, name: string, locType: string, resGroup?: string, recursive?: boolean, readOnly?: boolean)
+---@field resourceLocationExists fun(self: Ogre.ResourceGroupManager, name: string, resGroup?: string): boolean
+---@field undeclareResource fun(self: Ogre.ResourceGroupManager, name: string, groupName: string)
+---@field resourceExists fun(self: Ogre.ResourceGroupManager, group: string, filename: string): boolean
+---@field resourceExistsInAnyGroup fun(self: Ogre.ResourceGroupManager, filename: string): boolean
+---@field findGroupContainingResource fun(self: Ogre.ResourceGroupManager, filename: string): string
+---@field resourceModifiedTime fun(self: Ogre.ResourceGroupManager, group: string, filename: string): ?time_t
+---@field deleteResource fun(self: Ogre.ResourceGroupManager, filename: string, groupName?: string, locationPattern?: string)
+---@field deleteMatchingResources fun(self: Ogre.ResourceGroupManager, filePattern: string, groupName?: string, locationPattern?: string)
+---@field setWorldResourceGroupName fun(self: Ogre.ResourceGroupManager, groupName: string)
+---@field getWorldResourceGroupName fun(self: Ogre.ResourceGroupManager): string
+---@field linkWorldGeometryToResourceGroup fun(self: Ogre.ResourceGroupManager, group: string, worldGeometry: string, sceneManager: Ogre.SceneManager)
+---@field unlinkWorldGeometryFromResourceGroup fun(self: Ogre.ResourceGroupManager, group: string)
+---@field isResourceGroupInGlobalPool fun(self: Ogre.ResourceGroupManager, name: string): boolean
+---@field getSingleton fun(): Ogre.ResourceGroupManager
+---@field getSingletonPtr fun(): Ogre.ResourceGroupManager|nil
 
 --- Multithreaded background resource streaming manager for loading meshes, textures, and scene assets.
 ---@class ResourceLoader : ThreadClass
@@ -22035,6 +22161,22 @@ taskPriority = {
 ---@field texturesLoading OgreFastArray<lightuserdata>
 --- Raw lightuserdata pointer to the mutex synchronizing pending texture requests.
 ---@field texturesLoadingMutex lightuserdata
+
+--- Engine class `Ogre.ResourceManager`.
+---@class Ogre.ResourceManager
+---@field setMemoryBudget fun(self: Ogre.ResourceManager, bytes: integer)
+---@field getMemoryBudget fun(self: Ogre.ResourceManager): integer
+---@field getMemoryUsage fun(self: Ogre.ResourceManager): integer
+---@field unload (fun(self: Ogre.ResourceManager, name: string))|(fun(self: Ogre.ResourceManager, handle: integer))
+---@field remove (fun(self: Ogre.ResourceManager, name: string))|(fun(self: Ogre.ResourceManager, handle: integer))
+---@field removeUnreferencedResources fun(self: Ogre.ResourceManager, reloadableOnly?: boolean)
+---@field getResourceByName fun(self: Ogre.ResourceManager, name: string, groupName?: string): Ogre.ResourcePtr
+---@field getByHandle fun(self: Ogre.ResourceManager, handle: integer): Ogre.ResourcePtr
+---@field resourceExists (fun(self: Ogre.ResourceManager, name: string): boolean)|(fun(self: Ogre.ResourceManager, handle: integer): boolean)
+---@field getLoadingOrder fun(self: Ogre.ResourceManager): number
+---@field getResourceType fun(self: Ogre.ResourceManager): string
+---@field setVerbose fun(self: Ogre.ResourceManager, v: boolean)
+---@field getVerbose fun(self: Ogre.ResourceManager): boolean
 
 --- Engine class `Ogre.ResourcePtr`.
 ---@class Ogre.ResourcePtr
@@ -22087,6 +22229,8 @@ taskPriority = {
 ---@field destroySceneManager fun(self: Ogre.Root, sm: Ogre.SceneManager)
 ---@field getSceneManager fun(self: Ogre.Root, instanceName: string): Ogre.SceneManager|nil
 ---@field hasSceneManager fun(self: Ogre.Root, instanceName: string): boolean
+---@field getTextureManager fun(self: Ogre.Root): Ogre.TextureManager|nil
+---@field getMeshManager fun(self: Ogre.Root): Ogre.MeshManager|nil
 ---@field getErrorDescription fun(self: Ogre.Root, errorNumber: integer): string
 ---@field queueEndRendering fun(self: Ogre.Root, state?: boolean)
 ---@field endRenderingQueued fun(self: Ogre.Root): boolean
@@ -22096,6 +22240,7 @@ taskPriority = {
 ---@field detachRenderTarget (fun(self: Ogre.Root, pWin: Ogre.RenderTarget): Ogre.RenderTarget|nil)|(fun(self: Ogre.Root, name: string): Ogre.RenderTarget|nil)
 ---@field destroyRenderTarget (fun(self: Ogre.Root, target: Ogre.RenderTarget))|(fun(self: Ogre.Root, name: string))
 ---@field getRenderTarget fun(self: Ogre.Root, name: string): Ogre.RenderTarget|nil
+---@field getTimer fun(self: Ogre.Root): Ogre.Timer|nil
 ---@field getNextFrameNumber fun(self: Ogre.Root): integer
 ---@field destroyRenderQueueInvocationSequence fun(self: Ogre.Root, name: string)
 ---@field destroyAllRenderQueueInvocationSequences fun(self: Ogre.Root)
@@ -22644,7 +22789,7 @@ taskPriority = {
 --- 2D screen coordinate vector table where the selection box drag originated.
 ---@field startPos table
 --- 3D plane-bounded volume frustum used for world object intersection queries.
----@field volume any
+---@field volume Ogre.PlaneBoundedVolume
 --- MyGUI widget rendering the visual selection box outline on screen.
 ---@field widget MyGUI.Widget
 
@@ -23294,6 +23439,7 @@ taskPriority = {
 ---@field getMaterialName fun(self: Ogre.SubEntity): string
 ---@field setMaterialName fun(self: Ogre.SubEntity, name: string, groupName?: string)
 ---@field setMaterial fun(self: Ogre.SubEntity, material: Ogre.MaterialPtr)
+---@field getSubMesh fun(self: Ogre.SubEntity): Ogre.SubMesh|nil
 ---@field getParent fun(self: Ogre.SubEntity): Ogre.Entity|nil
 ---@field getMaterial fun(self: Ogre.SubEntity): Ogre.MaterialPtr
 ---@field setIndexDataStartIndex fun(self: Ogre.SubEntity, start_index: integer)
@@ -23318,6 +23464,28 @@ taskPriority = {
 ---@field getPolygonModeOverrideable fun(self: Ogre.SubEntity): boolean
 ---@field getHlmsHash fun(self: Ogre.SubEntity): integer
 ---@field getHlmsCasterHash fun(self: Ogre.SubEntity): integer
+
+--- Engine class `Ogre.SubMesh`.
+---@class Ogre.SubMesh
+---@field setMaterialName fun(self: Ogre.SubMesh, matName: string, groupName?: string)
+---@field getMaterialName fun(self: Ogre.SubMesh): string
+---@field isMatInitialised fun(self: Ogre.SubMesh): boolean
+---@field clearBoneAssignments fun(self: Ogre.SubMesh)
+---@field addTextureAlias fun(self: Ogre.SubMesh, aliasName: string, textureName: string)
+---@field removeTextureAlias fun(self: Ogre.SubMesh, aliasName: string)
+---@field removeAllTextureAliases fun(self: Ogre.SubMesh)
+---@field hasTextureAliases fun(self: Ogre.SubMesh): boolean
+---@field getTextureAliasCount fun(self: Ogre.SubMesh): integer
+---@field updateMaterialUsingTextureAliases fun(self: Ogre.SubMesh): boolean
+---@field getVertexAnimationType fun(self: Ogre.SubMesh): integer
+---@field getVertexAnimationIncludesNormals fun(self: Ogre.SubMesh): boolean
+---@field generateExtremes fun(self: Ogre.SubMesh, count: integer)
+---@field isBuildEdgesEnabled fun(self: Ogre.SubMesh): boolean
+---@field setBuildEdgesEnabled fun(self: Ogre.SubMesh, b: boolean)
+---@field clone fun(self: Ogre.SubMesh, newName: string, parentMesh?: Ogre.Mesh|nil): Ogre.SubMesh|nil
+---@field operationType Ogre.RenderOperation.OperationType
+---@field parent Ogre.Mesh|nil
+---@field useSharedVertices boolean
 
 --- The `Sword` class represents all melee weapons in the game, inheriting from the base `Weapon` class. It manages weapon-specific stats such as cut and blunt damage, skill modifiers, and handles tooltip generation for weapon inspection.
 ---@class Sword : Weapon
@@ -23786,6 +23954,24 @@ taskPriority = {
 ---@field getNumFaces fun(self: Ogre.Texture): integer
 ---@field convertToImage fun(self: Ogre.Texture, destImage: Ogre.Image, includeMipMaps?: boolean)
 
+--- Engine class `Ogre.TextureManager`.
+---@class Ogre.TextureManager : Ogre.ResourceManager
+---@field getByName fun(self: Ogre.TextureManager, name: string, groupName?: string): Ogre.TexturePtr
+---@field prepare fun(self: Ogre.TextureManager, name: string, group: string, texType?: Ogre.TextureType, numMipmaps?: integer, gamma?: number, isAlpha?: boolean, desiredFormat?: Ogre.PixelFormat, hwGammaCorrection?: boolean): Ogre.TexturePtr
+---@field load fun(self: Ogre.TextureManager, name: string, group: string, texType?: Ogre.TextureType, numMipmaps?: integer, gamma?: number, isAlpha?: boolean, desiredFormat?: Ogre.PixelFormat, hwGammaCorrection?: boolean): Ogre.TexturePtr
+---@field loadImage fun(self: Ogre.TextureManager, name: string, group: string, img: Ogre.Image, texType?: Ogre.TextureType, numMipmaps?: integer, gamma?: number, isAlpha?: boolean, desiredFormat?: Ogre.PixelFormat, hwGammaCorrection?: boolean): Ogre.TexturePtr
+---@field setPreferredIntegerBitDepth fun(self: Ogre.TextureManager, bits: integer, reloadTextures?: boolean)
+---@field getPreferredIntegerBitDepth fun(self: Ogre.TextureManager): integer
+---@field setPreferredFloatBitDepth fun(self: Ogre.TextureManager, bits: integer, reloadTextures?: boolean)
+---@field getPreferredFloatBitDepth fun(self: Ogre.TextureManager): integer
+---@field setPreferredBitDepths fun(self: Ogre.TextureManager, integerBits: integer, floatBits: integer, reloadTextures?: boolean)
+---@field isFormatSupported fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer): boolean
+---@field isEquivalentFormatSupported fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer): boolean
+---@field setDefaultNumMipmaps fun(self: Ogre.TextureManager, num: integer)
+---@field getDefaultNumMipmaps fun(self: Ogre.TextureManager): integer
+---@field getSingleton fun(): Ogre.TextureManager
+---@field getSingletonPtr fun(): Ogre.TextureManager|nil
+
 --- Engine class `Ogre.TexturePtr`.
 ---@class Ogre.TexturePtr
 ---@field get fun(self: Ogre.TexturePtr): Ogre.Texture|nil
@@ -23861,6 +24047,14 @@ taskPriority = {
 ---@field paused boolean
 --- Game simulation speed multiplier applied to background worker thread updates.
 ---@field speedMult number
+
+--- Engine class `Ogre.Timer`.
+---@class Ogre.Timer
+---@field reset fun(self: Ogre.Timer)
+---@field getMilliseconds fun(self: Ogre.Timer): integer
+---@field getMicroseconds fun(self: Ogre.Timer): integer
+---@field getMillisecondsCPU fun(self: Ogre.Timer): integer
+---@field getMicrosecondsCPU fun(self: Ogre.Timer): integer
 
 --- Main menu title screen GUI controller managing main menu buttons, credits, and save loading.
 ---@class TitleScreen : GUIWindow
@@ -26497,10 +26691,75 @@ taskPriority = {
 --- Selects the appropriate MyGUI color (Player, Ally, Neutral, Enemy) based on faction diplomatic stance with respect to player.
 ---@field getMarkerColor fun(who: RootObjectBase): MyGUI.Colour
 
+--- Static functions registered on the `Ogre.MaterialManager` global table.
+---@class Ogre.MaterialManagerStatics
+---@field getSingleton fun(): Ogre.MaterialManager
+---@field getSingletonPtr fun(): Ogre.MaterialManager|nil
+---@field DEFAULT_SCHEME_NAME string
+
 --- Static functions registered on the `Ogre.MaterialPtr` global table.
 ---@class Ogre.MaterialPtrStatics
 ---@overload fun(): Ogre.MaterialPtr
 ---@overload fun(r: Ogre.MaterialPtr): Ogre.MaterialPtr
+
+--- Static functions registered on the `Ogre.Math` global table.
+---@class Ogre.MathStatics
+---@field IAbs fun(iValue: integer): integer
+---@field ICeil fun(fValue: number): integer
+---@field IFloor fun(fValue: number): integer
+---@field ISign fun(iValue: integer): integer
+---@field Abs (fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: number): number)
+---@field ACos fun(fValue: number): Ogre.Radian
+---@field ASin fun(fValue: number): Ogre.Radian
+---@field ATan fun(fValue: number): Ogre.Radian
+---@field ATan2 fun(fY: number, fX: number): Ogre.Radian
+---@field Ceil fun(fValue: number): number
+---@field isNaN fun(f: number): boolean
+---@field Cos (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Exp fun(fValue: number): number
+---@field Floor fun(fValue: number): number
+---@field Log fun(fValue: number): number
+---@field Log2 fun(fValue: number): number
+---@field LogN fun(base: number, fValue: number): number
+---@field Pow fun(fBase: number, fExponent: number): number
+---@field Sign (fun(rValue: Ogre.Radian): Ogre.Radian)|(fun(dValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field saturate fun(t: number): number
+---@field Sin (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field Sqr fun(fValue: number): number
+---@field Sqrt (fun(fValue: Ogre.Radian): Ogre.Radian)|(fun(fValue: Ogre.Degree): Ogre.Degree)|(fun(fValue: number): number)
+---@field InvSqrt fun(fValue: number): number
+---@field UnitRandom fun(): number
+---@field RangeRandom fun(fLow: number, fHigh: number): number
+---@field SymmetricRandom fun(): number
+---@field Tan (fun(fValue: Ogre.Radian, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
+---@field DegreesToRadians fun(degrees: number): number
+---@field RadiansToDegrees fun(radians: number): number
+---@field setAngleUnit fun(unit: integer)
+---@field getAngleUnit fun(): integer
+---@field AngleUnitsToRadians fun(units: number): number
+---@field RadiansToAngleUnits fun(radians: number): number
+---@field AngleUnitsToDegrees fun(units: number): number
+---@field DegreesToAngleUnits fun(degrees: number): number
+---@field pointInTri2D fun(p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2): boolean
+---@field pointInTri3D fun(p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3): boolean
+---@field intersects (fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)
+---@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
+---@field calculateTangentSpaceVector fun(position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
+---@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
+---@field calculateFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
+---@field calculateBasicFaceNormal fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
+---@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
+---@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
+---@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
+---@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
+---@field LOG2 number
+---@field POS_INFINITY number
+---@field NEG_INFINITY number
+---@field PI number
+---@field TWO_PI number
+---@field HALF_PI number
+---@field fDeg2Rad number
+---@field fRad2Deg number
 
 --- Static functions registered on the `Ogre.Matrix3` global table.
 ---@class Ogre.Matrix3Statics
@@ -26524,6 +26783,11 @@ taskPriority = {
 ---@field ZEROAFFINE Ogre.Matrix4
 ---@field IDENTITY Ogre.Matrix4
 ---@field CLIPSPACE2DTOIMAGESPACE Ogre.Matrix4
+
+--- Static functions registered on the `Ogre.MeshManager` global table.
+---@class Ogre.MeshManagerStatics
+---@field getSingleton fun(): Ogre.MeshManager
+---@field getSingletonPtr fun(): Ogre.MeshManager|nil
 
 --- Static functions registered on the `Ogre.MeshPtr` global table.
 ---@class Ogre.MeshPtrStatics
@@ -26590,6 +26854,12 @@ taskPriority = {
 ---@overload fun(a: number, b: number, c: number, d: number): Ogre.Plane
 --- Nested enum table `Ogre.Plane.Side`.
 ---@field Side Ogre.Plane.Side
+
+--- Static functions registered on the `Ogre.PlaneBoundedVolume` global table.
+---@class Ogre.PlaneBoundedVolumeStatics
+---@overload fun(): Ogre.PlaneBoundedVolume
+---@overload fun(other: Ogre.PlaneBoundedVolume): Ogre.PlaneBoundedVolume
+---@overload fun(theOutside: Ogre.Plane.Side): Ogre.PlaneBoundedVolume
 
 --- Static functions registered on the `MyGUI.PointerManager` global table.
 ---@class MyGUI.PointerManagerStatics
@@ -26663,11 +26933,24 @@ taskPriority = {
 --- Returns the singleton instance of RenderManager.
 ---@field getInstance fun(): MyGUI.RenderManager|nil
 
+--- Static functions registered on the `Ogre.RenderTarget_FrameStats` global table.
+---@class Ogre.RenderTarget_FrameStatsStatics
+---@overload fun(other: Ogre.RenderTarget_FrameStats): Ogre.RenderTarget_FrameStats
+
 --- Static functions registered on the `Ogre.Resource` global table.
 ---@class Ogre.ResourceStatics
 ---@field cleanupDictionary fun()
 --- Nested enum table `Ogre.Resource.LoadingState`.
 ---@field LoadingState Ogre.Resource.LoadingState
+
+--- Static functions registered on the `Ogre.ResourceGroupManager` global table.
+---@class Ogre.ResourceGroupManagerStatics
+---@field getSingleton fun(): Ogre.ResourceGroupManager
+---@field getSingletonPtr fun(): Ogre.ResourceGroupManager|nil
+---@field DEFAULT_RESOURCE_GROUP_NAME string
+---@field INTERNAL_RESOURCE_GROUP_NAME string
+---@field AUTODETECT_RESOURCE_GROUP_NAME string
+---@field RESOURCE_SYSTEM_NUM_REFERENCE_COUNTS integer
 
 --- Static functions registered on the `ResourceLoader` global table.
 ---@class ResourceLoaderStatics
@@ -26755,6 +27038,11 @@ taskPriority = {
 --- Static functions registered on the `TaskRequest` global table.
 ---@class TaskRequestStatics
 ---@overload fun(...: any): TaskRequest
+
+--- Static functions registered on the `Ogre.TextureManager` global table.
+---@class Ogre.TextureManagerStatics
+---@field getSingleton fun(): Ogre.TextureManager
+---@field getSingletonPtr fun(): Ogre.TextureManager|nil
 
 --- Static functions registered on the `Ogre.TexturePtr` global table.
 ---@class Ogre.TexturePtrStatics
@@ -27334,10 +27622,20 @@ ManagementScreen = {}
 ---@diagnostic disable-next-line: missing-fields
 MapScreen = {}
 
+--- Global table of static functions for `Ogre.MaterialManager`.
+---@type Ogre.MaterialManagerStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.MaterialManager = {}
+
 --- Global table of static functions for `Ogre.MaterialPtr`.
 ---@type Ogre.MaterialPtrStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.MaterialPtr = {}
+
+--- Global table of static functions for `Ogre.Math`.
+---@type Ogre.MathStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.Math = {}
 
 --- Global table of static functions for `Ogre.Matrix3`.
 ---@type Ogre.Matrix3Statics
@@ -27348,6 +27646,11 @@ Ogre.Matrix3 = {}
 ---@type Ogre.Matrix4Statics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.Matrix4 = {}
+
+--- Global table of static functions for `Ogre.MeshManager`.
+---@type Ogre.MeshManagerStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.MeshManager = {}
 
 --- Global table of static functions for `Ogre.MeshPtr`.
 ---@type Ogre.MeshPtrStatics
@@ -27388,6 +27691,11 @@ PhysicsActual = {}
 ---@type Ogre.PlaneStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.Plane = {}
+
+--- Global table of static functions for `Ogre.PlaneBoundedVolume`.
+---@type Ogre.PlaneBoundedVolumeStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.PlaneBoundedVolume = {}
 
 --- Global table of static functions for `MyGUI.PointerManager`.
 ---@type MyGUI.PointerManagerStatics
@@ -27444,10 +27752,20 @@ Ogre.Ray = {}
 ---@diagnostic disable-next-line: missing-fields
 MyGUI.RenderManager = {}
 
+--- Global table of static functions for `Ogre.RenderTarget_FrameStats`.
+---@type Ogre.RenderTarget_FrameStatsStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.RenderTarget_FrameStats = {}
+
 --- Global table of static functions for `Ogre.Resource`.
 ---@type Ogre.ResourceStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.Resource = {}
+
+--- Global table of static functions for `Ogre.ResourceGroupManager`.
+---@type Ogre.ResourceGroupManagerStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.ResourceGroupManager = {}
 
 --- Global table of static functions for `ResourceLoader`.
 ---@type ResourceLoaderStatics
@@ -27523,6 +27841,11 @@ TaskMatch = {}
 ---@type TaskRequestStatics
 ---@diagnostic disable-next-line: missing-fields
 TaskRequest = {}
+
+--- Global table of static functions for `Ogre.TextureManager`.
+---@type Ogre.TextureManagerStatics
+---@diagnostic disable-next-line: missing-fields
+Ogre.TextureManager = {}
 
 --- Global table of static functions for `Ogre.TexturePtr`.
 ---@type Ogre.TexturePtrStatics

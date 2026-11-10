@@ -63,6 +63,7 @@ public:
     static int isCustomNearClipPlaneEnabled(lua_State* L);
     static int getPositionForViewUpdate(lua_State* L);
     static int getOrientationForViewUpdate(lua_State* L);
+    static int getPlaneBoundedVolume(lua_State* L);
     static int setOrientationMode(lua_State* L);
     static int getOrientationMode(lua_State* L);
     static int preRender(lua_State* L);

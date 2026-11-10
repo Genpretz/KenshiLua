@@ -1926,8 +1926,8 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 105,
-        "methods": 59,
+        "inherited": 106,
+        "methods": 60,
         "properties": 0
       },
       "blockers": [],
@@ -1949,6 +1949,7 @@
         "getAutoAspectRatio",
         "getAutoTrackOffset",
         "getAutoTrackTarget",
+        "getCameraToViewportBoxVolume",
         "getCameraToViewportRay",
         "getCullingFrustum",
         "getDerivedDirection",
@@ -2210,7 +2211,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 43,
-        "methods": 62,
+        "methods": 63,
         "properties": 0
       },
       "blockers": [],
@@ -2252,6 +2253,7 @@
         "getOrientationMode",
         "getOrthoWindowHeight",
         "getOrthoWindowWidth",
+        "getPlaneBoundedVolume",
         "getPolygonModeOverrideable",
         "getPositionForViewUpdate",
         "getProjectionMatrix",
@@ -2691,7 +2693,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 26,
+        "inherited": 27,
         "methods": 34,
         "properties": 0
       },
@@ -2752,6 +2754,46 @@
     },
     {
       "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 13,
+        "methods": 11,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 2,
+        "covered_members": [
+          "getByName",
+          "resourceExists"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/MaterialManager.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.MaterialManager",
+      "metatable": "KenshiLua.Ogre.MaterialManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/MaterialManager",
+      "uncovered_members": [
+        "getActiveScheme",
+        "getDefaultAnisotropy",
+        "getDefaultSettings",
+        "getDefaultTextureFiltering",
+        "getSingleton",
+        "getSingletonPtr",
+        "initialise",
+        "setActiveScheme",
+        "setDefaultAnisotropy",
+        "setDefaultTextureFiltering"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 3,
         "enums": 0,
         "inherited": 0,
@@ -2782,6 +2824,84 @@
         "setNull",
         "unique",
         "useCount"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 48,
+        "properties": 0
+      },
+      "blockers": [
+        "unreachable: static-only class; its members live on the Ogre.Math class table and the hand-written cases call them"
+      ],
+      "handwritten": {
+        "cases": 4,
+        "covered_members": [
+          "DegreesToRadians",
+          "RealEqual",
+          "Sqrt",
+          "intersects"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Math.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Math",
+      "metatable": "KenshiLua.Ogre.Math",
+      "phase": "menu",
+      "provider": {
+        "kind": "unreachable",
+        "reason": "static-only class; its members live on the Ogre.Math class table and the hand-written cases call them"
+      },
+      "suite_file": "Ogre/Math",
+      "uncovered_members": [
+        "ACos",
+        "ASin",
+        "ATan",
+        "ATan2",
+        "Abs",
+        "AngleUnitsToDegrees",
+        "AngleUnitsToRadians",
+        "Ceil",
+        "Cos",
+        "DegreesToAngleUnits",
+        "Exp",
+        "Floor",
+        "IAbs",
+        "ICeil",
+        "IFloor",
+        "ISign",
+        "InvSqrt",
+        "Log",
+        "Log2",
+        "LogN",
+        "Pow",
+        "RadiansToAngleUnits",
+        "RadiansToDegrees",
+        "RangeRandom",
+        "Sign",
+        "Sin",
+        "Sqr",
+        "SymmetricRandom",
+        "Tan",
+        "UnitRandom",
+        "boundingRadiusFromAABB",
+        "buildReflectionMatrix",
+        "calculateBasicFaceNormal",
+        "calculateBasicFaceNormalWithoutNormalize",
+        "calculateFaceNormal",
+        "calculateFaceNormalWithoutNormalize",
+        "calculateTangentSpaceVector",
+        "gaussianDistribution",
+        "getAngleUnit",
+        "isNaN",
+        "pointInTri2D",
+        "pointInTri3D",
+        "saturate",
+        "setAngleUnit"
       ],
       "untyped_properties": []
     },
@@ -2888,8 +3008,8 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 26,
-        "methods": 46,
+        "inherited": 27,
+        "methods": 48,
         "properties": 0
       },
       "blockers": [
@@ -2915,6 +3035,7 @@
         "clearBoneAssignments",
         "clone",
         "createPose",
+        "createSubMesh",
         "destroySubMesh",
         "freeEdgeList",
         "getAnimation",
@@ -2933,6 +3054,7 @@
         "getSharedVertexDataAnimationIncludesNormals",
         "getSharedVertexDataAnimationType",
         "getSkeletonName",
+        "getSubMesh",
         "getVertexBufferUsage",
         "hasManualLodLevel",
         "hasSkeleton",
@@ -2956,6 +3078,47 @@
         "unnameSubMesh",
         "updateManualLodLevel",
         "updateMaterialForAllSubMeshes"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 13,
+        "methods": 14,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.MeshManager",
+      "metatable": "KenshiLua.Ogre.MeshManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/MeshManager",
+      "uncovered_members": [
+        "createCurvedIllusionPlane",
+        "createCurvedPlane",
+        "createPlane",
+        "getBoundsPaddingFactor",
+        "getByName",
+        "getPrepareAllMeshesForShadowVolumes",
+        "getSingleton",
+        "getSingletonPtr",
+        "load",
+        "loadResource",
+        "prepare",
+        "prepareResource",
+        "setBoundsPaddingFactor",
+        "setPrepareAllMeshesForShadowVolumes"
       ],
       "untyped_properties": []
     },
@@ -3267,7 +3430,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 42,
+        "inherited": 43,
         "methods": 7,
         "properties": 0
       },
@@ -3331,6 +3494,39 @@
         "redefine"
       ],
       "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 1
+      },
+      "blockers": [
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.PlaneBoundedVolume",
+      "metatable": "KenshiLua.Ogre.PlaneBoundedVolume",
+      "phase": "menu",
+      "provider": {
+        "kind": "construct",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/PlaneBoundedVolume",
+      "uncovered_members": [
+        "intersects",
+        "outside"
+      ],
+      "untyped_properties": [
+        "outside"
+      ]
     },
     {
       "baseline": {
@@ -3552,7 +3748,7 @@
         "cases": 4,
         "enums": 2,
         "inherited": 0,
-        "methods": 31,
+        "methods": 32,
         "properties": 0
       },
       "blockers": [],
@@ -3582,6 +3778,7 @@
         "getName",
         "getNumViewports",
         "getPriority",
+        "getStatistics",
         "getTriangleCount",
         "getViewport",
         "getWidth",
@@ -3607,9 +3804,35 @@
     },
     {
       "baseline": {
+        "cases": 6,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 0,
+        "properties": 3
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.RenderTarget_FrameStats",
+      "metatable": "KenshiLua.Ogre.RenderTarget_FrameStats",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/RenderTarget_FrameStats",
+      "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 31,
+        "inherited": 32,
         "methods": 17,
         "properties": 0
       },
@@ -3654,7 +3877,7 @@
         "cases": 4,
         "enums": 1,
         "inherited": 0,
-        "methods": 27,
+        "methods": 28,
         "properties": 0
       },
       "blockers": [
@@ -3679,6 +3902,7 @@
         "changeGroupOwnership",
         "cleanupDictionary",
         "escalateLoading",
+        "getCreator",
         "getGroup",
         "getHandle",
         "getLoadingState",
@@ -3701,6 +3925,97 @@
         "setParameter",
         "setToLoaded",
         "touch",
+        "unload"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 24,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ResourceGroupManager",
+      "metatable": "KenshiLua.Ogre.ResourceGroupManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/ResourceGroupManager",
+      "uncovered_members": [
+        "addResourceLocation",
+        "createResourceGroup",
+        "deleteMatchingResources",
+        "deleteResource",
+        "findGroupContainingResource",
+        "getSingleton",
+        "getSingletonPtr",
+        "getWorldResourceGroupName",
+        "initialiseAllResourceGroups",
+        "initialiseResourceGroup",
+        "isResourceGroupInGlobalPool",
+        "isResourceGroupInitialised",
+        "isResourceGroupLoaded",
+        "linkWorldGeometryToResourceGroup",
+        "loadResourceGroup",
+        "prepareResourceGroup",
+        "resourceExists",
+        "resourceExistsInAnyGroup",
+        "resourceGroupExists",
+        "resourceLocationExists",
+        "resourceModifiedTime",
+        "setWorldResourceGroupName",
+        "undeclareResource",
+        "unlinkWorldGeometryFromResourceGroup"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 13,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.ResourceManager",
+      "metatable": "KenshiLua.Ogre.ResourceManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/ResourceManager",
+      "uncovered_members": [
+        "getByHandle",
+        "getLoadingOrder",
+        "getMemoryBudget",
+        "getMemoryUsage",
+        "getResourceByName",
+        "getResourceType",
+        "getVerbose",
+        "remove",
+        "removeUnreferencedResources",
+        "resourceExists",
+        "setMemoryBudget",
+        "setVerbose",
         "unload"
       ],
       "untyped_properties": []
@@ -3743,7 +4058,7 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 36,
+        "methods": 39,
         "properties": 0
       },
       "blockers": [],
@@ -3777,6 +4092,7 @@
         "getErrorDescription",
         "getFrameSmoothingPeriod",
         "getFreqUpdatedBuffersUploadOption",
+        "getMeshManager",
         "getNextFrameNumber",
         "getRemoveRenderQueueStructuresOnClear",
         "getRenderSystem",
@@ -3785,6 +4101,8 @@
         "getSceneManager",
         "getSingleton",
         "getSingletonPtr",
+        "getTextureManager",
+        "getTimer",
         "hasMovableObjectFactory",
         "hasSceneManager",
         "isBlendIndicesGpuRedundant",
@@ -3998,7 +4316,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 26,
+        "inherited": 27,
         "methods": 16,
         "properties": 0
       },
@@ -4110,7 +4428,7 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 27,
+        "methods": 28,
         "properties": 0
       },
       "blockers": [
@@ -4143,6 +4461,7 @@
         "getParent",
         "getPolygonModeOverrideable",
         "getSquaredViewDepth",
+        "getSubMesh",
         "getUseIdentityProjection",
         "getUseIdentityView",
         "hasCustomParameter",
@@ -4163,9 +4482,58 @@
     },
     {
       "baseline": {
+        "cases": 6,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 16,
+        "properties": 3
+      },
+      "blockers": [
+        "provider phase game",
+        "declared type any"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.SubMesh",
+      "metatable": "KenshiLua.Ogre.SubMesh",
+      "phase": "game",
+      "provider": {
+        "kind": "lua",
+        "phase": "game"
+      },
+      "suite_file": "Ogre/SubMesh",
+      "uncovered_members": [
+        "addTextureAlias",
+        "clearBoneAssignments",
+        "clone",
+        "generateExtremes",
+        "getMaterialName",
+        "getTextureAliasCount",
+        "getVertexAnimationIncludesNormals",
+        "getVertexAnimationType",
+        "hasTextureAliases",
+        "isBuildEdgesEnabled",
+        "isMatInitialised",
+        "operationType",
+        "removeAllTextureAliases",
+        "removeTextureAlias",
+        "setBuildEdgesEnabled",
+        "setMaterialName",
+        "updateMaterialUsingTextureAliases"
+      ],
+      "untyped_properties": [
+        "operationType"
+      ]
+    },
+    {
+      "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 26,
+        "inherited": 27,
         "methods": 40,
         "properties": 0
       },
@@ -4232,6 +4600,48 @@
     },
     {
       "baseline": {
+        "cases": 4,
+        "enums": 0,
+        "inherited": 13,
+        "methods": 15,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.TextureManager",
+      "metatable": "KenshiLua.Ogre.TextureManager",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/TextureManager",
+      "uncovered_members": [
+        "getByName",
+        "getDefaultNumMipmaps",
+        "getPreferredFloatBitDepth",
+        "getPreferredIntegerBitDepth",
+        "getSingleton",
+        "getSingletonPtr",
+        "isEquivalentFormatSupported",
+        "isFormatSupported",
+        "load",
+        "loadImage",
+        "prepare",
+        "setDefaultNumMipmaps",
+        "setPreferredBitDepths",
+        "setPreferredFloatBitDepth",
+        "setPreferredIntegerBitDepth"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 3,
         "enums": 0,
         "inherited": 0,
@@ -4289,6 +4699,39 @@
       },
       "suite_file": "Ogre/TextureUnitState",
       "uncovered_members": [],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 3,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 5,
+        "properties": 0
+      },
+      "blockers": [],
+      "handwritten": {
+        "cases": 1,
+        "covered_members": [
+          "getMilliseconds"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Timer.lua"
+      },
+      "library": "Ogre",
+      "lua_type": "Ogre.Timer",
+      "metatable": "KenshiLua.Ogre.Timer",
+      "phase": "menu",
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
+      "suite_file": "Ogre/Timer",
+      "uncovered_members": [
+        "getMicroseconds",
+        "getMicrosecondsCPU",
+        "getMillisecondsCPU",
+        "reset"
+      ],
       "untyped_properties": []
     },
     {
@@ -4530,10 +4973,10 @@
       "with_provider": 26
     },
     "Ogre": {
-      "baseline_cases": 224,
-      "classes": 58,
-      "covered_members": 57,
-      "handwritten_cases": 33,
+      "baseline_cases": 264,
+      "classes": 68,
+      "covered_members": 68,
+      "handwritten_cases": 40,
       "library_enums": [
         "Ogre.CompareFunction",
         "Ogre.CullingMode",
@@ -4561,11 +5004,11 @@
         "Ogre.TextureType",
         "Ogre.TextureUsage"
       ],
-      "members": 1237,
+      "members": 1401,
       "no_provider": 0,
-      "uncovered_members": 1180,
-      "unreachable": 10,
-      "with_provider": 48
+      "uncovered_members": 1333,
+      "unreachable": 11,
+      "with_provider": 57
     }
   },
   "schema_version": 1

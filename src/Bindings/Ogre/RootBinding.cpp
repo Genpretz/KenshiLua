@@ -7,10 +7,13 @@
 #include <ogre/OgreRoot.h>
 #include <ogre/OgreException.h>
 #include "Bindings/Ogre/RootBinding.h"
+#include "Bindings/Ogre/MeshManagerBinding.h"
 #include "Bindings/Ogre/RenderSystemBinding.h"
 #include "Bindings/Ogre/RenderTargetBinding.h"
 #include "Bindings/Ogre/RenderWindowBinding.h"
 #include "Bindings/Ogre/SceneManagerBinding.h"
+#include "Bindings/Ogre/TextureManagerBinding.h"
+#include "Bindings/Ogre/TimerBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
 
@@ -235,6 +238,42 @@ int RootBinding::hasSceneManager(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Root::hasSceneManager: %s", error.c_str());
+}
+
+// Ogre::Root::getTextureManager() -> Ogre::TextureManager *  [OgreRoot.h:466, exported]
+int RootBinding::getTextureManager(lua_State* L)
+{
+    Ogre::Root* self = RootBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::TextureManager* result = self->getTextureManager();
+        pushObject<Ogre::TextureManager>(L, result, TextureManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Root::getTextureManager: %s", error.c_str());
+}
+
+// Ogre::Root::getMeshManager() -> Ogre::MeshManager *  [OgreRoot.h:473, exported]
+int RootBinding::getMeshManager(lua_State* L)
+{
+    Ogre::Root* self = RootBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::MeshManager* result = self->getMeshManager();
+        pushObject<Ogre::MeshManager>(L, result, MeshManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Root::getMeshManager: %s", error.c_str());
 }
 
 // Ogre::Root::getErrorDescription(long errorNumber) -> Ogre::String  [OgreRoot.h:478, exported]
@@ -484,6 +523,24 @@ int RootBinding::getRenderTarget(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Root::getRenderTarget: %s", error.c_str());
+}
+
+// Ogre::Root::getTimer() -> Ogre::Timer *  [OgreRoot.h:782, exported]
+int RootBinding::getTimer(lua_State* L)
+{
+    Ogre::Root* self = RootBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Timer* result = self->getTimer();
+        pushObject<Ogre::Timer>(L, result, TimerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Root::getTimer: %s", error.c_str());
 }
 
 // Ogre::Root::getNextFrameNumber() const -> unsigned long  [OgreRoot.h:885, inline]
@@ -825,8 +882,6 @@ Skipped methods needing manual binding:
   line 377: const Ogre::SceneManagerMetaData * getSceneManagerMetaData(...) - returns unbound Ogre type Ogre::SceneManagerMetaData (tier 3)
   line 382: Ogre::SceneManagerEnumerator::MetaDataIterator getSceneManagerMetaDataIterator(...) - Ogre iterator type
   line 449: Ogre::SceneManagerEnumerator::SceneManagerIterator getSceneManagerIterator(...) - Ogre iterator type
-  line 466: Ogre::TextureManager * getTextureManager(...) - returns unbound Ogre type Ogre::TextureManager (tier 3)
-  line 473: Ogre::MeshManager * getMeshManager(...) - returns unbound Ogre type Ogre::MeshManager (tier 3)
   line 496: void addFrameListener(...) - requires a C++ listener implementation
   line 502: void removeFrameListener(...) - requires a C++ listener implementation
   line 522: const FrameStats * getFrameStats(...) - returns unbound Ogre type FrameStats (tier 3)
@@ -844,7 +899,6 @@ Skipped methods needing manual binding:
   line 766: void installPlugin(...) - owned by the game's startup and shutdown
   line 776: void uninstallPlugin(...) - owned by the game's startup and shutdown
   line 779: const Ogre::Root::PluginInstanceList & getInstalledPlugins(...) - unsupported return type (Ogre::Root::PluginInstanceList)
-  line 782: Ogre::Timer * getTimer(...) - returns unbound Ogre type Ogre::Timer (tier 3)
   line 803: bool _fireFrameStarted(...) - internal API (underscore prefix)
   line 813: bool _fireFrameRenderingQueued(...) - internal API (underscore prefix)
   line 831: bool _fireFrameEnded(...) - internal API (underscore prefix)
@@ -891,6 +945,8 @@ void RootBinding::registerBinding(lua_State* L)
         { "destroySceneManager", RootBinding::destroySceneManager },
         { "getSceneManager", RootBinding::getSceneManager },
         { "hasSceneManager", RootBinding::hasSceneManager },
+        { "getTextureManager", RootBinding::getTextureManager },
+        { "getMeshManager", RootBinding::getMeshManager },
         { "getErrorDescription", RootBinding::getErrorDescription },
         { "queueEndRendering", RootBinding::queueEndRendering },
         { "endRenderingQueued", RootBinding::endRenderingQueued },
@@ -900,6 +956,7 @@ void RootBinding::registerBinding(lua_State* L)
         { "detachRenderTarget", RootBinding::detachRenderTarget },
         { "destroyRenderTarget", RootBinding::destroyRenderTarget },
         { "getRenderTarget", RootBinding::getRenderTarget },
+        { "getTimer", RootBinding::getTimer },
         { "getNextFrameNumber", RootBinding::getNextFrameNumber },
         { "destroyRenderQueueInvocationSequence", RootBinding::destroyRenderQueueInvocationSequence },
         { "destroyAllRenderQueueInvocationSequences", RootBinding::destroyAllRenderQueueInvocationSequences },

@@ -13,6 +13,7 @@
 #include "Bindings/Ogre/PoseBinding.h"
 #include "Bindings/Ogre/ResourceBinding.h"
 #include "Bindings/Ogre/SkeletonPtrBinding.h"
+#include "Bindings/Ogre/SubMeshBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
 
@@ -25,6 +26,53 @@ Ogre::Mesh* MeshBinding::getInstance(lua_State* L, int idx)
 }
 
 // Methods
+
+// Ogre::Mesh::createSubMesh() -> Ogre::SubMesh *  [OgreMesh.h:230, exported]
+static int Mesh_createSubMesh_0(lua_State* L, Ogre::Mesh* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::SubMesh* result = self->createSubMesh();
+        pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Mesh::createSubMesh: %s", error.c_str());
+}
+
+// Ogre::Mesh::createSubMesh(const Ogre::String & name) -> Ogre::SubMesh *  [OgreMesh.h:234, exported]
+static int Mesh_createSubMesh_1(lua_State* L, Ogre::Mesh* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        Ogre::SubMesh* result = self->createSubMesh(name);
+        pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Mesh::createSubMesh: %s", error.c_str());
+}
+
+// Overloads: createSubMesh() and createSubMesh(string name).
+int MeshBinding::createSubMesh(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 0) return Mesh_createSubMesh_0(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TSTRING) return Mesh_createSubMesh_1(L, self, argc);
+    return luaL_error(L, "Ogre::Mesh::createSubMesh: no matching overload; expected createSubMesh() or createSubMesh(string name)");
+}
 
 // Ogre::Mesh::nameSubMesh(const Ogre::String & name, Ogre::ushort index) -> void  [OgreMesh.h:238, exported]
 int MeshBinding::nameSubMesh(lua_State* L)
@@ -79,6 +127,54 @@ int MeshBinding::getNumSubMeshes(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Mesh::getNumSubMeshes: %s", error.c_str());
+}
+
+// Ogre::Mesh::getSubMesh(const Ogre::String & name) const -> Ogre::SubMesh *  [OgreMesh.h:261, exported]
+static int Mesh_getSubMesh_0(lua_State* L, Ogre::Mesh* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        Ogre::SubMesh* result = self->getSubMesh(name);
+        pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Mesh::getSubMesh: %s", error.c_str());
+}
+
+// Ogre::Mesh::getSubMesh(unsigned short index) const -> Ogre::SubMesh *  [OgreMesh.h:257, exported]
+static int Mesh_getSubMesh_1(lua_State* L, Ogre::Mesh* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        unsigned short index = (unsigned short)luaL_checkinteger(L, 2);
+        Ogre::SubMesh* result = self->getSubMesh(index);
+        pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Mesh::getSubMesh: %s", error.c_str());
+}
+
+// Overloads: getSubMesh(string name) and getSubMesh(integer index).
+int MeshBinding::getSubMesh(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 1 && lua_type(L, 2) == LUA_TSTRING) return Mesh_getSubMesh_0(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return Mesh_getSubMesh_1(L, self, argc);
+    return luaL_error(L, "Ogre::Mesh::getSubMesh: no matching overload; expected getSubMesh(string name) or getSubMesh(integer index)");
 }
 
 // Ogre::Mesh::destroySubMesh(const Ogre::String & name) -> void  [OgreMesh.h:277, exported]
@@ -1012,11 +1108,7 @@ Skipped methods needing manual binding:
   line 71: Ogre::Animation * createAnimation(...) - not exported from OgreMain_x64
   line 74: bool hasAnimation(...) - not exported from OgreMain_x64
   line 77: void removeAnimation(...) - not exported from OgreMain_x64
-  line 230: Ogre::SubMesh * createSubMesh(...) - returns unbound Ogre type Ogre::SubMesh (tier 3)
-  line 234: Ogre::SubMesh * createSubMesh(...) - returns unbound Ogre type Ogre::SubMesh (tier 3)
   line 249: Ogre::ushort _getSubMeshIndex(...) - internal API (underscore prefix)
-  line 257: Ogre::SubMesh * getSubMesh(...) - returns unbound Ogre type Ogre::SubMesh (tier 3)
-  line 261: Ogre::SubMesh * getSubMesh(...) - returns unbound Ogre type Ogre::SubMesh (tier 3)
   line 281: Ogre::Mesh::SubMeshIterator getSubMeshIterator(...) - Ogre iterator type
   line 349: void _setBounds(...) - internal API (underscore prefix)
   line 358: void _setBoundingSphereRadius(...) - internal API (underscore prefix)
@@ -1084,9 +1176,11 @@ void MeshBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "createSubMesh", MeshBinding::createSubMesh },
         { "nameSubMesh", MeshBinding::nameSubMesh },
         { "unnameSubMesh", MeshBinding::unnameSubMesh },
         { "getNumSubMeshes", MeshBinding::getNumSubMeshes },
+        { "getSubMesh", MeshBinding::getSubMesh },
         { "destroySubMesh", MeshBinding::destroySubMesh },
         { "clone", MeshBinding::clone },
         { "getBounds", MeshBinding::getBounds },

@@ -35,7 +35,7 @@ local class = {
             lua_type = "Ogre.RenderTarget",
             metatable = "KenshiLua.Ogre.RenderTarget",
             custom_indexer = false,
-            methods = { "addViewport", "detachDepthBuffer", "getBatchCount", "getColourDepth", "getDepthBufferPool", "getFSAA", "getFSAAHint", "getHeight", "getName", "getNumViewports", "getPriority", "getTriangleCount", "getViewport", "getWidth", "isActive", "isFsaaResolveDirty", "isHardwareGammaEnabled", "isPrimary", "isRenderWindow", "isStereoEnabled", "removeAllViewports", "removeViewport", "resetStatistics", "setActive", "setDepthBufferPool", "setFSAA", "setFsaaResolveDirty", "setPriority", "suggestPixelFormat", "writeContentsToFile", "writeContentsToTimestampedFile" },
+            methods = { "addViewport", "detachDepthBuffer", "getBatchCount", "getColourDepth", "getDepthBufferPool", "getFSAA", "getFSAAHint", "getHeight", "getName", "getNumViewports", "getPriority", "getStatistics", "getTriangleCount", "getViewport", "getWidth", "isActive", "isFsaaResolveDirty", "isHardwareGammaEnabled", "isPrimary", "isRenderWindow", "isStereoEnabled", "removeAllViewports", "removeViewport", "resetStatistics", "setActive", "setDepthBufferPool", "setFSAA", "setFsaaResolveDirty", "setPriority", "suggestPixelFormat", "writeContentsToFile", "writeContentsToTimestampedFile" },
             properties = {},
         },
     },

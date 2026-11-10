@@ -15,6 +15,7 @@
 #include "Bindings/Ogre/Matrix4Binding.h"
 #include "Bindings/Ogre/MovableObjectBinding.h"
 #include "Bindings/Ogre/PlaneBinding.h"
+#include "Bindings/Ogre/PlaneBoundedVolumeBinding.h"
 #include "Bindings/Ogre/RadianBinding.h"
 #include "Bindings/Ogre/RenderSystemBinding.h"
 #include "Bindings/Ogre/SceneManagerBinding.h"
@@ -890,6 +891,24 @@ int FrustumBinding::getOrientationForViewUpdate(lua_State* L)
     return luaL_error(L, "Ogre::Frustum::getOrientationForViewUpdate: %s", error.c_str());
 }
 
+// Ogre::Frustum::getPlaneBoundedVolume() -> Ogre::PlaneBoundedVolume  [OgreFrustum.h:668, exported]
+int FrustumBinding::getPlaneBoundedVolume(lua_State* L)
+{
+    Ogre::Frustum* self = FrustumBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::PlaneBoundedVolume result = self->getPlaneBoundedVolume();
+        pushValue<Ogre::PlaneBoundedVolume>(L, result, PlaneBoundedVolumeBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::getPlaneBoundedVolume: %s", error.c_str());
+}
+
 // Ogre::Frustum::setOrientationMode(Ogre::OrientationMode orientationMode) -> void  [OgreFrustum.h:674, exported]
 int FrustumBinding::setOrientationMode(lua_State* L)
 {
@@ -1270,7 +1289,6 @@ Skipped methods needing manual binding:
   line 595: bool projectSphere(...) - out parameter (Ogre::Real * left)
   line 625: void enableCustomNearClipPlane(...) - returns unbound Ogre type Ogre::MovablePlane (tier 3)
   line 655: void visitRenderables(...) - returns unbound Ogre type Ogre::Renderable::Visitor (tier 3)
-  line 668: Ogre::PlaneBoundedVolume getPlaneBoundedVolume(...) - returns unbound Ogre type Ogre::PlaneBoundedVolume (tier 3)
 */
 
 // Registration
@@ -1333,6 +1351,7 @@ void FrustumBinding::registerBinding(lua_State* L)
         { "isCustomNearClipPlaneEnabled", FrustumBinding::isCustomNearClipPlaneEnabled },
         { "getPositionForViewUpdate", FrustumBinding::getPositionForViewUpdate },
         { "getOrientationForViewUpdate", FrustumBinding::getOrientationForViewUpdate },
+        { "getPlaneBoundedVolume", FrustumBinding::getPlaneBoundedVolume },
         { "setOrientationMode", FrustumBinding::setOrientationMode },
         { "getOrientationMode", FrustumBinding::getOrientationMode },
         { "preRender", FrustumBinding::preRender },

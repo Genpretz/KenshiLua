@@ -40,6 +40,7 @@ public:
     static int escalateLoading(lua_State* L);
     static int getGroup(lua_State* L);
     static int changeGroupOwnership(lua_State* L);
+    static int getCreator(lua_State* L);
     static int getOrigin(lua_State* L);
     static int getStateCount(lua_State* L);
     static int calculateSize(lua_State* L);

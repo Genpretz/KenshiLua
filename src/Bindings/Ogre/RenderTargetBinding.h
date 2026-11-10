@@ -32,6 +32,7 @@ public:
     static int getViewport(lua_State* L);
     static int removeViewport(lua_State* L);
     static int removeAllViewports(lua_State* L);
+    static int getStatistics(lua_State* L);
     static int resetStatistics(lua_State* L);
     static int setPriority(lua_State* L);
     static int getPriority(lua_State* L);

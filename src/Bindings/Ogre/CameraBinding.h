@@ -55,6 +55,7 @@ public:
     static int setLodCamera(lua_State* L);
     static int getLodCamera(lua_State* L);
     static int getCameraToViewportRay(lua_State* L);
+    static int getCameraToViewportBoxVolume(lua_State* L);
     static int setWindow(lua_State* L);
     static int resetWindow(lua_State* L);
     static int isWindowSet(lua_State* L);

@@ -19,9 +19,11 @@ public:
 
     static int tostring(lua_State* L);
 
+    static int createSubMesh(lua_State* L);
     static int nameSubMesh(lua_State* L);
     static int unnameSubMesh(lua_State* L);
     static int getNumSubMeshes(lua_State* L);
+    static int getSubMesh(lua_State* L);
     static int destroySubMesh(lua_State* L);
     static int clone(lua_State* L);
     static int getBounds(lua_State* L);

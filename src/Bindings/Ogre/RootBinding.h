@@ -28,6 +28,8 @@ public:
     static int destroySceneManager(lua_State* L);
     static int getSceneManager(lua_State* L);
     static int hasSceneManager(lua_State* L);
+    static int getTextureManager(lua_State* L);
+    static int getMeshManager(lua_State* L);
     static int getErrorDescription(lua_State* L);
     static int queueEndRendering(lua_State* L);
     static int endRenderingQueued(lua_State* L);
@@ -37,6 +39,7 @@ public:
     static int detachRenderTarget(lua_State* L);
     static int destroyRenderTarget(lua_State* L);
     static int getRenderTarget(lua_State* L);
+    static int getTimer(lua_State* L);
     static int getNextFrameNumber(lua_State* L);
     static int destroyRenderQueueInvocationSequence(lua_State* L);
     static int destroyAllRenderQueueInvocationSequences(lua_State* L);

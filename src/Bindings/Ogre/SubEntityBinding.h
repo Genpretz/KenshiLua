@@ -22,6 +22,7 @@ public:
     static int getMaterialName(lua_State* L);
     static int setMaterialName(lua_State* L);
     static int setMaterial(lua_State* L);
+    static int getSubMesh(lua_State* L);
     static int getParent(lua_State* L);
     static int getMaterial(lua_State* L);
     static int setIndexDataStartIndex(lua_State* L);

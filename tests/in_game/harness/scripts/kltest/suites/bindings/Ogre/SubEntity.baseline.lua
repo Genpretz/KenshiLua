@@ -23,6 +23,7 @@ local class = {
         { name = "getParent", static = false },
         { name = "getPolygonModeOverrideable", static = false },
         { name = "getSquaredViewDepth", static = false },
+        { name = "getSubMesh", static = false },
         { name = "getUseIdentityProjection", static = false },
         { name = "getUseIdentityView", static = false },
         { name = "hasCustomParameter", static = false },
