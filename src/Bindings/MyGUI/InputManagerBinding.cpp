@@ -1,5 +1,10 @@
+// GENERATED FILE - do not edit. Regenerate with: python tools/bindings/generate.py emit --library MyGUI --class InputManager
+// Source: MyGUI_InputManager.h class MyGUI::InputManager
+// Model: tools/bindings/models/MyGUI.json
 #include "pch.h"
+#include <MyGUI_InputManager.h>
 #include "Bindings/MyGUI/InputManagerBinding.h"
+#include "Bindings/MyGUI/IntPointBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Lua/BindingHelpers.h"
@@ -7,302 +12,584 @@
 namespace KenshiLua
 {
 
-static int argStart(lua_State* L)
+MyGUI::InputManager* InputManagerBinding::getInstance(lua_State* L, int idx)
 {
-    return testObject<MyGUI::InputManager>(L, 1, InputManagerBinding::getMetatableName()) ? 2 : 1;
+    return checkObject<MyGUI::InputManager>(L, idx, InputManagerBinding::getMetatableName());
 }
 
-int InputManagerBinding::getInstance(lua_State* L)
-{
-    if (MyGUI::InputManager::getInstancePtr())
-    {
-        return pushObject<MyGUI::InputManager>(L, MyGUI::InputManager::getInstancePtr(), getMetatableName());
-    }
-    lua_pushnil(L);
-    return 1;
-}
+// Methods
 
+// MyGUI::InputManager::injectMouseMove(int _absx, int _absy, int _absz) -> bool  [MyGUI_InputManager.h:41, exported]
 int InputManagerBinding::injectMouseMove(lua_State* L)
 {
-    int idx = argStart(L);
-    int absx = (int)luaL_checkinteger(L, idx);
-    int absy = (int)luaL_checkinteger(L, idx + 1);
-    int absz = (int)luaL_optinteger(L, idx + 2, 0);
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        bool handled = MyGUI::InputManager::getInstance().injectMouseMove(absx, absy, absz);
-        lua_pushboolean(L, handled ? 1 : 0);
+        int _absx = (int)luaL_checkinteger(L, 2);
+        int _absy = (int)luaL_checkinteger(L, 3);
+        int _absz = (int)luaL_checkinteger(L, 4);
+        bool result = self->injectMouseMove(_absx, _absy, _absz);
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::injectMouseMove: %s", error.c_str());
 }
 
+// MyGUI::InputManager::injectMousePress(int _absx, int _absy, MyGUI::MouseButton _id) -> bool  [MyGUI_InputManager.h:45, exported]
 int InputManagerBinding::injectMousePress(lua_State* L)
 {
-    int idx = argStart(L);
-    int absx = (int)luaL_checkinteger(L, idx);
-    int absy = (int)luaL_checkinteger(L, idx + 1);
-    int btn = (int)luaL_optinteger(L, idx + 2, (int)MyGUI::MouseButton::Left);
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        bool handled = MyGUI::InputManager::getInstance().injectMousePress(absx, absy, MyGUI::MouseButton((MyGUI::MouseButton::Enum)btn));
-        lua_pushboolean(L, handled ? 1 : 0);
+        int _absx = (int)luaL_checkinteger(L, 2);
+        int _absy = (int)luaL_checkinteger(L, 3);
+        MyGUI::MouseButton _id = MyGUI::MouseButton((MyGUI::MouseButton::Enum)luaL_checkinteger(L, 4));
+        bool result = self->injectMousePress(_absx, _absy, _id);
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::injectMousePress: %s", error.c_str());
 }
 
+// MyGUI::InputManager::injectMouseRelease(int _absx, int _absy, MyGUI::MouseButton _id) -> bool  [MyGUI_InputManager.h:49, exported]
 int InputManagerBinding::injectMouseRelease(lua_State* L)
 {
-    int idx = argStart(L);
-    int absx = (int)luaL_checkinteger(L, idx);
-    int absy = (int)luaL_checkinteger(L, idx + 1);
-    int btn = (int)luaL_optinteger(L, idx + 2, (int)MyGUI::MouseButton::Left);
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        bool handled = MyGUI::InputManager::getInstance().injectMouseRelease(absx, absy, MyGUI::MouseButton((MyGUI::MouseButton::Enum)btn));
-        lua_pushboolean(L, handled ? 1 : 0);
+        int _absx = (int)luaL_checkinteger(L, 2);
+        int _absy = (int)luaL_checkinteger(L, 3);
+        MyGUI::MouseButton _id = MyGUI::MouseButton((MyGUI::MouseButton::Enum)luaL_checkinteger(L, 4));
+        bool result = self->injectMouseRelease(_absx, _absy, _id);
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::injectMouseRelease: %s", error.c_str());
 }
 
+// MyGUI::InputManager::injectKeyPress(MyGUI::KeyCode _key, MyGUI::Char _text = 0) -> bool  [MyGUI_InputManager.h:54, exported]
 int InputManagerBinding::injectKeyPress(lua_State* L)
 {
-    int idx = argStart(L);
-    int key = (int)luaL_checkinteger(L, idx);
-    int text = (int)luaL_optinteger(L, idx + 1, 0);
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
     {
-        bool handled = MyGUI::InputManager::getInstance().injectKeyPress(MyGUI::KeyCode((MyGUI::KeyCode::Enum)key), (MyGUI::Char)text);
-        lua_pushboolean(L, handled ? 1 : 0);
+        MyGUI::KeyCode _key = MyGUI::KeyCode((MyGUI::KeyCode::Enum)luaL_checkinteger(L, 2));
+        if (argc >= 2)
+        {
+            MyGUI::Char _text = (MyGUI::Char)luaL_checkinteger(L, 3);
+            bool result = self->injectKeyPress(_key, _text);
+            lua_pushboolean(L, result ? 1 : 0);
+            return 1;
+        }
+        bool result = self->injectKeyPress(_key);
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::injectKeyPress: %s", error.c_str());
 }
 
+// MyGUI::InputManager::injectKeyRelease(MyGUI::KeyCode _key) -> bool  [MyGUI_InputManager.h:58, exported]
 int InputManagerBinding::injectKeyRelease(lua_State* L)
 {
-    int idx = argStart(L);
-    int key = (int)luaL_checkinteger(L, idx);
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        bool handled = MyGUI::InputManager::getInstance().injectKeyRelease(MyGUI::KeyCode((MyGUI::KeyCode::Enum)key));
-        lua_pushboolean(L, handled ? 1 : 0);
+        MyGUI::KeyCode _key = MyGUI::KeyCode((MyGUI::KeyCode::Enum)luaL_checkinteger(L, 2));
+        bool result = self->injectKeyRelease(_key);
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
-}
-
-int InputManagerBinding::isControlPressed(lua_State* L)
-{
-    if (MyGUI::InputManager::getInstancePtr())
+    catch (const MyGUI::Exception& e)
     {
-        lua_pushboolean(L, MyGUI::InputManager::getInstance().isControlPressed() ? 1 : 0);
-        return 1;
+        error = e.what();
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    return luaL_error(L, "MyGUI::InputManager::injectKeyRelease: %s", error.c_str());
 }
 
-int InputManagerBinding::isShiftPressed(lua_State* L)
-{
-    if (MyGUI::InputManager::getInstancePtr())
-    {
-        lua_pushboolean(L, MyGUI::InputManager::getInstance().isShiftPressed() ? 1 : 0);
-        return 1;
-    }
-    lua_pushboolean(L, 0);
-    return 1;
-}
-
+// MyGUI::InputManager::isFocusMouse() const -> bool  [MyGUI_InputManager.h:61, exported]
 int InputManagerBinding::isFocusMouse(lua_State* L)
 {
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        lua_pushboolean(L, MyGUI::InputManager::getInstance().isFocusMouse() ? 1 : 0);
+        bool result = self->isFocusMouse();
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::isFocusMouse: %s", error.c_str());
 }
 
+// MyGUI::InputManager::isFocusKey() const -> bool  [MyGUI_InputManager.h:63, exported]
 int InputManagerBinding::isFocusKey(lua_State* L)
 {
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        lua_pushboolean(L, MyGUI::InputManager::getInstance().isFocusKey() ? 1 : 0);
+        bool result = self->isFocusKey();
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::isFocusKey: %s", error.c_str());
 }
 
+// MyGUI::InputManager::isCaptureMouse() const -> bool  [MyGUI_InputManager.h:65, exported]
 int InputManagerBinding::isCaptureMouse(lua_State* L)
 {
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        lua_pushboolean(L, MyGUI::InputManager::getInstance().isCaptureMouse() ? 1 : 0);
+        bool result = self->isCaptureMouse();
+        lua_pushboolean(L, result ? 1 : 0);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::isCaptureMouse: %s", error.c_str());
 }
 
+// MyGUI::InputManager::setKeyFocusWidget(MyGUI::Widget * _widget) -> void  [MyGUI_InputManager.h:68, exported]
 int InputManagerBinding::setKeyFocusWidget(lua_State* L)
 {
-    int idx = argStart(L);
-    MyGUI::Widget* w = lua_isnoneornil(L, idx) ? nullptr : WidgetBinding::getWidget(L, idx);
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        MyGUI::InputManager::getInstance().setKeyFocusWidget(w);
+        MyGUI::Widget* _widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->setKeyFocusWidget(_widget);
+        return 0;
     }
-    return 0;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::setKeyFocusWidget: %s", error.c_str());
 }
 
+// MyGUI::InputManager::resetKeyFocusWidget() -> void  [MyGUI_InputManager.h:72, exported]
+static int InputManager_resetKeyFocusWidget_0(lua_State* L, MyGUI::InputManager* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        self->resetKeyFocusWidget();
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::resetKeyFocusWidget: %s", error.c_str());
+}
+
+// MyGUI::InputManager::resetKeyFocusWidget(MyGUI::Widget * _widget) -> void  [MyGUI_InputManager.h:70, exported]
+static int InputManager_resetKeyFocusWidget_1(lua_State* L, MyGUI::InputManager* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        MyGUI::Widget* _widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->resetKeyFocusWidget(_widget);
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::resetKeyFocusWidget: %s", error.c_str());
+}
+
+// Overloads: resetKeyFocusWidget() and resetKeyFocusWidget(MyGUI.Widget _widget).
 int InputManagerBinding::resetKeyFocusWidget(lua_State* L)
 {
-    if (MyGUI::InputManager::getInstancePtr())
-    {
-        int idx = argStart(L);
-        if (lua_gettop(L) >= idx && !lua_isnil(L, idx))
-        {
-            MyGUI::Widget* w = WidgetBinding::getWidget(L, idx);
-            if (w) MyGUI::InputManager::getInstance().resetKeyFocusWidget(w);
-        }
-        else
-        {
-            MyGUI::InputManager::getInstance().resetKeyFocusWidget();
-        }
-    }
-    return 0;
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 0) return InputManager_resetKeyFocusWidget_0(L, self, argc);
+    if (argc == 1 && testObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName()) != nullptr) return InputManager_resetKeyFocusWidget_1(L, self, argc);
+    return luaL_error(L, "MyGUI::InputManager::resetKeyFocusWidget: no matching overload; expected resetKeyFocusWidget() or resetKeyFocusWidget(MyGUI.Widget _widget)");
 }
 
+// MyGUI::InputManager::getMouseFocusWidget() const -> MyGUI::Widget *  [MyGUI_InputManager.h:75, exported]
 int InputManagerBinding::getMouseFocusWidget(lua_State* L)
 {
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        MyGUI::Widget* w = MyGUI::InputManager::getInstance().getMouseFocusWidget();
-        if (w) return MyGUIBindings::pushWidget(L, w);
-    }
-    lua_pushnil(L);
-    return 1;
-}
-
-int InputManagerBinding::getKeyFocusWidget(lua_State* L)
-{
-    if (MyGUI::InputManager::getInstancePtr())
-    {
-        MyGUI::Widget* w = MyGUI::InputManager::getInstance().getKeyFocusWidget();
-        if (w) return MyGUIBindings::pushWidget(L, w);
-    }
-    lua_pushnil(L);
-    return 1;
-}
-
-int InputManagerBinding::getMousePosition(lua_State* L)
-{
-    if (MyGUI::InputManager::getInstancePtr())
-    {
-        const MyGUI::IntPoint& pt = MyGUI::InputManager::getInstance().getMousePosition();
-        lua_pushinteger(L, pt.left);
-        lua_pushinteger(L, pt.top);
-        return 2;
-    }
-    lua_pushinteger(L, 0);
-    lua_pushinteger(L, 0);
-    return 2;
-}
-
-int InputManagerBinding::addWidgetModal(lua_State* L)
-{
-    int idx = argStart(L);
-    MyGUI::Widget* w = WidgetBinding::getWidget(L, idx);
-    if (w && MyGUI::InputManager::getInstancePtr())
-    {
-        MyGUI::InputManager::getInstance().addWidgetModal(w);
-    }
-    return 0;
-}
-
-int InputManagerBinding::removeWidgetModal(lua_State* L)
-{
-    int idx = argStart(L);
-    MyGUI::Widget* w = WidgetBinding::getWidget(L, idx);
-    if (w && MyGUI::InputManager::getInstancePtr())
-    {
-        MyGUI::InputManager::getInstance().removeWidgetModal(w);
-    }
-    return 0;
-}
-
-int InputManagerBinding::isModalAny(lua_State* L)
-{
-    if (MyGUI::InputManager::getInstancePtr())
-    {
-        lua_pushboolean(L, MyGUI::InputManager::getInstance().isModalAny() ? 1 : 0);
+        MyGUI::Widget* result = self->getMouseFocusWidget();
+        MyGUIBindings::pushWidget(L, result);
         return 1;
     }
-    lua_pushboolean(L, 0);
-    return 1;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::getMouseFocusWidget: %s", error.c_str());
 }
 
+// MyGUI::InputManager::getKeyFocusWidget() const -> MyGUI::Widget *  [MyGUI_InputManager.h:77, exported]
+int InputManagerBinding::getKeyFocusWidget(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::Widget* result = self->getKeyFocusWidget();
+        MyGUIBindings::pushWidget(L, result);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::getKeyFocusWidget: %s", error.c_str());
+}
+
+// MyGUI::InputManager::getLastPressedPosition(MyGUI::MouseButton _id) const -> const MyGUI::IntPoint &  [MyGUI_InputManager.h:82, exported]
+int InputManagerBinding::getLastPressedPosition(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::MouseButton _id = MyGUI::MouseButton((MyGUI::MouseButton::Enum)luaL_checkinteger(L, 2));
+        const MyGUI::types::TPoint<int>& result = self->getLastPressedPosition(_id);
+        pushValue<MyGUI::types::TPoint<int> >(L, result, IntPointBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::getLastPressedPosition: %s", error.c_str());
+}
+
+// MyGUI::InputManager::getMousePosition() const -> const MyGUI::IntPoint &  [MyGUI_InputManager.h:85, exported]
+int InputManagerBinding::getMousePosition(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const MyGUI::types::TPoint<int>& result = self->getMousePosition();
+        pushValue<MyGUI::types::TPoint<int> >(L, result, IntPointBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::getMousePosition: %s", error.c_str());
+}
+
+// MyGUI::InputManager::getMousePositionByLayer() -> MyGUI::IntPoint  [MyGUI_InputManager.h:90, exported]
+int InputManagerBinding::getMousePositionByLayer(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::types::TPoint<int> result = self->getMousePositionByLayer();
+        pushValue<MyGUI::types::TPoint<int> >(L, result, IntPointBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::getMousePositionByLayer: %s", error.c_str());
+}
+
+// MyGUI::InputManager::addWidgetModal(MyGUI::Widget * _widget) -> void  [MyGUI_InputManager.h:94, exported]
+int InputManagerBinding::addWidgetModal(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::Widget* _widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->addWidgetModal(_widget);
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::addWidgetModal: %s", error.c_str());
+}
+
+// MyGUI::InputManager::removeWidgetModal(MyGUI::Widget * _widget) -> void  [MyGUI_InputManager.h:96, exported]
+int InputManagerBinding::removeWidgetModal(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::Widget* _widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->removeWidgetModal(_widget);
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::removeWidgetModal: %s", error.c_str());
+}
+
+// MyGUI::InputManager::isModalAny() const -> bool  [MyGUI_InputManager.h:99, exported]
+int InputManagerBinding::isModalAny(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        bool result = self->isModalAny();
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::isModalAny: %s", error.c_str());
+}
+
+// MyGUI::InputManager::isControlPressed() const -> bool  [MyGUI_InputManager.h:102, exported]
+int InputManagerBinding::isControlPressed(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        bool result = self->isControlPressed();
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::isControlPressed: %s", error.c_str());
+}
+
+// MyGUI::InputManager::isShiftPressed() const -> bool  [MyGUI_InputManager.h:104, exported]
+int InputManagerBinding::isShiftPressed(lua_State* L)
+{
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        bool result = self->isShiftPressed();
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::isShiftPressed: %s", error.c_str());
+}
+
+// MyGUI::InputManager::resetMouseCaptureWidget() -> void  [MyGUI_InputManager.h:110, exported]
 int InputManagerBinding::resetMouseCaptureWidget(lua_State* L)
 {
-    if (MyGUI::InputManager::getInstancePtr())
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
     {
-        MyGUI::InputManager::getInstance().resetMouseCaptureWidget();
+        self->resetMouseCaptureWidget();
+        return 0;
     }
-    return 0;
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::resetMouseCaptureWidget: %s", error.c_str());
 }
 
-static int InputManager_tostring(lua_State* L)
+// MyGUI::InputManager::unlinkWidget(MyGUI::Widget * _widget) -> void  [MyGUI_InputManager.h:113, exported]
+int InputManagerBinding::unlinkWidget(lua_State* L)
 {
-    void** ud = (void**)lua_touserdata(L, 1);
-    return genericTostringPtr(L, "MyGUI.InputManager", ud ? *ud : nullptr);
+    MyGUI::InputManager* self = InputManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::Widget* _widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->unlinkWidget(_widget);
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::InputManager::unlinkWidget: %s", error.c_str());
+}
+
+// Statics and constructors
+
+// MyGUI::Singleton::getInstance() -> MyGUI::InputManager &  [MyGUI_Singleton.h:39, inline]
+int InputManagerBinding::static_getInstance(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        MyGUI::InputManager& result = MyGUI::InputManager::getInstance();
+        pushObject<MyGUI::InputManager>(L, &result, InputManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstance: %s", error.c_str());
+}
+
+// MyGUI::Singleton::getInstancePtr() -> MyGUI::InputManager *  [MyGUI_Singleton.h:45, inline]
+int InputManagerBinding::getInstancePtr(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        MyGUI::InputManager* result = MyGUI::InputManager::getInstancePtr();
+        pushObject<MyGUI::InputManager>(L, result, InputManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstancePtr: %s", error.c_str());
+}
+
+// MyGUI::Singleton::getClassTypeName() -> const char *  [MyGUI_Singleton.h:50, inline]
+int InputManagerBinding::getClassTypeName(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        const char* result = MyGUI::InputManager::getClassTypeName();
+        lua_pushstring(L, result ? result : "");
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getClassTypeName: %s", error.c_str());
+}
+
+/*
+Skipped methods needing manual binding:
+  line 20: void _unlinkWidget(...) - internal API (underscore prefix)
+  line 35: void initialise(...) - owned by the game's startup and shutdown
+  line 36: void shutdown(...) - owned by the game's startup and shutdown
+  line 128: void _resetMouseFocusWidget(...) - internal API (underscore prefix)
+*/
+
+/*
+Skipped properties needing manual binding:
+  line 119: eventChangeMouseFocus (delegates::CMultiDelegate1<MyGUI::Widget *>) - event (manual on/off)
+  line 125: eventChangeKeyFocus (delegates::CMultiDelegate1<MyGUI::Widget *>) - event (manual on/off)
+*/
+
+// Registration
+
+int InputManagerBinding::tostring(lua_State* L)
+{
+    return genericTostringPtr(L, "MyGUI.InputManager", (void*)getInstance(L, 1));
 }
 
 void InputManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
-        { "__tostring", InputManager_tostring },
-        { "__gc", noopGc },
+        { "__gc",       noopGc },
+        { "__tostring", InputManagerBinding::tostring },
         { 0, 0 }
     };
-    static const luaL_Reg methods[] = {
-        { "getInstance",            getInstance },
-        { "injectMouseMove",        injectMouseMove },
-        { "injectMousePress",       injectMousePress },
-        { "injectMouseRelease",     injectMouseRelease },
-        { "injectKeyPress",         injectKeyPress },
-        { "injectKeyRelease",       injectKeyRelease },
-        { "isControlPressed",       isControlPressed },
-        { "isShiftPressed",         isShiftPressed },
-        { "isFocusMouse",           isFocusMouse },
-        { "isFocusKey",             isFocusKey },
-        { "isCaptureMouse",         isCaptureMouse },
-        { "setKeyFocusWidget",      setKeyFocusWidget },
-        { "resetKeyFocusWidget",    resetKeyFocusWidget },
-        { "getMouseFocusWidget",    getMouseFocusWidget },
-        { "getKeyFocusWidget",      getKeyFocusWidget },
-        { "getMousePosition",       getMousePosition },
-        { "addWidgetModal",         addWidgetModal },
-        { "removeWidgetModal",      removeWidgetModal },
-        { "isModalAny",             isModalAny },
-        { "resetMouseCaptureWidget",resetMouseCaptureWidget },
-        { 0, 0 }
-    };
-    registerClass(L, getMetatableName(), meta, methods, genericPropertyIndex, genericPropertyNewIndex);
 
-    // Register global class table for static methods
+    static const luaL_Reg methods[] = {
+        { "injectMouseMove", InputManagerBinding::injectMouseMove },
+        { "injectMousePress", InputManagerBinding::injectMousePress },
+        { "injectMouseRelease", InputManagerBinding::injectMouseRelease },
+        { "injectKeyPress", InputManagerBinding::injectKeyPress },
+        { "injectKeyRelease", InputManagerBinding::injectKeyRelease },
+        { "isFocusMouse", InputManagerBinding::isFocusMouse },
+        { "isFocusKey", InputManagerBinding::isFocusKey },
+        { "isCaptureMouse", InputManagerBinding::isCaptureMouse },
+        { "setKeyFocusWidget", InputManagerBinding::setKeyFocusWidget },
+        { "resetKeyFocusWidget", InputManagerBinding::resetKeyFocusWidget },
+        { "getMouseFocusWidget", InputManagerBinding::getMouseFocusWidget },
+        { "getKeyFocusWidget", InputManagerBinding::getKeyFocusWidget },
+        { "getLastPressedPosition", InputManagerBinding::getLastPressedPosition },
+        { "getMousePosition", InputManagerBinding::getMousePosition },
+        { "getMousePositionByLayer", InputManagerBinding::getMousePositionByLayer },
+        { "addWidgetModal", InputManagerBinding::addWidgetModal },
+        { "removeWidgetModal", InputManagerBinding::removeWidgetModal },
+        { "isModalAny", InputManagerBinding::isModalAny },
+        { "isControlPressed", InputManagerBinding::isControlPressed },
+        { "isShiftPressed", InputManagerBinding::isShiftPressed },
+        { "resetMouseCaptureWidget", InputManagerBinding::resetMouseCaptureWidget },
+        { "unlinkWidget", InputManagerBinding::unlinkWidget },
+        { 0, 0 }
+    };
+
+    registerClass(
+        L,
+        InputManagerBinding::getMetatableName(),
+        meta,
+        methods,
+        genericPropertyIndex,
+        genericPropertyNewIndex
+    );
+
+    luaL_getmetatable(L, InputManagerBinding::getMetatableName());
     lua_newtable(L);
-    registerStaticMethod(L, "getInstance", getInstance);
-    setNestedClassTable(L, "MyGUI", "InputManager");
+    lua_setfield(L, -2, "__getters");
+
+    lua_newtable(L);
+    lua_setfield(L, -2, "__setters");
+    lua_pop(L, 1);
+
+    pushGlobalTablePath(L, "MyGUI.InputManager");
+    registerStaticMethod(L, "getInstance", InputManagerBinding::static_getInstance);
+    registerStaticMethod(L, "getInstancePtr", InputManagerBinding::getInstancePtr);
+    registerStaticMethod(L, "getClassTypeName", InputManagerBinding::getClassTypeName);
     lua_pop(L, 1);
 }
 

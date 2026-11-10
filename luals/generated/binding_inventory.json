@@ -15043,6 +15043,363 @@
       "source": "src/Bindings/Kenshi/AkVectorBinding.cpp"
     },
     {
+      "binding": "AlignBinding",
+      "cpp_type": "MyGUI::Align",
+      "generated": true,
+      "global_names": [
+        "MyGUI.Align"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_Align.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Align",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "AlignBinding::isHCenter",
+          "cpp": [
+            "MyGUI::Align::isHCenter() const"
+          ],
+          "name": "isHCenter",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isVCenter",
+          "cpp": [
+            "MyGUI::Align::isVCenter() const"
+          ],
+          "name": "isVCenter",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isCenter",
+          "cpp": [
+            "MyGUI::Align::isCenter() const"
+          ],
+          "name": "isCenter",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isLeft",
+          "cpp": [
+            "MyGUI::Align::isLeft() const"
+          ],
+          "name": "isLeft",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isRight",
+          "cpp": [
+            "MyGUI::Align::isRight() const"
+          ],
+          "name": "isRight",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isHStretch",
+          "cpp": [
+            "MyGUI::Align::isHStretch() const"
+          ],
+          "name": "isHStretch",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isTop",
+          "cpp": [
+            "MyGUI::Align::isTop() const"
+          ],
+          "name": "isTop",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isBottom",
+          "cpp": [
+            "MyGUI::Align::isBottom() const"
+          ],
+          "name": "isBottom",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isVStretch",
+          "cpp": [
+            "MyGUI::Align::isVStretch() const"
+          ],
+          "name": "isVStretch",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isStretch",
+          "cpp": [
+            "MyGUI::Align::isStretch() const"
+          ],
+          "name": "isStretch",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::isDefault",
+          "cpp": [
+            "MyGUI::Align::isDefault() const"
+          ],
+          "name": "isDefault",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::print",
+          "cpp": [
+            "MyGUI::Align::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::getValue",
+          "cpp": [
+            "MyGUI::Align::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "AlignBinding::parse",
+          "cpp": [
+            "MyGUI::Align::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Align"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.Align"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/AlignBinding.cpp"
+    },
+    {
       "binding": "AnimalInventoryLayoutBinding",
       "generated": false,
       "global_names": [],
@@ -60933,6 +61290,52 @@
       "source": "src/Bindings/MyGUI/DDContainerBinding.cpp"
     },
     {
+      "binding": "DDItemStateBinding",
+      "cpp_type": "MyGUI::DDItemState",
+      "generated": true,
+      "global_names": [
+        "MyGUI.DDItemState"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_DDItemInfo.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.DDItemState",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "DDItemStateBinding::getValue",
+          "cpp": [
+            "MyGUI::DDItemState::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/DDItemStateBinding.cpp"
+    },
+    {
       "binding": "DamagesBinding",
       "generated": false,
       "global_names": [],
@@ -78865,6 +79268,156 @@
       "source": "src/Bindings/Kenshi/FlockingToolsBinding.cpp"
     },
     {
+      "binding": "FlowDirectionBinding",
+      "cpp_type": "MyGUI::FlowDirection",
+      "generated": true,
+      "global_names": [
+        "MyGUI.FlowDirection"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_FlowDirection.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.FlowDirection",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "FlowDirectionBinding::isHorizontal",
+          "cpp": [
+            "MyGUI::FlowDirection::isHorizontal() const"
+          ],
+          "name": "isHorizontal",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FlowDirectionBinding::isVertical",
+          "cpp": [
+            "MyGUI::FlowDirection::isVertical() const"
+          ],
+          "name": "isVertical",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FlowDirectionBinding::print",
+          "cpp": [
+            "MyGUI::FlowDirection::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FlowDirectionBinding::getValue",
+          "cpp": [
+            "MyGUI::FlowDirection::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FlowDirectionBinding::parse",
+          "cpp": [
+            "MyGUI::FlowDirection::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.FlowDirection"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.FlowDirection"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/FlowDirectionBinding.cpp"
+    },
+    {
       "binding": "FogEditorBinding",
       "generated": false,
       "global_names": [],
@@ -94404,32 +94957,49 @@
     },
     {
       "binding": "InputManagerBinding",
-      "generated": false,
+      "cpp_type": "MyGUI::InputManager",
+      "generated": true,
       "global_names": [
         "MyGUI.InputManager"
       ],
       "has_constructor": false,
+      "header": "MyGUI_InputManager.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.InputManager",
       "metatable": "KenshiLua.MyGUI.InputManager",
       "methods": [
         {
-          "callback": "getInstance",
-          "name": "getInstance",
-          "signature": {
-            "params": [],
-            "returns": [
-              "MyGUI.InputManager",
-              "nil"
-            ]
-          },
-          "static": true
-        },
-        {
-          "callback": "injectMouseMove",
+          "callback": "InputManagerBinding::injectMouseMove",
+          "cpp": [
+            "MyGUI::InputManager::injectMouseMove(int, int, int)"
+          ],
           "name": "injectMouseMove",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_absx",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_absy",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_absz",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_absx",
@@ -94450,14 +95020,41 @@
             "returns": [
               "boolean"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "injectMousePress",
+          "callback": "InputManagerBinding::injectMousePress",
+          "cpp": [
+            "MyGUI::InputManager::injectMousePress(int, int, MyGUI::MouseButton)"
+          ],
           "name": "injectMousePress",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_absx",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_absy",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_id",
+                    "optional": false,
+                    "type": "MyGUI.MouseButton"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_absx",
@@ -94468,19 +95065,51 @@
                 "name": "_absy",
                 "optional": false,
                 "type": "integer"
+              },
+              {
+                "name": "_id",
+                "optional": false,
+                "type": "MyGUI.MouseButton"
               }
             ],
             "returns": [
               "boolean"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "injectMouseRelease",
+          "callback": "InputManagerBinding::injectMouseRelease",
+          "cpp": [
+            "MyGUI::InputManager::injectMouseRelease(int, int, MyGUI::MouseButton)"
+          ],
           "name": "injectMouseRelease",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_absx",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_absy",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_id",
+                    "optional": false,
+                    "type": "MyGUI.MouseButton"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_absx",
@@ -94491,114 +95120,188 @@
                 "name": "_absy",
                 "optional": false,
                 "type": "integer"
+              },
+              {
+                "name": "_id",
+                "optional": false,
+                "type": "MyGUI.MouseButton"
               }
             ],
             "returns": [
               "boolean"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "injectKeyPress",
+          "callback": "InputManagerBinding::injectKeyPress",
+          "cpp": [
+            "MyGUI::InputManager::injectKeyPress(MyGUI::KeyCode, MyGUI::Char)"
+          ],
           "name": "injectKeyPress",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "MyGUI.KeyCode"
+                  },
+                  {
+                    "name": "_text",
+                    "optional": true,
+                    "type": "integer"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
+                "name": "_key",
                 "optional": false,
-                "type": "integer"
+                "type": "MyGUI.KeyCode"
               },
               {
                 "name": "_text",
-                "optional": false,
-                "type": "any"
-              }
-            ],
-            "returns": [
-              "boolean"
-            ],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "injectKeyRelease",
-          "name": "injectKeyRelease",
-          "signature": {
-            "params": [
-              {
-                "name": "arg1",
-                "optional": false,
+                "optional": true,
                 "type": "integer"
               }
             ],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "isControlPressed",
-          "name": "isControlPressed",
+          "callback": "InputManagerBinding::injectKeyRelease",
+          "cpp": [
+            "MyGUI::InputManager::injectKeyRelease(MyGUI::KeyCode)"
+          ],
+          "name": "injectKeyRelease",
           "signature": {
-            "params": [],
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "MyGUI.KeyCode"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_key",
+                "optional": false,
+                "type": "MyGUI.KeyCode"
+              }
+            ],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "isShiftPressed",
-          "name": "isShiftPressed",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "isFocusMouse",
+          "callback": "InputManagerBinding::isFocusMouse",
+          "cpp": [
+            "MyGUI::InputManager::isFocusMouse() const"
+          ],
           "name": "isFocusMouse",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "isFocusKey",
+          "callback": "InputManagerBinding::isFocusKey",
+          "cpp": [
+            "MyGUI::InputManager::isFocusKey() const"
+          ],
           "name": "isFocusKey",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "isCaptureMouse",
+          "callback": "InputManagerBinding::isCaptureMouse",
+          "cpp": [
+            "MyGUI::InputManager::isCaptureMouse() const"
+          ],
           "name": "isCaptureMouse",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setKeyFocusWidget",
+          "callback": "InputManagerBinding::setKeyFocusWidget",
+          "cpp": [
+            "MyGUI::InputManager::setKeyFocusWidget(MyGUI::Widget*)"
+          ],
           "name": "setKeyFocusWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_widget",
+                    "optional": false,
+                    "type": "MyGUI.Widget"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_widget",
@@ -94607,67 +95310,192 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "resetKeyFocusWidget",
+          "callback": "InputManagerBinding::resetKeyFocusWidget",
+          "cpp": [
+            "MyGUI::InputManager::resetKeyFocusWidget()",
+            "MyGUI::InputManager::resetKeyFocusWidget(MyGUI::Widget*)"
+          ],
           "name": "resetKeyFocusWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "_widget",
+                    "optional": false,
+                    "type": "MyGUI.Widget"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_widget",
-                "optional": false,
+                "optional": true,
                 "type": "MyGUI.Widget"
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getMouseFocusWidget",
+          "callback": "InputManagerBinding::getMouseFocusWidget",
+          "cpp": [
+            "MyGUI::InputManager::getMouseFocusWidget() const"
+          ],
           "name": "getMouseFocusWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ]
+              "MyGUI.Widget|nil"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getKeyFocusWidget",
+          "callback": "InputManagerBinding::getKeyFocusWidget",
+          "cpp": [
+            "MyGUI::InputManager::getKeyFocusWidget() const"
+          ],
           "name": "getKeyFocusWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ]
+              "MyGUI.Widget|nil"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getMousePosition",
+          "callback": "InputManagerBinding::getLastPressedPosition",
+          "cpp": [
+            "MyGUI::InputManager::getLastPressedPosition(MyGUI::MouseButton) const"
+          ],
+          "name": "getLastPressedPosition",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_id",
+                    "optional": false,
+                    "type": "MyGUI.MouseButton"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_id",
+                "optional": false,
+                "type": "MyGUI.MouseButton"
+              }
+            ],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InputManagerBinding::getMousePosition",
+          "cpp": [
+            "MyGUI::InputManager::getMousePosition() const"
+          ],
           "name": "getMousePosition",
           "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer"
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
             ],
-            "returns": []
+            "params": [],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "addWidgetModal",
+          "callback": "InputManagerBinding::getMousePositionByLayer",
+          "cpp": [
+            "MyGUI::InputManager::getMousePositionByLayer()"
+          ],
+          "name": "getMousePositionByLayer",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InputManagerBinding::addWidgetModal",
+          "cpp": [
+            "MyGUI::InputManager::addWidgetModal(MyGUI::Widget*)"
+          ],
           "name": "addWidgetModal",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_widget",
+                    "optional": false,
+                    "type": "MyGUI.Widget"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_widget",
@@ -94676,14 +95504,29 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "removeWidgetModal",
+          "callback": "InputManagerBinding::removeWidgetModal",
+          "cpp": [
+            "MyGUI::InputManager::removeWidgetModal(MyGUI::Widget*)"
+          ],
           "name": "removeWidgetModal",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_widget",
+                    "optional": false,
+                    "type": "MyGUI.Widget"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_widget",
@@ -94692,36 +95535,204 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "isModalAny",
+          "callback": "InputManagerBinding::isModalAny",
+          "cpp": [
+            "MyGUI::InputManager::isModalAny() const"
+          ],
           "name": "isModalAny",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "resetMouseCaptureWidget",
-          "name": "resetMouseCaptureWidget",
+          "callback": "InputManagerBinding::isControlPressed",
+          "cpp": [
+            "MyGUI::InputManager::isControlPressed() const"
+          ],
+          "name": "isControlPressed",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
-            "returns": []
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
           },
           "static": false
+        },
+        {
+          "callback": "InputManagerBinding::isShiftPressed",
+          "cpp": [
+            "MyGUI::InputManager::isShiftPressed() const"
+          ],
+          "name": "isShiftPressed",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InputManagerBinding::resetMouseCaptureWidget",
+          "cpp": [
+            "MyGUI::InputManager::resetMouseCaptureWidget()"
+          ],
+          "name": "resetMouseCaptureWidget",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InputManagerBinding::unlinkWidget",
+          "cpp": [
+            "MyGUI::InputManager::unlinkWidget(MyGUI::Widget*)"
+          ],
+          "name": "unlinkWidget",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_widget",
+                    "optional": false,
+                    "type": "MyGUI.Widget"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_widget",
+                "optional": false,
+                "type": "MyGUI.Widget"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InputManagerBinding::static_getInstance",
+          "cpp": [
+            "MyGUI::Singleton::getInstance()"
+          ],
+          "name": "getInstance",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.InputManager"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.InputManager"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "InputManagerBinding::getInstancePtr",
+          "cpp": [
+            "MyGUI::Singleton::getInstancePtr()"
+          ],
+          "name": "getInstancePtr",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.InputManager|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.InputManager|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "InputManagerBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Singleton::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
       "source": "src/Bindings/MyGUI/InputManagerBinding.cpp"
     },
@@ -104700,6 +105711,52 @@
       "source": "src/Bindings/Kenshi/Gui/ItemListWindowBinding.cpp"
     },
     {
+      "binding": "KeyCodeBinding",
+      "cpp_type": "MyGUI::KeyCode",
+      "generated": true,
+      "global_names": [
+        "MyGUI.KeyCode"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_KeyCode.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.KeyCode",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "KeyCodeBinding::getValue",
+          "cpp": [
+            "MyGUI::KeyCode::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/KeyCodeBinding.cpp"
+    },
+    {
       "binding": "KingOfRenderThreadBinding",
       "generated": false,
       "global_names": [],
@@ -109480,6 +110537,110 @@
         "src/Bindings/Ogre/Register.cpp"
       ],
       "source": "src/Bindings/Ogre/LogBinding.cpp"
+    },
+    {
+      "binding": "LogLevelBinding",
+      "cpp_type": "MyGUI::LogLevel",
+      "generated": true,
+      "global_names": [
+        "MyGUI.LogLevel"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_LogLevel.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.LogLevel",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "LogLevelBinding::print",
+          "cpp": [
+            "MyGUI::LogLevel::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "LogLevelBinding::getValue",
+          "cpp": [
+            "MyGUI::LogLevel::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "LogLevelBinding::parse",
+          "cpp": [
+            "MyGUI::LogLevel::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.LogLevel"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.LogLevel"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/LogLevelBinding.cpp"
     },
     {
       "binding": "LogManagerBinding",
@@ -124121,6 +125282,110 @@
       "source": "src/Bindings/MyGUI/MenuItemBinding.cpp"
     },
     {
+      "binding": "MenuItemTypeBinding",
+      "cpp_type": "MyGUI::MenuItemType",
+      "generated": true,
+      "global_names": [
+        "MyGUI.MenuItemType"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_MenuItemType.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MenuItemType",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "MenuItemTypeBinding::print",
+          "cpp": [
+            "MyGUI::MenuItemType::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MenuItemTypeBinding::getValue",
+          "cpp": [
+            "MyGUI::MenuItemType::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MenuItemTypeBinding::parse",
+          "cpp": [
+            "MyGUI::MenuItemType::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.MenuItemType"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.MenuItemType"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/MenuItemTypeBinding.cpp"
+    },
+    {
       "binding": "MeshBinding",
       "cpp_type": "Ogre::Mesh",
       "generated": true,
@@ -127385,6 +128650,52 @@
         "src/Lua/RegisterBindings.cpp"
       ],
       "source": "src/Bindings/Kenshi/MotionFilterBinding.cpp"
+    },
+    {
+      "binding": "MouseButtonBinding",
+      "cpp_type": "MyGUI::MouseButton",
+      "generated": true,
+      "global_names": [
+        "MyGUI.MouseButton"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_MouseButton.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MouseButton",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "MouseButtonBinding::getValue",
+          "cpp": [
+            "MyGUI::MouseButton::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/MouseButtonBinding.cpp"
     },
     {
       "binding": "MovableObjectBinding",
@@ -140445,6 +141756,52 @@
       "source": "src/Bindings/Kenshi/PhysicsInterfaceBinding.cpp"
     },
     {
+      "binding": "PixelFormatBinding",
+      "cpp_type": "MyGUI::PixelFormat",
+      "generated": true,
+      "global_names": [
+        "MyGUI.PixelFormat"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_RenderFormat.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.PixelFormat",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "PixelFormatBinding::getValue",
+          "cpp": [
+            "MyGUI::PixelFormat::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/PixelFormatBinding.cpp"
+    },
+    {
       "binding": "PlaneBinding",
       "constructors": [
         [],
@@ -151350,6 +152707,74 @@
           "static": false
         },
         {
+          "callback": "RenderManagerBinding::getVertexFormat",
+          "cpp": [
+            "MyGUI::RenderManager::getVertexFormat()"
+          ],
+          "name": "getVertexFormat",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.VertexColourType"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.VertexColourType"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RenderManagerBinding::isFormatSupported",
+          "cpp": [
+            "MyGUI::RenderManager::isFormatSupported(MyGUI::PixelFormat, MyGUI::TextureUsage)"
+          ],
+          "name": "isFormatSupported",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_format",
+                    "optional": false,
+                    "type": "MyGUI.PixelFormat"
+                  },
+                  {
+                    "name": "_usage",
+                    "optional": false,
+                    "type": "MyGUI.TextureUsage"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_format",
+                "optional": false,
+                "type": "MyGUI.PixelFormat"
+              },
+              {
+                "name": "_usage",
+                "optional": false,
+                "type": "MyGUI.TextureUsage"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "RenderManagerBinding::static_getInstance",
           "cpp": [
             "MyGUI::Singleton::getInstance()"
@@ -154561,6 +155986,110 @@
         "src/Lua/RegisterBindings.cpp"
       ],
       "source": "src/Bindings/Kenshi/Research_BuildingUpgradesBinding.cpp"
+    },
+    {
+      "binding": "ResizingPolicyBinding",
+      "cpp_type": "MyGUI::ResizingPolicy",
+      "generated": true,
+      "global_names": [
+        "MyGUI.ResizingPolicy"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_ResizingPolicy.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ResizingPolicy",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "ResizingPolicyBinding::print",
+          "cpp": [
+            "MyGUI::ResizingPolicy::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResizingPolicyBinding::getValue",
+          "cpp": [
+            "MyGUI::ResizingPolicy::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResizingPolicyBinding::parse",
+          "cpp": [
+            "MyGUI::ResizingPolicy::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.ResizingPolicy"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.ResizingPolicy"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/ResizingPolicyBinding.cpp"
     },
     {
       "binding": "ResourceBinding",
@@ -182186,6 +183715,87 @@
       "source": "src/Bindings/Ogre/TextureUnitStateBinding.cpp"
     },
     {
+      "binding": "TextureUsageBinding",
+      "cpp_type": "MyGUI::TextureUsage",
+      "generated": true,
+      "global_names": [
+        "MyGUI.TextureUsage"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_RenderFormat.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.TextureUsage",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "TextureUsageBinding::isValue",
+          "cpp": [
+            "MyGUI::TextureUsage::isValue(MyGUI::TextureUsage::Enum) const"
+          ],
+          "name": "isValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.TextureUsage"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.TextureUsage"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureUsageBinding::getValue",
+          "cpp": [
+            "MyGUI::TextureUsage::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/TextureUsageBinding.cpp"
+    },
+    {
       "binding": "ThreadClassBinding",
       "generated": false,
       "global_names": [],
@@ -199013,6 +200623,52 @@
       "source": "src/Bindings/Ogre/Vector4Binding.cpp"
     },
     {
+      "binding": "VertexColourTypeBinding",
+      "cpp_type": "MyGUI::VertexColourType",
+      "generated": true,
+      "global_names": [
+        "MyGUI.VertexColourType"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_RenderFormat.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.VertexColourType",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "VertexColourTypeBinding::getValue",
+          "cpp": [
+            "MyGUI::VertexColourType::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/VertexColourTypeBinding.cpp"
+    },
+    {
       "binding": "ViewportBinding",
       "cpp_type": "Ogre::Viewport",
       "generated": true,
@@ -203396,6 +205052,110 @@
         "src/Bindings/MyGUI/MyGUIBinding.cpp"
       ],
       "source": "src/Bindings/MyGUI/WidgetBinding.cpp"
+    },
+    {
+      "binding": "WidgetStyleBinding",
+      "cpp_type": "MyGUI::WidgetStyle",
+      "generated": true,
+      "global_names": [
+        "MyGUI.WidgetStyle"
+      ],
+      "has_constructor": false,
+      "header": "MyGUI_WidgetStyle.h",
+      "kind": "global_table",
+      "library": "MyGUI",
+      "lua_type": "MyGUI.WidgetStyle",
+      "metatable": "",
+      "methods": [
+        {
+          "callback": "WidgetStyleBinding::print",
+          "cpp": [
+            "MyGUI::WidgetStyle::print() const"
+          ],
+          "name": "print",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetStyleBinding::getValue",
+          "cpp": [
+            "MyGUI::WidgetStyle::getValue() const"
+          ],
+          "name": "getValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetStyleBinding::parse",
+          "cpp": [
+            "MyGUI::WidgetStyle::parse(const std::string&)"
+          ],
+          "name": "parse",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.WidgetStyle"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.WidgetStyle"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        }
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
+      ],
+      "source": "src/Bindings/MyGUI/WidgetStyleBinding.cpp"
     },
     {
       "binding": "WindGeneratorBuildingBinding",

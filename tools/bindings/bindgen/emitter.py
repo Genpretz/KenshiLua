@@ -36,6 +36,7 @@ SKIP_REASONS = [
     "owned by the game's startup and shutdown", "requires a C++ listener implementation",
     "raw pointer argument or return", "Ogre iterator type", "returns unbound ", "not in allow list",
     "constructor on an engine-owned type", "protected or private", "unsupported type",
+    "changes an integer value in place",
 ]
 
 SECTION_GETTERS = "// Getters and setters"
@@ -231,6 +232,15 @@ class ClassPlan:
         return self.kind == "table"
 
     @property
+    def is_enum_struct(self):
+        return self.kind == "enum_struct"
+
+    @property
+    def local_receiver(self):
+        """The receiver is a stack temporary read from Lua, not a pointer to the wrapped object."""
+        return self.kind in ("table", "enum_struct")
+
+    @property
     def owned(self):
         return self.kind in ("value", "shared_ptr")
 
@@ -292,6 +302,8 @@ class Planner:
     # Class kinds
 
     def class_kind(self, qualified):
+        if qualified in self.config.enum_structs:
+            return "enum_struct"
         if qualified in self.config.tables:
             return "table"
         if qualified in self.config.values:
@@ -363,7 +375,7 @@ class Planner:
             return
         seen.add(declared_in)
         for method in record.get("methods", []):
-            if method.get("dtor"):
+            if method.get("dtor") or (method.get("ctor") and plan.kind == "enum_struct"):
                 continue
             kind = "ctor" if method.get("ctor") else ("static" if method.get("static") else "method")
             member = Member(method, kind, owner, declared_in)
@@ -515,7 +527,8 @@ class Planner:
             return member.skip("macro-generated member (%s)" % record["macro"])
         if is_operator:
             lua = member.lua_name[len("operator_"):]
-            if plan.kind == "borrowed":
+            # An enum struct is an integer in Lua: its own == and <, and bit.bor, cover these.
+            if plan.kind in ("borrowed", "enum_struct"):
                 return member.skip("operator")
             if lua in REDUNDANT_OPERATORS or record.get("conversion") and False:
                 return member.skip("operator")
@@ -523,6 +536,8 @@ class Planner:
                 if plan.kind != "table":
                     return member.skip("operator")
             member.metamethod = METAMETHOD_ALIASES.get(lua)
+        elif plan.kind == "enum_struct" and member.kind == "method" and not record.get("const"):
+            return member.skip("changes an integer value in place")
         # Link
         status = member.link_status
         if status == "missing":
@@ -1175,6 +1190,9 @@ class Renderer:
         name = param.name
         if strategy == "bool":
             lines.append("bool %s = lua_toboolean(L, %d) != 0;" % (name, idx))
+        elif strategy == "enum" and ref.detail in self.config.enum_structs:
+            struct = cpp03(ref.detail)
+            lines.append("%s %s = %s((%s::Enum)luaL_checkinteger(L, %d));" % (struct, name, struct, struct, idx))
         elif strategy in ("integer", "enum"):
             lines.append("%s %s = (%s)luaL_checkinteger(L, %d);" % (local, name, local, idx))
         elif strategy == "number":
@@ -1228,6 +1246,8 @@ class Renderer:
             raise EmitError("no reader for strategy %s" % strategy)
 
     def default_init(self, ref, inner):
+        if inner == "enum" and ref.detail in self.config.enum_structs:
+            return ""
         if inner in ("integer", "enum"):
             return " = (%s)0" % cpp03(value_spelling(ref.spelling).replace("*", "").strip())
         if inner == "number":
@@ -1268,6 +1288,8 @@ class Renderer:
             return 0
         if cat == "bool":
             lines.append("lua_pushboolean(L, %s ? 1 : 0);" % expr)
+        elif cat == "enum" and ref.detail in self.config.enum_structs:
+            lines.append("lua_pushinteger(L, (lua_Integer)(%s).getValue());" % expr)
         elif cat in ("integer", "enum"):
             lines.append("lua_pushinteger(L, (lua_Integer)%s);" % expr)
         elif cat == "number":
@@ -1353,16 +1375,16 @@ class Renderer:
         if record.get("operator") and not record.get("conversion"):
             symbol = record["name"][len("operator"):].strip()
             operands = len(member.params)
-            receiver = "self" if plan.is_table else "(*self)"
+            receiver = "self" if plan.local_receiver else "(*self)"
             if symbol == "[]":
                 return "%s[%s]" % (receiver, args)
             if operands == 0:
                 return "%s%s" % (symbol, receiver)
             return "%s %s %s" % (receiver, symbol, args)
         if record.get("conversion"):
-            receiver = "self" if plan.is_table else "(*self)"
+            receiver = "self" if plan.local_receiver else "(*self)"
             return "static_cast<%s>(%s)" % (cpp03(member.ret.value_type()), receiver)
-        accessor = "self." if plan.is_table else "self->"
+        accessor = "self." if plan.local_receiver else "self->"
         return "%s%s(%s)" % (accessor, member.name, args)
 
     def construct_lines(self, call):
@@ -1591,7 +1613,7 @@ class Renderer:
         for member in group.members:
             out.append(member.provenance())
             if is_instance:
-                self_param = ("%s& self" % receiver) if plan.is_table else ("%s* self" % receiver)
+                self_param = ("%s& self" % receiver) if plan.local_receiver else ("%s* self" % receiver)
                 out.append("static int %s(lua_State* L, %s, int argc)" % (member.helper, self_param))
             else:
                 out.append("static int %s(lua_State* L, int argc)" % member.helper)
@@ -1631,6 +1653,9 @@ class Renderer:
 
     def receiver_lines(self):
         plan = self.plan
+        if plan.is_enum_struct:
+            struct = self.receiver_type()
+            return ["%s self((%s::Enum)luaL_checkinteger(L, 1));" % (struct, struct)]
         if plan.is_table:
             spec = self.table_spec
             return ["%s self;" % self.receiver_type(), "%s(L, 1, self);" % spec["check"]]
@@ -1641,6 +1666,8 @@ class Renderer:
 
     def receiver_test(self, idx):
         plan = self.plan
+        if plan.is_enum_struct:
+            return "lua_type(L, %d) == LUA_TNUMBER" % idx
         if plan.is_table:
             return "lua_istable(L, %d)" % idx
         return "testObject<%s>(L, %d, %s::getMetatableName()) != nullptr" % (self.receiver_type(), idx, plan.binding)
@@ -1930,9 +1957,30 @@ class Renderer:
 
     # registerBinding
 
+    def render_enum_struct_register(self, out):
+        """An enum struct is an integer in Lua: its member functions take the value first and sit
+        with its statics on the constant table (MyGUI.Align.isLeft(value))."""
+        plan = self.plan
+        out.append("void %s::registerBinding(lua_State* L)" % plan.binding)
+        out.append("{")
+        out.append("    static const luaL_Reg methods[] = {")
+        for group in plan.groups.values():
+            out.append("        { \"%s\", %s::%s }," % (group.lua_name, plan.binding, group.cpp_name))
+        out.append("        { 0, 0 }")
+        out.append("    };")
+        out.append("")
+        out.append('    pushGlobalTablePath(L, "%s");' % plan.lua_type)
+        out.append("    luaL_register(L, NULL, methods);")
+        for group in plan.static_groups.values():
+            out.append('    registerStaticMethod(L, "%s", %s::%s);' % (group.lua_name, plan.binding, group.cpp_name))
+        out.append("    lua_pop(L, 1);")
+        out.append("}")
+
     def render_register(self, out):
         plan = self.plan
         config = self.config
+        if plan.is_enum_struct:
+            return self.render_enum_struct_register(out)
         out.append("void %s::registerBinding(lua_State* L)" % plan.binding)
         out.append("{")
         out.append("    static const luaL_Reg meta[] = {")
@@ -2055,14 +2103,16 @@ class Renderer:
         w.line("class %s" % plan.binding)
         w.line("{")
         w.line("public:")
-        w.line('    static const char* getMetatableName() { return "%s"; }' % plan.metatable)
+        if not plan.is_enum_struct:
+            w.line('    static const char* getMetatableName() { return "%s"; }' % plan.metatable)
         w.line("    static void registerBinding(lua_State* L);")
-        if not plan.is_table and config.mode != "scaffold":
+        if not plan.local_receiver and config.mode != "scaffold":
             w.line("    static %s* getInstance(lua_State* L, int idx);" % self.receiver_type())
         if plan.kind == "value" and Planner(self.env).converting_sources(plan.qualified):
             w.line("    static bool read(lua_State* L, int idx, %s& out);" % self.receiver_type())
-        w.line()
-        w.line("    static int tostring(lua_State* L);")
+        if not plan.is_enum_struct:
+            w.line()
+            w.line("    static int tostring(lua_State* L);")
         names = [g.cpp_name for g in plan.groups.values()] + [g.cpp_name for g in plan.static_groups.values()]
         if names:
             w.line()
@@ -2108,7 +2158,11 @@ class Renderer:
                     self.receiver_type(), spec["static_assert_size"], plan.qualified))
                 body.append("")
         # 3. getInstance
-        if plan.is_table:
+        if plan.is_enum_struct:
+            body.append("// structure: no getInstance (enum struct; the receiver is the integer value at index 1)")
+            body.append("// structure: no metatable (enum struct; its functions sit on the constant table %s)" % plan.lua_type)
+            body.append("")
+        elif plan.is_table:
             body.append("// structure: no getInstance (table math type; the receiver is read into a stack temporary)")
             body.append("")
             self.render_table_helpers(body)
@@ -2155,7 +2209,8 @@ class Renderer:
         body.append("")
         if plan.kind == "shared_ptr":
             self.render_shared_ptr_eq(body)
-        self.render_tostring(body)
+        if not plan.is_enum_struct:
+            self.render_tostring(body)
         self.render_register(body)
         w.extend(body)
         w.line()

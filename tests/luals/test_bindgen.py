@@ -188,6 +188,27 @@ class RegistryAndConfigTests(unittest.TestCase):
         plan = emitter.plan_library(env, ["RenderManager"])[0]
         self.assertIn("getViewSize", {member.name for member in plan.bound_members()})
 
+    def test_enum_structs_are_integers_with_functions_on_their_table(self):
+        # MyGUI::Align is the integer of its Enum: an argument is built from the integer, a result
+        # pushes getValue(), and the struct's functions take the value first on MyGUI.Align.
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        files, plans = {}, emitter.plan_library(env, ["Align", "InputManager"])
+        files.update(emitter.render_files(env, plans))
+        align = files["AlignBinding.cpp"]
+        self.assertEqual("enum_struct", plans[0].kind)
+        self.assertIn("MyGUI::Align self((MyGUI::Align::Enum)luaL_checkinteger(L, 1));", align)
+        self.assertIn('pushGlobalTablePath(L, "MyGUI.Align");', align)
+        self.assertIn('registerStaticMethod(L, "parse", AlignBinding::parse);', align)
+        self.assertNotIn("registerClass", align)
+        self.assertNotIn("getMetatableName", files["AlignBinding.h"])
+        self.assertIn("operator_bor_assign(...) - operator", align)
+        self.assertIn("lua_pushinteger(L, (lua_Integer)(result).getValue());", align)
+        inject = files["InputManagerBinding.cpp"]
+        self.assertIn("MyGUI::MouseButton _id = MyGUI::MouseButton((MyGUI::MouseButton::Enum)luaL_checkinteger(L, 4));",
+                      inject)
+
     def test_template_arguments_split_at_the_top_level(self):
         self.assertEqual(["ClipboardManager"], emitter.template_arguments("Singleton<ClipboardManager>"))
         self.assertEqual(["std::pair<int, int>", "bool"], emitter.template_arguments("X<std::pair<int, int>, bool>"))

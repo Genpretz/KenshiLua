@@ -36,6 +36,44 @@ int RenderManagerBinding::getViewSize(lua_State* L)
     return luaL_error(L, "MyGUI::RenderManager::getViewSize: %s", error.c_str());
 }
 
+// MyGUI::RenderManager::getVertexFormat() -> MyGUI::VertexColourType  [MyGUI_RenderManager.h:44, virtual]
+int RenderManagerBinding::getVertexFormat(lua_State* L)
+{
+    MyGUI::RenderManager* self = RenderManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::VertexColourType result = self->getVertexFormat();
+        lua_pushinteger(L, (lua_Integer)(result).getValue());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::RenderManager::getVertexFormat: %s", error.c_str());
+}
+
+// MyGUI::RenderManager::isFormatSupported(MyGUI::PixelFormat _format, MyGUI::TextureUsage _usage) -> bool  [MyGUI_RenderManager.h:47, exported]
+int RenderManagerBinding::isFormatSupported(lua_State* L)
+{
+    MyGUI::RenderManager* self = RenderManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::PixelFormat _format = MyGUI::PixelFormat((MyGUI::PixelFormat::Enum)luaL_checkinteger(L, 2));
+        MyGUI::TextureUsage _usage = MyGUI::TextureUsage((MyGUI::TextureUsage::Enum)luaL_checkinteger(L, 3));
+        bool result = self->isFormatSupported(_format, _usage);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::RenderManager::isFormatSupported: %s", error.c_str());
+}
+
 // Statics and constructors
 
 // MyGUI::Singleton::getInstance() -> MyGUI::RenderManager &  [MyGUI_Singleton.h:39, inline]
@@ -96,8 +134,6 @@ Skipped methods needing manual binding:
   line 34: MyGUI::ITexture * createTexture(...) - returns unbound MyGUI type MyGUI::ITexture (tier 3)
   line 36: void destroyTexture(...) - returns unbound MyGUI type MyGUI::ITexture (tier 3)
   line 38: MyGUI::ITexture * getTexture(...) - returns unbound MyGUI type MyGUI::ITexture (tier 3)
-  line 44: MyGUI::VertexColourType getVertexFormat(...) - returns unbound MyGUI type MyGUI::VertexColourType (tier 3)
-  line 47: bool isFormatSupported(...) - returns unbound MyGUI type MyGUI::PixelFormat (tier 3)
 */
 
 // Registration
@@ -117,6 +153,8 @@ void RenderManagerBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "getViewSize", RenderManagerBinding::getViewSize },
+        { "getVertexFormat", RenderManagerBinding::getVertexFormat },
+        { "isFormatSupported", RenderManagerBinding::isFormatSupported },
         { 0, 0 }
     };
 

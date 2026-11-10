@@ -176,15 +176,22 @@ class Inventory:
     def load(cls, path):
         return cls(json.loads(path.read_text(encoding="utf-8")))
 
+    @staticmethod
+    def is_function_table(entry):
+        """A generated table of functions without a metatable (MyGUI.Align's enum struct functions)."""
+        return entry.get("kind") == "global_table" and bool(entry.get("generated"))
+
     def classes(self, library=None):
-        result = [entry for entry in self.entries if entry.get("kind") == "class"]
+        result = [entry for entry in self.entries if entry.get("kind") == "class" or self.is_function_table(entry)]
         if library is not None:
             result = [entry for entry in result if library_of(entry) == library]
         return sorted(result, key=lambda entry: entry["lua_type"])
 
     def class_type(self, lua_type):
         entry = self.by_type.get(lua_type)
-        return entry if entry is not None and entry.get("kind") == "class" else None
+        if entry is not None and (entry.get("kind") == "class" or self.is_function_table(entry)):
+            return entry
+        return None
 
     def parent(self, entry):
         parent_metatable = entry.get("parent_metatable") or ""
@@ -608,6 +615,7 @@ def build_class_model(entry, inventory, owned_enums, provider):
         "phase": phase,
         "untyped_properties": untyped,
         "members": sorted(own),
+        "function_table": Inventory.is_function_table(entry),
     }
 
 
@@ -756,6 +764,17 @@ def render_baseline(model, paths):
         lines.extend("        " + line for line in body_lines)
         lines.append("    end)")
         lines.append("")
+
+    if model["function_table"]:
+        # Functions on a constant table: no metatable, no instance.
+        case(lua_type + ".functions: every bound function resolves on the table", ["baseline.expect_functions(t, class)"])
+        if model["enums"]:
+            case(lua_type + ".enums: values match the headers", ["baseline.expect_enum(t, class)"])
+        if lines[-1] == "":
+            lines.pop()
+        lines.append('end, { exclude_from = { "smoke" } })')
+        lines.append("")
+        return "\n".join(lines)
 
     case(lua_type + ".metatable: registered with __name", ["baseline.expect_metatable(t, class)"])
     case(lua_type + ".methods: every bound member resolves", ["baseline.expect_methods(t, class)"])
@@ -962,6 +981,8 @@ def scan_handwritten(path, model, inventory, entry, label, errors):
 
 
 def baseline_case_count(model):
+    if model["function_table"]:
+        return 1 + (1 if model["enums"] else 0)
     count = 2 + (1 if model["chain"] else 0) + (1 if model["enums"] else 0) + 1
     count += sum(1 for prop in model["properties"] if prop["readable"])
     return count

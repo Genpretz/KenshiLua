@@ -12519,15 +12519,15 @@
       "member": "_serialise"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "ContextMenuGUI",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void optionSelected(MyGUI::Widget* _sender, int _left, int _top, MyGUI::MouseButton _id)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -13010,15 +13010,15 @@
       "member": "setLineDropBox"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "DatapanelGUI",
-      "expected": "fun(string, string, integer, boolean, ?MyGUI::Align): DataPanelLine_Text|nil",
+      "expected": "fun(string, string, integer, boolean, MyGUI.Align): DataPanelLine_Text|nil",
       "header": "DataPanelLine_Text* setLineText(const std::string& key, const std::string& caption, int category, bool wordWrap, const MyGUI::Align& textAlign)",
       "issues": [
         {
           "actual": "integer|string",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 5"
         }
       ],
@@ -13027,15 +13027,15 @@
       "member": "setLineText"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "DatapanelGUI",
-      "expected": "fun(string, string, integer, boolean, boolean, ?MyGUI::Align, number): DataPanelLine_TextEditable|nil",
+      "expected": "fun(string, string, integer, boolean, boolean, MyGUI.Align, number): DataPanelLine_TextEditable|nil",
       "header": "DataPanelLine_TextEditable* setLineTextEditable(const std::string& key, const std::string& text, int category, bool showKey, bool multiLine, const MyGUI::Align& textAlign, float width)",
       "issues": [
         {
           "actual": "integer|string",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 6"
         }
       ],
@@ -14792,15 +14792,15 @@
       "member": "_showTradeWindow"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "ForgottenGUI",
-      "expected": "fun(number, number, number, number, string, ?MyGUI::Align, string): MyGUI.Window|nil",
+      "expected": "fun(number, number, number, number, string, MyGUI.Align, string): MyGUI.Window|nil",
       "header": "MyGUI::Window* createFloatingLabel(float top, float left, float width, float height, const std::string& text, MyGUI::Align a, std::string layer)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 6"
         }
       ],
@@ -14826,15 +14826,15 @@
       "member": "createLabel"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "ForgottenGUI",
-      "expected": "fun(MyGUI.Widget, integer, integer, integer, integer, string, ?MyGUI::Align): MyGUI.Widget|nil",
+      "expected": "fun(MyGUI.Widget, integer, integer, integer, integer, string, MyGUI.Align): MyGUI.Widget|nil",
       "header": "MyGUI::TextBox* createLabelAbs(MyGUI::Widget* parent, int top, int left, int width, int height, const std::string& labelText, MyGUI::Align align)",
       "issues": [
         {
           "actual": "integer|string",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 7"
         }
       ],
@@ -16394,15 +16394,15 @@
       "member": "wasTheInteriorLoadedFromASave"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "InteriorModeButtonWindow",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void interiorModeButtonUpdate(MyGUI::Widget* _sender, int _a2, int _a3, MyGUI::MouseButton _a4)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -16615,15 +16615,15 @@
       "member": "RClickAutoTradeAll"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "InventoryGUI",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void sectionMouseButtonPressed(MyGUI::Widget* _sender, int _left, int _top, MyGUI::MouseButton _id)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -16632,15 +16632,15 @@
       "member": "sectionMouseButtonPressed"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "InventoryGUI",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void sectionMouseButtonReleased(MyGUI::Widget* _sender, int _left, int _top, MyGUI::MouseButton _id)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -17156,15 +17156,15 @@
       "member": "serialise"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "LoadSaveWindow",
-      "expected": "fun(MyGUI.Widget, ?MyGUI::KeyCode, integer)",
+      "expected": "fun(MyGUI.Widget, MyGUI.KeyCode, integer)",
       "header": "void keyPressed(MyGUI::Widget* w, MyGUI::KeyCode key, unsigned int _a3)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::KeyCode",
+          "category": "binding_converts",
+          "expected": "MyGUI.KeyCode",
           "position": "param 2"
         }
       ],
@@ -17277,15 +17277,15 @@
       "member": "getPortrait"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MainBarGUI",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void extendInfoPanel(MyGUI::Widget* _sender, int _a2, int _a3, MyGUI::MouseButton _id)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -17443,15 +17443,15 @@
       "member": "addMessage"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "ManagementScreen",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void addButtonPress(MyGUI::Widget* _sender, int _a2, int _a3, MyGUI::MouseButton _a4)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -17460,15 +17460,15 @@
       "member": "addButtonPress"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "ManagementScreen",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void removeButtonPress(MyGUI::Widget* _sender, int _a2, int _a3, MyGUI::MouseButton _a4)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -17624,15 +17624,15 @@
       "member": "mapCoordsToWorld"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MapScreen",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void mapMousePressed(MyGUI::Widget* _sender, int _left, int _top, MyGUI::MouseButton _id)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -17641,15 +17641,15 @@
       "member": "mapMousePressed"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MapScreen",
-      "expected": "fun(MyGUI.Widget, integer, integer, ?MyGUI::MouseButton)",
+      "expected": "fun(MyGUI.Widget, integer, integer, MyGUI.MouseButton)",
       "header": "void mapMouseReleased(MyGUI::Widget* _sender, int _left, int _top, MyGUI::MouseButton _id)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MyGUI::MouseButton",
+          "category": "binding_converts",
+          "expected": "MyGUI.MouseButton",
           "position": "param 4"
         }
       ],
@@ -17941,7 +17941,7 @@
     {
       "category": "binding_shape_differs",
       "class": "MyGUI.Canvas",
-      "expected": "fun(integer, integer, integer, TextureUsage, PixelFormat)",
+      "expected": "fun(integer, integer, integer, MyGUI.TextureUsage, MyGUI.PixelFormat)",
       "header": "void createTexture(int _width, int _height, TextureResizeMode _resizeMode, TextureUsage _usage = getDefaultTextureUsage(), PixelFormat _format = getDefaultTextureFormat())",
       "issues": [
         {
@@ -17990,15 +17990,15 @@
       "member": "getTextureSrcSize"
     },
     {
-      "category": "enum_typed_as_integer",
+      "category": "binding_converts",
       "class": "MyGUI.Canvas",
-      "expected": "fun(): PixelFormat",
+      "expected": "fun(): MyGUI.PixelFormat",
       "header": "PixelFormat getTextureFormat() const",
       "issues": [
         {
           "actual": "integer",
-          "category": "enum_typed_as_integer",
-          "expected": "PixelFormat",
+          "category": "binding_converts",
+          "expected": "MyGUI.PixelFormat",
           "position": "return 1"
         }
       ],
@@ -18041,15 +18041,15 @@
       "member": "addItem"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.ComboBox",
-      "expected": "fun(?FlowDirection)",
+      "expected": "fun(MyGUI.FlowDirection)",
       "header": "void setFlowDirection(FlowDirection _value)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?FlowDirection",
+          "category": "binding_converts",
+          "expected": "MyGUI.FlowDirection",
           "position": "param 1"
         }
       ],
@@ -18058,15 +18058,15 @@
       "member": "setFlowDirection"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.ComboBox",
-      "expected": "fun(): ?FlowDirection",
+      "expected": "fun(): MyGUI.FlowDirection",
       "header": "FlowDirection getFlowDirection() const",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?FlowDirection",
+          "category": "binding_converts",
+          "expected": "MyGUI.FlowDirection",
           "position": "return 1"
         }
       ],
@@ -18195,40 +18195,6 @@
       "member": "getInstance"
     },
     {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.Gui",
-      "expected": "fun(string, string, integer, integer, integer, integer, ?Align, string, string): MyGUI.Widget|nil",
-      "header": "Widget* createWidgetT(const std::string& _type, const std::string& _skin, int _left, int _top, int _width, int _height, Align _align, const std::string& _layer, const std::string& _name = \"\")",
-      "issues": [
-        {
-          "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
-          "position": "param 7"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil",
-      "member": "createWidget"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.Gui",
-      "expected": "fun(string, string, number, number, number, number, ?Align, string, string): MyGUI.Widget|nil",
-      "header": "Widget* createWidgetRealT(const std::string& _type, const std::string& _skin, float _left, float _top, float _width, float _height, Align _align, const std::string& _layer, const std::string& _name = \"\")",
-      "issues": [
-        {
-          "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
-          "position": "param 7"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil",
-      "member": "createWidgetReal"
-    },
-    {
       "category": "binding_shape_differs",
       "class": "MyGUI.Gui",
       "expected": "fun(string, boolean): ?T*",
@@ -18353,105 +18319,6 @@
       "kind": "method",
       "lua": "fun(self: MyGUI.ImageBox, width: integer|MyGUI.IntSize, height?: integer)",
       "member": "setImageTile"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.InputManager",
-      "cpp": "MyGUI::InputManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.InputManager|nil",
-      "member": "getInstance"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.InputManager",
-      "expected": "fun(integer, integer, ?MouseButton): boolean",
-      "header": "bool injectMousePress(int _absx, int _absy, MouseButton _id)",
-      "issues": [
-        {
-          "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MouseButton",
-          "position": "param 3"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.InputManager, x: integer, y: integer, button?: integer): boolean",
-      "member": "injectMousePress"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.InputManager",
-      "expected": "fun(integer, integer, ?MouseButton): boolean",
-      "header": "bool injectMouseRelease(int _absx, int _absy, MouseButton _id)",
-      "issues": [
-        {
-          "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MouseButton",
-          "position": "param 3"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.InputManager, x: integer, y: integer, button?: integer): boolean",
-      "member": "injectMouseRelease"
-    },
-    {
-      "category": "multiple",
-      "class": "MyGUI.InputManager",
-      "expected": "fun(KeyCode, ?Char): boolean",
-      "header": "bool injectKeyPress(KeyCode _key, Char _text = 0)",
-      "issues": [
-        {
-          "actual": "integer",
-          "category": "enum_typed_as_integer",
-          "expected": "KeyCode",
-          "position": "param 1"
-        },
-        {
-          "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Char",
-          "position": "param 2"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.InputManager, key: integer, character?: integer): boolean",
-      "member": "injectKeyPress"
-    },
-    {
-      "category": "enum_typed_as_integer",
-      "class": "MyGUI.InputManager",
-      "expected": "fun(KeyCode): boolean",
-      "header": "bool injectKeyRelease(KeyCode _key)",
-      "issues": [
-        {
-          "actual": "integer",
-          "category": "enum_typed_as_integer",
-          "expected": "KeyCode",
-          "position": "param 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.InputManager, key: integer): boolean",
-      "member": "injectKeyRelease"
-    },
-    {
-      "category": "binding_shape_differs",
-      "class": "MyGUI.InputManager",
-      "expected": "fun(): MyGUI.IntPoint",
-      "header": "const IntPoint& getMousePosition() const",
-      "issues": [
-        {
-          "actual": "integer, integer",
-          "category": "binding_shape_differs",
-          "expected": "MyGUI.IntPoint",
-          "position": "return"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.InputManager): integer, integer",
-      "member": "getMousePosition"
     },
     {
       "category": "binding_shape_differs",
@@ -18619,7 +18486,7 @@
     {
       "category": "binding_shape_differs",
       "class": "MyGUI.MenuControl",
-      "expected": "fun(integer, string, ?MenuItemType, string, ?Any): MyGUI.MenuItem|nil",
+      "expected": "fun(integer, string, MyGUI.MenuItemType, string, ?Any): MyGUI.MenuItem|nil",
       "header": "MenuItem* insertItemAt(size_t _index, const UString& _name, MenuItemType _type = MenuItemType::Normal, const std::string& _id = \"\", Any _data = Any::Null)",
       "issues": [
         {
@@ -18636,7 +18503,7 @@
     {
       "category": "binding_shape_differs",
       "class": "MyGUI.MenuControl",
-      "expected": "fun(string, ?MenuItemType, string, ?Any): MyGUI.MenuItem|nil",
+      "expected": "fun(string, MyGUI.MenuItemType, string, ?Any): MyGUI.MenuItem|nil",
       "header": "MenuItem* addItem(const UString& _name, MenuItemType _type = MenuItemType::Normal, const std::string& _id = \"\", Any _data = Any::Null)",
       "issues": [
         {
@@ -18668,15 +18535,15 @@
       "member": "setItemDataAt"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.MenuControl",
-      "expected": "fun(integer, ?MenuItemType)",
+      "expected": "fun(integer, MyGUI.MenuItemType)",
       "header": "void setItemTypeAt(size_t _index, MenuItemType _type)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MenuItemType",
+          "category": "binding_converts",
+          "expected": "MyGUI.MenuItemType",
           "position": "param 2"
         }
       ],
@@ -18685,15 +18552,15 @@
       "member": "setItemTypeAt"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.MenuControl",
-      "expected": "fun(integer): ?MenuItemType",
+      "expected": "fun(integer): MyGUI.MenuItemType",
       "header": "MenuItemType getItemTypeAt(size_t _index)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MenuItemType",
+          "category": "binding_converts",
+          "expected": "MyGUI.MenuItemType",
           "position": "return 1"
         }
       ],
@@ -18702,15 +18569,15 @@
       "member": "getItemTypeAt"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.MenuItem",
-      "expected": "fun(?MenuItemType)",
+      "expected": "fun(MyGUI.MenuItemType)",
       "header": "void setItemType(MenuItemType _value)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MenuItemType",
+          "category": "binding_converts",
+          "expected": "MyGUI.MenuItemType",
           "position": "param 1"
         }
       ],
@@ -18719,15 +18586,15 @@
       "member": "setItemType"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.MenuItem",
-      "expected": "fun(): ?MenuItemType",
+      "expected": "fun(): MyGUI.MenuItemType",
       "header": "MenuItemType getItemType()",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?MenuItemType",
+          "category": "binding_converts",
+          "expected": "MyGUI.MenuItemType",
           "position": "return 1"
         }
       ],
@@ -18911,15 +18778,15 @@
       "member": "selectedIndex"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.ProgressBar",
-      "expected": "fun(?FlowDirection)",
+      "expected": "fun(MyGUI.FlowDirection)",
       "header": "void setFlowDirection(FlowDirection _value)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?FlowDirection",
+          "category": "binding_converts",
+          "expected": "MyGUI.FlowDirection",
           "position": "param 1"
         }
       ],
@@ -18928,15 +18795,15 @@
       "member": "setFlowDirection"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.ProgressBar",
-      "expected": "fun(): ?FlowDirection",
+      "expected": "fun(): MyGUI.FlowDirection",
       "header": "FlowDirection getFlowDirection() const",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?FlowDirection",
+          "category": "binding_converts",
+          "expected": "MyGUI.FlowDirection",
           "position": "return 1"
         }
       ],
@@ -19001,15 +18868,15 @@
       "member": "scrollRange"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.ScrollView",
-      "expected": "fun(?Align)",
+      "expected": "fun(MyGUI.Align)",
       "header": "void setCanvasAlign(Align _value)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 1"
         }
       ],
@@ -19018,15 +18885,15 @@
       "member": "setCanvasAlign"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.ScrollView",
-      "expected": "fun(): ?Align",
+      "expected": "fun(): MyGUI.Align",
       "header": "Align getCanvasAlign() const",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "return 1"
         }
       ],
@@ -19216,15 +19083,15 @@
       "member": "getTextSize"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.TextBox",
-      "expected": "fun(?Align)",
+      "expected": "fun(MyGUI.Align)",
       "header": "void setTextAlign(Align _value)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 1"
         }
       ],
@@ -19233,15 +19100,15 @@
       "member": "setTextAlign"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.TextBox",
-      "expected": "fun(): ?Align",
+      "expected": "fun(): MyGUI.Align",
       "header": "Align getTextAlign()",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "return 1"
         }
       ],
@@ -19347,15 +19214,15 @@
       "member": "getCoordReal"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.Widget",
-      "expected": "fun(?Align)",
+      "expected": "fun(MyGUI.Align)",
       "header": "void setAlign(Align _value)",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 1"
         }
       ],
@@ -19364,15 +19231,15 @@
       "member": "setAlign"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.Widget",
-      "expected": "fun(): ?Align",
+      "expected": "fun(): MyGUI.Align",
       "header": "Align getAlign() const",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "return 1"
         }
       ],
@@ -19397,15 +19264,15 @@
       "member": "getCaption"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.Widget",
-      "expected": "fun(?WidgetStyle, string)",
+      "expected": "fun(MyGUI.WidgetStyle, string)",
       "header": "void setWidgetStyle(WidgetStyle _style, const std::string& _layer = \"\")",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?WidgetStyle",
+          "category": "binding_converts",
+          "expected": "MyGUI.WidgetStyle",
           "position": "param 1"
         }
       ],
@@ -19414,15 +19281,15 @@
       "member": "setWidgetStyle"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.Widget",
-      "expected": "fun(): ?WidgetStyle",
+      "expected": "fun(): MyGUI.WidgetStyle",
       "header": "WidgetStyle getWidgetStyle() const",
       "issues": [
         {
           "actual": "integer",
-          "category": "unmapped_header_type",
-          "expected": "?WidgetStyle",
+          "category": "binding_converts",
+          "expected": "MyGUI.WidgetStyle",
           "position": "return 1"
         }
       ],
@@ -19448,15 +19315,15 @@
       "member": "clearUserString"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.Widget",
-      "expected": "fun(string, string, integer, integer, integer, integer, ?Align, string): MyGUI.Widget|nil",
+      "expected": "fun(string, string, integer, integer, integer, integer, MyGUI.Align, string): MyGUI.Widget|nil",
       "header": "Widget* createWidgetT(const std::string& _type, const std::string& _skin, int _left, int _top, int _width, int _height, Align _align, const std::string& _name = \"\")",
       "issues": [
         {
           "actual": "integer|string",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 7"
         }
       ],
@@ -19465,15 +19332,15 @@
       "member": "createWidget"
     },
     {
-      "category": "unmapped_header_type",
+      "category": "binding_converts",
       "class": "MyGUI.Widget",
-      "expected": "fun(string, string, number, number, number, number, ?Align, string): MyGUI.Widget|nil",
+      "expected": "fun(string, string, number, number, number, number, MyGUI.Align, string): MyGUI.Widget|nil",
       "header": "Widget* createWidgetRealT(const std::string& _type, const std::string& _skin, float _left, float _top, float _width, float _height, Align _align, const std::string& _name = \"\")",
       "issues": [
         {
           "actual": "integer|string",
-          "category": "unmapped_header_type",
-          "expected": "?Align",
+          "category": "binding_converts",
+          "expected": "MyGUI.Align",
           "position": "param 7"
         }
       ],
@@ -29009,21 +28876,21 @@
   },
   "schema_version": 2,
   "summary": {
-    "binding_converts": 748,
+    "binding_converts": 781,
     "binding_pushes_raw_pointer": 59,
-    "binding_shape_differs": 200,
+    "binding_shape_differs": 199,
     "blocking_issues": 0,
     "constants": 62,
     "constants_matching_class_index": 62,
     "container_methods_typed": 1172,
-    "enum_typed_as_integer": 480,
-    "methods": 9117,
-    "methods_matching_header": 5017,
-    "methods_matching_provenance": 1564,
-    "no_header_declaration": 154,
+    "enum_typed_as_integer": 477,
+    "methods": 9162,
+    "methods_matching_header": 5005,
+    "methods_matching_provenance": 1629,
+    "no_header_declaration": 153,
     "properties": 3744,
     "properties_matching_header": 3112,
     "properties_matching_provenance": 63,
-    "unmapped_header_type": 352
+    "unmapped_header_type": 315
   }
 }

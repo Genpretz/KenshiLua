@@ -12,6 +12,15 @@ runner.register_menu_suite("bindings/MyGUI/RenderManager/cases", function(ctx)
         t.assert_true(size.width > 0 and size.height > 0, "the view has a size")
     end)
 
+    ctx.test("MyGUI.RenderManager.isFormatSupported: enum struct arguments and results are integers", function(t)
+        local manager = MyGUI.RenderManager.getInstance()
+        local supported = manager:isFormatSupported(MyGUI.PixelFormat.R8G8B8A8, MyGUI.TextureUsage.Default)
+        t.assert_equal(type(supported), "boolean", "isFormatSupported")
+        local format = manager:getVertexFormat()
+        t.assert_true(format == MyGUI.VertexColourType.ColourARGB or format == MyGUI.VertexColourType.ColourABGR,
+            "getVertexFormat compares with the constants")
+    end)
+
     ctx.test("MyGUI.RenderManager.getViewSize: the deprecated names still work", function(t)
         local manager = MyGUI.RenderManager.getInstance()
         local size = manager:getViewSize()

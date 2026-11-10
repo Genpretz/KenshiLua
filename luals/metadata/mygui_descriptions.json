@@ -60,7 +60,6 @@
                 "destroyWidgets": "Destroys a list of widgets, removing each from its parent and layer and freeing resources.",
                 "findWidget": "Finds an existing widget by its unique string name across all layers.",
                 "findWidgetT": "Finds an existing widget by its unique string name and wraps it in its specific widget class.",
-                "getMousePosition": "Returns the current screen mouse cursor coordinates as two integers: x, y.",
                 "hidePointer": "Hides the graphical mouse cursor pointer.",
                 "isPointerVisible": "Returns true if the graphical mouse cursor pointer is currently visible.",
                 "loadLayout": "Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.",
@@ -413,15 +412,19 @@
             "description": "Singleton manager handling mouse and keyboard input injection, widget focus, modality, and capture.",
             "methods": {
                 "addWidgetModal": "Pushes the widget onto the modal stack, restricting input to it and its children.",
-                "getInstance": "Returns the singleton instance of InputManager.",
+                "getClassTypeName": "Returns the singleton's class name, `InputManager`.",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
                 "getKeyFocusWidget": "Returns the widget currently holding keyboard focus, or nil if none.",
+                "getLastPressedPosition": "Returns where the given `MyGUI.MouseButton` was last pressed.",
                 "getMouseFocusWidget": "Returns the widget currently under mouse focus, or nil if none.",
-                "getMousePosition": "Returns the current mouse cursor position (x, y) in screen coordinates.",
-                "injectKeyPress": "Injects a keyboard key press event (keycode, character code), returning true if consumed.",
-                "injectKeyRelease": "Injects a keyboard key release event (keycode), returning true if consumed.",
-                "injectMouseMove": "Injects mouse movement coordinates (x, y, wheel delta), returning true if consumed.",
-                "injectMousePress": "Injects a mouse button press event at coordinates (x, y, button), returning true if consumed.",
-                "injectMouseRelease": "Injects a mouse button release event at coordinates (x, y, button), returning true if consumed.",
+                "getMousePosition": "Returns the mouse position as an IntPoint.",
+                "getMousePositionByLayer": "Returns the mouse position on the layer under the mouse, which differs from getMousePosition over a 3D layer.",
+                "injectKeyPress": "Injects a press of a `MyGUI.KeyCode` with an optional text character; returns true when the GUI used it.",
+                "injectKeyRelease": "Injects a release of a `MyGUI.KeyCode`; returns true when the GUI used it.",
+                "injectMouseMove": "Injects a mouse move to (x, y) with wheel position z; returns true when the GUI used it.",
+                "injectMousePress": "Injects a press of a `MyGUI.MouseButton` at (x, y); returns true when the GUI used it.",
+                "injectMouseRelease": "Injects a release of a `MyGUI.MouseButton` at (x, y); returns true when the GUI used it.",
                 "isCaptureMouse": "Returns whether any widget has currently captured mouse input.",
                 "isControlPressed": "Returns whether either Control key is currently held down.",
                 "isFocusKey": "Returns whether any widget currently has keyboard focus.",
@@ -431,14 +434,8 @@
                 "removeWidgetModal": "Removes the widget from the modal stack.",
                 "resetKeyFocusWidget": "Clears keyboard focus, optionally only if currently held by the specified widget.",
                 "resetMouseCaptureWidget": "Releases any active mouse capture.",
-                "setKeyFocusWidget": "Sets keyboard focus to the specified widget, or clears focus if nil."
-            },
-            "properties": {}
-        },
-        "MyGUI.InputManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.InputManager instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.InputManager instance, or nil if uninitialized."
+                "setKeyFocusWidget": "Sets keyboard focus to the specified widget, or clears focus if nil.",
+                "unlinkWidget": "Drops every input reference to the widget (focus, capture, modal)."
             },
             "properties": {}
         },
@@ -772,7 +769,9 @@
                 "getClassTypeName": "Returns the singleton's class name, `RenderManager`.",
                 "getInstance": "Returns the singleton; raises an error if it has not been created.",
                 "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
-                "getViewSize": "Returns the size of the GUI view in pixels."
+                "getVertexFormat": "Returns the renderer's `MyGUI.VertexColourType`.",
+                "getViewSize": "Returns the size of the GUI view in pixels.",
+                "isFormatSupported": "Returns true when the renderer supports the `MyGUI.PixelFormat` for the `MyGUI.TextureUsage`."
             },
             "properties": {}
         },
@@ -1015,6 +1014,104 @@
                 "isExist": "Returns true when a resource of that name exists.",
                 "load": "Loads a MyGUI resource XML file; returns false when it fails.",
                 "removeByName": "Removes the named resource; returns false when none exists. Widgets still using it keep a dangling reference."
+            },
+            "properties": {}
+        },
+        "MyGUI.Align": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "isBottom": "Returns true when the value aligns to the bottom without stretching.",
+                "isCenter": "Returns true when the value centres both ways.",
+                "isDefault": "Returns true when the value is Default (Left Top).",
+                "isHCenter": "Returns true when the value centres horizontally (neither Left nor Right).",
+                "isHStretch": "Returns true when the value stretches horizontally.",
+                "isLeft": "Returns true when the value aligns left without stretching.",
+                "isRight": "Returns true when the value aligns right without stretching.",
+                "isStretch": "Returns true when the value stretches both ways.",
+                "isTop": "Returns true when the value aligns to the top without stretching.",
+                "isVCenter": "Returns true when the value centres vertically (neither Top nor Bottom).",
+                "isVStretch": "Returns true when the value stretches vertically.",
+                "parse": "Returns the value read from flag names separated by spaces, such as `Left Top`.",
+                "print": "Returns the flag names separated by spaces, the form parse reads."
+            },
+            "properties": {}
+        },
+        "MyGUI.FlowDirection": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "isHorizontal": "Returns true for LeftToRight and RightToLeft.",
+                "isVertical": "Returns true for TopToBottom and BottomToTop.",
+                "parse": "Returns the value read from its name.",
+                "print": "Returns the value's name, the form parse reads."
+            },
+            "properties": {}
+        },
+        "MyGUI.LogLevel": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "parse": "Returns the value read from its name.",
+                "print": "Returns the value's name, the form parse reads."
+            },
+            "properties": {}
+        },
+        "MyGUI.MenuItemType": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "parse": "Returns the value read from its name.",
+                "print": "Returns the value's name, the form parse reads."
+            },
+            "properties": {}
+        },
+        "MyGUI.ResizingPolicy": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "parse": "Returns the value read from its name.",
+                "print": "Returns the value's name, the form parse reads."
+            },
+            "properties": {}
+        },
+        "MyGUI.WidgetStyle": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "parse": "Returns the value read from its name.",
+                "print": "Returns the value's name, the form parse reads."
+            },
+            "properties": {}
+        },
+        "MyGUI.TextureUsage": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua.",
+                "isValue": "Returns true when any flag of the second value is set in the first."
+            },
+            "properties": {}
+        },
+        "MyGUI.DDItemState": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua."
+            },
+            "properties": {}
+        },
+        "MyGUI.KeyCode": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua."
+            },
+            "properties": {}
+        },
+        "MyGUI.MouseButton": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua."
+            },
+            "properties": {}
+        },
+        "MyGUI.PixelFormat": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua."
+            },
+            "properties": {}
+        },
+        "MyGUI.VertexColourType": {
+            "methods": {
+                "getValue": "Returns the integer value, which is the value itself in Lua."
             },
             "properties": {}
         }

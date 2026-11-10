@@ -960,6 +960,34 @@ namespace KenshiLua
                 return 0;
             }
 
+            static int lua_compat_getMousePosition(lua_State* L)
+            {
+                warnManagerAlias(L, "MyGUI.getMousePosition()", "MyGUI.InputManager.getInstance():getMousePosition()");
+                MyGUI::IntPoint position;
+                if (MyGUI::InputManager::getInstancePtr())
+                    position = MyGUI::InputManager::getInstance().getMousePosition();
+                lua_pushinteger(L, position.left);
+                lua_pushinteger(L, position.top);
+                return 2;
+            }
+
+            // InputManager's injectMouseMove(x, y), injectMousePress(x, y) and injectMouseRelease(x, y):
+            // the old forms defaulted the last argument, which C++ requires. Upvalues: 1 = the
+            // generated method, 2 = its C++ argument count, 3 = the old default, 4 = the old call,
+            // 5 = the C++ call.
+            static int lua_compat_defaultLastArgument(lua_State* L)
+            {
+                if (lua_gettop(L) == (int)lua_tointeger(L, lua_upvalueindex(2)))
+                {
+                    warnManagerAlias(L, lua_tostring(L, lua_upvalueindex(4)), lua_tostring(L, lua_upvalueindex(5)));
+                    lua_pushvalue(L, lua_upvalueindex(3));
+                }
+                lua_pushvalue(L, lua_upvalueindex(1));
+                lua_insert(L, 1);
+                lua_call(L, lua_gettop(L) - 1, LUA_MULTRET);
+                return lua_gettop(L);
+            }
+
             // manager:getInstance() on an instance; the old form returned nil without a manager.
             // Upvalue 1 = the class name under MyGUI.
             static int lua_compat_managerGetInstance(lua_State* L)
@@ -1875,6 +1903,7 @@ namespace KenshiLua
                 installGlobalIfMissing("isSkinExist", lua_compat_isSkinExist);
                 installGlobalIfMissing("getDefaultSkin", lua_compat_getDefaultSkin);
                 installGlobalIfMissing("setDefaultSkin", lua_compat_setDefaultSkin);
+                installGlobalIfMissing("getMousePosition", lua_compat_getMousePosition);
 
                 // createWidget adapter
                 lua_getfield(L, -1, "createWidget");
@@ -1929,8 +1958,42 @@ namespace KenshiLua
                 lua_pop(L, 1);
             }
 
+            static const struct {
+                const char* name;
+                lua_Integer argc;
+                lua_Integer defaultValue;
+                const char* legacy;
+                const char* canonical;
+            } s_defaultedArguments[] = {
+                { "injectMouseMove", 3, 0, "InputManager:injectMouseMove(x, y)", "InputManager:injectMouseMove(x, y, z)" },
+                { "injectMousePress", 3, MyGUI::MouseButton::Left, "InputManager:injectMousePress(x, y)",
+                  "InputManager:injectMousePress(x, y, MyGUI.MouseButton.Left)" },
+                { "injectMouseRelease", 3, MyGUI::MouseButton::Left, "InputManager:injectMouseRelease(x, y)",
+                  "InputManager:injectMouseRelease(x, y, MyGUI.MouseButton.Left)" }
+            };
+            luaL_getmetatable(L, "KenshiLua.MyGUI.InputManager");
+            if (lua_istable(L, -1))
+            {
+                for (size_t i = 0; i < sizeof(s_defaultedArguments) / sizeof(s_defaultedArguments[0]); ++i)
+                {
+                    lua_getfield(L, -1, s_defaultedArguments[i].name);
+                    if (!lua_isfunction(L, -1))
+                    {
+                        lua_pop(L, 1);
+                        continue;
+                    }
+                    lua_pushinteger(L, s_defaultedArguments[i].argc);
+                    lua_pushinteger(L, s_defaultedArguments[i].defaultValue);
+                    lua_pushstring(L, s_defaultedArguments[i].legacy);
+                    lua_pushstring(L, s_defaultedArguments[i].canonical);
+                    lua_pushcclosure(L, lua_compat_defaultLastArgument, 5);
+                    lua_setfield(L, -2, s_defaultedArguments[i].name);
+                }
+            }
+            lua_pop(L, 1);
+
             static const char* const s_generatedManagers[] = {
-                "ClipboardManager", "PointerManager", "RenderManager", "SkinManager"
+                "ClipboardManager", "InputManager", "PointerManager", "RenderManager", "SkinManager"
             };
             for (size_t i = 0; i < sizeof(s_generatedManagers) / sizeof(s_generatedManagers[0]); ++i)
             {

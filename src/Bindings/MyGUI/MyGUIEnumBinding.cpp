@@ -123,6 +123,75 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    void registerMyGUIDDItemState(lua_State* L)
+    {
+        lua_createtable(L, 0, 6);
+
+        setEnum(L, "None", MyGUI::DDItemState::None);
+        setEnum(L, "Start", MyGUI::DDItemState::Start);
+        setEnum(L, "End", MyGUI::DDItemState::End);
+        setEnum(L, "Miss", MyGUI::DDItemState::Miss);
+        setEnum(L, "Accept", MyGUI::DDItemState::Accept);
+        setEnum(L, "Refuse", MyGUI::DDItemState::Refuse);
+
+        setNestedClassTable(L, "MyGUI", "DDItemState");
+        lua_pop(L, 1);
+    }
+
+    void registerMyGUILogLevel(lua_State* L)
+    {
+        lua_createtable(L, 0, 4);
+
+        setEnum(L, "Info", MyGUI::LogLevel::Info);
+        setEnum(L, "Warning", MyGUI::LogLevel::Warning);
+        setEnum(L, "Error", MyGUI::LogLevel::Error);
+        setEnum(L, "Critical", MyGUI::LogLevel::Critical);
+
+        setNestedClassTable(L, "MyGUI", "LogLevel");
+        lua_pop(L, 1);
+    }
+
+    void registerMyGUIPixelFormat(lua_State* L)
+    {
+        lua_createtable(L, 0, 5);
+
+        setEnum(L, "Unknow", MyGUI::PixelFormat::Unknow);
+        setEnum(L, "L8", MyGUI::PixelFormat::L8);
+        setEnum(L, "L8A8", MyGUI::PixelFormat::L8A8);
+        setEnum(L, "R8G8B8", MyGUI::PixelFormat::R8G8B8);
+        setEnum(L, "R8G8B8A8", MyGUI::PixelFormat::R8G8B8A8);
+
+        setNestedClassTable(L, "MyGUI", "PixelFormat");
+        lua_pop(L, 1);
+    }
+
+    void registerMyGUITextureUsage(lua_State* L)
+    {
+        lua_createtable(L, 0, 7);
+
+        setEnum(L, "Default", MyGUI::TextureUsage::Default);
+        setEnum(L, "Static", MyGUI::TextureUsage::Static);
+        setEnum(L, "Dynamic", MyGUI::TextureUsage::Dynamic);
+        setEnum(L, "Stream", MyGUI::TextureUsage::Stream);
+        setEnum(L, "Read", MyGUI::TextureUsage::Read);
+        setEnum(L, "Write", MyGUI::TextureUsage::Write);
+        setEnum(L, "RenderTarget", MyGUI::TextureUsage::RenderTarget);
+
+        setNestedClassTable(L, "MyGUI", "TextureUsage");
+        lua_pop(L, 1);
+    }
+
+    void registerMyGUIVertexColourType(lua_State* L)
+    {
+        lua_createtable(L, 0, 2);
+
+        setEnum(L, "ColourARGB", MyGUI::VertexColourType::ColourARGB);
+        setEnum(L, "ColourABGR", MyGUI::VertexColourType::ColourABGR);
+
+        setNestedClassTable(L, "MyGUI", "VertexColourType");
+        lua_pop(L, 1);
+    }
+
     void registerMyGUIEnumBindings(lua_State* L)
     {
         registerMyGUIAlign(L);
@@ -132,6 +201,11 @@ namespace KenshiLua
         registerMyGUIMouseButton(L);
         registerMyGUIKeyCode(L);
         registerMyGUIResizingPolicy(L);
+        registerMyGUIDDItemState(L);
+        registerMyGUILogLevel(L);
+        registerMyGUIPixelFormat(L);
+        registerMyGUITextureUsage(L);
+        registerMyGUIVertexColourType(L);
     }
 }
 

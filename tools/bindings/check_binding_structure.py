@@ -32,6 +32,7 @@ SKIP_PROPERTY_LINE = re.compile(r"^\s+line\s+\d+:\s+\w+\s+\(.+\)\s+-\s+(.+)$")
 METATABLE_LITERAL = re.compile(r'getMetatableName\s*\(\)\s*\{?\s*return\s*"([^"]+)"')
 GET_INSTANCE = re.compile(r"\bgetInstance\s*\(\s*lua_State\s*\*\s*\w+\s*,\s*int\s+\w+\s*\)\s*\{", re.MULTILINE)
 NO_GET_INSTANCE = re.compile(r"//\s*structure:\s*no getInstance\s*\(([^)]*)\)")
+NO_METATABLE = re.compile(r"//\s*structure:\s*no metatable\s*\(([^)]*)\)")
 METHODS_TABLE = re.compile(r"static\s+const\s+luaL_Reg\s+methods\s*\[\]")
 REGISTER_CLASS = re.compile(r"\bregisterClass\s*\(")
 SET_PARENT = re.compile(r"\bsetMetatableParent\s*\(")
@@ -126,7 +127,7 @@ def check_class_file(path, text, classification, config, report, companions, roo
     if not METHODS_TABLE.search(code):
         report.add(rel, 1, "methods-table", "no 'static const luaL_Reg methods[]' table", classification)
     register_calls = list(REGISTER_CLASS.finditer(code))
-    if len(register_calls) != 1:
+    if len(register_calls) != 1 and not (not register_calls and NO_METATABLE.search(text)):
         line = line_of(code, register_calls[1].start()) if len(register_calls) > 1 else 1
         report.add(rel, line, "register-class", "expected exactly one registerClass call in registerBinding, found %d" % len(register_calls), classification)
     header = path.with_suffix(".h")

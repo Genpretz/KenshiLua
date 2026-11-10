@@ -18,6 +18,8 @@ public:
     static int tostring(lua_State* L);
 
     static int getViewSize(lua_State* L);
+    static int getVertexFormat(lua_State* L);
+    static int isFormatSupported(lua_State* L);
     static int static_getInstance(lua_State* L);
     static int getInstancePtr(lua_State* L);
     static int getClassTypeName(lua_State* L);

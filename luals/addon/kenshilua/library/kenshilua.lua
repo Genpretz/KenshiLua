@@ -2868,9 +2868,9 @@ taskPriority = {
 --- Root GUI system manager providing widget creation, lookup, hierarchy enumeration, and pointer controls.
 ---@class MyGUI.Gui
 --- Creates a new widget using absolute pixel coordinates and attaches it to a layer or parent widget.
----@field createWidget fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
+---@field createWidget fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
 --- Creates a new widget using relative normalized [0..1] coordinates and attaches it to a layer or parent widget.
----@field createWidgetReal fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
+---@field createWidgetReal fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
 --- Finds a widget by its unique name across all layers, returning nil if not found.
 ---@field findWidget fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil
 --- Alias of findWidget.
@@ -2901,54 +2901,6 @@ taskPriority = {
 ---@class MyGUI.GuiStatic
 --- Returns the singleton MyGUI.Gui instance, or nil if uninitialized.
 ---@field getInstance fun(): MyGUI.Gui|nil
-
---- Singleton manager handling mouse and keyboard input injection, widget focus, modality, and capture.
----@class MyGUI.InputManager
---- Injects mouse movement coordinates (x, y, wheel delta), returning true if consumed.
----@field injectMouseMove fun(self: MyGUI.InputManager, x: integer, y: integer, wheel?: integer): boolean
---- Injects a mouse button press event at coordinates (x, y, button), returning true if consumed.
----@field injectMousePress fun(self: MyGUI.InputManager, x: integer, y: integer, button?: integer): boolean
---- Injects a mouse button release event at coordinates (x, y, button), returning true if consumed.
----@field injectMouseRelease fun(self: MyGUI.InputManager, x: integer, y: integer, button?: integer): boolean
---- Injects a keyboard key press event (keycode, character code), returning true if consumed.
----@field injectKeyPress fun(self: MyGUI.InputManager, key: integer, character?: integer): boolean
---- Injects a keyboard key release event (keycode), returning true if consumed.
----@field injectKeyRelease fun(self: MyGUI.InputManager, key: integer): boolean
---- Returns whether either Control key is currently held down.
----@field isControlPressed fun(self: MyGUI.InputManager): boolean
---- Returns whether either Shift key is currently held down.
----@field isShiftPressed fun(self: MyGUI.InputManager): boolean
---- Returns whether any widget currently has mouse focus.
----@field isFocusMouse fun(self: MyGUI.InputManager): boolean
---- Returns whether any widget currently has keyboard focus.
----@field isFocusKey fun(self: MyGUI.InputManager): boolean
---- Returns whether any widget has currently captured mouse input.
----@field isCaptureMouse fun(self: MyGUI.InputManager): boolean
---- Sets keyboard focus to the specified widget, or clears focus if nil.
----@field setKeyFocusWidget fun(self: MyGUI.InputManager, widget: MyGUI.Widget|nil)
---- Clears keyboard focus, optionally only if currently held by the specified widget.
----@field resetKeyFocusWidget fun(self: MyGUI.InputManager, widget?: MyGUI.Widget)
---- Returns the widget currently under mouse focus, or nil if none.
----@field getMouseFocusWidget fun(self: MyGUI.InputManager): MyGUI.Widget|nil
---- Returns the widget currently holding keyboard focus, or nil if none.
----@field getKeyFocusWidget fun(self: MyGUI.InputManager): MyGUI.Widget|nil
---- Returns the current mouse cursor position (x, y) in screen coordinates.
----@field getMousePosition fun(self: MyGUI.InputManager): integer, integer
---- Pushes the widget onto the modal stack, restricting input to it and its children.
----@field addWidgetModal fun(self: MyGUI.InputManager, widget: MyGUI.Widget)
---- Removes the widget from the modal stack.
----@field removeWidgetModal fun(self: MyGUI.InputManager, widget: MyGUI.Widget)
---- Returns whether any modal widget is currently active.
----@field isModalAny fun(self: MyGUI.InputManager): boolean
---- Releases any active mouse capture.
----@field resetMouseCaptureWidget fun(self: MyGUI.InputManager)
---- Returns the singleton instance of InputManager.
----@field getInstance fun(): MyGUI.InputManager|nil
-
---- Static interface table for accessing the singleton MyGUI.InputManager instance.
----@class MyGUI.InputManagerStatic
---- Returns the singleton MyGUI.InputManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.InputManager|nil
 
 --- Singleton manager that parses and instantiates XML layout files into widget hierarchies.
 ---@class MyGUI.LayoutManager
@@ -3957,8 +3909,6 @@ taskPriority = {
 ---@field createPopupMenu fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
 --- Creates a floating contextual popup menu (PopupMenu) widget with relative coordinates (0.0 to 1.0).
 ---@field createPopupMenuReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
---- Returns the current screen mouse cursor coordinates as two integers: x, y.
----@field getMousePosition fun(): integer, integer
 --- Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.
 ---@field loadLayout fun(filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]
 --- Destroys all widgets created by a previous loadLayout call.
@@ -3988,7 +3938,7 @@ taskPriority = {
 --- Singleton manager providing core MyGUI subsystem operations and root widget instantiation.
 ---@field Gui MyGUI.GuiStatic
 --- Singleton manager handling mouse and keyboard focus, capture, and event injection.
----@field InputManager MyGUI.InputManagerStatic
+---@field InputManager MyGUI.InputManagerStatics
 --- Singleton manager controlling mouse cursor visibility, skin, and pointer graphics.
 ---@field PointerManager MyGUI.PointerManagerStatics
 --- Singleton manager interfacing with system clipboard text transfer.
@@ -4005,16 +3955,26 @@ taskPriority = {
 ---@field LayerManager MyGUI.LayerManagerStatic
 --- Nested enum table `MyGUI.Align`.
 ---@field Align MyGUI.Align
+--- Nested enum table `MyGUI.DDItemState`.
+---@field DDItemState MyGUI.DDItemState
 --- Nested enum table `MyGUI.FlowDirection`.
 ---@field FlowDirection MyGUI.FlowDirection
 --- Nested enum table `MyGUI.KeyCode`.
 ---@field KeyCode MyGUI.KeyCode
+--- Nested enum table `MyGUI.LogLevel`.
+---@field LogLevel MyGUI.LogLevel
 --- Nested enum table `MyGUI.MenuItemType`.
 ---@field MenuItemType MyGUI.MenuItemType
 --- Nested enum table `MyGUI.MouseButton`.
 ---@field MouseButton MyGUI.MouseButton
+--- Nested enum table `MyGUI.PixelFormat`.
+---@field PixelFormat MyGUI.PixelFormat
 --- Nested enum table `MyGUI.ResizingPolicy`.
 ---@field ResizingPolicy MyGUI.ResizingPolicy
+--- Nested enum table `MyGUI.TextureUsage`.
+---@field TextureUsage MyGUI.TextureUsage
+--- Nested enum table `MyGUI.VertexColourType`.
+---@field VertexColourType MyGUI.VertexColourType
 --- Nested enum table `MyGUI.WidgetStyle`.
 ---@field WidgetStyle MyGUI.WidgetStyle
 
@@ -11501,16 +11461,26 @@ taskPriority = {
 ---@class MyGUI
 --- Nested enum table `MyGUI.Align`.
 ---@field Align MyGUI.Align
+--- Nested enum table `MyGUI.DDItemState`.
+---@field DDItemState MyGUI.DDItemState
 --- Nested enum table `MyGUI.FlowDirection`.
 ---@field FlowDirection MyGUI.FlowDirection
 --- Nested enum table `MyGUI.KeyCode`.
 ---@field KeyCode MyGUI.KeyCode
+--- Nested enum table `MyGUI.LogLevel`.
+---@field LogLevel MyGUI.LogLevel
 --- Nested enum table `MyGUI.MenuItemType`.
 ---@field MenuItemType MyGUI.MenuItemType
 --- Nested enum table `MyGUI.MouseButton`.
 ---@field MouseButton MyGUI.MouseButton
+--- Nested enum table `MyGUI.PixelFormat`.
+---@field PixelFormat MyGUI.PixelFormat
 --- Nested enum table `MyGUI.ResizingPolicy`.
 ---@field ResizingPolicy MyGUI.ResizingPolicy
+--- Nested enum table `MyGUI.TextureUsage`.
+---@field TextureUsage MyGUI.TextureUsage
+--- Nested enum table `MyGUI.VertexColourType`.
+---@field VertexColourType MyGUI.VertexColourType
 --- Nested enum table `MyGUI.WidgetStyle`.
 ---@field WidgetStyle MyGUI.WidgetStyle
 
@@ -18017,6 +17987,59 @@ taskPriority = {
 --- Internal string identifier of the input command.
 ---@field name string
 
+--- Singleton manager handling mouse and keyboard input injection, widget focus, modality, and capture.
+---@class MyGUI.InputManager
+--- Injects a mouse move to (x, y) with wheel position z; returns true when the GUI used it.
+---@field injectMouseMove fun(self: MyGUI.InputManager, _absx: integer, _absy: integer, _absz: integer): boolean
+--- Injects a press of a `MyGUI.MouseButton` at (x, y); returns true when the GUI used it.
+---@field injectMousePress fun(self: MyGUI.InputManager, _absx: integer, _absy: integer, _id: MyGUI.MouseButton): boolean
+--- Injects a release of a `MyGUI.MouseButton` at (x, y); returns true when the GUI used it.
+---@field injectMouseRelease fun(self: MyGUI.InputManager, _absx: integer, _absy: integer, _id: MyGUI.MouseButton): boolean
+--- Injects a press of a `MyGUI.KeyCode` with an optional text character; returns true when the GUI used it.
+---@field injectKeyPress fun(self: MyGUI.InputManager, _key: MyGUI.KeyCode, _text?: integer): boolean
+--- Injects a release of a `MyGUI.KeyCode`; returns true when the GUI used it.
+---@field injectKeyRelease fun(self: MyGUI.InputManager, _key: MyGUI.KeyCode): boolean
+--- Returns whether any widget currently has mouse focus.
+---@field isFocusMouse fun(self: MyGUI.InputManager): boolean
+--- Returns whether any widget currently has keyboard focus.
+---@field isFocusKey fun(self: MyGUI.InputManager): boolean
+--- Returns whether any widget has currently captured mouse input.
+---@field isCaptureMouse fun(self: MyGUI.InputManager): boolean
+--- Sets keyboard focus to the specified widget, or clears focus if nil.
+---@field setKeyFocusWidget fun(self: MyGUI.InputManager, _widget: MyGUI.Widget)
+--- Clears keyboard focus, optionally only if currently held by the specified widget.
+---@field resetKeyFocusWidget (fun(self: MyGUI.InputManager))|(fun(self: MyGUI.InputManager, _widget: MyGUI.Widget))
+--- Returns the widget currently under mouse focus, or nil if none.
+---@field getMouseFocusWidget fun(self: MyGUI.InputManager): MyGUI.Widget|nil
+--- Returns the widget currently holding keyboard focus, or nil if none.
+---@field getKeyFocusWidget fun(self: MyGUI.InputManager): MyGUI.Widget|nil
+--- Returns where the given `MyGUI.MouseButton` was last pressed.
+---@field getLastPressedPosition fun(self: MyGUI.InputManager, _id: MyGUI.MouseButton): MyGUI.IntPoint
+--- Returns the mouse position as an IntPoint.
+---@field getMousePosition fun(self: MyGUI.InputManager): MyGUI.IntPoint
+--- Returns the mouse position on the layer under the mouse, which differs from getMousePosition over a 3D layer.
+---@field getMousePositionByLayer fun(self: MyGUI.InputManager): MyGUI.IntPoint
+--- Pushes the widget onto the modal stack, restricting input to it and its children.
+---@field addWidgetModal fun(self: MyGUI.InputManager, _widget: MyGUI.Widget)
+--- Removes the widget from the modal stack.
+---@field removeWidgetModal fun(self: MyGUI.InputManager, _widget: MyGUI.Widget)
+--- Returns whether any modal widget is currently active.
+---@field isModalAny fun(self: MyGUI.InputManager): boolean
+--- Returns whether either Control key is currently held down.
+---@field isControlPressed fun(self: MyGUI.InputManager): boolean
+--- Returns whether either Shift key is currently held down.
+---@field isShiftPressed fun(self: MyGUI.InputManager): boolean
+--- Releases any active mouse capture.
+---@field resetMouseCaptureWidget fun(self: MyGUI.InputManager)
+--- Drops every input reference to the widget (focus, capture, modal).
+---@field unlinkWidget fun(self: MyGUI.InputManager, _widget: MyGUI.Widget)
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.InputManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.InputManager|nil
+--- Returns the singleton's class name, `InputManager`.
+---@field getClassTypeName fun(): string
+
 --- Engine class `Ogre.InstanceManager`.
 ---@class Ogre.InstanceManager
 
@@ -21966,6 +21989,10 @@ taskPriority = {
 ---@class MyGUI.RenderManager
 --- Returns the size of the GUI view in pixels.
 ---@field getViewSize fun(self: MyGUI.RenderManager): MyGUI.IntSize
+--- Returns the renderer's `MyGUI.VertexColourType`.
+---@field getVertexFormat fun(self: MyGUI.RenderManager): MyGUI.VertexColourType
+--- Returns true when the renderer supports the `MyGUI.PixelFormat` for the `MyGUI.TextureUsage`.
+---@field isFormatSupported fun(self: MyGUI.RenderManager, _format: MyGUI.PixelFormat, _usage: MyGUI.TextureUsage): boolean
 --- Returns the singleton; raises an error if it has not been created.
 ---@field getInstance fun(): MyGUI.RenderManager
 --- Returns the singleton, or nil if it has not been created.
@@ -26753,8 +26780,12 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.InputManager` global table.
 ---@class MyGUI.InputManagerStatics
---- Returns the singleton instance of InputManager.
----@field getInstance fun(): MyGUI.InputManager|nil
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.InputManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.InputManager|nil
+--- Returns the singleton's class name, `InputManager`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `InstanceID` global table.
 ---@class InstanceIDStatics
@@ -28705,6 +28736,107 @@ MyGUI.Align = {
     Default = 10,
 }
 
+--- Returns true when the value centres horizontally (neither Left nor Right).
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isHCenter(value) end
+
+--- Returns true when the value centres vertically (neither Top nor Bottom).
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isVCenter(value) end
+
+--- Returns true when the value centres both ways.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isCenter(value) end
+
+--- Returns true when the value aligns left without stretching.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isLeft(value) end
+
+--- Returns true when the value aligns right without stretching.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isRight(value) end
+
+--- Returns true when the value stretches horizontally.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isHStretch(value) end
+
+--- Returns true when the value aligns to the top without stretching.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isTop(value) end
+
+--- Returns true when the value aligns to the bottom without stretching.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isBottom(value) end
+
+--- Returns true when the value stretches vertically.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isVStretch(value) end
+
+--- Returns true when the value stretches both ways.
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isStretch(value) end
+
+--- Returns true when the value is Default (Left Top).
+---@param value MyGUI.Align
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.isDefault(value) end
+
+--- Returns the flag names separated by spaces, the form parse reads.
+---@param value MyGUI.Align
+---@return string
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.print(value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.Align
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.getValue(value) end
+
+--- Returns the value read from flag names separated by spaces, such as `Left Top`.
+---@param _value string
+---@return MyGUI.Align
+---@diagnostic disable-next-line: inject-field
+function MyGUI.Align.parse(_value) end
+
+--- Engine enum `MyGUI.DDItemState`.
+---@enum MyGUI.DDItemState
+MyGUI.DDItemState = {
+    None = 0,
+    Start = 1,
+    End = 2,
+    Miss = 3,
+    Accept = 4,
+    Refuse = 5,
+}
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.DDItemState
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.DDItemState.getValue(value) end
+
 --- Engine enum `MyGUI.FlowDirection`.
 ---@enum MyGUI.FlowDirection
 MyGUI.FlowDirection = {
@@ -28713,6 +28845,36 @@ MyGUI.FlowDirection = {
     TopToBottom = 2,
     BottomToTop = 3,
 }
+
+--- Returns true for LeftToRight and RightToLeft.
+---@param value MyGUI.FlowDirection
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.FlowDirection.isHorizontal(value) end
+
+--- Returns true for TopToBottom and BottomToTop.
+---@param value MyGUI.FlowDirection
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.FlowDirection.isVertical(value) end
+
+--- Returns the value's name, the form parse reads.
+---@param value MyGUI.FlowDirection
+---@return string
+---@diagnostic disable-next-line: inject-field
+function MyGUI.FlowDirection.print(value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.FlowDirection
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.FlowDirection.getValue(value) end
+
+--- Returns the value read from its name.
+---@param _value string
+---@return MyGUI.FlowDirection
+---@diagnostic disable-next-line: inject-field
+function MyGUI.FlowDirection.parse(_value) end
 
 --- Engine enum `MyGUI.KeyCode`.
 ---@enum MyGUI.KeyCode
@@ -28736,6 +28898,39 @@ MyGUI.KeyCode = {
     ArrowRight = 205,
 }
 
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.KeyCode
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.KeyCode.getValue(value) end
+
+--- Engine enum `MyGUI.LogLevel`.
+---@enum MyGUI.LogLevel
+MyGUI.LogLevel = {
+    Info = 0,
+    Warning = 1,
+    Error = 2,
+    Critical = 3,
+}
+
+--- Returns the value's name, the form parse reads.
+---@param value MyGUI.LogLevel
+---@return string
+---@diagnostic disable-next-line: inject-field
+function MyGUI.LogLevel.print(value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.LogLevel
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.LogLevel.getValue(value) end
+
+--- Returns the value read from its name.
+---@param _value string
+---@return MyGUI.LogLevel
+---@diagnostic disable-next-line: inject-field
+function MyGUI.LogLevel.parse(_value) end
+
 --- Engine enum `MyGUI.MenuItemType`.
 ---@enum MyGUI.MenuItemType
 MyGUI.MenuItemType = {
@@ -28743,6 +28938,24 @@ MyGUI.MenuItemType = {
     Popup = 1,
     Separator = 2,
 }
+
+--- Returns the value's name, the form parse reads.
+---@param value MyGUI.MenuItemType
+---@return string
+---@diagnostic disable-next-line: inject-field
+function MyGUI.MenuItemType.print(value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.MenuItemType
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.MenuItemType.getValue(value) end
+
+--- Returns the value read from its name.
+---@param _value string
+---@return MyGUI.MenuItemType
+---@diagnostic disable-next-line: inject-field
+function MyGUI.MenuItemType.parse(_value) end
 
 --- Engine enum `MyGUI.MouseButton`.
 ---@enum MyGUI.MouseButton
@@ -28761,6 +28974,28 @@ MyGUI.MouseButton = {
     None = -1,
 }
 
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.MouseButton
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.MouseButton.getValue(value) end
+
+--- Engine enum `MyGUI.PixelFormat`.
+---@enum MyGUI.PixelFormat
+MyGUI.PixelFormat = {
+    Unknow = 0,
+    L8 = 1,
+    L8A8 = 2,
+    R8G8B8 = 3,
+    R8G8B8A8 = 4,
+}
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.PixelFormat
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.PixelFormat.getValue(value) end
+
 --- Engine enum `MyGUI.ResizingPolicy`.
 ---@enum MyGUI.ResizingPolicy
 MyGUI.ResizingPolicy = {
@@ -28769,6 +29004,62 @@ MyGUI.ResizingPolicy = {
     Fill = 2,
 }
 
+--- Returns the value's name, the form parse reads.
+---@param value MyGUI.ResizingPolicy
+---@return string
+---@diagnostic disable-next-line: inject-field
+function MyGUI.ResizingPolicy.print(value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.ResizingPolicy
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.ResizingPolicy.getValue(value) end
+
+--- Returns the value read from its name.
+---@param _value string
+---@return MyGUI.ResizingPolicy
+---@diagnostic disable-next-line: inject-field
+function MyGUI.ResizingPolicy.parse(_value) end
+
+--- Engine enum `MyGUI.TextureUsage`.
+---@enum MyGUI.TextureUsage
+MyGUI.TextureUsage = {
+    Default = 0,
+    Static = 1,
+    Dynamic = 2,
+    Stream = 4,
+    Read = 8,
+    Write = 16,
+    RenderTarget = 32,
+}
+
+--- Returns true when any flag of the second value is set in the first.
+---@param value MyGUI.TextureUsage
+---@param _value MyGUI.TextureUsage
+---@return boolean
+---@diagnostic disable-next-line: inject-field
+function MyGUI.TextureUsage.isValue(value, _value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.TextureUsage
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.TextureUsage.getValue(value) end
+
+--- Engine enum `MyGUI.VertexColourType`.
+---@enum MyGUI.VertexColourType
+MyGUI.VertexColourType = {
+    ColourARGB = 0,
+    ColourABGR = 1,
+}
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.VertexColourType
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.VertexColourType.getValue(value) end
+
 --- Engine enum `MyGUI.WidgetStyle`.
 ---@enum MyGUI.WidgetStyle
 MyGUI.WidgetStyle = {
@@ -28776,6 +29067,24 @@ MyGUI.WidgetStyle = {
     Overlapped = 2,
     Popup = 1,
 }
+
+--- Returns the value's name, the form parse reads.
+---@param value MyGUI.WidgetStyle
+---@return string
+---@diagnostic disable-next-line: inject-field
+function MyGUI.WidgetStyle.print(value) end
+
+--- Returns the integer value, which is the value itself in Lua.
+---@param value MyGUI.WidgetStyle
+---@return integer
+---@diagnostic disable-next-line: inject-field
+function MyGUI.WidgetStyle.getValue(value) end
+
+--- Returns the value read from its name.
+---@param _value string
+---@return MyGUI.WidgetStyle
+---@diagnostic disable-next-line: inject-field
+function MyGUI.WidgetStyle.parse(_value) end
 
 --- PhysX serialization file format type.
 ---@enum NXU.NXU_FileType

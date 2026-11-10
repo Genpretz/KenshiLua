@@ -1,0 +1,25 @@
+local runner = require("kltest.runner")
+
+-- Hand-written cases for MyGUI.Align, an enum struct (OgreBindingsPlan.md step 5): the value is
+-- the integer of its enum, and the struct's member functions take the value first.
+runner.register_menu_suite("bindings/MyGUI/Align/cases", function(ctx)
+    ctx.test("MyGUI.Align.isLeft: the struct's tests take the value first", function(t)
+        local leftTop = bit.bor(MyGUI.Align.Left, MyGUI.Align.Top)
+        t.assert_true(MyGUI.Align.isLeft(leftTop), "Left Top is left")
+        t.assert_true(MyGUI.Align.isTop(leftTop), "Left Top is top")
+        t.assert_true(not MyGUI.Align.isRight(leftTop), "Left Top is not right")
+        t.assert_true(MyGUI.Align.isDefault(MyGUI.Align.Default), "Default")
+        t.assert_true(MyGUI.Align.isStretch(MyGUI.Align.Stretch), "Stretch")
+        t.assert_true(MyGUI.Align.isHStretch(MyGUI.Align.Stretch), "Stretch stretches horizontally")
+        t.assert_true(MyGUI.Align.isCenter(MyGUI.Align.Center), "Center")
+        t.assert_equal(MyGUI.Align.getValue(leftTop), leftTop, "getValue is the value itself")
+    end)
+
+    ctx.test("MyGUI.Align.parse: reads the names print writes, as an integer", function(t)
+        local value = MyGUI.Align.parse("Right Bottom")
+        t.assert_equal(type(value), "number", "parse returns the integer")
+        t.assert_equal(value, bit.bor(MyGUI.Align.Right, MyGUI.Align.Bottom), "Right Bottom")
+        t.assert_equal(MyGUI.Align.parse(MyGUI.Align.print(value)), value, "print and parse round trip")
+        t.assert_true(not pcall(MyGUI.Align.isLeft, "Left"), "the value must be a number")
+    end)
+end, { exclude_from = { "smoke" } })

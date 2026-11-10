@@ -44,7 +44,6 @@ This document registers all C++ SDK classes and complex types that are currently
 | `PhysFileParams&` | 6 |
 | `PhysFileParams*` | 6 |
 | `PhysicsThreadedBaseInterface*` | 2 |
-| `PixelFormat` | 2 |
 | `Real` | 3 |
 | `RealWorldEditableImage*` | 3 |
 | `Road*` | 1 |
@@ -403,10 +402,11 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### MyGUI
 
-59 skipped method(s): deferred type 16, excluded by design 41, unsupported type 2.
+63 skipped method(s): deferred type 14, excluded by design 47, unsupported type 2.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
+| MyGUI/AlignBinding.cpp | operator_bor_assign | `MyGUI::Align &` | excluded by design | operator |
 | MyGUI/ClipboardManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/ClipboardManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/ColourBinding.cpp | operatorShiftLeft | `std::ostream &` | unsupported type | unsupported return type (std::ostream) |
@@ -427,6 +427,10 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/FloatSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<float> &` | excluded by design | operator |
 | MyGUI/FloatSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<float> &` | excluded by design | template method |
 | MyGUI/FloatSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/InputManagerBinding.cpp | _resetMouseFocusWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/InputManagerBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/InputManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/InputManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | operator |
 | MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | template method |
 | MyGUI/IntCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<int> &` | excluded by design | operator |
@@ -461,11 +465,10 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/RenderManagerBinding.cpp | destroyTexture | `void` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
 | MyGUI/RenderManagerBinding.cpp | destroyVertexBuffer | `void` | deferred type | returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3) |
 | MyGUI/RenderManagerBinding.cpp | getTexture | `MyGUI::ITexture *` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
-| MyGUI/RenderManagerBinding.cpp | getVertexFormat | `MyGUI::VertexColourType` | deferred type | returns unbound MyGUI type MyGUI::VertexColourType (tier 3) |
-| MyGUI/RenderManagerBinding.cpp | isFormatSupported | `bool` | deferred type | returns unbound MyGUI type MyGUI::PixelFormat (tier 3) |
 | MyGUI/SkinManagerBinding.cpp | getByName | `MyGUI::ResourceSkin *` | deferred type | returns unbound MyGUI type MyGUI::ResourceSkin (tier 3) |
 | MyGUI/SkinManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/SkinManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/TextureUsageBinding.cpp | operator_bor_assign | `MyGUI::TextureUsage &` | excluded by design | operator |
 
 ### Ogre
 
@@ -1459,12 +1462,12 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/TextureBinding.cpp | createShaderAccessPoint | `void` | unsupported type | pointer not confirmed as one value (Ogre::PixelFormat * format) |
 | Ogre/TextureBinding.cpp | getBuffer | `Ogre::HardwarePixelBufferSharedPtr` | deferred type | returns unbound Ogre type Ogre::HardwarePixelBufferSharedPtr (tier 3) |
 | Ogre/TextureBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
-| Ogre/TextureBinding.cpp | loadRawData | `void` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, PixelFormat) |
+| Ogre/TextureBinding.cpp | loadRawData | `void` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort) |
 | Ogre/TextureManagerBinding.cpp | create | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createManual | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createManual | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createOrRetrieve | `Ogre::ResourceManager::ResourceCreateOrRetrieveResult` | unsupported type | unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult) |
-| Ogre/TextureManagerBinding.cpp | loadRawData | `Ogre::TexturePtr` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, PixelFormat, TextureType, Real) |
+| Ogre/TextureManagerBinding.cpp | loadRawData | `Ogre::TexturePtr` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, TextureType, Real) |
 | Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
 | Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
 | Ogre/TexturePtrBinding.cpp | bind | `void` | excluded by design | takes ownership of an engine-owned object |

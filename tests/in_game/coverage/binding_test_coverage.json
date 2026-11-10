@@ -2,6 +2,47 @@
   "classes": [
     {
       "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 14,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 2,
+        "covered_members": [
+          "isLeft",
+          "parse"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Align.lua"
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.Align",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/Align",
+      "uncovered_members": [
+        "getValue",
+        "isBottom",
+        "isCenter",
+        "isDefault",
+        "isHCenter",
+        "isHStretch",
+        "isRight",
+        "isStretch",
+        "isTop",
+        "isVCenter",
+        "isVStretch",
+        "print"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 6,
         "enums": 0,
         "inherited": 78,
@@ -225,6 +266,33 @@
         "getNeedDragDrop",
         "resetDrag",
         "setNeedDragDrop"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.DDItemState",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/DDItemState",
+      "uncovered_members": [
+        "getValue"
       ],
       "untyped_properties": []
     },
@@ -520,6 +588,37 @@
     },
     {
       "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 5,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.FlowDirection",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/FlowDirection",
+      "uncovered_members": [
+        "getValue",
+        "isHorizontal",
+        "isVertical",
+        "parse",
+        "print"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 3,
         "enums": 0,
         "inherited": 0,
@@ -629,14 +728,18 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 20,
+        "methods": 25,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "getMousePosition",
+          "injectMouseMove",
+          "injectMousePress"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/InputManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.InputManager",
@@ -649,14 +752,15 @@
       "suite_file": "MyGUI/InputManager",
       "uncovered_members": [
         "addWidgetModal",
+        "getClassTypeName",
         "getInstance",
+        "getInstancePtr",
         "getKeyFocusWidget",
+        "getLastPressedPosition",
         "getMouseFocusWidget",
-        "getMousePosition",
+        "getMousePositionByLayer",
         "injectKeyPress",
         "injectKeyRelease",
-        "injectMouseMove",
-        "injectMousePress",
         "injectMouseRelease",
         "isCaptureMouse",
         "isControlPressed",
@@ -667,7 +771,8 @@
         "removeWidgetModal",
         "resetKeyFocusWidget",
         "resetMouseCaptureWidget",
-        "setKeyFocusWidget"
+        "setKeyFocusWidget",
+        "unlinkWidget"
       ],
       "untyped_properties": []
     },
@@ -885,6 +990,33 @@
     },
     {
       "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.KeyCode",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/KeyCode",
+      "uncovered_members": [
+        "getValue"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 3,
         "enums": 0,
         "inherited": 0,
@@ -997,6 +1129,35 @@
         "setScrollPosition",
         "setScrollVisible",
         "swapItemsAt"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 3,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.LogLevel",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/LogLevel",
+      "uncovered_members": [
+        "getValue",
+        "parse",
+        "print"
       ],
       "untyped_properties": []
     },
@@ -1123,6 +1284,62 @@
     },
     {
       "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 3,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MenuItemType",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/MenuItemType",
+      "uncovered_members": [
+        "getValue",
+        "parse",
+        "print"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.MouseButton",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/MouseButton",
+      "uncovered_members": [
+        "getValue"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 9,
         "enums": 0,
         "inherited": 78,
@@ -1172,6 +1389,33 @@
         "setItemNameAt",
         "setSubItemNameAt",
         "swapItemsAt"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.PixelFormat",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/PixelFormat",
+      "uncovered_members": [
+        "getValue"
       ],
       "untyped_properties": []
     },
@@ -1282,14 +1526,15 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 4,
+        "methods": 6,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
-          "getViewSize"
+          "getViewSize",
+          "isFormatSupported"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/RenderManager.lua"
       },
@@ -1305,7 +1550,37 @@
       "uncovered_members": [
         "getClassTypeName",
         "getInstance",
-        "getInstancePtr"
+        "getInstancePtr",
+        "getVertexFormat"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 3,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.ResizingPolicy",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/ResizingPolicy",
+      "uncovered_members": [
+        "getValue",
+        "parse",
+        "print"
       ],
       "untyped_properties": []
     },
@@ -1584,6 +1859,62 @@
     },
     {
       "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 2,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 1,
+        "covered_members": [
+          "isValue"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/TextureUsage.lua"
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.TextureUsage",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/TextureUsage",
+      "uncovered_members": [
+        "getValue"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 1,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.VertexColourType",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/VertexColourType",
+      "uncovered_members": [
+        "getValue"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
         "cases": 10,
         "enums": 0,
         "inherited": 0,
@@ -1677,6 +2008,35 @@
         "setVisible",
         "setWidgetStyle",
         "upLayerItem"
+      ],
+      "untyped_properties": []
+    },
+    {
+      "baseline": {
+        "cases": 1,
+        "enums": 0,
+        "inherited": 0,
+        "methods": 3,
+        "properties": 0
+      },
+      "blockers": [
+        "no provider"
+      ],
+      "handwritten": {
+        "cases": 0,
+        "covered_members": [],
+        "file": null
+      },
+      "library": "MyGUI",
+      "lua_type": "MyGUI.WidgetStyle",
+      "metatable": "",
+      "phase": "menu",
+      "provider": null,
+      "suite_file": "MyGUI/WidgetStyle",
+      "uncovered_members": [
+        "getValue",
+        "parse",
+        "print"
       ],
       "untyped_properties": []
     },
@@ -5052,22 +5412,27 @@
   "inventory": "luals/generated/binding_inventory.json",
   "libraries": {
     "MyGUI": {
-      "baseline_cases": 221,
-      "classes": 42,
-      "covered_members": 72,
-      "handwritten_cases": 39,
+      "baseline_cases": 233,
+      "classes": 54,
+      "covered_members": 79,
+      "handwritten_cases": 46,
       "library_enums": [
         "MyGUI.Align",
+        "MyGUI.DDItemState",
         "MyGUI.FlowDirection",
         "MyGUI.KeyCode",
+        "MyGUI.LogLevel",
         "MyGUI.MenuItemType",
         "MyGUI.MouseButton",
+        "MyGUI.PixelFormat",
         "MyGUI.ResizingPolicy",
+        "MyGUI.TextureUsage",
+        "MyGUI.VertexColourType",
         "MyGUI.WidgetStyle"
       ],
-      "members": 624,
-      "no_provider": 15,
-      "uncovered_members": 552,
+      "members": 669,
+      "no_provider": 27,
+      "uncovered_members": 590,
       "unreachable": 0,
       "with_provider": 27
     },

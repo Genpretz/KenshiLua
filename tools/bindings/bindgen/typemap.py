@@ -22,6 +22,7 @@ OPERATOR_LUA_NAMES = {
     "<": "lt", "<=": "le", ">": "gt", ">=": "ge", "=": "assign", "+=": "add_assign",
     "-=": "sub_assign", "*=": "mul_assign", "/=": "div_assign", "[]": "index", "()": "call",
     "!": "not", "&&": "and", "||": "or", "++": "inc", "--": "dec", "->": "arrow",
+    "|": "bor", "&": "band", "^": "bxor", "|=": "bor_assign", "&=": "band_assign", "^=": "bxor_assign",
 }
 UNARY_LUA_NAMES = {"-": "unm", "+": "plus", "*": "deref"}
 METAMETHOD_ALIASES = {"add": "__add", "sub": "__sub", "mul": "__mul", "div": "__div", "mod": "__mod",
@@ -249,6 +250,8 @@ class TypeRef:
                 return "string", "std::string"
         base = self.base
         if self.base_kind == "enum" and base:
+            return "enum", base
+        if base in config.enum_structs and not self.pointer:
             return "enum", base
         # Pointers to table and value types keep their category (the pointer flag makes them a
         # raw-pointer return or an out parameter) instead of falling through to "bound".

@@ -230,7 +230,7 @@ class LibraryConfig:
 
         types = _expect(data, "types", dict, where, default={})
         _unknown_keys(types, ("strings", "scalar_aliases", "tables", "values", "shared_ptr",
-                              "polymorphic_push", "singletons", "special"), where + " [types]")
+                              "polymorphic_push", "singletons", "special", "enum_structs"), where + " [types]")
         twhere = where + " [types]"
         strings = _expect(types, "strings", dict, twhere, default=None)
         self.strings = {}
@@ -292,6 +292,9 @@ class LibraryConfig:
                 "header": _expect(spec, "header", str, swhere, default=""),
             }
         self.singletons = _string_list(types, "singletons", twhere)
+        # Structs wrapping a nested `enum Enum` (MyGUI::Align): integers in Lua, read through the
+        # struct's constructor from Enum and pushed with getValue().
+        self.enum_structs = _string_list(types, "enum_structs", twhere)
         self.special = {}
         for cpp, spec in _expect(types, "special", dict, twhere, default={}).items():
             swhere = "%s special.'%s'" % (twhere, cpp)

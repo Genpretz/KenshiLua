@@ -279,11 +279,41 @@ def classify_against_binding(issues, parsed, method, body, field_type):
     return result
 
 
+def function_declaration_type(table, params, returns, overloads):
+    """fun(...) type of ``function Table.name(...) end``. A first argument typed as the table itself
+    is the receiver of an enum struct function (MyGUI.Align.isLeft(value)), so it is named self."""
+    if params and params[0][1] == table:
+        params = [("self", table)] + params[1:]
+    main = "fun(" + ", ".join("%s: %s" % param for param in params) + ")" + (": " + ", ".join(returns) if returns else "")
+    if not overloads:
+        return main
+    return "|".join("(" + item + ")" for item in [main] + overloads)
+
+
 def lua_field_types():
     """Read field types from the generated definitions users actually load."""
     classes, parents, current = {}, {}, None
+    params, returns, overloads = [], [], []
     text = generate_definitions.OUTPUT_PATH.read_text(encoding="utf-8")
     for line in text.splitlines():
+        annotation = re.match(r"^---@param\s+(\w+\??)\s+(.+)$", line)
+        if annotation:
+            params.append((annotation.group(1), annotation.group(2).strip()))
+            continue
+        annotation = re.match(r"^---@return\s+(.+)$", line)
+        if annotation:
+            returns.append(annotation.group(1).strip())
+            continue
+        annotation = re.match(r"^---@overload\s+(fun\(.*)$", line)
+        if annotation:
+            overloads.append(annotation.group(1).strip())
+            continue
+        declaration = re.match(r"^function\s+([\w.]+)\.(\w+)\(.*\)\s*end$", line)
+        if declaration:
+            table, name = declaration.group(1), declaration.group(2)
+            classes.setdefault(table, {}).setdefault(name, function_declaration_type(table, params, returns, overloads))
+        if not line.startswith("---") or declaration:
+            params, returns, overloads = [], [], []
         match = re.match(r"^---@class\s+([\w.]+)(?:\s*:\s*([\w.]+))?", line)
         if match:
             current = classes.setdefault(match.group(1), {})

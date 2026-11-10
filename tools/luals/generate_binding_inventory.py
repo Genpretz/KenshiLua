@@ -1984,14 +1984,17 @@ def build_inventory():
         library = sdk_headers.library_name_for_path(implementation["path"], PROJECT_ROOT)
         generated = sdk_headers.is_managed_source(implementation["text"])
         metatable = find_metatable(binding, implementation)
-        if generated and not metatable.startswith("KenshiLua."):
+        body = implementation["body"]
+        kind, global_names = classify_binding(body)
+        if generated and kind == "global_table":
+            # An enum struct (MyGUI.Align): functions on its integer constant table, no metatable.
+            metatable = ""
+        elif generated and not metatable.startswith("KenshiLua."):
             raise ValueError("managed binding %s in %s has no KenshiLua. metatable literal" % (binding, implementation["path"]))
         parent_binding = inheritance.get(binding)
         parent_metatable = ""
         if parent_binding in implementations:
             parent_metatable = find_metatable(parent_binding, implementations[parent_binding])
-        body = implementation["body"]
-        kind, global_names = classify_binding(body)
         lua_type = lua_type_from_metatable(metatable, binding)
         if kind == "global_table" and len(global_names) == 1:
             lua_type = global_names[0]

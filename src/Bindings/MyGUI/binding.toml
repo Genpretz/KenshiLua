@@ -52,6 +52,21 @@ exceptions = "MyGUI::Exception"
 singletons = ["MyGUI::ClipboardManager", "MyGUI::ResourceManager", "MyGUI::SkinManager", "MyGUI::PointerManager",
               "MyGUI::RenderManager"]
 scalar_aliases = ["MyGUI::uint8", "MyGUI::uint16", "MyGUI::uint32", "MyGUI::uint", "MyGUI::Char"]
+# Structs wrapping a nested enum Enum. Documented deviation, approved 2026-11-10: in Lua they are
+# the integer of their Enum (MyGUI.Align.Center), and their member functions sit on the constant
+# table and take the value first (MyGUI.Align.isLeft(value)).
+enum_structs = ["MyGUI::Align",
+                "MyGUI::DDItemState",
+                "MyGUI::FlowDirection",
+                "MyGUI::KeyCode",
+                "MyGUI::LogLevel",
+                "MyGUI::MenuItemType",
+                "MyGUI::MouseButton",
+                "MyGUI::PixelFormat",
+                "MyGUI::ResizingPolicy",
+                "MyGUI::TextureUsage",
+                "MyGUI::VertexColourType",
+                "MyGUI::WidgetStyle"]
 
 [types.strings."std::string"]
 push = "lua_pushlstring(L, {expr}.c_str(), {expr}.size());"
@@ -181,7 +196,9 @@ shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::InputManager"
-legacy = true
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::LayerManager"
@@ -245,3 +262,39 @@ name = "MyGUI::types::TCoord<float>"
 
 [[classes]]
 name = "MyGUI::types::TRect<float>"
+
+[[classes]]
+name = "MyGUI::Align"
+
+[[classes]]
+name = "MyGUI::DDItemState"
+
+[[classes]]
+name = "MyGUI::FlowDirection"
+
+[[classes]]
+name = "MyGUI::KeyCode"
+
+[[classes]]
+name = "MyGUI::LogLevel"
+
+[[classes]]
+name = "MyGUI::MenuItemType"
+
+[[classes]]
+name = "MyGUI::MouseButton"
+
+[[classes]]
+name = "MyGUI::PixelFormat"
+
+[[classes]]
+name = "MyGUI::ResizingPolicy"
+
+[[classes]]
+name = "MyGUI::TextureUsage"
+
+[[classes]]
+name = "MyGUI::VertexColourType"
+
+[[classes]]
+name = "MyGUI::WidgetStyle"

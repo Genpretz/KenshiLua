@@ -970,6 +970,9 @@ class LibraryTypeMapper:
     def enum_table(self, base):
         """Lua enum table for a C++ enum: Ogre::Node::TransformSpace -> Ogre.Node.TransformSpace."""
         candidates = [base, self.qualify(base)]
+        # An enum struct's nested Enum (MyGUI::TextureUsage::Enum) is the struct's own table.
+        candidates += [name[:-len("::Enum")] for name in list(candidates)
+                       if name.endswith("::Enum") and name[:-len("::Enum")] in getattr(self.config, "enum_structs", ())]
         for candidate in candidates:
             parts = candidate.split("::")
             if self.config.namespace and parts and parts[0] == self.config.namespace:

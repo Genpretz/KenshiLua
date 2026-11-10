@@ -411,6 +411,24 @@ def generated_class_entry(metatable: str):
     return next((c for c in inventory["classes"] if c.get("metatable") == metatable), None)
 
 
+def enum_struct_functions():
+    """Functions of the generated enum structs (MyGUI.Align.isLeft), by enum table name."""
+    inventory_path = PROJECT_ROOT / "luals" / "generated" / "binding_inventory.json"
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    tables = {}
+    for entry in inventory["classes"]:
+        if entry.get("kind") != "global_table" or not entry.get("generated"):
+            continue
+        functions = []
+        for method in entry.get("methods", []):
+            member = generated_member(method)
+            if not method.get("static"):
+                member["args"] = [{"name": "value", "type": entry["lua_type"]}] + member["args"]
+            functions.append(member)
+        tables[entry["lua_type"]] = functions
+    return tables
+
+
 def generated_member(method):
     signature = method.get("signature") or {}
     args = [
@@ -762,6 +780,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         "- **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++.",
         "- **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.",
         "- **Arrays**: a member that passes an array through a pointer is not bound, because its declaration does not give the array's length; the [Unbound Reference](UnboundReference.md) lists it.",
+        "- **Enum structs** (differs from C++): MyGUI wraps many enums in a struct (`Align`, `MouseButton`, `KeyCode`, `WidgetStyle`, ...). In Lua such a value is the integer of its enum, so `MyGUI.Align.Center` is passed where C++ passes `MyGUI::Align::Center`, a result compares with `==`, and flags combine with `bit.bor`. The struct's member functions sit on its table and take the value first: C++ `align.isLeft()` is `MyGUI.Align.isLeft(align)` in Lua. Its comparison and `|` operators are not bound, because Lua's own operators and `bit` cover them. The [Global Enums](#global-enums) section lists each table's functions.",
         "",
         "```text",
         "+-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+",
@@ -1148,6 +1167,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
     lines.append("## Global Enums")
     lines.append("")
 
+    struct_functions = enum_struct_functions()
     for ename in sorted(global_enums.keys()):
         lines.append(f"### MyGUI.{ename}")
         lines.append("| Enum Field | Underlying Value |")
@@ -1155,6 +1175,17 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         for fname, val in global_enums[ename]:
             lines.append(f"| `MyGUI.{ename}.{fname}` | `{val}` |")
         lines.append("")
+        functions = struct_functions.get("MyGUI." + ename)
+        if functions:
+            lines.append(f"`MyGUI::{ename}` is an enum struct; its functions take the value first:")
+            lines.append("")
+            lines.append("| Function | Arguments | Return Type | Example |")
+            lines.append("|---|---|---|---|")
+            for f in functions:
+                args_str = ", ".join(f"{a['name']}: {a['type']}" for a in f['args'])
+                call_args = ", ".join(a['name'].rstrip('?') for a in f['args'])
+                lines.append(f"| `{f['lua_name']}` | `{args_str}` | `{f['ret_type']}` | `MyGUI.{ename}.{f['lua_name']}({call_args})` |")
+            lines.append("")
 
     return "\n".join(lines)
 
@@ -1181,6 +1212,8 @@ def build_reference():
         if cpp.name in ("MyGUIBinding.cpp", MYGUI_ENUM_BINDING.name):
             continue
         if cpp.stem[:-len("Binding")] in VALUE_TYPE_NAMES:
+            continue
+        if "// structure: no metatable (enum struct" in cpp.read_text(encoding="utf-8", errors="ignore"):
             continue
         c_info = parse_mygui_class_file(cpp)
         if c_info['class_name'] in manager_names:

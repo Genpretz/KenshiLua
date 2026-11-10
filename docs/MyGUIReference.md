@@ -19,6 +19,7 @@ Classes are moving one at a time to bindings generated from MyGUI's C++ headers.
 - **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++.
 - **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.
 - **Arrays**: a member that passes an array through a pointer is not bound, because its declaration does not give the array's length; the [Unbound Reference](UnboundReference.md) lists it.
+- **Enum structs** (differs from C++): MyGUI wraps many enums in a struct (`Align`, `MouseButton`, `KeyCode`, `WidgetStyle`, ...). In Lua such a value is the integer of its enum, so `MyGUI.Align.Center` is passed where C++ passes `MyGUI::Align::Center`, a result compares with `==`, and flags combine with `bit.bor`. The struct's member functions sit on its table and take the value first: C++ `align.isLeft()` is `MyGUI.Align.isLeft(align)` in Lua. Its comparison and `|` operators are not bound, because Lua's own operators and `bit` cover them. The [Global Enums](#global-enums) section lists each table's functions.
 
 ```text
 +-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+
@@ -130,11 +131,16 @@ Widgets created later, in response to something the player does, do not need thi
 - [Event Callbacks Reference](#event-callbacks-reference)
 - [Global Enums](#global-enums)
   - [`MyGUI.Align`](#myguialign)
+  - [`MyGUI.DDItemState`](#myguidditemstate)
   - [`MyGUI.FlowDirection`](#myguiflowdirection)
   - [`MyGUI.KeyCode`](#myguikeycode)
+  - [`MyGUI.LogLevel`](#myguiloglevel)
   - [`MyGUI.MenuItemType`](#myguimenuitemtype)
   - [`MyGUI.MouseButton`](#myguimousebutton)
+  - [`MyGUI.PixelFormat`](#myguipixelformat)
   - [`MyGUI.ResizingPolicy`](#myguiresizingpolicy)
+  - [`MyGUI.TextureUsage`](#myguitextureusage)
+  - [`MyGUI.VertexColourType`](#myguivertexcolourtype)
   - [`MyGUI.WidgetStyle`](#myguiwidgetstyle)
 
 ---
@@ -189,7 +195,6 @@ These helper functions are available directly on the global `MyGUI` table.
 | `hidePointer` | `` | `void` | `MyGUI.hidePointer()` |
 | `showPointer` | `` | `void` | `MyGUI.showPointer()` |
 | `isPointerVisible` | `` | `boolean` | `MyGUI.isPointerVisible()` |
-| `getMousePosition` | `` | `integer, integer` | `MyGUI.getMousePosition()` |
 | `loadLayout` | `filename: string, prefix: string` | `table` | `MyGUI.loadLayout(filename, prefix)` |
 | `unloadLayout` | `layoutWidgets: table` | `void` | `MyGUI.unloadLayout(layoutWidgets)` |
 | `upLayerItem` | `widget: Widget` | `void` | `MyGUI.upLayerItem(widget)` |
@@ -1284,30 +1289,35 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `InputManager` | `MyGUI.InputManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.InputManager` | `MyGUI.InputManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.InputManager\|nil` | `MyGUI.InputManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.InputManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `injectMouseMove` | `` | `boolean` | `mgr:injectMouseMove()` |
-| `injectMousePress` | `` | `boolean` | `mgr:injectMousePress()` |
-| `injectMouseRelease` | `` | `boolean` | `mgr:injectMouseRelease()` |
-| `injectKeyPress` | `` | `boolean` | `mgr:injectKeyPress()` |
-| `injectKeyRelease` | `` | `boolean` | `mgr:injectKeyRelease()` |
-| `isControlPressed` | `` | `boolean` | `mgr:isControlPressed()` |
-| `isShiftPressed` | `` | `boolean` | `mgr:isShiftPressed()` |
+| `injectMouseMove` | `_absx: integer, _absy: integer, _absz: integer` | `boolean` | `mgr:injectMouseMove(_absx, _absy, _absz)` |
+| `injectMousePress` | `_absx: integer, _absy: integer, _id: MyGUI.MouseButton` | `boolean` | `mgr:injectMousePress(_absx, _absy, _id)` |
+| `injectMouseRelease` | `_absx: integer, _absy: integer, _id: MyGUI.MouseButton` | `boolean` | `mgr:injectMouseRelease(_absx, _absy, _id)` |
+| `injectKeyPress` | `_key: MyGUI.KeyCode, _text?: integer` | `boolean` | `mgr:injectKeyPress(_key, _text)` |
+| `injectKeyRelease` | `_key: MyGUI.KeyCode` | `boolean` | `mgr:injectKeyRelease(_key)` |
 | `isFocusMouse` | `` | `boolean` | `mgr:isFocusMouse()` |
 | `isFocusKey` | `` | `boolean` | `mgr:isFocusKey()` |
 | `isCaptureMouse` | `` | `boolean` | `mgr:isCaptureMouse()` |
-| `setKeyFocusWidget` | `widget: Widget` | `void` | `mgr:setKeyFocusWidget(widget)` |
-| `resetKeyFocusWidget` | `` | `void` | `mgr:resetKeyFocusWidget()` |
-| `getMouseFocusWidget` | `` | `Widget` | `mgr:getMouseFocusWidget()` |
-| `getKeyFocusWidget` | `` | `Widget` | `mgr:getKeyFocusWidget()` |
-| `getMousePosition` | `` | `integer, integer` | `mgr:getMousePosition()` |
-| `addWidgetModal` | `widget: Widget` | `void` | `mgr:addWidgetModal(widget)` |
-| `removeWidgetModal` | `widget: Widget` | `void` | `mgr:removeWidgetModal(widget)` |
+| `setKeyFocusWidget` | `_widget: MyGUI.Widget` | `void` | `mgr:setKeyFocusWidget(_widget)` |
+| `resetKeyFocusWidget` | `_widget?: MyGUI.Widget` | `void` | `mgr:resetKeyFocusWidget(_widget)` |
+| `getMouseFocusWidget` | `` | `MyGUI.Widget\|nil` | `mgr:getMouseFocusWidget()` |
+| `getKeyFocusWidget` | `` | `MyGUI.Widget\|nil` | `mgr:getKeyFocusWidget()` |
+| `getLastPressedPosition` | `_id: MyGUI.MouseButton` | `MyGUI.IntPoint` | `mgr:getLastPressedPosition(_id)` |
+| `getMousePosition` | `` | `MyGUI.IntPoint` | `mgr:getMousePosition()` |
+| `getMousePositionByLayer` | `` | `MyGUI.IntPoint` | `mgr:getMousePositionByLayer()` |
+| `addWidgetModal` | `_widget: MyGUI.Widget` | `void` | `mgr:addWidgetModal(_widget)` |
+| `removeWidgetModal` | `_widget: MyGUI.Widget` | `void` | `mgr:removeWidgetModal(_widget)` |
 | `isModalAny` | `` | `boolean` | `mgr:isModalAny()` |
+| `isControlPressed` | `` | `boolean` | `mgr:isControlPressed()` |
+| `isShiftPressed` | `` | `boolean` | `mgr:isShiftPressed()` |
 | `resetMouseCaptureWidget` | `` | `void` | `mgr:resetMouseCaptureWidget()` |
+| `unlinkWidget` | `_widget: MyGUI.Widget` | `void` | `mgr:unlinkWidget(_widget)` |
 
 ### LayerManager
 **Metatable:** `KenshiLua.MyGUI.LayerManager`  
@@ -1385,6 +1395,8 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | `getViewSize` | `` | `MyGUI.IntSize` | `mgr:getViewSize()` |
+| `getVertexFormat` | `` | `MyGUI.VertexColourType` | `mgr:getVertexFormat()` |
+| `isFormatSupported` | `_format: MyGUI.PixelFormat, _usage: MyGUI.TextureUsage` | `boolean` | `mgr:isFormatSupported(_format, _usage)` |
 
 ### ResourceManager
 **Metatable:** `KenshiLua.MyGUI.ResourceManager`  
@@ -1541,6 +1553,41 @@ btn:off(callbackId)
 | `MyGUI.Align.Stretch` | `MyGUI::Align::Stretch` |
 | `MyGUI.Align.Default` | `MyGUI::Align::Default` |
 
+`MyGUI::Align` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `isHCenter` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isHCenter(value)` |
+| `isVCenter` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isVCenter(value)` |
+| `isCenter` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isCenter(value)` |
+| `isLeft` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isLeft(value)` |
+| `isRight` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isRight(value)` |
+| `isHStretch` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isHStretch(value)` |
+| `isTop` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isTop(value)` |
+| `isBottom` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isBottom(value)` |
+| `isVStretch` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isVStretch(value)` |
+| `isStretch` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isStretch(value)` |
+| `isDefault` | `value: MyGUI.Align` | `boolean` | `MyGUI.Align.isDefault(value)` |
+| `print` | `value: MyGUI.Align` | `string` | `MyGUI.Align.print(value)` |
+| `getValue` | `value: MyGUI.Align` | `integer` | `MyGUI.Align.getValue(value)` |
+| `parse` | `_value: string` | `MyGUI.Align` | `MyGUI.Align.parse(_value)` |
+
+### MyGUI.DDItemState
+| Enum Field | Underlying Value |
+|---|---|
+| `MyGUI.DDItemState.None` | `MyGUI::DDItemState::None` |
+| `MyGUI.DDItemState.Start` | `MyGUI::DDItemState::Start` |
+| `MyGUI.DDItemState.End` | `MyGUI::DDItemState::End` |
+| `MyGUI.DDItemState.Miss` | `MyGUI::DDItemState::Miss` |
+| `MyGUI.DDItemState.Accept` | `MyGUI::DDItemState::Accept` |
+| `MyGUI.DDItemState.Refuse` | `MyGUI::DDItemState::Refuse` |
+
+`MyGUI::DDItemState` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getValue` | `value: MyGUI.DDItemState` | `integer` | `MyGUI.DDItemState.getValue(value)` |
+
 ### MyGUI.FlowDirection
 | Enum Field | Underlying Value |
 |---|---|
@@ -1548,6 +1595,16 @@ btn:off(callbackId)
 | `MyGUI.FlowDirection.RightToLeft` | `MyGUI::FlowDirection::RightToLeft` |
 | `MyGUI.FlowDirection.TopToBottom` | `MyGUI::FlowDirection::TopToBottom` |
 | `MyGUI.FlowDirection.BottomToTop` | `MyGUI::FlowDirection::BottomToTop` |
+
+`MyGUI::FlowDirection` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `isHorizontal` | `value: MyGUI.FlowDirection` | `boolean` | `MyGUI.FlowDirection.isHorizontal(value)` |
+| `isVertical` | `value: MyGUI.FlowDirection` | `boolean` | `MyGUI.FlowDirection.isVertical(value)` |
+| `print` | `value: MyGUI.FlowDirection` | `string` | `MyGUI.FlowDirection.print(value)` |
+| `getValue` | `value: MyGUI.FlowDirection` | `integer` | `MyGUI.FlowDirection.getValue(value)` |
+| `parse` | `_value: string` | `MyGUI.FlowDirection` | `MyGUI.FlowDirection.parse(_value)` |
 
 ### MyGUI.KeyCode
 | Enum Field | Underlying Value |
@@ -1570,12 +1627,42 @@ btn:off(callbackId)
 | `MyGUI.KeyCode.ArrowLeft` | `MyGUI::KeyCode::ArrowLeft` |
 | `MyGUI.KeyCode.ArrowRight` | `MyGUI::KeyCode::ArrowRight` |
 
+`MyGUI::KeyCode` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getValue` | `value: MyGUI.KeyCode` | `integer` | `MyGUI.KeyCode.getValue(value)` |
+
+### MyGUI.LogLevel
+| Enum Field | Underlying Value |
+|---|---|
+| `MyGUI.LogLevel.Info` | `MyGUI::LogLevel::Info` |
+| `MyGUI.LogLevel.Warning` | `MyGUI::LogLevel::Warning` |
+| `MyGUI.LogLevel.Error` | `MyGUI::LogLevel::Error` |
+| `MyGUI.LogLevel.Critical` | `MyGUI::LogLevel::Critical` |
+
+`MyGUI::LogLevel` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `print` | `value: MyGUI.LogLevel` | `string` | `MyGUI.LogLevel.print(value)` |
+| `getValue` | `value: MyGUI.LogLevel` | `integer` | `MyGUI.LogLevel.getValue(value)` |
+| `parse` | `_value: string` | `MyGUI.LogLevel` | `MyGUI.LogLevel.parse(_value)` |
+
 ### MyGUI.MenuItemType
 | Enum Field | Underlying Value |
 |---|---|
 | `MyGUI.MenuItemType.Normal` | `MyGUI::MenuItemType::Normal` |
 | `MyGUI.MenuItemType.Popup` | `MyGUI::MenuItemType::Popup` |
 | `MyGUI.MenuItemType.Separator` | `MyGUI::MenuItemType::Separator` |
+
+`MyGUI::MenuItemType` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `print` | `value: MyGUI.MenuItemType` | `string` | `MyGUI.MenuItemType.print(value)` |
+| `getValue` | `value: MyGUI.MenuItemType` | `integer` | `MyGUI.MenuItemType.getValue(value)` |
+| `parse` | `_value: string` | `MyGUI.MenuItemType` | `MyGUI.MenuItemType.parse(_value)` |
 
 ### MyGUI.MouseButton
 | Enum Field | Underlying Value |
@@ -1593,6 +1680,27 @@ btn:off(callbackId)
 | `MyGUI.MouseButton.Button7` | `MyGUI::MouseButton::Button7` |
 | `MyGUI.MouseButton.None` | `MyGUI::MouseButton::None` |
 
+`MyGUI::MouseButton` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getValue` | `value: MyGUI.MouseButton` | `integer` | `MyGUI.MouseButton.getValue(value)` |
+
+### MyGUI.PixelFormat
+| Enum Field | Underlying Value |
+|---|---|
+| `MyGUI.PixelFormat.Unknow` | `MyGUI::PixelFormat::Unknow` |
+| `MyGUI.PixelFormat.L8` | `MyGUI::PixelFormat::L8` |
+| `MyGUI.PixelFormat.L8A8` | `MyGUI::PixelFormat::L8A8` |
+| `MyGUI.PixelFormat.R8G8B8` | `MyGUI::PixelFormat::R8G8B8` |
+| `MyGUI.PixelFormat.R8G8B8A8` | `MyGUI::PixelFormat::R8G8B8A8` |
+
+`MyGUI::PixelFormat` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getValue` | `value: MyGUI.PixelFormat` | `integer` | `MyGUI.PixelFormat.getValue(value)` |
+
 ### MyGUI.ResizingPolicy
 | Enum Field | Underlying Value |
 |---|---|
@@ -1600,9 +1708,55 @@ btn:off(callbackId)
 | `MyGUI.ResizingPolicy.Fixed` | `MyGUI::ResizingPolicy::Fixed` |
 | `MyGUI.ResizingPolicy.Fill` | `MyGUI::ResizingPolicy::Fill` |
 
+`MyGUI::ResizingPolicy` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `print` | `value: MyGUI.ResizingPolicy` | `string` | `MyGUI.ResizingPolicy.print(value)` |
+| `getValue` | `value: MyGUI.ResizingPolicy` | `integer` | `MyGUI.ResizingPolicy.getValue(value)` |
+| `parse` | `_value: string` | `MyGUI.ResizingPolicy` | `MyGUI.ResizingPolicy.parse(_value)` |
+
+### MyGUI.TextureUsage
+| Enum Field | Underlying Value |
+|---|---|
+| `MyGUI.TextureUsage.Default` | `MyGUI::TextureUsage::Default` |
+| `MyGUI.TextureUsage.Static` | `MyGUI::TextureUsage::Static` |
+| `MyGUI.TextureUsage.Dynamic` | `MyGUI::TextureUsage::Dynamic` |
+| `MyGUI.TextureUsage.Stream` | `MyGUI::TextureUsage::Stream` |
+| `MyGUI.TextureUsage.Read` | `MyGUI::TextureUsage::Read` |
+| `MyGUI.TextureUsage.Write` | `MyGUI::TextureUsage::Write` |
+| `MyGUI.TextureUsage.RenderTarget` | `MyGUI::TextureUsage::RenderTarget` |
+
+`MyGUI::TextureUsage` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `isValue` | `value: MyGUI.TextureUsage, _value: MyGUI.TextureUsage` | `boolean` | `MyGUI.TextureUsage.isValue(value, _value)` |
+| `getValue` | `value: MyGUI.TextureUsage` | `integer` | `MyGUI.TextureUsage.getValue(value)` |
+
+### MyGUI.VertexColourType
+| Enum Field | Underlying Value |
+|---|---|
+| `MyGUI.VertexColourType.ColourARGB` | `MyGUI::VertexColourType::ColourARGB` |
+| `MyGUI.VertexColourType.ColourABGR` | `MyGUI::VertexColourType::ColourABGR` |
+
+`MyGUI::VertexColourType` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getValue` | `value: MyGUI.VertexColourType` | `integer` | `MyGUI.VertexColourType.getValue(value)` |
+
 ### MyGUI.WidgetStyle
 | Enum Field | Underlying Value |
 |---|---|
 | `MyGUI.WidgetStyle.Child` | `MyGUI::WidgetStyle::Child` |
 | `MyGUI.WidgetStyle.Overlapped` | `MyGUI::WidgetStyle::Overlapped` |
 | `MyGUI.WidgetStyle.Popup` | `MyGUI::WidgetStyle::Popup` |
+
+`MyGUI::WidgetStyle` is an enum struct; its functions take the value first:
+
+| Function | Arguments | Return Type | Example |
+|---|---|---|---|
+| `print` | `value: MyGUI.WidgetStyle` | `string` | `MyGUI.WidgetStyle.print(value)` |
+| `getValue` | `value: MyGUI.WidgetStyle` | `integer` | `MyGUI.WidgetStyle.getValue(value)` |
+| `parse` | `_value: string` | `MyGUI.WidgetStyle` | `MyGUI.WidgetStyle.parse(_value)` |

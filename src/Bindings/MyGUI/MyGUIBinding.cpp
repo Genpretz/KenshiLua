@@ -26,7 +26,6 @@
 #include "Bindings/MyGUI/PopupMenuBinding.h"
 #include "Bindings/MyGUI/MenuItemBinding.h"
 #include "Bindings/MyGUI/GuiBinding.h"
-#include "Bindings/MyGUI/InputManagerBinding.h"
 #include "Bindings/MyGUI/LayoutManagerBinding.h"
 #include "Bindings/MyGUI/LayerManagerBinding.h"
 #include "Bindings/MyGUI/ILayerBinding.h"
@@ -965,11 +964,6 @@ static int global_isPointerVisible(lua_State* L)
     return GuiBinding::isPointerVisible(L);
 }
 
-static int global_getMousePosition(lua_State* L)
-{
-    return InputManagerBinding::getMousePosition(L);
-}
-
 static int global_loadLayout(lua_State* L)
 {
     return LayoutManagerBinding::loadLayout(L);
@@ -1039,7 +1033,6 @@ void MyGUIBinding::registerBinding(lua_State* L)
 
     // 3. Register managers
     GuiBinding::registerBinding(L);            CHECK_BINDING_STACK(L, "GuiBinding");
-    InputManagerBinding::registerBinding(L);   CHECK_BINDING_STACK(L, "InputManagerBinding");
     LayoutManagerBinding::registerBinding(L);  CHECK_BINDING_STACK(L, "LayoutManagerBinding");
     LayerManagerBinding::registerBinding(L);   CHECK_BINDING_STACK(L, "LayerManagerBinding");
     ILayerBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "ILayerBinding");
@@ -1096,7 +1089,6 @@ void MyGUIBinding::registerBinding(lua_State* L)
         { "hidePointer",            global_hidePointer },
         { "showPointer",            global_showPointer },
         { "isPointerVisible",       global_isPointerVisible },
-        { "getMousePosition",       global_getMousePosition },
         { "loadLayout",             global_loadLayout },
         { "unloadLayout",           global_unloadLayout },
         { "upLayerItem",            global_upLayerItem },

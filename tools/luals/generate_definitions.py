@@ -361,6 +361,47 @@ def emit_function(lines, entry):
     lines.append("")
 
 
+def enum_struct_entries():
+    """Generated function tables of enum structs (MyGUI.Align), by Lua table name."""
+    inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+    return {
+        entry["lua_type"]: entry
+        for entry in inventory.get("classes", [])
+        if entry.get("kind") == "global_table" and entry.get("generated")
+    }
+
+
+def emit_enum_struct_functions(lines, table, entry, class_descriptions):
+    """Functions of an enum struct on its constant table: a C++ member function takes the
+    integer value first (MyGUI.Align.isLeft(value)), a static keeps its arguments."""
+    descriptions = class_descriptions.get(table, {}).get("methods", {})
+    for method in entry.get("methods", []):
+        signature = method.get("signature") or {}
+        overloads = signature.get("overloads") or [signature]
+        receiver = [] if method.get("static") else [{"name": "value", "optional": False, "type": table}]
+
+        def params_of(overload):
+            return receiver + list(overload.get("params", []))
+
+        def returns_of(overload):
+            return overload.get("return_values") or overload.get("returns") or []
+
+        emit_comment(lines, descriptions.get(method["name"]))
+        for overload in overloads[1:]:
+            text = ", ".join(p["name"] + ("?" if p.get("optional") else "") + ": " + p["type"] for p in params_of(overload))
+            returns = returns_of(overload)
+            lines.append("---@overload fun(" + text + ")" + (": " + ", ".join(returns) if returns else ""))
+        first = overloads[0]
+        for param in params_of(first):
+            lines.append("---@param {0}{1} {2}".format(param["name"], "?" if param.get("optional") else "", param["type"]))
+        returns = returns_of(first)
+        if returns:
+            lines.append("---@return " + ", ".join(returns))
+        lines.append("---@diagnostic disable-next-line: inject-field")
+        lines.append("function {0}.{1}({2}) end".format(table, method["name"], ", ".join(p["name"] for p in params_of(first))))
+        lines.append("")
+
+
 def function_type(signature, lua_type, with_self):
     """LuaCATS ``fun(...)`` type for one inventory signature or overload."""
     params = [
@@ -558,6 +599,9 @@ def add_inventory_forward_declarations(metadata, global_enums, nested_enums, all
     descriptions_map = all_descriptions.get("classes", {})
     for entry in inventory.get("classes", []):
         lua_type = entry["lua_type"]
+        if entry.get("kind") == "global_table" and entry.get("generated"):
+            # An enum struct's functions are written after its enum table, not as a class.
+            continue
         if lua_type not in declared and re.match(r"^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*$", lua_type):
             desc = None
             if entry.get("kind") == "template_instance":
@@ -730,6 +774,8 @@ def generate(metadata, version, global_enums, nested_enums, event_names):
     lines.append("")
 
     enum_descriptions = all_descriptions.get("enums", {})
+    enum_structs = enum_struct_entries()
+    class_descriptions = all_descriptions.get("classes", {})
 
     # Global enums
     for name, entries in global_enums.items():
@@ -740,6 +786,9 @@ def generate(metadata, version, global_enums, nested_enums, event_names):
         for key, val in entries.items():
             lines.append("    {0} = {1},".format(key, val))
         lines.append("}")
+        if name in enum_structs:
+            lines.append("")
+            emit_enum_struct_functions(lines, name, enum_structs[name], class_descriptions)
         lines.append("")
 
     classes_by_name = {c["name"]: c for c in metadata.get("classes", [])}
@@ -825,6 +874,8 @@ def generate(metadata, version, global_enums, nested_enums, event_names):
                 lines.append("    {0} = {1},".format(key, val))
             lines.append("}")
             lines.append("")
+            if full_name in enum_structs:
+                emit_enum_struct_functions(lines, full_name, enum_structs[full_name], class_descriptions)
 
     emit_container_factories(lines, json.loads(INVENTORY_PATH.read_text(encoding="utf-8")))
 

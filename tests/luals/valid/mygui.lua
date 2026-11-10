@@ -412,9 +412,17 @@ end
 
 local input = MyGUI.InputManager.getInstance()
 if input then
-    local mouseX, mouseY = input:getMousePosition()
-    input:injectMouseMove(mouseX, mouseY)
+    local position = input:getMousePosition()
+    input:injectMouseMove(position.left, position.top, 0)
 end
 
 local point = MyGUI.IntPoint(10, 20)
 assert(point.left == 10 and point.top == 20)
+
+-- Enum structs are integers; their functions take the value first.
+local leftTop = bit.bor(MyGUI.Align.Left, MyGUI.Align.Top)
+assert(MyGUI.Align.isLeft(MyGUI.Align.parse(MyGUI.Align.print(leftTop))))
+if input then
+    input:injectMousePress(0, 0, MyGUI.MouseButton.Left)
+    input:injectKeyRelease(MyGUI.KeyCode.Escape)
+end

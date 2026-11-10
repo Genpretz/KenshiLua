@@ -1,5 +1,538 @@
 {
   "classes": {
+    "MyGUI::Align": {
+      "bases": [],
+      "enums": [
+        "MyGUI::Align::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::Align::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::Align::Enum",
+          "line": 245,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::Align::Enum"
+        }
+      ],
+      "header": "MyGUI_Align.h",
+      "kind": "struct",
+      "line": 19,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 39,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0Align@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "Align",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [
+            {
+              "base": "MyGUI::Align::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::Align::Enum",
+              "default": "Default",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::Align::Enum",
+              "pointer": 0,
+              "type": "MyGUI::Align::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 44,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isHCenter@Align@MyGUI@@QEBA_NXZ",
+          "name": "isHCenter",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 49,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isVCenter@Align@MyGUI@@QEBA_NXZ",
+          "name": "isVCenter",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 54,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isCenter@Align@MyGUI@@QEBA_NXZ",
+          "name": "isCenter",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 59,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isLeft@Align@MyGUI@@QEBA_NXZ",
+          "name": "isLeft",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 64,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isRight@Align@MyGUI@@QEBA_NXZ",
+          "name": "isRight",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 69,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isHStretch@Align@MyGUI@@QEBA_NXZ",
+          "name": "isHStretch",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 74,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isTop@Align@MyGUI@@QEBA_NXZ",
+          "name": "isTop",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 79,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isBottom@Align@MyGUI@@QEBA_NXZ",
+          "name": "isBottom",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 84,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isVStretch@Align@MyGUI@@QEBA_NXZ",
+          "name": "isVStretch",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 89,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isStretch@Align@MyGUI@@QEBA_NXZ",
+          "name": "isStretch",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 94,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isDefault@Align@MyGUI@@QEBA_NXZ",
+          "name": "isDefault",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 99,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??_5Align@MyGUI@@QEAAAEAU01@AEBU01@@Z",
+          "name": "operator|=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [
+            {
+              "base": "MyGUI::Align",
+              "base_kind": "struct",
+              "canonical": "const MyGUI::Align &",
+              "const": true,
+              "name": "_other",
+              "pointee_canonical": "const MyGUI::Align",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::Align &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::Align",
+            "base_kind": "struct",
+            "canonical": "MyGUI::Align &",
+            "pointee_canonical": "MyGUI::Align",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::Align &"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 127,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?parse@Align@MyGUI@@SA?AU12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::Align",
+            "base_kind": "struct",
+            "canonical": "MyGUI::Align",
+            "pointee_canonical": "MyGUI::Align",
+            "pointer": 0,
+            "type": "MyGUI::Align"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 143,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?print@Align@MyGUI@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 203,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@Align@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "private",
+          "const": true,
+          "declared_in": "MyGUI::Align",
+          "header": "MyGUI_Align.h",
+          "inline": true,
+          "line": 209,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValueNames@Align@MyGUI@@AEBAAEBV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@@2@@std@@XZ",
+          "name": "getValueNames",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::Align",
+          "params": [],
+          "return": {
+            "base": "std::map",
+            "base_kind": "class",
+            "canonical": "const std::map<std::basic_string<char>, int> &",
+            "const": true,
+            "pointee_canonical": "const std::map<std::basic_string<char>, int>",
+            "pointer": 0,
+            "reference": "lvalue",
+            "template_args": [
+              "std::basic_string<char>",
+              "int",
+              "std::less<std::basic_string<char> >",
+              "std::allocator<std::pair<const std::basic_string<char>, int> >"
+            ],
+            "type": "const MyGUI::Align::MapAlign &"
+          }
+        }
+      ],
+      "name": "Align",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::Align",
+      "typedefs": {
+        "MapAlign": "std::map<std::basic_string<char>, int>"
+      }
+    },
     "MyGUI::BiIndexBase": {
       "bases": [],
       "enums": [],
@@ -7368,6 +7901,96 @@
         "RTTIBase": "MyGUI::DDContainer"
       }
     },
+    "MyGUI::DDItemState": {
+      "bases": [],
+      "enums": [
+        "MyGUI::DDItemState::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::DDItemState::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::DDItemState::Enum",
+          "line": 49,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::DDItemState::Enum"
+        }
+      ],
+      "header": "MyGUI_DDItemInfo.h",
+      "kind": "struct",
+      "line": 16,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::DDItemState",
+          "header": "MyGUI_DDItemInfo.h",
+          "inline": true,
+          "line": 28,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0DDItemState@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "DDItemState",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::DDItemState",
+          "params": [
+            {
+              "base": "MyGUI::DDItemState::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::DDItemState::Enum",
+              "default": "None",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::DDItemState::Enum",
+              "pointer": 0,
+              "type": "MyGUI::DDItemState::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::DDItemState",
+          "header": "MyGUI_DDItemInfo.h",
+          "inline": true,
+          "line": 43,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@DDItemState@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::DDItemState",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        }
+      ],
+      "name": "DDItemState",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::DDItemState",
+      "typedefs": {}
+    },
     "MyGUI::EditBox": {
       "bases": [
         {
@@ -11773,6 +12396,261 @@
         "Base": "MyGUI::TextBox",
         "RTTIBase": "MyGUI::EditBox"
       }
+    },
+    "MyGUI::FlowDirection": {
+      "bases": [],
+      "enums": [
+        "MyGUI::FlowDirection::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::FlowDirection::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::FlowDirection::Enum",
+          "line": 100,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::FlowDirection::Enum"
+        }
+      ],
+      "header": "MyGUI_FlowDirection.h",
+      "kind": "struct",
+      "line": 18,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 29,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0FlowDirection@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "FlowDirection",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [
+            {
+              "base": "MyGUI::FlowDirection::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::FlowDirection::Enum",
+              "default": "LeftToRight",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::FlowDirection::Enum",
+              "pointer": 0,
+              "type": "MyGUI::FlowDirection::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 34,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?parse@FlowDirection@MyGUI@@SA?AU12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::FlowDirection",
+            "base_kind": "struct",
+            "canonical": "MyGUI::FlowDirection",
+            "pointee_canonical": "MyGUI::FlowDirection",
+            "pointer": 0,
+            "type": "MyGUI::FlowDirection"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 48,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isHorizontal@FlowDirection@MyGUI@@QEBA_NXZ",
+          "name": "isHorizontal",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 53,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isVertical@FlowDirection@MyGUI@@QEBA_NXZ",
+          "name": "isVertical",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 82,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?print@FlowDirection@MyGUI@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 87,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@FlowDirection@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "private",
+          "const": true,
+          "declared_in": "MyGUI::FlowDirection",
+          "header": "MyGUI_FlowDirection.h",
+          "inline": true,
+          "line": 93,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValueName@FlowDirection@MyGUI@@AEBAPEBDH@Z",
+          "name": "getValueName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::FlowDirection",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "_index",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          }
+        }
+      ],
+      "name": "FlowDirection",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::FlowDirection",
+      "typedefs": {}
     },
     "MyGUI::Gui": {
       "bases": [
@@ -23073,6 +23951,96 @@
         "VectorItemInfo": "std::vector<MyGUI::ItemBox::ItemDataInfo>"
       }
     },
+    "MyGUI::KeyCode": {
+      "bases": [],
+      "enums": [
+        "MyGUI::KeyCode::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::KeyCode::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::KeyCode::Enum",
+          "line": 208,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::KeyCode::Enum"
+        }
+      ],
+      "header": "MyGUI_KeyCode.h",
+      "kind": "struct",
+      "line": 15,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::KeyCode",
+          "header": "MyGUI_KeyCode.h",
+          "inline": true,
+          "line": 167,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0KeyCode@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "KeyCode",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::KeyCode",
+          "params": [
+            {
+              "base": "MyGUI::KeyCode::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::KeyCode::Enum",
+              "default": "None",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::KeyCode::Enum",
+              "pointer": 0,
+              "type": "MyGUI::KeyCode::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::KeyCode",
+          "header": "MyGUI_KeyCode.h",
+          "inline": true,
+          "line": 202,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@KeyCode@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::KeyCode",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        }
+      ],
+      "name": "KeyCode",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::KeyCode",
+      "typedefs": {}
+    },
     "MyGUI::LayerItem": {
       "bases": [
         {
@@ -28199,6 +29167,233 @@
         "VectorItemInfo": "std::vector<std::pair<MyGUI::UString, MyGUI::Any> >"
       }
     },
+    "MyGUI::LogLevel": {
+      "bases": [],
+      "enums": [
+        "MyGUI::LogLevel::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::LogLevel::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::LogLevel::Enum",
+          "line": 116,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::LogLevel::Enum"
+        }
+      ],
+      "header": "MyGUI_LogLevel.h",
+      "kind": "struct",
+      "line": 18,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::LogLevel",
+          "header": "MyGUI_LogLevel.h",
+          "inline": true,
+          "line": 29,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0LogLevel@MyGUI@@QEAA@XZ",
+          "name": "LogLevel",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "MyGUI::LogLevel",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::LogLevel",
+          "header": "MyGUI_LogLevel.h",
+          "inline": true,
+          "line": 34,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0LogLevel@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "LogLevel",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "MyGUI::LogLevel",
+          "params": [
+            {
+              "base": "MyGUI::LogLevel::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::LogLevel::Enum",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::LogLevel::Enum",
+              "pointer": 0,
+              "type": "MyGUI::LogLevel::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::LogLevel",
+          "header": "MyGUI_LogLevel.h",
+          "inline": true,
+          "line": 39,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?parse@LogLevel@MyGUI@@SA?AU12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::LogLevel",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::LogLevel",
+            "base_kind": "struct",
+            "canonical": "MyGUI::LogLevel",
+            "pointee_canonical": "MyGUI::LogLevel",
+            "pointer": 0,
+            "type": "MyGUI::LogLevel"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::LogLevel",
+          "header": "MyGUI_LogLevel.h",
+          "inline": true,
+          "line": 98,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?print@LogLevel@MyGUI@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::LogLevel",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::LogLevel",
+          "header": "MyGUI_LogLevel.h",
+          "inline": true,
+          "line": 103,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@LogLevel@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::LogLevel",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "private",
+          "const": true,
+          "declared_in": "MyGUI::LogLevel",
+          "header": "MyGUI_LogLevel.h",
+          "inline": true,
+          "line": 109,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValueName@LogLevel@MyGUI@@AEBAPEBDH@Z",
+          "name": "getValueName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::LogLevel",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "_index",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          }
+        }
+      ],
+      "name": "LogLevel",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::LogLevel",
+      "typedefs": {}
+    },
     "MyGUI::MemberObsolete": {
       "bases": [],
       "enums": [],
@@ -33288,6 +34483,299 @@
         "RTTIBase": "MyGUI::MenuItem"
       }
     },
+    "MyGUI::MenuItemType": {
+      "bases": [],
+      "enums": [
+        "MyGUI::MenuItemType::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::MenuItemType::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::MenuItemType::Enum",
+          "line": 87,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::MenuItemType::Enum"
+        }
+      ],
+      "header": "MyGUI_MenuItemType.h",
+      "kind": "struct",
+      "line": 15,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::MenuItemType",
+          "header": "MyGUI_MenuItemType.h",
+          "inline": true,
+          "line": 25,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0MenuItemType@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "MenuItemType",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MenuItemType",
+          "params": [
+            {
+              "base": "MyGUI::MenuItemType::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::MenuItemType::Enum",
+              "default": "MAX",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::MenuItemType::Enum",
+              "pointer": 0,
+              "type": "MyGUI::MenuItemType::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::MenuItemType",
+          "header": "MyGUI_MenuItemType.h",
+          "inline": true,
+          "line": 30,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?parse@MenuItemType@MyGUI@@SA?AU12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MenuItemType",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::MenuItemType",
+            "base_kind": "struct",
+            "canonical": "MyGUI::MenuItemType",
+            "pointee_canonical": "MyGUI::MenuItemType",
+            "pointer": 0,
+            "type": "MyGUI::MenuItemType"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::MenuItemType",
+          "header": "MyGUI_MenuItemType.h",
+          "inline": true,
+          "line": 69,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?print@MenuItemType@MyGUI@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MenuItemType",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::MenuItemType",
+          "header": "MyGUI_MenuItemType.h",
+          "inline": true,
+          "line": 74,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@MenuItemType@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MenuItemType",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "private",
+          "const": true,
+          "declared_in": "MyGUI::MenuItemType",
+          "header": "MyGUI_MenuItemType.h",
+          "inline": true,
+          "line": 80,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValueName@MenuItemType@MyGUI@@AEBAPEBDH@Z",
+          "name": "getValueName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MenuItemType",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "_index",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          }
+        }
+      ],
+      "name": "MenuItemType",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::MenuItemType",
+      "typedefs": {}
+    },
+    "MyGUI::MouseButton": {
+      "bases": [],
+      "enums": [
+        "MyGUI::MouseButton::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::MouseButton::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::MouseButton::Enum",
+          "line": 57,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::MouseButton::Enum"
+        }
+      ],
+      "header": "MyGUI_MouseButton.h",
+      "kind": "struct",
+      "line": 15,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::MouseButton",
+          "header": "MyGUI_MouseButton.h",
+          "inline": true,
+          "line": 36,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0MouseButton@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "MouseButton",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MouseButton",
+          "params": [
+            {
+              "base": "MyGUI::MouseButton::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::MouseButton::Enum",
+              "default": "None",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::MouseButton::Enum",
+              "pointer": 0,
+              "type": "MyGUI::MouseButton::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::MouseButton",
+          "header": "MyGUI_MouseButton.h",
+          "inline": true,
+          "line": 51,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@MouseButton@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::MouseButton",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        }
+      ],
+      "name": "MouseButton",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::MouseButton",
+      "typedefs": {}
+    },
     "MyGUI::MultiListBox": {
       "bases": [
         {
@@ -36773,6 +38261,96 @@
         "VectorColumnInfo": "std::vector<MyGUI::MultiListBox::ColumnInfo>"
       }
     },
+    "MyGUI::PixelFormat": {
+      "bases": [],
+      "enums": [
+        "MyGUI::PixelFormat::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::PixelFormat::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::PixelFormat::Enum",
+          "line": 81,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::PixelFormat::Enum"
+        }
+      ],
+      "header": "MyGUI_RenderFormat.h",
+      "kind": "struct",
+      "line": 49,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::PixelFormat",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 60,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0PixelFormat@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "PixelFormat",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::PixelFormat",
+          "params": [
+            {
+              "base": "MyGUI::PixelFormat::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::PixelFormat::Enum",
+              "default": "Unknow",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::PixelFormat::Enum",
+              "pointer": 0,
+              "type": "MyGUI::PixelFormat::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::PixelFormat",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 75,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@PixelFormat@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::PixelFormat",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        }
+      ],
+      "name": "PixelFormat",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::PixelFormat",
+      "typedefs": {}
+    },
     "MyGUI::PointerManager": {
       "bases": [
         {
@@ -39595,6 +41173,209 @@
       "name": "RenderManager",
       "namespace": "MyGUI",
       "qualified": "MyGUI::RenderManager",
+      "typedefs": {}
+    },
+    "MyGUI::ResizingPolicy": {
+      "bases": [],
+      "enums": [
+        "MyGUI::ResizingPolicy::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::ResizingPolicy::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::ResizingPolicy::Enum",
+          "line": 87,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::ResizingPolicy::Enum"
+        }
+      ],
+      "header": "MyGUI_ResizingPolicy.h",
+      "kind": "struct",
+      "line": 15,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::ResizingPolicy",
+          "header": "MyGUI_ResizingPolicy.h",
+          "inline": true,
+          "line": 25,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0ResizingPolicy@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "ResizingPolicy",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResizingPolicy",
+          "params": [
+            {
+              "base": "MyGUI::ResizingPolicy::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::ResizingPolicy::Enum",
+              "default": "MAX",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::ResizingPolicy::Enum",
+              "pointer": 0,
+              "type": "MyGUI::ResizingPolicy::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::ResizingPolicy",
+          "header": "MyGUI_ResizingPolicy.h",
+          "inline": true,
+          "line": 30,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?parse@ResizingPolicy@MyGUI@@SA?AU12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResizingPolicy",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::ResizingPolicy",
+            "base_kind": "struct",
+            "canonical": "MyGUI::ResizingPolicy",
+            "pointee_canonical": "MyGUI::ResizingPolicy",
+            "pointer": 0,
+            "type": "MyGUI::ResizingPolicy"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResizingPolicy",
+          "header": "MyGUI_ResizingPolicy.h",
+          "inline": true,
+          "line": 69,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?print@ResizingPolicy@MyGUI@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResizingPolicy",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::ResizingPolicy",
+          "header": "MyGUI_ResizingPolicy.h",
+          "inline": true,
+          "line": 74,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@ResizingPolicy@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResizingPolicy",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "private",
+          "const": true,
+          "declared_in": "MyGUI::ResizingPolicy",
+          "header": "MyGUI_ResizingPolicy.h",
+          "inline": true,
+          "line": 80,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValueName@ResizingPolicy@MyGUI@@AEBAPEBDH@Z",
+          "name": "getValueName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::ResizingPolicy",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "_index",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          }
+        }
+      ],
+      "name": "ResizingPolicy",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::ResizingPolicy",
       "typedefs": {}
     },
     "MyGUI::ResourceManager": {
@@ -50126,6 +51907,173 @@
         "RTTIBase": "MyGUI::TextBox"
       }
     },
+    "MyGUI::TextureUsage": {
+      "bases": [],
+      "enums": [
+        "MyGUI::TextureUsage::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::TextureUsage::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::TextureUsage::Enum",
+          "line": 139,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::TextureUsage::Enum"
+        }
+      ],
+      "header": "MyGUI_RenderFormat.h",
+      "kind": "struct",
+      "line": 84,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::TextureUsage",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 97,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0TextureUsage@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "TextureUsage",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::TextureUsage",
+          "params": [
+            {
+              "base": "MyGUI::TextureUsage::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::TextureUsage::Enum",
+              "default": "Default",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::TextureUsage::Enum",
+              "pointer": 0,
+              "type": "MyGUI::TextureUsage::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::TextureUsage",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 112,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??_5TextureUsage@MyGUI@@QEAAAEAU01@AEBU01@@Z",
+          "name": "operator|=",
+          "operator": true,
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::TextureUsage",
+          "params": [
+            {
+              "base": "MyGUI::TextureUsage",
+              "base_kind": "struct",
+              "canonical": "const MyGUI::TextureUsage &",
+              "const": true,
+              "name": "_other",
+              "pointee_canonical": "const MyGUI::TextureUsage",
+              "pointer": 0,
+              "reference": "lvalue",
+              "type": "const MyGUI::TextureUsage &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::TextureUsage",
+            "base_kind": "struct",
+            "canonical": "MyGUI::TextureUsage &",
+            "pointee_canonical": "MyGUI::TextureUsage",
+            "pointer": 0,
+            "reference": "lvalue",
+            "type": "MyGUI::TextureUsage &"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::TextureUsage",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 128,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?isValue@TextureUsage@MyGUI@@QEBA_NW4Enum@12@@Z",
+          "name": "isValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::TextureUsage",
+          "params": [
+            {
+              "base": "MyGUI::TextureUsage::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::TextureUsage::Enum",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::TextureUsage::Enum",
+              "pointer": 0,
+              "type": "MyGUI::TextureUsage::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "bool",
+            "pointee_canonical": "bool",
+            "pointer": 0,
+            "type": "bool"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::TextureUsage",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 133,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@TextureUsage@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::TextureUsage",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        }
+      ],
+      "name": "TextureUsage",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::TextureUsage",
+      "typedefs": {}
+    },
     "MyGUI::UserData": {
       "bases": [],
       "enums": [],
@@ -50612,6 +52560,96 @@
       "name": "UserData",
       "namespace": "MyGUI",
       "qualified": "MyGUI::UserData",
+      "typedefs": {}
+    },
+    "MyGUI::VertexColourType": {
+      "bases": [],
+      "enums": [
+        "MyGUI::VertexColourType::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::VertexColourType::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::VertexColourType::Enum",
+          "line": 46,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::VertexColourType::Enum"
+        }
+      ],
+      "header": "MyGUI_RenderFormat.h",
+      "kind": "struct",
+      "line": 15,
+      "methods": [
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::VertexColourType",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 25,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0VertexColourType@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "VertexColourType",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::VertexColourType",
+          "params": [
+            {
+              "base": "MyGUI::VertexColourType::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::VertexColourType::Enum",
+              "default": "MAX",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::VertexColourType::Enum",
+              "pointer": 0,
+              "type": "MyGUI::VertexColourType::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::VertexColourType",
+          "header": "MyGUI_RenderFormat.h",
+          "inline": true,
+          "line": 40,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@VertexColourType@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::VertexColourType",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        }
+      ],
+      "name": "VertexColourType",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::VertexColourType",
       "typedefs": {}
     },
     "MyGUI::Widget": {
@@ -57468,6 +59506,233 @@
       "name": "WidgetInput",
       "namespace": "MyGUI",
       "qualified": "MyGUI::WidgetInput",
+      "typedefs": {}
+    },
+    "MyGUI::WidgetStyle": {
+      "bases": [],
+      "enums": [
+        "MyGUI::WidgetStyle::Enum"
+      ],
+      "fields": [
+        {
+          "access": "private",
+          "base": "MyGUI::WidgetStyle::Enum",
+          "base_kind": "enum",
+          "canonical": "MyGUI::WidgetStyle::Enum",
+          "line": 95,
+          "name": "mValue",
+          "pointer": 0,
+          "type": "MyGUI::WidgetStyle::Enum"
+        }
+      ],
+      "header": "MyGUI_WidgetStyle.h",
+      "kind": "struct",
+      "line": 18,
+      "methods": [
+        {
+          "access": "public",
+          "ctor": true,
+          "declared_in": "MyGUI::WidgetStyle",
+          "header": "MyGUI_WidgetStyle.h",
+          "inline": true,
+          "line": 28,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0WidgetStyle@MyGUI@@QEAA@XZ",
+          "name": "WidgetStyle",
+          "overload_count": 2,
+          "overload_index": 0,
+          "owner": "MyGUI::WidgetStyle",
+          "params": [],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "converting": true,
+          "ctor": true,
+          "declared_in": "MyGUI::WidgetStyle",
+          "header": "MyGUI_WidgetStyle.h",
+          "inline": true,
+          "line": 33,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "??0WidgetStyle@MyGUI@@QEAA@W4Enum@01@@Z",
+          "name": "WidgetStyle",
+          "overload_count": 2,
+          "overload_index": 1,
+          "owner": "MyGUI::WidgetStyle",
+          "params": [
+            {
+              "base": "MyGUI::WidgetStyle::Enum",
+              "base_kind": "enum",
+              "canonical": "MyGUI::WidgetStyle::Enum",
+              "name": "_value",
+              "pointee_canonical": "MyGUI::WidgetStyle::Enum",
+              "pointer": 0,
+              "type": "MyGUI::WidgetStyle::Enum"
+            }
+          ],
+          "return": {
+            "canonical": "void",
+            "pointer": 0,
+            "type": "void"
+          }
+        },
+        {
+          "access": "public",
+          "declared_in": "MyGUI::WidgetStyle",
+          "header": "MyGUI_WidgetStyle.h",
+          "inline": true,
+          "line": 38,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?parse@WidgetStyle@MyGUI@@SA?AU12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+          "name": "parse",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::WidgetStyle",
+          "params": [
+            {
+              "base": "std::basic_string",
+              "base_kind": "class",
+              "canonical": "const std::basic_string<char> &",
+              "const": true,
+              "name": "_value",
+              "pointee_canonical": "const std::basic_string<char>",
+              "pointer": 0,
+              "reference": "lvalue",
+              "template_args": [
+                "char",
+                "std::char_traits<char>",
+                "std::allocator<char>"
+              ],
+              "type": "const std::string &"
+            }
+          ],
+          "return": {
+            "base": "MyGUI::WidgetStyle",
+            "base_kind": "struct",
+            "canonical": "MyGUI::WidgetStyle",
+            "pointee_canonical": "MyGUI::WidgetStyle",
+            "pointer": 0,
+            "type": "MyGUI::WidgetStyle"
+          },
+          "static": true
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::WidgetStyle",
+          "header": "MyGUI_WidgetStyle.h",
+          "inline": true,
+          "line": 77,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?print@WidgetStyle@MyGUI@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+          "name": "print",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::WidgetStyle",
+          "params": [],
+          "return": {
+            "base": "std::basic_string",
+            "base_kind": "class",
+            "canonical": "std::basic_string<char>",
+            "pointee_canonical": "std::basic_string<char>",
+            "pointer": 0,
+            "template_args": [
+              "char",
+              "std::char_traits<char>",
+              "std::allocator<char>"
+            ],
+            "type": "std::string"
+          }
+        },
+        {
+          "access": "public",
+          "const": true,
+          "declared_in": "MyGUI::WidgetStyle",
+          "header": "MyGUI_WidgetStyle.h",
+          "inline": true,
+          "line": 82,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValue@WidgetStyle@MyGUI@@QEBAHXZ",
+          "name": "getValue",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::WidgetStyle",
+          "params": [],
+          "return": {
+            "canonical": "int",
+            "pointee_canonical": "int",
+            "pointer": 0,
+            "type": "int"
+          }
+        },
+        {
+          "access": "private",
+          "const": true,
+          "declared_in": "MyGUI::WidgetStyle",
+          "header": "MyGUI_WidgetStyle.h",
+          "inline": true,
+          "line": 88,
+          "link": {
+            "evidence": {
+              "source": "definition"
+            },
+            "status": "inline"
+          },
+          "mangled": "?getValueName@WidgetStyle@MyGUI@@AEBAPEBDH@Z",
+          "name": "getValueName",
+          "overload_count": 1,
+          "overload_index": 0,
+          "owner": "MyGUI::WidgetStyle",
+          "params": [
+            {
+              "canonical": "int",
+              "name": "_index",
+              "pointee_canonical": "int",
+              "pointer": 0,
+              "type": "int"
+            }
+          ],
+          "return": {
+            "canonical": "const char *",
+            "const": true,
+            "pointee_canonical": "const char",
+            "pointer": 1,
+            "type": "const char *"
+          }
+        }
+      ],
+      "name": "WidgetStyle",
+      "namespace": "MyGUI",
+      "qualified": "MyGUI::WidgetStyle",
       "typedefs": {}
     },
     "MyGUI::Window": {
@@ -69869,7 +72134,7 @@
     "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib",
     "src/Bindings/MyGUI/binding.toml"
   ],
-  "inputs_sha256": "9d188d9eb449ad796dd5773d74933f66a7da561cf4bb2703f4eaa26376a5e56a",
+  "inputs_sha256": "b6d3be72d4b21d28887f2d7fe479a89f62577c44c5f5ee6b9dfe9aa8d55bd636",
   "library": "MyGUI",
   "parser": {
     "args": [
@@ -70612,6 +72877,13 @@
       "kind": "struct",
       "line": 16
     },
+    "MyGUI::DDItemState::Enum": {
+      "header": "MyGUI_DDItemInfo.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 18
+    },
     "MyGUI::DDWidgetState": {
       "header": "MyGUI_DDItemInfo.h",
       "in_library": true,
@@ -70667,6 +72939,13 @@
       "in_sdk": true,
       "kind": "struct",
       "line": 18
+    },
+    "MyGUI::FlowDirection::Enum": {
+      "header": "MyGUI_FlowDirection.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 20
     },
     "MyGUI::FontManager": {
       "header": "MyGUI_FontManager.h",
@@ -70829,6 +73108,13 @@
       "kind": "struct",
       "line": 15
     },
+    "MyGUI::KeyCode::Enum": {
+      "header": "MyGUI_KeyCode.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 17
+    },
     "MyGUI::LanguageManager": {
       "header": "MyGUI_LanguageManager.h",
       "in_library": true,
@@ -70871,6 +73157,13 @@
       "kind": "struct",
       "line": 18
     },
+    "MyGUI::LogLevel::Enum": {
+      "header": "MyGUI_LogLevel.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 20
+    },
     "MyGUI::MaskPickInfo": {
       "header": "MyGUI_MaskPickInfo.h",
       "in_library": true,
@@ -70906,12 +73199,26 @@
       "kind": "struct",
       "line": 15
     },
+    "MyGUI::MenuItemType::Enum": {
+      "header": "MyGUI_MenuItemType.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 17
+    },
     "MyGUI::MouseButton": {
       "header": "MyGUI_MouseButton.h",
       "in_library": true,
       "in_sdk": true,
       "kind": "struct",
       "line": 15
+    },
+    "MyGUI::MouseButton::Enum": {
+      "header": "MyGUI_MouseButton.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 17
     },
     "MyGUI::MultiListBox": {
       "header": "MyGUI_MultiListBox.h",
@@ -70933,6 +73240,13 @@
       "in_sdk": true,
       "kind": "struct",
       "line": 49
+    },
+    "MyGUI::PixelFormat::Enum": {
+      "header": "MyGUI_RenderFormat.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 51
     },
     "MyGUI::PluginManager": {
       "header": "MyGUI_PluginManager.h",
@@ -70968,6 +73282,13 @@
       "in_sdk": true,
       "kind": "struct",
       "line": 15
+    },
+    "MyGUI::ResizingPolicy::Enum": {
+      "header": "MyGUI_ResizingPolicy.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 17
     },
     "MyGUI::ResourceImageSet": {
       "header": "MyGUI_ResourceImageSet.h",
@@ -71123,6 +73444,13 @@
       "kind": "struct",
       "line": 15
     },
+    "MyGUI::VertexColourType::Enum": {
+      "header": "MyGUI_RenderFormat.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 18
+    },
     "MyGUI::Widget": {
       "header": "MyGUI_Widget.h",
       "in_library": true,
@@ -71150,6 +73478,13 @@
       "in_sdk": true,
       "kind": "struct",
       "line": 18
+    },
+    "MyGUI::WidgetStyle::Enum": {
+      "header": "MyGUI_WidgetStyle.h",
+      "in_library": true,
+      "in_sdk": true,
+      "kind": "enum",
+      "line": 20
     },
     "MyGUI::Window": {
       "header": "MyGUI_Window.h",

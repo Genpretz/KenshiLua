@@ -216,11 +216,11 @@
       "fields": [
         {
           "name": "createWidget",
-          "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
+          "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
         },
         {
           "name": "createWidgetReal",
-          "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
+          "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
         },
         {
           "name": "findWidget",
@@ -278,96 +278,6 @@
         }
       ],
       "name": "MyGUI.GuiStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "injectMouseMove",
-          "type": "fun(self: MyGUI.InputManager, x: integer, y: integer, wheel?: integer): boolean"
-        },
-        {
-          "name": "injectMousePress",
-          "type": "fun(self: MyGUI.InputManager, x: integer, y: integer, button?: integer): boolean"
-        },
-        {
-          "name": "injectMouseRelease",
-          "type": "fun(self: MyGUI.InputManager, x: integer, y: integer, button?: integer): boolean"
-        },
-        {
-          "name": "injectKeyPress",
-          "type": "fun(self: MyGUI.InputManager, key: integer, character?: integer): boolean"
-        },
-        {
-          "name": "injectKeyRelease",
-          "type": "fun(self: MyGUI.InputManager, key: integer): boolean"
-        },
-        {
-          "name": "isControlPressed",
-          "type": "fun(self: MyGUI.InputManager): boolean"
-        },
-        {
-          "name": "isShiftPressed",
-          "type": "fun(self: MyGUI.InputManager): boolean"
-        },
-        {
-          "name": "isFocusMouse",
-          "type": "fun(self: MyGUI.InputManager): boolean"
-        },
-        {
-          "name": "isFocusKey",
-          "type": "fun(self: MyGUI.InputManager): boolean"
-        },
-        {
-          "name": "isCaptureMouse",
-          "type": "fun(self: MyGUI.InputManager): boolean"
-        },
-        {
-          "name": "setKeyFocusWidget",
-          "type": "fun(self: MyGUI.InputManager, widget: MyGUI.Widget|nil)"
-        },
-        {
-          "name": "resetKeyFocusWidget",
-          "type": "fun(self: MyGUI.InputManager, widget?: MyGUI.Widget)"
-        },
-        {
-          "name": "getMouseFocusWidget",
-          "type": "fun(self: MyGUI.InputManager): MyGUI.Widget|nil"
-        },
-        {
-          "name": "getKeyFocusWidget",
-          "type": "fun(self: MyGUI.InputManager): MyGUI.Widget|nil"
-        },
-        {
-          "name": "getMousePosition",
-          "type": "fun(self: MyGUI.InputManager): integer, integer"
-        },
-        {
-          "name": "addWidgetModal",
-          "type": "fun(self: MyGUI.InputManager, widget: MyGUI.Widget)"
-        },
-        {
-          "name": "removeWidgetModal",
-          "type": "fun(self: MyGUI.InputManager, widget: MyGUI.Widget)"
-        },
-        {
-          "name": "isModalAny",
-          "type": "fun(self: MyGUI.InputManager): boolean"
-        },
-        {
-          "name": "resetMouseCaptureWidget",
-          "type": "fun(self: MyGUI.InputManager)"
-        }
-      ],
-      "name": "MyGUI.InputManager"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.InputManager|nil"
-        }
-      ],
-      "name": "MyGUI.InputManagerStatic"
     },
     {
       "fields": [
@@ -2361,10 +2271,6 @@
           "type": "fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil"
         },
         {
-          "name": "getMousePosition",
-          "type": "fun(): integer, integer"
-        },
-        {
           "name": "loadLayout",
           "type": "fun(filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]"
         },
@@ -2422,7 +2328,7 @@
         },
         {
           "name": "InputManager",
-          "type": "MyGUI.InputManagerStatic"
+          "type": "MyGUI.InputManagerStatics"
         },
         {
           "name": "PointerManager",

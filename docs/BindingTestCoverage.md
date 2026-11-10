@@ -8,21 +8,23 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 42 | 27 | 0 | 15 | 624 | 72 | 552 | 221 | 39 |
+| MyGUI | 54 | 27 | 0 | 27 | 669 | 79 | 590 | 233 | 46 |
 | Ogre | 68 | 57 | 11 | 0 | 1453 | 79 | 1374 | 264 | 52 |
 
 ## MyGUI
 
-Enum tables not nested under a bound class (checked by no per-class baseline): `MyGUI.Align`, `MyGUI.FlowDirection`, `MyGUI.KeyCode`, `MyGUI.MenuItemType`, `MyGUI.MouseButton`, `MyGUI.ResizingPolicy`, `MyGUI.WidgetStyle`.
+Enum tables not nested under a bound class (checked by no per-class baseline): `MyGUI.Align`, `MyGUI.DDItemState`, `MyGUI.FlowDirection`, `MyGUI.KeyCode`, `MyGUI.LogLevel`, `MyGUI.MenuItemType`, `MyGUI.MouseButton`, `MyGUI.PixelFormat`, `MyGUI.ResizingPolicy`, `MyGUI.TextureUsage`, `MyGUI.VertexColourType`, `MyGUI.WidgetStyle`.
 
 | Class | Phase | Provider | Baseline cases | Hand-written cases | Uncovered members | Blockers |
 | --- | --- | --- | --- | --- | --- | --- |
+| MyGUI.Align | menu | none | 1 | 2 | 12 | no provider |
 | MyGUI.Button | menu | lua | 6 | 0 | 5 | none |
 | MyGUI.Canvas | menu | none | 4 | 0 | 17 | no provider |
 | MyGUI.ClipboardManager | menu | lua | 3 | 3 | 3 | none |
 | MyGUI.Colour | menu | construct | 7 | 4 | 3 | none |
 | MyGUI.ComboBox | menu | none | 10 | 0 | 29 | no provider |
 | MyGUI.DDContainer | menu | none | 4 | 0 | 3 | no provider |
+| MyGUI.DDItemState | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.EditBox | menu | lua | 7 | 0 | 34 | none |
 | MyGUI.EnumeratorLayerSnapshot | menu | lua | 3 | 0 | 2 | none |
 | MyGUI.EnumeratorWidgetPtrSnapshot | menu | steps | 3 | 0 | 2 | none |
@@ -30,26 +32,33 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.FloatPoint | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.FloatRect | menu | construct | 7 | 2 | 14 | none |
 | MyGUI.FloatSize | menu | construct | 5 | 2 | 11 | none |
+| MyGUI.FlowDirection | menu | none | 1 | 0 | 5 | no provider |
 | MyGUI.Gui | menu | steps | 3 | 0 | 11 | none |
 | MyGUI.ILayer | menu | lua | 3 | 0 | 4 | none |
 | MyGUI.ImageBox | menu | none | 4 | 0 | 11 | no provider |
-| MyGUI.InputManager | menu | lua | 3 | 0 | 20 | none |
+| MyGUI.InputManager | menu | lua | 3 | 3 | 22 | none |
 | MyGUI.IntCoord | menu | construct | 7 | 4 | 14 | none |
 | MyGUI.IntPoint | menu | construct | 5 | 4 | 9 | none |
 | MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
 | MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.ItemBox | menu | none | 4 | 0 | 14 | no provider |
+| MyGUI.KeyCode | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.LayerManager | menu | lua | 3 | 0 | 11 | none |
 | MyGUI.LayoutManager | menu | lua | 3 | 0 | 3 | none |
 | MyGUI.ListBox | menu | lua | 8 | 0 | 22 | none |
+| MyGUI.LogLevel | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.MenuBar | menu | none | 4 | 0 | 0 | no provider |
 | MyGUI.MenuControl | menu | none | 4 | 0 | 26 | no provider |
 | MyGUI.MenuItem | menu | none | 7 | 0 | 18 | no provider |
+| MyGUI.MenuItemType | menu | none | 1 | 0 | 3 | no provider |
+| MyGUI.MouseButton | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.MultiListBox | menu | none | 9 | 0 | 28 | no provider |
+| MyGUI.PixelFormat | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.PointerManager | menu | lua | 3 | 4 | 7 | none |
 | MyGUI.PopupMenu | menu | none | 4 | 0 | 0 | no provider |
 | MyGUI.ProgressBar | menu | none | 8 | 0 | 12 | no provider |
-| MyGUI.RenderManager | menu | lua | 3 | 2 | 3 | none |
+| MyGUI.RenderManager | menu | lua | 3 | 3 | 4 | none |
+| MyGUI.ResizingPolicy | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.ResourceManager | menu | lua | 3 | 2 | 6 | none |
 | MyGUI.ScrollBar | menu | none | 8 | 0 | 25 | no provider |
 | MyGUI.ScrollView | menu | none | 4 | 0 | 11 | no provider |
@@ -57,7 +66,10 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.TabControl | menu | none | 8 | 0 | 24 | no provider |
 | MyGUI.TabItem | menu | none | 4 | 0 | 1 | no provider |
 | MyGUI.TextBox | menu | lua | 6 | 0 | 11 | none |
+| MyGUI.TextureUsage | menu | none | 1 | 1 | 1 | no provider |
+| MyGUI.VertexColourType | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.Widget | menu | lua | 10 | 0 | 71 | none |
+| MyGUI.WidgetStyle | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.Window | menu | lua | 7 | 0 | 14 | none |
 
 ## Ogre
