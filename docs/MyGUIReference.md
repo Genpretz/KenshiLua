@@ -12,6 +12,14 @@ The **MyGUI** subsystem in KenshiLua provides a comprehensive set of UI bindings
 - **Lifecycle Safety**: All widgets instantiated from Lua are tracked automatically and cleaned up upon script reload or shutdown.
 - **Event Callbacks**: Unified event registration via `widget:on(eventType, handler)` and `widget:off(idOrEvent)` supporting clicks, text edits, drag/scroll, keys, and focus changes.
 
+### Calling Conventions
+
+Classes are moving one at a time to bindings generated from MyGUI's C++ headers. A generated class follows the C++ API, with these rules:
+- **Arguments a call fills**: as in C++, pass the object and the call fills it.
+- **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++.
+- **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.
+- **Arrays**: a member that passes an array through a pointer is not bound, because its declaration does not give the array's length; the [Unbound Reference](UnboundReference.md) lists it.
+
 ```text
 +-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+
 | Lua Script            | -----------------------------> | MyGUI Engine & Script Tracker |

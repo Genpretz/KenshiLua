@@ -38,10 +38,11 @@ docs_reference = "docs/MyGUIReference.md"
 
 [rules]
 unknown_pointer = "skip"
-# An argument a call fills is passed and filled as in C++. Returning number slots after the
-# result (out_scalars = "return") is approved for Ogre only so far.
+# An argument a call fills is passed and filled as in C++ (OgreBindingsPlan.md 4.7).
 out_params = "fill"
-out_scalars = "skip"
+# Documented deviation, approved for MyGUI 2026-11-10: Lua cannot change a number in place, so a
+# number, boolean or enum argument a call fills is left out in Lua and returned after the result.
+out_scalars = "return"
 static_methods = "class_table"
 constructors = "value_types_only"
 deny_patterns = ["_*"]
