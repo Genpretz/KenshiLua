@@ -25,10 +25,6 @@
 #include "Bindings/MyGUI/MenuBarBinding.h"
 #include "Bindings/MyGUI/PopupMenuBinding.h"
 #include "Bindings/MyGUI/MenuItemBinding.h"
-#include "Bindings/MyGUI/GuiBinding.h"
-#include "Bindings/MyGUI/LayoutManagerBinding.h"
-#include "Bindings/MyGUI/LayerManagerBinding.h"
-#include "Bindings/MyGUI/ILayerBinding.h"
 #include "Bindings/MyGUI/MyGUIEnumBinding.h"
 #include "Lua/BindingHelpers.h"
 
@@ -48,16 +44,6 @@ void MyGUIBinding::shutdown()
 // ============================================================================
 // Global Convenience Factory Helpers
 // ============================================================================
-
-static int global_createWidget(lua_State* L)
-{
-    return GuiBinding::createWidget(L);
-}
-
-static int global_createWidgetReal(lua_State* L)
-{
-    return GuiBinding::createWidgetReal(L);
-}
 
 static int global_createButton(lua_State* L)
 {
@@ -934,46 +920,6 @@ static int global_createPopupMenuReal(lua_State* L)
     return 1;
 }
 
-static int global_findWidget(lua_State* L)
-{
-    return GuiBinding::findWidget(L);
-}
-
-static int global_destroyWidget(lua_State* L)
-{
-    return GuiBinding::destroyWidget(L);
-}
-
-static int global_destroyWidgets(lua_State* L)
-{
-    return GuiBinding::destroyWidgets(L);
-}
-
-static int global_hidePointer(lua_State* L)
-{
-    return GuiBinding::hidePointer(L);
-}
-
-static int global_showPointer(lua_State* L)
-{
-    return GuiBinding::showPointer(L);
-}
-
-static int global_isPointerVisible(lua_State* L)
-{
-    return GuiBinding::isPointerVisible(L);
-}
-
-static int global_loadLayout(lua_State* L)
-{
-    return LayoutManagerBinding::loadLayout(L);
-}
-
-static int global_unloadLayout(lua_State* L)
-{
-    return LayoutManagerBinding::unloadLayout(L);
-}
-
 static int global_upLayerItem(lua_State* L)
 {
     return WidgetBinding::upLayerItem(L);
@@ -1032,10 +978,6 @@ void MyGUIBinding::registerBinding(lua_State* L)
     MenuItemBinding::registerBinding(L);       CHECK_BINDING_STACK(L, "MenuItemBinding");
 
     // 3. Register managers
-    GuiBinding::registerBinding(L);            CHECK_BINDING_STACK(L, "GuiBinding");
-    LayoutManagerBinding::registerBinding(L);  CHECK_BINDING_STACK(L, "LayoutManagerBinding");
-    LayerManagerBinding::registerBinding(L);   CHECK_BINDING_STACK(L, "LayerManagerBinding");
-    ILayerBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "ILayerBinding");
     registerMyGUIEnumBindings(L);              CHECK_BINDING_STACK(L, "MyGUIEnumBinding");
 
 #undef CHECK_BINDING_STACK
@@ -1080,17 +1022,6 @@ void MyGUIBinding::registerBinding(lua_State* L)
         { "createMenuBarReal",      global_createMenuBarReal },
         { "createPopupMenu",        global_createPopupMenu },
         { "createPopupMenuReal",    global_createPopupMenuReal },
-        { "createWidget",           global_createWidget },
-        { "createWidgetReal",       global_createWidgetReal },
-        { "findWidget",             global_findWidget },
-        { "findWidgetT",            global_findWidget },
-        { "destroyWidget",          global_destroyWidget },
-        { "destroyWidgets",         global_destroyWidgets },
-        { "hidePointer",            global_hidePointer },
-        { "showPointer",            global_showPointer },
-        { "isPointerVisible",       global_isPointerVisible },
-        { "loadLayout",             global_loadLayout },
-        { "unloadLayout",           global_unloadLayout },
         { "upLayerItem",            global_upLayerItem },
         { "bringToFront",           global_upLayerItem },
         { 0, 0 }

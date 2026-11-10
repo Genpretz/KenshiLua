@@ -1510,6 +1510,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClCompile Include="src\Bindings\MyGUI\FloatRectBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\FloatSizeBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\FlowDirectionBinding.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\GuiBinding.manual.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\ILayerBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\GuiBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\ImageBoxBinding.cpp" />
@@ -1521,6 +1522,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClCompile Include="src\Bindings\MyGUI\ItemBoxBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\KeyCodeBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\LayerManagerBinding.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\LayerManagerBinding.manual.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\LayoutManagerBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\ListBoxBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\LogLevelBinding.cpp" />

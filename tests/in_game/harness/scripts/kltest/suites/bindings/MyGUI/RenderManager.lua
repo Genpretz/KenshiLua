@@ -22,6 +22,7 @@ runner.register_menu_suite("bindings/MyGUI/RenderManager/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.RenderManager.getViewSize: the deprecated names still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local manager = MyGUI.RenderManager.getInstance()
         local size = manager:getViewSize()
         t.assert_equal(manager:getViewWidth(), size.width, "getViewWidth")
@@ -30,5 +31,6 @@ runner.register_menu_suite("bindings/MyGUI/RenderManager/cases", function(ctx)
         t.assert_true(width == size.width and height == size.height, "MyGUI.getViewSize returns two integers")
         t.assert_equal(MyGUI.getViewWidth(), size.width, "MyGUI.getViewWidth")
         t.assert_equal(MyGUI.getViewHeight(), size.height, "MyGUI.getViewHeight")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

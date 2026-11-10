@@ -1,63 +1,166 @@
+// GENERATED FILE - do not edit. Regenerate with: python tools/bindings/generate.py emit --library MyGUI --class ILayer
+// Source: MyGUI_ILayer.h class MyGUI::ILayer
+// Model: tools/bindings/models/MyGUI.json
 #include "pch.h"
+#include <MyGUI_ILayer.h>
 #include "Bindings/MyGUI/ILayerBinding.h"
 #include "Bindings/MyGUI/IntPointBinding.h"
 #include "Bindings/MyGUI/IntSizeBinding.h"
+#include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
 {
 
-static MyGUI::ILayer* getLayerInstance(lua_State* L)
+MyGUI::ILayer* ILayerBinding::getInstance(lua_State* L, int idx)
 {
-    return checkObject<MyGUI::ILayer>(L, 1, ILayerBinding::getMetatableName());
+    return checkObject<MyGUI::ILayer>(L, idx, ILayerBinding::getMetatableName());
 }
 
+// Methods
+
+// MyGUI::ILayer::getName() const -> const std::string &  [MyGUI_ILayer.h:30, inline]
 int ILayerBinding::getName(lua_State* L)
 {
-    lua_pushstring(L, getLayerInstance(L)->getName().c_str());
-    return 1;
+    MyGUI::ILayer* self = ILayerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const std::string& result = self->getName();
+        lua_pushlstring(L, result.c_str(), result.size());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ILayer::getName: %s", error.c_str());
 }
 
+// MyGUI::ILayer::getLayerNodeCount() const -> size_t  [MyGUI_ILayer.h:49, virtual]
 int ILayerBinding::getLayerNodeCount(lua_State* L)
 {
-    lua_pushinteger(L, (lua_Integer)getLayerInstance(L)->getLayerNodeCount());
-    return 1;
+    MyGUI::ILayer* self = ILayerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        size_t result = self->getLayerNodeCount();
+        lua_pushinteger(L, (lua_Integer)result);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ILayer::getLayerNodeCount: %s", error.c_str());
 }
 
-int ILayerBinding::getSize(lua_State* L)
-{
-    return pushValue<MyGUI::IntSize>(L, getLayerInstance(L)->getSize(), IntSizeBinding::getMetatableName());
-}
-
+// MyGUI::ILayer::getPosition(int _left, int _top) const -> MyGUI::IntPoint  [MyGUI_ILayer.h:57, virtual]
 int ILayerBinding::getPosition(lua_State* L)
 {
-    MyGUI::ILayer* layer = getLayerInstance(L);
-    int left = (int)luaL_checkinteger(L, 2);
-    int top = (int)luaL_checkinteger(L, 3);
-    return pushValue<MyGUI::IntPoint>(L, layer->getPosition(left, top), IntPointBinding::getMetatableName());
+    MyGUI::ILayer* self = ILayerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        int _left = (int)luaL_checkinteger(L, 2);
+        int _top = (int)luaL_checkinteger(L, 3);
+        MyGUI::types::TPoint<int> result = self->getPosition(_left, _top);
+        pushValue<MyGUI::types::TPoint<int> >(L, result, IntPointBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ILayer::getPosition: %s", error.c_str());
 }
 
-static int ILayer_tostring(lua_State* L)
+// MyGUI::ILayer::getSize() const -> const MyGUI::IntSize &  [MyGUI_ILayer.h:60, virtual]
+int ILayerBinding::getSize(lua_State* L)
 {
-    void** ud = (void**)lua_touserdata(L, 1);
-    return genericTostringPtr(L, "MyGUI.ILayer", ud ? *ud : nullptr);
+    MyGUI::ILayer* self = ILayerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const MyGUI::types::TSize<int>& result = self->getSize();
+        pushValue<MyGUI::types::TSize<int> >(L, result, IntSizeBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ILayer::getSize: %s", error.c_str());
+}
+
+/*
+Skipped methods needing manual binding:
+  line 18: Type * castType(...) - template method
+  line 18: const Type * castType(...) - template method
+  line 18: const std::string & getClassTypeName(...) - macro-generated member (MYGUI_RTTI_BASE)
+  line 18: const std::string & getTypeName(...) - macro-generated member (MYGUI_RTTI_BASE)
+  line 18: bool isType(...) - macro-generated member (MYGUI_RTTI_BASE)
+  line 18: bool isType(...) - template method
+  line 21: const std::string & getClassTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 21: const std::string & getTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 21: bool isType(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 21: bool isType(...) - template method
+  line 24: const std::string & getClassTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 24: const std::string & getTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 24: bool isType(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 24: bool isType(...) - template method
+  line 27: void serialization(...) - returns unbound MyGUI type xml::ElementPtr (tier 3)
+  line 28: void deserialization(...) - returns unbound MyGUI type xml::ElementPtr (tier 3)
+  line 35: void setName(...) - renames a layer the game finds by name
+  line 40: MyGUI::ILayerNode * createChildItemNode(...) - returns unbound MyGUI type MyGUI::ILayerNode (tier 3)
+  line 41: void destroyChildItemNode(...) - returns unbound MyGUI type MyGUI::ILayerNode (tier 3)
+  line 44: void upChildItemNode(...) - returns unbound MyGUI type MyGUI::ILayerNode (tier 3)
+  line 47: MyGUI::EnumeratorILayerNode getEnumerator(...) - returns unbound MyGUI type MyGUI::EnumeratorILayerNode (tier 3)
+  line 51: MyGUI::ILayerNode * getLayerNodeAt(...) - returns unbound MyGUI type MyGUI::ILayerNode (tier 3)
+  line 54: MyGUI::ILayerItem * getLayerItemByPoint(...) - returns unbound MyGUI type MyGUI::ILayerItem (tier 3)
+  line 63: void renderToTarget(...) - returns unbound MyGUI type MyGUI::IRenderTarget (tier 3)
+  line 65: void resizeView(...) - the game calls it when the window resizes
+*/
+
+// Registration
+
+int ILayerBinding::tostring(lua_State* L)
+{
+    return genericTostringPtr(L, "MyGUI.ILayer", (void*)getInstance(L, 1));
 }
 
 void ILayerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
-        { "__tostring", ILayer_tostring },
-        { "__gc", noopGc },
+        { "__gc",       noopGc },
+        { "__tostring", ILayerBinding::tostring },
         { 0, 0 }
     };
+
     static const luaL_Reg methods[] = {
-        { "getName",           getName },
-        { "getLayerNodeCount", getLayerNodeCount },
-        { "getSize",           getSize },
-        { "getPosition",       getPosition },
+        { "getName", ILayerBinding::getName },
+        { "getLayerNodeCount", ILayerBinding::getLayerNodeCount },
+        { "getPosition", ILayerBinding::getPosition },
+        { "getSize", ILayerBinding::getSize },
         { 0, 0 }
     };
-    registerClass(L, getMetatableName(), meta, methods, genericPropertyIndex, genericPropertyNewIndex);
+
+    registerClass(
+        L,
+        ILayerBinding::getMetatableName(),
+        meta,
+        methods,
+        genericPropertyIndex,
+        genericPropertyNewIndex
+    );
+
+    luaL_getmetatable(L, ILayerBinding::getMetatableName());
+    lua_newtable(L);
+    lua_setfield(L, -2, "__getters");
+
+    lua_newtable(L);
+    lua_setfield(L, -2, "__setters");
+    lua_pop(L, 1);
 }
 
 } // namespace KenshiLua

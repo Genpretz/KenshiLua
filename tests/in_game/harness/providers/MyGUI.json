@@ -87,7 +87,7 @@
       "cleanup": "instance:destroy()"
     },
     "MyGUI.Widget": {
-      "lua": "return MyGUI.createWidget(\"Widget\", \"PanelEmpty\", 0, 0, 16, 16, MyGUI.Align.Default, \"Window\", \"kltest_baseline_widget\")",
+      "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"Widget\", \"PanelEmpty\", 0, 0, 16, 16, MyGUI.Align.Default, \"Window\", \"kltest_baseline_widget\")",
       "cleanup": "instance:destroy()"
     },
     "MyGUI.Window": {

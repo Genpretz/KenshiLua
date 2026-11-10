@@ -52,19 +52,8 @@
                 "createTabControlReal": "Creates a multi-tab container (TabControl) widget with relative coordinates (0.0 to 1.0).",
                 "createTextBox": "Creates a static text label (TextBox) widget with integer pixel coordinates.",
                 "createTextBoxReal": "Creates a static text label (TextBox) widget with relative coordinates (0.0 to 1.0).",
-                "createWidget": "Creates a widget of the specified type with integer pixel coordinates, skin, and alignment on a parent widget or layer.",
-                "createWidgetReal": "Creates a widget of the specified type with relative coordinates (0.0 to 1.0), skin, and alignment on a parent widget or layer.",
                 "createWindow": "Creates a Window widget with integer pixel coordinates on the specified layer.",
                 "createWindowReal": "Creates a Window widget with relative coordinates (0.0 to 1.0) on the specified layer.",
-                "destroyWidget": "Destroys the specified widget, removing it from its parent and layer and freeing its resources.",
-                "destroyWidgets": "Destroys a list of widgets, removing each from its parent and layer and freeing resources.",
-                "findWidget": "Finds an existing widget by its unique string name across all layers.",
-                "findWidgetT": "Finds an existing widget by its unique string name and wraps it in its specific widget class.",
-                "hidePointer": "Hides the graphical mouse cursor pointer.",
-                "isPointerVisible": "Returns true if the graphical mouse cursor pointer is currently visible.",
-                "loadLayout": "Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.",
-                "showPointer": "Shows the graphical mouse cursor pointer.",
-                "unloadLayout": "Destroys all widgets created by a previous loadLayout call.",
                 "upLayerItem": "Moves the specified widget to the top of its layer rendering order within its current depth."
             },
             "properties": {
@@ -358,36 +347,28 @@
             }
         },
         "MyGUI.Gui": {
-            "description": "Root GUI system manager providing widget creation, lookup, hierarchy enumeration, and pointer controls.",
+            "description": "Singleton that creates, finds and destroys root widgets.",
             "methods": {
-                "createWidget": "Creates a new widget using absolute pixel coordinates and attaches it to a layer or parent widget.",
-                "createWidgetReal": "Creates a new widget using relative normalized [0..1] coordinates and attaches it to a layer or parent widget.",
-                "destroyWidget": "Destroys the specified widget, cleaning up its children and removing it from the GUI hierarchy.",
-                "destroyWidgets": "Destroys an array table of widgets and cleans up their hierarchies.",
-                "findWidget": "Finds a widget by its unique name across all layers, returning nil if not found.",
-                "findWidgetT": "Alias of findWidget.",
-                "getEnumerator": "Returns an enumerator over a copy of the root widgets, taken now. Widgets created later are not included.",
-                "getInstance": "Returns the singleton instance of Gui.",
-                "hidePointer": "Hides the mouse pointer cursor via PointerManager.",
-                "isPointerVisible": "Returns whether the mouse pointer cursor is currently visible.",
-                "showPointer": "Shows the mouse pointer cursor via PointerManager."
-            },
-            "properties": {}
-        },
-        "MyGUI.GuiStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.Gui instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.Gui instance, or nil if uninitialized."
+                "createWidgetRealT": "Creates a root widget like createWidgetT, with a FloatCoord or left/top/width/height relative to the view (0 to 1).",
+                "createWidgetT": "Creates a root widget of the named type (`Button`, `Window`, ...) with a skin, an IntCoord or left/top/width/height in pixels, a `MyGUI.Align`, a layer and an optional name. Widgets a script creates are destroyed when the script reloads.",
+                "destroyChildWidget": "Destroys a root widget and its children.",
+                "destroyWidget": "Destroys the widget and its children; its Lua callbacks are released.",
+                "destroyWidgets": "Destroys every widget of the array.",
+                "findWidgetT": "Returns the widget with this name. With throw true (the default) a missing widget raises an error; with false it returns nil.",
+                "getClassTypeName": "Returns the singleton's class name, `Gui`.",
+                "getEnumerator": "Returns an enumerator over the root widgets: call next() then current().",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created."
             },
             "properties": {}
         },
         "MyGUI.ILayer": {
-            "description": "A MyGUI layer, borrowed from the LayerManager.",
+            "description": "A layer widgets are drawn on, borrowed from the LayerManager.",
             "methods": {
-                "getLayerNodeCount": "Returns total number of root widget nodes attached to the layer.",
-                "getName": "Returns name identifier of the layer.",
-                "getPosition": "Converts a screen position to a position in this layer.",
-                "getSize": "Returns dimensions (IntSize) of the layer."
+                "getName": "Returns the layer's name.",
+                "getLayerNodeCount": "Returns the number of item nodes on the layer.",
+                "getPosition": "Returns the layer position of a screen point.",
+                "getSize": "Returns the layer's size."
             },
             "properties": {}
         },
@@ -553,42 +534,35 @@
             "properties": {}
         },
         "MyGUI.LayerManager": {
-            "description": "Singleton manager organizing widgets into distinct rendering layers with defined Z-order and depth stacking.",
+            "description": "Singleton holding the layers widgets are drawn on.",
             "methods": {
-                "attachToLayerNode": "Attaches a root widget to the named layer. Raises an error if the layer does not exist.",
-                "detachFromLayer": "Detaches the widget from its current layer.",
-                "getByName": "Returns the named layer. A missing layer raises an error unless throw is false, which returns nil instead.",
-                "getCategoryName": "Returns the configuration category name for layers ('Layer').",
-                "getEnumerator": "Returns an enumerator over a copy of the layers, in drawing order, taken now. A layer MyGUI replaces later is not detected, so walk the layers when you need them instead of keeping the enumerator.",
-                "getInstance": "Returns the singleton instance of LayerManager.",
-                "getLayer": "Returns the layer at a 0-based index, in drawing order. Raises an error for an index outside 0 to getLayerCount() - 1.",
-                "getLayerCount": "Returns total number of configured layers.",
-                "getWidgetFromPoint": "Returns the top visible and enabled widget at the screen position.",
-                "isExist": "Returns true if a layer with the specified name exists.",
-                "upLayerItem": "Moves the widget to the top of its layer."
-            },
-            "properties": {}
-        },
-        "MyGUI.LayerManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.LayerManager instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.LayerManager instance, or nil if uninitialized."
+                "attachToLayerNode": "Moves a widget to the named layer.",
+                "createLayerAt": "Creates a layer of a type (such as `OverlappedLayer`) at an index and returns it.",
+                "detachFromLayer": "Removes a widget from its layer.",
+                "getByName": "Returns the named layer. With throw true (the default) a missing layer raises an error; with false it returns nil.",
+                "getCategoryName": "Returns the XML category name layers are loaded under.",
+                "getClassTypeName": "Returns the singleton's class name, `LayerManager`.",
+                "getEnumerator": "Returns an enumerator over the layers: call next() then current().",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
+                "getLayer": "Returns the layer at a 0-based index.",
+                "getLayerCount": "Returns the number of layers.",
+                "getWidgetFromPoint": "Returns the top widget at a screen point, or nil.",
+                "isExist": "Returns true when a layer of that name exists.",
+                "upLayerItem": "Brings a widget to the front of its layer."
             },
             "properties": {}
         },
         "MyGUI.LayoutManager": {
-            "description": "Singleton manager that parses and instantiates XML layout files into widget hierarchies.",
+            "description": "Singleton that loads MyGUI layout files.",
             "methods": {
-                "getInstance": "Returns the singleton instance of LayoutManager.",
-                "loadLayout": "Loads an XML layout file, instantiating root widgets with an optional prefix and parent widget.",
-                "unloadLayout": "Destroys all widgets in the given layout table and frees their resources."
-            },
-            "properties": {}
-        },
-        "MyGUI.LayoutManagerStatic": {
-            "description": "Static interface table for accessing the singleton MyGUI.LayoutManager instance.",
-            "methods": {
-                "getInstance": "Returns the singleton MyGUI.LayoutManager instance, or nil if uninitialized."
+                "getClassTypeName": "Returns the singleton's class name, `LayoutManager`.",
+                "getCurrentLayout": "Returns the name of the layout being loaded, or an empty string.",
+                "getInstance": "Returns the singleton; raises an error if it has not been created.",
+                "getInstancePtr": "Returns the singleton, or nil if it has not been created.",
+                "isExist": "Returns true when a layout resource of that name exists.",
+                "loadLayout": "Loads a layout file and returns its root widgets as an array. Names get the prefix, and the widgets are children of parent when given. The widgets are destroyed when the script reloads.",
+                "unloadLayout": "Destroys the widgets of a loaded layout (the array loadLayout returned)."
             },
             "properties": {}
         },

@@ -43,6 +43,9 @@ out_params = "fill"
 # Documented deviation, approved for MyGUI 2026-11-10: Lua cannot change a number in place, so a
 # number, boolean or enum argument a call fills is left out in Lua and returned after the result.
 out_scalars = "return"
+# Members whose non-const reference argument the callee only reads: MyGUI's unloadLayout passes
+# its vector on to WidgetManager::destroyWidgets(const VectorWidgetPtr&).
+read_only_references = ["MyGUI::LayoutManager::unloadLayout"]
 static_methods = "class_table"
 constructors = "value_types_only"
 deny_patterns = ["_*"]
@@ -50,7 +53,8 @@ exceptions = "MyGUI::Exception"
 
 [types]
 singletons = ["MyGUI::ClipboardManager", "MyGUI::ResourceManager", "MyGUI::SkinManager", "MyGUI::PointerManager",
-              "MyGUI::RenderManager"]
+              "MyGUI::RenderManager", "MyGUI::InputManager", "MyGUI::Gui", "MyGUI::LayerManager",
+              "MyGUI::LayoutManager"]
 scalar_aliases = ["MyGUI::uint8", "MyGUI::uint16", "MyGUI::uint32", "MyGUI::uint", "MyGUI::Char"]
 # Structs wrapping a nested enum Enum. Documented deviation, approved 2026-11-10: in Lua they are
 # the integer of their Enum (MyGUI.Align.Center), and their member functions sit on the constant
@@ -67,6 +71,11 @@ enum_structs = ["MyGUI::Align",
                 "MyGUI::TextureUsage",
                 "MyGUI::VertexColourType",
                 "MyGUI::WidgetStyle"]
+
+# Documented deviation, approved 2026-11-10: a std::vector of widgets passed or returned by value is a
+# 1-based Lua array, as loadLayout returned before the regeneration.
+[types.lua_arrays."MyGUI::VectorWidgetPtr"]
+element = "MyGUI::Widget *"
 
 [types.strings."std::string"]
 push = "lua_pushlstring(L, {expr}.c_str(), {expr}.size());"
@@ -186,7 +195,14 @@ legacy = true
 
 [[classes]]
 name = "MyGUI::Gui"
-legacy = true
+# Widgets a script creates are destroyed when it reloads (MyGuiTypes.h).
+after_call = { createWidgetT = "MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);", createWidgetRealT = "MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);" }
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
+frameEvent = "re-enters render loop"
+destroyAllChildWidget = "destroys every root widget, the game's interface included"
+getEnumerator = "manual binding (published contract) in GuiBinding.manual.cpp"
 
 [[classes]]
 name = "MyGUI::ClipboardManager"
@@ -202,11 +218,18 @@ shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::LayerManager"
-legacy = true
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
+resizeView = "the game calls it when the window resizes"
+getEnumerator = "manual binding (published contract) in LayerManagerBinding.manual.cpp"
 
 [[classes]]
 name = "MyGUI::LayoutManager"
-legacy = true
+after_call = { loadLayout = "MyGUIBindings::trackCreatedWidgets(L, result);" }
+[classes.deny]
+initialise = "owned by the game's startup and shutdown"
+shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::PointerManager"
@@ -234,7 +257,9 @@ shutdown = "owned by the game's startup and shutdown"
 
 [[classes]]
 name = "MyGUI::ILayer"
-legacy = true
+[classes.deny]
+setName = "renames a layer the game finds by name"
+resizeView = "the game calls it when the window resizes"
 
 [[classes]]
 name = "MyGUI::Colour"

@@ -8,7 +8,7 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 54 | 27 | 0 | 27 | 669 | 80 | 589 | 233 | 47 |
+| MyGUI | 54 | 27 | 0 | 27 | 675 | 88 | 587 | 233 | 55 |
 | Ogre | 68 | 57 | 11 | 0 | 1453 | 79 | 1374 | 264 | 52 |
 
 ## MyGUI
@@ -33,7 +33,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.FloatRect | menu | construct | 7 | 2 | 14 | none |
 | MyGUI.FloatSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.FlowDirection | menu | none | 1 | 0 | 5 | no provider |
-| MyGUI.Gui | menu | steps | 3 | 0 | 11 | none |
+| MyGUI.Gui | menu | steps | 3 | 4 | 6 | none |
 | MyGUI.ILayer | menu | lua | 3 | 0 | 4 | none |
 | MyGUI.ImageBox | menu | none | 4 | 0 | 11 | no provider |
 | MyGUI.InputManager | menu | lua | 3 | 3 | 22 | none |
@@ -43,8 +43,8 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.ItemBox | menu | none | 4 | 0 | 14 | no provider |
 | MyGUI.KeyCode | menu | none | 1 | 1 | 0 | no provider |
-| MyGUI.LayerManager | menu | lua | 3 | 0 | 11 | none |
-| MyGUI.LayoutManager | menu | lua | 3 | 0 | 3 | none |
+| MyGUI.LayerManager | menu | lua | 3 | 2 | 12 | none |
+| MyGUI.LayoutManager | menu | lua | 3 | 2 | 5 | none |
 | MyGUI.ListBox | menu | lua | 8 | 0 | 22 | none |
 | MyGUI.LogLevel | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.MenuBar | menu | none | 4 | 0 | 0 | no provider |

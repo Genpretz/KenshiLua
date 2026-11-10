@@ -1017,6 +1017,12 @@ class LibraryTypeMapper:
                     return "integer", False
         if base in self.string_types or self.qualify(base) in self.string_types:
             return "string", False
+        arrays = getattr(self.config, "lua_arrays", {})
+        for candidate in (base, self.qualify(base)):
+            if candidate in arrays and pointers == 0:
+                # A std::vector passed by value is a Lua array of its elements (binding.toml lua_arrays).
+                element, _ = self.lua_type(arrays[candidate]["element"])
+                return element + "[]", False
         for mapping in (self.table_types, self.value_types):
             for candidate in (base, self.qualify(base)):
                 if candidate in mapping:

@@ -33,6 +33,7 @@ runner.register_menu_suite("bindings/MyGUI/PointerManager/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.PointerManager.isVisible: the deprecated names still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local manager = MyGUI.PointerManager.getInstance()
         t.assert_equal(manager:getVisible(), manager:isVisible(), "getVisible reads isVisible")
         t.assert_equal(tostring(manager:getInstance()), tostring(manager), "getInstance on the instance")
@@ -41,5 +42,6 @@ runner.register_menu_suite("bindings/MyGUI/PointerManager/cases", function(ctx)
         MyGUI.clearPointer()
         manager:clearPointer()
         t.assert_equal(manager:getDefaultPointer(), pointer, "the old helpers change nothing else")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

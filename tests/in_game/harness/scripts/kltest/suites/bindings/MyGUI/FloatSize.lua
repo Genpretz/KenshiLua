@@ -11,9 +11,11 @@ runner.register_menu_suite("bindings/MyGUI/FloatSize/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.FloatSize.height: the deprecated new, w and h aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local s = MyGUI.FloatSize.new(0.25, 0.75)
         t.assert_near(s.h, 0.75, 1e-6, "h reads height")
         s.w = 0.5
         t.assert_near(s.width, 0.5, 1e-6, "w writes width")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

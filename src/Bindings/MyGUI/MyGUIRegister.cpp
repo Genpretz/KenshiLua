@@ -11,12 +11,16 @@
 #include "Bindings/MyGUI/FloatRectBinding.h"
 #include "Bindings/MyGUI/FloatSizeBinding.h"
 #include "Bindings/MyGUI/FlowDirectionBinding.h"
+#include "Bindings/MyGUI/GuiBinding.h"
+#include "Bindings/MyGUI/ILayerBinding.h"
 #include "Bindings/MyGUI/InputManagerBinding.h"
 #include "Bindings/MyGUI/IntCoordBinding.h"
 #include "Bindings/MyGUI/IntPointBinding.h"
 #include "Bindings/MyGUI/IntRectBinding.h"
 #include "Bindings/MyGUI/IntSizeBinding.h"
 #include "Bindings/MyGUI/KeyCodeBinding.h"
+#include "Bindings/MyGUI/LayerManagerBinding.h"
+#include "Bindings/MyGUI/LayoutManagerBinding.h"
 #include "Bindings/MyGUI/LogLevelBinding.h"
 #include "Bindings/MyGUI/MenuItemTypeBinding.h"
 #include "Bindings/MyGUI/MouseButtonBinding.h"
@@ -34,6 +38,8 @@
 namespace KenshiLua
 {
 void registerManual_MyGUI(lua_State* L);
+void registerManual_Gui(lua_State* L);
+void registerManual_LayerManager(lua_State* L);
 
 static void registerInheritance(lua_State* L)
 {
@@ -51,12 +57,18 @@ void MyGUIBindings::registerAll(lua_State* L)
     FloatRectBinding::registerBinding(L);
     FloatSizeBinding::registerBinding(L);
     FlowDirectionBinding::registerBinding(L);
+    GuiBinding::registerBinding(L);
+    registerManual_Gui(L);
+    ILayerBinding::registerBinding(L);
     InputManagerBinding::registerBinding(L);
     IntCoordBinding::registerBinding(L);
     IntPointBinding::registerBinding(L);
     IntRectBinding::registerBinding(L);
     IntSizeBinding::registerBinding(L);
     KeyCodeBinding::registerBinding(L);
+    LayerManagerBinding::registerBinding(L);
+    registerManual_LayerManager(L);
+    LayoutManagerBinding::registerBinding(L);
     LogLevelBinding::registerBinding(L);
     MenuItemTypeBinding::registerBinding(L);
     MouseButtonBinding::registerBinding(L);

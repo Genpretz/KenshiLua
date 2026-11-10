@@ -21,6 +21,7 @@ runner.register_menu_suite("bindings/MyGUI/SkinManager/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.SkinManager.getDefaultSkin: the deprecated names still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local skins = MyGUI.SkinManager.getInstance()
         local resources = MyGUI.ResourceManager.getInstance()
         local default = skins:getDefaultSkin()
@@ -30,5 +31,6 @@ runner.register_menu_suite("bindings/MyGUI/SkinManager/cases", function(ctx)
             t.assert_equal(MyGUI.isSkinExist(name), skins:isExist(name) or resources:isExist(name), "MyGUI.isSkinExist(" .. name .. ")")
         end
         t.assert_equal(tostring(skins:getInstance()), tostring(skins), "getInstance on the instance")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

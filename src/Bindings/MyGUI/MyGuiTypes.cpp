@@ -107,6 +107,26 @@ void trackLuaCreatedWidget(lua_State* L, MyGUI::Widget* widget, MyGUI::Widget* p
     }
 }
 
+void trackCreatedWidget(lua_State* L, MyGUI::Widget* widget, const std::string& type, const std::string& skin)
+{
+    validateWidgetSkin(type, skin);
+    if (widget)
+    {
+        trackLuaCreatedWidget(L, widget, widget->getParent());
+    }
+}
+
+void trackCreatedWidgets(lua_State* L, const MyGUI::VectorWidgetPtr& widgets)
+{
+    for (size_t i = 0; i < widgets.size(); ++i)
+    {
+        if (widgets[i])
+        {
+            trackLuaCreatedWidget(L, widgets[i], widgets[i]->getParent());
+        }
+    }
+}
+
 void untrackLuaCreatedWidget(MyGUI::Widget* widget)
 {
     if (!widget) return;

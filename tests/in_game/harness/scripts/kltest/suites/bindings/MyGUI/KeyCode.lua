@@ -5,6 +5,7 @@ local runner = require("kltest.runner")
 runner.register_menu_suite("bindings/MyGUI/KeyCode/cases", function(ctx)
     ctx.test("MyGUI.KeyCode.getValue: every key of the header is a constant", function(t)
         local count = 0
+        ---@diagnostic disable-next-line: param-type-mismatch -- the enum table is a table at run time
         for _, value in pairs(MyGUI.KeyCode) do
             if type(value) == "number" then
                 count = count + 1

@@ -36,10 +36,12 @@ runner.register_menu_suite("bindings/MyGUI/IntPoint/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.IntPoint.top: the deprecated new, x and y aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local p = MyGUI.IntPoint.new(5)
         t.assert_true(p == MyGUI.IntPoint(5, 0), "new defaults a missing argument to 0")
         t.assert_equal(p.x, 5, "x reads left")
         p.y = 9
         t.assert_equal(p.top, 9, "y writes top")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

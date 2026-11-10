@@ -620,6 +620,8 @@ class Planner:
             if all(element.category in ("bool", "integer", "number", "enum") for element in ref.pair_elements()):
                 return ""
             return "unsupported return type (%s)" % ref.bare
+        if cat == "array":
+            return ""
         if cat == "library_unbound":
             return "returns unbound %s type %s (tier 3)" % (self.config.name, ref.bare)
         if cat == "lightuserdata":
@@ -668,6 +670,11 @@ class Planner:
             return "", "unsupported arg type (%s)" % ref.bare, False, False
         if cat == "library_unbound":
             return "", "returns unbound %s type %s (tier 3)" % (self.config.name, ref.bare), False, False
+        if cat == "array":
+            key = "%s::%s" % (member.declared_in, member.name) if member is not None else ""
+            if ref.reference and not ref.const and key not in self.config.read_only_references:
+                return "", "out parameter (%s %s)" % (raw.get("type", "?"), raw.get("name", "")), False, False
+            return "array", "", False, False
         if ref.is_raw_scalar_pointer() or ref.array:
             return "", "raw pointer argument or return", False, False
         return "", "unsupported arg type (%s)" % ref.bare, False, False
@@ -1236,6 +1243,20 @@ class Renderer:
             spec = self.config.tables[ref.detail]
             lines.append("%s %s;" % (cpp03(ref.detail), name))
             lines.append("%s(L, %d, %s);" % (spec["check"], idx, name))
+        elif strategy == "array":
+            element = self.array_element(ref)
+            item = ParamPlan(element, "item", None, [], "bound")
+            lines.append("%s %s;" % (cpp03(ref.detail), name))
+            lines.append("luaL_checktype(L, %d, LUA_TTABLE);" % idx)
+            lines.append("for (int i = 1, n = (int)lua_objlen(L, %d); i <= n; ++i)" % idx)
+            lines.append("{")
+            lines.append("    lua_rawgeti(L, %d, i);" % idx)
+            inner = []
+            self.read_param(item, -1, inner)
+            lines.extend("    " + text for text in inner)
+            lines.append("    %s.push_back(item);" % name)
+            lines.append("    lua_pop(L, 1);")
+            lines.append("}")
         elif strategy == "in_ptr_value":
             read = "checkObject<%s>(L, %d, %s)" % (cpp03(ref.detail), idx, self.meta_expr(ref.detail))
             if param.nullable:
@@ -1244,6 +1265,13 @@ class Renderer:
                 lines.append("const %s* %s = %s;" % (cpp03(ref.detail), name, read))
         else:
             raise EmitError("no reader for strategy %s" % strategy)
+
+    def array_element(self, ref):
+        """TypeRef of a Lua array's element (MyGUI::Widget * for MyGUI::VectorWidgetPtr)."""
+        element = self.config.lua_arrays[ref.detail]["element"]
+        bare = element.replace("*", "").strip()
+        return TypeRef({"type": element, "canonical": element, "base": bare, "base_kind": "class",
+                        "pointer": element.count("*")}, self.env, self.plan.qualified)
 
     def default_init(self, ref, inner):
         if inner == "enum" and ref.detail in self.config.enum_structs:
@@ -1320,6 +1348,16 @@ class Renderer:
                 lines.append("%s(L, %s);" % (hook, pointer))
             else:
                 lines.append("pushObject<%s>(L, %s, %s);" % (cpp03(ref.detail), pointer, self.meta_expr(ref.detail)))
+        elif cat == "array":
+            element = self.array_element(ref)
+            lines.append("lua_createtable(L, (int)%s.size(), 0);" % expr)
+            lines.append("for (size_t i = 0; i < %s.size(); ++i)" % expr)
+            lines.append("{")
+            inner = []
+            self.push_lines(element, "%s[i]" % expr, inner)
+            lines.extend("    " + text for text in inner)
+            lines.append("    lua_rawseti(L, -2, (int)i + 1);")
+            lines.append("}")
         elif cat == "lightuserdata":
             lines.append("if (!%s) lua_pushnil(L); else lua_pushlightuserdata(L, (void*)%s);" % (expr, expr))
         elif cat == "pair":
@@ -1453,8 +1491,10 @@ class Renderer:
             pushed = 1
         elif ret.is_void:
             lines.append("%s;" % call)
+            self.after_call_lines(member, lines)
         else:
             lines.append(self.result_declaration(ret, call))
+            self.after_call_lines(member, lines)
             pushed = self.push_lines(ret, "result", lines)
         if self.plan.is_table and member.kind == "method" and not member.is_const:
             lines.append("%s_store(L, 1, self);" % self.plan.lua_name)
@@ -1466,6 +1506,11 @@ class Renderer:
         for param in returned:
             pushed += self.push_lines(param.ref, param.name, lines)
         lines.append("return %d;" % pushed)
+
+    def after_call_lines(self, member, lines):
+        statement = self.plan.rule.after_call.get(member.name)
+        if statement:
+            lines.append(statement.strip())
 
     def member_label(self, member):
         return "%s::%s" % (member.declared_in if self.plan.kind != "shared_ptr" else self.plan.wrapped, member.name)
@@ -1479,6 +1524,8 @@ class Renderer:
             return "lua_type(L, %d) == LUA_TNUMBER" % idx
         if strategy == "string":
             return "lua_type(L, %d) == LUA_TSTRING" % idx
+        if strategy == "array":
+            return "lua_istable(L, %d)" % idx
         if strategy == "bool":
             return "lua_type(L, %d) == LUA_TBOOLEAN" % idx
         if strategy == "table":
@@ -2426,6 +2473,8 @@ def emit_library(config, model, project_root=PROJECT_ROOT, classes=None, all_cla
                 path.unlink()
                 result.deleted.append(path)
         if update_project:
+            # A hand-written <Class>Binding.manual.cpp companion compiles with its generated file.
+            expected |= {plan.binding + ".manual.cpp" for plan in plans if plan.manual}
             changed = project_module.sync_project_items(pathlib.Path(project_root), config, expected)
             result.notes.extend(changed)
     return result
@@ -2461,5 +2510,6 @@ def check_library(config, model, project_root=PROJECT_ROOT, models_dir=MODELS_DI
     for path in sorted(config.source_dir.glob("*.cpp")) + sorted(config.source_dir.glob("*.h")):
         if path.name not in files and is_managed_file(path):
             problems.append("%s is generated but no longer produced; delete it or restore its class" % path.relative_to(project_root).as_posix())
-    problems.extend(project_module.missing_project_items(pathlib.Path(project_root), config, set(files)))
+    companions = {plan.binding + ".manual.cpp" for plan in plans if plan.manual}
+    problems.extend(project_module.missing_project_items(pathlib.Path(project_root), config, set(files) | companions))
     return problems

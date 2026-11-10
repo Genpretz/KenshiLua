@@ -253,6 +253,8 @@ class TypeRef:
             return "enum", base
         if base in config.enum_structs and not self.pointer:
             return "enum", base
+        if not self.pointer and bare in config.lua_arrays:
+            return "array", bare
         # Pointers to table and value types keep their category (the pointer flag makes them a
         # raw-pointer return or an out parameter) instead of falling through to "bound".
         if base in config.tables:

@@ -16,9 +16,11 @@ runner.register_menu_suite("bindings/MyGUI/IntSize/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.IntSize.height: the deprecated new, w and h aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local s = MyGUI.IntSize.new(5, 6)
         t.assert_equal(s.w, 5, "w reads width")
         s.h = 9
         t.assert_equal(s.height, 9, "h writes height")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

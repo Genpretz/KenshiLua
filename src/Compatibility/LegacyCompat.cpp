@@ -6,7 +6,7 @@
 #include "Bindings/Kenshi/RootObjectFactoryBinding.h"
 #include "Bindings/Kenshi/CharStatsBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
-#include "Bindings/MyGUI/LayoutManagerBinding.h"
+#include "Bindings/MyGUI/MyGuiTypes.h"
 #include <MyGUI.h>
 
 #include <lua.hpp>
@@ -988,6 +988,198 @@ namespace KenshiLua
                 return lua_gettop(L);
             }
 
+            // Gui and LayoutManager forms the generated bindings replaced, with their old behaviour:
+            // the receiver is optional, findWidget returns nil for a missing widget, and created
+            // widgets are tracked so they are destroyed when the script reloads.
+            static bool calledOnInstance(lua_State* L)
+            {
+                return lua_isuserdata(L, 1) && !MyGUIBindings::toWidget(L, 1);
+            }
+
+            static int legacyCreateWidget(lua_State* L, bool relative)
+            {
+                const int idx = lua_isuserdata(L, 1) ? 2 : 1;
+                const char* type = luaL_checkstring(L, idx);
+                MyGUIBindings::WidgetCreateParams p = MyGUIBindings::parseWidgetParams(L, idx + 1, "Default", relative);
+                MyGUIBindings::validateWidgetSkin(type, p.skin);
+                if (!MyGUI::Gui::getInstancePtr())
+                    return luaL_error(L, "MyGUI is not initialized");
+                MyGUI::Widget* widget = nullptr;
+                if (relative)
+                {
+                    widget = p.parent
+                        ? p.parent->createWidgetRealT(type, p.skin, p.relLeft, p.relTop, p.relWidth, p.relHeight, p.align, p.name)
+                        : MyGUI::Gui::getInstance().createWidgetRealT(type, p.skin, p.relLeft, p.relTop, p.relWidth, p.relHeight,
+                            p.align, p.layer, p.name);
+                }
+                else
+                {
+                    widget = p.parent
+                        ? p.parent->createWidgetT(type, p.skin, p.left, p.top, p.width, p.height, p.align, p.name)
+                        : MyGUI::Gui::getInstance().createWidgetT(type, p.skin, p.left, p.top, p.width, p.height,
+                            p.align, p.layer, p.name);
+                }
+                if (!widget)
+                {
+                    lua_pushnil(L);
+                    return 1;
+                }
+                MyGUIBindings::trackLuaCreatedWidget(L, widget, p.parent);
+                return MyGUIBindings::pushWidget(L, widget);
+            }
+
+            static int lua_compat_guiCreateWidget(lua_State* L)
+            {
+                if (lua_isuserdata(L, 1))
+                    warnManagerAlias(L, "Gui:createWidget(type, skin, ...)", "Gui:createWidgetT(type, skin, coord, align, layer, name)");
+                else
+                    warnManagerAlias(L, "MyGUI.createWidget(type, skin, ...)",
+                        "MyGUI.Gui.getInstance():createWidgetT(type, skin, coord, align, layer, name)");
+                return legacyCreateWidget(L, false);
+            }
+
+            static int lua_compat_guiCreateWidgetReal(lua_State* L)
+            {
+                if (lua_isuserdata(L, 1))
+                    warnManagerAlias(L, "Gui:createWidgetReal(type, skin, ...)", "Gui:createWidgetRealT(type, skin, coord, align, layer, name)");
+                else
+                    warnManagerAlias(L, "MyGUI.createWidgetReal(type, skin, ...)",
+                        "MyGUI.Gui.getInstance():createWidgetRealT(type, skin, coord, align, layer, name)");
+                return legacyCreateWidget(L, true);
+            }
+
+            static int lua_compat_guiFindWidget(lua_State* L)
+            {
+                if (lua_isuserdata(L, 1))
+                    warnManagerAlias(L, "Gui:findWidget(name)", "Gui:findWidgetT(name, false)");
+                else
+                    warnManagerAlias(L, "MyGUI.findWidget(name)", "MyGUI.Gui.getInstance():findWidgetT(name, false)");
+                const char* name = luaL_checkstring(L, lua_isuserdata(L, 1) ? 2 : 1);
+                MyGUI::Widget* widget = MyGUI::Gui::getInstancePtr()
+                    ? MyGUI::Gui::getInstance().findWidget<MyGUI::Widget>(name, false) : nullptr;
+                if (!widget)
+                {
+                    lua_pushnil(L);
+                    return 1;
+                }
+                return MyGUIBindings::pushWidget(L, widget);
+            }
+
+            static void destroyLegacyWidget(MyGUI::Widget* widget)
+            {
+                if (!widget || !MyGUI::Gui::getInstancePtr())
+                    return;
+                MyGUIBindings::cleanupWidgetRecursive(widget);
+                try
+                {
+                    MyGUI::Gui::getInstance().destroyWidget(widget);
+                }
+                catch (...)
+                {
+                }
+            }
+
+            static int lua_compat_destroyWidget(lua_State* L)
+            {
+                warnManagerAlias(L, "MyGUI.destroyWidget(widget)", "MyGUI.Gui.getInstance():destroyWidget(widget)");
+                destroyLegacyWidget(MyGUIBindings::toWidget(L, calledOnInstance(L) ? 2 : 1));
+                return 0;
+            }
+
+            static int lua_compat_destroyWidgets(lua_State* L)
+            {
+                warnManagerAlias(L, "MyGUI.destroyWidgets(widgets)", "MyGUI.Gui.getInstance():destroyWidgets(widgets)");
+                const int idx = (lua_isuserdata(L, 1) && !lua_istable(L, 1)) ? 2 : 1;
+                if (!lua_istable(L, idx))
+                    return 0;
+                const int count = (int)lua_objlen(L, idx);
+                for (int i = 1; i <= count; ++i)
+                {
+                    lua_rawgeti(L, idx, i);
+                    destroyLegacyWidget(MyGUIBindings::toWidget(L, -1));
+                    lua_pop(L, 1);
+                }
+                return 0;
+            }
+
+            static void setPointerVisible(bool visible)
+            {
+                if (MyGUI::PointerManager::getInstancePtr())
+                    MyGUI::PointerManager::getInstance().setVisible(visible);
+            }
+
+            static int lua_compat_hidePointer(lua_State* L)
+            {
+                warnManagerAlias(L, lua_isuserdata(L, 1) ? "Gui:hidePointer()" : "MyGUI.hidePointer()",
+                    "MyGUI.PointerManager.getInstance():setVisible(false)");
+                setPointerVisible(false);
+                return 0;
+            }
+
+            static int lua_compat_showPointer(lua_State* L)
+            {
+                warnManagerAlias(L, lua_isuserdata(L, 1) ? "Gui:showPointer()" : "MyGUI.showPointer()",
+                    "MyGUI.PointerManager.getInstance():setVisible(true)");
+                setPointerVisible(true);
+                return 0;
+            }
+
+            static int lua_compat_isPointerVisible(lua_State* L)
+            {
+                warnManagerAlias(L, lua_isuserdata(L, 1) ? "Gui:isPointerVisible()" : "MyGUI.isPointerVisible()",
+                    "MyGUI.PointerManager.getInstance():isVisible()");
+                lua_pushboolean(L, MyGUI::PointerManager::getInstancePtr() && MyGUI::PointerManager::getInstance().isVisible());
+                return 1;
+            }
+
+            // MyGUI.loadLayout(file, prefix, parent): a Lua array of the tracked root widgets.
+            static int legacyLoadLayout(lua_State* L, int idx)
+            {
+                const char* file = luaL_checkstring(L, idx);
+                const char* prefix = luaL_optstring(L, idx + 1, "");
+                MyGUI::Widget* parent = lua_isnoneornil(L, idx + 2) ? nullptr : MyGUIBindings::toWidget(L, idx + 2);
+                if (!MyGUI::LayoutManager::getInstancePtr())
+                    return luaL_error(L, "LayoutManager is not initialized");
+                const MyGUI::VectorWidgetPtr widgets = MyGUI::LayoutManager::getInstance().loadLayout(file, prefix, parent);
+                lua_createtable(L, (int)widgets.size(), 0);
+                for (size_t i = 0; i < widgets.size(); ++i)
+                {
+                    MyGUIBindings::trackLuaCreatedWidget(L, widgets[i], parent);
+                    MyGUIBindings::pushWidget(L, widgets[i]);
+                    lua_rawseti(L, -2, (int)i + 1);
+                }
+                return 1;
+            }
+
+            static int lua_compat_loadLayout(lua_State* L)
+            {
+                warnManagerAlias(L, "MyGUI.loadLayout(file, prefix, parent)",
+                    "MyGUI.LayoutManager.getInstance():loadLayout(file, prefix, parent)");
+                return legacyLoadLayout(L, lua_isuserdata(L, 1) ? 2 : 1);
+            }
+
+            static int lua_compat_unloadLayout(lua_State* L)
+            {
+                warnManagerAlias(L, "MyGUI.unloadLayout(widgets)", "MyGUI.LayoutManager.getInstance():unloadLayout(widgets)");
+                const int idx = (lua_isuserdata(L, 1) && !lua_istable(L, 1)) ? 2 : 1;
+                if (!lua_istable(L, idx) || !MyGUI::LayoutManager::getInstancePtr())
+                    return 0;
+                MyGUI::VectorWidgetPtr widgets;
+                const int count = (int)lua_objlen(L, idx);
+                for (int i = 1; i <= count; ++i)
+                {
+                    lua_rawgeti(L, idx, i);
+                    if (MyGUI::Widget* widget = MyGUIBindings::toWidget(L, -1))
+                    {
+                        MyGUIBindings::cleanupWidgetRecursive(widget);
+                        widgets.push_back(widget);
+                    }
+                    lua_pop(L, 1);
+                }
+                MyGUI::LayoutManager::getInstance().unloadLayout(widgets);
+                return 0;
+            }
+
             // manager:getInstance() on an instance; the old form returned nil without a manager.
             // Upvalue 1 = the class name under MyGUI.
             static int lua_compat_managerGetInstance(lua_State* L)
@@ -1164,7 +1356,7 @@ namespace KenshiLua
                     lua_pushnil(L);
                     return 1;
                 }
-                return LayoutManagerBinding::loadLayout(L);
+                return legacyLoadLayout(L, 1);
             }
 
             static int lua_compat_createWidget(lua_State* L)
@@ -1904,6 +2096,17 @@ namespace KenshiLua
                 installGlobalIfMissing("getDefaultSkin", lua_compat_getDefaultSkin);
                 installGlobalIfMissing("setDefaultSkin", lua_compat_setDefaultSkin);
                 installGlobalIfMissing("getMousePosition", lua_compat_getMousePosition);
+                installGlobalIfMissing("createWidget", lua_compat_guiCreateWidget);
+                installGlobalIfMissing("createWidgetReal", lua_compat_guiCreateWidgetReal);
+                installGlobalIfMissing("findWidget", lua_compat_guiFindWidget);
+                installGlobalIfMissing("findWidgetT", lua_compat_guiFindWidget);
+                installGlobalIfMissing("destroyWidget", lua_compat_destroyWidget);
+                installGlobalIfMissing("destroyWidgets", lua_compat_destroyWidgets);
+                installGlobalIfMissing("hidePointer", lua_compat_hidePointer);
+                installGlobalIfMissing("showPointer", lua_compat_showPointer);
+                installGlobalIfMissing("isPointerVisible", lua_compat_isPointerVisible);
+                installGlobalIfMissing("loadLayout", lua_compat_loadLayout);
+                installGlobalIfMissing("unloadLayout", lua_compat_unloadLayout);
 
                 // createWidget adapter
                 lua_getfield(L, -1, "createWidget");
@@ -1945,7 +2148,13 @@ namespace KenshiLua
                 { "KenshiLua.MyGUI.PointerManager", "getVisible", lua_compat_pointerManagerGetVisible },
                 { "KenshiLua.MyGUI.PointerManager", "clearPointer", lua_compat_pointerManagerClearPointer },
                 { "KenshiLua.MyGUI.RenderManager", "getViewWidth", lua_compat_renderManagerGetViewWidth },
-                { "KenshiLua.MyGUI.RenderManager", "getViewHeight", lua_compat_renderManagerGetViewHeight }
+                { "KenshiLua.MyGUI.RenderManager", "getViewHeight", lua_compat_renderManagerGetViewHeight },
+                { "KenshiLua.MyGUI.Gui", "createWidget", lua_compat_guiCreateWidget },
+                { "KenshiLua.MyGUI.Gui", "createWidgetReal", lua_compat_guiCreateWidgetReal },
+                { "KenshiLua.MyGUI.Gui", "findWidget", lua_compat_guiFindWidget },
+                { "KenshiLua.MyGUI.Gui", "hidePointer", lua_compat_hidePointer },
+                { "KenshiLua.MyGUI.Gui", "showPointer", lua_compat_showPointer },
+                { "KenshiLua.MyGUI.Gui", "isPointerVisible", lua_compat_isPointerVisible }
             };
             for (size_t i = 0; i < sizeof(s_managerAliases) / sizeof(s_managerAliases[0]); ++i)
             {
@@ -1993,7 +2202,8 @@ namespace KenshiLua
             lua_pop(L, 1);
 
             static const char* const s_generatedManagers[] = {
-                "ClipboardManager", "InputManager", "PointerManager", "RenderManager", "SkinManager"
+                "ClipboardManager", "Gui", "InputManager", "LayerManager", "LayoutManager", "PointerManager", "RenderManager",
+                "SkinManager"
             };
             for (size_t i = 0; i < sizeof(s_generatedManagers) / sizeof(s_generatedManagers[0]); ++i)
             {

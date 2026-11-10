@@ -15,10 +15,12 @@ runner.register_menu_suite("bindings/MyGUI/FloatCoord/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.FloatCoord.width: the deprecated new, x, y, w and h aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local c = MyGUI.FloatCoord.new(0.1, 0.2, 0.3, 0.4)
         t.assert_near(c.x, 0.1, 1e-6, "x reads left")
         t.assert_near(c.w, 0.3, 1e-6, "w reads width")
         c.h = 0.5
         t.assert_near(c.height, 0.5, 1e-6, "h writes height")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

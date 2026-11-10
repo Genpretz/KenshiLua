@@ -869,7 +869,7 @@ local function shutdown()
     menuState.harvester = nil
     menuState.focused = false
     -- Look up the row again: the engine may already have destroyed the menu.
-    local row = MyGUI.findWidget(ROW_NAME)
+    local row = MyGUI.Gui.getInstance():findWidgetT(ROW_NAME, false)
     if row then
         row:destroy()
     end

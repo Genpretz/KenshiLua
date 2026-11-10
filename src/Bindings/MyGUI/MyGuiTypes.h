@@ -18,6 +18,13 @@ namespace MyGUIBindings
 {
 
 void trackLuaCreatedWidget(lua_State* L, MyGUI::Widget* widget, MyGUI::Widget* parent);
+
+// After a generated createWidgetT or createWidgetRealT call (binding.toml after_call): warns when
+// the skin does not exist and tracks the widget so it is destroyed when its script reloads.
+void trackCreatedWidget(lua_State* L, MyGUI::Widget* widget, const std::string& type, const std::string& skin);
+
+// After a generated LayoutManager::loadLayout call: tracks the layout's root widgets.
+void trackCreatedWidgets(lua_State* L, const MyGUI::VectorWidgetPtr& widgets);
 void untrackLuaCreatedWidget(MyGUI::Widget* widget);
 void destroyWidgetsBySource(const std::string& source);
 void shutdownMyGui();

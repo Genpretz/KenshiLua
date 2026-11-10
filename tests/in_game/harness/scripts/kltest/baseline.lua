@@ -72,8 +72,11 @@ M.metatable_chain_reaches = metatable_chain_reaches
 -- A generated table of functions without a metatable (an enum struct's MyGUI.Align.isLeft):
 -- the table exists and every bound function, member or static, is a function on it.
 function M.expect_functions(t, class)
-    local tbl = resolve_global(class.class_table)
+    local tbl = resolve_global(class.class_table or "")
     t.assert_equal(type(tbl), "table", class.lua_type .. " table missing: " .. tostring(class.class_table))
+    if type(tbl) ~= "table" then
+        return
+    end
     for i = 1, #class.methods do
         local name = class.methods[i].name
         t.assert_equal(type(rawget(tbl, name)), "function", class.lua_type .. "." .. name .. " must be a function")

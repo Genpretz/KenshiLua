@@ -1,161 +1,334 @@
+// GENERATED FILE - do not edit. Regenerate with: python tools/bindings/generate.py emit --library MyGUI --class LayerManager
+// Source: MyGUI_LayerManager.h class MyGUI::LayerManager
+// Model: tools/bindings/models/MyGUI.json
 #include "pch.h"
+#include <MyGUI_LayerManager.h>
 #include "Bindings/MyGUI/LayerManagerBinding.h"
 #include "Bindings/MyGUI/ILayerBinding.h"
-#include "Bindings/MyGUI/EnumeratorLayerSnapshotBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
 {
 
-// Methods can be called on the instance or on the static table; the instance is
-// recognized by its metatable, since several methods take a widget first.
-static int argStart(lua_State* L)
+MyGUI::LayerManager* LayerManagerBinding::getInstance(lua_State* L, int idx)
 {
-    return testObject<MyGUI::LayerManager>(L, 1, LayerManagerBinding::getMetatableName()) ? 2 : 1;
+    return checkObject<MyGUI::LayerManager>(L, idx, LayerManagerBinding::getMetatableName());
 }
 
-static MyGUI::LayerManager* getManager(lua_State* L)
-{
-    MyGUI::LayerManager* manager = MyGUI::LayerManager::getInstancePtr();
-    if (!manager)
-        luaL_error(L, "MyGUI is not initialized");
-    return manager;
-}
+// Methods
 
-int LayerManagerBinding::getInstance(lua_State* L)
-{
-    return pushObject<MyGUI::LayerManager>(L, MyGUI::LayerManager::getInstancePtr(), getMetatableName());
-}
-
+// MyGUI::LayerManager::attachToLayerNode(const std::string & _name, MyGUI::Widget * _item) -> void  [MyGUI_LayerManager.h:41, exported]
 int LayerManagerBinding::attachToLayerNode(lua_State* L)
 {
-    int idx = argStart(L);
-    const char* name = luaL_checkstring(L, idx);
-    MyGUI::Widget* widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, idx + 1);
-    MyGUI::LayerManager* manager = getManager(L);
-    if (!manager->isExist(name))
-        return luaL_error(L, "LayerManager:attachToLayerNode: layer '%s' not found", name);
-
-    bool failed = false;
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
     try
     {
-        manager->attachToLayerNode(name, widget);
+        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::Widget* _item = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 3);
+        self->attachToLayerNode(_name, _item);
+        return 0;
     }
-    catch (...)
+    catch (const MyGUI::Exception& e)
     {
-        failed = true;
+        error = e.what();
     }
-    if (failed)
-        return luaL_error(L, "LayerManager:attachToLayerNode: MyGUI could not attach the widget to layer '%s'", name);
-    return 0;
+    return luaL_error(L, "MyGUI::LayerManager::attachToLayerNode: %s", error.c_str());
 }
 
+// MyGUI::LayerManager::detachFromLayer(MyGUI::Widget * _item) -> void  [MyGUI_LayerManager.h:45, exported]
 int LayerManagerBinding::detachFromLayer(lua_State* L)
 {
-    int idx = argStart(L);
-    MyGUI::Widget* widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, idx);
-    getManager(L)->detachFromLayer(widget);
-    return 0;
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::Widget* _item = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->detachFromLayer(_item);
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::detachFromLayer: %s", error.c_str());
 }
 
+// MyGUI::LayerManager::upLayerItem(MyGUI::Widget * _item) -> void  [MyGUI_LayerManager.h:50, exported]
 int LayerManagerBinding::upLayerItem(lua_State* L)
 {
-    int idx = argStart(L);
-    MyGUI::Widget* widget = MyGUIBindings::checkWidget<MyGUI::Widget>(L, idx);
-    getManager(L)->upLayerItem(widget);
-    return 0;
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        MyGUI::Widget* _item = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 2);
+        self->upLayerItem(_item);
+        return 0;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::upLayerItem: %s", error.c_str());
 }
 
+// MyGUI::LayerManager::isExist(const std::string & _name) const -> bool  [MyGUI_LayerManager.h:53, exported]
 int LayerManagerBinding::isExist(lua_State* L)
 {
-    int idx = argStart(L);
-    const char* name = luaL_checkstring(L, idx);
-    lua_pushboolean(L, getManager(L)->isExist(name) ? 1 : 0);
-    return 1;
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* _name = luaL_checkstring(L, 2);
+        bool result = self->isExist(_name);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::isExist: %s", error.c_str());
 }
 
-int LayerManagerBinding::getEnumerator(lua_State* L)
+// MyGUI::LayerManager::createLayerAt(const std::string & _name, const std::string & _type, size_t _index) -> MyGUI::ILayer *  [MyGUI_LayerManager.h:62, exported]
+int LayerManagerBinding::createLayerAt(lua_State* L)
 {
-    return MyGUIBindings::pushLayerEnumerator(L, getManager(L)->getEnumerator());
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* _name = luaL_checkstring(L, 2);
+        const char* _type = luaL_checkstring(L, 3);
+        size_t _index = (size_t)luaL_checkinteger(L, 4);
+        MyGUI::ILayer* result = self->createLayerAt(_name, _type, _index);
+        pushObject<MyGUI::ILayer>(L, result, ILayerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::createLayerAt: %s", error.c_str());
 }
 
-// As in MyGUI, a missing layer is an error unless throw is false; then it returns nil.
+// MyGUI::LayerManager::getByName(const std::string & _name, bool _throw = true) const -> MyGUI::ILayer *  [MyGUI_LayerManager.h:65, exported]
 int LayerManagerBinding::getByName(lua_State* L)
 {
-    int idx = argStart(L);
-    const char* name = luaL_checkstring(L, idx);
-    bool throwIfMissing = lua_isnoneornil(L, idx + 1) || lua_toboolean(L, idx + 1) != 0;
-    MyGUI::ILayer* layer = getManager(L)->getByName(name, false);
-    if (!layer && throwIfMissing)
-        return luaL_error(L, "LayerManager:getByName: layer '%s' not found", name);
-    return pushObject<MyGUI::ILayer>(L, layer, ILayerBinding::getMetatableName());
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* _name = luaL_checkstring(L, 2);
+        if (argc >= 2)
+        {
+            bool _throw = lua_toboolean(L, 3) != 0;
+            MyGUI::ILayer* result = self->getByName(_name, _throw);
+            pushObject<MyGUI::ILayer>(L, result, ILayerBinding::getMetatableName());
+            return 1;
+        }
+        MyGUI::ILayer* result = self->getByName(_name);
+        pushObject<MyGUI::ILayer>(L, result, ILayerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::getByName: %s", error.c_str());
 }
 
+// MyGUI::LayerManager::getLayerCount() const -> size_t  [MyGUI_LayerManager.h:67, exported]
 int LayerManagerBinding::getLayerCount(lua_State* L)
 {
-    lua_pushinteger(L, (lua_Integer)getManager(L)->getLayerCount());
-    return 1;
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        size_t result = self->getLayerCount();
+        lua_pushinteger(L, (lua_Integer)result);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::getLayerCount: %s", error.c_str());
 }
 
-// index is 0-based, as in MyGUI.
+// MyGUI::LayerManager::getLayer(size_t _index) -> MyGUI::ILayer *  [MyGUI_LayerManager.h:69, exported]
 int LayerManagerBinding::getLayer(lua_State* L)
 {
-    int idx = argStart(L);
-    lua_Integer index = luaL_checkinteger(L, idx);
-    MyGUI::LayerManager* manager = getManager(L);
-    if (index < 0 || (size_t)index >= manager->getLayerCount())
-        return luaL_argerror(L, idx, "layer index out of range");
-    return pushObject<MyGUI::ILayer>(L, manager->getLayer((size_t)index), ILayerBinding::getMetatableName());
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        size_t _index = (size_t)luaL_checkinteger(L, 2);
+        MyGUI::ILayer* result = self->getLayer(_index);
+        pushObject<MyGUI::ILayer>(L, result, ILayerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::getLayer: %s", error.c_str());
 }
 
+// MyGUI::LayerManager::getWidgetFromPoint(int _left, int _top) -> MyGUI::Widget *  [MyGUI_LayerManager.h:72, exported]
 int LayerManagerBinding::getWidgetFromPoint(lua_State* L)
 {
-    int idx = argStart(L);
-    int left = (int)luaL_checkinteger(L, idx);
-    int top = (int)luaL_checkinteger(L, idx + 1);
-    return MyGUIBindings::pushWidget(L, getManager(L)->getWidgetFromPoint(left, top));
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        int _left = (int)luaL_checkinteger(L, 2);
+        int _top = (int)luaL_checkinteger(L, 3);
+        MyGUI::Widget* result = self->getWidgetFromPoint(_left, _top);
+        MyGUIBindings::pushWidget(L, result);
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::getWidgetFromPoint: %s", error.c_str());
 }
 
+// MyGUI::LayerManager::getCategoryName() const -> const std::string &  [MyGUI_LayerManager.h:79, exported]
 int LayerManagerBinding::getCategoryName(lua_State* L)
 {
-    lua_pushstring(L, getManager(L)->getCategoryName().c_str());
-    return 1;
+    MyGUI::LayerManager* self = LayerManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const std::string& result = self->getCategoryName();
+        lua_pushlstring(L, result.c_str(), result.size());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::LayerManager::getCategoryName: %s", error.c_str());
 }
 
-static int LayerManager_tostring(lua_State* L)
+// Statics and constructors
+
+// MyGUI::Singleton::getInstance() -> MyGUI::LayerManager &  [MyGUI_Singleton.h:39, inline]
+int LayerManagerBinding::static_getInstance(lua_State* L)
 {
-    void** ud = (void**)lua_touserdata(L, 1);
-    return genericTostringPtr(L, "MyGUI.LayerManager", ud ? *ud : nullptr);
+    std::string error;
+    try
+    {
+        MyGUI::LayerManager& result = MyGUI::LayerManager::getInstance();
+        pushObject<MyGUI::LayerManager>(L, &result, LayerManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstance: %s", error.c_str());
+}
+
+// MyGUI::Singleton::getInstancePtr() -> MyGUI::LayerManager *  [MyGUI_Singleton.h:45, inline]
+int LayerManagerBinding::getInstancePtr(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        MyGUI::LayerManager* result = MyGUI::LayerManager::getInstancePtr();
+        pushObject<MyGUI::LayerManager>(L, result, LayerManagerBinding::getMetatableName());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getInstancePtr: %s", error.c_str());
+}
+
+// MyGUI::Singleton::getClassTypeName() -> const char *  [MyGUI_Singleton.h:50, inline]
+int LayerManagerBinding::getClassTypeName(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        const char* result = MyGUI::LayerManager::getClassTypeName();
+        lua_pushstring(L, result ? result : "");
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::Singleton::getClassTypeName: %s", error.c_str());
+}
+
+/*
+Skipped methods needing manual binding:
+  line 20: void _unlinkWidget(...) - internal API (underscore prefix)
+  line 34: void initialise(...) - owned by the game's startup and shutdown
+  line 35: void shutdown(...) - owned by the game's startup and shutdown
+  line 55: MyGUI::LayerManager::EnumeratorLayer getEnumerator(...) - manual binding (published contract) in LayerManagerBinding.manual.cpp
+  line 75: void renderToTarget(...) - returns unbound MyGUI type MyGUI::IRenderTarget (tier 3)
+  line 77: void resizeView(...) - the game calls it when the window resizes
+*/
+
+// Registration
+
+int LayerManagerBinding::tostring(lua_State* L)
+{
+    return genericTostringPtr(L, "MyGUI.LayerManager", (void*)getInstance(L, 1));
 }
 
 void LayerManagerBinding::registerBinding(lua_State* L)
 {
     static const luaL_Reg meta[] = {
-        { "__tostring", LayerManager_tostring },
-        { "__gc", noopGc },
+        { "__gc",       noopGc },
+        { "__tostring", LayerManagerBinding::tostring },
         { 0, 0 }
     };
-    static const luaL_Reg methods[] = {
-        { "getInstance",        getInstance },
-        { "attachToLayerNode",  attachToLayerNode },
-        { "detachFromLayer",    detachFromLayer },
-        { "upLayerItem",        upLayerItem },
-        { "isExist",            isExist },
-        { "getEnumerator",      getEnumerator },
-        { "getByName",          getByName },
-        { "getLayerCount",      getLayerCount },
-        { "getLayer",           getLayer },
-        { "getWidgetFromPoint", getWidgetFromPoint },
-        { "getCategoryName",    getCategoryName },
-        { 0, 0 }
-    };
-    registerClass(L, getMetatableName(), meta, methods, genericPropertyIndex, genericPropertyNewIndex);
 
-    // Register global class table for static methods
+    static const luaL_Reg methods[] = {
+        { "attachToLayerNode", LayerManagerBinding::attachToLayerNode },
+        { "detachFromLayer", LayerManagerBinding::detachFromLayer },
+        { "upLayerItem", LayerManagerBinding::upLayerItem },
+        { "isExist", LayerManagerBinding::isExist },
+        { "createLayerAt", LayerManagerBinding::createLayerAt },
+        { "getByName", LayerManagerBinding::getByName },
+        { "getLayerCount", LayerManagerBinding::getLayerCount },
+        { "getLayer", LayerManagerBinding::getLayer },
+        { "getWidgetFromPoint", LayerManagerBinding::getWidgetFromPoint },
+        { "getCategoryName", LayerManagerBinding::getCategoryName },
+        { 0, 0 }
+    };
+
+    registerClass(
+        L,
+        LayerManagerBinding::getMetatableName(),
+        meta,
+        methods,
+        genericPropertyIndex,
+        genericPropertyNewIndex
+    );
+
+    luaL_getmetatable(L, LayerManagerBinding::getMetatableName());
     lua_newtable(L);
-    registerStaticMethod(L, "getInstance", getInstance);
-    setNestedClassTable(L, "MyGUI", "LayerManager");
+    lua_setfield(L, -2, "__getters");
+
+    lua_newtable(L);
+    lua_setfield(L, -2, "__setters");
+    lua_pop(L, 1);
+
+    pushGlobalTablePath(L, "MyGUI.LayerManager");
+    registerStaticMethod(L, "getInstance", LayerManagerBinding::static_getInstance);
+    registerStaticMethod(L, "getInstancePtr", LayerManagerBinding::getInstancePtr);
+    registerStaticMethod(L, "getClassTypeName", LayerManagerBinding::getClassTypeName);
     lua_pop(L, 1);
 }
 

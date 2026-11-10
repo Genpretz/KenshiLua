@@ -215,51 +215,6 @@
     {
       "fields": [
         {
-          "name": "createWidget",
-          "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "createWidgetReal",
-          "type": "fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "findWidget",
-          "type": "fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "findWidgetT",
-          "type": "fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "getEnumerator",
-          "type": "fun(self: MyGUI.Gui): MyGUI.EnumeratorWidgetPtrSnapshot"
-        },
-        {
-          "name": "destroyWidget",
-          "type": "fun(self: MyGUI.Gui, widget: MyGUI.Widget)"
-        },
-        {
-          "name": "destroyWidgets",
-          "type": "fun(self: MyGUI.Gui, widgets: MyGUI.Widget[])"
-        },
-        {
-          "name": "hidePointer",
-          "type": "fun(self: MyGUI.Gui)"
-        },
-        {
-          "name": "showPointer",
-          "type": "fun(self: MyGUI.Gui)"
-        },
-        {
-          "name": "isPointerVisible",
-          "type": "fun(self: MyGUI.Gui): boolean"
-        }
-      ],
-      "name": "MyGUI.Gui"
-    },
-    {
-      "fields": [
-        {
           "name": "next",
           "type": "fun(self: MyGUI.EnumeratorWidgetPtrSnapshot): boolean"
         },
@@ -273,82 +228,6 @@
     {
       "fields": [
         {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.Gui|nil"
-        }
-      ],
-      "name": "MyGUI.GuiStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "loadLayout",
-          "type": "fun(self: MyGUI.LayoutManager, filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]"
-        },
-        {
-          "name": "unloadLayout",
-          "type": "fun(self: MyGUI.LayoutManager, widgets: MyGUI.Widget[])"
-        }
-      ],
-      "name": "MyGUI.LayoutManager"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.LayoutManager|nil"
-        }
-      ],
-      "name": "MyGUI.LayoutManagerStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "attachToLayerNode",
-          "type": "fun(self: MyGUI.LayerManager, name: string, widget: MyGUI.Widget)"
-        },
-        {
-          "name": "detachFromLayer",
-          "type": "fun(self: MyGUI.LayerManager, widget: MyGUI.Widget)"
-        },
-        {
-          "name": "upLayerItem",
-          "type": "fun(self: MyGUI.LayerManager, widget: MyGUI.Widget)"
-        },
-        {
-          "name": "isExist",
-          "type": "fun(self: MyGUI.LayerManager, name: string): boolean"
-        },
-        {
-          "name": "getEnumerator",
-          "type": "fun(self: MyGUI.LayerManager): MyGUI.EnumeratorLayerSnapshot"
-        },
-        {
-          "name": "getByName",
-          "type": "fun(self: MyGUI.LayerManager, name: string, throw?: boolean): MyGUI.ILayer|nil"
-        },
-        {
-          "name": "getLayerCount",
-          "type": "fun(self: MyGUI.LayerManager): integer"
-        },
-        {
-          "name": "getLayer",
-          "type": "fun(self: MyGUI.LayerManager, index: integer): MyGUI.ILayer"
-        },
-        {
-          "name": "getWidgetFromPoint",
-          "type": "fun(self: MyGUI.LayerManager, left: integer, top: integer): MyGUI.Widget|nil"
-        },
-        {
-          "name": "getCategoryName",
-          "type": "fun(self: MyGUI.LayerManager): string"
-        }
-      ],
-      "name": "MyGUI.LayerManager"
-    },
-    {
-      "fields": [
-        {
           "name": "next",
           "type": "fun(self: MyGUI.EnumeratorLayerSnapshot): boolean"
         },
@@ -358,36 +237,6 @@
         }
       ],
       "name": "MyGUI.EnumeratorLayerSnapshot"
-    },
-    {
-      "fields": [
-        {
-          "name": "getInstance",
-          "type": "fun(): MyGUI.LayerManager|nil"
-        }
-      ],
-      "name": "MyGUI.LayerManagerStatic"
-    },
-    {
-      "fields": [
-        {
-          "name": "getName",
-          "type": "fun(self: MyGUI.ILayer): string"
-        },
-        {
-          "name": "getLayerNodeCount",
-          "type": "fun(self: MyGUI.ILayer): integer"
-        },
-        {
-          "name": "getSize",
-          "type": "fun(self: MyGUI.ILayer): MyGUI.IntSize"
-        },
-        {
-          "name": "getPosition",
-          "type": "fun(self: MyGUI.ILayer, left: integer, top: integer): MyGUI.IntPoint"
-        }
-      ],
-      "name": "MyGUI.ILayer"
     },
     {
       "fields": [
@@ -2099,42 +1948,6 @@
     {
       "fields": [
         {
-          "name": "createWidget",
-          "type": "fun(widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "createWidgetReal",
-          "type": "fun(widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "findWidget",
-          "type": "fun(name: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "findWidgetT",
-          "type": "fun(name: string): MyGUI.Widget|nil"
-        },
-        {
-          "name": "destroyWidget",
-          "type": "fun(widget: MyGUI.Widget)"
-        },
-        {
-          "name": "destroyWidgets",
-          "type": "fun(widgets: MyGUI.Widget[])"
-        },
-        {
-          "name": "hidePointer",
-          "type": "fun()"
-        },
-        {
-          "name": "showPointer",
-          "type": "fun()"
-        },
-        {
-          "name": "isPointerVisible",
-          "type": "fun(): boolean"
-        },
-        {
           "name": "createButton",
           "type": "fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Button|nil"
         },
@@ -2271,14 +2084,6 @@
           "type": "fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil"
         },
         {
-          "name": "loadLayout",
-          "type": "fun(filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]"
-        },
-        {
-          "name": "unloadLayout",
-          "type": "fun(widgets: MyGUI.Widget[])"
-        },
-        {
           "name": "upLayerItem",
           "type": "fun(widget: MyGUI.Widget)"
         },
@@ -2324,7 +2129,7 @@
         },
         {
           "name": "Gui",
-          "type": "MyGUI.GuiStatic"
+          "type": "MyGUI.GuiStatics"
         },
         {
           "name": "InputManager",
@@ -2340,7 +2145,7 @@
         },
         {
           "name": "LayoutManager",
-          "type": "MyGUI.LayoutManagerStatic"
+          "type": "MyGUI.LayoutManagerStatics"
         },
         {
           "name": "RenderManager",
@@ -2356,7 +2161,7 @@
         },
         {
           "name": "LayerManager",
-          "type": "MyGUI.LayerManagerStatic"
+          "type": "MyGUI.LayerManagerStatics"
         }
       ],
       "name": "MyGUI.Api"

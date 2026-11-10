@@ -429,14 +429,23 @@ def enum_struct_functions():
     return tables
 
 
-def generated_member(method):
-    signature = method.get("signature") or {}
+def generated_member(method, signature=None):
+    signature = signature if signature is not None else (method.get("signature") or {})
     args = [
         {"name": param["name"] + ("?" if param.get("optional") else ""), "type": escape_table_cell(param["type"])}
         for param in signature.get("params", [])
     ]
     returns = signature.get("return_values") or signature.get("returns") or []
     return {"lua_name": method["name"], "args": args, "ret_type": escape_table_cell(", ".join(returns)) or "void"}
+
+
+def generated_members(method):
+    """One documented row per C++ overload of a generated member."""
+    signature = method.get("signature") or {}
+    overloads = signature.get("overloads") or []
+    if len(overloads) < 2:
+        return [generated_member(method)]
+    return [generated_member(method, overload) for overload in overloads]
 
 
 def parse_generated_class_file(cpp_path: pathlib.Path, content: str):
@@ -453,7 +462,7 @@ def parse_generated_class_file(cpp_path: pathlib.Path, content: str):
     parent = entry.get("parent_metatable") or ""
     methods, static_methods = [], []
     for method in entry.get("methods", []):
-        (static_methods if method.get("static") else methods).append(generated_member(method))
+        (static_methods if method.get("static") else methods).extend(generated_members(method))
     fields = [
         {"lua_name": prop["name"], "type": escape_table_cell(prop.get("type", "any")),
          "rw": "RW" if prop.get("access") == "readwrite" else "R", "example": f"value.{prop['name']}"}
@@ -766,7 +775,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         "## Overview",
         "",
         "The **MyGUI** subsystem in KenshiLua provides a comprehensive set of UI bindings for creating and managing game user interfaces. It offers:",
-        "- **Global Factory & Utility Functions**: Convenient `MyGUI.createButton(...)`, `MyGUI.createWindow(...)`, `MyGUI.loadLayout(...)`, etc.",
+        "- **Global Factory & Utility Functions**: Convenient `MyGUI.createButton(...)`, `MyGUI.createWindow(...)`, etc.",
         "- **Pixel & Relative Coordinates**: Precise integer pixel positioning or resolution-independent relative positioning (`0.0` to `1.0`).",
         "- **Rich Object-Oriented Widgets**: Full support for buttons, textboxes, editboxes, windows, scrollbars, listboxes, comboboxes, tab controls, menus, and canvases.",
         "- **Metatable Inheritance**: Child widgets inherit all base properties and methods from `MyGUI.Widget` (e.g. `setCaption`, `setPosition`, `setVisible`, `destroy`, `on`, `off`).",
@@ -781,6 +790,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         "- **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.",
         "- **Arrays**: a member that passes an array through a pointer is not bound, because its declaration does not give the array's length; the [Unbound Reference](UnboundReference.md) lists it.",
         "- **Enum structs** (differs from C++): MyGUI wraps many enums in a struct (`Align`, `MouseButton`, `KeyCode`, `WidgetStyle`, ...). In Lua such a value is the integer of its enum, so `MyGUI.Align.Center` is passed where C++ passes `MyGUI::Align::Center`, a result compares with `==`, and flags combine with `bit.bor`. The struct's member functions sit on its table and take the value first: C++ `align.isLeft()` is `MyGUI.Align.isLeft(align)` in Lua. Its comparison and `|` operators are not bound, because Lua's own operators and `bit` cover them. The [Global Enums](#global-enums) section lists each table's functions.",
+        "- **Widget lists** (differs from C++): a `std::vector` of widgets (`VectorWidgetPtr`) passed or returned by value is a 1-based Lua array, so `LayoutManager:loadLayout` returns an array and `unloadLayout` takes one.",
         "",
         "```text",
         "+-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+",

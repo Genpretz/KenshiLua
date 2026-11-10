@@ -42,7 +42,8 @@ local function getOrCreateWindow()
 
     -- Create the main inspector Window using standard MyGUI parameters:
     -- (type, skin, x, y, width, height, align, layer, name)
-    CharInspectorWindow = MyGUI.createWidget("Window", "Kenshi_WindowCX", 150, 150, 450, 320, 0, "Window", "CharInspectorWindow")
+    CharInspectorWindow = MyGUI.Gui.getInstance():createWidgetT("Window", "Kenshi_WindowCX", 150, 150, 450, 320,
+        MyGUI.Align.Center, "Window", "CharInspectorWindow")
     if not CharInspectorWindow then
         log("[CharInspector] Failed to create inspector window")
         return nil

@@ -30,6 +30,7 @@ runner.register_menu_suite("bindings/MyGUI/InputManager/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.InputManager.injectMouseMove: the deprecated forms still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local input = MyGUI.InputManager.getInstance()
         local position = input:getMousePosition()
         local x, y = MyGUI.getMousePosition()
@@ -42,5 +43,6 @@ runner.register_menu_suite("bindings/MyGUI/InputManager/cases", function(ctx)
         input:injectMouseMove(position.left, position.top)
         t.assert_true(ok, tostring(err))
         t.assert_equal(tostring(input:getInstance()), tostring(input), "getInstance on the instance")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

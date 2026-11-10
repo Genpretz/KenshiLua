@@ -10,11 +10,13 @@
     <ClCompile Include="src\Bindings\MyGUI\FloatRectBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\FloatSizeBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\FlowDirectionBinding.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\GuiBinding.manual.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\IntCoordBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\IntPointBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\IntRectBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\IntSizeBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\KeyCodeBinding.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\LayerManagerBinding.manual.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\LogLevelBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MenuItemTypeBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\MouseButtonBinding.cpp" />

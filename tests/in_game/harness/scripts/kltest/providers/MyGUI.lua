@@ -208,7 +208,7 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            return MyGUI.createWidget("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default, "Window", "kltest_baseline_widget")
+            return MyGUI.Gui.getInstance():createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default, "Window", "kltest_baseline_widget")
         end,
         cleanup = function(_ctx, _providers, instance)
             instance:destroy()

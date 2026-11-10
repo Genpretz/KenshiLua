@@ -18187,106 +18187,6 @@
       "member": "current"
     },
     {
-      "category": "no_header_declaration",
-      "class": "MyGUI.Gui",
-      "cpp": "MyGUI::Gui::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.Gui|nil",
-      "member": "getInstance"
-    },
-    {
-      "category": "binding_shape_differs",
-      "class": "MyGUI.Gui",
-      "expected": "fun(string, boolean): ?T*",
-      "header": "T* findWidget(const std::string& _name, bool _throw = true)",
-      "issues": [
-        {
-          "actual": 1,
-          "category": "binding_shape_differs",
-          "expected": 2,
-          "position": null
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil",
-      "member": "findWidget"
-    },
-    {
-      "category": "binding_shape_differs",
-      "class": "MyGUI.Gui",
-      "expected": "fun(string, boolean): MyGUI.Widget|nil",
-      "header": "Widget* findWidgetT(const std::string& _name, bool _throw = true)",
-      "issues": [
-        {
-          "actual": 1,
-          "category": "binding_shape_differs",
-          "expected": 2,
-          "position": null
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil",
-      "member": "findWidgetT"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.Gui",
-      "expected": "fun(): ?EnumeratorWidgetPtr",
-      "header": "EnumeratorWidgetPtr getEnumerator() const",
-      "issues": [
-        {
-          "actual": "MyGUI.EnumeratorWidgetPtrSnapshot",
-          "category": "unmapped_header_type",
-          "expected": "?EnumeratorWidgetPtr",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui): MyGUI.EnumeratorWidgetPtrSnapshot",
-      "member": "getEnumerator"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.Gui",
-      "expected": "fun(?VectorWidgetPtr)",
-      "header": "void destroyWidgets(const VectorWidgetPtr& _widgets)",
-      "issues": [
-        {
-          "actual": "MyGUI.Widget[]",
-          "category": "unmapped_header_type",
-          "expected": "?VectorWidgetPtr",
-          "position": "param 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui, widgets: MyGUI.Widget[])",
-      "member": "destroyWidgets"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.Gui",
-      "cpp": "MyGUI::Gui::hidePointer",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui)",
-      "member": "hidePointer"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.Gui",
-      "cpp": "MyGUI::Gui::showPointer",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui)",
-      "member": "showPointer"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.Gui",
-      "cpp": "MyGUI::Gui::isPointerVisible",
-      "kind": "method",
-      "lua": "fun(self: MyGUI.Gui): boolean",
-      "member": "isPointerVisible"
-    },
-    {
       "category": "binding_shape_differs",
       "class": "MyGUI.ImageBox",
       "expected": "fun(MyGUI.IntCoord)",
@@ -18353,73 +18253,6 @@
       "kind": "method",
       "lua": "fun(self: MyGUI.ItemBox)",
       "member": "addItem"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.LayerManager",
-      "cpp": "MyGUI::LayerManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.LayerManager",
-      "member": "getInstance"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.LayerManager",
-      "expected": "fun(): ?EnumeratorLayer",
-      "header": "EnumeratorLayer getEnumerator() const",
-      "issues": [
-        {
-          "actual": "MyGUI.EnumeratorLayerSnapshot",
-          "category": "unmapped_header_type",
-          "expected": "?EnumeratorLayer",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.LayerManager): MyGUI.EnumeratorLayerSnapshot",
-      "member": "getEnumerator"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "MyGUI.LayoutManager",
-      "cpp": "MyGUI::LayoutManager::getInstance",
-      "kind": "method",
-      "lua": "fun(): MyGUI.LayoutManager|nil",
-      "member": "getInstance"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.LayoutManager",
-      "expected": "fun(string, string, MyGUI.Widget): ?VectorWidgetPtr",
-      "header": "VectorWidgetPtr loadLayout(const std::string& _file, const std::string& _prefix = \"\", Widget* _parent = nullptr)",
-      "issues": [
-        {
-          "actual": "MyGUI.Widget[]",
-          "category": "unmapped_header_type",
-          "expected": "?VectorWidgetPtr",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.LayoutManager, filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]",
-      "member": "loadLayout"
-    },
-    {
-      "category": "unmapped_header_type",
-      "class": "MyGUI.LayoutManager",
-      "expected": "fun(?VectorWidgetPtr)",
-      "header": "void unloadLayout(VectorWidgetPtr& _widgets)",
-      "issues": [
-        {
-          "actual": "MyGUI.Widget[]",
-          "category": "unmapped_header_type",
-          "expected": "?VectorWidgetPtr",
-          "position": "param 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: MyGUI.LayoutManager, widgets: MyGUI.Widget[])",
-      "member": "unloadLayout"
     },
     {
       "category": "binding_shape_differs",
@@ -28878,19 +28711,19 @@
   "summary": {
     "binding_converts": 781,
     "binding_pushes_raw_pointer": 59,
-    "binding_shape_differs": 199,
+    "binding_shape_differs": 197,
     "blocking_issues": 0,
     "constants": 62,
     "constants_matching_class_index": 62,
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 477,
-    "methods": 9162,
-    "methods_matching_header": 5005,
-    "methods_matching_provenance": 1629,
-    "no_header_declaration": 153,
+    "methods": 9168,
+    "methods_matching_header": 4989,
+    "methods_matching_provenance": 1664,
+    "no_header_declaration": 147,
     "properties": 3744,
     "properties_matching_header": 3112,
     "properties_matching_provenance": 63,
-    "unmapped_header_type": 315
+    "unmapped_header_type": 310
   }
 }

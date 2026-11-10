@@ -28,6 +28,7 @@ RULE_DEFAULTS = {
     "out_params": "skip",
     "out_scalars": "skip",
     "single_value_pointers": [],
+    "read_only_references": [],
     "static_methods": "class_table",
     "constructors": "value_types_only",
     "layout_checks": "none",
@@ -84,11 +85,18 @@ class ClassRule:
     """One [[classes]] entry."""
 
     def __init__(self, entry, where):
-        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy", "binding"), where)
+        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy", "binding", "after_call"), where)
         self.name = _expect(entry, "name", str, where, required=True)
         # The C++ binding class and file stem when <LuaName>Binding is taken by another library
         # (MyGUI::ResourceManager beside Ogre's ResourceManagerBinding).
         self.binding = _expect(entry, "binding", str, where, default="")
+        # A C++ statement run after a member's call, before its result is pushed: it can use the
+        # result as `result` and the arguments by their header names (MyGUI widget tracking).
+        after_call = _expect(entry, "after_call", dict, where, default={})
+        for key, statement in after_call.items():
+            if not isinstance(statement, str) or not statement.strip().endswith(";"):
+                raise ConfigError("%s: after_call entry '%s' must be a C++ statement ending in ';'" % (where, key))
+        self.after_call = dict(after_call)
         if self.binding and not re.match(r"^[A-Za-z_]\w*Binding$", self.binding):
             raise ConfigError("%s: binding '%s' must be an identifier ending in Binding" % (where, self.binding))
         # A class still bound by hand while its library migrates to generated bindings: parsed so
@@ -214,6 +222,9 @@ class LibraryConfig:
         if self.out_scalars != "skip" and self.out_params != "fill":
             raise ConfigError("%s: out_scalars = \"%s\" needs out_params = \"fill\"" % (rwhere, self.out_scalars))
         self.single_value_pointers = set(_string_list(rules, "single_value_pointers", rwhere))
+        # Members whose non-const reference arguments the callee only reads, confirmed in its
+        # source (MyGUI::LayoutManager::unloadLayout passes its vector on as a const reference).
+        self.read_only_references = set(_string_list(rules, "read_only_references", rwhere))
         self.static_methods = _expect_choice(rules, "static_methods", STATIC_METHODS, rwhere,
                                              RULE_DEFAULTS["static_methods"])
         self.constructors = _expect_choice(rules, "constructors", CONSTRUCTORS, rwhere,
@@ -230,7 +241,8 @@ class LibraryConfig:
 
         types = _expect(data, "types", dict, where, default={})
         _unknown_keys(types, ("strings", "scalar_aliases", "tables", "values", "shared_ptr",
-                              "polymorphic_push", "singletons", "special", "enum_structs"), where + " [types]")
+                              "polymorphic_push", "singletons", "special", "enum_structs", "lua_arrays"),
+                      where + " [types]")
         twhere = where + " [types]"
         strings = _expect(types, "strings", dict, twhere, default=None)
         self.strings = {}
@@ -295,6 +307,15 @@ class LibraryConfig:
         # Structs wrapping a nested `enum Enum` (MyGUI::Align): integers in Lua, read through the
         # struct's constructor from Enum and pushed with getValue().
         self.enum_structs = _string_list(types, "enum_structs", twhere)
+        # A std::vector passed or returned by value is a 1-based Lua array of its elements
+        # (MyGUI::VectorWidgetPtr); the call works on a copy.
+        self.lua_arrays = {}
+        for cpp, spec in _expect(types, "lua_arrays", dict, twhere, default={}).items():
+            swhere = "%s lua_arrays.'%s'" % (twhere, cpp)
+            if not isinstance(spec, dict):
+                raise ConfigError(swhere + " must be a table")
+            _unknown_keys(spec, ("element",), swhere)
+            self.lua_arrays[cpp] = {"element": _expect(spec, "element", str, swhere, required=True)}
         self.special = {}
         for cpp, spec in _expect(types, "special", dict, twhere, default={}).items():
             swhere = "%s special.'%s'" % (twhere, cpp)

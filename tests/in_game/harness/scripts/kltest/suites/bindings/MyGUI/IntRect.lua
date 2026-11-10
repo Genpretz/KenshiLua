@@ -26,6 +26,8 @@ runner.register_menu_suite("bindings/MyGUI/IntRect/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.IntRect.left: the deprecated new alias still works", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         t.assert_true(MyGUI.IntRect.new(1, 2, 3) == MyGUI.IntRect(1, 2, 3, 0), "new defaults a missing argument to 0")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

@@ -42,6 +42,11 @@ pointers confirmed to hold one value), the unknown-pointer rule, table math type
 hand-written while its library migrates, and `binding = "<Name>Binding"` renames the C++ class and
 files when another library already has `<LuaName>Binding`; `emit` refuses such a clash. A pure
 virtual member is bound without an export, because the call goes through the object's vtable.
+`[types] enum_structs` makes a struct wrapping an enum (`MyGUI::Align`) the integer of that enum,
+with its member functions on the constant table; `[types.lua_arrays]` makes a `std::vector` passed
+or returned by value a Lua array; `[rules] read_only_references` lists members whose non-const
+reference argument the callee only reads; and `after_call = { member = "statement;" }` on a
+`[[classes]]` entry runs a statement after that member's call (MyGUI widget tracking).
 A `<Class>Binding.manual.cpp` companion next
 to a generated file is picked up by `emit --all`, which makes `Register.cpp` call its
 `registerManual_<Class>`.

@@ -622,14 +622,19 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 11,
+        "methods": 10,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 4,
+        "covered_members": [
+          "createWidgetT",
+          "destroyWidget",
+          "findWidgetT",
+          "getEnumerator"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Gui.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.Gui",
@@ -641,17 +646,12 @@
       },
       "suite_file": "MyGUI/Gui",
       "uncovered_members": [
-        "createWidget",
-        "createWidgetReal",
-        "destroyWidget",
+        "createWidgetRealT",
+        "destroyChildWidget",
         "destroyWidgets",
-        "findWidget",
-        "findWidgetT",
-        "getEnumerator",
+        "getClassTypeName",
         "getInstance",
-        "hidePointer",
-        "isPointerVisible",
-        "showPointer"
+        "getInstancePtr"
       ],
       "untyped_properties": []
     },
@@ -1020,14 +1020,17 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 11,
+        "methods": 14,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getEnumerator",
+          "getLayer"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/LayerManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.LayerManager",
@@ -1040,12 +1043,13 @@
       "suite_file": "MyGUI/LayerManager",
       "uncovered_members": [
         "attachToLayerNode",
+        "createLayerAt",
         "detachFromLayer",
         "getByName",
         "getCategoryName",
-        "getEnumerator",
+        "getClassTypeName",
         "getInstance",
-        "getLayer",
+        "getInstancePtr",
         "getLayerCount",
         "getWidgetFromPoint",
         "isExist",
@@ -1058,14 +1062,17 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 3,
+        "methods": 7,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "loadLayout",
+          "unloadLayout"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/LayoutManager.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.LayoutManager",
@@ -1077,9 +1084,11 @@
       },
       "suite_file": "MyGUI/LayoutManager",
       "uncovered_members": [
+        "getClassTypeName",
+        "getCurrentLayout",
         "getInstance",
-        "loadLayout",
-        "unloadLayout"
+        "getInstancePtr",
+        "isExist"
       ],
       "untyped_properties": []
     },
@@ -5414,8 +5423,8 @@
     "MyGUI": {
       "baseline_cases": 233,
       "classes": 54,
-      "covered_members": 80,
-      "handwritten_cases": 47,
+      "covered_members": 88,
+      "handwritten_cases": 55,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5430,9 +5439,9 @@
         "MyGUI.VertexColourType",
         "MyGUI.WidgetStyle"
       ],
-      "members": 669,
+      "members": 675,
       "no_provider": 27,
-      "uncovered_members": 589,
+      "uncovered_members": 587,
       "unreachable": 0,
       "with_provider": 27
     },

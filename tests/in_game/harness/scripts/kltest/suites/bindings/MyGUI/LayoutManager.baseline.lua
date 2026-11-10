@@ -11,7 +11,11 @@ local class = {
     class_table = "MyGUI.LayoutManager",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
+        { name = "getCurrentLayout", static = false },
         { name = "getInstance", static = true },
+        { name = "getInstancePtr", static = true },
+        { name = "isExist", static = false },
         { name = "loadLayout", static = false },
         { name = "unloadLayout", static = false },
     },

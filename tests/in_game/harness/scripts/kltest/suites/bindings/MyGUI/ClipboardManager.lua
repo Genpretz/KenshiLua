@@ -17,11 +17,13 @@ runner.register_menu_suite("bindings/MyGUI/ClipboardManager/cases", function(ctx
         t.assert_equal(manager:getClipboardData("kltest"), "clipboard round trip", "data stored for the type")
         manager:clearClipboardData("kltest")
         t.assert_equal(manager:getClipboardData("kltest"), "", "cleared data reads back empty")
+        ---@diagnostic disable-next-line: missing-parameter -- the missing argument is the point of the case
         local ok = pcall(function() return manager:getClipboardData() end)
         t.assert_true(not ok, "the data type is required, as in C++")
     end)
 
     ctx.test("MyGUI.ClipboardManager.getClipboardData: the deprecated setText and getText aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local manager = MyGUI.ClipboardManager.getInstance()
         local original = manager:getClipboardData("Text")
         t.assert_equal(manager:getText(), original, "getText reads the Text type")
@@ -33,5 +35,6 @@ runner.register_menu_suite("bindings/MyGUI/ClipboardManager/cases", function(ctx
             t.assert_equal(manager:getClipboardData("Text"), original, "setText writes the Text type")
         end
         t.assert_equal(type(manager.setText), "function", "setText stays for one release")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

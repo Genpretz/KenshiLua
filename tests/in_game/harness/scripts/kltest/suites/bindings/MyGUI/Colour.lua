@@ -34,10 +34,12 @@ runner.register_menu_suite("bindings/MyGUI/Colour/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.Colour.alpha: the deprecated new, r, g, b and a aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local c = MyGUI.Colour.new(0.5)
         t.assert_true(c == MyGUI.Colour(0.5, 1, 1, 1), "new defaults missing channels to 1")
         t.assert_near(c.r, 0.5, 1e-6, "r reads red")
         c.a = 0.25
         t.assert_near(c.alpha, 0.25, 1e-6, "a writes alpha")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

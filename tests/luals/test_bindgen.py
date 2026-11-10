@@ -209,6 +209,26 @@ class RegistryAndConfigTests(unittest.TestCase):
         self.assertIn("MyGUI::MouseButton _id = MyGUI::MouseButton((MyGUI::MouseButton::Enum)luaL_checkinteger(L, 4));",
                       inject)
 
+    def test_widget_vectors_are_lua_arrays_and_after_call_follows_the_call(self):
+        # MyGUI::VectorWidgetPtr is a Lua array; loadLayout tracks the widgets it loaded before
+        # pushing them; unloadLayout's non-const reference is read only (read_only_references).
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        files = emitter.render_files(env, emitter.plan_library(env, ["LayoutManager", "Gui"]))
+        layouts = files["LayoutManagerBinding.cpp"]
+        call = layouts.index("self->loadLayout(_file, _prefix, _parent);")
+        track = layouts.index("MyGUIBindings::trackCreatedWidgets(L, result);", call)
+        self.assertLess(track, layouts.index("lua_createtable(L, (int)result.size(), 0);", call))
+        self.assertIn("luaL_checktype(L, 2, LUA_TTABLE);", layouts)
+        self.assertIn("self->unloadLayout(_widgets);", layouts)
+        self.assertIn("getEnumerator(...) - manual binding (published contract) in GuiBinding.manual.cpp",
+                      files["GuiBinding.cpp"])
+        config.read_only_references.discard("MyGUI::LayoutManager::unloadLayout")
+        plan = emitter.plan_library(env, ["LayoutManager"])[0]
+        reasons = {member.name: member.reason for member in plan.skipped_members}
+        self.assertTrue(reasons["unloadLayout"].startswith("out parameter ("))
+
     def test_template_arguments_split_at_the_top_level(self):
         self.assertEqual(["ClipboardManager"], emitter.template_arguments("Singleton<ClipboardManager>"))
         self.assertEqual(["std::pair<int, int>", "bool"], emitter.template_arguments("X<std::pair<int, int>, bool>"))
@@ -248,6 +268,10 @@ class RegistryAndConfigTests(unittest.TestCase):
         path, root = self.write_config('[library]\nname = "X"\n[rules]\nout_params = "maybe"\n')
         with self.assertRaisesRegex(BindgenError, "out_params"):
             config_module.load_config(path, root)
+
+    def test_after_call_entries_are_statements(self):
+        with self.assertRaisesRegex(BindgenError, "ending in ';'"):
+            config_module.ClassRule({"name": "X::Y", "after_call": {"make": "track(result)"}}, "t")
 
     def test_class_binding_override_must_end_in_binding(self):
         with self.assertRaisesRegex(BindgenError, "ending in Binding"):

@@ -5,7 +5,7 @@
 ## Overview
 
 The **MyGUI** subsystem in KenshiLua provides a comprehensive set of UI bindings for creating and managing game user interfaces. It offers:
-- **Global Factory & Utility Functions**: Convenient `MyGUI.createButton(...)`, `MyGUI.createWindow(...)`, `MyGUI.loadLayout(...)`, etc.
+- **Global Factory & Utility Functions**: Convenient `MyGUI.createButton(...)`, `MyGUI.createWindow(...)`, etc.
 - **Pixel & Relative Coordinates**: Precise integer pixel positioning or resolution-independent relative positioning (`0.0` to `1.0`).
 - **Rich Object-Oriented Widgets**: Full support for buttons, textboxes, editboxes, windows, scrollbars, listboxes, comboboxes, tab controls, menus, and canvases.
 - **Metatable Inheritance**: Child widgets inherit all base properties and methods from `MyGUI.Widget` (e.g. `setCaption`, `setPosition`, `setVisible`, `destroy`, `on`, `off`).
@@ -20,6 +20,7 @@ Classes are moving one at a time to bindings generated from MyGUI's C++ headers.
 - **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.
 - **Arrays**: a member that passes an array through a pointer is not bound, because its declaration does not give the array's length; the [Unbound Reference](UnboundReference.md) lists it.
 - **Enum structs** (differs from C++): MyGUI wraps many enums in a struct (`Align`, `MouseButton`, `KeyCode`, `WidgetStyle`, ...). In Lua such a value is the integer of its enum, so `MyGUI.Align.Center` is passed where C++ passes `MyGUI::Align::Center`, a result compares with `==`, and flags combine with `bit.bor`. The struct's member functions sit on its table and take the value first: C++ `align.isLeft()` is `MyGUI.Align.isLeft(align)` in Lua. Its comparison and `|` operators are not bound, because Lua's own operators and `bit` cover them. The [Global Enums](#global-enums) section lists each table's functions.
+- **Widget lists** (differs from C++): a `std::vector` of widgets (`VectorWidgetPtr`) passed or returned by value is a 1-based Lua array, so `LayoutManager:loadLayout` returns an array and `unloadLayout` takes one.
 
 ```text
 +-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+
@@ -186,17 +187,6 @@ These helper functions are available directly on the global `MyGUI` table.
 | `createMenuBarReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `MenuBar` | `MyGUI.createMenuBarReal(skin, left, top, width, height, name, parentOrLayer)` |
 | `createPopupMenu` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `PopupMenu` | `MyGUI.createPopupMenu(skin, left, top, width, height, name, parentOrLayer)` |
 | `createPopupMenuReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `PopupMenu` | `MyGUI.createPopupMenuReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createWidget` | `type: string, skin: string, left: integer, top: integer, width: integer, height: integer, align: Align, layer: string, name: string` | `Widget` | `MyGUI.createWidget(type, skin, left, top, width, height, align, layer, name)` |
-| `createWidgetReal` | `type: string, skin: string, left: number, top: number, width: number, height: number, align: Align, layer: string, name: string` | `Widget` | `MyGUI.createWidgetReal(type, skin, left, top, width, height, align, layer, name)` |
-| `findWidget` | `name: string` | `Widget` | `MyGUI.findWidget(name)` |
-| `findWidgetT` | `name: string` | `Widget` | `MyGUI.findWidgetT(name)` |
-| `destroyWidget` | `widget: Widget` | `void` | `MyGUI.destroyWidget(widget)` |
-| `destroyWidgets` | `prefix: string` | `void` | `MyGUI.destroyWidgets(prefix)` |
-| `hidePointer` | `` | `void` | `MyGUI.hidePointer()` |
-| `showPointer` | `` | `void` | `MyGUI.showPointer()` |
-| `isPointerVisible` | `` | `boolean` | `MyGUI.isPointerVisible()` |
-| `loadLayout` | `filename: string, prefix: string` | `table` | `MyGUI.loadLayout(filename, prefix)` |
-| `unloadLayout` | `layoutWidgets: table` | `void` | `MyGUI.unloadLayout(layoutWidgets)` |
 | `upLayerItem` | `widget: Widget` | `void` | `MyGUI.upLayerItem(widget)` |
 | `bringToFront` | `widget: Widget` | `void` | `MyGUI.bringToFront(widget)` |
 
@@ -301,8 +291,12 @@ Value structs used throughout MyGUI for coordinates, dimensions, bounds, and col
 |---|---|---|---|
 | `operator_sub_assign` | `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord` | `value:operator_sub_assign(_obj)` |
 | `operator_add_assign` | `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord` | `value:operator_add_assign(_obj)` |
-| `operator_sub` | `_obj: MyGUI.IntCoord\|MyGUI.IntPoint\|MyGUI.IntSize` | `MyGUI.IntCoord` | `value:operator_sub(_obj)` |
-| `operator_add` | `_obj: MyGUI.IntCoord\|MyGUI.IntPoint\|MyGUI.IntSize` | `MyGUI.IntCoord` | `value:operator_add(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord` | `value:operator_sub(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntPoint` | `MyGUI.IntCoord` | `value:operator_sub(_obj)` |
+| `operator_sub` | `_obj: MyGUI.IntSize` | `MyGUI.IntCoord` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntCoord` | `MyGUI.IntCoord` | `value:operator_add(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntPoint` | `MyGUI.IntCoord` | `value:operator_add(_obj)` |
+| `operator_add` | `_obj: MyGUI.IntSize` | `MyGUI.IntCoord` | `value:operator_add(_obj)` |
 | `operator_eq` | `_obj: MyGUI.IntCoord` | `boolean` | `value:operator_eq(_obj)` |
 | `right` | `` | `integer` | `value:right()` |
 | `bottom` | `` | `integer` | `value:bottom()` |
@@ -353,7 +347,8 @@ Value structs used throughout MyGUI for coordinates, dimensions, bounds, and col
 | `set` | `_left: integer, _top: integer, _right: integer, _bottom: integer` | `void` | `value:set(_left, _top, _right, _bottom)` |
 | `swap` | `_value: MyGUI.IntRect` | `void` | `value:swap(_value)` |
 | `empty` | `` | `boolean` | `value:empty()` |
-| `inside` | `_value: MyGUI.IntPoint\|MyGUI.IntRect` | `boolean` | `value:inside(_value)` |
+| `inside` | `_value: MyGUI.IntRect` | `boolean` | `value:inside(_value)` |
+| `inside` | `_value: MyGUI.IntPoint` | `boolean` | `value:inside(_value)` |
 | `intersect` | `_value: MyGUI.IntRect` | `boolean` | `value:intersect(_value)` |
 | `print` | `` | `string` | `value:print()` |
 
@@ -459,8 +454,12 @@ Value structs used throughout MyGUI for coordinates, dimensions, bounds, and col
 |---|---|---|---|
 | `operator_sub_assign` | `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord` | `value:operator_sub_assign(_obj)` |
 | `operator_add_assign` | `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord` | `value:operator_add_assign(_obj)` |
-| `operator_sub` | `_obj: MyGUI.FloatCoord\|MyGUI.FloatPoint\|MyGUI.FloatSize` | `MyGUI.FloatCoord` | `value:operator_sub(_obj)` |
-| `operator_add` | `_obj: MyGUI.FloatCoord\|MyGUI.FloatPoint\|MyGUI.FloatSize` | `MyGUI.FloatCoord` | `value:operator_add(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord` | `value:operator_sub(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatPoint` | `MyGUI.FloatCoord` | `value:operator_sub(_obj)` |
+| `operator_sub` | `_obj: MyGUI.FloatSize` | `MyGUI.FloatCoord` | `value:operator_sub(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatCoord` | `MyGUI.FloatCoord` | `value:operator_add(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatPoint` | `MyGUI.FloatCoord` | `value:operator_add(_obj)` |
+| `operator_add` | `_obj: MyGUI.FloatSize` | `MyGUI.FloatCoord` | `value:operator_add(_obj)` |
 | `operator_eq` | `_obj: MyGUI.FloatCoord` | `boolean` | `value:operator_eq(_obj)` |
 | `right` | `` | `number` | `value:right()` |
 | `bottom` | `` | `number` | `value:bottom()` |
@@ -511,7 +510,8 @@ Value structs used throughout MyGUI for coordinates, dimensions, bounds, and col
 | `set` | `_left: number, _top: number, _right: number, _bottom: number` | `void` | `value:set(_left, _top, _right, _bottom)` |
 | `swap` | `_value: MyGUI.FloatRect` | `void` | `value:swap(_value)` |
 | `empty` | `` | `boolean` | `value:empty()` |
-| `inside` | `_value: MyGUI.FloatPoint\|MyGUI.FloatRect` | `boolean` | `value:inside(_value)` |
+| `inside` | `_value: MyGUI.FloatRect` | `boolean` | `value:inside(_value)` |
+| `inside` | `_value: MyGUI.FloatPoint` | `boolean` | `value:inside(_value)` |
 | `intersect` | `_value: MyGUI.FloatRect` | `boolean` | `value:intersect(_value)` |
 | `print` | `` | `string` | `value:print()` |
 
@@ -1266,21 +1266,23 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `Gui` | `MyGUI.Gui.getInstance()` |
+| `getInstance` | `` | `MyGUI.Gui` | `MyGUI.Gui.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.Gui\|nil` | `MyGUI.Gui.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.Gui.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `createWidget` | `` | `Widget` | `mgr:createWidget()` |
-| `createWidgetReal` | `` | `Widget` | `mgr:createWidgetReal()` |
-| `findWidget` | `` | `Widget` | `mgr:findWidget()` |
-| `findWidgetT` | `` | `void` | `mgr:findWidgetT()` |
-| `getEnumerator` | `` | `EnumeratorWidgetPtrSnapshot` | `mgr:getEnumerator()` |
-| `destroyWidget` | `` | `void` | `mgr:destroyWidget()` |
-| `destroyWidgets` | `` | `void` | `mgr:destroyWidgets()` |
-| `hidePointer` | `` | `void` | `mgr:hidePointer()` |
-| `showPointer` | `` | `void` | `mgr:showPointer()` |
-| `isPointerVisible` | `` | `boolean` | `mgr:isPointerVisible()` |
+| `createWidgetT` | `_type: string, _skin: string, _coord: MyGUI.IntCoord, _align: MyGUI.Align, _layer: string, _name?: string` | `MyGUI.Widget\|nil` | `mgr:createWidgetT(_type, _skin, _coord, _align, _layer, _name)` |
+| `createWidgetT` | `_type: string, _skin: string, _left: integer, _top: integer, _width: integer, _height: integer, _align: MyGUI.Align, _layer: string, _name?: string` | `MyGUI.Widget\|nil` | `mgr:createWidgetT(_type, _skin, _left, _top, _width, _height, _align, _layer, _name)` |
+| `createWidgetRealT` | `_type: string, _skin: string, _coord: MyGUI.FloatCoord, _align: MyGUI.Align, _layer: string, _name?: string` | `MyGUI.Widget\|nil` | `mgr:createWidgetRealT(_type, _skin, _coord, _align, _layer, _name)` |
+| `createWidgetRealT` | `_type: string, _skin: string, _left: number, _top: number, _width: number, _height: number, _align: MyGUI.Align, _layer: string, _name?: string` | `MyGUI.Widget\|nil` | `mgr:createWidgetRealT(_type, _skin, _left, _top, _width, _height, _align, _layer, _name)` |
+| `destroyWidget` | `_widget: MyGUI.Widget` | `void` | `mgr:destroyWidget(_widget)` |
+| `destroyWidgets` | `_widgets: MyGUI.Widget[]` | `void` | `mgr:destroyWidgets(_widgets)` |
+| `findWidgetT` | `_name: string, _throw?: boolean` | `MyGUI.Widget\|nil` | `mgr:findWidgetT(_name, _throw)` |
+| `findWidgetT` | `_name: string, _prefix: string, _throw?: boolean` | `MyGUI.Widget\|nil` | `mgr:findWidgetT(_name, _prefix, _throw)` |
+| `destroyChildWidget` | `_widget: MyGUI.Widget` | `void` | `mgr:destroyChildWidget(_widget)` |
+| `getEnumerator` | `` | `MyGUI.EnumeratorWidgetPtrSnapshot` | `mgr:getEnumerator()` |
 
 ### InputManager
 **Metatable:** `KenshiLua.MyGUI.InputManager`  
@@ -1305,7 +1307,8 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 | `isFocusKey` | `` | `boolean` | `mgr:isFocusKey()` |
 | `isCaptureMouse` | `` | `boolean` | `mgr:isCaptureMouse()` |
 | `setKeyFocusWidget` | `_widget: MyGUI.Widget` | `void` | `mgr:setKeyFocusWidget(_widget)` |
-| `resetKeyFocusWidget` | `_widget?: MyGUI.Widget` | `void` | `mgr:resetKeyFocusWidget(_widget)` |
+| `resetKeyFocusWidget` | `` | `void` | `mgr:resetKeyFocusWidget()` |
+| `resetKeyFocusWidget` | `_widget: MyGUI.Widget` | `void` | `mgr:resetKeyFocusWidget(_widget)` |
 | `getMouseFocusWidget` | `` | `MyGUI.Widget\|nil` | `mgr:getMouseFocusWidget()` |
 | `getKeyFocusWidget` | `` | `MyGUI.Widget\|nil` | `mgr:getKeyFocusWidget()` |
 | `getLastPressedPosition` | `_id: MyGUI.MouseButton` | `MyGUI.IntPoint` | `mgr:getLastPressedPosition(_id)` |
@@ -1326,21 +1329,24 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `LayerManager` | `MyGUI.LayerManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.LayerManager` | `MyGUI.LayerManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.LayerManager\|nil` | `MyGUI.LayerManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.LayerManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `attachToLayerNode` | `name: string, widget: Widget` | `void` | `mgr:attachToLayerNode(name, widget)` |
-| `detachFromLayer` | `widget: Widget` | `void` | `mgr:detachFromLayer(widget)` |
-| `upLayerItem` | `widget: Widget` | `void` | `mgr:upLayerItem(widget)` |
-| `isExist` | `name: string` | `boolean` | `mgr:isExist(name)` |
-| `getEnumerator` | `` | `EnumeratorLayerSnapshot` | `mgr:getEnumerator()` |
-| `getByName` | `name: string, throw: boolean?` | `ILayer` | `mgr:getByName(name, throw)` |
+| `attachToLayerNode` | `_name: string, _item: MyGUI.Widget` | `void` | `mgr:attachToLayerNode(_name, _item)` |
+| `detachFromLayer` | `_item: MyGUI.Widget` | `void` | `mgr:detachFromLayer(_item)` |
+| `upLayerItem` | `_item: MyGUI.Widget` | `void` | `mgr:upLayerItem(_item)` |
+| `isExist` | `_name: string` | `boolean` | `mgr:isExist(_name)` |
+| `createLayerAt` | `_name: string, _type: string, _index: integer` | `MyGUI.ILayer\|nil` | `mgr:createLayerAt(_name, _type, _index)` |
+| `getByName` | `_name: string, _throw?: boolean` | `MyGUI.ILayer\|nil` | `mgr:getByName(_name, _throw)` |
 | `getLayerCount` | `` | `integer` | `mgr:getLayerCount()` |
-| `getLayer` | `index: integer` | `ILayer` | `mgr:getLayer(index)` |
-| `getWidgetFromPoint` | `left: integer, top: integer` | `Widget` | `mgr:getWidgetFromPoint(left, top)` |
+| `getLayer` | `_index: integer` | `MyGUI.ILayer\|nil` | `mgr:getLayer(_index)` |
+| `getWidgetFromPoint` | `_left: integer, _top: integer` | `MyGUI.Widget\|nil` | `mgr:getWidgetFromPoint(_left, _top)` |
 | `getCategoryName` | `` | `string` | `mgr:getCategoryName()` |
+| `getEnumerator` | `` | `MyGUI.EnumeratorLayerSnapshot` | `mgr:getEnumerator()` |
 
 ### LayoutManager
 **Metatable:** `KenshiLua.MyGUI.LayoutManager`  
@@ -1349,13 +1355,17 @@ Managers provide global control over input, cursor pointer, skins, layout templa
 #### Static Methods
 | Method | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getInstance` | `` | `LayoutManager` | `MyGUI.LayoutManager.getInstance()` |
+| `getInstance` | `` | `MyGUI.LayoutManager` | `MyGUI.LayoutManager.getInstance()` |
+| `getInstancePtr` | `` | `MyGUI.LayoutManager\|nil` | `MyGUI.LayoutManager.getInstancePtr()` |
+| `getClassTypeName` | `` | `string` | `MyGUI.LayoutManager.getClassTypeName()` |
 
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `loadLayout` | `filename: string, prefix: string, parent: Widget` | `table` | `mgr:loadLayout(filename, prefix, parent)` |
-| `unloadLayout` | `layoutWidgets: table` | `void` | `mgr:unloadLayout(layoutWidgets)` |
+| `loadLayout` | `_file: string, _prefix?: string, _parent?: MyGUI.Widget\|nil` | `MyGUI.Widget[]` | `mgr:loadLayout(_file, _prefix, _parent)` |
+| `unloadLayout` | `_widgets: MyGUI.Widget[]` | `void` | `mgr:unloadLayout(_widgets)` |
+| `isExist` | `_name: string` | `boolean` | `mgr:isExist(_name)` |
+| `getCurrentLayout` | `` | `string` | `mgr:getCurrentLayout()` |
 
 ### PointerManager
 **Metatable:** `KenshiLua.MyGUI.PointerManager`  
@@ -1492,8 +1502,8 @@ end
 |---|---|---|---|
 | `getName` | `` | `string` | `layer:getName()` |
 | `getLayerNodeCount` | `` | `integer` | `layer:getLayerNodeCount()` |
-| `getSize` | `` | `IntSize` | `layer:getSize()` |
-| `getPosition` | `left: integer, top: integer` | `IntPoint` | `layer:getPosition(left, top)` |
+| `getPosition` | `_left: integer, _top: integer` | `MyGUI.IntPoint` | `layer:getPosition(_left, _top)` |
+| `getSize` | `` | `MyGUI.IntSize` | `layer:getSize()` |
 
 ## Event Callbacks Reference
 

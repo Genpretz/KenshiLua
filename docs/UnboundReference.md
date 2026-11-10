@@ -402,7 +402,7 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### MyGUI
 
-63 skipped method(s): deferred type 14, excluded by design 47, unsupported type 2.
+112 skipped method(s): deferred type 25, excluded by design 83, manual binding 2, unsupported type 2.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -427,6 +427,46 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/FloatSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<float> &` | excluded by design | operator |
 | MyGUI/FloatSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<float> &` | excluded by design | template method |
 | MyGUI/FloatSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/GuiBinding.cpp | _linkChildWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/GuiBinding.cpp | _unlinkChildWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/GuiBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/GuiBinding.cpp | createWidget | `T *` | excluded by design | template method |
+| MyGUI/GuiBinding.cpp | createWidget | `T *` | excluded by design | template method |
+| MyGUI/GuiBinding.cpp | createWidgetReal | `T *` | excluded by design | template method |
+| MyGUI/GuiBinding.cpp | createWidgetReal | `T *` | excluded by design | template method |
+| MyGUI/GuiBinding.cpp | destroyAllChildWidget | `void` | excluded by design | destroys every root widget, the game's interface included |
+| MyGUI/GuiBinding.cpp | findWidget | `T *` | excluded by design | template method |
+| MyGUI/GuiBinding.cpp | findWidget | `T *` | excluded by design | template method |
+| MyGUI/GuiBinding.cpp | frameEvent | `void` | excluded by design | re-enters render loop |
+| MyGUI/GuiBinding.cpp | getEnumerator | `MyGUI::EnumeratorWidgetPtr` | manual binding | manual binding (published contract) in GuiBinding.manual.cpp |
+| MyGUI/GuiBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/GuiBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/GuiBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/ILayerBinding.cpp | castType | `Type *` | excluded by design | template method |
+| MyGUI/ILayerBinding.cpp | castType | `const Type *` | excluded by design | template method |
+| MyGUI/ILayerBinding.cpp | createChildItemNode | `MyGUI::ILayerNode *` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/ILayerBinding.cpp | deserialization | `void` | deferred type | returns unbound MyGUI type xml::ElementPtr (tier 3) |
+| MyGUI/ILayerBinding.cpp | destroyChildItemNode | `void` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/ILayerBinding.cpp | getClassTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_BASE) |
+| MyGUI/ILayerBinding.cpp | getClassTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | getClassTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | getEnumerator | `MyGUI::EnumeratorILayerNode` | deferred type | returns unbound MyGUI type MyGUI::EnumeratorILayerNode (tier 3) |
+| MyGUI/ILayerBinding.cpp | getLayerItemByPoint | `MyGUI::ILayerItem *` | deferred type | returns unbound MyGUI type MyGUI::ILayerItem (tier 3) |
+| MyGUI/ILayerBinding.cpp | getLayerNodeAt | `MyGUI::ILayerNode *` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/ILayerBinding.cpp | getTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_BASE) |
+| MyGUI/ILayerBinding.cpp | getTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | getTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | macro-generated member (MYGUI_RTTI_BASE) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ILayerBinding.cpp | renderToTarget | `void` | deferred type | returns unbound MyGUI type MyGUI::IRenderTarget (tier 3) |
+| MyGUI/ILayerBinding.cpp | resizeView | `void` | excluded by design | the game calls it when the window resizes |
+| MyGUI/ILayerBinding.cpp | serialization | `void` | deferred type | returns unbound MyGUI type xml::ElementPtr (tier 3) |
+| MyGUI/ILayerBinding.cpp | setName | `void` | excluded by design | renames a layer the game finds by name |
+| MyGUI/ILayerBinding.cpp | upChildItemNode | `void` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
 | MyGUI/InputManagerBinding.cpp | _resetMouseFocusWidget | `void` | excluded by design | internal API (underscore prefix) |
 | MyGUI/InputManagerBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
 | MyGUI/InputManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -445,6 +485,15 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | operator |
 | MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | template method |
 | MyGUI/IntSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/LayerManagerBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/LayerManagerBinding.cpp | getEnumerator | `MyGUI::LayerManager::EnumeratorLayer` | manual binding | manual binding (published contract) in LayerManagerBinding.manual.cpp |
+| MyGUI/LayerManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/LayerManagerBinding.cpp | renderToTarget | `void` | deferred type | returns unbound MyGUI type MyGUI::IRenderTarget (tier 3) |
+| MyGUI/LayerManagerBinding.cpp | resizeView | `void` | excluded by design | the game calls it when the window resizes |
+| MyGUI/LayerManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/LayoutManagerBinding.cpp | getByName | `MyGUI::ResourceLayout *` | deferred type | returns unbound MyGUI type MyGUI::ResourceLayout (tier 3) |
+| MyGUI/LayoutManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/LayoutManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/MyGUIResourceManagerBinding.cpp | addResource | `void` | deferred type | returns unbound MyGUI type MyGUI::IResourcePtr (tier 3) |
 | MyGUI/MyGUIResourceManagerBinding.cpp | clear | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/MyGUIResourceManagerBinding.cpp | findByName | `MyGUI::IResource *` | deferred type | returns unbound MyGUI type MyGUI::IResource (tier 3) |

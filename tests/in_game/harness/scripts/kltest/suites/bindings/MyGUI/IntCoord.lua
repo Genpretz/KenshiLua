@@ -27,7 +27,8 @@ runner.register_menu_suite("bindings/MyGUI/IntCoord/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.IntCoord.left: hand-written widget methods accept the generated value", function(t)
-        local widget = MyGUI.createWidget("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default, "Window", "kltest_intcoord_widget")
+        local widget = MyGUI.Gui.getInstance():createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default,
+            "Window", "kltest_intcoord_widget")
         t.assert_not_nil(widget, "widget created")
         local ok, err = pcall(function()
             widget:setCoord(MyGUI.IntCoord(5, 6, 70, 80))
@@ -42,11 +43,13 @@ runner.register_menu_suite("bindings/MyGUI/IntCoord/cases", function(ctx)
     end)
 
     ctx.test("MyGUI.IntCoord.width: the deprecated new, x, y, w and h aliases still work", function(t)
+        ---@diagnostic disable: undefined-field, missing-parameter -- deprecated names are left out of the definitions
         local c = MyGUI.IntCoord.new(1, 2)
         t.assert_true(c == MyGUI.IntCoord(1, 2, 0, 0), "new defaults missing arguments to 0")
         t.assert_equal(c.x, 1, "x reads left")
         t.assert_equal(c.y, 2, "y reads top")
         c.w, c.h = 3, 4
         t.assert_true(c == MyGUI.IntCoord(1, 2, 3, 4), "w and h write width and height")
+        ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

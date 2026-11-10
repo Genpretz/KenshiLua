@@ -2865,31 +2865,6 @@ taskPriority = {
 --- Returns the report of the samples collected so far without stopping the profiler.
 ---@field profileDump fun(): string
 
---- Root GUI system manager providing widget creation, lookup, hierarchy enumeration, and pointer controls.
----@class MyGUI.Gui
---- Creates a new widget using absolute pixel coordinates and attaches it to a layer or parent widget.
----@field createWidget fun(self: MyGUI.Gui, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
---- Creates a new widget using relative normalized [0..1] coordinates and attaches it to a layer or parent widget.
----@field createWidgetReal fun(self: MyGUI.Gui, widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: MyGUI.Align, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
---- Finds a widget by its unique name across all layers, returning nil if not found.
----@field findWidget fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil
---- Alias of findWidget.
----@field findWidgetT fun(self: MyGUI.Gui, name: string): MyGUI.Widget|nil
---- Returns an enumerator over a copy of the root widgets, taken now. Widgets created later are not included.
----@field getEnumerator fun(self: MyGUI.Gui): MyGUI.EnumeratorWidgetPtrSnapshot
---- Destroys the specified widget, cleaning up its children and removing it from the GUI hierarchy.
----@field destroyWidget fun(self: MyGUI.Gui, widget: MyGUI.Widget)
---- Destroys an array table of widgets and cleans up their hierarchies.
----@field destroyWidgets fun(self: MyGUI.Gui, widgets: MyGUI.Widget[])
---- Hides the mouse pointer cursor via PointerManager.
----@field hidePointer fun(self: MyGUI.Gui)
---- Shows the mouse pointer cursor via PointerManager.
----@field showPointer fun(self: MyGUI.Gui)
---- Returns whether the mouse pointer cursor is currently visible.
----@field isPointerVisible fun(self: MyGUI.Gui): boolean
---- Returns the singleton instance of Gui.
----@field getInstance fun(): MyGUI.Gui|nil
-
 --- Walks the widgets copied by getEnumerator(), like MyGUI's EnumeratorWidgetPtr. Creating or destroying widgets during the walk is safe.
 ---@class MyGUI.EnumeratorWidgetPtrSnapshot
 --- Moves to the next widget. The first call moves to the first widget. Returns false once no widgets remain.
@@ -2897,72 +2872,12 @@ taskPriority = {
 --- Returns the widget next() moved to, or nil if it was destroyed after getEnumerator() was called. Raises an error after next() returns false.
 ---@field current fun(self: MyGUI.EnumeratorWidgetPtrSnapshot): MyGUI.Widget|nil
 
---- Static interface table for accessing the singleton MyGUI.Gui instance.
----@class MyGUI.GuiStatic
---- Returns the singleton MyGUI.Gui instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.Gui|nil
-
---- Singleton manager that parses and instantiates XML layout files into widget hierarchies.
----@class MyGUI.LayoutManager
---- Loads an XML layout file, instantiating root widgets with an optional prefix and parent widget.
----@field loadLayout fun(self: MyGUI.LayoutManager, filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]
---- Destroys all widgets in the given layout table and frees their resources.
----@field unloadLayout fun(self: MyGUI.LayoutManager, widgets: MyGUI.Widget[])
---- Returns the singleton instance of LayoutManager.
----@field getInstance fun(): MyGUI.LayoutManager|nil
-
---- Static interface table for accessing the singleton MyGUI.LayoutManager instance.
----@class MyGUI.LayoutManagerStatic
---- Returns the singleton MyGUI.LayoutManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.LayoutManager|nil
-
---- Singleton manager organizing widgets into distinct rendering layers with defined Z-order and depth stacking.
----@class MyGUI.LayerManager
---- Attaches a root widget to the named layer. Raises an error if the layer does not exist.
----@field attachToLayerNode fun(self: MyGUI.LayerManager, name: string, widget: MyGUI.Widget)
---- Detaches the widget from its current layer.
----@field detachFromLayer fun(self: MyGUI.LayerManager, widget: MyGUI.Widget)
---- Moves the widget to the top of its layer.
----@field upLayerItem fun(self: MyGUI.LayerManager, widget: MyGUI.Widget)
---- Returns true if a layer with the specified name exists.
----@field isExist fun(self: MyGUI.LayerManager, name: string): boolean
---- Returns an enumerator over a copy of the layers, in drawing order, taken now. A layer MyGUI replaces later is not detected, so walk the layers when you need them instead of keeping the enumerator.
----@field getEnumerator fun(self: MyGUI.LayerManager): MyGUI.EnumeratorLayerSnapshot
---- Returns the named layer. A missing layer raises an error unless throw is false, which returns nil instead.
----@field getByName fun(self: MyGUI.LayerManager, name: string, throw?: boolean): MyGUI.ILayer|nil
---- Returns total number of configured layers.
----@field getLayerCount fun(self: MyGUI.LayerManager): integer
---- Returns the layer at a 0-based index, in drawing order. Raises an error for an index outside 0 to getLayerCount() - 1.
----@field getLayer fun(self: MyGUI.LayerManager, index: integer): MyGUI.ILayer
---- Returns the top visible and enabled widget at the screen position.
----@field getWidgetFromPoint fun(self: MyGUI.LayerManager, left: integer, top: integer): MyGUI.Widget|nil
---- Returns the configuration category name for layers ('Layer').
----@field getCategoryName fun(self: MyGUI.LayerManager): string
---- Returns the singleton instance of LayerManager.
----@field getInstance fun(): MyGUI.LayerManager
-
 --- Walks the layers copied by LayerManager:getEnumerator(), like MyGUI's LayerManager::EnumeratorLayer.
 ---@class MyGUI.EnumeratorLayerSnapshot
 --- Moves to the next layer. The first call moves to the first layer. Returns false once no layers remain.
 ---@field next fun(self: MyGUI.EnumeratorLayerSnapshot): boolean
 --- Returns the layer next() moved to. Raises an error after next() returns false.
 ---@field current fun(self: MyGUI.EnumeratorLayerSnapshot): MyGUI.ILayer
-
---- Static interface table for accessing the singleton MyGUI.LayerManager instance.
----@class MyGUI.LayerManagerStatic
---- Returns the singleton MyGUI.LayerManager instance, or nil if uninitialized.
----@field getInstance fun(): MyGUI.LayerManager|nil
-
---- A MyGUI layer, borrowed from the LayerManager.
----@class MyGUI.ILayer
---- Returns name identifier of the layer.
----@field getName fun(self: MyGUI.ILayer): string
---- Returns total number of root widget nodes attached to the layer.
----@field getLayerNodeCount fun(self: MyGUI.ILayer): integer
---- Returns dimensions (IntSize) of the layer.
----@field getSize fun(self: MyGUI.ILayer): MyGUI.IntSize
---- Converts a screen position to a position in this layer.
----@field getPosition fun(self: MyGUI.ILayer, left: integer, top: integer): MyGUI.IntPoint
 
 --- Base class for all visual interface elements in MyGUI, providing hierarchy management, positioning, coordinate transformation, skinning, styling, and event handling.
 ---@class MyGUI.Widget
@@ -3823,24 +3738,6 @@ taskPriority = {
 
 --- Global MyGUI API table providing widget factory functions, layout loading, mouse pointer controls, clipboard utilities, screen dimensions, and access to core submodules.
 ---@class MyGUI.Api
---- Creates a widget of the specified type with integer pixel coordinates, skin, and alignment on a parent widget or layer.
----@field createWidget fun(widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
---- Creates a widget of the specified type with relative coordinates (0.0 to 1.0), skin, and alignment on a parent widget or layer.
----@field createWidgetReal fun(widgetType: string, skin: string, left: number, top: number, width: number, height: number, align?: integer, parentOrLayer?: MyGUI.Widget|string, name?: string): MyGUI.Widget|nil
---- Finds an existing widget by its unique string name across all layers.
----@field findWidget fun(name: string): MyGUI.Widget|nil
---- Finds an existing widget by its unique string name and wraps it in its specific widget class.
----@field findWidgetT fun(name: string): MyGUI.Widget|nil
---- Destroys the specified widget, removing it from its parent and layer and freeing its resources.
----@field destroyWidget fun(widget: MyGUI.Widget)
---- Destroys a list of widgets, removing each from its parent and layer and freeing resources.
----@field destroyWidgets fun(widgets: MyGUI.Widget[])
---- Hides the graphical mouse cursor pointer.
----@field hidePointer fun()
---- Shows the graphical mouse cursor pointer.
----@field showPointer fun()
---- Returns true if the graphical mouse cursor pointer is currently visible.
----@field isPointerVisible fun(): boolean
 --- Creates a Button widget with integer pixel coordinates.
 ---@field createButton fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Button|nil
 --- Creates a Button widget with relative coordinates (0.0 to 1.0).
@@ -3909,10 +3806,6 @@ taskPriority = {
 ---@field createPopupMenu fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
 --- Creates a floating contextual popup menu (PopupMenu) widget with relative coordinates (0.0 to 1.0).
 ---@field createPopupMenuReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
---- Loads and instantiates widgets from an XML layout file, returning an array of created root widgets.
----@field loadLayout fun(filename: string, prefix?: string, parent?: MyGUI.Widget): MyGUI.Widget[]
---- Destroys all widgets created by a previous loadLayout call.
----@field unloadLayout fun(widgets: MyGUI.Widget[])
 --- Moves the specified widget to the top of its layer rendering order within its current depth.
 ---@field upLayerItem fun(widget: MyGUI.Widget)
 --- Brings the specified widget to the front of its current layer.
@@ -3936,7 +3829,7 @@ taskPriority = {
 --- Constructor, parser, and static methods for RGBA color values.
 ---@field Colour MyGUI.ColourStatics
 --- Singleton manager providing core MyGUI subsystem operations and root widget instantiation.
----@field Gui MyGUI.GuiStatic
+---@field Gui MyGUI.GuiStatics
 --- Singleton manager handling mouse and keyboard focus, capture, and event injection.
 ---@field InputManager MyGUI.InputManagerStatics
 --- Singleton manager controlling mouse cursor visibility, skin, and pointer graphics.
@@ -3944,7 +3837,7 @@ taskPriority = {
 --- Singleton manager interfacing with system clipboard text transfer.
 ---@field ClipboardManager MyGUI.ClipboardManagerStatics
 --- Singleton manager parsing and instantiating XML UI layout resources.
----@field LayoutManager MyGUI.LayoutManagerStatic
+---@field LayoutManager MyGUI.LayoutManagerStatics
 --- Singleton manager providing rendering viewport dimensions and texture services.
 ---@field RenderManager MyGUI.RenderManagerStatics
 --- Class table of the MyGUI.ResourceManager singleton.
@@ -3952,7 +3845,7 @@ taskPriority = {
 --- Singleton manager managing skin definitions, default skins, and skin resources.
 ---@field SkinManager MyGUI.SkinManagerStatics
 --- Singleton manager managing UI rendering layers and widget z-ordering.
----@field LayerManager MyGUI.LayerManagerStatic
+---@field LayerManager MyGUI.LayerManagerStatics
 --- Nested enum table `MyGUI.Align`.
 ---@field Align MyGUI.Align
 --- Nested enum table `MyGUI.DDItemState`.
@@ -17689,6 +17582,29 @@ taskPriority = {
 --- Retrieves `InputValue` for this `GeneratorBuilding` instance.
 ---@field getInputValue fun(self: GeneratorBuilding, item: Item): number
 
+--- Singleton that creates, finds and destroys root widgets.
+---@class MyGUI.Gui
+--- Creates a root widget of the named type (`Button`, `Window`, ...) with a skin, an IntCoord or left/top/width/height in pixels, a `MyGUI.Align`, a layer and an optional name. Widgets a script creates are destroyed when the script reloads.
+---@field createWidgetT (fun(self: MyGUI.Gui, _type: string, _skin: string, _coord: MyGUI.IntCoord, _align: MyGUI.Align, _layer: string, _name?: string): MyGUI.Widget|nil)|(fun(self: MyGUI.Gui, _type: string, _skin: string, _left: integer, _top: integer, _width: integer, _height: integer, _align: MyGUI.Align, _layer: string, _name?: string): MyGUI.Widget|nil)
+--- Creates a root widget like createWidgetT, with a FloatCoord or left/top/width/height relative to the view (0 to 1).
+---@field createWidgetRealT (fun(self: MyGUI.Gui, _type: string, _skin: string, _coord: MyGUI.FloatCoord, _align: MyGUI.Align, _layer: string, _name?: string): MyGUI.Widget|nil)|(fun(self: MyGUI.Gui, _type: string, _skin: string, _left: number, _top: number, _width: number, _height: number, _align: MyGUI.Align, _layer: string, _name?: string): MyGUI.Widget|nil)
+--- Destroys the widget and its children; its Lua callbacks are released.
+---@field destroyWidget fun(self: MyGUI.Gui, _widget: MyGUI.Widget)
+--- Destroys every widget of the array.
+---@field destroyWidgets fun(self: MyGUI.Gui, _widgets: MyGUI.Widget[])
+--- Returns the widget with this name. With throw true (the default) a missing widget raises an error; with false it returns nil.
+---@field findWidgetT (fun(self: MyGUI.Gui, _name: string, _throw?: boolean): MyGUI.Widget|nil)|(fun(self: MyGUI.Gui, _name: string, _prefix: string, _throw?: boolean): MyGUI.Widget|nil)
+--- Destroys a root widget and its children.
+---@field destroyChildWidget fun(self: MyGUI.Gui, _widget: MyGUI.Widget)
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.Gui
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.Gui|nil
+--- Returns the singleton's class name, `Gui`.
+---@field getClassTypeName fun(): string
+--- Returns an enumerator over the root widgets: call next() then current().
+---@field getEnumerator fun(self: MyGUI.Gui): MyGUI.EnumeratorWidgetPtrSnapshot
+
 --- Base ranged weapon subsystem in Kenshi managing both handheld crossbows (`GunClassPersonal`) and mounted building turrets (`GunClassTurret`). Encapsulates projectile ballistics raycasting (`physHit`), aiming kinematics, reload cycle progression, elevation/wall bonus computations, bowstring rendering states, and visual projectile tracer streams (`ConstantTracerT`).
 ---@class GunClass
 --- Base angular trajectory cone spread in radians.
@@ -17926,6 +17842,17 @@ taskPriority = {
 ---@field CharacterState HavokCharacter.CharacterState
 --- Nested enum table `HavokCharacter.PathState`.
 ---@field PathState HavokCharacter.PathState
+
+--- A layer widgets are drawn on, borrowed from the LayerManager.
+---@class MyGUI.ILayer
+--- Returns the layer's name.
+---@field getName fun(self: MyGUI.ILayer): string
+--- Returns the number of item nodes on the layer.
+---@field getLayerNodeCount fun(self: MyGUI.ILayer): integer
+--- Returns the layer position of a screen point.
+---@field getPosition fun(self: MyGUI.ILayer, _left: integer, _top: integer): MyGUI.IntPoint
+--- Returns the layer's size.
+---@field getSize fun(self: MyGUI.ILayer): MyGUI.IntSize
 
 --- Engine class `Ogre.IdString`.
 ---@class Ogre.IdString
@@ -18541,6 +18468,54 @@ taskPriority = {
 ---@field render Renderer|nil
 ---@field terrain Terrain|nil
 ---@field titleScreen TitleScreen|nil
+
+--- Singleton holding the layers widgets are drawn on.
+---@class MyGUI.LayerManager
+--- Moves a widget to the named layer.
+---@field attachToLayerNode fun(self: MyGUI.LayerManager, _name: string, _item: MyGUI.Widget)
+--- Removes a widget from its layer.
+---@field detachFromLayer fun(self: MyGUI.LayerManager, _item: MyGUI.Widget)
+--- Brings a widget to the front of its layer.
+---@field upLayerItem fun(self: MyGUI.LayerManager, _item: MyGUI.Widget)
+--- Returns true when a layer of that name exists.
+---@field isExist fun(self: MyGUI.LayerManager, _name: string): boolean
+--- Creates a layer of a type (such as `OverlappedLayer`) at an index and returns it.
+---@field createLayerAt fun(self: MyGUI.LayerManager, _name: string, _type: string, _index: integer): MyGUI.ILayer|nil
+--- Returns the named layer. With throw true (the default) a missing layer raises an error; with false it returns nil.
+---@field getByName fun(self: MyGUI.LayerManager, _name: string, _throw?: boolean): MyGUI.ILayer|nil
+--- Returns the number of layers.
+---@field getLayerCount fun(self: MyGUI.LayerManager): integer
+--- Returns the layer at a 0-based index.
+---@field getLayer fun(self: MyGUI.LayerManager, _index: integer): MyGUI.ILayer|nil
+--- Returns the top widget at a screen point, or nil.
+---@field getWidgetFromPoint fun(self: MyGUI.LayerManager, _left: integer, _top: integer): MyGUI.Widget|nil
+--- Returns the XML category name layers are loaded under.
+---@field getCategoryName fun(self: MyGUI.LayerManager): string
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.LayerManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.LayerManager|nil
+--- Returns the singleton's class name, `LayerManager`.
+---@field getClassTypeName fun(): string
+--- Returns an enumerator over the layers: call next() then current().
+---@field getEnumerator fun(self: MyGUI.LayerManager): MyGUI.EnumeratorLayerSnapshot
+
+--- Singleton that loads MyGUI layout files.
+---@class MyGUI.LayoutManager
+--- Loads a layout file and returns its root widgets as an array. Names get the prefix, and the widgets are children of parent when given. The widgets are destroyed when the script reloads.
+---@field loadLayout fun(self: MyGUI.LayoutManager, _file: string, _prefix?: string, _parent?: MyGUI.Widget|nil): MyGUI.Widget[]
+--- Destroys the widgets of a loaded layout (the array loadLayout returned).
+---@field unloadLayout fun(self: MyGUI.LayoutManager, _widgets: MyGUI.Widget[])
+--- Returns true when a layout resource of that name exists.
+---@field isExist fun(self: MyGUI.LayoutManager, _name: string): boolean
+--- Returns the name of the layout being loaded, or an empty string.
+---@field getCurrentLayout fun(self: MyGUI.LayoutManager): string
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.LayoutManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.LayoutManager|nil
+--- Returns the singleton's class name, `LayoutManager`.
+---@field getClassTypeName fun(): string
 
 --- In-game level editor controlling world object placement, terrain tools, navmesh generation, and mod authoring.
 ---@class LevelEditor
@@ -26767,8 +26742,12 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.Gui` global table.
 ---@class MyGUI.GuiStatics
---- Returns the singleton instance of Gui.
----@field getInstance fun(): MyGUI.Gui|nil
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.Gui
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.Gui|nil
+--- Returns the singleton's class name, `Gui`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `Ogre.IdString` global table.
 ---@class Ogre.IdStringStatics
@@ -26870,13 +26849,21 @@ taskPriority = {
 
 --- Static functions registered on the `MyGUI.LayerManager` global table.
 ---@class MyGUI.LayerManagerStatics
---- Returns the singleton instance of LayerManager.
+--- Returns the singleton; raises an error if it has not been created.
 ---@field getInstance fun(): MyGUI.LayerManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.LayerManager|nil
+--- Returns the singleton's class name, `LayerManager`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `MyGUI.LayoutManager` global table.
 ---@class MyGUI.LayoutManagerStatics
---- Returns the singleton instance of LayoutManager.
----@field getInstance fun(): MyGUI.LayoutManager|nil
+--- Returns the singleton; raises an error if it has not been created.
+---@field getInstance fun(): MyGUI.LayoutManager
+--- Returns the singleton, or nil if it has not been created.
+---@field getInstancePtr fun(): MyGUI.LayoutManager|nil
+--- Returns the singleton's class name, `LayoutManager`.
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `LoadingWindow` global table.
 ---@class LoadingWindowStatics

@@ -72134,7 +72134,7 @@
     "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib",
     "src/Bindings/MyGUI/binding.toml"
   ],
-  "inputs_sha256": "b6d3be72d4b21d28887f2d7fe479a89f62577c44c5f5ee6b9dfe9aa8d55bd636",
+  "inputs_sha256": "fdb1722ea770931a94f6e9681367f8a1acc5fb7ac1b74704725efeadd373edbe",
   "library": "MyGUI",
   "parser": {
     "args": [
