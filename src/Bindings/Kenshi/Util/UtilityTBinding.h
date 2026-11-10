@@ -77,5 +77,10 @@ public:
     static int getDirsInDir(lua_State* L);
     static int readFile(lua_State* L);
     static int roundToNearest(lua_State* L);
+    static int getMouseRay(lua_State* L);
+    static int cascadeSetStatic(lua_State* L);
+    static int placeOrientedMarker(lua_State* L);
+    static int placeBox(lua_State* L);
+    static int getDebugMaterial(lua_State* L);
 };
 }

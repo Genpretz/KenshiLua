@@ -46,6 +46,7 @@ public:
     static int generateNavMeshes(lua_State* L);
     static int updateBuildingUsageNodes(lua_State* L);
     static int getBounds(lua_State* L);
+    static int getBoundingBox(lua_State* L);
     static int getBoundsMinusUnloadedEdges(lua_State* L);
     static int getActiveZoneIsland(lua_State* L);
     static int getActiveNeighbours4(lua_State* L);

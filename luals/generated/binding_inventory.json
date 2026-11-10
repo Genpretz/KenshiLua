@@ -16724,6 +16724,63 @@
           "static": false
         },
         {
+          "callback": "AnimationClassBaseBinding::_getBone",
+          "name": "_getBone",
+          "signature": {
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "Ogre.OldBone",
+              "nil"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "AnimationClassBaseBinding::getAnimationState",
+          "name": "getAnimationState",
+          "signature": {
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "Ogre.AnimationState",
+              "nil"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "AnimationClassBaseBinding::getAnimation",
+          "name": "getAnimation",
+          "signature": {
+            "params": [
+              {
+                "name": "name",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "Ogre.Animation",
+              "nil"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
           "callback": "AnimationClassBaseBinding::getAnimationPlaying_animName",
           "name": "getAnimationPlaying_animName",
           "signature": {
@@ -16788,6 +16845,11 @@
         },
         {
           "access": "readwrite",
+          "name": "body",
+          "type": "Ogre.Entity|nil"
+        },
+        {
+          "access": "readwrite",
           "name": "boneInitialWorldOrientations",
           "type": "StdMap<string, Ogre.Quaternion>"
         },
@@ -16843,8 +16905,18 @@
         },
         {
           "access": "readwrite",
+          "name": "node",
+          "type": "Ogre.SceneNode|nil"
+        },
+        {
+          "access": "readwrite",
           "name": "rootBonePosition",
           "type": "table"
+        },
+        {
+          "access": "readwrite",
+          "name": "skeleton",
+          "type": "Ogre.OldSkeletonInstance|nil"
         },
         {
           "access": "readwrite",
@@ -22319,7 +22391,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.SceneNode",
+              "nil"
             ]
           },
           "static": false
@@ -22330,7 +22403,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.OldSkeletonInstance",
+              "nil"
             ]
           },
           "static": false
@@ -22341,7 +22415,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Entity",
+              "nil"
             ]
           },
           "static": false
@@ -22976,9 +23051,9 @@
           "type": "boolean"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "body",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -22986,9 +23061,14 @@
           "type": "string"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "bodyLoader",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
+        },
+        {
+          "access": "readwrite",
+          "name": "bodyMaterial",
+          "type": "Ogre.MaterialPtr"
         },
         {
           "access": "readwrite",
@@ -32990,7 +33070,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.SceneNode",
+              "nil"
             ]
           },
           "static": false
@@ -33575,7 +33656,7 @@
               {
                 "name": "obj",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.MovableObject"
               }
             ],
             "returns": [
@@ -33647,11 +33728,327 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "BuildingBinding::getAABB",
+          "name": "getAABB",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": true,
+                "type": "number"
+              }
+            ],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::_NV_getAABB",
+          "name": "_NV_getAABB",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": true,
+                "type": "number"
+              }
+            ],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::setAABB",
+          "name": "setAABB",
+          "signature": {
+            "params": [
+              {
+                "name": "aabb",
+                "optional": false,
+                "type": "Ogre.Aabb"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::getBuildingPartMaterial",
+          "name": "getBuildingPartMaterial",
+          "signature": {
+            "params": [
+              {
+                "name": "data",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "coloured",
+                "optional": false,
+                "type": "boolean"
+              },
+              {
+                "name": "instanced",
+                "optional": false,
+                "type": "boolean"
+              },
+              {
+                "name": "inside",
+                "optional": false,
+                "type": "boolean"
+              },
+              {
+                "name": "pos",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              }
+            ],
+            "returns": [
+              "Ogre.MaterialPtr"
+            ],
+            "type_source": "header"
+          },
+          "static": true
+        },
+        {
+          "callback": "BuildingBinding::setBuildingPartMaterial",
+          "name": "setBuildingPartMaterial",
+          "signature": {
+            "params": [
+              {
+                "name": "entity",
+                "optional": false,
+                "type": "Ogre.Entity"
+              },
+              {
+                "name": "data",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "instanced",
+                "optional": false,
+                "type": "boolean"
+              },
+              {
+                "name": "inside",
+                "optional": false,
+                "type": "boolean"
+              },
+              {
+                "name": "pos",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": true
+        },
+        {
+          "callback": "BuildingBinding::updateWorldAABB",
+          "name": "updateWorldAABB",
+          "signature": {
+            "params": [
+              {
+                "name": "entity",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::getPartMaterial",
+          "name": "getPartMaterial",
+          "signature": {
+            "params": [
+              {
+                "name": "matData",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "ent",
+                "optional": false,
+                "type": "Ogre.Entity"
+              },
+              {
+                "name": "instanced",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "name": "inside",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
+            "returns": [
+              "Ogre.MaterialPtr"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::loadPartEntity",
+          "name": "loadPartEntity",
+          "signature": {
+            "params": [
+              {
+                "name": "to",
+                "optional": false,
+                "type": "PhysicsCollection"
+              },
+              {
+                "name": "part",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "parentNode",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              },
+              {
+                "name": "renderQueueGroup",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "flags",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "fromParent",
+                "optional": true,
+                "type": "GameData"
+              }
+            ],
+            "returns": [
+              "PhysicalEntity"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::loadEntity",
+          "name": "loadEntity",
+          "signature": {
+            "params": [
+              {
+                "name": "partData",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "parentNode",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              },
+              {
+                "name": "renderQueueGroup",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [
+              "Ogre.MovableObject"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::loadInstances",
+          "name": "loadInstances",
+          "signature": {
+            "params": [
+              {
+                "name": "part",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "parent",
+                "optional": false,
+                "type": "PhysicalEntity"
+              },
+              {
+                "name": "node",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::findPhysicalEntity",
+          "name": "findPhysicalEntity",
+          "signature": {
+            "params": [
+              {
+                "name": "obj",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "PhysicalEntity"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingBinding::findPhysicalEntityInCollection",
+          "name": "findPhysicalEntityInCollection",
+          "signature": {
+            "params": [
+              {
+                "name": "obj",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              },
+              {
+                "name": "list",
+                "optional": false,
+                "type": "PhysicsCollection"
+              }
+            ],
+            "returns": [
+              "PhysicalEntity"
+            ],
+            "type_source": "header"
+          },
+          "static": true
         }
       ],
       "parent_binding": "RootObjectBinding",
       "parent_metatable": "KenshiLua.RootObject",
       "properties": [
+        {
+          "access": "readwrite",
+          "name": "AABB",
+          "type": "Ogre.Aabb"
+        },
         {
           "access": "readwrite",
           "name": "_buildState",
@@ -33858,9 +34255,9 @@
           "type": "GameData"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "rootNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -36586,7 +36983,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.SceneNode",
+              "nil"
             ]
           },
           "static": false
@@ -36597,7 +36995,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.SceneNode",
+              "nil"
             ]
           },
           "static": false
@@ -36851,14 +37250,14 @@
           "type": "number"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "camera",
-          "type": "lightuserdata"
+          "type": "Ogre.Camera|nil"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "center",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -36906,9 +37305,9 @@
           "type": "boolean"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "node",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -36926,9 +37325,9 @@
           "type": "number"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "rotationMarker",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -40014,6 +40413,17 @@
             ],
             "returns": [],
             "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "CharMovementBinding::getAABB",
+          "name": "getAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
           },
           "static": false
         },
@@ -49416,7 +49826,7 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Aabb"
             ]
           },
           "static": false
@@ -49427,7 +49837,7 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Aabb"
             ]
           },
           "static": false
@@ -50779,6 +51189,25 @@
           "static": false
         },
         {
+          "callback": "CharacterEditWindowBinding::getCharacterEntity",
+          "name": "getCharacterEntity",
+          "signature": {
+            "params": [
+              {
+                "name": "index",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [
+              "Ogre.Entity",
+              "nil"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
           "callback": "CharacterEditWindowBinding::updateAppearanceSlider",
           "name": "updateAppearanceSlider",
           "signature": {
@@ -50998,14 +51427,14 @@
           "type": "boolean"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "characterPositionNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "characterRotationNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -51075,9 +51504,9 @@
           "type": "OpenSaveFileDialog"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "editorRootNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -51124,9 +51553,9 @@
           "type_source": "setter"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "platform",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -51195,9 +51624,9 @@
           "type_source": "setter"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "workspace",
-          "type": "lightuserdata"
+          "type": "Ogre.CompositorWorkspace|nil"
         }
       ],
       "registered_from": [
@@ -59812,6 +60241,48 @@
                 "name": "lines",
                 "optional": false,
                 "type": "OgreVector<StringPair>"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "CrossbowBinding::createItemEntityCallback_Equipping",
+          "name": "createItemEntityCallback_Equipping",
+          "signature": {
+            "params": [
+              {
+                "name": "ent",
+                "optional": false,
+                "type": "Ogre.Entity"
+              },
+              {
+                "name": "node",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "CrossbowBinding::_NV_createItemEntityCallback_Equipping",
+          "name": "_NV_createItemEntityCallback_Equipping",
+          "signature": {
+            "params": [
+              {
+                "name": "ent",
+                "optional": false,
+                "type": "Ogre.Entity"
+              },
+              {
+                "name": "node",
+                "optional": false,
+                "type": "Ogre.SceneNode"
               }
             ],
             "returns": [],
@@ -69030,7 +69501,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Entity",
+              "nil"
             ]
           },
           "static": false
@@ -69041,7 +69513,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Entity",
+              "nil"
             ]
           },
           "static": false
@@ -69058,7 +69531,8 @@
               }
             ],
             "returns": [
-              "lightuserdata"
+              "Ogre.Entity",
+              "nil"
             ],
             "type_source": "header"
           },
@@ -69135,9 +69609,9 @@
           "type": "GameData"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "entity1",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -69145,9 +69619,9 @@
           "type": "boolean"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "entity2",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -74096,7 +74570,7 @@
               {
                 "name": "arg1",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.ResourcePtr"
               },
               {
                 "name": "entityData",
@@ -74130,7 +74604,7 @@
         {
           "access": "readwrite",
           "name": "geometry",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.MeshPtr"
         },
         {
           "access": "readwrite",
@@ -75181,12 +75655,12 @@
         {
           "access": "readwrite",
           "name": "material",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.MaterialPtr"
         },
         {
           "access": "readwrite",
           "name": "plantEntity",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -75314,7 +75788,7 @@
         {
           "access": "readwrite",
           "name": "mesh",
-          "type": "lightuserdata"
+          "type": "Ogre.MeshPtr"
         },
         {
           "access": "readwrite",
@@ -76568,6 +77042,50 @@
       "metatable": "KenshiLua.Footprint",
       "methods": [
         {
+          "callback": "FootprintBinding::getWorldAABB",
+          "name": "getWorldAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "FootprintBinding::_NV_getWorldAABB",
+          "name": "_NV_getWorldAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "FootprintBinding::getLocalAABB",
+          "name": "getLocalAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "FootprintBinding::_NV_getLocalAABB",
+          "name": "_NV_getLocalAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
           "callback": "FootprintBinding::getSpace",
           "name": "getSpace",
           "signature": {
@@ -76810,9 +77328,9 @@
       "parent_metatable": "",
       "properties": [
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "ent",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -76875,6 +77393,50 @@
       "lua_type": "FootprintNode",
       "metatable": "KenshiLua.FootprintNode",
       "methods": [
+        {
+          "callback": "FootprintNodeBinding::getWorldAABB",
+          "name": "getWorldAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "FootprintNodeBinding::_NV_getWorldAABB",
+          "name": "_NV_getWorldAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "FootprintNodeBinding::getLocalAABB",
+          "name": "getLocalAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "FootprintNodeBinding::_NV_getLocalAABB",
+          "name": "_NV_getLocalAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
         {
           "callback": "FootprintNodeBinding::updateBox",
           "name": "updateBox",
@@ -76941,6 +77503,11 @@
       "parent_binding": "FootprintBinding",
       "parent_metatable": "KenshiLua.Footprint",
       "properties": [
+        {
+          "access": "readwrite",
+          "name": "aabb",
+          "type": "Ogre.Aabb"
+        },
         {
           "access": "readwrite",
           "name": "enabled",
@@ -79249,6 +79816,27 @@
             "returns": [
               "MyGUI.ListBox"
             ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "ForgottenGUIBinding::setup",
+          "name": "setup",
+          "signature": {
+            "params": [
+              {
+                "name": "mRoot",
+                "optional": false,
+                "type": "Ogre.Root"
+              },
+              {
+                "name": "window",
+                "optional": false,
+                "type": "Ogre.RenderWindow"
+              }
+            ],
+            "returns": [],
             "type_source": "header"
           },
           "static": false
@@ -84650,7 +85238,7 @@
               {
                 "name": "obj",
                 "optional": true,
-                "type": "GameData|RootObject|TownBuildingsManager|lightuserdata"
+                "type": "GameData|Ogre.MovableObject|RootObject|TownBuildingsManager"
               },
               {
                 "name": "justUnloaded",
@@ -85983,6 +86571,11 @@
         },
         {
           "access": "readwrite",
+          "name": "destroyListOE",
+          "type": "OgreUnorderedSet<Ogre.MovableObject>"
+        },
+        {
+          "access": "readwrite",
           "name": "destroyListTBM",
           "type": "OgreUnorderedSet<TownBuildingsManager>"
         },
@@ -86067,9 +86660,9 @@
           "type": "lightuserdata"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "ogreLogger",
-          "type": "lightuserdata"
+          "type": "Ogre.Log|nil"
         },
         {
           "access": "readwrite",
@@ -98639,7 +99232,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Entity",
+              "nil"
             ]
           },
           "static": false
@@ -98650,7 +99244,8 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Entity",
+              "nil"
             ]
           },
           "static": false
@@ -99258,12 +99853,12 @@
               {
                 "name": "ent",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Entity"
               },
               {
                 "name": "node",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.SceneNode"
               }
             ],
             "returns": [],
@@ -99279,12 +99874,12 @@
               {
                 "name": "ent",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Entity"
               },
               {
                 "name": "node",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.SceneNode"
               }
             ],
             "returns": [],
@@ -99363,10 +99958,11 @@
               {
                 "name": "arg1",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Entity"
               }
             ],
-            "returns": []
+            "returns": [],
+            "type_source": "header"
           },
           "static": false
         },
@@ -99378,10 +99974,11 @@
               {
                 "name": "arg1",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Entity"
               }
             ],
-            "returns": []
+            "returns": [],
+            "type_source": "header"
           },
           "static": false
         }
@@ -99412,7 +100009,7 @@
         {
           "access": "readwrite",
           "name": "loadingEntity",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -99427,7 +100024,7 @@
         {
           "access": "readwrite",
           "name": "physicalEntity",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -99948,7 +100545,7 @@
               {
                 "name": "model",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Entity"
               }
             ],
             "returns": [],
@@ -100023,7 +100620,7 @@
                 "type": "number"
               },
               {
-                "name": "arg4",
+                "name": "rotationAngle",
                 "optional": false,
                 "type": "number"
               },
@@ -101194,14 +101791,14 @@
           "type": "integer"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "roadMakerMO",
-          "type": "lightuserdata"
+          "type": "Ogre.ManualObject|nil"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "roadMarker",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -102762,9 +103359,9 @@
           "type": "number"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "light",
-          "type": "lightuserdata"
+          "type": "Ogre.Light|nil"
         },
         {
           "access": "readwrite",
@@ -117044,6 +117641,11 @@
       "properties": [
         {
           "access": "readwrite",
+          "name": "material",
+          "type": "Ogre.MaterialPtr"
+        },
+        {
+          "access": "readwrite",
           "name": "materialName",
           "type": "string"
         },
@@ -120097,10 +120699,36 @@
               {
                 "name": "arg1",
                 "optional": false,
-                "type": "ZoneMap|hand"
+                "type": "Ogre.Aabb|ZoneMap|hand"
               }
             ],
             "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "NavMeshBinding::changeDoorState",
+          "name": "changeDoorState",
+          "signature": {
+            "params": [
+              {
+                "name": "box",
+                "optional": false,
+                "type": "Ogre.Aabb"
+              },
+              {
+                "name": "open",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "name": "s",
+                "optional": true,
+                "type": "NavInstance"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
           },
           "static": false
         },
@@ -121006,7 +121634,7 @@
         {
           "access": "readwrite",
           "name": "bounds",
-          "type": "lightuserdata"
+          "type": "Ogre.Aabb"
         },
         {
           "access": "readwrite",
@@ -121285,7 +121913,7 @@
         {
           "access": "readwrite",
           "name": "bounds",
-          "type": "lightuserdata"
+          "type": "Ogre.Aabb"
         },
         {
           "access": "readwrite",
@@ -121324,7 +121952,7 @@
         {
           "access": "readwrite",
           "name": "bounds",
-          "type": "lightuserdata"
+          "type": "Ogre.Aabb"
         },
         {
           "access": "readwrite",
@@ -129517,7 +130145,7 @@
         {
           "access": "readwrite",
           "name": "node",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -129544,9 +130172,9 @@
       "parent_metatable": "",
       "properties": [
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "ent",
-          "type": "lightuserdata"
+          "type": "Ogre.MovableObject"
         },
         {
           "access": "readwrite",
@@ -131748,7 +132376,7 @@
         {
           "access": "readwrite",
           "name": "locatorModel",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -134436,6 +135064,11 @@
         },
         {
           "access": "readwrite",
+          "name": "texture",
+          "type": "Ogre.TexturePtr"
+        },
+        {
+          "access": "readwrite",
           "name": "textureName",
           "type": "string"
         },
@@ -135702,6 +136335,17 @@
           "static": false
         },
         {
+          "callback": "PreviewBuildingBinding::getWorldAABB",
+          "name": "getWorldAABB",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
           "callback": "PreviewBuildingBinding::buildingPlacementUpdate",
           "name": "buildingPlacementUpdate",
           "signature": {
@@ -135767,6 +136411,11 @@
       "properties": [
         {
           "access": "readwrite",
+          "name": "AABB",
+          "type": "Ogre.Aabb"
+        },
+        {
+          "access": "readwrite",
           "name": "blockedBuildings",
           "type": "boolean"
         },
@@ -135789,6 +136438,11 @@
           "access": "readwrite",
           "name": "collisionOK",
           "type": "boolean"
+        },
+        {
+          "access": "readonly",
+          "name": "entitiesList",
+          "type": "OgreVector<Ogre.Entity>"
         },
         {
           "access": "readwrite",
@@ -135861,9 +136515,9 @@
           "type": "boolean"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "parentNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -139962,17 +140616,17 @@
               {
                 "name": "ent",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Entity"
               },
               {
                 "name": "skel",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.OldSkeletonInstance"
               },
               {
                 "name": "animation",
                 "optional": false,
-                "type": "lightuserdata"
+                "type": "Ogre.Animation"
               },
               {
                 "name": "duration",
@@ -140034,7 +140688,7 @@
         {
           "access": "readonly",
           "name": "entity",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -140044,7 +140698,7 @@
         {
           "access": "readonly",
           "name": "skeleton",
-          "type": "lightuserdata"
+          "type": "Ogre.OldSkeletonInstance|nil"
         },
         {
           "access": "readwrite",
@@ -140078,7 +140732,7 @@
         {
           "access": "readwrite",
           "name": "bone",
-          "type": "lightuserdata"
+          "type": "Ogre.OldBone|nil"
         },
         {
           "access": "readwrite",
@@ -144436,15 +145090,36 @@
             ]
           },
           "static": false
+        },
+        {
+          "callback": "ResourceLoadRequestTextureBinding::setTexture",
+          "name": "setTexture",
+          "signature": {
+            "params": [
+              {
+                "name": "texture",
+                "optional": false,
+                "type": "Ogre.TexturePtr"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [
         {
-          "access": "readonly",
+          "access": "readwrite",
+          "name": "material",
+          "type": "Ogre.MaterialPtr"
+        },
+        {
+          "access": "readwrite",
           "name": "textureUnitState",
-          "type": "lightuserdata"
+          "type": "Ogre.TextureUnitState|nil"
         }
       ],
       "registered_from": [
@@ -144543,8 +145218,124 @@
           "callback": "ResourceLoaderBinding::destroy",
           "name": "destroy",
           "signature": {
-            "params": [],
+            "params": [
+              {
+                "name": "arg1",
+                "optional": true,
+                "type": "Ogre.Entity|Ogre.InstancedEntity|Ogre.MaterialPtr|Ogre.MovableObject"
+              },
+              {
+                "name": "arg2",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
             "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "ResourceLoaderBinding::loadTextureUnit",
+          "name": "loadTextureUnit",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "material",
+                "optional": false,
+                "type": "Ogre.MaterialPtr"
+              },
+              {
+                "name": "textureUnit",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              },
+              {
+                "name": "arg4",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResourceLoaderBinding::isTextureLoaded",
+          "name": "isTextureLoaded",
+          "signature": {
+            "params": [
+              {
+                "name": "entity",
+                "optional": false,
+                "type": "Ogre.Entity"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResourceLoaderBinding::getSceneNode",
+          "name": "getSceneNode",
+          "signature": {
+            "params": [
+              {
+                "name": "parent",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              },
+              {
+                "name": "type",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [
+              "Ogre.SceneNode",
+              "nil"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResourceLoaderBinding::releaseSceneNode",
+          "name": "releaseSceneNode",
+          "signature": {
+            "params": [
+              {
+                "name": "node",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResourceLoaderBinding::removeRequest",
+          "name": "removeRequest",
+          "signature": {
+            "params": [
+              {
+                "name": "entity",
+                "optional": false,
+                "type": "Ogre.Entity"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
           },
           "static": false
         },
@@ -144581,9 +145372,14 @@
           "type": "boolean"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "sceneManager",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneManager|nil"
+        },
+        {
+          "access": "readwrite",
+          "name": "textureUnitsLoading",
+          "type": "OgreUnorderedSet<Ogre.TextureUnitState>"
         },
         {
           "access": "readwrite",
@@ -148167,7 +148963,7 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Aabb"
             ]
           },
           "static": false
@@ -148178,7 +148974,7 @@
           "signature": {
             "params": [],
             "returns": [
-              "lightuserdata"
+              "Ogre.Aabb"
             ]
           },
           "static": false
@@ -165865,6 +166661,17 @@
       "metatable": "KenshiLua.Terrain",
       "methods": [
         {
+          "callback": "TerrainBinding::getBoundingBox",
+          "name": "getBoundingBox",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.AxisAlignedBox"
+            ]
+          },
+          "static": false
+        },
+        {
           "callback": "TerrainBinding::getBoundingRadius",
           "name": "getBoundingRadius",
           "signature": {
@@ -165885,6 +166692,22 @@
             ]
           },
           "static": false
+        },
+        {
+          "callback": "TerrainBinding::_notifyCurrentCamera",
+          "name": "_notifyCurrentCamera",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "Ogre.Camera"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
         }
       ],
       "parent_binding": "MovableObjectBinding",
@@ -165894,6 +166717,16 @@
           "access": "readonly",
           "name": "mBloodCamera",
           "type": "lightuserdata"
+        },
+        {
+          "access": "readwrite",
+          "name": "mBloodMaterial",
+          "type": "Ogre.MaterialPtr"
+        },
+        {
+          "access": "readwrite",
+          "name": "mBounds",
+          "type": "Ogre.AxisAlignedBox"
         },
         {
           "access": "readwrite",
@@ -165911,14 +166744,19 @@
           "type": "integer"
         },
         {
-          "access": "readonly",
+          "access": "readwrite",
           "name": "mCamera",
-          "type": "lightuserdata"
+          "type": "Ogre.Camera|nil"
         },
         {
           "access": "readwrite",
           "name": "mCameraPosition",
           "type": "table"
+        },
+        {
+          "access": "readwrite",
+          "name": "mDefaultMaterial",
+          "type": "Ogre.MaterialPtr"
         },
         {
           "access": "readwrite",
@@ -166037,7 +166875,7 @@
         {
           "access": "readwrite",
           "name": "texture",
-          "type": "lightuserdata"
+          "type": "Ogre.TexturePtr"
         }
       ],
       "registered_from": [
@@ -166389,6 +167227,28 @@
           "signature": {
             "params": [],
             "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureArrayLoadDataBinding::getTexture",
+          "name": "getTexture",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.TexturePtr"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureArrayLoadDataBinding::_NV_getTexture",
+          "name": "_NV_getTexture",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.TexturePtr"
+            ]
           },
           "static": false
         }
@@ -167527,6 +168387,28 @@
           "signature": {
             "params": [],
             "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureLoadDataBinding::getTexture",
+          "name": "getTexture",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.TexturePtr"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureLoadDataBinding::_NV_getTexture",
+          "name": "_NV_getTexture",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.TexturePtr"
+            ]
           },
           "static": false
         }
@@ -172247,7 +173129,7 @@
         {
           "access": "readwrite",
           "name": "entityMarker",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -174254,6 +175136,111 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "TownBuildingsManagerBinding::addEntity",
+          "name": "addEntity",
+          "signature": {
+            "params": [
+              {
+                "name": "building",
+                "optional": false,
+                "type": "Building"
+              },
+              {
+                "name": "obj",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              },
+              {
+                "name": "floor",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "isSign",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "name": "instance",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
+            "returns": [
+              "Ogre.MovableObject"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "TownBuildingsManagerBinding::removeEntity",
+          "name": "removeEntity",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "Building"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "TownBuildingsManagerBinding::addInteriorShell",
+          "name": "addInteriorShell",
+          "signature": {
+            "params": [
+              {
+                "name": "building",
+                "optional": false,
+                "type": "Building"
+              },
+              {
+                "name": "entity",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              },
+              {
+                "name": "floor",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "TownBuildingsManagerBinding::removeInteriorShell",
+          "name": "removeInteriorShell",
+          "signature": {
+            "params": [
+              {
+                "name": "building",
+                "optional": false,
+                "type": "Building"
+              },
+              {
+                "name": "entity",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              },
+              {
+                "name": "floor",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
         }
       ],
       "parent_binding": "FactoryCallbackInterfaceBinding",
@@ -176070,12 +177057,12 @@
         {
           "access": "readwrite",
           "name": "node",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
           "name": "parentNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -180989,15 +181976,125 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "UtilityTBinding::getMouseRay",
+          "name": "getMouseRay",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Ray"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "UtilityTBinding::cascadeSetStatic",
+          "name": "cascadeSetStatic",
+          "signature": {
+            "params": [
+              {
+                "name": "node",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              },
+              {
+                "name": "bStatic",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "UtilityTBinding::placeOrientedMarker",
+          "name": "placeOrientedMarker",
+          "signature": {
+            "params": [
+              {
+                "name": "pos",
+                "optional": false,
+                "type": "table"
+              },
+              {
+                "name": "rot",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "attach",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              }
+            ],
+            "returns": [
+              "Ogre.Entity",
+              "nil"
+            ],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "UtilityTBinding::placeBox",
+          "name": "placeBox",
+          "signature": {
+            "params": [
+              {
+                "name": "pos",
+                "optional": false,
+                "type": "table"
+              },
+              {
+                "name": "attach",
+                "optional": false,
+                "type": "Ogre.SceneNode"
+              }
+            ],
+            "returns": [],
+            "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "UtilityTBinding::getDebugMaterial",
+          "name": "getDebugMaterial",
+          "signature": {
+            "params": [
+              {
+                "name": "colour",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "xray",
+                "optional": true,
+                "type": "boolean"
+              }
+            ],
+            "returns": [
+              "Ogre.MaterialPtr"
+            ],
+            "type_source": "header"
+          },
+          "static": false
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [
         {
-          "access": "readonly",
+          "access": "readwrite",
+          "name": "cachedViewMatrix",
+          "type": "Ogre.Matrix4"
+        },
+        {
+          "access": "readwrite",
           "name": "marker",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         }
       ],
       "registered_from": [
@@ -190879,6 +191976,17 @@
           "static": false
         },
         {
+          "callback": "ZoneMapBinding::getBoundingBox",
+          "name": "getBoundingBox",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Aabb"
+            ]
+          },
+          "static": false
+        },
+        {
           "callback": "ZoneMapBinding::getBoundsMinusUnloadedEdges",
           "name": "getBoundsMinusUnloadedEdges",
           "signature": {
@@ -191021,6 +192129,11 @@
           "name": "activatedCountdown",
           "type": "table",
           "type_source": "header"
+        },
+        {
+          "access": "readwrite",
+          "name": "bounds",
+          "type": "Ogre.Aabb"
         },
         {
           "access": "readwrite",
@@ -192461,7 +193574,13 @@
           "callback": "hkBoolBinding::operator_eq",
           "name": "operator_eq",
           "signature": {
-            "params": [],
+            "params": [
+              {
+                "name": "arg1",
+                "optional": true,
+                "type": "boolean|hkBool"
+              }
+            ],
             "returns": [
               "boolean"
             ]
@@ -192472,7 +193591,13 @@
           "callback": "hkBoolBinding::operator_ne",
           "name": "operator_ne",
           "signature": {
-            "params": [],
+            "params": [
+              {
+                "name": "arg1",
+                "optional": true,
+                "type": "boolean|hkBool"
+              }
+            ],
             "returns": [
               "boolean"
             ]
@@ -192703,7 +193828,13 @@
           "callback": "operator_eq",
           "name": "operator_eq",
           "signature": {
-            "params": [],
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "hkResult|integer"
+              }
+            ],
             "returns": [
               "boolean"
             ]
@@ -192714,7 +193845,13 @@
           "callback": "operator_ne",
           "name": "operator_ne",
           "signature": {
-            "params": [],
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "hkResult|integer"
+              }
+            ],
             "returns": [
               "boolean"
             ]
@@ -199381,6 +200518,266 @@
       "template": "LektorPtrBinding",
       "template_args": [
         "MyGUI::Button*"
+      ]
+    },
+    {
+      "binding": "LektorPtrBinding<Ogre::Entity*>",
+      "binding_aliases": [
+        "Containers::LektorPtr_OgreEntityPtrBinding",
+        "LektorPtr_OgreEntityPtrBinding"
+      ],
+      "element_refs": [
+        "binding:EntityBinding"
+      ],
+      "element_types": {
+        "key": "integer",
+        "value": "Ogre.Entity"
+      },
+      "factories": [
+        {
+          "aliases": [
+            "KenshiLua.Ogre.Entity",
+            "KenshiLua.Ogre.Entity*",
+            "lektor<Ogre::Entity*>"
+          ],
+          "family": "lektor",
+          "metatable": "lektor<Ogre::Entity*>"
+        }
+      ],
+      "generated": false,
+      "global_names": [],
+      "has_constructor": false,
+      "indexer": {
+        "key": "integer",
+        "type": "Ogre.Entity|nil"
+      },
+      "kind": "template_instance",
+      "library": "Kenshi",
+      "lua_type": "Lektor<Ogre.Entity>",
+      "metatable": "lektor<Ogre::Entity*>",
+      "methods": [
+        {
+          "callback": "pushMethod",
+          "name": "push",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.Entity"
+              }
+            ],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "pop",
+          "name": "pop",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Entity|nil"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "removeAt",
+          "name": "removeAt",
+          "signature": {
+            "params": [
+              {
+                "name": "index",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "clear",
+          "name": "clear",
+          "signature": {
+            "params": [],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "Base::size",
+          "name": "size",
+          "signature": {
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "Base::toTable",
+          "name": "toTable",
+          "signature": {
+            "params": [],
+            "returns": [
+              "table<integer, Ogre.Entity>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        }
+      ],
+      "owners": [
+        "LuaBindings"
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Lua/Containers/RegisterOgre.cpp"
+      ],
+      "source": "src/Bindings/Kenshi/Util/LektorBinding.h",
+      "template": "LektorPtrBinding",
+      "template_args": [
+        "Ogre::Entity*"
+      ]
+    },
+    {
+      "binding": "LektorPtrBinding<Ogre::MovableObject*>",
+      "binding_aliases": [
+        "Containers::LektorPtr_OgreMovableObjectPtrBinding",
+        "LektorPtr_OgreMovableObjectPtrBinding"
+      ],
+      "element_refs": [
+        "binding:MovableObjectBinding"
+      ],
+      "element_types": {
+        "key": "integer",
+        "value": "Ogre.MovableObject"
+      },
+      "factories": [
+        {
+          "aliases": [
+            "KenshiLua.Ogre.MovableObject",
+            "KenshiLua.Ogre.MovableObject*",
+            "lektor<Ogre::MovableObject*>"
+          ],
+          "family": "lektor",
+          "metatable": "lektor<Ogre::MovableObject*>"
+        }
+      ],
+      "generated": false,
+      "global_names": [],
+      "has_constructor": false,
+      "indexer": {
+        "key": "integer",
+        "type": "Ogre.MovableObject|nil"
+      },
+      "kind": "template_instance",
+      "library": "Kenshi",
+      "lua_type": "Lektor<Ogre.MovableObject>",
+      "metatable": "lektor<Ogre::MovableObject*>",
+      "methods": [
+        {
+          "callback": "pushMethod",
+          "name": "push",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "pop",
+          "name": "pop",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.MovableObject|nil"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "removeAt",
+          "name": "removeAt",
+          "signature": {
+            "params": [
+              {
+                "name": "index",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "clear",
+          "name": "clear",
+          "signature": {
+            "params": [],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "Base::size",
+          "name": "size",
+          "signature": {
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "Base::toTable",
+          "name": "toTable",
+          "signature": {
+            "params": [],
+            "returns": [
+              "table<integer, Ogre.MovableObject>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        }
+      ],
+      "owners": [
+        "LuaBindings"
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Lua/Containers/RegisterOgre.cpp"
+      ],
+      "source": "src/Bindings/Kenshi/Util/LektorBinding.h",
+      "template": "LektorPtrBinding",
+      "template_args": [
+        "Ogre::MovableObject*"
       ]
     },
     {
@@ -211596,6 +212993,418 @@
       ]
     },
     {
+      "binding": "OgreUnorderedSetBinding<Ogre::MovableObject*>",
+      "binding_aliases": [
+        "Containers::OgreUnorderedSet_OgreMovableObjectPtrBinding",
+        "OgreUnorderedSet_OgreMovableObjectPtrBinding"
+      ],
+      "element_refs": [
+        "binding:MovableObjectBinding"
+      ],
+      "element_types": {
+        "key": "integer",
+        "value": "Ogre.MovableObject"
+      },
+      "factories": [
+        {
+          "aliases": [
+            "KenshiLua.Ogre.MovableObject",
+            "KenshiLua.Ogre.MovableObject*",
+            "ogre_unordered_set<Ogre::MovableObject*>"
+          ],
+          "family": "ogre_unordered_set",
+          "metatable": "ogre_unordered_set<Ogre::MovableObject*>"
+        }
+      ],
+      "generated": false,
+      "global_names": [],
+      "has_constructor": false,
+      "indexer": {
+        "key": "Ogre.MovableObject",
+        "type": "boolean"
+      },
+      "kind": "template_instance",
+      "library": "Kenshi",
+      "lua_type": "OgreUnorderedSet<Ogre.MovableObject>",
+      "metatable": "ogre_unordered_set<Ogre::MovableObject*>",
+      "methods": [
+        {
+          "callback": "has",
+          "name": "has",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "has",
+          "name": "contains",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "add",
+          "name": "add",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "add",
+          "name": "insert",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "remove",
+          "name": "remove",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "remove",
+          "name": "erase",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "clear",
+          "name": "clear",
+          "signature": {
+            "params": [],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "toTable",
+          "name": "toTable",
+          "signature": {
+            "params": [],
+            "returns": [
+              "table<Ogre.MovableObject, boolean>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "len",
+          "name": "size",
+          "signature": {
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "pairs",
+          "name": "items",
+          "signature": {
+            "params": [],
+            "returns": [
+              "ContainerIterator<Ogre.MovableObject, boolean>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        }
+      ],
+      "owners": [
+        "LuaBindings"
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Lua/Containers/RegisterOgre.cpp"
+      ],
+      "source": "src/Bindings/Kenshi/Util/OgreUnorderedBinding.h",
+      "template": "OgreUnorderedSetBinding",
+      "template_args": [
+        "Ogre::MovableObject*"
+      ]
+    },
+    {
+      "binding": "OgreUnorderedSetBinding<Ogre::TextureUnitState*>",
+      "binding_aliases": [
+        "Containers::OgreUnorderedSet_OgreTextureUnitStatePtrBinding",
+        "OgreUnorderedSet_OgreTextureUnitStatePtrBinding"
+      ],
+      "element_refs": [
+        "binding:TextureUnitStateBinding"
+      ],
+      "element_types": {
+        "key": "integer",
+        "value": "Ogre.TextureUnitState"
+      },
+      "factories": [
+        {
+          "aliases": [
+            "KenshiLua.Ogre.TextureUnitState",
+            "KenshiLua.Ogre.TextureUnitState*",
+            "ogre_unordered_set<Ogre::TextureUnitState*>"
+          ],
+          "family": "ogre_unordered_set",
+          "metatable": "ogre_unordered_set<Ogre::TextureUnitState*>"
+        }
+      ],
+      "generated": false,
+      "global_names": [],
+      "has_constructor": false,
+      "indexer": {
+        "key": "Ogre.TextureUnitState",
+        "type": "boolean"
+      },
+      "kind": "template_instance",
+      "library": "Kenshi",
+      "lua_type": "OgreUnorderedSet<Ogre.TextureUnitState>",
+      "metatable": "ogre_unordered_set<Ogre::TextureUnitState*>",
+      "methods": [
+        {
+          "callback": "has",
+          "name": "has",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "has",
+          "name": "contains",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "add",
+          "name": "add",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "add",
+          "name": "insert",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "remove",
+          "name": "remove",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "remove",
+          "name": "erase",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.TextureUnitState"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "clear",
+          "name": "clear",
+          "signature": {
+            "params": [],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "toTable",
+          "name": "toTable",
+          "signature": {
+            "params": [],
+            "returns": [
+              "table<Ogre.TextureUnitState, boolean>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "len",
+          "name": "size",
+          "signature": {
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "pairs",
+          "name": "items",
+          "signature": {
+            "params": [],
+            "returns": [
+              "ContainerIterator<Ogre.TextureUnitState, boolean>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        }
+      ],
+      "owners": [
+        "LuaBindings"
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Lua/Containers/RegisterOgre.cpp"
+      ],
+      "source": "src/Bindings/Kenshi/Util/OgreUnorderedBinding.h",
+      "template": "OgreUnorderedSetBinding",
+      "template_args": [
+        "Ogre::TextureUnitState*"
+      ]
+    },
+    {
       "binding": "OgreUnorderedSetBinding<RootObject*>",
       "binding_aliases": [
         "Containers::OgreUnorderedSet_RootObjectPtrBinding",
@@ -212947,6 +214756,126 @@
       "template": "OgreVectorPtrBinding",
       "template_args": [
         "InventorySection*"
+      ]
+    },
+    {
+      "binding": "OgreVectorPtrBinding<Ogre::Entity*>",
+      "binding_aliases": [
+        "Containers::OgreVectorPtr_OgreEntityPtrBinding",
+        "OgreVectorPtr_OgreEntityPtrBinding"
+      ],
+      "element_refs": [
+        "binding:EntityBinding"
+      ],
+      "element_types": {
+        "key": "integer",
+        "value": "Ogre.Entity"
+      },
+      "factories": [],
+      "generated": false,
+      "global_names": [],
+      "has_constructor": false,
+      "indexer": {
+        "key": "integer",
+        "type": "Ogre.Entity|nil"
+      },
+      "kind": "template_instance",
+      "library": "Kenshi",
+      "lua_type": "OgreVector<Ogre.Entity>",
+      "metatable": "ogre_vector<Ogre::Entity*>",
+      "methods": [
+        {
+          "callback": "push_back",
+          "name": "push",
+          "signature": {
+            "params": [
+              {
+                "name": "value",
+                "optional": false,
+                "type": "Ogre.Entity"
+              }
+            ],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "pop",
+          "name": "pop",
+          "signature": {
+            "params": [],
+            "returns": [
+              "Ogre.Entity|nil"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "removeAt",
+          "name": "removeAt",
+          "signature": {
+            "params": [
+              {
+                "name": "index",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "clear",
+          "name": "clear",
+          "signature": {
+            "params": [],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "size",
+          "name": "size",
+          "signature": {
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "toTable",
+          "name": "toTable",
+          "signature": {
+            "params": [],
+            "returns": [
+              "table<integer, Ogre.Entity>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        }
+      ],
+      "owners": [
+        "LuaBindings"
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Lua/Containers/RegisterOgre.cpp"
+      ],
+      "source": "src/Bindings/Kenshi/Util/OgreVectorBinding.h",
+      "template": "OgreVectorPtrBinding",
+      "template_args": [
+        "Ogre::Entity*"
       ]
     },
     {

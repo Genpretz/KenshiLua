@@ -2,6 +2,8 @@
 #include "kenshi/Animation/RagdollAnimation.h"
 #include "RagdollAnimation_RagdollAnimationTrackBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Bindings/Ogre/OldBoneBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -102,7 +104,8 @@ static int RagdollAnimationTrack_get_bone(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "RagdollAnimation::RagdollAnimationTrack is nil");
-    lua_pushlightuserdata(L, (void*)inst->bone);
+    if (!inst->bone) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::OldBone>(L, inst->bone, OldBoneBinding::getMetatableName());
     return 1;
 }
 
@@ -110,7 +113,7 @@ static int RagdollAnimationTrack_set_bone(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "RagdollAnimation::RagdollAnimationTrack is nil");
-    inst->bone = (Ogre::OldBone*)lua_touserdata(L, 2);
+    inst->bone = readOgreObjectCompat<Ogre::OldBone>(L, 2, OldBoneBinding::getMetatableName(), "RagdollAnimationTrack.bone");
     return 0;
 }
 

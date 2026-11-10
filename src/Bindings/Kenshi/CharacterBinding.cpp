@@ -60,6 +60,7 @@
 #include "Bindings/Kenshi/AI/AIBinding.h"
 #include "Bindings/Kenshi/AI/OrdersReceiverBinding.h"
 #include "Bindings/Kenshi/Animation/AnimationClassBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 
 namespace KenshiLua
 {
@@ -5632,20 +5633,22 @@ int CharacterBinding::getPermajobName(lua_State* L)
     return 1;
 }
 
+// Snapshot copies of the engine's box (docs/in_progress/OgreBindingsPlan.md, section 4.8); the
+// previous lightuserdata pointed at the live Ogre::Aabb.
 int CharacterBinding::getAABB(lua_State* L)
 {
     Character* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Character is nil");
-    lua_pushlightuserdata(L, const_cast<Ogre::Aabb*>(&instance->getAABB()));
-    return 1;
+    const Ogre::Aabb& result = instance->getAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
 }
 
 int CharacterBinding::_NV_getAABB(lua_State* L)
 {
     Character* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Character is nil");
-    lua_pushlightuserdata(L, const_cast<Ogre::Aabb*>(&instance->_NV_getAABB()));
-    return 1;
+    const Ogre::Aabb& result = instance->_NV_getAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
 }
 
 int CharacterBinding::getAllAttackers(lua_State* L)

@@ -9,6 +9,12 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/physHitBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/MaterialPtrBinding.h"
+#include "Bindings/Ogre/Matrix4Binding.h"
+#include "Bindings/Ogre/RayBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -19,15 +25,39 @@ static UtilityT* getInstance(lua_State* L, int idx)
 }
 
 // --- Getters for UtilityT ---
+static int UtilityT_get_cachedViewMatrix(lua_State* L)
+{
+    UtilityT* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "UtilityT is nil");
+    return pushValue<Ogre::Matrix4>(L, instance->cachedViewMatrix, Matrix4Binding::getMetatableName());
+}
+
 static int UtilityT_get_marker(lua_State* L)
 {
     UtilityT* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "UtilityT is nil");
-    lua_pushlightuserdata(L, (void*)instance->marker);
+    if (!instance->marker) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->marker, EntityBinding::getMetatableName());
     return 1;
 }
 
 // --- Setters for UtilityT ---
+static int UtilityT_set_cachedViewMatrix(lua_State* L)
+{
+    UtilityT* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "UtilityT is nil");
+    instance->cachedViewMatrix = *checkObject<Ogre::Matrix4>(L, 2, Matrix4Binding::getMetatableName());
+    return 0;
+}
+
+static int UtilityT_set_marker(lua_State* L)
+{
+    UtilityT* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "UtilityT is nil");
+    instance->marker = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "UtilityT.marker");
+    return 0;
+}
+
 int UtilityTBinding::perlinNoise_2D(lua_State* L)
 {
     UtilityT* instance = getInstance(L, 1);
@@ -695,14 +725,64 @@ int UtilityTBinding::roundToNearest(lua_State* L)
     return 1;
 }
 
-/*
-LIGHTUSERDATA DEPENDENCIES:
-  - UtilityT_get_marker: Ogre::Entity* (unbound pointer)
-*/
+int UtilityTBinding::getMouseRay(lua_State* L)
+{
+    Ogre::Ray res = UtilityT::getMouseRay();
+    return pushValue<Ogre::Ray>(L, res, RayBinding::getMetatableName());
+}
+
+int UtilityTBinding::cascadeSetStatic(lua_State* L)
+{
+    // The first argument is itself a userdata (Ogre.SceneNode), so the optional instance is
+    // recognised by type rather than with lua_isuserdata.
+    int offset = testObject<UtilityT>(L, 1, UtilityTBinding::getMetatableName()) ? 1 : 0;
+    Ogre::SceneNode* node = readOgreObjectCompat<Ogre::SceneNode>(L, 1 + offset, SceneNodeBinding::getMetatableName(), "UtilityT:cascadeSetStatic");
+    bool bStatic = lua_toboolean(L, 2 + offset) != 0;
+    UtilityT::cascadeSetStatic(node, bStatic);
+    return 0;
+}
+
+int UtilityTBinding::placeOrientedMarker(lua_State* L)
+{
+    UtilityT* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "UtilityT is nil");
+
+    Ogre::Vector3 pos;
+    if (!readVector3(L, 2, pos)) return luaL_argerror(L, 2, "Vector3 table expected");
+    Ogre::Quaternion rot;
+    if (!readQuaternion(L, 3, rot)) return luaL_argerror(L, 3, "Quaternion table expected");
+    Ogre::SceneNode* attach = readOgreObjectCompat<Ogre::SceneNode>(L, 4, SceneNodeBinding::getMetatableName(), "UtilityT:placeOrientedMarker");
+    Ogre::Entity* res = instance->placeOrientedMarker(pos, rot, attach);
+    if (!res) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, res, EntityBinding::getMetatableName());
+    return 1;
+}
+
+int UtilityTBinding::placeBox(lua_State* L)
+{
+    UtilityT* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "UtilityT is nil");
+
+    Ogre::Vector3 pos;
+    if (!readVector3(L, 2, pos)) return luaL_argerror(L, 2, "Vector3 table expected");
+    Ogre::SceneNode* attach = readOgreObjectCompat<Ogre::SceneNode>(L, 3, SceneNodeBinding::getMetatableName(), "UtilityT:placeBox");
+    instance->placeBox(pos, attach);
+    return 0;
+}
+
+int UtilityTBinding::getDebugMaterial(lua_State* L)
+{
+    UtilityT* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "UtilityT is nil");
+
+    int colour = (int)luaL_checkinteger(L, 2);
+    bool xray = lua_toboolean(L, 3) != 0;
+    Ogre::SharedPtr<Ogre::Material> res = instance->getDebugMaterial(colour, xray);
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, res, MaterialPtrBinding::getMetatableName());
+}
 
 /*
 Skipped properties needing manual binding:
-  line 52: cachedViewMatrix (Ogre::Matrix4) - unsupported type
   line 102: timer (TimerClass) - unsupported type
 */
 
@@ -786,6 +866,11 @@ void UtilityTBinding::registerBinding(lua_State* L)
         { "getDirsInDir", UtilityTBinding::getDirsInDir },
         { "readFile", UtilityTBinding::readFile },
         { "roundToNearest", UtilityTBinding::roundToNearest },
+        { "getMouseRay", UtilityTBinding::getMouseRay },
+        { "cascadeSetStatic", UtilityTBinding::cascadeSetStatic },
+        { "placeOrientedMarker", UtilityTBinding::placeOrientedMarker },
+        { "placeBox", UtilityTBinding::placeBox },
+        { "getDebugMaterial", UtilityTBinding::getDebugMaterial },
         { 0, 0 }
     };
 
@@ -800,10 +885,13 @@ void UtilityTBinding::registerBinding(lua_State* L)
 
     luaL_getmetatable(L, UtilityTBinding::getMetatableName());
     lua_newtable(L); // Create __getters table
+    registerGetter(L, "cachedViewMatrix", UtilityT_get_cachedViewMatrix);
     registerGetter(L, "marker", UtilityT_get_marker);
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
+    registerSetter(L, "cachedViewMatrix", UtilityT_set_cachedViewMatrix);
+    registerSetter(L, "marker", UtilityT_set_marker);
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 
     lua_pop(L, 1); // Pop the metatable off the stack

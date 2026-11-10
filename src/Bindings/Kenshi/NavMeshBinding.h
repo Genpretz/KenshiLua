@@ -57,6 +57,7 @@ public:
     static int pathExists(lua_State* L);
     static int getInterior(lua_State* L);
     static int generate(lua_State* L);
+    static int changeDoorState(lua_State* L);
     static int getClosestPoint(lua_State* L);
     static int getClosestBoundary(lua_State* L);
     static int projectToNavMesh(lua_State* L);

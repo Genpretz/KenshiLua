@@ -287,5 +287,17 @@ public:
     static int restoreMaterialToPhysical(lua_State* L);
     static int setPartVisible(lua_State* L);
     static int _NV_setPartVisible(lua_State* L);
+    static int getAABB(lua_State* L);
+    static int _NV_getAABB(lua_State* L);
+    static int setAABB(lua_State* L);
+    static int getBuildingPartMaterial(lua_State* L);
+    static int setBuildingPartMaterial(lua_State* L);
+    static int updateWorldAABB(lua_State* L);
+    static int getPartMaterial(lua_State* L);
+    static int loadPartEntity(lua_State* L);
+    static int loadEntity(lua_State* L);
+    static int loadInstances(lua_State* L);
+    static int findPhysicalEntity(lua_State* L);
+    static int findPhysicalEntityInCollection(lua_State* L);
 };
 }

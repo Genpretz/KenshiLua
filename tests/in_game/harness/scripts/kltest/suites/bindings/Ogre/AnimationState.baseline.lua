@@ -37,7 +37,7 @@ local class = {
     enums = {},
 }
 
-runner.register_menu_suite("bindings/Ogre/AnimationState/baseline", function(ctx)
+runner.register_game_suite("bindings/Ogre/AnimationState/baseline", function(ctx)
     ctx.test("Ogre.AnimationState.metatable: registered with __name", function(t)
         baseline.expect_metatable(t, class)
     end)
@@ -47,6 +47,8 @@ runner.register_menu_suite("bindings/Ogre/AnimationState/baseline", function(ctx
     end)
 
     ctx.test("Ogre.AnimationState.tostring: names the class", function(t)
-        t.skip("unreachable: needs an Entity with animations (plan step 3)")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -9,6 +9,10 @@
 #include "MeshDataLookupBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Util/iVector2Binding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Logger.h"
+#include "Bindings/Ogre/RadianBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -180,7 +184,7 @@ int KingOfRenderThreadBinding::analyseModel(lua_State* L)
     KingOfRenderThread* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "KingOfRenderThread is nil");
     const char* name = luaL_checkstring(L, 2);
-    Ogre::Entity* model = (Ogre::Entity*)lua_touserdata(L, 3);
+    Ogre::Entity* model = readOgreObjectCompat<Ogre::Entity>(L, 3, EntityBinding::getMetatableName(), "KingOfRenderThread:analyseModel");
     instance->analyseModel(name ? name : "", model);
     return 0;
 }
@@ -213,12 +217,26 @@ int KingOfRenderThreadBinding::addTerrainBloodSplat(lua_State* L)
     float x = (float)luaL_checknumber(L, 2);
     float z = (float)luaL_checknumber(L, 3);
     float rad = (float)luaL_checknumber(L, 4);
-    float angle = (float)luaL_checknumber(L, 5);
+    // Ogre.Radian or Ogre.Degree. A plain number was the published form before the Ogre bindings
+    // existed; it is still read as radians for one release, with a warning, then removed.
+    Ogre::Radian angle;
+    if (!RadianBinding::read(L, 5, angle))
+    {
+        if (lua_type(L, 5) != LUA_TNUMBER) return luaL_argerror(L, 5, "Ogre.Radian or Ogre.Degree expected");
+        static bool warned = false;
+        if (!warned)
+        {
+            warned = true;
+            logToFileWarn("KingOfRenderThread:addTerrainBloodSplat: a plain number angle is deprecated and will be"
+                " removed in the next release; pass Ogre.Radian or Ogre.Degree");
+        }
+        angle = Ogre::Radian((float)lua_tonumber(L, 5));
+    }
     iVector2* uvOffset = checkObject<iVector2>(L, 6, iVector2Binding::getMetatableName());
     if (!uvOffset) return luaL_error(L, "Argument 5 must be iVector2");
     const char* mat = luaL_checkstring(L, 7);
     bool slow = lua_toboolean(L, 8) != 0;
-    instance->addTerrainBloodSplat(x, z, rad, Ogre::Radian(angle), *uvOffset, mat ? mat : "", slow);
+    instance->addTerrainBloodSplat(x, z, rad, angle, *uvOffset, mat ? mat : "", slow);
     return 0;
 }
 

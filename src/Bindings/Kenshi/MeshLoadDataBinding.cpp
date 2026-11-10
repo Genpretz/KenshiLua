@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "kenshi\ResourceLoader.h"
 #include "MeshLoadDataBinding.h"
+#include "Bindings/Ogre/MaterialPtrBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -29,6 +30,13 @@ static int MeshLoadData_get_materialName(lua_State* L)
     return 1;
 }
 
+static int MeshLoadData_get_material(lua_State* L)
+{
+    MeshLoadData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "MeshLoadData is nil");
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, instance->material, MaterialPtrBinding::getMetatableName());
+}
+
 static int MeshLoadData_get_renderQueue(lua_State* L)
 {
     MeshLoadData* instance = getInstance(L, 1);
@@ -54,6 +62,14 @@ static int MeshLoadData_set_materialName(lua_State* L)
     return 0;
 }
 
+static int MeshLoadData_set_material(lua_State* L)
+{
+    MeshLoadData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "MeshLoadData is nil");
+    instance->material = *checkObject<Ogre::SharedPtr<Ogre::Material> >(L, 2, MaterialPtrBinding::getMetatableName());
+    return 0;
+}
+
 static int MeshLoadData_set_renderQueue(lua_State* L)
 {
     MeshLoadData* instance = getInstance(L, 1);
@@ -61,12 +77,6 @@ static int MeshLoadData_set_renderQueue(lua_State* L)
     instance->renderQueue = (unsigned char)luaL_checkinteger(L, 2);
     return 0;
 }
-
-
-/*
-Skipped properties needing manual binding:
-  line 48: material (Ogre::SharedPtr<Ogre::Material>) - unsupported type
-*/
 
 int MeshLoadDataBinding::gc(lua_State* L)
 {
@@ -105,12 +115,14 @@ void MeshLoadDataBinding::registerBinding(lua_State* L)
     lua_newtable(L); // Create __getters table
     registerGetter(L, "skeletonName", MeshLoadData_get_skeletonName);
     registerGetter(L, "materialName", MeshLoadData_get_materialName);
+    registerGetter(L, "material", MeshLoadData_get_material);
     registerGetter(L, "renderQueue", MeshLoadData_get_renderQueue);
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
     registerSetter(L, "skeletonName", MeshLoadData_set_skeletonName);
     registerSetter(L, "materialName", MeshLoadData_set_materialName);
+    registerSetter(L, "material", MeshLoadData_set_material);
     registerSetter(L, "renderQueue", MeshLoadData_set_renderQueue);
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 

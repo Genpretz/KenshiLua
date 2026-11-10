@@ -28,6 +28,13 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/ZoneMapBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/MaterialPtrBinding.h"
+#include "Bindings/Ogre/MovableObjectBinding.h"
+#include "Bindings/Ogre/OgreBindings.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 #include "Lua/BindingHelpers.h"
 
@@ -37,6 +44,13 @@ namespace KenshiLua
 static Building* getInstance(lua_State* L, int idx)
 {
     return checkObject<Building>(L, idx, BuildingBinding::getMetatableName());
+}
+
+// Static methods are registered on the metatable and on the Building class table, so the first
+// argument is a Building receiver only when called through an instance.
+static int staticArgumentBase(lua_State* L)
+{
+    return testObject<Building>(L, 1, BuildingBinding::getMetatableName()) ? 2 : 1;
 }
 
 // --- Getters for Building ---
@@ -251,12 +265,12 @@ static int Building_get_buildingsManager(lua_State* L)
     return pushObject<TownBuildingsManager>(L, instance->buildingsManager, TownBuildingsManagerBinding::getMetatableName());
 }
 
-// todo: implement a proper binding for rootNode, instead of just returning a lightuserdata
 static int Building_get_rootNode(lua_State* L)
 {
     Building* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Building is nil");
-    lua_pushlightuserdata(L, (void*)instance->rootNode);
+    if (!instance->rootNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->rootNode, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -403,6 +417,13 @@ static int Building_get_materialName(lua_State* L)
     if (!instance) return luaL_error(L, "Building is nil");
     lua_pushstring(L, instance->materialName.c_str());
     return 1;
+}
+
+static int Building_get_AABB(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+    return pushValue<Ogre::Aabb>(L, instance->AABB, AabbBinding::getMetatableName());
 }
 
 // todo: implement a proper binding, instead of just returning a lightuserdata
@@ -631,6 +652,14 @@ static int Building_set_buildingsManager(lua_State* L)
     return 0;
 }
 
+static int Building_set_rootNode(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+    instance->rootNode = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "Building.rootNode");
+    return 0;
+}
+
 static int Building_set_hasAudio(lua_State* L)
 {
     Building* instance = getInstance(L, 1);
@@ -724,6 +753,14 @@ static int Building_set_positionMarker(lua_State* L)
     Building* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Building is nil");
     if (!readVector3(L, 2, instance->positionMarker)) return luaL_argerror(L, 2, "Vector3 table expected");
+    return 0;
+}
+
+static int Building_set_AABB(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+    instance->AABB = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
     return 0;
 }
 
@@ -2822,7 +2859,8 @@ int BuildingBinding::getRootNode(lua_State* L)
     if (!instance) return luaL_error(L, "Building is nil");
 
     Ogre::SceneNode* result = instance->getRootNode();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, result, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -3290,32 +3328,167 @@ int BuildingBinding::findAllFurnitureWithFunction(lua_State* L)
     return 0;
 }
 
+// Building::getAABB() const returns the stored box and getAABB(float scale) a scaled copy; both
+// overloads are reached through the argument count and both return a snapshot Ogre.Aabb.
+int BuildingBinding::getAABB(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    if (lua_isnoneornil(L, 2))
+    {
+        Ogre::Aabb result = instance->getAABB();
+        return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+    }
+    float scale = (float)luaL_checknumber(L, 2);
+    Ogre::Aabb result = instance->getAABB(scale);
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int BuildingBinding::_NV_getAABB(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    if (lua_isnoneornil(L, 2))
+    {
+        Ogre::Aabb result = instance->_NV_getAABB();
+        return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+    }
+    float scale = (float)luaL_checknumber(L, 2);
+    Ogre::Aabb result = instance->_NV_getAABB(scale);
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int BuildingBinding::setAABB(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    Ogre::Aabb* aabb = checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    instance->setAABB(*aabb);
+    return 0;
+}
+
+int BuildingBinding::getBuildingPartMaterial(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    GameData* data = checkObject<GameData>(L, idx, GameDataBinding::getMetatableName());
+    bool coloured = lua_toboolean(L, idx + 1) != 0;
+    bool instanced = lua_toboolean(L, idx + 2) != 0;
+    bool inside = lua_toboolean(L, idx + 3) != 0;
+    Ogre::Vector3 pos;
+    readVector3(L, idx + 4, pos);
+    Ogre::SharedPtr<Ogre::Material> result = Building::getBuildingPartMaterial(data, coloured, instanced, inside, pos);
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
+}
+
+int BuildingBinding::setBuildingPartMaterial(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    Ogre::Entity* entity = readOgreObjectCompat<Ogre::Entity>(L, idx, EntityBinding::getMetatableName(), "Building.setBuildingPartMaterial");
+    GameData* data = checkObject<GameData>(L, idx + 1, GameDataBinding::getMetatableName());
+    bool instanced = lua_toboolean(L, idx + 2) != 0;
+    bool inside = lua_toboolean(L, idx + 3) != 0;
+    Ogre::Vector3 pos;
+    readVector3(L, idx + 4, pos);
+    Building::setBuildingPartMaterial(entity, data, instanced, inside, pos);
+    return 0;
+}
+
+int BuildingBinding::updateWorldAABB(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    Ogre::MovableObject* entity = readOgreObjectCompat<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName(), "Building:updateWorldAABB");
+    instance->updateWorldAABB(entity);
+    return 0;
+}
+
+int BuildingBinding::getPartMaterial(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    GameData* matData = checkObject<GameData>(L, 2, GameDataBinding::getMetatableName());
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 3, EntityBinding::getMetatableName(), "Building:getPartMaterial");
+    bool instanced = lua_toboolean(L, 4) != 0;
+    bool inside = lua_toboolean(L, 5) != 0;
+    Ogre::SharedPtr<Ogre::Material> result = instance->getPartMaterial(matData, ent, instanced, inside);
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
+}
+
+int BuildingBinding::loadPartEntity(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    PhysicsCollection* to = checkObject<PhysicsCollection>(L, 2, PhysicsCollectionBinding::getMetatableName());
+    GameData* part = checkObject<GameData>(L, 3, GameDataBinding::getMetatableName());
+    Ogre::SceneNode* parentNode = readOgreObjectCompat<Ogre::SceneNode>(L, 4, SceneNodeBinding::getMetatableName(), "Building:loadPartEntity");
+    unsigned char renderQueueGroup = (unsigned char)luaL_checkinteger(L, 5);
+    int flags = (int)luaL_checkinteger(L, 6);
+    GameData* fromParent = lua_isnoneornil(L, 7) ? nullptr : checkObject<GameData>(L, 7, GameDataBinding::getMetatableName());
+    PhysicalEntity* result = instance->loadPartEntity(to, part, parentNode, renderQueueGroup, flags, fromParent);
+    return pushObject<PhysicalEntity>(L, result, PhysicalEntityBinding::getMetatableName());
+}
+
+int BuildingBinding::loadEntity(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    GameData* partData = checkObject<GameData>(L, 2, GameDataBinding::getMetatableName());
+    Ogre::SceneNode* parentNode = readOgreObjectCompat<Ogre::SceneNode>(L, 3, SceneNodeBinding::getMetatableName(), "Building:loadEntity");
+    unsigned char renderQueueGroup = (unsigned char)luaL_checkinteger(L, 4);
+    Ogre::MovableObject* result = instance->loadEntity(partData, parentNode, renderQueueGroup);
+    OgreBindings::pushMovableObject(L, result);
+    return 1;
+}
+
+int BuildingBinding::loadInstances(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    GameData* part = checkObject<GameData>(L, 2, GameDataBinding::getMetatableName());
+    PhysicalEntity* parent = checkObject<PhysicalEntity>(L, 3, PhysicalEntityBinding::getMetatableName());
+    Ogre::SceneNode* node = readOgreObjectCompat<Ogre::SceneNode>(L, 4, SceneNodeBinding::getMetatableName(), "Building:loadInstances");
+    instance->loadInstances(part, parent, node);
+    return 0;
+}
+
+int BuildingBinding::findPhysicalEntity(lua_State* L)
+{
+    Building* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Building is nil");
+
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName(), "Building:findPhysicalEntity");
+    PhysicalEntity* result = instance->findPhysicalEntity(obj);
+    return pushObject<PhysicalEntity>(L, result, PhysicalEntityBinding::getMetatableName());
+}
+
+int BuildingBinding::findPhysicalEntityInCollection(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "Building.findPhysicalEntityInCollection");
+    PhysicsCollection* list = checkObject<PhysicsCollection>(L, idx + 1, PhysicsCollectionBinding::getMetatableName());
+    PhysicalEntity* result = Building::findPhysicalEntityInCollection(obj, list);
+    return pushObject<PhysicalEntity>(L, result, PhysicalEntityBinding::getMetatableName());
+}
+
 /*
 Skipped methods needing manual binding:
-  line 366: const Ogre::Aabb& getAABB(...) - overloaded method
-  line 367: const Ogre::Aabb& _NV_getAABB(...) - overloaded method
-  line 368: Ogre::Aabb getAABB(...) - overloaded method
-  line 369: Ogre::Aabb _NV_getAABB(...) - overloaded method
-  line 370: void setAABB(...) - unsupported arg type
   line 393: int getLights(...) - unsupported arg type
-  line 457: Ogre::SharedPtr<Ogre::Material> getBuildingPartMaterial(...) - static method
-  line 458: void setBuildingPartMaterial(...) - static method
-  line 463: void updateWorldAABB(...) - unsupported arg type
-  line 469: Ogre::SharedPtr<Ogre::Material> getPartMaterial(...) - unsupported return type
   line 471: void loadParts(...) - createPhysical calls it after rebuilding the PhysicsCollection and seeding part selection; another call adds duplicate parts
-  line 472: PhysicalEntity* loadPartEntity(...) - unsupported arg type
-  line 473: Ogre::MovableObject* loadEntity(...) - unsupported arg type
   line 474: void loadEntityCallback(...) - unsupported arg type
-  line 475: void loadInstances(...) - unsupported arg type
-  line 477: PhysicalEntity* findPhysicalEntity(...) - unsupported arg type
-  line 478: PhysicalEntity* findPhysicalEntityInCollection(...) - static method
 */
 
 /*
 Skipped properties needing manual binding:
   line 418: audioObject (unsigned __int64) - unsupported type
   line 430: effects (lektor<std::pair<PhysicalEntity*, Effect*> >) - unsupported type
-  line 465: AABB (Ogre::Aabb) - unsupported type
   line 485: usageNodesIds (std::set<std::string, std::less<std::string >, Ogre::STLAllocator<std::string, Ogre::GeneralAllocPolicy > >) - unsupported type
   line 486: usageNodes (lektor<UsageNode*>) - unsupported type
   line 487: badNodes (ogre_unordered_map<int, float>::type) - unsupported type
@@ -3382,8 +3555,8 @@ int BuildingBinding::_NV_getLayoutInstanceID(lua_State* L)
 
 int BuildingBinding::getEntityMaterialName(lua_State* L)
 {
-    int idx = lua_isuserdata(L, 1) ? 2 : 1;
-    Ogre::MovableObject* obj = (Ogre::MovableObject*)lua_touserdata(L, idx);
+    int idx = staticArgumentBase(L);
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "Building.getEntityMaterialName");
     std::string result = Building::getEntityMaterialName(obj);
     lua_pushstring(L, result.c_str());
     return 1;
@@ -3391,9 +3564,9 @@ int BuildingBinding::getEntityMaterialName(lua_State* L)
 
 int BuildingBinding::buildingContainsEntity(lua_State* L)
 {
-    int idx = (lua_isuserdata(L, 1) && !lua_isnone(L, 2)) ? 2 : 1;
-    Ogre::MovableObject* obj = (Ogre::MovableObject*)lua_touserdata(L, idx);
-    PhysicsCollection* list = (PhysicsCollection*)lua_touserdata(L, idx + 1);
+    int idx = staticArgumentBase(L);
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "Building.buildingContainsEntity");
+    PhysicsCollection* list = checkObject<PhysicsCollection>(L, idx + 1, PhysicsCollectionBinding::getMetatableName());
     bool result = Building::buildingContainsEntity(obj, list);
     lua_pushboolean(L, result ? 1 : 0);
     return 1;
@@ -3447,8 +3620,7 @@ int BuildingBinding::_NV_setPartVisible(lua_State* L)
 /*
 LIGHTUSERDATA DEPENDENCIES:
   - BuildingBinding::serialise / _NV_serialise: PosRotPair* (unbound pointer)
-  - BuildingBinding::buildingContainsEntity: Ogre::Entity* (unbound pointer)
-  - BuildingBinding::selectParts: Ogre::Entity* (unbound pointer)
+  - BuildingBinding::selectParts: const Ogre::vector<GameDataReference>::type* (lightuserdata parameter)
 */
 
 int BuildingBinding::gc(lua_State* L)
@@ -3736,6 +3908,18 @@ void BuildingBinding::registerBinding(lua_State* L)
         { "restoreMaterialToPhysical", BuildingBinding::restoreMaterialToPhysical },
         { "setPartVisible", BuildingBinding::setPartVisible },
         { "_NV_setPartVisible", BuildingBinding::_NV_setPartVisible },
+        { "getAABB", BuildingBinding::getAABB },
+        { "_NV_getAABB", BuildingBinding::_NV_getAABB },
+        { "setAABB", BuildingBinding::setAABB },
+        { "getBuildingPartMaterial", BuildingBinding::getBuildingPartMaterial },
+        { "setBuildingPartMaterial", BuildingBinding::setBuildingPartMaterial },
+        { "updateWorldAABB", BuildingBinding::updateWorldAABB },
+        { "getPartMaterial", BuildingBinding::getPartMaterial },
+        { "loadPartEntity", BuildingBinding::loadPartEntity },
+        { "loadEntity", BuildingBinding::loadEntity },
+        { "loadInstances", BuildingBinding::loadInstances },
+        { "findPhysicalEntity", BuildingBinding::findPhysicalEntity },
+        { "findPhysicalEntityInCollection", BuildingBinding::findPhysicalEntityInCollection },
         { 0, 0 }
     };
 
@@ -3797,6 +3981,7 @@ void BuildingBinding::registerBinding(lua_State* L)
     registerGetter(L, "heightAboveGround", Building_get_heightAboveGround);
     registerGetter(L, "isRedDebugTextureMode", Building_get_isRedDebugTextureMode);
     registerGetter(L, "materialName", Building_get_materialName);
+    registerGetter(L, "AABB", Building_get_AABB);
     registerGetter(L, "triggerVolume", Building_get_triggerVolume);
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
@@ -3828,6 +4013,7 @@ void BuildingBinding::registerBinding(lua_State* L)
     registerSetter(L, "saveVersion", Building_set_saveVersion);
     registerSetter(L, "_town", Building_set__town);
     registerSetter(L, "buildingsManager", Building_set_buildingsManager);
+    registerSetter(L, "rootNode", Building_set_rootNode);
     registerSetter(L, "hasAudio", Building_set_hasAudio);
     registerSetter(L, "interiorGround", Building_set_interiorGround);
     registerSetter(L, "exteriorGround", Building_set_exteriorGround);
@@ -3843,6 +4029,7 @@ void BuildingBinding::registerBinding(lua_State* L)
     registerSetter(L, "heightAboveGround", Building_set_heightAboveGround);
     registerSetter(L, "isRedDebugTextureMode", Building_set_isRedDebugTextureMode);
     registerSetter(L, "materialName", Building_set_materialName);
+    registerSetter(L, "AABB", Building_set_AABB);
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 
     // Wire up inheritance to RootObject
@@ -3856,6 +4043,9 @@ void BuildingBinding::registerBinding(lua_State* L)
     registerStaticMethod(L, "getEntityMaterialName", BuildingBinding::getEntityMaterialName);
     registerStaticMethod(L, "buildingContainsEntity", BuildingBinding::buildingContainsEntity);
     registerStaticMethod(L, "selectParts", BuildingBinding::selectParts);
+    registerStaticMethod(L, "getBuildingPartMaterial", BuildingBinding::getBuildingPartMaterial);
+    registerStaticMethod(L, "setBuildingPartMaterial", BuildingBinding::setBuildingPartMaterial);
+    registerStaticMethod(L, "findPhysicalEntityInCollection", BuildingBinding::findPhysicalEntityInCollection);
     lua_setglobal(L, "Building");
 }
 

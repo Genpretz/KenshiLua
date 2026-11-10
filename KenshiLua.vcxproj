@@ -1733,6 +1733,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClInclude Include="src\Lua\Containers\OgreUnorderedTypes.h" />
     <ClInclude Include="src\Lua\Containers\BoostContainersTypes.h" />
     <ClInclude Include="src\Lua\Containers\ArraysTypes.h" />
+    <ClInclude Include="src\Lua\Containers\OgreTypes.h" />
     <ClInclude Include="src\Lua\Containers\FitnessSelectorsTypes.h" />
     <ClInclude Include="src\Bindings\Ogre\AabbBinding.h" />
     <ClInclude Include="src\Bindings\Ogre\AnimationBinding.h" />
@@ -1796,6 +1797,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClInclude Include="src\Bindings\Ogre\Vector4Binding.h" />
     <ClInclude Include="src\Bindings\Ogre\ViewportBinding.h" />
     <ClCompile Include="src\Lua\Containers\RegisterArrays.cpp" />
+    <ClCompile Include="src\Lua\Containers\RegisterOgre.cpp" />
     <ClCompile Include="src\Lua\Containers\RegisterBoostContainers.cpp" />
     <ClCompile Include="src\Lua\Containers\RegisterFitnessSelectors.cpp" />
     <ClCompile Include="src\Lua\Containers\RegisterLektor.cpp" />

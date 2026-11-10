@@ -18,6 +18,7 @@
 #include "Bindings/Kenshi/RootObjectContainerBinding.h"
 #include "Bindings/Kenshi/ZoneMapBinding.h"
 #include "Bindings/Kenshi/Building/BuildingBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/Util/StringPairBinding.h"
@@ -986,8 +987,7 @@ int RootObjectBinding::_NV_getAABB(lua_State* L)
     RootObject* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RootObject is nil");
     const Ogre::Aabb& res = instance->_NV_getAABB();
-    lua_pushlightuserdata(L, (void*)&res);
-    return 1;
+    return pushValue<Ogre::Aabb>(L, res, AabbBinding::getMetatableName());
 }
 
 
@@ -1079,8 +1079,7 @@ int RootObjectBinding::getAABB(lua_State* L)
     RootObject* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RootObject is nil");
     const Ogre::Aabb& res = instance->getAABB();
-    lua_pushlightuserdata(L, (void*)&res);
-    return 1;
+    return pushValue<Ogre::Aabb>(L, res, AabbBinding::getMetatableName());
 }
 
 

@@ -8,6 +8,11 @@
 #include "Bindings/Kenshi/GameDataCopyStandaloneBinding.h"
 #include "Bindings/Kenshi/ItemBinding.h"
 #include "Bindings/Kenshi/Util/OgreFastArrayBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/MaterialPtrBinding.h"
+#include "Bindings/Ogre/OldSkeletonInstanceBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -41,7 +46,8 @@ static int AppearanceBase_get_body(lua_State* L)
 {
     AppearanceBase* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "AppearanceBase is nil");
-    lua_pushlightuserdata(L, (void*)instance->body);
+    if (!instance->body) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->body, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -49,8 +55,16 @@ static int AppearanceBase_get_bodyLoader(lua_State* L)
 {
     AppearanceBase* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "AppearanceBase is nil");
-    lua_pushlightuserdata(L, (void*)instance->bodyLoader);
+    if (!instance->bodyLoader) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->bodyLoader, EntityBinding::getMetatableName());
     return 1;
+}
+
+static int AppearanceBase_get_bodyMaterial(lua_State* L)
+{
+    AppearanceBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AppearanceBase is nil");
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, instance->bodyMaterial, MaterialPtrBinding::getMetatableName());
 }
 
 static int AppearanceBase_get_isCreatingBody(lua_State* L)
@@ -325,6 +339,30 @@ static int AppearanceBase_set_msgClearHarpoons(lua_State* L)
     AppearanceBase* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "AppearanceBase is nil");
     instance->msgClearHarpoons = lua_toboolean(L, 2) != 0;
+    return 0;
+}
+
+static int AppearanceBase_set_body(lua_State* L)
+{
+    AppearanceBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AppearanceBase is nil");
+    instance->body = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "AppearanceBase.body");
+    return 0;
+}
+
+static int AppearanceBase_set_bodyLoader(lua_State* L)
+{
+    AppearanceBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AppearanceBase is nil");
+    instance->bodyLoader = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "AppearanceBase.bodyLoader");
+    return 0;
+}
+
+static int AppearanceBase_set_bodyMaterial(lua_State* L)
+{
+    AppearanceBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AppearanceBase is nil");
+    instance->bodyMaterial = *checkObject<Ogre::SharedPtr<Ogre::Material> >(L, 2, MaterialPtrBinding::getMetatableName());
     return 0;
 }
 
@@ -779,7 +817,8 @@ int AppearanceBaseBinding::getSceneNode(lua_State* L)
     if (!instance) return luaL_error(L, "AppearanceBase is nil");
 
     Ogre::SceneNode* result = instance->getSceneNode();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, result, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -789,7 +828,8 @@ int AppearanceBaseBinding::getSkeleton(lua_State* L)
     if (!instance) return luaL_error(L, "AppearanceBase is nil");
 
     Ogre::OldSkeletonInstance* result = instance->getSkeleton();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::OldSkeletonInstance>(L, result, OldSkeletonInstanceBinding::getMetatableName());
     return 1;
 }
 
@@ -799,7 +839,8 @@ int AppearanceBaseBinding::getBody(lua_State* L)
     if (!instance) return luaL_error(L, "AppearanceBase is nil");
 
     Ogre::Entity* result = instance->getBody();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -1268,13 +1309,8 @@ Skipped methods needing manual binding:
 /*
 LIGHTUSERDATA DEPENDENCIES:
   - AppearanceBase_get_slots: const boost::unordered::unordered_map<std::string, AttachmentData*, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, AttachmentData*>, Ogre::GeneralAllocPolicy > >* (unbound pointer)
-  - AppearanceBase_get_body: Ogre::Entity* (unbound pointer)
-  - AppearanceBase_get_bodyLoader: Ogre::Entity* (unbound pointer)
   - AppearanceBaseBinding::attachEffect: AttachedEffect* (unbound pointer)
   - AppearanceBaseBinding::getAttachedEntity: AttachedEntity* (unbound pointer)
-  - AppearanceBaseBinding::getSceneNode: Ogre::SceneNode* (unbound pointer)
-  - AppearanceBaseBinding::getSkeleton: Ogre::OldSkeletonInstance* (unbound pointer)
-  - AppearanceBaseBinding::getBody: Ogre::Entity* (unbound pointer)
   - AppearanceBaseBinding::createAttachedObject: AttachedEntity* (unbound pointer)
   - HarpoonFastArrayBinding: Harpoon* (unbound pointer element)
   - AttachedEffectFastArrayBinding: AttachedEffect* (unbound pointer element)
@@ -1285,7 +1321,6 @@ LIGHTUSERDATA DEPENDENCIES:
 Skipped properties needing manual binding:
   line 63: attachedObjects (boost::unordered::unordered_map<std::string, AttachedEntity*, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, AttachedEntity*>, Ogre::GeneralAllocPolicy > >) - unsupported type
   line 69: woundsListMutex (boost::shared_mutex) - getter and setter not implemented; mutex type has no Lua binding
-  line 172: bodyMaterial (Ogre::SharedPtr<Ogre::Material>) - unsupported type
 */
 
 int AppearanceBaseBinding::gc(lua_State* L)
@@ -1398,6 +1433,7 @@ void AppearanceBaseBinding::registerBinding(lua_State* L)
     registerGetter(L, "msgClearHarpoons", AppearanceBase_get_msgClearHarpoons);
     registerGetter(L, "body", AppearanceBase_get_body);
     registerGetter(L, "bodyLoader", AppearanceBase_get_bodyLoader);
+    registerGetter(L, "bodyMaterial", AppearanceBase_get_bodyMaterial);
     registerGetter(L, "isCreatingBody", AppearanceBase_get_isCreatingBody);
     registerGetter(L, "bodyRadius", AppearanceBase_get_bodyRadius);
     registerGetter(L, "me", AppearanceBase_get_me);
@@ -1429,6 +1465,9 @@ void AppearanceBaseBinding::registerBinding(lua_State* L)
 
     lua_newtable(L); // Create __setters table
     registerSetter(L, "msgClearHarpoons", AppearanceBase_set_msgClearHarpoons);
+    registerSetter(L, "body", AppearanceBase_set_body);
+    registerSetter(L, "bodyLoader", AppearanceBase_set_bodyLoader);
+    registerSetter(L, "bodyMaterial", AppearanceBase_set_bodyMaterial);
     registerSetter(L, "isCreatingBody", AppearanceBase_set_isCreatingBody);
     registerSetter(L, "bodyRadius", AppearanceBase_set_bodyRadius);
     registerSetter(L, "me", AppearanceBase_set_me);

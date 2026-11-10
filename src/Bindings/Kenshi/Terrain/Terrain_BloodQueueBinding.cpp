@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Bindings/Kenshi/Terrain/Terrain_BloodQueueBinding.h"
+#include "Bindings/Ogre/TexturePtrBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -39,9 +40,7 @@ static int BloodQueue_get_texture(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "Terrain::BloodQueue is nil");
-    lua_pushlightuserdata(L, (void*)&inst->texture);
-
-    return 1;
+    return pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, inst->texture, TexturePtrBinding::getMetatableName());
 }
 
 // --- Setters for BloodQueue ---
@@ -73,9 +72,7 @@ static int BloodQueue_set_texture(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "Terrain::BloodQueue is nil");
-    // Ogre::SharedPtr<Ogre::Texture> is unbound - read-only
-
-    return luaL_error(L, "texture is read-only (Ogre::SharedPtr<Ogre::Texture> is unbound)");
+    inst->texture = *checkObject<Ogre::SharedPtr<Ogre::Texture> >(L, 2, TexturePtrBinding::getMetatableName());
     return 0;
 }
 

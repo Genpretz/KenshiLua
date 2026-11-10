@@ -27,6 +27,9 @@
 #include "kenshi/GameSaveState.h"
 #include "kenshi/Gear.h"
 #include "kenshi/Inventory.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -88,7 +91,8 @@ static int Item_get_physicalEntity(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    lua_pushlightuserdata(L, (void*)instance->physicalEntity);
+    if (!instance->physicalEntity) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->physicalEntity, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -120,7 +124,8 @@ static int Item_get_loadingEntity(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    lua_pushlightuserdata(L, (void*)instance->loadingEntity);
+    if (!instance->loadingEntity) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->loadingEntity, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -525,7 +530,8 @@ int ItemBinding::getEntity(lua_State* L)
     if (!instance) return luaL_error(L, "Item is nil");
 
     Ogre::Entity* result = instance->getEntity();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -535,7 +541,8 @@ int ItemBinding::_NV_getEntity(lua_State* L)
     if (!instance) return luaL_error(L, "Item is nil");
 
     Ogre::Entity* result = instance->_NV_getEntity();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -827,10 +834,6 @@ Skipped methods needing manual binding:
 /*
 LIGHTUSERDATA DEPENDENCIES:
   - Item_get_physical: SimplePhysXEntity* (unbound pointer)
-  - Item_get_physicalEntity: Ogre::Entity* (unbound pointer)
-  - Item_get_loadingEntity: Ogre::Entity* (unbound pointer)
-  - ItemBinding::getEntity: Ogre::Entity* (unbound pointer)
-  - ItemBinding::_NV_getEntity: Ogre::Entity* (unbound pointer)
 */
 
 int ItemBinding::gc(lua_State* L)
@@ -851,7 +854,7 @@ static int Item_set_loadingEntity(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    instance->loadingEntity = (Ogre::Entity*)lua_touserdata(L, 2);
+    instance->loadingEntity = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Item.loadingEntity");
     return 0;
 }
 
@@ -869,7 +872,7 @@ static int Item_set_physicalEntity(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    instance->physicalEntity = (Ogre::Entity*)lua_touserdata(L, 2);
+    instance->physicalEntity = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Item.physicalEntity");
     return 0;
 }
 
@@ -902,8 +905,8 @@ int ItemBinding::_NV_createItemEntityCallback_Equipping(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    Ogre::Entity* ent = (Ogre::Entity*)lua_touserdata(L, 2);
-    Ogre::SceneNode* node = (Ogre::SceneNode*)lua_touserdata(L, 3);
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Item:_NV_createItemEntityCallback_Equipping");
+    Ogre::SceneNode* node = readOgreObjectCompat<Ogre::SceneNode>(L, 3, SceneNodeBinding::getMetatableName(), "Item:_NV_createItemEntityCallback_Equipping");
     instance->_NV_createItemEntityCallback_Equipping(ent, node);
     return 0;
 }
@@ -913,7 +916,7 @@ int ItemBinding::_NV_itemEntityCreated(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    Ogre::Entity* ent = (Ogre::Entity*)lua_touserdata(L, 2);
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Item:_NV_itemEntityCreated");
     instance->_NV_itemEntityCreated(ent);
     return 0;
 }
@@ -988,8 +991,8 @@ int ItemBinding::createItemEntityCallback_Equipping(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    Ogre::Entity* ent = (Ogre::Entity*)lua_touserdata(L, 2);
-    Ogre::SceneNode* node = (Ogre::SceneNode*)lua_touserdata(L, 3);
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Item:createItemEntityCallback_Equipping");
+    Ogre::SceneNode* node = readOgreObjectCompat<Ogre::SceneNode>(L, 3, SceneNodeBinding::getMetatableName(), "Item:createItemEntityCallback_Equipping");
     instance->createItemEntityCallback_Equipping(ent, node);
     return 0;
 }
@@ -1035,7 +1038,7 @@ int ItemBinding::itemEntityCreated(lua_State* L)
 {
     Item* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Item is nil");
-    Ogre::Entity* ent = (Ogre::Entity*)lua_touserdata(L, 2);
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Item:itemEntityCreated");
     instance->itemEntityCreated(ent);
     return 0;
 }

@@ -21,6 +21,8 @@
 #include "Bindings/Kenshi/StateBroadcastDataBinding.h"
 #include "Bindings/Kenshi/CampaignInstanceBinding.h"
 #include "Bindings/Kenshi/AI/BlackboardBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include "kenshi\GameSaveState.h"
 
 namespace KenshiLua
@@ -137,7 +139,8 @@ static int Platoon_get_locatorModel(lua_State* L)
 {
     Platoon* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Platoon is nil");
-    lua_pushlightuserdata(L, (void*)instance->locatorModel);
+    if (!instance->locatorModel) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->locatorModel, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -1143,7 +1146,6 @@ int PlatoonBinding::getSquadLeader_theRealOne(lua_State* L)
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
-  - Platoon_get_locatorModel: Ogre::Entity* (unbound pointer)
   - Platoon_get_currentSpawnArea: AreaSector* (unbound pointer)
   - Platoon_get_unloadedPlatoon: UnloadedPlatoon* (unbound pointer)
   - Platoon_get_patrolSettings: PatrolInfo* (unbound pointer)
@@ -1501,7 +1503,7 @@ static int Platoon_set_locatorModel(lua_State* L)
 {
     Platoon* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Platoon is nil");
-    instance->locatorModel = (Ogre::Entity*)lua_touserdata(L, 2);
+    instance->locatorModel = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Platoon.locatorModel");
     return 0;
 }
 

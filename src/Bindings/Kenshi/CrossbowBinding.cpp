@@ -6,6 +6,9 @@
 #include "Bindings/Kenshi/WeaponBinding.h"
 #include "Bindings/Kenshi/Util/OgreVectorBinding.h"
 #include "Bindings/Kenshi/Util/StringPairBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -201,11 +204,25 @@ int CrossbowBinding::_NV_getTooltipData2(lua_State* L)
     return 0;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 134: void createItemEntityCallback_Equipping(...) - unsupported arg type
-  line 135: void _NV_createItemEntityCallback_Equipping(...) - unsupported arg type
-*/
+int CrossbowBinding::createItemEntityCallback_Equipping(lua_State* L)
+{
+    Crossbow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Crossbow is nil");
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Crossbow:createItemEntityCallback_Equipping");
+    Ogre::SceneNode* node = readOgreObjectCompat<Ogre::SceneNode>(L, 3, SceneNodeBinding::getMetatableName(), "Crossbow:createItemEntityCallback_Equipping");
+    instance->createItemEntityCallback_Equipping(ent, node);
+    return 0;
+}
+
+int CrossbowBinding::_NV_createItemEntityCallback_Equipping(lua_State* L)
+{
+    Crossbow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Crossbow is nil");
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Crossbow:_NV_createItemEntityCallback_Equipping");
+    Ogre::SceneNode* node = readOgreObjectCompat<Ogre::SceneNode>(L, 3, SceneNodeBinding::getMetatableName(), "Crossbow:_NV_createItemEntityCallback_Equipping");
+    instance->_NV_createItemEntityCallback_Equipping(ent, node);
+    return 0;
+}
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
@@ -261,6 +278,8 @@ void CrossbowBinding::registerBinding(lua_State* L)
         { "_NV_getTooltipData1", CrossbowBinding::_NV_getTooltipData1 },
         { "getTooltipData2", CrossbowBinding::getTooltipData2 },
         { "_NV_getTooltipData2", CrossbowBinding::_NV_getTooltipData2 },
+        { "createItemEntityCallback_Equipping", CrossbowBinding::createItemEntityCallback_Equipping },
+        { "_NV_createItemEntityCallback_Equipping", CrossbowBinding::_NV_createItemEntityCallback_Equipping },
         { 0, 0 }
     };
 

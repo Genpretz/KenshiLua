@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Bindings/Kenshi/Building/FarmBuilding_PlantSourceBinding.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
+#include "Bindings/Ogre/MeshPtrBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -23,8 +24,7 @@ static int PlantSource_get_mesh(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "FarmBuilding::PlantSource is nil");
-    lua_pushlightuserdata(L, (void*)&inst->mesh);
-    return 1;
+    return pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, inst->mesh, MeshPtrBinding::getMetatableName());
 }
 
 static int PlantSource_get_scaleStart(lua_State* L)
@@ -120,9 +120,7 @@ static int PlantSource_set_mesh(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "FarmBuilding::PlantSource is nil");
-    // Ogre::SharedPtr<Ogre::Mesh> is unbound - read-only
-
-    return luaL_error(L, "mesh is read-only (Ogre::SharedPtr<Ogre::Mesh> is unbound)");
+    inst->mesh = *checkObject<Ogre::SharedPtr<Ogre::Mesh> >(L, 2, MeshPtrBinding::getMetatableName());
     return 0;
 }
 

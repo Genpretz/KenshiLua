@@ -3,6 +3,8 @@
 #include "EntDataBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -250,7 +252,8 @@ static int EntData_get_entity1(lua_State* L)
 {
     EntData* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "EntData is nil");
-    lua_pushlightuserdata(L, (void*)instance->entity1);
+    if (!instance->entity1) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->entity1, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -258,7 +261,8 @@ static int EntData_get_entity2(lua_State* L)
 {
     EntData* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "EntData is nil");
-    lua_pushlightuserdata(L, (void*)instance->entity2);
+    if (!instance->entity2) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->entity2, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -535,6 +539,22 @@ static int EntData_set_xmlFilename(lua_State* L)
     return 0;
 }
 
+static int EntData_set_entity1(lua_State* L)
+{
+    EntData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "EntData is nil");
+    instance->entity1 = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "EntData.entity1");
+    return 0;
+}
+
+static int EntData_set_entity2(lua_State* L)
+{
+    EntData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "EntData is nil");
+    instance->entity2 = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "EntData.entity2");
+    return 0;
+}
+
 static int EntData_set_entity1Loaded(lua_State* L)
 {
     EntData* instance = getInstance(L, 1);
@@ -581,7 +601,8 @@ int EntDataBinding::createEntity1(lua_State* L)
     if (!instance) return luaL_error(L, "EntData is nil");
 
     Ogre::Entity* result = instance->createEntity1();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -591,7 +612,8 @@ int EntDataBinding::createEntity2(lua_State* L)
     if (!instance) return luaL_error(L, "EntData is nil");
 
     Ogre::Entity* result = instance->createEntity2();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -603,7 +625,8 @@ int EntDataBinding::selectBiomeEntity(lua_State* L)
     Ogre::Vector3 position;
     readVector3(L, 2, position);
     Ogre::Entity* result = instance->selectBiomeEntity(position);
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -623,14 +646,6 @@ Skipped methods needing manual binding:
   line 40: void createEntity2Callback(...) - unsupported arg type
 */
 
-/*
-LIGHTUSERDATA DEPENDENCIES:
-  - EntData_get_entity1: Ogre::Entity* (unbound pointer)
-  - EntData_get_entity2: Ogre::Entity* (unbound pointer)
-  - EntDataBinding::createEntity1: Ogre::Entity* (unbound pointer)
-  - EntDataBinding::createEntity2: Ogre::Entity* (unbound pointer)
-  - EntDataBinding::selectBiomeEntity: Ogre::Entity* (unbound pointer)
-*/
 
 /*
 Skipped properties needing manual binding:
@@ -745,6 +760,8 @@ void EntDataBinding::registerBinding(lua_State* L)
     registerSetter(L, "biomeSeparation", EntData_set_biomeSeparation);
     registerSetter(L, "childClusterRadius", EntData_set_childClusterRadius);
     registerSetter(L, "xmlFilename", EntData_set_xmlFilename);
+    registerSetter(L, "entity1", EntData_set_entity1);
+    registerSetter(L, "entity2", EntData_set_entity2);
     registerSetter(L, "entity1Loaded", EntData_set_entity1Loaded);
     registerSetter(L, "entity2Loaded", EntData_set_entity2Loaded);
     registerSetter(L, "position", EntData_set_position);

@@ -9,6 +9,9 @@
 #include "Bindings/Kenshi/TownBinding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/physHitBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -23,8 +26,23 @@ static int PreviewBuilding_get_parentNode(lua_State* L)
 {
     PreviewBuilding* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "PreviewBuilding is nil");
-    lua_pushlightuserdata(L, (void*)instance->parentNode);
+    if (!instance->parentNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->parentNode, SceneNodeBinding::getMetatableName());
     return 1;
+}
+
+static int PreviewBuilding_get_entitiesList(lua_State* L)
+{
+    PreviewBuilding* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PreviewBuilding is nil");
+    return pushObject<Ogre::vector<Ogre::Entity*>::type>(L, &instance->entitiesList, "ogre_vector<Ogre::Entity*>");
+}
+
+static int PreviewBuilding_get_AABB(lua_State* L)
+{
+    PreviewBuilding* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PreviewBuilding is nil");
+    return pushValue<Ogre::Aabb>(L, instance->AABB, AabbBinding::getMetatableName());
 }
 
 static int PreviewBuilding_get_isCurrentlySnapped(lua_State* L)
@@ -276,6 +294,22 @@ static int PreviewBuilding_get_positionHitGroup(lua_State* L)
 }
 
 // --- Setters for PreviewBuilding ---
+static int PreviewBuilding_set_parentNode(lua_State* L)
+{
+    PreviewBuilding* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PreviewBuilding is nil");
+    instance->parentNode = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "PreviewBuilding.parentNode");
+    return 0;
+}
+
+static int PreviewBuilding_set_AABB(lua_State* L)
+{
+    PreviewBuilding* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PreviewBuilding is nil");
+    instance->AABB = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    return 0;
+}
+
 static int PreviewBuilding_set_isCurrentlySnapped(lua_State* L)
 {
     PreviewBuilding* instance = getInstance(L, 1);
@@ -1400,6 +1434,15 @@ int PreviewBuildingBinding::_NV_isNoCollideWithThisBuilding(lua_State* L)
     return 1;
 }
 
+int PreviewBuildingBinding::getWorldAABB(lua_State* L)
+{
+    PreviewBuilding* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PreviewBuilding is nil");
+
+    const Ogre::Aabb& result = instance->getWorldAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
 int PreviewBuildingBinding::buildingPlacementUpdate(lua_State* L)
 {
     PreviewBuilding* instance = getInstance(L, 1);
@@ -1430,16 +1473,13 @@ int PreviewBuildingBinding::_NV_buildingPlacementUpdate(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 678: const Ogre::Aabb& getWorldAABB(...) - reference return type
 */
 
 /*
 Skipped properties needing manual binding:
-  line 692: entitiesList (Ogre::vector<Ogre::Entity*>::type) - unsupported type
   line 693: footprints (lektor<Footprint>) - unsupported type
   line 703: usageNodes (lektor<FootprintNode>) - unsupported type
   line 721: nodeResults (lektor<PlacementResult>) - unsupported type
-  line 727: AABB (Ogre::Aabb) - unsupported type
 */
 
 int PreviewBuildingBinding::gc(lua_State* L)
@@ -1549,6 +1589,7 @@ void PreviewBuildingBinding::registerBinding(lua_State* L)
         { "getCentreOffset", PreviewBuildingBinding::getCentreOffset },
         { "isNoCollideWithThisBuilding", PreviewBuildingBinding::isNoCollideWithThisBuilding },
         { "_NV_isNoCollideWithThisBuilding", PreviewBuildingBinding::_NV_isNoCollideWithThisBuilding },
+        { "getWorldAABB", PreviewBuildingBinding::getWorldAABB },
         { "buildingPlacementUpdate", PreviewBuildingBinding::buildingPlacementUpdate },
         { "_NV_buildingPlacementUpdate", PreviewBuildingBinding::_NV_buildingPlacementUpdate },
         { 0, 0 }
@@ -1566,6 +1607,8 @@ void PreviewBuildingBinding::registerBinding(lua_State* L)
     luaL_getmetatable(L, PreviewBuildingBinding::getMetatableName());
     lua_newtable(L); // Create __getters table
     registerGetter(L, "parentNode", PreviewBuilding_get_parentNode);
+    registerGetter(L, "entitiesList", PreviewBuilding_get_entitiesList);
+    registerGetter(L, "AABB", PreviewBuilding_get_AABB);
     registerGetter(L, "isCurrentlySnapped", PreviewBuilding_get_isCurrentlySnapped);
     registerGetter(L, "snappedTo", PreviewBuilding_get_snappedTo);
     registerGetter(L, "prospectingInformation", PreviewBuilding_get_prospectingInformation);
@@ -1601,6 +1644,8 @@ void PreviewBuildingBinding::registerBinding(lua_State* L)
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
+    registerSetter(L, "parentNode", PreviewBuilding_set_parentNode);
+    registerSetter(L, "AABB", PreviewBuilding_set_AABB);
     registerSetter(L, "isCurrentlySnapped", PreviewBuilding_set_isCurrentlySnapped);
     registerSetter(L, "snappedTo", PreviewBuilding_set_snappedTo);
     registerSetter(L, "prospectingInformation", PreviewBuilding_set_prospectingInformation);

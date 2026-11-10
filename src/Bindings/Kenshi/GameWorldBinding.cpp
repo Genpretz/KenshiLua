@@ -27,6 +27,9 @@
 #include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include "Bindings/Kenshi/Util/StdDequeBinding.h"
+#include "Bindings/Ogre/LogBinding.h"
+#include "Bindings/Ogre/MovableObjectBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -140,7 +143,8 @@ static int GameWorld_get_ogreLogger(lua_State* L)
 {
     GameWorld* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GameWorld is nil");
-    lua_pushlightuserdata(L, (void*)instance->ogreLogger);
+    if (!instance->ogreLogger) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Log>(L, instance->ogreLogger, LogBinding::getMetatableName());
     return 1;
 }
 
@@ -315,6 +319,14 @@ static int GameWorld_set_guiDisplayObject(lua_State* L)
     GameWorld* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GameWorld is nil");
     instance->guiDisplayObject = *checkObject<hand>(L, 2, HandBinding::getMetatableName());
+    return 0;
+}
+
+static int GameWorld_set_ogreLogger(lua_State* L)
+{
+    GameWorld* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "GameWorld is nil");
+    instance->ogreLogger = readOgreObjectCompat<Ogre::Log>(L, 2, LogBinding::getMetatableName(), "GameWorld.ogreLogger");
     return 0;
 }
 
@@ -1167,14 +1179,19 @@ int GameWorldBinding::destroy(lua_State* L)
         instance->destroy(d);
         return 0;
     }
-    else if (lua_isuserdata(L, 2))
+    else if (Ogre::MovableObject* e = testObject<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName()))
     {
-        void* ptr = lua_touserdata(L, 2);
-        instance->destroy((Ogre::MovableObject*)ptr);
+        instance->destroy(e);
+        return 0;
+    }
+    else if (lua_type(L, 2) == LUA_TLIGHTUSERDATA)
+    {
+        // Deprecated lightuserdata form of the MovableObject overload, kept for one release.
+        instance->destroy(readOgreObjectCompat<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName(), "GameWorld:destroy"));
         return 0;
     }
 
-    return luaL_error(L, "Argument 2 to destroy must be RootObject, TownBuildingsManager, GameData, or lightuserdata pointer");
+    return luaL_error(L, "Argument 2 to destroy must be RootObject, TownBuildingsManager, GameData or Ogre.MovableObject");
 }
 
 int GameWorldBinding::getModsListFromConfig(lua_State* L)
@@ -1460,6 +1477,23 @@ static int GameWorld_set_destroyListTBM(lua_State* L)
     return 0;
 }
 
+static int GameWorld_get_destroyListOE(lua_State* L)
+{
+    GameWorld* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "GameWorld is nil");
+    return pushObject<ogre_unordered_set<Ogre::MovableObject*>::type>(L, &instance->destroyListOE, "ogre_unordered_set<Ogre::MovableObject*>");
+}
+
+static int GameWorld_set_destroyListOE(lua_State* L)
+{
+    GameWorld* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "GameWorld is nil");
+    auto* val = checkObject<ogre_unordered_set<Ogre::MovableObject*>::type>(L, 2, "ogre_unordered_set<Ogre::MovableObject*>");
+    if (!val) return luaL_error(L, "Argument 2 to set destroyListOE must be ogre_unordered_set<Ogre::MovableObject*>");
+    instance->destroyListOE = *val;
+    return 0;
+}
+
 static int GameWorld_get_killListPhase0(lua_State* L)
 {
     GameWorld* instance = getInstance(L, 1);
@@ -1609,16 +1643,14 @@ LIGHTUSERDATA DEPENDENCIES:
   - GameWorld_get_render: RendererT* (unbound pointer type RendererT)
   - GameWorld_get_nodeList: NodeList* (unbound pointer type NodeList)
   - GameWorld_get_messageRoller: MessageRoller* (unbound pointer type MessageRoller)
-  - GameWorld_get_ogreLogger: Ogre::Log* (unbound pointer type Ogre::Log)
   - GameWorld_get__AINonRenderThread: RenderTimeBackthread* (unbound pointer type RenderTimeBackthread)
   - GameWorld_get_audioThread: AudioSystemGlobal* (unbound pointer type AudioSystemGlobal)
   - GameWorldBinding::start: RendererT* parameter (unbound pointer type RendererT, lightuserdata parameter)
-  - GameWorldBinding::destroy: MovableObject*, AttachedEntity*, NestBatcher* overloads (unbound pointer types, lightuserdata fallbacks)
+  - GameWorldBinding::destroy: AttachedEntity*, NestBatcher* overloads (unbound pointer types, not reachable)
 
 SKIPPED PROPERTIES / CONTAINERS NEEDING MANUAL BINDING OR UNBOUND TYPES:
   - sysMessageList (std::list<GameWorld::SysMessage>) - unsupported container type std::list
   - destroyListAE (ogre_unordered_set<AttachedEntity*>::type) - unbound element type AttachedEntity*
-  - destroyListOE (ogre_unordered_set<Ogre::MovableObject*>::type) - unbound element type Ogre::MovableObject*
 */
 
 int GameWorldBinding::gc(lua_State* L)
@@ -1775,6 +1807,7 @@ void GameWorldBinding::registerBinding(lua_State* L)
     registerGetter(L, "updatePortraitsMap", GameWorld_get_updatePortraitsMap);
     registerGetter(L, "dynamicDestroyBuildingsList", GameWorld_get_dynamicDestroyBuildingsList);
     registerGetter(L, "destroyListTBM", GameWorld_get_destroyListTBM);
+    registerGetter(L, "destroyListOE", GameWorld_get_destroyListOE);
     registerGetter(L, "deathParade", GameWorld_get_deathParade);
     registerGetter(L, "charUpdateListMain", GameWorld_get_charUpdateListMain);
     registerGetter(L, "killListPhase0", GameWorld_get_killListPhase0);
@@ -1795,6 +1828,7 @@ void GameWorldBinding::registerBinding(lua_State* L)
     registerSetter(L, "factionMgr", GameWorld_set_factionMgr);
     registerSetter(L, "navmesh", GameWorld_set_navmesh);
     registerSetter(L, "guiDisplayObject", GameWorld_set_guiDisplayObject);
+    registerSetter(L, "ogreLogger", GameWorld_set_ogreLogger);
     registerSetter(L, "steamEnabled", GameWorld_set_steamEnabled);
     registerSetter(L, "baseMods", GameWorld_set_baseMods);
     registerSetter(L, "baseModsNames", GameWorld_set_baseModsNames);
@@ -1814,6 +1848,7 @@ void GameWorldBinding::registerBinding(lua_State* L)
     registerSetter(L, "updatePortraitsMap", GameWorld_set_updatePortraitsMap);
     registerSetter(L, "dynamicDestroyBuildingsList", GameWorld_set_dynamicDestroyBuildingsList);
     registerSetter(L, "destroyListTBM", GameWorld_set_destroyListTBM);
+    registerSetter(L, "destroyListOE", GameWorld_set_destroyListOE);
     registerSetter(L, "deathParade", GameWorld_set_deathParade);
     registerSetter(L, "charUpdateListMain", GameWorld_set_charUpdateListMain);
     registerSetter(L, "killListPhase0", GameWorld_set_killListPhase0);
@@ -1829,7 +1864,6 @@ LIGHTUSERDATA DEPENDENCIES:
   - GameWorld_get_render / GameWorld_set_render: (unbound pointer)
   - GameWorld_get_nodeList / GameWorld_set_nodeList: DataObjectContainer* (unbound pointer)
   - GameWorld_get_messageRoller / GameWorld_set_messageRoller: DatapanelGUI* (unbound pointer)
-  - GameWorld_get_ogreLogger / GameWorld_set_ogreLogger: Ogre::Log* (unbound pointer)
   - GameWorld_get__AINonRenderThread / GameWorld_set__AINonRenderThread: ThreadClass* (unbound pointer)
   - GameWorld_get_audioThread / GameWorld_set_audioThread: ThreadClass* (unbound pointer)
 */

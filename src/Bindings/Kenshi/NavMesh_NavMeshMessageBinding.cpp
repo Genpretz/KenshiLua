@@ -4,6 +4,7 @@
 #include "Bindings/Kenshi/ZoneMapBinding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -48,8 +49,7 @@ static int NavMeshMessage_get_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMesh::NavMeshMessage is nil");
-    lua_pushlightuserdata(L, (void*)&inst->bounds);
-    return 1;
+    return pushValue<Ogre::Aabb>(L, inst->bounds, AabbBinding::getMetatableName());
 }
 
 static int NavMeshMessage_get_interiors(lua_State* L)
@@ -103,7 +103,7 @@ static int NavMeshMessage_set_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMesh::NavMeshMessage is nil");
-    inst->bounds = *(Ogre::Aabb*)lua_touserdata(L, 2);
+    inst->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
     return 0;
 }
 

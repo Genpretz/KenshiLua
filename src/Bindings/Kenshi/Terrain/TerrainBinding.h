@@ -18,7 +18,9 @@ public:
     static int gc(lua_State* L);
     static int tostring(lua_State* L);
 
+    static int getBoundingBox(lua_State* L);
     static int getBoundingRadius(lua_State* L);
     static int getMovableType(lua_State* L);
+    static int _notifyCurrentCamera(lua_State* L);
 };
 }

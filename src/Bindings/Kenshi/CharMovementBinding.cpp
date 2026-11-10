@@ -14,6 +14,7 @@
 #include "Bindings/Kenshi/physHitBinding.h"
 #include "Bindings/Kenshi/Havok/HavokCharacterBinding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 
 namespace KenshiLua
 {
@@ -1099,6 +1100,15 @@ int CharMovementBinding::combatMovementOffensive(lua_State* L)
     return 0;
 }
 
+int CharMovementBinding::getAABB(lua_State* L)
+{
+    CharMovement* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharMovement is nil");
+
+    Ogre::Aabb result = instance->getAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
 int CharMovementBinding::formationUpdateCallback(lua_State* L)
 {
     CharMovement* instance = getInstance(L, 1);
@@ -1120,7 +1130,6 @@ Skipped methods needing manual binding:
   line 391: void _NV_create(...) - see above
   line 448: void setPatrolInput(...) - unsupported arg type
   line 449: void _NV_setPatrolInput(...) - unsupported arg type
-  line 457: Ogre::Aabb getAABB(...) - unsupported return type
   line 473: NxControllerAction onShapeHit(...) - unsupported return type
   line 474: NxControllerAction _NV_onShapeHit(...) - unsupported return type
   line 475: NxControllerAction onControllerHit(...) - unsupported return type
@@ -1297,6 +1306,7 @@ void CharMovementBinding::registerBinding(lua_State* L)
         { "setMovementMode", CharMovementBinding::setMovementMode },
         { "isStandingOnSomething", CharMovementBinding::isStandingOnSomething },
         { "combatMovementOffensive", CharMovementBinding::combatMovementOffensive },
+        { "getAABB", CharMovementBinding::getAABB },
         { "formationUpdateCallback", CharMovementBinding::formationUpdateCallback },
         { 0, 0 }
     };

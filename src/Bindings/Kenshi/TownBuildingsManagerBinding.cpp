@@ -8,6 +8,9 @@
 #include "Bindings/Kenshi/TownBaseBinding.h"
 #include "Bindings/Kenshi/TownBuildingsManager_BuildingInfoBinding.h"
 #include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
+#include "Bindings/Ogre/MovableObjectBinding.h"
+#include "Bindings/Ogre/OgreBindings.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -161,14 +164,62 @@ int TownBuildingsManagerBinding::getFloorVisible(lua_State* L)
     }
 }
 
+int TownBuildingsManagerBinding::addEntity(lua_State* L)
+{
+    TownBuildingsManager* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TownBuildingsManager is nil");
+
+    Building* building = checkObject<Building>(L, 2, BuildingBinding::getMetatableName());
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, 3, MovableObjectBinding::getMetatableName(), "TownBuildingsManager:addEntity");
+    int floor = (int)luaL_checkinteger(L, 4);
+    bool isSign = lua_toboolean(L, 5) != 0;
+    bool instanced = lua_toboolean(L, 6) != 0;
+    Ogre::MovableObject* result = instance->addEntity(building, obj, floor, isSign, instanced);
+    OgreBindings::pushMovableObject(L, result);
+    return 1;
+}
+
+// The static removeEntity(FastArray<MovableObject*>&, MovableObject*) overload stays skipped; this binds
+// removeEntity(Building*, MovableObject*).
+int TownBuildingsManagerBinding::removeEntity(lua_State* L)
+{
+    TownBuildingsManager* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TownBuildingsManager is nil");
+
+    Building* building = checkObject<Building>(L, 2, BuildingBinding::getMetatableName());
+    Ogre::MovableObject* entity = readOgreObjectCompat<Ogre::MovableObject>(L, 3, MovableObjectBinding::getMetatableName(), "TownBuildingsManager:removeEntity");
+    instance->removeEntity(building, entity);
+    return 0;
+}
+
+int TownBuildingsManagerBinding::addInteriorShell(lua_State* L)
+{
+    TownBuildingsManager* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TownBuildingsManager is nil");
+
+    Building* building = checkObject<Building>(L, 2, BuildingBinding::getMetatableName());
+    Ogre::MovableObject* entity = readOgreObjectCompat<Ogre::MovableObject>(L, 3, MovableObjectBinding::getMetatableName(), "TownBuildingsManager:addInteriorShell");
+    int floor = (int)luaL_checkinteger(L, 4);
+    instance->addInteriorShell(building, entity, floor);
+    return 0;
+}
+
+int TownBuildingsManagerBinding::removeInteriorShell(lua_State* L)
+{
+    TownBuildingsManager* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TownBuildingsManager is nil");
+
+    Building* building = checkObject<Building>(L, 2, BuildingBinding::getMetatableName());
+    Ogre::MovableObject* entity = readOgreObjectCompat<Ogre::MovableObject>(L, 3, MovableObjectBinding::getMetatableName(), "TownBuildingsManager:removeInteriorShell");
+    int floor = (int)luaL_checkinteger(L, 4);
+    instance->removeInteriorShell(building, entity, floor);
+    return 0;
+}
+
 /*
 Skipped methods needing manual binding:
-  line 73: Ogre::MovableObject* addEntity(...) - unsupported arg type
   line 74: bool removeEntity(...) - static method
-  line 75: void removeEntity(...) - overloaded method
   line 77: bool switchInstancing(...) - unsupported arg type
-  line 78: void addInteriorShell(...) - unsupported arg type
-  line 79: void removeInteriorShell(...) - unsupported arg type
   line 88: bool isInstanced(...) - static method
   line 89: bool isEntity(...) - static method
   line 90: bool makeInstance(...) - unsupported arg type
@@ -270,6 +321,10 @@ void TownBuildingsManagerBinding::registerBinding(lua_State* L)
         { "factoryObjectCreatedCallback", TownBuildingsManagerBinding::factoryObjectCreatedCallback },
         { "_NV_factoryObjectCreatedCallback", TownBuildingsManagerBinding::_NV_factoryObjectCreatedCallback },
         { "getFloorVisible", TownBuildingsManagerBinding::getFloorVisible },
+        { "addEntity", TownBuildingsManagerBinding::addEntity },
+        { "removeEntity", TownBuildingsManagerBinding::removeEntity },
+        { "addInteriorShell", TownBuildingsManagerBinding::addInteriorShell },
+        { "removeInteriorShell", TownBuildingsManagerBinding::removeInteriorShell },
         { 0, 0 }
     };
 

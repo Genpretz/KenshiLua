@@ -28,5 +28,9 @@ public:
     static int factoryObjectCreatedCallback(lua_State* L);
     static int _NV_factoryObjectCreatedCallback(lua_State* L);
     static int getFloorVisible(lua_State* L);
+    static int addEntity(lua_State* L);
+    static int removeEntity(lua_State* L);
+    static int addInteriorShell(lua_State* L);
+    static int removeInteriorShell(lua_State* L);
 };
 }

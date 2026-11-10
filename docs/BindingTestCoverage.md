@@ -9,7 +9,7 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MyGUI | 41 | 26 | 0 | 15 | 538 | 25 | 513 | 244 | 0 |
-| Ogre | 58 | 36 | 22 | 0 | 1237 | 53 | 1184 | 224 | 26 |
+| Ogre | 58 | 48 | 10 | 0 | 1237 | 57 | 1180 | 224 | 33 |
 
 ## MyGUI
 
@@ -65,16 +65,16 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 
 | Class | Phase | Provider | Baseline cases | Hand-written cases | Uncovered members | Blockers |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ogre.Aabb | menu | construct | 5 | 0 | 13 | none |
-| Ogre.Animation | menu | unreachable | 4 | 0 | 31 | unreachable: needs a Skeleton or a SceneManager animation (plan step 3) |
-| Ogre.AnimationState | menu | unreachable | 3 | 0 | 20 | unreachable: needs an Entity with animations (plan step 3) |
-| Ogre.AnimationStateSet | menu | unreachable | 3 | 0 | 4 | unreachable: needs an Entity with animations (plan step 3) |
+| Ogre.Aabb | menu | construct | 5 | 2 | 12 | none |
+| Ogre.Animation | game | lua | 4 | 0 | 31 | provider phase game |
+| Ogre.AnimationState | game | lua | 3 | 0 | 20 | provider phase game |
+| Ogre.AnimationStateSet | game | lua | 3 | 0 | 4 | provider phase game |
 | Ogre.AxisAlignedBox | menu | construct | 4 | 0 | 31 | none |
 | Ogre.Camera | menu | lua | 4 | 0 | 59 | none |
 | Ogre.ColourValue | menu | construct | 7 | 0 | 21 | none |
 | Ogre.CompositorWorkspace | menu | lua | 3 | 0 | 7 | none |
 | Ogre.Degree | menu | construct | 3 | 0 | 15 | none |
-| Ogre.Entity | menu | unreachable | 4 | 0 | 41 | unreachable: typed Entity instances arrive with the retyped Kenshi character and item consumers (plan step 3) |
+| Ogre.Entity | game | steps | 4 | 5 | 38 | provider phase game |
 | Ogre.Frustum | menu | lua | 4 | 0 | 62 | none |
 | Ogre.IdString | menu | construct | 4 | 0 | 6 | none |
 | Ogre.Image | menu | unreachable | 3 | 0 | 0 | unreachable: needs an image load (tier 3) |
@@ -86,18 +86,18 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.LogManager | menu | lua | 3 | 0 | 9 | none |
 | Ogre.ManualObject | menu | lua | 4 | 0 | 30 | none |
 | Ogre.ManualObject_ManualObjectSection | menu | unreachable | 3 | 0 | 23 | unreachable: needs a ManualObject with a begun section; covered by hand-written cases |
-| Ogre.Material | menu | unreachable | 4 | 0 | 34 | unreachable: needs MaterialManager (tier 2) |
-| Ogre.MaterialPtr | menu | construct | 3 | 0 | 6 | none |
+| Ogre.Material | game | lua | 4 | 0 | 34 | provider phase game |
+| Ogre.MaterialPtr | game | lua | 3 | 0 | 6 | provider phase game |
 | Ogre.Matrix3 | menu | construct | 3 | 0 | 22 | none |
 | Ogre.Matrix4 | menu | construct | 3 | 0 | 23 | none |
-| Ogre.Mesh | menu | unreachable | 4 | 0 | 46 | unreachable: needs MeshManager (tier 2) or an Entity (plan step 3) |
-| Ogre.MeshPtr | menu | construct | 3 | 0 | 6 | none |
+| Ogre.Mesh | game | lua | 4 | 0 | 46 | provider phase game |
+| Ogre.MeshPtr | game | lua | 3 | 0 | 6 | provider phase game |
 | Ogre.MovableObject | menu | lua | 5 | 0 | 45 | none |
 | Ogre.Node | menu | lua | 6 | 0 | 36 | none |
 | Ogre.ObjectMemoryManager | menu | unreachable | 3 | 0 | 0 | unreachable: internal to SceneManager; no bound accessor returns it yet |
-| Ogre.OldBone | menu | unreachable | 4 | 0 | 7 | unreachable: needs an Entity with a skeleton (plan step 3) |
-| Ogre.OldNode | menu | unreachable | 3 | 0 | 41 | unreachable: needs an Entity with a skeleton (plan step 3) |
-| Ogre.OldSkeletonInstance | menu | unreachable | 4 | 0 | 7 | unreachable: needs an Entity with a skeleton (plan step 3) |
+| Ogre.OldBone | game | lua | 4 | 0 | 7 | provider phase game |
+| Ogre.OldNode | game | lua | 3 | 0 | 41 | provider phase game |
+| Ogre.OldSkeletonInstance | game | steps | 4 | 0 | 7 | provider phase game |
 | Ogre.Plane | menu | construct | 6 | 0 | 6 | none |
 | Ogre.Pose | menu | unreachable | 3 | 0 | 0 | unreachable: needs a Mesh with poses |
 | Ogre.Quaternion | menu | construct | 7 | 5 | 24 | none |
@@ -107,15 +107,15 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.RenderSystem | menu | steps | 3 | 0 | 0 | none |
 | Ogre.RenderTarget | menu | steps | 4 | 0 | 31 | none |
 | Ogre.RenderWindow | menu | steps | 4 | 0 | 17 | none |
-| Ogre.Resource | menu | unreachable | 4 | 0 | 27 | unreachable: needs MaterialManager or another resource manager (tier 2) |
+| Ogre.Resource | game | lua | 4 | 0 | 27 | provider phase game |
 | Ogre.ResourcePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Root | menu | steps | 3 | 0 | 36 | none |
 | Ogre.SceneManager | menu | lua | 4 | 3 | 113 | none |
 | Ogre.SceneNode | menu | lua | 4 | 4 | 17 | none |
-| Ogre.Skeleton | menu | unreachable | 4 | 0 | 16 | unreachable: needs an Entity with a skeleton (plan step 3) |
+| Ogre.Skeleton | game | steps | 4 | 0 | 16 | provider phase game |
 | Ogre.SkeletonPtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Sphere | menu | construct | 3 | 0 | 6 | none |
-| Ogre.SubEntity | menu | unreachable | 3 | 0 | 27 | unreachable: needs an Entity (plan step 3) |
+| Ogre.SubEntity | game | lua | 3 | 0 | 27 | provider phase game |
 | Ogre.Texture | menu | unreachable | 4 | 0 | 40 | unreachable: needs TextureManager (tier 2) |
 | Ogre.TexturePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.TextureUnitState | menu | unreachable | 3 | 0 | 0 | unreachable: needs Material technique and pass access (tier 3) |

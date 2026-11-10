@@ -23,7 +23,7 @@ local class = {
     enums = {},
 }
 
-runner.register_menu_suite("bindings/Ogre/MeshPtr/baseline", function(ctx)
+runner.register_game_suite("bindings/Ogre/MeshPtr/baseline", function(ctx)
     ctx.test("Ogre.MeshPtr.metatable: registered with __name", function(t)
         baseline.expect_metatable(t, class)
     end)

@@ -33,10 +33,7 @@ This document registers all C++ SDK classes and complex types that are currently
 | `Ogre::FastArray<std::pair<Building*, Ogre::Entity*> >` | 1 |
 | `Ogre::PlaneBoundedVolume` | 3 |
 | `Ogre::Renderable::Visitor*` | 1 |
-| `Ogre::SceneMemoryMgrTypes` | 2 |
-| `Ogre::SharedPtr<Ogre::Material>` | 6 |
 | `Ogre::SharedPtr<Ogre::Resource>` | 8 |
-| `Ogre::SharedPtr<Ogre::Texture>` | 7 |
 | `PatrolInfo&` | 2 |
 | `PhysFileParams&` | 6 |
 | `PhysFileParams*` | 6 |
@@ -78,9 +75,8 @@ This document registers all C++ SDK classes and complex types that are currently
 | `const Ogre::Root::PluginInstanceList &` | 1 |
 | `const Ogre::SceneManager::AnimationList &` | 1 |
 | `const Ogre::SceneManager::CameraList &` | 1 |
-| `const Ogre::SharedPtr<Ogre::Material>&` | 2 |
+| `const Ogre::SharedPtr<Ogre::Material>&` | 1 |
 | `const Ogre::SharedPtr<Ogre::Mesh>&` | 1 |
-| `const Ogre::SharedPtr<Ogre::Texture>&` | 1 |
 | `const Ogre::SkeletonDefPtr &` | 1 |
 | `const Ogre::StringVector &` | 2 |
 | `const Ogre::vector<Ogre::Plane>::type &` | 1 |
@@ -134,14 +130,11 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### Kenshi
 
-306 skipped method(s): legacy 306.
+256 skipped method(s): legacy 256.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | _getBone | `Ogre::OldBone*` | legacy | unbound pointer |
 | Kenshi/Animation/AnimationClassBaseBinding.cpp | create | `void` | legacy | appends five new AnimationLayers each call; Lua cannot construct an AnimationClassBase, and calling it on a live instance duplicates the layers |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | getAnimation | `Ogre::Animation*` | legacy | unbound pointer |
-| Kenshi/Animation/AnimationClassBaseBinding.cpp | getAnimationState | `Ogre::AnimationState*` | legacy | unbound pointer |
 | Kenshi/Animation/AnimationClassBinding.cpp | _NV_getRagdoll | `RagdollClass*` | legacy | unbound pointer |
 | Kenshi/Animation/AnimationClassBinding.cpp | _NV_setDesiredPainOverlayAnims | `void` | legacy | StringValuePair is unbound |
 | Kenshi/Animation/AnimationClassBinding.cpp | create | `bool` | legacy | initialisation only; Lua cannot construct an AnimationClass, and AnimationClassBase::create appends new layers on a live instance |
@@ -168,48 +161,22 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/Appearance/AppearanceBaseBinding.cpp | setupItemMaterial | `void` | legacy | unsupported arg type (AttachedEntity*) |
 | Kenshi/Appearance/AppearanceHumanBinding.cpp | _NV_setupCharacterEntityTexture | `void` | legacy | unsupported arg type (const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&) |
 | Kenshi/Appearance/AppearanceHumanBinding.cpp | setupCharacterEntityTexture | `void` | legacy | unsupported arg type (const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&) |
-| Kenshi/Building/BuildingBinding.cpp | _NV_getAABB | `const Ogre::Aabb&` | legacy | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | _NV_getAABB | `Ogre::Aabb` | legacy | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | findPhysicalEntity | `PhysicalEntity*` | legacy | unsupported arg type; no unbound argument type found (Ogre::MovableObject*) |
-| Kenshi/Building/BuildingBinding.cpp | findPhysicalEntityInCollection | `PhysicalEntity*` | legacy | static method |
-| Kenshi/Building/BuildingBinding.cpp | getAABB | `const Ogre::Aabb&` | legacy | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | getAABB | `Ogre::Aabb` | legacy | overloaded method |
-| Kenshi/Building/BuildingBinding.cpp | getBuildingPartMaterial | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
 | Kenshi/Building/BuildingBinding.cpp | getLights | `int` | legacy | unsupported arg type (lektor<PhysicsCollection::LightEnt const*>&) |
-| Kenshi/Building/BuildingBinding.cpp | getPartMaterial | `Ogre::SharedPtr<Ogre::Material>` | legacy | unsupported return type |
-| Kenshi/Building/BuildingBinding.cpp | loadEntity | `Ogre::MovableObject*` | legacy | unsupported arg type; no unbound argument type found (GameData*, Ogre::SceneNode*, unsigned char) |
 | Kenshi/Building/BuildingBinding.cpp | loadEntityCallback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/Building/BuildingBinding.cpp | loadInstances | `void` | legacy | unsupported arg type; no unbound argument type found (GameData*, PhysicalEntity*, Ogre::SceneNode*) |
-| Kenshi/Building/BuildingBinding.cpp | loadPartEntity | `PhysicalEntity*` | legacy | unsupported arg type; no unbound argument type found (PhysicsCollection*, GameData*, Ogre::SceneNode*, unsigned char, int, GameData*) |
 | Kenshi/Building/BuildingBinding.cpp | loadParts | `void` | legacy | createPhysical calls it after rebuilding the PhysicsCollection and seeding part selection; another call adds duplicate parts |
-| Kenshi/Building/BuildingBinding.cpp | setAABB | `void` | legacy | unsupported arg type; no unbound argument type found (const Ogre::Aabb&) |
-| Kenshi/Building/BuildingBinding.cpp | setBuildingPartMaterial | `void` | legacy | static method |
-| Kenshi/Building/BuildingBinding.cpp | updateWorldAABB | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::MovableObject*) |
 | Kenshi/Building/FootprintBinding.cpp | _NV_collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintBinding.cpp | _NV_getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
-| Kenshi/Building/FootprintBinding.cpp | _NV_getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
 | Kenshi/Building/FootprintBinding.cpp | blocksAnyBuildingTest | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >&) |
 | Kenshi/Building/FootprintBinding.cpp | collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintBinding.cpp | getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
-| Kenshi/Building/FootprintBinding.cpp | getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
 | Kenshi/Building/FootprintNodeBinding.cpp | _NV_collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintNodeBinding.cpp | _NV_getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
-| Kenshi/Building/FootprintNodeBinding.cpp | _NV_getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
 | Kenshi/Building/FootprintNodeBinding.cpp | collisionTestOK | `bool` | legacy | unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, Ogre::vector<UsageNode*>::type >, Ogre::GeneralAllocPolicy > >*) |
-| Kenshi/Building/FootprintNodeBinding.cpp | getLocalAABB | `const Ogre::Aabb` | legacy | unsupported return type |
-| Kenshi/Building/FootprintNodeBinding.cpp | getWorldAABB | `const Ogre::Aabb` | legacy | unsupported return type |
-| Kenshi/Building/PreviewBuildingBinding.cpp | getWorldAABB | `const Ogre::Aabb&` | legacy | reference return type |
 | Kenshi/CharMovementBinding.cpp | _NV_create | `void` | legacy | see above |
 | Kenshi/CharMovementBinding.cpp | _NV_onControllerHit | `NxControllerAction` | legacy | unsupported return type |
 | Kenshi/CharMovementBinding.cpp | _NV_onShapeHit | `NxControllerAction` | legacy | unsupported return type |
 | Kenshi/CharMovementBinding.cpp | _NV_setPatrolInput | `void` | legacy | unsupported arg type (PatrolInfo&) |
 | Kenshi/CharMovementBinding.cpp | create | `void` | legacy | movement setup step; replaces formation and enemyFormation without freeing them and resets movement and combat state |
-| Kenshi/CharMovementBinding.cpp | getAABB | `Ogre::Aabb` | legacy | unsupported return type |
 | Kenshi/CharMovementBinding.cpp | onControllerHit | `NxControllerAction` | legacy | unsupported return type |
 | Kenshi/CharMovementBinding.cpp | onShapeHit | `NxControllerAction` | legacy | unsupported return type |
 | Kenshi/CharMovementBinding.cpp | setPatrolInput | `void` | legacy | unsupported arg type (PatrolInfo&) |
-| Kenshi/CrossbowBinding.cpp | _NV_createItemEntityCallback_Equipping | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*, Ogre::SceneNode*) |
-| Kenshi/CrossbowBinding.cpp | createItemEntityCallback_Equipping | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*, Ogre::SceneNode*) |
 | Kenshi/DataObjectContainerBinding.cpp | _NV_loadFromDisk | `bool` | legacy | see above |
 | Kenshi/DataObjectContainerBinding.cpp | loadFromDisk | `bool` | legacy | load step; with force it reads the saved data file again into the live GameDataContainer and, for a squad, its character list |
 | Kenshi/EntDataBinding.cpp | createEntity1Callback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
@@ -219,7 +186,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/FoliageSystemBinding.cpp | getNavmeshCarvers | `int` | legacy | unsupported arg type; non-const reference arg (lektor<Ogre::Vector4>&) |
 | Kenshi/FoliageSystemBinding.cpp | loadEnts | `void` | legacy | unsupported arg type; non-const reference arg (lektor<FoliageSystem::EntData*>&) |
 | Kenshi/FoliageSystemBinding.cpp | setupWind | `void` | legacy | unsupported arg type (Forests::PagedGeometry*) |
-| Kenshi/Gui/CharacterEditWindowBinding.cpp | getCharacterEntity | `Ogre::Entity*` | legacy | unsupported arg type; no unbound argument type found (unsigned __int64) |
 | Kenshi/Gui/CharacterTradingWindowBinding.cpp | cancelButton | `void` | legacy | non-exported in KenshiLib |
 | Kenshi/Gui/CharacterTradingWindowBinding.cpp | confirmButton | `void` | legacy | non-exported in KenshiLib |
 | Kenshi/Gui/CharacterTradingWindowBinding.cpp | notifyMouseWheel | `void` | legacy | non-exported in KenshiLib |
@@ -244,7 +210,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | legacy | overloaded method |
 | Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | legacy | overloaded method |
 | Kenshi/Gui/ForgottenGUIBinding.cpp | messageBox | `MyGUI::Window*` | legacy | unsupported arg type (MyGUI::delegates::IDelegate1<int>*) |
-| Kenshi/Gui/ForgottenGUIBinding.cpp | setup | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Root*, Ogre::RenderWindow*) |
 | Kenshi/Gui/LevelEditorBinding.cpp | hitBuildingMesh | `std::pair<bool, float>` | legacy | static method |
 | Kenshi/Gui/LevelEditorBinding.cpp | hitFurnitureOrItemGroup | `RootObject*` | legacy | editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes |
 | Kenshi/Gui/LevelEditorBinding.cpp | hitOgreMesh | `std::pair<bool, float>` | legacy | static method |
@@ -326,7 +291,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/ItemBinding.cpp | createItemEntityCallback | `void` | legacy | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
 | Kenshi/MeshDataLookupBinding.cpp | init | `void` | legacy | initialisation step; only the MeshDataLookup constructor calls it. Lua gets existing lookups from KingOfRenderThread:getMeshData, and a second call leaks the vertex and UV arrays (Renderer::getMeshInformation allocates new ones) and appends duplicate bone assignments |
 | Kenshi/NavMeshBinding.cpp | cancelMessage | `void` | legacy | unsupported arg type (HavokCharacterMessage*) |
-| Kenshi/NavMeshBinding.cpp | changeDoorState | `void` | legacy | unsupported arg type; no unbound argument type found (const Ogre::Aabb&, bool, NavInstance*) |
 | Kenshi/NavMeshBinding.cpp | createEdgePath | `int` | legacy | unsupported arg type (hkArray<unsigned int, hkContainerHeapAllocator>&, hkArray<EdgePathNode, hkContainerHeapAllocator>&) |
 | Kenshi/NavMeshBinding.cpp | createInstance | `void` | legacy | NavMesh loading step; overwrites an existing Havok instance without freeing it or removing it from the world |
 | Kenshi/NavMeshBinding.cpp | createZoneInstance | `bool` | legacy | unsupported arg type (NavMeshSector*, const lektor<NavMesh::BuildingInfo>&) |
@@ -393,45 +357,28 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/PhysicsInterfaceBinding.cpp | removeConstantTracerMT | `void` | legacy | unsupported arg type (ConstantTracerT*) |
 | Kenshi/PhysicsInterfaceBinding.cpp | scytheCreateAttachmentData | `void` | legacy | unsupported arg type (lektor<AttachmentData*>&) |
 | Kenshi/ResourceLoadRequestMeshBinding.cpp | __cdecl | `boost::function<void` | legacy | unsupported return type |
-| Kenshi/ResourceLoadRequestTextureBinding.cpp | setTexture | `void` | legacy | unsupported arg type (const Ogre::SharedPtr<Ogre::Texture>&) |
 | Kenshi/ResourceLoaderBinding.cpp | SetMeshData | `void` | legacy | static method |
 | Kenshi/ResourceLoaderBinding.cpp | _NV_operationCompleted | `void` | legacy | unsupported arg type (const Ogre::BackgroundProcessResult&) |
 | Kenshi/ResourceLoaderBinding.cpp | __cdecl | `boost::function<void` | legacy | static method |
 | Kenshi/ResourceLoaderBinding.cpp | createLoadRequestMesh | `Ogre::Entity*` | legacy | unsupported arg type (const Ogre::SharedPtr<Ogre::Mesh>&, const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
-| Kenshi/ResourceLoaderBinding.cpp | getSceneNode | `Ogre::SceneNode*` | legacy | unsupported arg type (Ogre::SceneMemoryMgrTypes) |
-| Kenshi/ResourceLoaderBinding.cpp | isTextureLoaded | `bool` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*) |
 | Kenshi/ResourceLoaderBinding.cpp | loadModelEntity | `Ogre::Entity*` | legacy | unsupported arg type (const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
 | Kenshi/ResourceLoaderBinding.cpp | loadModelEntityDetached | `Ogre::Entity*` | legacy | unsupported arg type (const boost::function<void __cdecl(Ogre::SharedPtr<Ogre::Resource>, void*) |
-| Kenshi/ResourceLoaderBinding.cpp | loadTextureUnit | `void` | legacy | unsupported arg type (const Ogre::SharedPtr<Ogre::Material>&) |
 | Kenshi/ResourceLoaderBinding.cpp | loadTextureUnitArray | `void` | legacy | unsupported arg type (const Ogre::vector<std::string>::type&, const Ogre::SharedPtr<Ogre::Material>&) |
 | Kenshi/ResourceLoaderBinding.cpp | operationCompleted | `void` | legacy | unsupported arg type (const Ogre::BackgroundProcessResult&) |
-| Kenshi/ResourceLoaderBinding.cpp | releaseSceneNode | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::SceneNode*) |
-| Kenshi/ResourceLoaderBinding.cpp | removeRequest | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Entity*) |
 | Kenshi/ResourceLoaderBinding.cpp | setupResourceMesh | `unsigned __int64` | legacy | unsupported return type |
 | Kenshi/TaskDataBinding.cpp | setTargetingFunction | `void` | legacy | unsupported arg type (float (AI::*) |
 | Kenshi/Terrain/TerrainBinding.cpp | __cdecl | `boost::function<Ogre::SharedPtr<Ogre::Material>` | legacy | overloaded method |
 | Kenshi/Terrain/TerrainBinding.cpp | __cdecl | `boost::function<void` | legacy | overloaded method |
-| Kenshi/Terrain/TerrainBinding.cpp | _notifyCurrentCamera | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::Camera*) |
 | Kenshi/Terrain/TerrainBinding.cpp | _updateRenderQueue | `void` | legacy | unsupported arg type; no unbound argument type found (Ogre::RenderQueue*, Ogre::Camera*, const Ogre::Camera*) |
 | Kenshi/Terrain/TerrainBinding.cpp | frameStarted | `bool` | legacy | unsupported arg type (const Ogre::FrameEvent&) |
-| Kenshi/Terrain/TerrainBinding.cpp | getBoundingBox | `const Ogre::AxisAlignedBox&` | legacy | reference return type |
 | Kenshi/Terrain/TerrainBinding.cpp | visitRenderables | `void` | legacy | unsupported arg type (Ogre::Renderable::Visitor*) |
-| Kenshi/TextureArrayLoadDataBinding.cpp | _NV_getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
-| Kenshi/TextureArrayLoadDataBinding.cpp | getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
-| Kenshi/TextureLoadDataBinding.cpp | _NV_getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
-| Kenshi/TextureLoadDataBinding.cpp | getTexture | `Ogre::SharedPtr<Ogre::Texture>` | legacy | unsupported return type |
 | Kenshi/TownBaseBinding.cpp | _NV_findAllBuildings | `void` | legacy | BuildingFinderClass is forward declared only |
 | Kenshi/TownBaseBinding.cpp | addArtifactItem | `void` | legacy | ArtifactItemData is forward declared only |
 | Kenshi/TownBaseBinding.cpp | findAllBuildings | `void` | legacy | BuildingFinderClass is forward declared only |
-| Kenshi/TownBuildingsManagerBinding.cpp | addEntity | `Ogre::MovableObject*` | legacy | unsupported arg type; no unbound argument type found (Building*, Ogre::MovableObject*, int, bool, bool) |
-| Kenshi/TownBuildingsManagerBinding.cpp | addInteriorShell | `void` | legacy | unsupported arg type; no unbound argument type found (Building*, Ogre::MovableObject*, int) |
 | Kenshi/TownBuildingsManagerBinding.cpp | isEntity | `bool` | legacy | static method |
 | Kenshi/TownBuildingsManagerBinding.cpp | isInstanced | `bool` | legacy | static method |
 | Kenshi/TownBuildingsManagerBinding.cpp | makeEntity | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
 | Kenshi/TownBuildingsManagerBinding.cpp | makeInstance | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
-| Kenshi/TownBuildingsManagerBinding.cpp | removeEntity | `bool` | legacy | static method |
-| Kenshi/TownBuildingsManagerBinding.cpp | removeEntity | `void` | legacy | overloaded method |
-| Kenshi/TownBuildingsManagerBinding.cpp | removeInteriorShell | `void` | legacy | unsupported arg type; no unbound argument type found (Building*, Ogre::MovableObject*, int) |
 | Kenshi/TownBuildingsManagerBinding.cpp | switchInstancing | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
 | Kenshi/TriggerCallbackBinding.cpp | _NV_onTrigger | `void` | legacy | unsupported arg type (NxShape&, NxShape&) |
 | Kenshi/TriggerCallbackBinding.cpp | onTrigger | `void` | legacy | unsupported arg type (NxShape&, NxShape&) |
@@ -440,7 +387,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/ZoneMapBinding.cpp | createTextureArray | `Ogre::SharedPtr<Ogre::Texture>` | legacy | static method |
 | Kenshi/ZoneMapBinding.cpp | destroyMaterialCallback | `void` | legacy | static method |
 | Kenshi/ZoneMapBinding.cpp | getBiomeTextureArrayData | `std::string` | legacy | static method |
-| Kenshi/ZoneMapBinding.cpp | getBoundingBox | `const Ogre::Aabb&` | legacy | reference return type |
 | Kenshi/ZoneMapBinding.cpp | getMaterialValues | `void` | legacy | static method |
 | Kenshi/ZoneMapBinding.cpp | getTerrainMaterial_DX11 | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |
 | Kenshi/ZoneMapBinding.cpp | materialCallback | `Ogre::SharedPtr<Ogre::Material>` | legacy | static method |

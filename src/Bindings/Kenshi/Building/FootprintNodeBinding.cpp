@@ -5,6 +5,7 @@
 #include "Bindings/Kenshi/Building/BuildingBinding.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
 #include "Bindings/Kenshi/Building/PreviewBuildingBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 
 namespace KenshiLua
 {
@@ -32,6 +33,13 @@ static int FootprintNode_get_enabled(lua_State* L)
     return 1;
 }
 
+static int FootprintNode_get_aabb(lua_State* L)
+{
+    FootprintNode* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "FootprintNode is nil");
+    return pushValue<Ogre::Aabb>(L, instance->aabb, AabbBinding::getMetatableName());
+}
+
 // --- Setters for FootprintNode ---
 static int FootprintNode_set_nodeId(lua_State* L)
 {
@@ -47,6 +55,50 @@ static int FootprintNode_set_enabled(lua_State* L)
     if (!instance) return luaL_error(L, "FootprintNode is nil");
     instance->enabled = lua_toboolean(L, 2) != 0;
     return 0;
+}
+
+static int FootprintNode_set_aabb(lua_State* L)
+{
+    FootprintNode* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "FootprintNode is nil");
+    instance->aabb = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    return 0;
+}
+
+int FootprintNodeBinding::getWorldAABB(lua_State* L)
+{
+    FootprintNode* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "FootprintNode is nil");
+
+    const Ogre::Aabb result = instance->getWorldAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int FootprintNodeBinding::_NV_getWorldAABB(lua_State* L)
+{
+    FootprintNode* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "FootprintNode is nil");
+
+    const Ogre::Aabb result = instance->_NV_getWorldAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int FootprintNodeBinding::getLocalAABB(lua_State* L)
+{
+    FootprintNode* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "FootprintNode is nil");
+
+    const Ogre::Aabb result = instance->getLocalAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int FootprintNodeBinding::_NV_getLocalAABB(lua_State* L)
+{
+    FootprintNode* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "FootprintNode is nil");
+
+    const Ogre::Aabb result = instance->_NV_getLocalAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
 }
 
 int FootprintNodeBinding::updateBox(lua_State* L)
@@ -89,10 +141,6 @@ int FootprintNodeBinding::getNodeId(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 570: const Ogre::Aabb getWorldAABB(...) - unsupported return type
-  line 571: const Ogre::Aabb _NV_getWorldAABB(...) - unsupported return type
-  line 572: const Ogre::Aabb getLocalAABB(...) - unsupported return type
-  line 573: const Ogre::Aabb _NV_getLocalAABB(...) - unsupported return type
   line 577: bool collisionTestOK(...) - unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type>* nearNodes)
   line 578: bool _NV_collisionTestOK(...) - unsupported arg type
 */
@@ -110,10 +158,6 @@ int FootprintNodeBinding::operator_assign(lua_State* L)
     return 1;
 }
 
-/*
-Skipped properties needing manual binding:
-  line 580: aabb (Ogre::Aabb) - unsupported type
-*/
 
 int FootprintNodeBinding::gc(lua_State* L)
 {
@@ -136,6 +180,10 @@ void FootprintNodeBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "getWorldAABB", FootprintNodeBinding::getWorldAABB },
+        { "_NV_getWorldAABB", FootprintNodeBinding::_NV_getWorldAABB },
+        { "getLocalAABB", FootprintNodeBinding::getLocalAABB },
+        { "_NV_getLocalAABB", FootprintNodeBinding::_NV_getLocalAABB },
         { "updateBox", FootprintNodeBinding::updateBox },
         { "_NV_updateBox", FootprintNodeBinding::_NV_updateBox },
         { "setEnabled", FootprintNodeBinding::setEnabled },
@@ -155,11 +203,13 @@ void FootprintNodeBinding::registerBinding(lua_State* L)
 
     luaL_getmetatable(L, FootprintNodeBinding::getMetatableName());
     lua_newtable(L); // Create __getters table
+    registerGetter(L, "aabb", FootprintNode_get_aabb);
     registerGetter(L, "nodeId", FootprintNode_get_nodeId);
     registerGetter(L, "enabled", FootprintNode_get_enabled);
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
+    registerSetter(L, "aabb", FootprintNode_set_aabb);
     registerSetter(L, "nodeId", FootprintNode_set_nodeId);
     registerSetter(L, "enabled", FootprintNode_set_enabled);
     lua_setfield(L, -2, "__setters"); // Bind to metatable

@@ -5,6 +5,8 @@
 #include "Bindings/Kenshi/Building/FarmBuilding_PlantSourceBinding.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
+#include "Bindings/Ogre/MeshPtrBinding.h"
+#include "Bindings/Ogre/ResourcePtrBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -34,12 +36,7 @@ static int FarmBatch_get_geometry(lua_State* L)
 {
     FarmBuilding::FarmBatch* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBatch is nil");
-    if (instance->geometry.get()) {
-        lua_pushlightuserdata(L, (void*)instance->geometry.get());
-    } else {
-        lua_pushnil(L);
-    }
-    return 1;
+    return pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, instance->geometry, MeshPtrBinding::getMetatableName());
 }
 
 static int FarmBatch_get_height(lua_State* L)
@@ -98,7 +95,8 @@ static int FarmBatch_set_geometry(lua_State* L)
 {
     FarmBuilding::FarmBatch* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBatch is nil");
-    return luaL_error(L, "Property '%s' is read-only or does not exist", lua_tostring(L, 2));
+    instance->geometry = *checkObject<Ogre::SharedPtr<Ogre::Mesh> >(L, 2, MeshPtrBinding::getMetatableName());
+    return 0;
 }
 
 static int FarmBatch_set_height(lua_State* L)
@@ -149,11 +147,9 @@ int FarmBatchBinding::meshLoaded(lua_State* L)
     FarmBuilding::FarmBatch* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBatch is nil");
 
-    Ogre::SharedPtr<Ogre::Resource>* res = (Ogre::SharedPtr<Ogre::Resource>*)lua_touserdata(L, 2);
+    Ogre::SharedPtr<Ogre::Resource>* res = checkObject<Ogre::SharedPtr<Ogre::Resource> >(L, 2, ResourcePtrBinding::getMetatableName());
     void* entityData = lua_touserdata(L, 3);
-    if (res) {
-        instance->meshLoaded(*res, entityData);
-    }
+    instance->meshLoaded(*res, entityData);
     return 0;
 }
 
@@ -169,8 +165,7 @@ int FarmBatchBinding::createGeometry(lua_State* L)
 // --- Methods for FarmBatch
 /*
 LIGHTUSERDATA DEPENDENCIES:
-  - FarmBatch_get_geometry / FarmBatch_set_geometry: Ogre::SharedPtr<Ogre::Mesh> (unbound pointer/smart-pointer type)
-  - FarmBatchBinding::meshLoaded: Ogre::SharedPtr<Ogre::Resource> and void* entityData (unbound Ogre resource / raw pointer)
+  - FarmBatchBinding::meshLoaded: void* entityData (raw pointer)
 */
 
 int FarmBatchBinding::gc(lua_State* L)

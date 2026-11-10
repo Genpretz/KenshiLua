@@ -3,6 +3,8 @@
 #include "LightEntBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
+#include "Bindings/Ogre/LightBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -19,7 +21,8 @@ static int LightEnt_get_light(lua_State* L)
 {
     LightEnt* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LightEnt is nil");
-    lua_pushlightuserdata(L, (void*)instance->light);
+    if (!instance->light) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Light>(L, instance->light, LightBinding::getMetatableName());
     return 1;
 }
 
@@ -40,6 +43,14 @@ static int LightEnt_get_range(lua_State* L)
 }
 
 // --- Setters for LightEnt ---
+static int LightEnt_set_light(lua_State* L)
+{
+    LightEnt* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "LightEnt is nil");
+    instance->light = readOgreObjectCompat<Ogre::Light>(L, 2, LightBinding::getMetatableName(), "LightEnt.light");
+    return 0;
+}
+
 static int LightEnt_set_brightness(lua_State* L)
 {
     LightEnt* instance = getInstance(L, 1);
@@ -75,12 +86,6 @@ int LightEntBinding::setFloor(lua_State* L)
     instance->setFloor(floor);
     return 0;
 }
-
-
-/*
-LIGHTUSERDATA DEPENDENCIES:
-  - LightEnt_get_light: Ogre::Light* (unbound pointer)
-*/
 
 int LightEntBinding::gc(lua_State* L)
 {
@@ -125,6 +130,7 @@ void LightEntBinding::registerBinding(lua_State* L)
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
+    registerSetter(L, "light", LightEnt_set_light);
     registerSetter(L, "brightness", LightEnt_set_brightness);
     registerSetter(L, "range", LightEnt_set_range);
     lua_setfield(L, -2, "__setters"); // Bind to metatable

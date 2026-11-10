@@ -15,6 +15,7 @@ void LuaBindings::registerContainers(lua_State* L)
     collectBoostContainers(definitions);
     collectArrays(definitions);
     collectFitnessSelectors(definitions);
+    collectOgre(definitions);
     registerContainerBindings(L, definitions);
     registerLektorGlobal(L);
     registerOgreUnorderedGlobals(L);

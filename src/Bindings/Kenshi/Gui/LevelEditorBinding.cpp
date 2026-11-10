@@ -19,6 +19,9 @@
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/ComboBoxBinding.h"
+#include "Bindings/Ogre/ManualObjectBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -103,7 +106,8 @@ static int LevelEditor_get_roadMarker(lua_State* L)
 {
     LevelEditor* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LevelEditor is nil");
-    lua_pushlightuserdata(L, (void*)instance->roadMarker);
+    if (!instance->roadMarker) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->roadMarker, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -111,7 +115,8 @@ static int LevelEditor_get_roadMakerMO(lua_State* L)
 {
     LevelEditor* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LevelEditor is nil");
-    lua_pushlightuserdata(L, (void*)instance->roadMakerMO);
+    if (!instance->roadMakerMO) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::ManualObject>(L, instance->roadMakerMO, ManualObjectBinding::getMetatableName());
     return 1;
 }
 
@@ -213,6 +218,22 @@ static int LevelEditor_set_levelEditModeOn(lua_State* L)
     LevelEditor* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LevelEditor is nil");
     instance->levelEditModeOn = lua_toboolean(L, 2) != 0;
+    return 0;
+}
+
+static int LevelEditor_set_roadMarker(lua_State* L)
+{
+    LevelEditor* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "LevelEditor is nil");
+    instance->roadMarker = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "LevelEditor.roadMarker");
+    return 0;
+}
+
+static int LevelEditor_set_roadMakerMO(lua_State* L)
+{
+    LevelEditor* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "LevelEditor is nil");
+    instance->roadMakerMO = readOgreObjectCompat<Ogre::ManualObject>(L, 2, ManualObjectBinding::getMetatableName(), "LevelEditor.roadMakerMO");
     return 0;
 }
 
@@ -854,8 +875,6 @@ Skipped methods needing manual binding:
 LIGHTUSERDATA DEPENDENCIES:
   - LevelEditor_get_panel: LevelEditorPanel* (unbound pointer)
   - LevelEditor_get_selectedFeature: MapFeature* (unbound pointer)
-  - LevelEditor_get_roadMarker: Ogre::SceneNode* (unbound pointer)
-  - LevelEditor_get_roadMakerMO: Ogre::ManualObject* (unbound pointer)
   - LevelEditor_get_foliageEraser: FoliageEraser* (unbound pointer)
   - LevelEditor_get_editMapTitleWindow: MyGUI::Window* (unbound pointer)
   - LevelEditor_get_factionTxt: MyGUI::TextBox* (unbound pointer)
@@ -982,6 +1001,8 @@ void LevelEditorBinding::registerBinding(lua_State* L)
 
     lua_newtable(L); // Create __setters table
     registerSetter(L, "levelEditModeOn", LevelEditor_set_levelEditModeOn);
+    registerSetter(L, "roadMarker", LevelEditor_set_roadMarker);
+    registerSetter(L, "roadMakerMO", LevelEditor_set_roadMakerMO);
     registerSetter(L, "interiorModeWindow", LevelEditor_set_interiorModeWindow);
     registerSetter(L, "selectedLocked", LevelEditor_set_selectedLocked);
     registerSetter(L, "selectedObject", LevelEditor_set_selectedObject);

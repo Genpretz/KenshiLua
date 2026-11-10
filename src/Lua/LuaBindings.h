@@ -23,6 +23,7 @@ public:
     static void collectBoostContainers(ContainerBindingList& definitions);
     static void collectArrays(ContainerBindingList& definitions);
     static void collectFitnessSelectors(ContainerBindingList& definitions);
+    static void collectOgre(ContainerBindingList& definitions);
     static void registerClasses(lua_State* L);
 };
 

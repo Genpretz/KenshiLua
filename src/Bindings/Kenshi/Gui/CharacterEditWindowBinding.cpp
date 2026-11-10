@@ -19,6 +19,10 @@
 #include "Bindings/MyGUI/TextBoxBinding.h"
 #include "Bindings/MyGUI/EditBoxBinding.h"
 #include "Bindings/MyGUI/ScrollViewBinding.h"
+#include "Bindings/Ogre/CompositorWorkspaceBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -507,7 +511,8 @@ static int CharacterEditWindow_get_editorRootNode(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->editorRootNode);
+    if (!instance->editorRootNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->editorRootNode, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -515,7 +520,8 @@ static int CharacterEditWindow_get_characterPositionNode(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->characterPositionNode);
+    if (!instance->characterPositionNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->characterPositionNode, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -523,7 +529,8 @@ static int CharacterEditWindow_get_characterRotationNode(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->characterRotationNode);
+    if (!instance->characterRotationNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->characterRotationNode, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -531,7 +538,8 @@ static int CharacterEditWindow_get_workspace(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->workspace);
+    if (!instance->workspace) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::CompositorWorkspace>(L, instance->workspace, CompositorWorkspaceBinding::getMetatableName());
     return 1;
 }
 
@@ -539,8 +547,49 @@ static int CharacterEditWindow_get_platform(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->platform);
+    if (!instance->platform) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->platform, EntityBinding::getMetatableName());
     return 1;
+}
+
+static int CharacterEditWindow_set_editorRootNode(lua_State* L)
+{
+    CharacterEditWindow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
+    instance->editorRootNode = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "CharacterEditWindow.editorRootNode");
+    return 0;
+}
+
+static int CharacterEditWindow_set_characterPositionNode(lua_State* L)
+{
+    CharacterEditWindow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
+    instance->characterPositionNode = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "CharacterEditWindow.characterPositionNode");
+    return 0;
+}
+
+static int CharacterEditWindow_set_characterRotationNode(lua_State* L)
+{
+    CharacterEditWindow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
+    instance->characterRotationNode = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "CharacterEditWindow.characterRotationNode");
+    return 0;
+}
+
+static int CharacterEditWindow_set_workspace(lua_State* L)
+{
+    CharacterEditWindow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
+    instance->workspace = readOgreObjectCompat<Ogre::CompositorWorkspace>(L, 2, CompositorWorkspaceBinding::getMetatableName(), "CharacterEditWindow.workspace");
+    return 0;
+}
+
+static int CharacterEditWindow_set_platform(lua_State* L)
+{
+    CharacterEditWindow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
+    instance->platform = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "CharacterEditWindow.platform");
+    return 0;
 }
 
 static int CharacterEditWindow_get_requestUpdateLiveObject(lua_State* L)
@@ -1207,8 +1256,19 @@ int CharacterEditWindowBinding::updateAnimationIdle(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 86: Ogre::Entity* getCharacterEntity(...) - unsupported arg type
 */
+
+int CharacterEditWindowBinding::getCharacterEntity(lua_State* L)
+{
+    CharacterEditWindow* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
+
+    unsigned __int64 index = (unsigned __int64)luaL_checkinteger(L, 2);
+    Ogre::Entity* result = instance->getCharacterEntity(index);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, result, EntityBinding::getMetatableName());
+    return 1;
+}
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
@@ -1288,6 +1348,7 @@ void CharacterEditWindowBinding::registerBinding(lua_State* L)
         { "exportCharacter", CharacterEditWindowBinding::exportCharacter },
         { "toggleClothes", CharacterEditWindowBinding::toggleClothes },
         { "confirmButton", CharacterEditWindowBinding::confirmButton },
+        { "getCharacterEntity", CharacterEditWindowBinding::getCharacterEntity },
         { "updateAppearanceSlider", CharacterEditWindowBinding::updateAppearanceSlider },
         { "updateAppearanceSliderPose", CharacterEditWindowBinding::updateAppearanceSliderPose },
         { "updateAppearanceSliderVector", CharacterEditWindowBinding::updateAppearanceSliderVector },
@@ -1403,6 +1464,11 @@ void CharacterEditWindowBinding::registerBinding(lua_State* L)
     registerSetter(L, "characters", CharacterEditWindow_set_characters);
     registerSetter(L, "racesGroups", CharacterEditWindow_set_racesGroups);
     registerSetter(L, "initialPositions", CharacterEditWindow_set_initialPositions);
+    registerSetter(L, "editorRootNode", CharacterEditWindow_set_editorRootNode);
+    registerSetter(L, "characterPositionNode", CharacterEditWindow_set_characterPositionNode);
+    registerSetter(L, "characterRotationNode", CharacterEditWindow_set_characterRotationNode);
+    registerSetter(L, "workspace", CharacterEditWindow_set_workspace);
+    registerSetter(L, "platform", CharacterEditWindow_set_platform);
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 
 

@@ -13,6 +13,7 @@
 #include "Bindings/Kenshi/EdgeCacheBinding.h"
 #include "Bindings/Kenshi/Util/iVector2Binding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/NavMesh_BuildingInfoBinding.h"
 
@@ -633,8 +634,7 @@ int NavMeshBinding::getInterior(lua_State* L)
     return pushObject<NavInstance>(L, result, NavInstanceBinding::getMetatableName());
 }
 
-// Overloads: generate(hand building) and generate(ZoneMap zone).
-// The Ogre::Aabb overload awaits Ogre bindings.
+// Overloads: generate(hand building), generate(Ogre.Aabb box) and generate(ZoneMap zone).
 int NavMeshBinding::generate(lua_State* L)
 {
     NavMesh* instance = getInstance(L, 1);
@@ -647,9 +647,28 @@ int NavMeshBinding::generate(lua_State* L)
         return 0;
     }
 
+    Ogre::Aabb* box = testObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    if (box)
+    {
+        instance->generate(*box);
+        return 0;
+    }
+
     ZoneMap* zone = testObject<ZoneMap>(L, 2, ZoneMapBinding::getMetatableName());
-    if (!zone) return luaL_argerror(L, 2, "KenshiLua.hand or KenshiLua.ZoneMap expected");
+    if (!zone) return luaL_argerror(L, 2, "KenshiLua.hand, Ogre.Aabb or KenshiLua.ZoneMap expected");
     instance->generate(zone);
+    return 0;
+}
+
+int NavMeshBinding::changeDoorState(lua_State* L)
+{
+    NavMesh* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "NavMesh is nil");
+
+    Ogre::Aabb* box = checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    bool open = lua_toboolean(L, 3) != 0;
+    NavInstance* s = lua_isnoneornil(L, 4) ? nullptr : checkObject<NavInstance>(L, 4, NavInstanceBinding::getMetatableName());
+    instance->changeDoorState(*box, open, s);
     return 0;
 }
 
@@ -853,7 +872,6 @@ Skipped methods needing manual binding:
   line 192: int getSectors(...) - unsupported arg type
   line 193: void createInstance(...) - NavMesh loading step; overwrites an existing Havok instance without freeing it or removing it from the world
   line 194: void deleteInstance(...) - NavMesh unloading step; crashes on an instance never created or already deleted, leaves graphInstance dangling and the sector and interior tables unchanged
-  line 203: void changeDoorState(...) - unsupported arg type
   line 205: void shiftEdgePath(...) - unsupported arg type
   line 206: bool directPath(...) - unsupported arg type
   line 207: bool findPath(...) - unsupported arg type
@@ -944,6 +962,7 @@ void NavMeshBinding::registerBinding(lua_State* L)
         { "pathExists", NavMeshBinding::pathExists },
         { "getInterior", NavMeshBinding::getInterior },
         { "generate", NavMeshBinding::generate },
+        { "changeDoorState", NavMeshBinding::changeDoorState },
         { "getClosestPoint", NavMeshBinding::getClosestPoint },
         { "getClosestBoundary", NavMeshBinding::getClosestBoundary },
         { "projectToNavMesh", NavMeshBinding::projectToNavMesh },

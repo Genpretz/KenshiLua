@@ -3,6 +3,9 @@
 #include "PhysicalEntityBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
+#include "Bindings/Ogre/MovableObjectBinding.h"
+#include "Bindings/Ogre/OgreBindings.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -17,7 +20,7 @@ static int PhysicalEntity_get_ent(lua_State* L)
 {
     PhysicalEntity* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "PhysicalEntity is nil");
-    lua_pushlightuserdata(L, (void*)instance->ent);
+    OgreBindings::pushMovableObject(L, instance->ent);
     return 1;
 }
 
@@ -76,6 +79,14 @@ static int PhysicalEntity_get_isEmissive(lua_State* L)
 }
 
 // --- Setters for PhysicalEntity ---
+static int PhysicalEntity_set_ent(lua_State* L)
+{
+    PhysicalEntity* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PhysicalEntity is nil");
+    instance->ent = readOgreObjectCompat<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName(), "PhysicalEntity.ent");
+    return 0;
+}
+
 static int PhysicalEntity_set_floorNumber(lua_State* L)
 {
     PhysicalEntity* instance = getInstance(L, 1);
@@ -127,7 +138,6 @@ static int PhysicalEntity_set_isEmissive(lua_State* L)
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
-  - PhysicalEntity_get_ent: Ogre::MovableObject* (unbound pointer)
   - PhysicalEntity_get_parent: PhysicalEntity* (unbound pointer)
 */
 
@@ -177,6 +187,7 @@ void PhysicalEntityBinding::registerBinding(lua_State* L)
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
+    registerSetter(L, "ent", PhysicalEntity_set_ent);
     registerSetter(L, "floorNumber", PhysicalEntity_set_floorNumber);
     registerSetter(L, "mat", PhysicalEntity_set_mat);
     registerSetter(L, "partData", PhysicalEntity_set_partData);

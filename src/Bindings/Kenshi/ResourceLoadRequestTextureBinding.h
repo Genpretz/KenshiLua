@@ -19,5 +19,6 @@ public:
     static int tostring(lua_State* L);
 
     static int isMaterialValid(lua_State* L);
+    static int setTexture(lua_State* L);
 };
 }

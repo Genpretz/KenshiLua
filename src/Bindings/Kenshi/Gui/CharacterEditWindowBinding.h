@@ -57,6 +57,7 @@ public:
     static int exportCharacter(lua_State* L);
     static int toggleClothes(lua_State* L);
     static int confirmButton(lua_State* L);
+    static int getCharacterEntity(lua_State* L);
     static int updateAppearanceSlider(lua_State* L);
     static int updateAppearanceSliderPose(lua_State* L);
     static int updateAppearanceSliderVector(lua_State* L);

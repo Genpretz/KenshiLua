@@ -20,5 +20,7 @@ public:
 
     static int loadImage(lua_State* L);
     static int _NV_loadImage(lua_State* L);
+    static int getTexture(lua_State* L);
+    static int _NV_getTexture(lua_State* L);
 };
 }

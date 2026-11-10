@@ -16,6 +16,7 @@ Concrete container bindings are defined and registered here. Class binding files
 | Boost unordered containers | [RegisterBoostContainers.cpp](RegisterBoostContainers.cpp) | [BoostContainersTypes.h](BoostContainersTypes.h) |
 | Arrays and TagsClass | [RegisterArrays.cpp](RegisterArrays.cpp) | [ArraysTypes.h](ArraysTypes.h) |
 | Fitness selectors | [RegisterFitnessSelectors.cpp](RegisterFitnessSelectors.cpp) | [FitnessSelectorsTypes.h](FitnessSelectorsTypes.h) |
+| Ogre element types (Entity, MovableObject, TextureUnitState) | [RegisterOgre.cpp](RegisterOgre.cpp) | [OgreTypes.h](OgreTypes.h) |
 
 [CommonTypes.h](CommonTypes.h) holds complicated specializations shared with consumers without pulling every family's SDK dependencies into each class binding. Generic operations remain in `src/Bindings/Kenshi/Util/` and `FitnessSelectorBinding.h`.
 

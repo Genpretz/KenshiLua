@@ -2,6 +2,8 @@
 #include "Bindings/Kenshi/ParticlePool_ParticleDataBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include <kenshi/ZoneManager.h>
 
 namespace KenshiLua
@@ -32,8 +34,8 @@ static int ParticleData_get_node(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "ParticlePool::ParticleData is nil");
-    if (inst->node) lua_pushlightuserdata(L, (void*)inst->node);
-    else lua_pushnil(L);
+    if (!inst->node) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, inst->node, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -57,7 +59,7 @@ static int ParticleData_set_node(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "ParticlePool::ParticleData is nil");
-    inst->node = (Ogre::SceneNode*)lua_touserdata(L, 2);
+    inst->node = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "ParticlePool.ParticleData.node");
     return 0;
 }
 

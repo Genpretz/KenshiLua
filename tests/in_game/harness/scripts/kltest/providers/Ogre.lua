@@ -37,16 +37,25 @@ M.types = {
         end,
     },
     ["Ogre.Animation"] = {
-        kind = "unreachable",
-        reason = "needs a Skeleton or a SceneManager animation (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            local skeleton = getPlayerInterface().playerCharacters[1]:getAppearance():getSkeleton() if skeleton:getNumAnimations() == 0 then return nil end return skeleton:getAnimation(0)
+        end,
     },
     ["Ogre.AnimationState"] = {
-        kind = "unreachable",
-        reason = "needs an Entity with animations (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            local character = getPlayerInterface().playerCharacters[1] local skeleton = character:getAppearance():getSkeleton() if skeleton:getNumAnimations() == 0 then return nil end return character.animation:getAnimationState(skeleton:getAnimation(0):getName())
+        end,
     },
     ["Ogre.AnimationStateSet"] = {
-        kind = "unreachable",
-        reason = "needs an Entity with animations (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getAllAnimationStates()
+        end,
     },
     ["Ogre.AxisAlignedBox"] = {
         kind = "construct",
@@ -84,8 +93,13 @@ M.types = {
         end,
     },
     ["Ogre.Entity"] = {
-        kind = "unreachable",
-        reason = "typed Entity instances arrive with the retyped Kenshi character and item consumers (plan step 3)",
+        kind = "steps",
+        phase = "game",
+        root = "player_character",
+        steps = {
+            { name = "getAppearance", call = true },
+            { name = "getBody", call = true },
+        },
     },
     ["Ogre.Frustum"] = {
         kind = "lua",
@@ -156,14 +170,17 @@ M.types = {
         reason = "needs a ManualObject with a begun section; covered by hand-written cases",
     },
     ["Ogre.Material"] = {
-        kind = "unreachable",
-        reason = "needs MaterialManager (tier 2)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getSubEntity(0):getMaterial():get()
+        end,
     },
     ["Ogre.MaterialPtr"] = {
-        kind = "construct",
-        phase = "menu",
-        get = function()
-            return Ogre.MaterialPtr()
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getSubEntity(0):getMaterial()
         end,
     },
     ["Ogre.Matrix3"] = {
@@ -181,14 +198,17 @@ M.types = {
         end,
     },
     ["Ogre.Mesh"] = {
-        kind = "unreachable",
-        reason = "needs MeshManager (tier 2) or an Entity (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getMesh():get()
+        end,
     },
     ["Ogre.MeshPtr"] = {
-        kind = "construct",
-        phase = "menu",
-        get = function()
-            return Ogre.MeshPtr()
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getMesh()
         end,
     },
     ["Ogre.MovableObject"] = {
@@ -210,16 +230,27 @@ M.types = {
         reason = "internal to SceneManager; no bound accessor returns it yet",
     },
     ["Ogre.OldBone"] = {
-        kind = "unreachable",
-        reason = "needs an Entity with a skeleton (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getSkeleton():getBone(0)
+        end,
     },
     ["Ogre.OldNode"] = {
-        kind = "unreachable",
-        reason = "needs an Entity with a skeleton (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getSkeleton():getBone(0)
+        end,
     },
     ["Ogre.OldSkeletonInstance"] = {
-        kind = "unreachable",
-        reason = "needs an Entity with a skeleton (plan step 3)",
+        kind = "steps",
+        phase = "game",
+        root = "player_character",
+        steps = {
+            { name = "getAppearance", call = true },
+            { name = "getSkeleton", call = true },
+        },
     },
     ["Ogre.Plane"] = {
         kind = "construct",
@@ -282,8 +313,11 @@ M.types = {
         },
     },
     ["Ogre.Resource"] = {
-        kind = "unreachable",
-        reason = "needs MaterialManager or another resource manager (tier 2)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getMesh():get()
+        end,
     },
     ["Ogre.ResourcePtr"] = {
         kind = "construct",
@@ -313,8 +347,13 @@ M.types = {
         end,
     },
     ["Ogre.Skeleton"] = {
-        kind = "unreachable",
-        reason = "needs an Entity with a skeleton (plan step 3)",
+        kind = "steps",
+        phase = "game",
+        root = "player_character",
+        steps = {
+            { name = "getAppearance", call = true },
+            { name = "getSkeleton", call = true },
+        },
     },
     ["Ogre.SkeletonPtr"] = {
         kind = "construct",
@@ -331,8 +370,11 @@ M.types = {
         end,
     },
     ["Ogre.SubEntity"] = {
-        kind = "unreachable",
-        reason = "needs an Entity (plan step 3)",
+        kind = "lua",
+        phase = "game",
+        get = function(_ctx, _providers)
+            return getPlayerInterface().playerCharacters[1]:getAppearance():getBody():getSubEntity(0)
+        end,
     },
     ["Ogre.Texture"] = {
         kind = "unreachable",

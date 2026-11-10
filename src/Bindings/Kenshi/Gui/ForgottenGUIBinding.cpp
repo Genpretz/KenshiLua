@@ -26,6 +26,9 @@
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/GuiBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
+#include "Bindings/Ogre/RenderWindowBinding.h"
+#include "Bindings/Ogre/RootBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -1777,6 +1780,16 @@ int ForgottenGUIBinding::createListbox(lua_State* L)
     return MyGUIBindings::pushWidget(L, result);
 }
 
+int ForgottenGUIBinding::setup(lua_State* L)
+{
+    ForgottenGUI* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "ForgottenGUI is nil");
+    Ogre::Root* mRoot = readOgreObjectCompat<Ogre::Root>(L, 2, RootBinding::getMetatableName(), "ForgottenGUI:setup");
+    Ogre::RenderWindow* window = readOgreObjectCompat<Ogre::RenderWindow>(L, 3, RenderWindowBinding::getMetatableName(), "ForgottenGUI:setup");
+    instance->setup(mRoot, window);
+    return 0;
+}
+
 int ForgottenGUIBinding::showCharacterEditor(lua_State* L)
 {
     ForgottenGUI* instance = getInstance(L, 1);
@@ -1800,7 +1813,6 @@ Skipped methods needing manual binding:
   line 70: MyGUI::Window* messageBox(...) - unsupported arg type
   line 122: void destroyWidgets(...) - overloaded method
   line 123: void destroyWidgets(...) - overloaded method
-  line 132: void setup(...) - unsupported arg type
 */
 
 /*
@@ -1942,6 +1954,7 @@ void ForgottenGUIBinding::registerBinding(lua_State* L)
         { "createEditBoxAbs", ForgottenGUIBinding::createEditBoxAbs },
         { "createScrollBarAbs", ForgottenGUIBinding::createScrollBarAbs },
         { "createListbox", ForgottenGUIBinding::createListbox },
+        { "setup", ForgottenGUIBinding::setup },
         { "showCharacterEditor", ForgottenGUIBinding::showCharacterEditor },
         { 0, 0 }
     };

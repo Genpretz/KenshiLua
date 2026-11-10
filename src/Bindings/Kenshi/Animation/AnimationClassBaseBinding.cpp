@@ -13,6 +13,13 @@
 #include "Bindings/Kenshi/Util/BoostUnorderedBinding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
+#include "Bindings/Ogre/AnimationBinding.h"
+#include "Bindings/Ogre/AnimationStateBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/OldBoneBinding.h"
+#include "Bindings/Ogre/OldSkeletonInstanceBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -111,6 +118,33 @@ static int AnimationClassBase_get_isIdle(lua_State* L)
     AnimationClassBase* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "AnimationClassBase is nil");
     lua_pushboolean(L, instance->isIdle ? 1 : 0);
+    return 1;
+}
+
+static int AnimationClassBase_get_body(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+    if (!instance->body) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->body, EntityBinding::getMetatableName());
+    return 1;
+}
+
+static int AnimationClassBase_get_node(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+    if (!instance->node) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->node, SceneNodeBinding::getMetatableName());
+    return 1;
+}
+
+static int AnimationClassBase_get_skeleton(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+    if (!instance->skeleton) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::OldSkeletonInstance>(L, instance->skeleton, OldSkeletonInstanceBinding::getMetatableName());
     return 1;
 }
 
@@ -220,6 +254,30 @@ static int AnimationClassBase_set_isIdle(lua_State* L)
 
 // create() stores movement and the animation layers keep their own copy; a null
 // movement is dereferenced by the update path.
+static int AnimationClassBase_set_body(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+    instance->body = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "AnimationClassBase.body");
+    return 0;
+}
+
+static int AnimationClassBase_set_node(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+    instance->node = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "AnimationClassBase.node");
+    return 0;
+}
+
+static int AnimationClassBase_set_skeleton(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+    instance->skeleton = readOgreObjectCompat<Ogre::OldSkeletonInstance>(L, 2, OldSkeletonInstanceBinding::getMetatableName(), "AnimationClassBase.skeleton");
+    return 0;
+}
+
 static int AnimationClassBase_set_movement(lua_State* L)
 {
     AnimationClassBase* instance = getInstance(L, 1);
@@ -635,23 +693,53 @@ int AnimationClassBaseBinding::getAnimationData(lua_State* L)
     return pushObject<AnimationData>(L, result, AnimationDataBinding::getMetatableName());
 }
 
+int AnimationClassBaseBinding::_getBone(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+
+    const std::string name = luaL_checkstring(L, 2);
+    Ogre::OldBone* result = instance->_getBone(name);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::OldBone>(L, result, OldBoneBinding::getMetatableName());
+    return 1;
+}
+
+int AnimationClassBaseBinding::getAnimationState(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+
+    const std::string name = luaL_checkstring(L, 2);
+    Ogre::AnimationState* result = instance->getAnimationState(name);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::AnimationState>(L, result, AnimationStateBinding::getMetatableName());
+    return 1;
+}
+
+int AnimationClassBaseBinding::getAnimation(lua_State* L)
+{
+    AnimationClassBase* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClassBase is nil");
+
+    const std::string name = luaL_checkstring(L, 2);
+    Ogre::Animation* result = instance->getAnimation(name);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
+    return 1;
+}
+
 /*
 Skipped methods needing manual binding:
   line 85: void create(...) - appends five new AnimationLayers each call; Lua cannot construct an AnimationClassBase, and calling it on a live instance duplicates the layers
-  line 93: Ogre::OldBone* _getBone(...) - unbound pointer
   line 236: AnimationClassBase::SingleAnimation* getAnimationPlaying_animName(...) - unbound pointer
   line 237: AnimationClassBase::SingleAnimation* getAnimationPlaying_datName(...) - unbound pointer
   line 238: AnimationClassBase::SingleAnimation* getAnimationPlaying(CombatTechniqueData*) - unbound pointer
   line 239: AnimationClassBase::SingleAnimation* getAnimationPlaying(AnimationData*) - unbound pointer
-  line 244: Ogre::AnimationState* getAnimationState(...) - unbound pointer
-  line 245: Ogre::Animation* getAnimation(...) - unbound pointer
 */
 
 /*
 Skipped properties needing manual binding:
-  line 131: body (Ogre::Entity*) - unbound pointer
-  line 132: node (Ogre::SceneNode*) - unbound pointer
-  line 133: skeleton (Ogre::OldSkeletonInstance*) - unbound pointer
   line 249: layer (lektor<AnimationClassBase::AnimationLayer*>) - AnimationLayer is unbound; the destructor deletes each layer
 */
 
@@ -760,6 +848,9 @@ void AnimationClassBaseBinding::registerBinding(lua_State* L)
         { "getAnimation_Medic", AnimationClassBaseBinding::getAnimation_Medic },
         { "getAnimation_Lockpick", AnimationClassBaseBinding::getAnimation_Lockpick },
         { "getAnimationData", AnimationClassBaseBinding::getAnimationData },
+        { "_getBone", AnimationClassBaseBinding::_getBone },
+        { "getAnimationState", AnimationClassBaseBinding::getAnimationState },
+        { "getAnimation", AnimationClassBaseBinding::getAnimation },
         { "getAnimationPlaying_animName", AnimationClassBaseBinding::getAnimationPlaying_animName },
         { "getAnimationPlaying_datName", AnimationClassBaseBinding::getAnimationPlaying_datName },
         { "getAnimationPlaying", AnimationClassBaseBinding::getAnimationPlaying },
@@ -787,6 +878,9 @@ void AnimationClassBaseBinding::registerBinding(lua_State* L)
     registerGetter(L, "rootBonePosition", AnimationClassBase_get_rootBonePosition);
     registerGetter(L, "isVisible", AnimationClassBase_get_isVisible);
     registerGetter(L, "isIdle", AnimationClassBase_get_isIdle);
+    registerGetter(L, "body", AnimationClassBase_get_body);
+    registerGetter(L, "node", AnimationClassBase_get_node);
+    registerGetter(L, "skeleton", AnimationClassBase_get_skeleton);
     registerGetter(L, "movement", AnimationClassBase_get_movement);
     registerGetter(L, "masterTime", AnimationClassBase_get_masterTime);
     registerGetter(L, "masterSpeed", AnimationClassBase_get_masterSpeed);
@@ -804,6 +898,9 @@ void AnimationClassBaseBinding::registerBinding(lua_State* L)
     registerSetter(L, "rootBonePosition", AnimationClassBase_set_rootBonePosition);
     registerSetter(L, "isVisible", AnimationClassBase_set_isVisible);
     registerSetter(L, "isIdle", AnimationClassBase_set_isIdle);
+    registerSetter(L, "body", AnimationClassBase_set_body);
+    registerSetter(L, "node", AnimationClassBase_set_node);
+    registerSetter(L, "skeleton", AnimationClassBase_set_skeleton);
     registerSetter(L, "movement", AnimationClassBase_set_movement);
     registerSetter(L, "masterTime", AnimationClassBase_set_masterTime);
     registerSetter(L, "masterSpeed", AnimationClassBase_set_masterSpeed);

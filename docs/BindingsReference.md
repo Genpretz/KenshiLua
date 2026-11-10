@@ -1563,8 +1563,8 @@
 ### Inherited Members
 **From [`AnimationClassBase`](#animationclassbase):**
 
-- Fields: `activateFlag`, `boneInitialWorldOrientations`, `boneInitialWorldPositions`, `desiredOrientation`, `isActivated`, `isIdle`, `isVisible`, `lastAnimRelocation`, `layer`, `masterSpeed`, `masterTime`, `movement`, `rootBonePosition`, `zeroOutTheBlending`
-- Methods: `clearAllAnimationUT`, `getAnimation_Lockpick`, `getAnimation_Medic`, `getAnimationCurrentWeight`, `getAnimationPlaying`, `getAnimationPlaying_animName`, `getAnimationPlaying_datName`, `getAnimationProgress`, `getBoneInitialLocalOrientation`, `getBoneInitialLocalPosition`, `getBoneInitialWorldOrientation`, `getBoneInitialWorldPosition`, `getBoneLocalOrientation`, `getBoneLocalPosition`, `getBoneWorldOrientation`, `getBoneWorldPosition`, `getHasBone`, `getMasterTime`, `getMasterTimeSpeed`, `getOrientation`, `getRootBoneLocalPosition`, `getRootBoneWorldPosition`, `getSceneNodeOrientation`, `getSceneNodePosition`, `getTotalActionAnimationWeight`, `getVisible`, `hasAnimation`, `initBoneInitialWorldPositions`, `isAnimationPlaying`, `isVisibleEntity`, `resetOrientation`, `setMasterTimeSpeed`, `setVerticalPosition`, `setVisible`, `stillPlayingAnActionOrSomething`, `stopAllAnimation`
+- Fields: `activateFlag`, `body`, `boneInitialWorldOrientations`, `boneInitialWorldPositions`, `desiredOrientation`, `isActivated`, `isIdle`, `isVisible`, `lastAnimRelocation`, `layer`, `masterSpeed`, `masterTime`, `movement`, `node`, `rootBonePosition`, `skeleton`, `zeroOutTheBlending`
+- Methods: `_getBone`, `clearAllAnimationUT`, `getAnimation`, `getAnimation_Lockpick`, `getAnimation_Medic`, `getAnimationCurrentWeight`, `getAnimationPlaying`, `getAnimationPlaying_animName`, `getAnimationPlaying_datName`, `getAnimationProgress`, `getAnimationState`, `getBoneInitialLocalOrientation`, `getBoneInitialLocalPosition`, `getBoneInitialWorldOrientation`, `getBoneInitialWorldPosition`, `getBoneLocalOrientation`, `getBoneLocalPosition`, `getBoneWorldOrientation`, `getBoneWorldPosition`, `getHasBone`, `getMasterTime`, `getMasterTimeSpeed`, `getOrientation`, `getRootBoneLocalPosition`, `getRootBoneWorldPosition`, `getSceneNodeOrientation`, `getSceneNodePosition`, `getTotalActionAnimationWeight`, `getVisible`, `hasAnimation`, `initBoneInitialWorldPositions`, `isAnimationPlaying`, `isVisibleEntity`, `resetOrientation`, `setMasterTimeSpeed`, `setVerticalPosition`, `setVisible`, `stillPlayingAnActionOrSomething`, `stopAllAnimation`
 
 ## AnimationClassAnimal
 **Header:** `extern/KenshiLib/Include/kenshi/Animation/AnimationClassAnimal.h`
@@ -1587,8 +1587,8 @@
 
 **From [`AnimationClassBase`](#animationclassbase):**
 
-- Fields: `activateFlag`, `boneInitialWorldOrientations`, `boneInitialWorldPositions`, `desiredOrientation`, `isActivated`, `isIdle`, `isVisible`, `lastAnimRelocation`, `layer`, `masterSpeed`, `masterTime`, `movement`, `rootBonePosition`, `zeroOutTheBlending`
-- Methods: `clearAllAnimationUT`, `getAnimation_Lockpick`, `getAnimation_Medic`, `getAnimationCurrentWeight`, `getAnimationPlaying`, `getAnimationPlaying_animName`, `getAnimationPlaying_datName`, `getAnimationProgress`, `getBoneInitialLocalOrientation`, `getBoneInitialLocalPosition`, `getBoneInitialWorldOrientation`, `getBoneInitialWorldPosition`, `getBoneLocalOrientation`, `getBoneLocalPosition`, `getBoneWorldOrientation`, `getBoneWorldPosition`, `getHasBone`, `getMasterTime`, `getMasterTimeSpeed`, `getOrientation`, `getRootBoneLocalPosition`, `getRootBoneWorldPosition`, `getSceneNodeOrientation`, `getSceneNodePosition`, `getTotalActionAnimationWeight`, `getVisible`, `hasAnimation`, `initBoneInitialWorldPositions`, `isAnimationPlaying`, `isVisibleEntity`, `resetOrientation`, `setMasterTimeSpeed`, `setVerticalPosition`, `setVisible`, `stillPlayingAnActionOrSomething`, `stopAllAnimation`
+- Fields: `activateFlag`, `body`, `boneInitialWorldOrientations`, `boneInitialWorldPositions`, `desiredOrientation`, `isActivated`, `isIdle`, `isVisible`, `lastAnimRelocation`, `layer`, `masterSpeed`, `masterTime`, `movement`, `node`, `rootBonePosition`, `skeleton`, `zeroOutTheBlending`
+- Methods: `_getBone`, `clearAllAnimationUT`, `getAnimation`, `getAnimation_Lockpick`, `getAnimation_Medic`, `getAnimationCurrentWeight`, `getAnimationPlaying`, `getAnimationPlaying_animName`, `getAnimationPlaying_datName`, `getAnimationProgress`, `getAnimationState`, `getBoneInitialLocalOrientation`, `getBoneInitialLocalPosition`, `getBoneInitialWorldOrientation`, `getBoneInitialWorldPosition`, `getBoneLocalOrientation`, `getBoneLocalPosition`, `getBoneWorldOrientation`, `getBoneWorldPosition`, `getHasBone`, `getMasterTime`, `getMasterTimeSpeed`, `getOrientation`, `getRootBoneLocalPosition`, `getRootBoneWorldPosition`, `getSceneNodeOrientation`, `getSceneNodePosition`, `getTotalActionAnimationWeight`, `getVisible`, `hasAnimation`, `initBoneInitialWorldPositions`, `isAnimationPlaying`, `isVisibleEntity`, `resetOrientation`, `setMasterTimeSpeed`, `setVerticalPosition`, `setVisible`, `stillPlayingAnActionOrSomething`, `stopAllAnimation`
 
 ## AnimationClassBase
 **Header:** `extern/KenshiLib/Include/kenshi/Animation/AnimationClass.h`
@@ -1609,6 +1609,9 @@
 | rootBonePosition | `Vector3` | RW | `obj.rootBonePosition = <value>` |
 | isVisible | `boolean` | RW | `obj.isVisible = <value>` |
 | isIdle | `boolean` | RW | `obj.isIdle = <value>` |
+| body | `Ogre::Entity` | RW | `obj.body = <value>` |
+| node | `Ogre::SceneNode` | RW | `obj.node = <value>` |
+| skeleton | `Ogre::OldSkeletonInstance` | RW | `obj.skeleton = <value>` |
 | movement | `CharMovement` | RW | `obj.movement = <value>` |
 | masterTime | `number` | RW | `obj.masterTime = <value>` |
 | masterSpeed | `number` | RW | `obj.masterSpeed = <value>` |
@@ -1655,6 +1658,9 @@
 | getAnimation_Medic | `inwhat: hand` | `AnimationData` | `obj:getAnimation_Medic(inwhat)` |
 | getAnimation_Lockpick | `inwhat: hand` | `AnimationData` | `obj:getAnimation_Lockpick(inwhat)` |
 | getAnimationData | `name: string` | `AnimationData` | `obj:getAnimationData(name)` |
+| _getBone | `name: string` | `Ogre::OldBone` | `obj:_getBone(name)` |
+| getAnimationState | `name: string` | `Ogre::AnimationState` | `obj:getAnimationState(name)` |
+| getAnimation | `name: string` | `Ogre::Animation` | `obj:getAnimation(name)` |
 | getAnimationPlaying_animName | `s: string` | `AnimationClassBase::SingleAnimation` | `obj:getAnimationPlaying_animName(s)` |
 | getAnimationPlaying_datName | `s: string` | `AnimationClassBase::SingleAnimation` | `obj:getAnimationPlaying_datName(s)` |
 | getAnimationPlaying [1] | `name: CombatTechniqueData` | `AnimationClassBase::SingleAnimation` | `obj:getAnimationPlaying(name)` |
@@ -1744,8 +1750,8 @@
 
 **From [`AnimationClassBase`](#animationclassbase):**
 
-- Fields: `activateFlag`, `boneInitialWorldOrientations`, `boneInitialWorldPositions`, `desiredOrientation`, `isActivated`, `isIdle`, `isVisible`, `lastAnimRelocation`, `layer`, `masterSpeed`, `masterTime`, `movement`, `rootBonePosition`, `zeroOutTheBlending`
-- Methods: `clearAllAnimationUT`, `getAnimation_Lockpick`, `getAnimation_Medic`, `getAnimationCurrentWeight`, `getAnimationPlaying`, `getAnimationPlaying_animName`, `getAnimationPlaying_datName`, `getAnimationProgress`, `getBoneInitialLocalOrientation`, `getBoneInitialLocalPosition`, `getBoneInitialWorldOrientation`, `getBoneInitialWorldPosition`, `getBoneLocalOrientation`, `getBoneLocalPosition`, `getBoneWorldOrientation`, `getBoneWorldPosition`, `getHasBone`, `getMasterTime`, `getMasterTimeSpeed`, `getOrientation`, `getRootBoneLocalPosition`, `getRootBoneWorldPosition`, `getSceneNodeOrientation`, `getSceneNodePosition`, `getTotalActionAnimationWeight`, `getVisible`, `hasAnimation`, `initBoneInitialWorldPositions`, `isAnimationPlaying`, `isVisibleEntity`, `resetOrientation`, `setMasterTimeSpeed`, `setVerticalPosition`, `setVisible`, `stillPlayingAnActionOrSomething`, `stopAllAnimation`
+- Fields: `activateFlag`, `body`, `boneInitialWorldOrientations`, `boneInitialWorldPositions`, `desiredOrientation`, `isActivated`, `isIdle`, `isVisible`, `lastAnimRelocation`, `layer`, `masterSpeed`, `masterTime`, `movement`, `node`, `rootBonePosition`, `skeleton`, `zeroOutTheBlending`
+- Methods: `_getBone`, `clearAllAnimationUT`, `getAnimation`, `getAnimation_Lockpick`, `getAnimation_Medic`, `getAnimationCurrentWeight`, `getAnimationPlaying`, `getAnimationPlaying_animName`, `getAnimationPlaying_datName`, `getAnimationProgress`, `getAnimationState`, `getBoneInitialLocalOrientation`, `getBoneInitialLocalPosition`, `getBoneInitialWorldOrientation`, `getBoneInitialWorldPosition`, `getBoneLocalOrientation`, `getBoneLocalPosition`, `getBoneWorldOrientation`, `getBoneWorldPosition`, `getHasBone`, `getMasterTime`, `getMasterTimeSpeed`, `getOrientation`, `getRootBoneLocalPosition`, `getRootBoneWorldPosition`, `getSceneNodeOrientation`, `getSceneNodePosition`, `getTotalActionAnimationWeight`, `getVisible`, `hasAnimation`, `initBoneInitialWorldPositions`, `isAnimationPlaying`, `isVisibleEntity`, `resetOrientation`, `setMasterTimeSpeed`, `setVerticalPosition`, `setVisible`, `stillPlayingAnActionOrSomething`, `stopAllAnimation`
 
 ## AnimationData
 **Header:** `extern/KenshiLib/Include/kenshi/Animation/AnimationClass.h`
@@ -2006,7 +2012,7 @@
 ### Inherited Members
 **From [`AppearanceBase`](#appearancebase):**
 
-- Fields: `animation`, `appearanceData`, `attachedEffects`, `attachedEffectsToRemove`, `attachedHarpoons`, `barefoot`, `body`, `bodyFilename`, `bodyLoader`, `bodyRadius`, `characterHeight`, `characterHeight_0to1`, `characterHeightSpeedMultiplier`, `factionColor`, `female`, `hairStyle`, `hideAttachments`, `isCreatingBody`, `me`, `msgClearHarpoons`, `raceData`, `shaved`, `slots`, `suid`, `updateBody`, `updatedAppearanceData`, `updatedAttachments`, `visible`, `waterline`, `waterLineFadeTimer`, `woundsList`
+- Fields: `animation`, `appearanceData`, `attachedEffects`, `attachedEffectsToRemove`, `attachedHarpoons`, `barefoot`, `body`, `bodyFilename`, `bodyLoader`, `bodyMaterial`, `bodyRadius`, `characterHeight`, `characterHeight_0to1`, `characterHeightSpeedMultiplier`, `factionColor`, `female`, `hairStyle`, `hideAttachments`, `isCreatingBody`, `me`, `msgClearHarpoons`, `raceData`, `shaved`, `slots`, `suid`, `updateBody`, `updatedAppearanceData`, `updatedAttachments`, `visible`, `waterline`, `waterLineFadeTimer`, `woundsList`
 - Methods: `_detachAllHarpoons`, `activate`, `attachEffect`, `attachItem`, `attachItem_Hair`, `buildAttachments`, `chooseBodyMesh`, `createAttachedObject`, `deactivate`, `detachAllHarpoonsT`, `detachItem`, `failedToLoad`, `forceUpdateAnimationTransforms`, `getAnimationSystem`, `getAppearanceData`, `getAttachedEntity`, `getAttachmentPosition`, `getAttachmentsLoaded`, `getBody`, `getBodyRadius`, `getBoneOrientation`, `getBonePosition`, `getCharacterHeight`, `getCharacterHeightSpeedMultiplier`, `getNormalisedCharacterHeight`, `getRace`, `getRandomVertex`, `getRandomVertexPosition`, `getSceneNode`, `getSkeleton`, `getVertexPosition`, `getVertexWorldPosition`, `getVisible`, `hasLights`, `hasSlot`, `isBarefoot`, `isFemale`, `isFlayed`, `isShaved`, `notifyDirty`, `periodicUpdate`, `reload`, `serialise`, `setAppearanceData`, `setAttachmentsVisible`, `setFlayed`, `setGender`, `setHairTexture`, `setVisible`, `shaveHead`, `switchLights`, `update`, `updateAnimationTransforms`, `updateAppearance`, `updateBloodyness`, `updateMovementScale`, `updateOverlap`, `updatePortrait`, `updateWetness`
 
 ## AppearanceBase
@@ -2020,8 +2026,9 @@
 |---|---|---|---|
 | slots | `lightuserdata` | R | `obj.slots` |
 | msgClearHarpoons | `boolean` | RW | `obj.msgClearHarpoons = <value>` |
-| body | `lightuserdata` | RW | `obj.body = <value>` |
-| bodyLoader | `lightuserdata` | R | `obj.bodyLoader` |
+| body | `Ogre::Entity` | RW | `obj.body = <value>` |
+| bodyLoader | `Ogre::Entity` | RW | `obj.bodyLoader = <value>` |
+| bodyMaterial | `Ogre::SharedPtr<Ogre::Material>` | RW | `obj.bodyMaterial = <value>` |
 | isCreatingBody | `boolean` | RW | `obj.isCreatingBody = <value>` |
 | bodyRadius | `number` | RW | `obj.bodyRadius = <value>` |
 | me | `Character` | RW | `obj.me = <value>` |
@@ -2075,9 +2082,9 @@
 | getNormalisedCharacterHeight | `` | `number` | `obj:getNormalisedCharacterHeight()` |
 | getCharacterHeight | `` | `number` | `obj:getCharacterHeight()` |
 | getAnimationSystem | `` | `AnimationClass` | `obj:getAnimationSystem()` |
-| getSceneNode | `` | `lightuserdata` | `obj:getSceneNode()` |
-| getSkeleton | `` | `lightuserdata` | `obj:getSkeleton()` |
-| getBody | `` | `lightuserdata` | `obj:getBody()` |
+| getSceneNode | `` | `Ogre::SceneNode` | `obj:getSceneNode()` |
+| getSkeleton | `` | `Ogre::OldSkeletonInstance` | `obj:getSkeleton()` |
+| getBody | `` | `Ogre::Entity` | `obj:getBody()` |
 | getBodyRadius | `` | `number` | `obj:getBodyRadius()` |
 | failedToLoad | `` | `boolean` | `obj:failedToLoad()` |
 | getBonePosition | `boneName: string` | `Vector3` | `obj:getBonePosition(boneName)` |
@@ -2157,7 +2164,7 @@
 ### Inherited Members
 **From [`AppearanceBase`](#appearancebase):**
 
-- Fields: `animation`, `appearanceData`, `attachedEffects`, `attachedEffectsToRemove`, `attachedHarpoons`, `barefoot`, `body`, `bodyFilename`, `bodyLoader`, `bodyRadius`, `characterHeight`, `characterHeight_0to1`, `characterHeightSpeedMultiplier`, `factionColor`, `female`, `hairStyle`, `hideAttachments`, `isCreatingBody`, `me`, `msgClearHarpoons`, `raceData`, `shaved`, `slots`, `suid`, `updateBody`, `updatedAppearanceData`, `updatedAttachments`, `visible`, `waterline`, `waterLineFadeTimer`, `woundsList`
+- Fields: `animation`, `appearanceData`, `attachedEffects`, `attachedEffectsToRemove`, `attachedHarpoons`, `barefoot`, `body`, `bodyFilename`, `bodyLoader`, `bodyMaterial`, `bodyRadius`, `characterHeight`, `characterHeight_0to1`, `characterHeightSpeedMultiplier`, `factionColor`, `female`, `hairStyle`, `hideAttachments`, `isCreatingBody`, `me`, `msgClearHarpoons`, `raceData`, `shaved`, `slots`, `suid`, `updateBody`, `updatedAppearanceData`, `updatedAttachments`, `visible`, `waterline`, `waterLineFadeTimer`, `woundsList`
 - Methods: `_detachAllHarpoons`, `activate`, `attachEffect`, `attachItem`, `attachItem_Hair`, `buildAttachments`, `chooseBodyMesh`, `createAttachedObject`, `deactivate`, `detachAllHarpoonsT`, `detachItem`, `failedToLoad`, `forceUpdateAnimationTransforms`, `getAnimationSystem`, `getAppearanceData`, `getAttachedEntity`, `getAttachmentPosition`, `getAttachmentsLoaded`, `getBody`, `getBodyRadius`, `getBoneOrientation`, `getBonePosition`, `getCharacterHeight`, `getCharacterHeightSpeedMultiplier`, `getNormalisedCharacterHeight`, `getRace`, `getRandomVertex`, `getRandomVertexPosition`, `getSceneNode`, `getSkeleton`, `getVertexPosition`, `getVertexWorldPosition`, `getVisible`, `hasLights`, `hasSlot`, `isBarefoot`, `isFemale`, `isShaved`, `notifyDirty`, `reload`, `serialise`, `setAppearanceData`, `setHairTexture`, `setVisible`, `shaveHead`, `switchLights`, `update`, `updateAnimationTransforms`, `updateBloodyness`, `updateMovementScale`, `updateOverlap`, `updatePortrait`, `updateWetness`
 
 ## AppearanceManager
@@ -2712,7 +2719,7 @@
 | _town | `hand` | RW | `obj._town = <value>` |
 | myInterior | `lightuserdata` | R | `obj.myInterior` |
 | buildingsManager | `TownBuildingsManager` | RW | `obj.buildingsManager = <value>` |
-| rootNode | `lightuserdata` | R | `obj.rootNode` |
+| rootNode | `Ogre::SceneNode` | RW | `obj.rootNode = <value>` |
 | soundEmitter | `lightuserdata` | R | `obj.soundEmitter` |
 | hasAudio | `boolean` | RW | `obj.hasAudio = <value>` |
 | interiorGround | `GroundType` | RW | `obj.interiorGround = <value>` |
@@ -2731,6 +2738,7 @@
 | heightAboveGround | `number` | RW | `obj.heightAboveGround = <value>` |
 | isRedDebugTextureMode | `boolean` | RW | `obj.isRedDebugTextureMode = <value>` |
 | materialName | `string` | RW | `obj.materialName = <value>` |
+| AABB | `Ogre::Aabb` | RW | `obj.AABB = <value>` |
 | triggerVolume | `lightuserdata` | R | `obj.triggerVolume` |
 | doors | `lektor<Building*>` | RW | `obj.doors = <value>` |
 
@@ -2867,7 +2875,7 @@
 | calculateLeftPost | `` | `Vector3` | `obj:calculateLeftPost()` |
 | setupLevelData | `f: Faction, squad: GameData, interior: string, exterior: string` | `void` | `obj:setupLevelData(f, squad, interior, exterior)` |
 | getLinkLength | `` | `number` | `obj:getLinkLength()` |
-| getRootNode | `` | `lightuserdata` | `obj:getRootNode()` |
+| getRootNode | `` | `Ogre::SceneNode` | `obj:getRootNode()` |
 | getZoneMapLocation | `` | `ZoneMap` | `obj:getZoneMapLocation()` |
 | clearTownBuildingsManagerPtr | `` | `void` | `obj:clearTownBuildingsManagerPtr()` |
 | setup | `` | `void` | `obj:setup()` |
@@ -2900,17 +2908,28 @@
 | getLayoutInstanceID | `` | `string` | `obj:getLayoutInstanceID()` |
 | restoreMaterialToPhysical | `physical: PhysicsCollection, inside: boolean` | `void` | `obj:restoreMaterialToPhysical(physical, inside)` |
 | setPartVisible | `part: PhysicalEntity, on: boolean` | `void` | `obj:setPartVisible(part, on)` |
+| getAABB | `scale: number` | `Ogre::Aabb` | `obj:getAABB(scale)` |
+| setAABB | `aabb: Ogre::Aabb` | `void` | `obj:setAABB(aabb)` |
+| updateWorldAABB | `` | `void` | `obj:updateWorldAABB()` |
+| getPartMaterial | `matData: GameData, instanced: boolean, inside: boolean` | `Ogre::SharedPtr<Ogre::Material>` | `obj:getPartMaterial(matData, instanced, inside)` |
+| loadPartEntity | `to: PhysicsCollection, part: GameData, renderQueueGroup: integer, flags: integer, fromParent: GameData` | `PhysicalEntity` | `obj:loadPartEntity(to, part, renderQueueGroup, flags, fromParent)` |
+| loadEntity | `partData: GameData, renderQueueGroup: integer` | `void` | `obj:loadEntity(partData, renderQueueGroup)` |
+| loadInstances | `part: GameData, parent: PhysicalEntity` | `void` | `obj:loadInstances(part, parent)` |
+| findPhysicalEntity | `` | `PhysicalEntity` | `obj:findPhysicalEntity()` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | getEntityMaterialName | `` | `string` | `Building.getEntityMaterialName()`<br>`obj:getEntityMaterialName()` |
+| getBuildingPartMaterial | `` | `Ogre::SharedPtr<Ogre::Material>` | `Building.getBuildingPartMaterial()`<br>`obj:getBuildingPartMaterial()` |
+| setBuildingPartMaterial | `` | `void` | `Building.setBuildingPartMaterial()`<br>`obj:setBuildingPartMaterial()` |
+| findPhysicalEntityInCollection | `` | `PhysicalEntity` | `Building.findPhysicalEntityInCollection()`<br>`obj:findPhysicalEntityInCollection()` |
 
 ### Inherited Members
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `hitByMeleeAttack`, `ImStealingDoYouNotice`, `isDisabled`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
+- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `hitByMeleeAttack`, `ImStealingDoYouNotice`, `isDisabled`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -3171,17 +3190,17 @@
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
 | isRotating | `boolean` | RW | `obj.isRotating = <value>` |
-| rotationMarker | `lightuserdata` | R | `obj.rotationMarker` |
+| rotationMarker | `Ogre::Entity` | RW | `obj.rotationMarker = <value>` |
 | yaw | `number` | RW | `obj.yaw = <value>` |
 | pitch | `number` | RW | `obj.pitch = <value>` |
 | initialised | `boolean` | RW | `obj.initialised = <value>` |
 | terrainLoaded | `boolean` | RW | `obj.terrainLoaded = <value>` |
 | objectCurrentlyFollowing | `hand` | RW | `obj.objectCurrentlyFollowing = <value>` |
 | objectCurrentlyFollowingOffset | `Vector3` | RW | `obj.objectCurrentlyFollowingOffset = <value>` |
-| center | `lightuserdata` | RW | `obj.center = <value>` |
+| center | `Ogre::SceneNode` | RW | `obj.center = <value>` |
 | altitude | `number` | RW | `obj.altitude = <value>` |
-| camera | `lightuserdata` | R | `obj.camera` |
-| node | `lightuserdata` | R | `obj.node` |
+| camera | `Ogre::Camera` | RW | `obj.camera = <value>` |
+| node | `Ogre::SceneNode` | RW | `obj.node = <value>` |
 | currentMusic | `integer` | RW | `obj.currentMusic = <value>` |
 | inBuilding | `hand` | RW | `obj.inBuilding = <value>` |
 | timeInGame | `number` | RW | `obj.timeInGame = <value>` |
@@ -3208,8 +3227,8 @@
 | getFacingDirection | `` | `Vector3` | `obj:getFacingDirection()` |
 | getCenter | `` | `Vector3` | `obj:getCenter()` |
 | getCameraPos | `` | `Vector3` | `obj:getCameraPos()` |
-| getCenterNode | `` | `lightuserdata` | `obj:getCenterNode()` |
-| getCameraNode | `` | `lightuserdata` | `obj:getCameraNode()` |
+| getCenterNode | `` | `Ogre::SceneNode` | `obj:getCenterNode()` |
+| getCameraNode | `` | `Ogre::SceneNode` | `obj:getCameraNode()` |
 | isInitialised | `` | `boolean` | `obj:isInitialised()` |
 | isFreeCameraMode | `` | `boolean` | `obj:isFreeCameraMode()` |
 | setFreeCameraMode | `on: boolean` | `void` | `obj:setFreeCameraMode(on)` |
@@ -3752,7 +3771,7 @@
 | audioValue [1] | `name: char, value: number` | `void` | `obj:audioValue(name, value)` |
 | audioValue [2] | `name: char, value: char` | `void` | `obj:audioValue(name, value)` |
 | getPermajobName | `slot: integer` | `string` | `obj:getPermajobName(slot)` |
-| getAABB | `` | `lightuserdata` | `obj:getAABB()` |
+| getAABB | `` | `Ogre::Aabb` | `obj:getAABB()` |
 | getAllAttackers | `` | `void` | `obj:getAllAttackers()` |
 | getCharacterMemoryTag [1] | `who: Character, mem: CharacterPerceptionTags_LongTerm` | `boolean` | `obj:getCharacterMemoryTag(who, mem)` |
 | getCharacterMemoryTag [2] | `who: Character, mem: CharacterPerceptionTags_ShortTerm` | `boolean` | `obj:getCharacterMemoryTag(who, mem)` |
@@ -3928,11 +3947,11 @@
 | currentAnimation | `lightuserdata` | R | `obj.currentAnimation` |
 | raceLimits | `lightuserdata` | R | `obj.raceLimits` |
 | showNamesOption | `boolean` | RW | `obj.showNamesOption = <value>` |
-| editorRootNode | `lightuserdata` | R | `obj.editorRootNode` |
-| characterPositionNode | `lightuserdata` | R | `obj.characterPositionNode` |
-| characterRotationNode | `lightuserdata` | R | `obj.characterRotationNode` |
-| workspace | `lightuserdata` | R | `obj.workspace` |
-| platform | `lightuserdata` | R | `obj.platform` |
+| editorRootNode | `Ogre::SceneNode` | RW | `obj.editorRootNode = <value>` |
+| characterPositionNode | `Ogre::SceneNode` | RW | `obj.characterPositionNode = <value>` |
+| characterRotationNode | `Ogre::SceneNode` | RW | `obj.characterRotationNode = <value>` |
+| workspace | `Ogre::CompositorWorkspace` | RW | `obj.workspace = <value>` |
+| platform | `Ogre::Entity` | RW | `obj.platform = <value>` |
 | requestUpdateLiveObject | `boolean` | RW | `obj.requestUpdateLiveObject = <value>` |
 | idleAnimations | `Ogre::FastArray<AnimationData*>` | RW | `obj.idleAnimations = <value>` |
 | characters | `Ogre::FastArray<Character*>` | RW | `obj.characters = <value>` |
@@ -3981,6 +4000,7 @@
 | exportCharacter | `sender: MyGUI::Widget` | `void` | `obj:exportCharacter(sender)` |
 | toggleClothes | `sender: MyGUI::Widget` | `void` | `obj:toggleClothes(sender)` |
 | confirmButton | `sender: MyGUI::Widget` | `void` | `obj:confirmButton(sender)` |
+| getCharacterEntity | `index: integer` | `Ogre::Entity` | `obj:getCharacterEntity(index)` |
 | updateAppearanceSlider | `sender: MyGUI::Slider, value: integer` | `void` | `obj:updateAppearanceSlider(sender, value)` |
 | updateAppearanceSliderPose | `sender: MyGUI::Slider, value: integer` | `void` | `obj:updateAppearanceSliderPose(sender, value)` |
 | updateAppearanceSliderVector | `sender: MyGUI::Slider, value: integer` | `void` | `obj:updateAppearanceSliderVector(sender, value)` |
@@ -4308,6 +4328,7 @@
 | setMovementMode | `mode: MovementMode` | `void` | `obj:setMovementMode(mode)` |
 | isStandingOnSomething | `` | `hand` | `obj:isStandingOnSomething()` |
 | combatMovementOffensive | `target: hand, minDistance: number, maxDistance: number, circle: number, power: boolean, speedLimit: number` | `void` | `obj:combatMovementOffensive(target, minDistance, maxDistance, circle, power, speedLimit)` |
+| getAABB | `` | `Ogre::Aabb` | `obj:getAABB()` |
 | formationUpdateCallback | `pos: Vector3, target: hand, heading: Vector3, caller: Formation` | `void` | `obj:formationUpdateCallback(pos, target, heading, caller)` |
 
 ### Inherited Members
@@ -5252,14 +5273,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -5342,6 +5363,7 @@
 | setVisible | `on: boolean` | `void` | `obj:setVisible(on)` |
 | getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
 | getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
+| createItemEntityCallback_Equipping | `` | `void` | `obj:createItemEntityCallback_Equipping()` |
 
 ### Inherited Members
 **From [`Weapon`](#weapon):**
@@ -5357,7 +5379,7 @@
 **From [`Item`](#item):**
 
 - Fields: `_isPhysical`, `creatingPhysical`, `existAsBareWeapon`, `fixedPhysicalPosition`, `loadingEntity`, `persistant`, `physical`, `physicalEntity`, `physicalShouldExist`, `useDynamicPhysics`, `visible`
-- Methods: `activate`, `createItemEntityCallback_Equipping`, `createPhysical`, `deactivate`, `destroyPhysical`, `findProperOwner`, `getEntity`, `getInventory`, `getInventoryWeAreIn`, `getModelName`, `getTimeout`, `getVisible`, `hasIngredients`, `isArmour`, `isFood`, `isGoodFood`, `isLockedArmour`, `isPersistant`, `isPhysical`, `itemEntityCreated`, `loadFromSerialise`, `loadFromSerialiseInInventory`, `loadUnloadCheck`, `notifyTheftFrom`, `persistantOwnerExists`, `resetAfterCopy`, `serialise`, `serialiseInInventory`, `setPersistant`, `setPositionRotation`
+- Methods: `activate`, `createPhysical`, `deactivate`, `destroyPhysical`, `findProperOwner`, `getEntity`, `getInventory`, `getInventoryWeAreIn`, `getModelName`, `getTimeout`, `getVisible`, `hasIngredients`, `isArmour`, `isFood`, `isGoodFood`, `isLockedArmour`, `isPersistant`, `isPhysical`, `itemEntityCreated`, `loadFromSerialise`, `loadFromSerialiseInInventory`, `loadUnloadCheck`, `notifyTheftFrom`, `persistantOwnerExists`, `resetAfterCopy`, `serialise`, `serialiseInInventory`, `setPersistant`, `setPositionRotation`
 
 **From [`InventoryItemBase`](#inventoryitembase):**
 
@@ -6335,14 +6357,14 @@
 ### Inherited Members
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getUseableStuff`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isForSale`, `isFurniture`, `isFurnitureOrDoor`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isSign`, `isThePlayer`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setup`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getUseableStuff`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isForSale`, `isFurniture`, `isFurnitureOrDoor`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setup`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
+- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -6832,8 +6854,8 @@
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
 | cropMultipliers | `ogre_unordered_map<CropType, float>::type` | RW | `obj.cropMultipliers = <value>` |
-| material | `lightuserdata` | R | `obj.material` |
-| plantEntity | `lightuserdata` | RW | `obj.plantEntity = <value>` |
+| material | `Ogre::SharedPtr<Ogre::Material>` | RW | `obj.material = <value>` |
+| plantEntity | `Ogre::Entity` | RW | `obj.plantEntity = <value>` |
 | plants | `lektor<FarmBuilding::Plant>` | RW | `obj.plants = <value>` |
 | clickHull | `lightuserdata` | RW | `obj.clickHull = <value>` |
 | batch | `FarmBuilding::FarmBatch` | RW | `obj.batch = <value>` |
@@ -6916,14 +6938,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -6940,7 +6962,7 @@
 |---|---|---|---|
 | plantSource | `lektor<FarmBuilding::PlantSource*>` | RW | `obj.plantSource = <value>` |
 | plantGroups | `lektor<int>` | RW | `obj.plantGroups = <value>` |
-| geometry | `lightuserdata` | R | `obj.geometry` |
+| geometry | `Ogre::SharedPtr<Ogre::Mesh>` | RW | `obj.geometry = <value>` |
 | height | `number` | RW | `obj.height = <value>` |
 | size | `integer` | RW | `obj.size = <value>` |
 | meshesLoaded | `integer` | RW | `obj.meshesLoaded = <value>` |
@@ -6950,7 +6972,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | load | `` | `void` | `obj:load()` |
-| meshLoaded | `res: userdata, entityData: userdata` | `void` | `obj:meshLoaded(res, entityData)` |
+| meshLoaded | `res: Ogre::SharedPtr<Ogre::Resource>, entityData: userdata` | `void` | `obj:meshLoaded(res, entityData)` |
 | createGeometry | `` | `void` | `obj:createGeometry()` |
 
 ## FarmBuilding::Plant
@@ -7160,8 +7182,8 @@
 | biomeSeparation | `boolean` | RW | `obj.biomeSeparation = <value>` |
 | childClusterRadius | `number` | RW | `obj.childClusterRadius = <value>` |
 | xmlFilename | `string` | RW | `obj.xmlFilename = <value>` |
-| entity1 | `lightuserdata` | RW | `obj.entity1 = <value>` |
-| entity2 | `lightuserdata` | RW | `obj.entity2 = <value>` |
+| entity1 | `Ogre::Entity` | RW | `obj.entity1 = <value>` |
+| entity2 | `Ogre::Entity` | RW | `obj.entity2 = <value>` |
 | entity1Loaded | `boolean` | RW | `obj.entity1Loaded = <value>` |
 | entity2Loaded | `boolean` | RW | `obj.entity2Loaded = <value>` |
 | position | `Vector3` | RW | `obj.position = <value>` |
@@ -7171,9 +7193,9 @@
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| createEntity1 | `` | `lightuserdata` | `obj:createEntity1()` |
-| createEntity2 | `` | `lightuserdata` | `obj:createEntity2()` |
-| selectBiomeEntity | `position: Vector3` | `lightuserdata` | `obj:selectBiomeEntity(position)` |
+| createEntity1 | `` | `Ogre::Entity` | `obj:createEntity1()` |
+| createEntity2 | `` | `Ogre::Entity` | `obj:createEntity2()` |
+| selectBiomeEntity | `position: Vector3` | `Ogre::Entity` | `obj:selectBiomeEntity(position)` |
 | isLoaded | `` | `boolean` | `obj:isLoaded()` |
 
 ## FoliageSystem::TreeData
@@ -7348,6 +7370,7 @@
 | createEditBoxAbs [2] | `parent: MyGUI::Widget, top: integer, left: integer, width: integer, height: integer, name: string, multiLine: boolean` | `MyGUI::EditBox` | `obj:createEditBoxAbs(parent, top, left, width, height, name, multiLine)` |
 | createScrollBarAbs | `parent: MyGUI::Widget, top: integer, left: integer, width: integer, height: integer, range: integer, value: integer` | `MyGUI::ScrollBar` | `obj:createScrollBarAbs(parent, top, left, width, height, range, value)` |
 | createListbox | `parent: MyGUI::Window, top: number, left: number, width: number, height: number` | `MyGUI::ListBox` | `obj:createListbox(parent, top, left, width, height)` |
+| setup | `` | `void` | `obj:setup()` |
 | showCharacterEditor | `mode: CharacterEditMode, races: userdata` | `void` | `obj:showCharacterEditor(mode, races)` |
 
 ### Static Methods
@@ -7441,14 +7464,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -7851,7 +7874,7 @@
 | nodeList | `lightuserdata` | RW | `obj.nodeList = <value>` |
 | guiDisplayObject | `hand` | RW | `obj.guiDisplayObject = <value>` |
 | messageRoller | `lightuserdata` | RW | `obj.messageRoller = <value>` |
-| ogreLogger | `lightuserdata` | RW | `obj.ogreLogger = <value>` |
+| ogreLogger | `Ogre::Log` | RW | `obj.ogreLogger = <value>` |
 | steamEnabled | `boolean` | RW | `obj.steamEnabled = <value>` |
 | player | `PlayerInterface` | RW | `obj.player = <value>` |
 | frameSpeedMult | `number` | RW | `obj.frameSpeedMult = <value>` |
@@ -7872,6 +7895,7 @@
 | updatePortraitsMap | `ogre_unordered_map<hand, float>` | RW | `obj.updatePortraitsMap = <value>` |
 | dynamicDestroyBuildingsList | `lektor<hand>` | RW | `obj.dynamicDestroyBuildingsList = <value>` |
 | destroyListTBM | `ogre_unordered_set<TownBuildingsManager*>` | RW | `obj.destroyListTBM = <value>` |
+| destroyListOE | `ogre_unordered_set<Ogre::MovableObject*>` | RW | `obj.destroyListOE = <value>` |
 | killListPhase0 | `ogre_unordered_set<RootObject*>` | RW | `obj.killListPhase0 = <value>` |
 | killListPhase1 | `ogre_unordered_map<RootObject*, float>` | RW | `obj.killListPhase1 = <value>` |
 | killListPhase2 | `std::deque<RootObject*>` | RW | `obj.killListPhase2 = <value>` |
@@ -8019,14 +8043,14 @@
 ### Inherited Members
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDefaultTask`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getDoorLock`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIData`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getMouseCursor`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getReachRange`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasDoorLock`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isBroken`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `needsUpdate`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setBroken`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDefaultTask`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getDoorLock`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIData`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getMouseCursor`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getReachRange`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasDoorLock`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isBroken`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `needsUpdate`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setAABB`, `setBroken`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `hitByMeleeAttack`, `ImStealingDoYouNotice`, `isDisabled`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
+- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `hitByMeleeAttack`, `ImStealingDoYouNotice`, `isDisabled`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -8117,14 +8141,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -8615,8 +8639,8 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | operator_bool | `` | `boolean` | `obj:operator_bool()` |
-| operator_eq | `` | `boolean` | `obj:operator_eq()` |
-| operator_ne | `` | `boolean` | `obj:operator_ne()` |
+| operator_eq | `other: hkBool` | `boolean` | `obj:operator_eq(other)` |
+| operator_ne | `other: hkBool` | `boolean` | `obj:operator_ne(other)` |
 
 ## hkContainerHeapAllocator
 **Header:** `extern/KenshiLib/Include/kenshi/Havok.h`
@@ -8670,8 +8694,8 @@
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| operator_eq | `` | `boolean` | `obj:operator_eq()` |
-| operator_ne | `` | `boolean` | `obj:operator_ne()` |
+| operator_eq | `other: hkResult` | `boolean` | `obj:operator_eq(other)` |
+| operator_ne | `other: hkResult` | `boolean` | `obj:operator_ne(other)` |
 
 ## hkTrait::TraitBool
 **Header:** `extern/KenshiLib/Include/kenshi/Havok.h`
@@ -9592,11 +9616,11 @@
 | visible | `boolean` | RW | `obj.visible = <value>` |
 | physical | `lightuserdata` | RW | `obj.physical = <value>` |
 | _isPhysical | `boolean` | RW | `obj._isPhysical = <value>` |
-| physicalEntity | `lightuserdata` | RW | `obj.physicalEntity = <value>` |
+| physicalEntity | `Ogre::Entity` | RW | `obj.physicalEntity = <value>` |
 | creatingPhysical | `boolean` | RW | `obj.creatingPhysical = <value>` |
 | fixedPhysicalPosition | `boolean` | RW | `obj.fixedPhysicalPosition = <value>` |
 | useDynamicPhysics | `boolean` | RW | `obj.useDynamicPhysics = <value>` |
-| loadingEntity | `lightuserdata` | RW | `obj.loadingEntity = <value>` |
+| loadingEntity | `Ogre::Entity` | RW | `obj.loadingEntity = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -9618,7 +9642,7 @@
 | getInventory | `` | `Inventory` | `obj:getInventory()` |
 | hasIngredients | `` | `boolean` | `obj:hasIngredients()` |
 | isGoodFood | `` | `boolean` | `obj:isGoodFood()` |
-| getEntity | `` | `lightuserdata` | `obj:getEntity()` |
+| getEntity | `` | `Ogre::Entity` | `obj:getEntity()` |
 | getTimeout | `` | `TimeOfDay` | `obj:getTimeout()` |
 | _serialise | `container: GameDataContainer, type: itemType` | `GameData` | `obj:_serialise(container, type)` |
 | _loadFromSerialise | `container: GameDataContainer, state: GameData` | `void` | `obj:_loadFromSerialise(container, state)` |
@@ -9639,14 +9663,14 @@
 | isFood | `` | `boolean` | `obj:isFood()` |
 | activate | `createPhysical: boolean, position: Vector3, rotation: Quaternion, fixedPosition: boolean, bareWeapon: integer, dynamicPhysics: boolean` | `void` | `obj:activate(createPhysical, position, rotation, fixedPosition, bareWeapon, dynamicPhysics)` |
 | serialise | `c: GameDataContainer, r: GameData, offset: userdata` | `GameSaveState` | `obj:serialise(c, r, offset)` |
-| createItemEntityCallback_Equipping | `ent: userdata, node: userdata` | `void` | `obj:createItemEntityCallback_Equipping(ent, node)` |
+| createItemEntityCallback_Equipping | `` | `void` | `obj:createItemEntityCallback_Equipping()` |
 | notifyTheftFrom [1] | `owner: hand` | `void` | `obj:notifyTheftFrom(owner)` |
 | notifyTheftFrom [2] | `obj: RootObject` | `void` | `obj:notifyTheftFrom(obj)` |
 | findProperOwner [1] | `obj: RootObject` | `hand` | `obj:findProperOwner(obj)` |
 | findProperOwner [2] | `handle: hand` | `hand` | `obj:findProperOwner(handle)` |
 | setPersistant [1] | `anchor: hand` | `void` | `obj:setPersistant(anchor)` |
 | setPersistant [2] | `p: boolean` | `void` | `obj:setPersistant(p)` |
-| itemEntityCreated | `ent: userdata` | `void` | `obj:itemEntityCreated(ent)` |
+| itemEntityCreated | `` | `void` | `obj:itemEntityCreated()` |
 
 ### Inherited Members
 **From [`InventoryItemBase`](#inventoryitembase):**
@@ -9757,7 +9781,7 @@
 | error | `msg: string` | `void` | `obj:error(msg)` |
 | errorD | `msg: string` | `void` | `obj:errorD(msg)` |
 | loadTerrain | `name: string` | `void` | `obj:loadTerrain(name)` |
-| analyseModel | `name: string, model: userdata` | `void` | `obj:analyseModel(name, model)` |
+| analyseModel | `name: string` | `void` | `obj:analyseModel(name)` |
 | getBonesVertices | `modelName: string, boneName: string, facing: MeshDataLookup::Dir` | `lektor<int>` | `obj:getBonesVertices(modelName, boneName, facing)` |
 | getMeshData | `meshName: string` | `MeshDataLookup` | `obj:getMeshData(meshName)` |
 | addTerrainBloodSplat | `x: number, z: number, rad: number, angle: number, uvOffset: iVector2, mat: string, slow: boolean` | `void` | `obj:addTerrainBloodSplat(x, z, rad, angle, uvOffset, mat, slow)` |
@@ -9779,8 +9803,8 @@
 | seedMode | `integer` | RW | `obj.seedMode = <value>` |
 | roadMode | `integer` | RW | `obj.roadMode = <value>` |
 | roadIndex | `integer` | RW | `obj.roadIndex = <value>` |
-| roadMarker | `lightuserdata` | R | `obj.roadMarker` |
-| roadMakerMO | `lightuserdata` | R | `obj.roadMakerMO` |
+| roadMarker | `Ogre::SceneNode` | RW | `obj.roadMarker = <value>` |
+| roadMakerMO | `Ogre::ManualObject` | RW | `obj.roadMakerMO = <value>` |
 | foliageEraser | `lightuserdata` | R | `obj.foliageEraser` |
 | fogEditor | `FogEditor` | RW | `obj.fogEditor = <value>` |
 | townListWindow | `LevelEditor::TownListWindow` | RW | `obj.townListWindow = <value>` |
@@ -10005,14 +10029,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -11077,6 +11101,7 @@
 | generate [1] | `building: hand` | `void` | `obj:generate(building)` |
 | generate [2] | `box: Ogre::Aabb` | `void` | `obj:generate(box)` |
 | generate [3] | `zone: ZoneMap` | `void` | `obj:generate(zone)` |
+| changeDoorState | `box: Ogre::Aabb, open: boolean, s: NavInstance` | `void` | `obj:changeDoorState(box, open, s)` |
 | getClosestPoint [1] | `point: Vector3, radius: number, inset: number, filter: hkaiSpatialQueryHitFilter, out: Vector3, key: integer` | `integer` | `obj:getClosestPoint(point, radius, inset, filter, out, key)` |
 | getClosestPoint [2] | `point: Vector3, radius: number, inset: number, water: boolean, out: Vector3, key: integer` | `integer` | `obj:getClosestPoint(point, radius, inset, water, out, key)` |
 | getClosestPoint [3] | `point: Vector3, radius: number, inset: number, water: boolean, out: Vector3` | `integer` | `obj:getClosestPoint(point, radius, inset, water, out)` |
@@ -11876,7 +11901,7 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| ent | `lightuserdata` | R | `obj.ent` |
+| ent | `unknown` | RW | `obj.ent = <value>` |
 | parent | `lightuserdata` | R | `obj.parent` |
 | floorNumber | `integer` | RW | `obj.floorNumber = <value>` |
 | mat | `GameData` | RW | `obj.mat = <value>` |
@@ -11980,7 +12005,7 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| light | `lightuserdata` | R | `obj.light` |
+| light | `Ogre::Light` | RW | `obj.light = <value>` |
 | brightness | `number` | RW | `obj.brightness = <value>` |
 | range | `number` | RW | `obj.range = <value>` |
 
@@ -12112,7 +12137,7 @@
 | priceMultWhenITrade | `number` | RW | `obj.priceMultWhenITrade = <value>` |
 | _iBuyStolenGoods | `boolean` | RW | `obj._iBuyStolenGoods = <value>` |
 | _iBuyIllegalGoods | `boolean` | RW | `obj._iBuyIllegalGoods = <value>` |
-| locatorModel | `lightuserdata` | RW | `obj.locatorModel = <value>` |
+| locatorModel | `Ogre::Entity` | RW | `obj.locatorModel = <value>` |
 | blackboard | `Blackboard` | R | `obj.blackboard` |
 | _isIntact | `boolean` | RW | `obj._isIntact = <value>` |
 | squadTemplate | `GameData` | RW | `obj.squadTemplate = <value>` |
@@ -12467,6 +12492,7 @@
 | maxIndex | `integer` | RW | `obj.maxIndex = <value>` |
 | imagesIndices | `lightuserdata` | R | `obj.imagesIndices` |
 | disableUpdate | `boolean` | RW | `obj.disableUpdate = <value>` |
+| texture | `Ogre::SharedPtr<Ogre::Texture>` | RW | `obj.texture = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -12502,7 +12528,9 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| parentNode | `lightuserdata` | R | `obj.parentNode` |
+| parentNode | `Ogre::SceneNode` | RW | `obj.parentNode = <value>` |
+| entitiesList | `ogre_vector<Ogre::Entity*>` | R | `obj.entitiesList` |
+| AABB | `Ogre::Aabb` | RW | `obj.AABB = <value>` |
 | isCurrentlySnapped | `boolean` | RW | `obj.isCurrentlySnapped = <value>` |
 | snappedTo | `Building` | RW | `obj.snappedTo = <value>` |
 | prospectingInformation | `DatapanelGUI` | RW | `obj.prospectingInformation = <value>` |
@@ -12595,6 +12623,7 @@
 | getCentreOffset | `` | `Vector3` | `obj:getCentreOffset()` |
 | isNoCollideWithThisBuilding [1] | `what: RootObject, shape: NxShape, node: boolean` | `boolean` | `obj:isNoCollideWithThisBuilding(what, shape, node)` |
 | isNoCollideWithThisBuilding [2] | `what: PreviewBuilding` | `boolean` | `obj:isNoCollideWithThisBuilding(what)` |
+| getWorldAABB | `` | `Ogre::Aabb` | `obj:getWorldAABB()` |
 | buildingPlacementUpdate | `hit: physHit, mRightUp: boolean, mLeftUp: boolean` | `boolean, boolean` | `obj:buildingPlacementUpdate(hit, mRightUp, mLeftUp)` |
 
 ### Static Methods
@@ -12616,7 +12645,7 @@
 | lower | `number` | RW | `obj.lower = <value>` |
 | space | `number` | RW | `obj.space = <value>` |
 | scale | `number` | RW | `obj.scale = <value>` |
-| ent | `lightuserdata` | R | `obj.ent` |
+| ent | `Ogre::Entity` | RW | `obj.ent = <value>` |
 | pos | `Vector3` | RW | `obj.pos = <value>` |
 | rot | `Quaternion` | RW | `obj.rot = <value>` |
 | groundType | `BuildingPlacementGroundType::Enum` | RW | `obj.groundType = <value>` |
@@ -12626,6 +12655,8 @@
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| getWorldAABB | `` | `Ogre::Aabb` | `obj:getWorldAABB()` |
+| getLocalAABB | `` | `Ogre::Aabb` | `obj:getLocalAABB()` |
 | getSpace | `` | `number` | `obj:getSpace()` |
 | getMarker | `` | `number` | `obj:getMarker()` |
 | setValid | `value: boolean` | `void` | `obj:setValid(value)` |
@@ -12654,10 +12685,13 @@
 |---|---|---|---|
 | nodeId | `string` | RW | `obj.nodeId = <value>` |
 | enabled | `boolean` | RW | `obj.enabled = <value>` |
+| aabb | `Ogre::Aabb` | RW | `obj.aabb = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| getWorldAABB | `` | `Ogre::Aabb` | `obj:getWorldAABB()` |
+| getLocalAABB | `` | `Ogre::Aabb` | `obj:getLocalAABB()` |
 | updateBox | `` | `void` | `obj:updateBox()` |
 | setEnabled | `value: boolean` | `void` | `obj:setEnabled(value)` |
 | getNodeId | `` | `void` | `obj:getNodeId()` |
@@ -12739,14 +12773,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -12957,8 +12991,8 @@
 |---|---|---|---|
 | animationClass | `AnimationClass` | R | `obj.animationClass` |
 | targetAnimationName | `string` | RW | `obj.targetAnimationName = <value>` |
-| skeleton | `lightuserdata` | R | `obj.skeleton` |
-| entity | `lightuserdata` | R | `obj.entity` |
+| skeleton | `Ogre::OldSkeletonInstance` | R | `obj.skeleton` |
+| entity | `Ogre::Entity` | R | `obj.entity` |
 | firstUpdate | `boolean` | RW | `obj.firstUpdate = <value>` |
 | animating | `boolean` | RW | `obj.animating = <value>` |
 | endTime | `number` | RW | `obj.endTime = <value>` |
@@ -12969,7 +13003,7 @@
 |---|---|---|---|
 | isAnimating | `` | `boolean` | `obj:isAnimating()` |
 | update | `` | `void` | `obj:update()` |
-| setTargetAnimation | `ent: userdata, skel: userdata, animation: userdata, duration: number` | `void` | `obj:setTargetAnimation(ent, skel, animation, duration)` |
+| setTargetAnimation | `duration: number` | `void` | `obj:setTargetAnimation(duration)` |
 | getTargetAnimation | `` | `string` | `obj:getTargetAnimation()` |
 | getAnimationTime | `` | `number` | `obj:getAnimationTime()` |
 
@@ -13010,14 +13044,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -13234,14 +13268,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -13306,12 +13340,13 @@
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
 | running | `boolean` | RW | `obj.running = <value>` |
-| sceneManager | `lightuserdata` | R | `obj.sceneManager` |
+| sceneManager | `Ogre::SceneManager` | RW | `obj.sceneManager = <value>` |
 | loadingMeshQueueMutex | `lightuserdata` | R | `obj.loadingMeshQueueMutex` |
 | texturesLoadingMutex | `lightuserdata` | R | `obj.texturesLoadingMutex` |
 | texturesLoadedMutex | `lightuserdata` | R | `obj.texturesLoadedMutex` |
 | texturesLoading | `Ogre::FastArray<TextureLoadData*>` | RW | `obj.texturesLoading = <value>` |
 | texturesLoaded | `Ogre::FastArray<TextureLoadData*>` | RW | `obj.texturesLoaded = <value>` |
+| textureUnitsLoading | `ogre_unordered_set<Ogre::TextureUnitState*>` | RW | `obj.textureUnitsLoading = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -13326,6 +13361,11 @@
 | destroy [3] | `obj: Ogre::MovableObject, destroyParent: boolean` | `void` | `obj:destroy(obj, destroyParent)` |
 | destroy [4] | `entity: Ogre::Entity, destroyParent: boolean` | `void` | `obj:destroy(entity, destroyParent)` |
 | destroy [5] | `` | `void` | `obj:destroy()` |
+| loadTextureUnit | `textureName: string, material: Ogre::SharedPtr<Ogre::Material>, group: string` | `void` | `obj:loadTextureUnit(textureName, material, group)` |
+| isTextureLoaded | `` | `boolean` | `obj:isTextureLoaded()` |
+| getSceneNode | `type: integer` | `Ogre::SceneNode` | `obj:getSceneNode(type)` |
+| releaseSceneNode | `` | `void` | `obj:releaseSceneNode()` |
+| removeRequest | `` | `void` | `obj:removeRequest()` |
 | abortLoadRequest | `requestId: number` | `boolean` | `obj:abortLoadRequest(requestId)` |
 
 ### Static Methods
@@ -13349,6 +13389,7 @@
 |---|---|---|---|
 | skeletonName | `string` | RW | `obj.skeletonName = <value>` |
 | materialName | `string` | RW | `obj.materialName = <value>` |
+| material | `Ogre::SharedPtr<Ogre::Material>` | RW | `obj.material = <value>` |
 | renderQueue | `integer` | RW | `obj.renderQueue = <value>` |
 
 ## ResourceLoader::ResourceLoadRequestMesh
@@ -13374,12 +13415,14 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| textureUnitState | `lightuserdata` | R | `obj.textureUnitState` |
+| material | `Ogre::SharedPtr<Ogre::Material>` | RW | `obj.material = <value>` |
+| textureUnitState | `Ogre::TextureUnitState` | RW | `obj.textureUnitState = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | isMaterialValid | `` | `boolean` | `obj:isMaterialValid()` |
+| setTexture | `texture: Ogre::SharedPtr<Ogre::Texture>` | `void` | `obj:setTexture(texture)` |
 
 ## ResourceLoader::TextureArrayLoadData
 **Header:** `extern/KenshiLib/Include/kenshi/ResourceLoader.h`
@@ -13392,6 +13435,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | loadImage | `` | `void` | `obj:loadImage()` |
+| getTexture | `` | `Ogre::SharedPtr<Ogre::Texture>` | `obj:getTexture()` |
 
 ### Inherited Members
 **From [`ResourceLoader::TextureLoadData`](#resourceloadertextureloaddata):**
@@ -13418,6 +13462,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | loadImage | `` | `void` | `obj:loadImage()` |
+| getTexture | `` | `Ogre::SharedPtr<Ogre::Texture>` | `obj:getTexture()` |
 
 ## RobotLimbItem
 **Header:** `extern/KenshiLib/Include/kenshi/Gear.h`
@@ -13563,7 +13608,7 @@
 | isIndoors | `` | `hand` | `obj:isIndoors()` |
 | setIsInsideBuilding | `h: hand` | `void` | `obj:setIsInsideBuilding(h)` |
 | getLayoutInstanceID | `` | `string` | `obj:getLayoutInstanceID()` |
-| getAABB | `` | `lightuserdata` | `obj:getAABB()` |
+| getAABB | `` | `Ogre::Aabb` | `obj:getAABB()` |
 | getGUIDataCategories | `` | `void` | `obj:getGUIDataCategories()` |
 | getOrders | `` | `void` | `obj:getOrders()` |
 | notifyIndoors | `in: hand` | `void` | `obj:notifyIndoors(in)` |
@@ -14658,14 +14703,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -15021,8 +15066,9 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| mCamera | `lightuserdata` | RW | `obj.mCamera = <value>` |
+| mCamera | `Ogre::Camera` | RW | `obj.mCamera = <value>` |
 | mCameraPosition | `Vector3` | RW | `obj.mCameraPosition = <value>` |
+| mBounds | `Ogre::AxisAlignedBox` | RW | `obj.mBounds = <value>` |
 | mStream | `lightuserdata` | R | `obj.mStream` |
 | mTerrain | `lightuserdata` | R | `obj.mTerrain` |
 | mSize | `number` | RW | `obj.mSize = <value>` |
@@ -15037,18 +15083,22 @@
 | mOffscreenLimit | `integer` | RW | `obj.mOffscreenLimit = <value>` |
 | mDrawableCount | `integer` | RW | `obj.mDrawableCount = <value>` |
 | mMaterialDistance | `number` | RW | `obj.mMaterialDistance = <value>` |
+| mDefaultMaterial | `Ogre::SharedPtr<Ogre::Material>` | RW | `obj.mDefaultMaterial = <value>` |
 | mHeightCacheSize | `integer` | RW | `obj.mHeightCacheSize = <value>` |
 | mHeightCacheBox | `lightuserdata` | RW | `obj.mHeightCacheBox = <value>` |
 | mCachePositionX | `integer` | RW | `obj.mCachePositionX = <value>` |
 | mCachePositionY | `integer` | RW | `obj.mCachePositionY = <value>` |
 | mHeightCache | `lightuserdata` | RW | `obj.mHeightCache = <value>` |
+| mBloodMaterial | `Ogre::SharedPtr<Ogre::Material>` | RW | `obj.mBloodMaterial = <value>` |
 | mBloodCamera | `lightuserdata` | R | `obj.mBloodCamera` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| getBoundingBox | `` | `Ogre::AxisAlignedBox` | `obj:getBoundingBox()` |
 | getBoundingRadius | `` | `number` | `obj:getBoundingRadius()` |
 | getMovableType | `` | `void` | `obj:getMovableType()` |
+| _notifyCurrentCamera | `` | `void` | `obj:_notifyCurrentCamera()` |
 
 ### Inherited Members
 **From [`Ogre.MovableObject`](OgreReference.md#ogremovableobject):** its fields and methods are listed in the Ogre Reference.
@@ -15409,14 +15459,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -15589,7 +15639,7 @@
 | discovered | `boolean` | RW | `obj.discovered = <value>` |
 | explored | `boolean` | RW | `obj.explored = <value>` |
 | recentlyDiscovered | `boolean` | RW | `obj.recentlyDiscovered = <value>` |
-| entityMarker | `lightuserdata` | RW | `obj.entityMarker = <value>` |
+| entityMarker | `Ogre::Entity` | RW | `obj.entityMarker = <value>` |
 | entityLabel | `ScreenLabel` | RW | `obj.entityLabel = <value>` |
 | clickHull | `lightuserdata` | RW | `obj.clickHull = <value>` |
 | biome | `lightuserdata` | RW | `obj.biome = <value>` |
@@ -15781,6 +15831,11 @@
 | factoryObjectCreatedCallback | `_a1: RootObject` | `void` | `obj:factoryObjectCreatedCallback(_a1)` |
 | getFloorVisible [1] | `building: Building` | `integer` | `obj:getFloorVisible(building)` |
 | getFloorVisible [2] | `building: Building, floor: integer` | `boolean` | `obj:getFloorVisible(building, floor)` |
+| addEntity | `building: Building, floor: integer, isSign: boolean, instanced: boolean` | `void` | `obj:addEntity(building, floor, isSign, instanced)` |
+| removeEntity [1] | `list: Ogre::FastArray<Ogre::MovableObject*>, item: Ogre::MovableObject` | `boolean` | `obj:removeEntity(list, item)` |
+| removeEntity [2] | `building: Building, entity: Ogre::MovableObject` | `void` | `obj:removeEntity(building, entity)` |
+| addInteriorShell | `building: Building, floor: integer` | `void` | `obj:addInteriorShell(building, floor)` |
+| removeInteriorShell | `building: Building, floor: integer` | `void` | `obj:removeInteriorShell(building, floor)` |
 
 ## TownBuildingsManager::BuildingInfo
 **Header:** `extern/KenshiLib/Include/kenshi/Town.h`
@@ -15934,8 +15989,8 @@
 | modeButton | `DataPanelLine_Button` | RW | `obj.modeButton = <value>` |
 | axisButton | `DataPanelLine_Button` | RW | `obj.axisButton = <value>` |
 | revertButton | `DataPanelLine_Button` | RW | `obj.revertButton = <value>` |
-| node | `lightuserdata` | RW | `obj.node = <value>` |
-| parentNode | `lightuserdata` | RW | `obj.parentNode = <value>` |
+| node | `Ogre::SceneNode` | RW | `obj.node = <value>` |
+| parentNode | `Ogre::SceneNode` | RW | `obj.parentNode = <value>` |
 | gizmo | `lightuserdata` | RW | `obj.gizmo = <value>` |
 | mode | `integer` | RW | `obj.mode = <value>` |
 | coordinateSystem | `integer` | RW | `obj.coordinateSystem = <value>` |
@@ -16045,14 +16100,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionDismantling`, `notifyEffect`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionDismantling`, `notifyEffect`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -16347,14 +16402,14 @@
 ### Inherited Members
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -16368,7 +16423,8 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| marker | `lightuserdata` | R | `obj.marker` |
+| cachedViewMatrix | `Ogre::Matrix4` | RW | `obj.cachedViewMatrix = <value>` |
+| marker | `Ogre::Entity` | RW | `obj.marker = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -16436,6 +16492,11 @@
 | getDirsInDir | `dir: string` | `void` | `obj:getDirsInDir(dir)` |
 | readFile | `path: string` | `string` | `obj:readFile(path)` |
 | roundToNearest | `input: number, roundTo: integer` | `number` | `obj:roundToNearest(input, roundTo)` |
+| getMouseRay | `` | `Ogre::Ray` | `obj:getMouseRay()` |
+| cascadeSetStatic | `bStatic: boolean` | `void` | `obj:cascadeSetStatic(bStatic)` |
+| placeOrientedMarker | `pos: Vector3, rot: Quaternion` | `Ogre::Entity` | `obj:placeOrientedMarker(pos, rot)` |
+| placeBox | `pos: Vector3` | `void` | `obj:placeBox(pos)` |
+| getDebugMaterial | `colour: integer, xray: boolean` | `Ogre::SharedPtr<Ogre::Material>` | `obj:getDebugMaterial(colour, xray)` |
 
 ## VisibleObjectInfo
 **Header:** `extern/KenshiLib/Include/kenshi/SensoryData.h`
@@ -16521,14 +16582,14 @@
 ### Inherited Members
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDefaultTask`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getDoorLock`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIData`, `getGUIName`, `getGUIState`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getMouseCursor`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasDoorLock`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWallRamp`, `isBroken`, `isCeilingMounted`, `isCreated`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `needsUpdate`, `notifyChange`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setBroken`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setup`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDefaultTask`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getDoorLock`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIData`, `getGUIName`, `getGUIState`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getMouseCursor`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasDoorLock`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWallRamp`, `isBroken`, `isCeilingMounted`, `isCreated`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `needsUpdate`, `notifyChange`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setAABB`, `setBroken`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setup`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isDisabled`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
+- Methods: `amInsideTownWalls`, `createInventoryLayout`, `dropItem`, `equipItem`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getMoney`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isDisabled`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `takeMoney`, `unequipItem`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -16838,14 +16899,14 @@
 
 **From [`Building`](#building):**
 
-- Fields: `_buildState`, `_town`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
-- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadFromSerialise_TheDoors`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `upgrade`
-- Static methods: `getEntityMaterialName`
+- Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
+- Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
+- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
 - Fields: `container`, `floorNum`, `isInsideBuilding`, `isInsideTownWalls`, `outdoorDelayNotification_timer`, `rot`, `spacialKey`
-- Methods: `amInsideTownWalls`, `getAABB`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
+- Methods: `amInsideTownWalls`, `getFloor`, `getGUIDataCategories`, `getIntendedAggression`, `getOrders`, `getOrientation`, `getPlatoonAI`, `getRace`, `giveItem`, `hasItem`, `hasRoomForItem`, `ImStealingDoYouNotice`, `isOnARoof`, `notifyIndoors`, `notifyOutdoors`, `periodicUpdate`, `say`, `setFloor`, `setIsInsideBuilding`, `setStandingOrder`, `stolenGoodsDetectionCheck`, `unselect`
 
 **From [`RootObjectBase`](#rootobjectbase):**
 
@@ -17061,6 +17122,7 @@
 | neighbors | `unknown` | RW | `obj.neighbors = <value>` |
 | neighborsDiagonal | `unknown` | RW | `obj.neighborsDiagonal = <value>` |
 | AABB | `Vector4` | RW | `obj.AABB = <value>` |
+| bounds | `Ogre::Aabb` | RW | `obj.bounds = <value>` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -17093,6 +17155,7 @@
 | generateNavMeshes | `` | `boolean` | `obj:generateNavMeshes()` |
 | updateBuildingUsageNodes | `` | `void` | `obj:updateBuildingUsageNodes()` |
 | getBounds | `` | `Vector4` | `obj:getBounds()` |
+| getBoundingBox | `` | `Ogre::Aabb` | `obj:getBoundingBox()` |
 | getBoundsMinusUnloadedEdges | `borderThickness: number` | `Vector4` | `obj:getBoundsMinusUnloadedEdges(borderThickness)` |
 | getActiveZoneIsland | `` | `void` | `obj:getActiveZoneIsland()` |
 | getActiveNeighbours4 | `` | `void` | `obj:getActiveNeighbours4()` |

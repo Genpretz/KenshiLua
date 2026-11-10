@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "kenshi\ResourceLoader.h"
 #include "TextureArrayLoadDataBinding.h"
+#include "Bindings/Ogre/TexturePtrBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "TextureLoadDataBinding.h"
 
@@ -39,11 +40,23 @@ int TextureArrayLoadDataBinding::_NV_loadImage(lua_State* L)
     return 0;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 128: Ogre::SharedPtr<Ogre::Texture> getTexture(...) - unsupported return type
-  line 129: Ogre::SharedPtr<Ogre::Texture> _NV_getTexture(...) - unsupported return type
-*/
+int TextureArrayLoadDataBinding::getTexture(lua_State* L)
+{
+    TextureArrayLoadData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TextureArrayLoadData is nil");
+
+    Ogre::SharedPtr<Ogre::Texture> result = instance->getTexture();
+    return pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
+}
+
+int TextureArrayLoadDataBinding::_NV_getTexture(lua_State* L)
+{
+    TextureArrayLoadData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TextureArrayLoadData is nil");
+
+    Ogre::SharedPtr<Ogre::Texture> result = instance->_NV_getTexture();
+    return pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
+}
 
 /*
 Skipped properties needing manual binding:
@@ -74,6 +87,8 @@ void TextureArrayLoadDataBinding::registerBinding(lua_State* L)
     static const luaL_Reg methods[] = {
         { "loadImage", TextureArrayLoadDataBinding::loadImage },
         { "_NV_loadImage", TextureArrayLoadDataBinding::_NV_loadImage },
+        { "getTexture", TextureArrayLoadDataBinding::getTexture },
+        { "_NV_getTexture", TextureArrayLoadDataBinding::_NV_getTexture },
         { 0, 0 }
     };
 

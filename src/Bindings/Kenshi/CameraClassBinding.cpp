@@ -8,6 +8,10 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/CharacterBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
+#include "Bindings/Ogre/CameraBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -30,7 +34,8 @@ static int CameraClass_get_rotationMarker(lua_State* L)
 {
     CameraClass* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CameraClass is nil");
-    lua_pushlightuserdata(L, (void*)instance->rotationMarker);
+    if (!instance->rotationMarker) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->rotationMarker, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -85,7 +90,8 @@ static int CameraClass_get_center(lua_State* L)
 {
     CameraClass* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CameraClass is nil");
-    lua_pushlightuserdata(L, (void*)instance->center);
+    if (!instance->center) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->center, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -101,7 +107,8 @@ static int CameraClass_get_camera(lua_State* L)
 {
     CameraClass* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CameraClass is nil");
-    lua_pushlightuserdata(L, (void*)instance->camera);
+    if (!instance->camera) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Camera>(L, instance->camera, CameraBinding::getMetatableName());
     return 1;
 }
 
@@ -109,7 +116,8 @@ static int CameraClass_get_node(lua_State* L)
 {
     CameraClass* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CameraClass is nil");
-    lua_pushlightuserdata(L, (void*)instance->node);
+    if (!instance->node) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->node, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -296,6 +304,38 @@ static int CameraClass_set_speedY(lua_State* L)
     return 0;
 }
 
+static int CameraClass_set_rotationMarker(lua_State* L)
+{
+    CameraClass* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CameraClass is nil");
+    instance->rotationMarker = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "CameraClass.rotationMarker");
+    return 0;
+}
+
+static int CameraClass_set_center(lua_State* L)
+{
+    CameraClass* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CameraClass is nil");
+    instance->center = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "CameraClass.center");
+    return 0;
+}
+
+static int CameraClass_set_camera(lua_State* L)
+{
+    CameraClass* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CameraClass is nil");
+    instance->camera = readOgreObjectCompat<Ogre::Camera>(L, 2, CameraBinding::getMetatableName(), "CameraClass.camera");
+    return 0;
+}
+
+static int CameraClass_set_node(lua_State* L)
+{
+    CameraClass* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "CameraClass is nil");
+    instance->node = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "CameraClass.node");
+    return 0;
+}
+
 static int CameraClass_set_centerBuilding(lua_State* L)
 {
     CameraClass* instance = getInstance(L, 1);
@@ -465,7 +505,8 @@ int CameraClassBinding::getCenterNode(lua_State* L)
     if (!instance) return luaL_error(L, "CameraClass is nil");
 
     Ogre::SceneNode* result = instance->getCenterNode();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, result, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -475,7 +516,8 @@ int CameraClassBinding::getCameraNode(lua_State* L)
     if (!instance) return luaL_error(L, "CameraClass is nil");
 
     Ogre::SceneNode* result = instance->getCameraNode();
-    lua_pushlightuserdata(L, (void*)result);
+    if (!result) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, result, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -655,15 +697,6 @@ int CameraClassBinding::intersectScreenEdge(lua_State* L)
     return 2;
 }
 
-/*
-LIGHTUSERDATA DEPENDENCIES:
-  - CameraClass_get_rotationMarker: Ogre::Entity* (unbound pointer)
-  - CameraClass_get_center: Ogre::SceneNode* (unbound pointer)
-  - CameraClass_get_camera: Ogre::Camera* (unbound pointer)
-  - CameraClass_get_node: Ogre::SceneNode* (unbound pointer)
-  - CameraClassBinding::getCenterNode: Ogre::SceneNode* (unbound pointer)
-  - CameraClassBinding::getCameraNode: Ogre::SceneNode* (unbound pointer)
-*/
 
 /*
 Skipped properties needing manual binding:
@@ -773,6 +806,10 @@ void CameraClassBinding::registerBinding(lua_State* L)
     registerSetter(L, "timeInGame", CameraClass_set_timeInGame);
     registerSetter(L, "targetPositionY", CameraClass_set_targetPositionY);
     registerSetter(L, "speedY", CameraClass_set_speedY);
+    registerSetter(L, "rotationMarker", CameraClass_set_rotationMarker);
+    registerSetter(L, "center", CameraClass_set_center);
+    registerSetter(L, "camera", CameraClass_set_camera);
+    registerSetter(L, "node", CameraClass_set_node);
     registerSetter(L, "centerBuilding", CameraClass_set_centerBuilding);
     registerSetter(L, "centerBuildingY", CameraClass_set_centerBuildingY);
     registerSetter(L, "currentCollisionGroup", CameraClass_set_currentCollisionGroup);

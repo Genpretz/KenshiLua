@@ -6,6 +6,9 @@
 #include "Bindings/Kenshi/GameDataBinding.h"
 #include "Bindings/Kenshi/Building/PreviewBuildingBinding.h"
 #include "Bindings/Kenshi/TownBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -53,7 +56,8 @@ static int Footprint_get_ent(lua_State* L)
 {
     Footprint* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Footprint is nil");
-    lua_pushlightuserdata(L, (void*)instance->ent);
+    if (!instance->ent) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->ent, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -126,6 +130,14 @@ static int Footprint_set_scale(lua_State* L)
     Footprint* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Footprint is nil");
     instance->scale = (float)luaL_checknumber(L, 2);
+    return 0;
+}
+
+static int Footprint_set_ent(lua_State* L)
+{
+    Footprint* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Footprint is nil");
+    instance->ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "Footprint.ent");
     return 0;
 }
 
@@ -328,12 +340,44 @@ int FootprintBinding::getGroundHeight(lua_State* L)
     return 1;
 }
 
+int FootprintBinding::getWorldAABB(lua_State* L)
+{
+    Footprint* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Footprint is nil");
+
+    const Ogre::Aabb result = instance->getWorldAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int FootprintBinding::_NV_getWorldAABB(lua_State* L)
+{
+    Footprint* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Footprint is nil");
+
+    const Ogre::Aabb result = instance->_NV_getWorldAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int FootprintBinding::getLocalAABB(lua_State* L)
+{
+    Footprint* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Footprint is nil");
+
+    const Ogre::Aabb result = instance->getLocalAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
+int FootprintBinding::_NV_getLocalAABB(lua_State* L)
+{
+    Footprint* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Footprint is nil");
+
+    const Ogre::Aabb result = instance->_NV_getLocalAABB();
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+}
+
 /*
 Skipped methods needing manual binding:
-  line 524: const Ogre::Aabb getWorldAABB(...) - unsupported return type
-  line 525: const Ogre::Aabb _NV_getWorldAABB(...) - unsupported return type
-  line 526: const Ogre::Aabb getLocalAABB(...) - unsupported return type
-  line 527: const Ogre::Aabb _NV_getLocalAABB(...) - unsupported return type
   line 534: bool collisionTestOK(...) - unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type>* nearNodes)
   line 535: bool _NV_collisionTestOK(...) - unsupported arg type
   line 540: bool blocksAnyBuildingTest(...) - unsupported arg type (const std::map<hand, Ogre::vector<UsageNode*>::type>& nearNodes)
@@ -379,6 +423,10 @@ void FootprintBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "getWorldAABB", FootprintBinding::getWorldAABB },
+        { "_NV_getWorldAABB", FootprintBinding::_NV_getWorldAABB },
+        { "getLocalAABB", FootprintBinding::getLocalAABB },
+        { "_NV_getLocalAABB", FootprintBinding::_NV_getLocalAABB },
         { "getSpace", FootprintBinding::getSpace },
         { "getMarker", FootprintBinding::getMarker },
         { "setValid", FootprintBinding::setValid },
@@ -426,6 +474,7 @@ void FootprintBinding::registerBinding(lua_State* L)
     registerSetter(L, "lower", Footprint_set_lower);
     registerSetter(L, "space", Footprint_set_space);
     registerSetter(L, "scale", Footprint_set_scale);
+    registerSetter(L, "ent", Footprint_set_ent);
     registerSetter(L, "pos", Footprint_set_pos);
     registerSetter(L, "rot", Footprint_set_rot);
     registerSetter(L, "groundType", Footprint_set_groundType);

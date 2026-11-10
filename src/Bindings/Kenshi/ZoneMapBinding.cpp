@@ -16,6 +16,8 @@
 
 #include "Bindings/Kenshi/Util/iVector2Binding.h"
 
+#include "Bindings/Ogre/AabbBinding.h"
+
 #include <kenshi/ZoneManager.h>
 
 
@@ -224,6 +226,20 @@ static int ZoneMap_get_AABB(lua_State* L)
 
 
 
+static int ZoneMap_get_bounds(lua_State* L)
+
+{
+
+    ZoneMap* instance = getInstance(L, 1);
+
+    if (!instance) return luaL_error(L, "ZoneMap is nil");
+
+    return pushValue<Ogre::Aabb>(L, instance->bounds, AabbBinding::getMetatableName());
+
+}
+
+
+
 // --- Setters for ZoneMap ---
 
 static int ZoneMap_set_AABB(lua_State* L)
@@ -235,6 +251,22 @@ static int ZoneMap_set_AABB(lua_State* L)
     if (!instance) return luaL_error(L, "ZoneMap is nil");
 
     readVector4(L, 2, instance->AABB);
+
+    return 0;
+
+}
+
+
+
+static int ZoneMap_set_bounds(lua_State* L)
+
+{
+
+    ZoneMap* instance = getInstance(L, 1);
+
+    if (!instance) return luaL_error(L, "ZoneMap is nil");
+
+    instance->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
 
     return 0;
 
@@ -946,6 +978,24 @@ int ZoneMapBinding::getBoundsMinusUnloadedEdges(lua_State* L)
 
 
 
+int ZoneMapBinding::getBoundingBox(lua_State* L)
+
+{
+
+    ZoneMap* instance = getInstance(L, 1);
+
+    if (!instance) return luaL_error(L, "ZoneMap is nil");
+
+
+
+    const Ogre::Aabb& result = instance->getBoundingBox();
+
+    return pushValue<Ogre::Aabb>(L, result, AabbBinding::getMetatableName());
+
+}
+
+
+
 int ZoneMapBinding::getActiveZoneIsland(lua_State* L)
 
 {
@@ -1127,8 +1177,6 @@ int ZoneMapBinding::_activate(lua_State* L)
 
 Skipped methods needing manual binding:
 
-  line 221: const Ogre::Aabb& getBoundingBox(...) - reference return type
-
   line 239: void getMaterialValues(...) - static method
 
   line 240: Ogre::SharedPtr<Ogre::Material> getTerrainMaterial_DX11(...) - static method
@@ -1174,8 +1222,6 @@ Skipped properties needing manual binding:
   line 252: zoneIncomingMessagesT (BackThreadMessagesToMainT<ZONE_MESSAGE>) - unsupported type
 
   line 266: stateT (MainthreadStateReaderT<ZoneMap::StateT>) - unsupported type
-
-  line 270: bounds (Ogre::Aabb) - unsupported type
 
   line 273: biomes (lektor<GameData*>) - unsupported type
 
@@ -1281,6 +1327,8 @@ void ZoneMapBinding::registerBinding(lua_State* L)
 
         { "getBounds", ZoneMapBinding::getBounds },
 
+        { "getBoundingBox", ZoneMapBinding::getBoundingBox },
+
         { "getBoundsMinusUnloadedEdges", ZoneMapBinding::getBoundsMinusUnloadedEdges },
 
         { "getActiveZoneIsland", ZoneMapBinding::getActiveZoneIsland },
@@ -1353,6 +1401,8 @@ void ZoneMapBinding::registerBinding(lua_State* L)
 
     registerGetter(L, "AABB", ZoneMap_get_AABB);
 
+    registerGetter(L, "bounds", ZoneMap_get_bounds);
+
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
 
@@ -1378,6 +1428,8 @@ void ZoneMapBinding::registerBinding(lua_State* L)
     registerSetter(L, "neighborsDiagonal", ZoneMap_set_neighborsDiagonal);
 
     registerSetter(L, "AABB", ZoneMap_set_AABB);
+
+    registerSetter(L, "bounds", ZoneMap_set_bounds);
 
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 

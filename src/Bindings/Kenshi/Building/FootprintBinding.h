@@ -18,6 +18,10 @@ public:
     static int gc(lua_State* L);
     static int tostring(lua_State* L);
 
+    static int getWorldAABB(lua_State* L);
+    static int _NV_getWorldAABB(lua_State* L);
+    static int getLocalAABB(lua_State* L);
+    static int _NV_getLocalAABB(lua_State* L);
     static int getSpace(lua_State* L);
     static int getMarker(lua_State* L);
     static int setValid(lua_State* L);

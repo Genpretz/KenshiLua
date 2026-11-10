@@ -15,6 +15,9 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/MaterialPtrBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include "Lua/BindingHelpers.h"
 #include <kenshi/GameSaveState.h>
 
@@ -39,23 +42,15 @@ static int FarmBuilding_get_material(lua_State* L)
 {
     FarmBuilding* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBuilding is nil");
-    if (instance->material.get()) {
-        lua_pushlightuserdata(L, (void*)instance->material.get());
-    } else {
-        lua_pushnil(L);
-    }
-    return 1;
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, instance->material, MaterialPtrBinding::getMetatableName());
 }
 
 static int FarmBuilding_get_plantEntity(lua_State* L)
 {
     FarmBuilding* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBuilding is nil");
-    if (instance->plantEntity) {
-        lua_pushlightuserdata(L, (void*)instance->plantEntity);
-    } else {
-        lua_pushnil(L);
-    }
+    if (!instance->plantEntity) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->plantEntity, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -252,14 +247,15 @@ static int FarmBuilding_set_material(lua_State* L)
 {
     FarmBuilding* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBuilding is nil");
-    return luaL_error(L, "Property '%s' is read-only or does not exist", lua_tostring(L, 2));
+    instance->material = *checkObject<Ogre::SharedPtr<Ogre::Material> >(L, 2, MaterialPtrBinding::getMetatableName());
+    return 0;
 }
 
 static int FarmBuilding_set_plantEntity(lua_State* L)
 {
     FarmBuilding* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBuilding is nil");
-    instance->plantEntity = (Ogre::Entity*)lua_touserdata(L, 2);
+    instance->plantEntity = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "FarmBuilding.plantEntity");
     return 0;
 }
 
@@ -1038,8 +1034,6 @@ int FarmBuildingBinding::resetFarm(lua_State* L)
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
-  - FarmBuilding_get_material / FarmBuilding_set_material: Ogre::SharedPtr<Ogre::Material> (unbound smart-pointer type)
-  - FarmBuilding_get_plantEntity / FarmBuilding_set_plantEntity: Ogre::Entity* (unbound pointer)
   - FarmBuilding_get_clickHull / FarmBuilding_set_clickHull: StaticBoxEntity* (unbound pointer)
   - FarmBuildingBinding::getYieldChancePerCrop: AreaBiomeGroup* biome (unbound pointer)
 */

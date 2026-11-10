@@ -3,6 +3,10 @@
 #include "RagdollAnimationBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/Animation/AnimationClassBinding.h"
+#include "Bindings/Ogre/AnimationBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/OldSkeletonInstanceBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -50,7 +54,8 @@ static int RagdollAnimation_get_skeleton(lua_State* L)
 {
     RagdollAnimation* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RagdollAnimation is nil");
-    lua_pushlightuserdata(L, (void*)instance->skeleton);
+    if (!instance->skeleton) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::OldSkeletonInstance>(L, instance->skeleton, OldSkeletonInstanceBinding::getMetatableName());
     return 1;
 }
 
@@ -58,7 +63,8 @@ static int RagdollAnimation_get_entity(lua_State* L)
 {
     RagdollAnimation* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RagdollAnimation is nil");
-    lua_pushlightuserdata(L, (void*)instance->entity);
+    if (!instance->entity) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->entity, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -150,9 +156,9 @@ int RagdollAnimationBinding::setTargetAnimation(lua_State* L)
     RagdollAnimation* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RagdollAnimation is nil");
 
-    Ogre::Entity* ent = (Ogre::Entity*)lua_touserdata(L, 2);
-    Ogre::OldSkeletonInstance* skel = (Ogre::OldSkeletonInstance*)lua_touserdata(L, 3);
-    Ogre::Animation* animation = (Ogre::Animation*)lua_touserdata(L, 4);
+    Ogre::Entity* ent = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "RagdollAnimation:setTargetAnimation");
+    Ogre::OldSkeletonInstance* skel = readOgreObjectCompat<Ogre::OldSkeletonInstance>(L, 3, OldSkeletonInstanceBinding::getMetatableName(), "RagdollAnimation:setTargetAnimation");
+    Ogre::Animation* animation = readOgreObjectCompat<Ogre::Animation>(L, 4, AnimationBinding::getMetatableName(), "RagdollAnimation:setTargetAnimation");
     float duration = (float)luaL_checknumber(L, 5);
 
     instance->setTargetAnimation(ent, skel, animation, duration);

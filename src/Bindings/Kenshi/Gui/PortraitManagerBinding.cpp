@@ -9,6 +9,7 @@
 #include "Bindings/Kenshi/Util/iVector2Binding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/MyGUI/ImageBoxBinding.h"
+#include "Bindings/Ogre/TexturePtrBinding.h"
 
 namespace KenshiLua
 {
@@ -103,6 +104,21 @@ static int PortraitManager_set_disableUpdate(lua_State* L)
     PortraitManager* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "PortraitManager is nil");
     instance->disableUpdate = lua_toboolean(L, 2) != 0;
+    return 0;
+}
+
+static int PortraitManager_get_texture(lua_State* L)
+{
+    PortraitManager* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PortraitManager is nil");
+    return pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, instance->texture, TexturePtrBinding::getMetatableName());
+}
+
+static int PortraitManager_set_texture(lua_State* L)
+{
+    PortraitManager* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "PortraitManager is nil");
+    instance->texture = *checkObject<Ogre::SharedPtr<Ogre::Texture> >(L, 2, TexturePtrBinding::getMetatableName());
     return 0;
 }
 
@@ -315,7 +331,6 @@ LIGHTUSERDATA DEPENDENCIES:
 
 /*
 Skipped properties needing manual binding:
-  line 67: texture (Ogre::SharedPtr<Ogre::Texture>) - unsupported type
   line 68: images (std::vector<std::pair<bool, PortraitImage*>, Ogre::STLAllocator<std::pair<bool, PortraitImage*>, Ogre::GeneralAllocPolicy > >) - unsupported type
   line 69: characterPortraits (std::map<hand, std::pair<PortraitData*, PortraitImage*>, std::less<hand>, Ogre::STLAllocator<std::pair<hand const, std::pair<PortraitData*, PortraitImage*> >, Ogre::GeneralAllocPolicy > >) - unsupported type
 */
@@ -380,6 +395,7 @@ void PortraitManagerBinding::registerBinding(lua_State* L)
     registerGetter(L, "maxIndex", PortraitManager_get_maxIndex);
     registerGetter(L, "imagesIndices", PortraitManager_get_imagesIndices);
     registerGetter(L, "disableUpdate", PortraitManager_get_disableUpdate);
+    registerGetter(L, "texture", PortraitManager_get_texture);
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
@@ -388,6 +404,7 @@ void PortraitManagerBinding::registerBinding(lua_State* L)
     registerSetter(L, "texturePortraitSize", PortraitManager_set_texturePortraitSize);
     registerSetter(L, "maxIndex", PortraitManager_set_maxIndex);
     registerSetter(L, "disableUpdate", PortraitManager_set_disableUpdate);
+    registerSetter(L, "texture", PortraitManager_set_texture);
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 
     lua_pop(L, 1); // Pop the metatable off the stack

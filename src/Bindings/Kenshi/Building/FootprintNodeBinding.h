@@ -18,6 +18,10 @@ public:
     static int gc(lua_State* L);
     static int tostring(lua_State* L);
 
+    static int getWorldAABB(lua_State* L);
+    static int _NV_getWorldAABB(lua_State* L);
+    static int getLocalAABB(lua_State* L);
+    static int _NV_getLocalAABB(lua_State* L);
     static int updateBox(lua_State* L);
     static int _NV_updateBox(lua_State* L);
     static int setEnabled(lua_State* L);

@@ -12,6 +12,9 @@
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h" 
 
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
+
 namespace KenshiLua
 {
 
@@ -74,7 +77,8 @@ static int TransformWindow_get_node(lua_State* L)
 {
     TransformWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TransformWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->node);
+    if (!instance->node) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->node, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -82,7 +86,8 @@ static int TransformWindow_get_parentNode(lua_State* L)
 {
     TransformWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TransformWindow is nil");
-    lua_pushlightuserdata(L, (void*)instance->parentNode);
+    if (!instance->parentNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->parentNode, SceneNodeBinding::getMetatableName());
     return 1;
 }
 
@@ -500,7 +505,7 @@ static int TransformWindow_set_node(lua_State* L)
 {
     TransformWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TransformWindow is nil");
-    instance->node = (Ogre::SceneNode*)lua_touserdata(L, 2);
+    instance->node = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "TransformWindow.node");
     return 0;
 }
 
@@ -508,7 +513,7 @@ static int TransformWindow_set_parentNode(lua_State* L)
 {
     TransformWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TransformWindow is nil");
-    instance->parentNode = (Ogre::SceneNode*)lua_touserdata(L, 2);
+    instance->parentNode = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "TransformWindow.parentNode");
     return 0;
 }
 
@@ -528,8 +533,6 @@ int TransformWindowBinding::getSingleton(lua_State* L)
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
-  - TransformWindow_get_node: Ogre::SceneNode* (unbound pointer)
-  - TransformWindow_get_parentNode: Ogre::SceneNode* (unbound pointer)
   - TransformWindow_get_gizmo: Gizmo* (unbound pointer)
 */
 

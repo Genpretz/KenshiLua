@@ -26,6 +26,8 @@
 #include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
 #include "Bindings/Kenshi/Util/StdSetBinding.h"
 #include "Bindings/Kenshi/TownBase_ResidentDataBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -126,7 +128,8 @@ static int TownBase_get_entityMarker(lua_State* L)
 {
     TownBase* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TownBase is nil");
-    lua_pushlightuserdata(L, (void*)instance->entityMarker);
+    if (!instance->entityMarker) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->entityMarker, EntityBinding::getMetatableName());
     return 1;
 }
 
@@ -1723,7 +1726,6 @@ Skipped methods needing manual binding:
 LIGHTUSERDATA DEPENDENCIES:
   - TownBase_get_population: BasePopulationManager* (unbound pointer)
   - TownBase_get_nestBatcher: NestBatcher* (unbound pointer)
-  - TownBase_get_entityMarker: Ogre::Entity* (unbound pointer)
   - TownBase_get_clickHull: PhysicsHullT* (unbound pointer)
   - TownBase_get_biome: AreaBiomeGroup* (unbound pointer)
   - TownBaseBinding::isNest: Nest* (unbound pointer)
@@ -2019,7 +2021,7 @@ static int TownBase_set_entityMarker(lua_State* L)
 {
     TownBase* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TownBase is nil");
-    instance->entityMarker = (Ogre::Entity*)lua_touserdata(L, 2);
+    instance->entityMarker = readOgreObjectCompat<Ogre::Entity>(L, 2, EntityBinding::getMetatableName(), "TownBase.entityMarker");
     return 0;
 }
 

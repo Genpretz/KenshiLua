@@ -3,6 +3,7 @@
 #include "Lua/BindingHelpers.h"
 
 #include "Bindings/Kenshi/Util/HandBinding.h"
+#include "Bindings/Ogre/AabbBinding.h"
 
 namespace KenshiLua
 {
@@ -32,9 +33,7 @@ static int BuildingInfo_get_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMesh::BuildingInfo is nil");
-    lua_pushlightuserdata(L, (void*)&inst->bounds);
-
-    return 1;
+    return pushValue<Ogre::Aabb>(L, inst->bounds, AabbBinding::getMetatableName());
 }
 
 static int BuildingInfo_get_name(lua_State* L)
@@ -68,7 +67,7 @@ static int BuildingInfo_set_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMesh::BuildingInfo is nil");
-    inst->bounds = *(Ogre::Aabb*)lua_touserdata(L, 2);
+    inst->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
     return 0;
 }
 

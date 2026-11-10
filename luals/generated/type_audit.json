@@ -7803,57 +7803,6 @@
       "member": "getAttachmentPosition"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AppearanceBase",
-      "expected": "fun(): Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode* getSceneNode() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.SceneNode|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: AppearanceBase): lightuserdata",
-      "member": "getSceneNode"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AppearanceBase",
-      "expected": "fun(): Ogre.OldSkeletonInstance|nil",
-      "header": "Ogre::OldSkeletonInstance* getSkeleton() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.OldSkeletonInstance|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: AppearanceBase): lightuserdata",
-      "member": "getSkeleton"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AppearanceBase",
-      "expected": "fun(): Ogre.Entity|nil",
-      "header": "Ogre::Entity* getBody() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: AppearanceBase): lightuserdata",
-      "member": "getBody"
-    },
-    {
       "category": "binding_converts",
       "class": "AppearanceBase",
       "expected": "fun(string): Ogre.Vector3",
@@ -8003,24 +7952,6 @@
       "kind": "property",
       "lua": "OgreFastArray<lightuserdata>",
       "member": "attachedHarpoons"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AppearanceBase",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "body"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AppearanceBase",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "bodyLoader"
     },
     {
       "category": "unmapped_header_type",
@@ -9290,23 +9221,6 @@
       "member": "calculateLeftPost"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Building",
-      "expected": "fun(): Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode* getRootNode() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.SceneNode|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: Building): lightuserdata",
-      "member": "getRootNode"
-    },
-    {
       "category": "binding_converts",
       "class": "Building",
       "expected": "fun(Ogre.Vector3): Ogre.Vector3",
@@ -9387,23 +9301,6 @@
       "member": "serialise"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Building",
-      "expected": "fun(Ogre.MovableObject): string",
-      "header": "std::string getEntityMaterialName(Ogre::MovableObject* obj)",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.MovableObject",
-          "position": "param 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(obj: lightuserdata): string",
-      "member": "getEntityMaterialName"
-    },
-    {
       "category": "enum_typed_as_integer",
       "class": "Building",
       "expected": "BuildingClassType",
@@ -9465,15 +9362,6 @@
       "kind": "property",
       "lua": "table",
       "member": "positionMarker"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Building",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "rootNode"
     },
     {
       "category": "unmapped_header_type",
@@ -9620,40 +9508,6 @@
       "member": "getCameraPos"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CameraClass",
-      "expected": "fun(): Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode* getCenterNode() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.SceneNode|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: CameraClass): lightuserdata",
-      "member": "getCenterNode"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CameraClass",
-      "expected": "fun(): Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode* getCameraNode() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.SceneNode|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: CameraClass): lightuserdata",
-      "member": "getCameraNode"
-    },
-    {
       "category": "binding_converts",
       "class": "CameraClass",
       "expected": "fun(Ogre.Vector3)",
@@ -9711,33 +9565,6 @@
       "member": "intersectScreenEdge"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CameraClass",
-      "expected": "Ogre.Camera|nil",
-      "header": "Ogre::Camera*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "camera"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CameraClass",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "center"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CameraClass",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "node"
-    },
-    {
       "category": "binding_converts",
       "class": "CameraClass",
       "expected": "Ogre.Vector3",
@@ -9745,15 +9572,6 @@
       "kind": "property",
       "lua": "table",
       "member": "objectCurrentlyFollowingOffset"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CameraClass",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "rotationMarker"
     },
     {
       "category": "enum_typed_as_integer",
@@ -11574,23 +11392,6 @@
       "member": "teleport"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Character",
-      "expected": "fun(): Ogre.Aabb",
-      "header": "const Ogre::Aabb& getAABB() const override",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Aabb",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: Character): lightuserdata",
-      "member": "getAABB"
-    },
-    {
       "category": "binding_shape_differs",
       "class": "Character",
       "expected": "fun(Lektor<hand>): Lektor<hand>",
@@ -11996,24 +11797,6 @@
     {
       "category": "binding_pushes_raw_pointer",
       "class": "CharacterEditWindow",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "characterPositionNode"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CharacterEditWindow",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "characterRotationNode"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CharacterEditWindow",
       "expected": "AnimationData|nil",
       "header": "AnimationData*",
       "kind": "property",
@@ -12059,24 +11842,6 @@
     {
       "category": "binding_pushes_raw_pointer",
       "class": "CharacterEditWindow",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "editorRootNode"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CharacterEditWindow",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "platform"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CharacterEditWindow",
       "expected": "OgreVector<GameDataReference>|nil",
       "header": "const Ogre::vector<GameDataReference>::type*",
       "kind": "property",
@@ -12091,15 +11856,6 @@
       "kind": "property",
       "lua": "OgreFastArray<lightuserdata>",
       "member": "racesGroups"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "CharacterEditWindow",
-      "expected": "Ogre.CompositorWorkspace|nil",
-      "header": "Ogre::CompositorWorkspace*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "workspace"
     },
     {
       "category": "enum_typed_as_integer",
@@ -14093,41 +13849,7 @@
       "member": "operator_eq"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "EntData",
-      "expected": "fun(): Ogre.Entity|nil",
-      "header": "Ogre::Entity* createEntity1()",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: EntData): lightuserdata",
-      "member": "createEntity1"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "EntData",
-      "expected": "fun(): Ogre.Entity|nil",
-      "header": "Ogre::Entity* createEntity2()",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: EntData): lightuserdata",
-      "member": "createEntity2"
-    },
-    {
-      "category": "multiple",
+      "category": "binding_converts",
       "class": "EntData",
       "expected": "fun(Ogre.Vector3): Ogre.Entity|nil",
       "header": "Ogre::Entity* selectBiomeEntity(const Ogre::Vector3& position)",
@@ -14137,35 +13859,11 @@
           "category": "binding_converts",
           "expected": "Ogre.Vector3",
           "position": "param 1"
-        },
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity|nil",
-          "position": "return 1"
         }
       ],
       "kind": "method",
-      "lua": "fun(self: EntData, position: table): lightuserdata",
+      "lua": "fun(self: EntData, position: table): Ogre.Entity|nil",
       "member": "selectBiomeEntity"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "EntData",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "entity1"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "EntData",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "entity2"
     },
     {
       "category": "binding_converts",
@@ -14526,32 +14224,6 @@
       "member": "biomeTerritories"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FarmBatch",
-      "expected": "fun(Ogre.ResourcePtr, lightuserdata)",
-      "header": "void meshLoaded(Ogre::SharedPtr<Ogre::Resource> _a1, void* entityData)",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.ResourcePtr",
-          "position": "param 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: FarmBatch, arg1: lightuserdata, entityData: lightuserdata)",
-      "member": "meshLoaded"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FarmBatch",
-      "expected": "Ogre.MeshPtr",
-      "header": "Ogre::SharedPtr<Ogre::Mesh>",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "geometry"
-    },
-    {
       "category": "no_header_declaration",
       "class": "FarmBuilding",
       "cpp": "GameData::getYieldChancePerCrop",
@@ -14626,24 +14298,6 @@
       "member": "clickHull"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FarmBuilding",
-      "expected": "Ogre.MaterialPtr",
-      "header": "Ogre::SharedPtr<Ogre::Material>",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "material"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FarmBuilding",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "plantEntity"
-    },
-    {
       "category": "no_header_declaration",
       "class": "FarmBuilding_Plant",
       "cpp": "FarmBuilding::Plant::operator==",
@@ -14659,15 +14313,6 @@
       "kind": "property",
       "lua": "table",
       "member": "position"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FarmBuilding_PlantSource",
-      "expected": "Ogre.MeshPtr",
-      "header": "Ogre::SharedPtr<Ogre::Mesh>",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "mesh"
     },
     {
       "category": "enum_typed_as_integer",
@@ -15013,15 +14658,6 @@
       "kind": "method",
       "lua": "fun(self: Footprint, arg1: Footprint): Footprint",
       "member": "operator_assign"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Footprint",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "ent"
     },
     {
       "category": "binding_converts",
@@ -16024,15 +15660,6 @@
       "kind": "property",
       "lua": "lightuserdata",
       "member": "nodeList"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "GameWorld",
-      "expected": "Ogre.Log|nil",
-      "header": "Ogre::Log*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "ogreLogger"
     },
     {
       "category": "binding_converts",
@@ -17329,23 +16956,6 @@
       "member": "setPositionRotation"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Item",
-      "expected": "fun(): Ogre.Entity|nil",
-      "header": "Ogre::Entity* getEntity() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity|nil",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: Item): lightuserdata",
-      "member": "getEntity"
-    },
-    {
       "category": "enum_typed_as_integer",
       "class": "Item",
       "expected": "fun(GameDataContainer, itemType): GameData|nil",
@@ -17405,61 +17015,12 @@
       "member": "serialise"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Item",
-      "expected": "fun(Ogre.Entity, Ogre.SceneNode)",
-      "header": "void createItemEntityCallback_Equipping(Ogre::Entity* ent, Ogre::SceneNode* node)",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity",
-          "position": "param 1"
-        },
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.SceneNode",
-          "position": "param 2"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: Item, ent: lightuserdata, node: lightuserdata)",
-      "member": "createItemEntityCallback_Equipping"
-    },
-    {
       "category": "no_header_declaration",
       "class": "Item",
       "cpp": "hand::findProperOwner",
       "kind": "method",
       "lua": "fun(arg1: RootObject|hand): hand",
       "member": "findProperOwner"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Item",
-      "expected": "fun(Ogre.Entity)",
-      "header": "void itemEntityCreated(Ogre::Entity* _a1)",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity",
-          "position": "param 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: Item, arg1: lightuserdata)",
-      "member": "itemEntityCreated"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Item",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "loadingEntity"
     },
     {
       "category": "unmapped_header_type",
@@ -17469,15 +17030,6 @@
       "kind": "property",
       "lua": "lightuserdata",
       "member": "physical"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Item",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "physicalEntity"
     },
     {
       "category": "no_header_declaration",
@@ -17501,23 +17053,6 @@
       "kind": "property",
       "lua": "integer",
       "member": "objectType"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "KingOfRenderThread",
-      "expected": "fun(string, Ogre.Entity)",
-      "header": "void analyseModel(const std::string& name, Ogre::Entity* model)",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity",
-          "position": "param 2"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: KingOfRenderThread, arg1: string, model: lightuserdata)",
-      "member": "analyseModel"
     },
     {
       "category": "enum_typed_as_integer",
@@ -17550,7 +17085,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(self: KingOfRenderThread, x: number, z: number, rad: number, arg4: number, UVOffset: iVector2, arg6: string, slowSpreading?: boolean)",
+      "lua": "fun(self: KingOfRenderThread, x: number, z: number, rad: number, rotationAngle: number, UVOffset: iVector2, arg6: string, slowSpreading?: boolean)",
       "member": "addTerrainBloodSplat"
     },
     {
@@ -17570,24 +17105,6 @@
       "kind": "property",
       "lua": "lightuserdata",
       "member": "panel"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "LevelEditor",
-      "expected": "Ogre.ManualObject|nil",
-      "header": "Ogre::ManualObject*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "roadMakerMO"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "LevelEditor",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "roadMarker"
     },
     {
       "category": "unmapped_header_type",
@@ -17654,15 +17171,6 @@
       "kind": "method",
       "lua": "fun(self: LightBuilding, container: GameDataContainer, refList: GameData, offsetPosToSubtract: lightuserdata): GameSaveState",
       "member": "serialise"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "LightEnt",
-      "expected": "Ogre.Light|nil",
-      "header": "Ogre::Light*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "light"
     },
     {
       "category": "unmapped_header_type",
@@ -21236,7 +20744,7 @@
       "member": "taskMutex"
     },
     {
-      "category": "binding_pushes_raw_pointer",
+      "category": "type_mismatch",
       "class": "NavMeshGenerator_Task",
       "expected": "Ogre.Aabb",
       "header": "Ogre::Aabb",
@@ -21337,24 +20845,6 @@
       "kind": "method",
       "lua": "fun(self: NavMesh_BuildingInfo, arg1: NavMesh_BuildingInfo): boolean",
       "member": "operator_eq"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "NavMesh_BuildingInfo",
-      "expected": "Ogre.Aabb",
-      "header": "Ogre::Aabb",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "bounds"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "NavMesh_NavMeshMessage",
-      "expected": "Ogre.Aabb",
-      "header": "Ogre::Aabb",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "bounds"
     },
     {
       "category": "enum_typed_as_integer",
@@ -22088,7 +21578,7 @@
       "member": "particles"
     },
     {
-      "category": "binding_pushes_raw_pointer",
+      "category": "type_mismatch",
       "class": "ParticlePool_ParticleData",
       "expected": "Ogre.SceneNode|nil",
       "header": "Ogre::SceneNode*",
@@ -22104,15 +21594,6 @@
       "kind": "property",
       "lua": "lightuserdata|nil",
       "member": "particle"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "PhysicalEntity",
-      "expected": "Ogre.MovableObject|nil",
-      "header": "Ogre::MovableObject*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "ent"
     },
     {
       "category": "binding_pushes_raw_pointer",
@@ -22657,15 +22138,6 @@
       "kind": "property",
       "lua": "lightuserdata",
       "member": "currentSpawnArea"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Platoon",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "locatorModel"
     },
     {
       "category": "enum_typed_as_integer",
@@ -23328,15 +22800,6 @@
       "member": "centreOffset"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "PreviewBuilding",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "parentNode"
-    },
-    {
       "category": "binding_converts",
       "class": "PreviewBuilding",
       "expected": "Ogre.Vector3",
@@ -23598,62 +23061,6 @@
       "member": "statMods"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RagdollAnimation",
-      "expected": "fun(Ogre.Entity, Ogre.OldSkeletonInstance, Ogre.Animation, number)",
-      "header": "void setTargetAnimation(Ogre::Entity* ent, Ogre::OldSkeletonInstance* skel, Ogre::Animation* animation, float duration)",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Entity",
-          "position": "param 1"
-        },
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.OldSkeletonInstance",
-          "position": "param 2"
-        },
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Animation",
-          "position": "param 3"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: RagdollAnimation, ent: lightuserdata, skel: lightuserdata, animation: lightuserdata, duration: number)",
-      "member": "setTargetAnimation"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RagdollAnimation",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "entity"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RagdollAnimation",
-      "expected": "Ogre.OldSkeletonInstance|nil",
-      "header": "Ogre::OldSkeletonInstance*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "skeleton"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RagdollAnimation.RagdollAnimationTrack",
-      "expected": "Ogre.OldBone|nil",
-      "header": "Ogre::OldBone*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "bone"
-    },
-    {
       "category": "binding_converts",
       "class": "RagdollAnimation.RagdollAnimationTrack",
       "expected": "Ogre.Vector3",
@@ -23904,13 +23311,30 @@
       "member": "entity"
     },
     {
-      "category": "binding_pushes_raw_pointer",
+      "category": "type_mismatch",
       "class": "ResourceLoadRequestTexture",
       "expected": "Ogre.TextureUnitState|nil",
       "header": "Ogre::TextureUnitState*",
       "kind": "property",
       "lua": "lightuserdata|nil",
       "member": "textureUnitState"
+    },
+    {
+      "category": "enum_typed_as_integer",
+      "class": "ResourceLoader",
+      "expected": "fun(Ogre.SceneNode, SceneMemoryMgrTypes): Ogre.SceneNode|nil",
+      "header": "Ogre::SceneNode* getSceneNode(Ogre::SceneNode* parent, Ogre::SceneMemoryMgrTypes type)",
+      "issues": [
+        {
+          "actual": "integer",
+          "category": "enum_typed_as_integer",
+          "expected": "SceneMemoryMgrTypes",
+          "position": "param 2"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: ResourceLoader, parent: Ogre.SceneNode, type: integer): Ogre.SceneNode|nil",
+      "member": "getSceneNode"
     },
     {
       "category": "unmapped_header_type",
@@ -23920,15 +23344,6 @@
       "kind": "property",
       "lua": "lightuserdata",
       "member": "loadingMeshQueueMutex"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "ResourceLoader",
-      "expected": "Ogre.SceneManager|nil",
-      "header": "Ogre::SceneManager*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "sceneManager"
     },
     {
       "category": "unmapped_header_type",
@@ -24156,23 +23571,6 @@
       "kind": "method",
       "lua": "fun(self: RootObject, type: integer, what: integer, strength: number)",
       "member": "notifyEffect"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RootObject",
-      "expected": "fun(): Ogre.Aabb",
-      "header": "const Ogre::Aabb& getAABB() const",
-      "issues": [
-        {
-          "actual": "lightuserdata",
-          "category": "binding_pushes_raw_pointer",
-          "expected": "Ogre.Aabb",
-          "position": "return 1"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: RootObject): lightuserdata",
-      "member": "getAABB"
     },
     {
       "category": "enum_typed_as_integer",
@@ -26287,15 +25685,6 @@
       "member": "mBloodCamera"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "Terrain",
-      "expected": "Ogre.Camera|nil",
-      "header": "const Ogre::Camera*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "mCamera"
-    },
-    {
       "category": "binding_converts",
       "class": "Terrain",
       "expected": "Ogre.Vector3",
@@ -26341,7 +25730,7 @@
       "member": "mTerrain"
     },
     {
-      "category": "binding_pushes_raw_pointer",
+      "category": "type_mismatch",
       "class": "Terrain_BloodQueue",
       "expected": "Ogre.TexturePtr",
       "header": "Ogre::SharedPtr<Ogre::Texture>",
@@ -27111,15 +26500,6 @@
       "member": "count"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "TownBase",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "entityMarker"
-    },
-    {
       "category": "unmapped_header_type",
       "class": "TownBase",
       "expected": "?NestBatcher*",
@@ -27183,6 +26563,29 @@
       "kind": "method",
       "lua": "fun(self: TownBase_ResidentData, arg1: TownBase_ResidentData): TownBase_ResidentData",
       "member": "operator_assign"
+    },
+    {
+      "category": "multiple",
+      "class": "TownBuildingsManager",
+      "expected": "fun(Building, Ogre.MovableObject)",
+      "header": "void removeEntity(Building* building, Ogre::MovableObject* entity)",
+      "issues": [
+        {
+          "actual": 1,
+          "category": "params_missing",
+          "expected": 2,
+          "position": null
+        },
+        {
+          "actual": 1,
+          "category": "binding_shape_differs",
+          "expected": 2,
+          "position": null
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: TownBuildingsManager, arg1: Building)",
+      "member": "removeEntity"
     },
     {
       "category": "unmapped_header_type",
@@ -27486,24 +26889,6 @@
       "kind": "property",
       "lua": "table",
       "member": "lastMouse"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "TransformWindow",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "node"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "TransformWindow",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "parentNode"
     },
     {
       "category": "unmapped_header_type",
@@ -28235,13 +27620,38 @@
       "member": "readFile"
     },
     {
-      "category": "binding_pushes_raw_pointer",
+      "category": "binding_converts",
       "class": "UtilityT",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "marker"
+      "expected": "fun(Ogre.Vector3, Ogre.Quaternion, Ogre.SceneNode): Ogre.Entity|nil",
+      "header": "Ogre::Entity* placeOrientedMarker(const Ogre::Vector3& pos, const Ogre::Quaternion& rot, Ogre::SceneNode* attach)",
+      "issues": [
+        {
+          "actual": "table",
+          "category": "binding_converts",
+          "expected": "Ogre.Vector3",
+          "position": "param 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: UtilityT, pos: table, rot: Ogre.Quaternion, attach: Ogre.SceneNode): Ogre.Entity|nil",
+      "member": "placeOrientedMarker"
+    },
+    {
+      "category": "binding_converts",
+      "class": "UtilityT",
+      "expected": "fun(Ogre.Vector3, Ogre.SceneNode)",
+      "header": "void placeBox(Ogre::Vector3 pos, Ogre::SceneNode* attach)",
+      "issues": [
+        {
+          "actual": "table",
+          "category": "binding_converts",
+          "expected": "Ogre.Vector3",
+          "position": "param 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: UtilityT, pos: table, attach: Ogre.SceneNode)",
+      "member": "placeBox"
     },
     {
       "category": "binding_converts",
@@ -29931,14 +29341,14 @@
       "member": "getMemoryStatistics"
     },
     {
-      "category": "type_mismatch",
+      "category": "binding_converts",
       "class": "hkResult",
       "expected": "fun(hkResultEnum): boolean",
       "header": "bool operator==(hkResultEnum e) const",
       "issues": [
         {
           "actual": "hkResult|integer",
-          "category": "type_mismatch",
+          "category": "binding_converts",
           "expected": "hkResultEnum",
           "position": "param 1"
         }
@@ -29948,14 +29358,14 @@
       "member": "operator_eq"
     },
     {
-      "category": "type_mismatch",
+      "category": "binding_converts",
       "class": "hkResult",
       "expected": "fun(hkResultEnum): boolean",
       "header": "bool operator!=(hkResultEnum e) const",
       "issues": [
         {
           "actual": "hkResult|integer",
-          "category": "type_mismatch",
+          "category": "binding_converts",
           "expected": "hkResultEnum",
           "position": "param 1"
         }
@@ -30203,22 +29613,23 @@
   },
   "schema_version": 2,
   "summary": {
-    "binding_converts": 745,
-    "binding_pushes_raw_pointer": 120,
-    "binding_shape_differs": 201,
-    "blocking_issues": 2,
+    "binding_converts": 749,
+    "binding_pushes_raw_pointer": 59,
+    "binding_shape_differs": 202,
+    "blocking_issues": 5,
     "constants": 43,
     "constants_matching_class_index": 43,
-    "container_methods_typed": 1134,
-    "enum_typed_as_integer": 479,
-    "methods": 8714,
-    "methods_matching_header": 4972,
+    "container_methods_typed": 1172,
+    "enum_typed_as_integer": 480,
+    "methods": 8796,
+    "methods_matching_header": 5029,
     "methods_matching_provenance": 1209,
     "no_header_declaration": 223,
-    "properties": 3745,
-    "properties_matching_header": 3054,
+    "params_missing": 1,
+    "properties": 3763,
+    "properties_matching_header": 3111,
     "properties_matching_provenance": 28,
-    "type_mismatch": 2,
+    "type_mismatch": 4,
     "unmapped_header_type": 353
   }
 }

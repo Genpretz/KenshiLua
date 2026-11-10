@@ -1,6 +1,10 @@
 #include "pch.h"
 #include "kenshi\terrain.h"
 #include "TerrainBinding.h"
+#include "Bindings/Ogre/AxisAlignedBoxBinding.h"
+#include "Bindings/Ogre/CameraBinding.h"
+#include "Bindings/Ogre/MaterialPtrBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -16,7 +20,8 @@ static int Terrain_get_mCamera(lua_State* L)
 {
     Terrain* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Terrain is nil");
-    lua_pushlightuserdata(L, (void*)instance->mCamera);
+    if (!instance->mCamera) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Camera>(L, const_cast<Ogre::Camera*>(instance->mCamera), CameraBinding::getMetatableName());
     return 1;
 }
 
@@ -26,6 +31,13 @@ static int Terrain_get_mCameraPosition(lua_State* L)
     if (!instance) return luaL_error(L, "Terrain is nil");
     pushVector3(L, instance->mCameraPosition);
     return 1;
+}
+
+static int Terrain_get_mBounds(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    return pushValue<Ogre::AxisAlignedBox>(L, instance->mBounds, AxisAlignedBoxBinding::getMetatableName());
 }
 
 static int Terrain_get_mStream(lua_State* L)
@@ -140,6 +152,13 @@ static int Terrain_get_mMaterialDistance(lua_State* L)
     return 1;
 }
 
+static int Terrain_get_mDefaultMaterial(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, instance->mDefaultMaterial, MaterialPtrBinding::getMetatableName());
+}
+
 static int Terrain_get_mHeightCacheSize(lua_State* L)
 {
     Terrain* instance = getInstance(L, 1);
@@ -180,6 +199,13 @@ static int Terrain_get_mHeightCache(lua_State* L)
     return 1;
 }
 
+static int Terrain_get_mBloodMaterial(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, instance->mBloodMaterial, MaterialPtrBinding::getMetatableName());
+}
+
 static int Terrain_get_mBloodCamera(lua_State* L)
 {
     Terrain* instance = getInstance(L, 1);
@@ -189,11 +215,27 @@ static int Terrain_get_mBloodCamera(lua_State* L)
 }
 
 // --- Setters for Terrain ---
+static int Terrain_set_mCamera(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    instance->mCamera = readOgreObjectCompat<Ogre::Camera>(L, 2, CameraBinding::getMetatableName(), "Terrain.mCamera");
+    return 0;
+}
+
 static int Terrain_set_mCameraPosition(lua_State* L)
 {
     Terrain* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Terrain is nil");
     if (!readVector3(L, 2, instance->mCameraPosition)) return luaL_argerror(L, 2, "Vector3 table expected");
+    return 0;
+}
+
+static int Terrain_set_mBounds(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    instance->mBounds = *checkObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName());
     return 0;
 }
 
@@ -293,6 +335,14 @@ static int Terrain_set_mMaterialDistance(lua_State* L)
     return 0;
 }
 
+static int Terrain_set_mDefaultMaterial(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    instance->mDefaultMaterial = *checkObject<Ogre::SharedPtr<Ogre::Material> >(L, 2, MaterialPtrBinding::getMetatableName());
+    return 0;
+}
+
 static int Terrain_set_mHeightCacheSize(lua_State* L)
 {
     Terrain* instance = getInstance(L, 1);
@@ -326,6 +376,23 @@ static int Terrain_set_mCachePositionY(lua_State* L)
     return 0;
 }
 
+static int Terrain_set_mBloodMaterial(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+    instance->mBloodMaterial = *checkObject<Ogre::SharedPtr<Ogre::Material> >(L, 2, MaterialPtrBinding::getMetatableName());
+    return 0;
+}
+
+int TerrainBinding::getBoundingBox(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+
+    const Ogre::AxisAlignedBox& result = instance->getBoundingBox();
+    return pushValue<Ogre::AxisAlignedBox>(L, result, AxisAlignedBoxBinding::getMetatableName());
+}
+
 int TerrainBinding::getBoundingRadius(lua_State* L)
 {
     Terrain* instance = getInstance(L, 1);
@@ -346,12 +413,20 @@ int TerrainBinding::getMovableType(lua_State* L)
     return 1;
 }
 
+int TerrainBinding::_notifyCurrentCamera(lua_State* L)
+{
+    Terrain* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "Terrain is nil");
+
+    Ogre::Camera* camera = readOgreObjectCompat<Ogre::Camera>(L, 2, CameraBinding::getMetatableName(), "Terrain:_notifyCurrentCamera");
+    instance->_notifyCurrentCamera(camera);
+    return 0;
+}
+
 /*
 Skipped methods needing manual binding:
-  line 22: const Ogre::AxisAlignedBox& getBoundingBox(...) - reference return type
   line 24: void _updateRenderQueue(...) - unsupported arg type
   line 25: void visitRenderables(...) - unsupported arg type
-  line 26: void _notifyCurrentCamera(...) - unsupported arg type
   line 27: bool frameStarted(...) - unsupported arg type
   line 99: boost::function<Ogre::SharedPtr<Ogre::Material> __cdecl(...) - overloaded method
   line 100: boost::function<void __cdecl(...) - overloaded method
@@ -359,7 +434,6 @@ Skipped methods needing manual binding:
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
-  - Terrain_get_mCamera: const Ogre::Camera* (unbound pointer)
   - Terrain_get_mStream: TiffStream* (unbound pointer)
   - Terrain_get_mTerrain: Landscape* (unbound pointer)
   - Terrain_get_mHeightCache: float* (unbound pointer)
@@ -368,11 +442,8 @@ LIGHTUSERDATA DEPENDENCIES:
 
 /*
 Skipped properties needing manual binding:
-  line 83: mBounds (Ogre::AxisAlignedBox) - unsupported type
-  line 98: mDefaultMaterial (Ogre::SharedPtr<Ogre::Material>) - unsupported type
   line 129: mDecalQueue (std::vector<Terrain::BloodQueue>) - unsupported type
   line 130: mDecals (std::vector<TerrainDecal*>) - unsupported type
-  line 131: mBloodMaterial (Ogre::SharedPtr<Ogre::Material>) - unsupported type
 */
 
 int TerrainBinding::gc(lua_State* L)
@@ -396,8 +467,10 @@ void TerrainBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "getBoundingBox", TerrainBinding::getBoundingBox },
         { "getBoundingRadius", TerrainBinding::getBoundingRadius },
         { "getMovableType", TerrainBinding::getMovableType },
+        { "_notifyCurrentCamera", TerrainBinding::_notifyCurrentCamera },
         { 0, 0 }
     };
 
@@ -414,6 +487,7 @@ void TerrainBinding::registerBinding(lua_State* L)
     lua_newtable(L); // Create __getters table
     registerGetter(L, "mCamera", Terrain_get_mCamera);
     registerGetter(L, "mCameraPosition", Terrain_get_mCameraPosition);
+    registerGetter(L, "mBounds", Terrain_get_mBounds);
     registerGetter(L, "mStream", Terrain_get_mStream);
     registerGetter(L, "mTerrain", Terrain_get_mTerrain);
     registerGetter(L, "mSize", Terrain_get_mSize);
@@ -428,16 +502,20 @@ void TerrainBinding::registerBinding(lua_State* L)
     registerGetter(L, "mOffscreenLimit", Terrain_get_mOffscreenLimit);
     registerGetter(L, "mDrawableCount", Terrain_get_mDrawableCount);
     registerGetter(L, "mMaterialDistance", Terrain_get_mMaterialDistance);
+    registerGetter(L, "mDefaultMaterial", Terrain_get_mDefaultMaterial);
     registerGetter(L, "mHeightCacheSize", Terrain_get_mHeightCacheSize);
     registerGetter(L, "mHeightCacheBox", Terrain_get_mHeightCacheBox);
     registerGetter(L, "mCachePositionX", Terrain_get_mCachePositionX);
     registerGetter(L, "mCachePositionY", Terrain_get_mCachePositionY);
     registerGetter(L, "mHeightCache", Terrain_get_mHeightCache);
+    registerGetter(L, "mBloodMaterial", Terrain_get_mBloodMaterial);
     registerGetter(L, "mBloodCamera", Terrain_get_mBloodCamera);
     lua_setfield(L, -2, "__getters"); // Bind to metatable
 
     lua_newtable(L); // Create __setters table
+    registerSetter(L, "mCamera", Terrain_set_mCamera);
     registerSetter(L, "mCameraPosition", Terrain_set_mCameraPosition);
+    registerSetter(L, "mBounds", Terrain_set_mBounds);
     registerSetter(L, "mSize", Terrain_set_mSize);
     registerSetter(L, "mHeight", Terrain_set_mHeight);
     registerSetter(L, "mHeightScale", Terrain_set_mHeightScale);
@@ -450,14 +528,15 @@ void TerrainBinding::registerBinding(lua_State* L)
     registerSetter(L, "mOffscreenLimit", Terrain_set_mOffscreenLimit);
     registerSetter(L, "mDrawableCount", Terrain_set_mDrawableCount);
     registerSetter(L, "mMaterialDistance", Terrain_set_mMaterialDistance);
+    registerSetter(L, "mDefaultMaterial", Terrain_set_mDefaultMaterial);
     registerSetter(L, "mHeightCacheSize", Terrain_set_mHeightCacheSize);
     registerSetter(L, "mHeightCacheBox", Terrain_set_mHeightCacheBox);
     registerSetter(L, "mCachePositionX", Terrain_set_mCachePositionX);
     registerSetter(L, "mCachePositionY", Terrain_set_mCachePositionY);
+    registerSetter(L, "mBloodMaterial", Terrain_set_mBloodMaterial);
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 
-    // Wire up inheritance to Ogre::MovableObject
-    // setMetatableParent(L, TerrainBinding::getMetatableName(), Ogre::MovableObjectBinding::getMetatableName());
+    // Inheritance from Ogre::MovableObject is wired in RegisterBindings.cpp::registerInheritance()
 
     lua_pop(L, 1); // Pop the metatable off the stack
 }
