@@ -11,7 +11,7 @@ if character then
     end
 end
 
----@type lightuserdata
+---@type Ogre.MovableObject
 local movableObject
 local _material = Building.getEntityMaterialName(movableObject)
 local _spawning = TownBase.delayedSpawningChecks()
