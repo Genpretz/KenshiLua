@@ -7873,7 +7873,7 @@
             "description": "Represents an asynchronous background task for generating or rebuilding Havok navigation mesh tiles for a world zone.",
             "methods": {},
             "properties": {
-                "bounds": "Geometry bounds for the generation task. The lightuserdata points to the task's embedded `Ogre::Aabb`; assignment copies an `Ogre::Aabb` from the supplied address.",
+                "bounds": "Geometry bounds for the generation task, read as an `Ogre.Aabb` copy of the task's embedded box; assignment copies the supplied `Ogre.Aabb` into the task.",
                 "buildings": "Vector (lektor) of building entity handles included in this navmesh generation volume.",
                 "flags": "Bitmask flags controlling navmesh generation and obstacle processing options.",
                 "hash": "Unique hash identifying the static geometry state for this navmesh tile.",
@@ -10510,7 +10510,7 @@
                 "depth": "Layer depth or splat index for the blood decal on the terrain texture.",
                 "patch": "Terrain quadtree patch index where the blood decal is applied.",
                 "sector": "Terrain sector index containing the target terrain patch.",
-                "texture": "Address of the unbound Ogre texture shared pointer; writes always raise an error."
+                "texture": "Shared pointer to the blood decal's Ogre texture, read as an `Ogre.TexturePtr`; assignment copies the supplied shared pointer."
             }
         },
         "Terrain_Box": {

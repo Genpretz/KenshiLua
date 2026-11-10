@@ -29708,13 +29708,13 @@
         {
           "access": "readwrite",
           "name": "input1ItemIcon",
-          "type": "MyGUI.ImageBox|nil",
+          "type": "MyGUI.ImageBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
           "access": "readwrite",
           "name": "input1NameText",
-          "type": "MyGUI.TextBox|nil",
+          "type": "MyGUI.TextBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
@@ -29726,13 +29726,13 @@
         {
           "access": "readwrite",
           "name": "input1Progress",
-          "type": "MyGUI.ProgressBar|nil",
+          "type": "MyGUI.ProgressBar|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
           "access": "readwrite",
           "name": "input1StatusText",
-          "type": "MyGUI.TextBox|nil",
+          "type": "MyGUI.TextBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
@@ -29743,13 +29743,13 @@
         {
           "access": "readwrite",
           "name": "input2ItemIcon",
-          "type": "MyGUI.ImageBox|nil",
+          "type": "MyGUI.ImageBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
           "access": "readwrite",
           "name": "input2NameText",
-          "type": "MyGUI.TextBox|nil",
+          "type": "MyGUI.TextBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
@@ -29761,13 +29761,13 @@
         {
           "access": "readwrite",
           "name": "input2Progress",
-          "type": "MyGUI.ProgressBar|nil",
+          "type": "MyGUI.ProgressBar|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
           "access": "readwrite",
           "name": "input2StatusText",
-          "type": "MyGUI.TextBox|nil",
+          "type": "MyGUI.TextBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
@@ -29783,19 +29783,19 @@
         {
           "access": "readwrite",
           "name": "outputItemIcon",
-          "type": "MyGUI.ImageBox|nil",
+          "type": "MyGUI.ImageBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
           "access": "readwrite",
           "name": "outputNameText",
-          "type": "MyGUI.TextBox|nil",
+          "type": "MyGUI.TextBox|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
           "access": "readwrite",
           "name": "outputProgress",
-          "type": "MyGUI.ProgressBar|nil",
+          "type": "MyGUI.ProgressBar|MyGUI.Widget|nil",
           "type_source": "setter"
         },
         {
@@ -33860,8 +33860,8 @@
             "params": [
               {
                 "name": "entity",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               }
             ],
             "returns": [],
@@ -33881,8 +33881,8 @@
               },
               {
                 "name": "ent",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "instanced",
@@ -33919,8 +33919,8 @@
               },
               {
                 "name": "parentNode",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               },
               {
                 "name": "renderQueueGroup",
@@ -33957,8 +33957,8 @@
               },
               {
                 "name": "parentNode",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               },
               {
                 "name": "renderQueueGroup",
@@ -33990,8 +33990,8 @@
               },
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],
@@ -34006,8 +34006,8 @@
             "params": [
               {
                 "name": "obj",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               }
             ],
             "returns": [
@@ -60255,13 +60255,13 @@
             "params": [
               {
                 "name": "ent",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],
@@ -60276,13 +60276,13 @@
             "params": [
               {
                 "name": "ent",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],
@@ -79827,13 +79827,13 @@
             "params": [
               {
                 "name": "mRoot",
-                "optional": false,
-                "type": "Ogre.Root"
+                "optional": true,
+                "type": "Ogre.Root|nil"
               },
               {
                 "name": "window",
-                "optional": false,
-                "type": "Ogre.RenderWindow"
+                "optional": true,
+                "type": "Ogre.RenderWindow|nil"
               }
             ],
             "returns": [],
@@ -85238,7 +85238,7 @@
               {
                 "name": "obj",
                 "optional": true,
-                "type": "GameData|Ogre.MovableObject|RootObject|TownBuildingsManager"
+                "type": "GameData|Ogre.MovableObject|RootObject|TownBuildingsManager|nil"
               },
               {
                 "name": "justUnloaded",
@@ -99852,13 +99852,13 @@
             "params": [
               {
                 "name": "ent",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],
@@ -99873,13 +99873,13 @@
             "params": [
               {
                 "name": "ent",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],
@@ -99957,12 +99957,11 @@
             "params": [
               {
                 "name": "arg1",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               }
             ],
-            "returns": [],
-            "type_source": "header"
+            "returns": []
           },
           "static": false
         },
@@ -99973,12 +99972,11 @@
             "params": [
               {
                 "name": "arg1",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               }
             ],
-            "returns": [],
-            "type_source": "header"
+            "returns": []
           },
           "static": false
         }
@@ -100544,8 +100542,8 @@
               },
               {
                 "name": "model",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               }
             ],
             "returns": [],
@@ -100622,7 +100620,7 @@
               {
                 "name": "rotationAngle",
                 "optional": false,
-                "type": "number"
+                "type": "Ogre.Degree|Ogre.Radian|number"
               },
               {
                 "name": "UVOffset",
@@ -140615,18 +140613,18 @@
             "params": [
               {
                 "name": "ent",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "skel",
-                "optional": false,
-                "type": "Ogre.OldSkeletonInstance"
+                "optional": true,
+                "type": "Ogre.OldSkeletonInstance|nil"
               },
               {
                 "name": "animation",
-                "optional": false,
-                "type": "Ogre.Animation"
+                "optional": true,
+                "type": "Ogre.Animation|nil"
               },
               {
                 "name": "duration",
@@ -142943,8 +142941,8 @@
             "params": [
               {
                 "name": "arg1",
-                "optional": false,
-                "type": "Ogre.Light|Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.Light|Ogre.SceneNode|nil"
               },
               {
                 "name": "arg2",
@@ -145251,8 +145249,8 @@
               },
               {
                 "name": "textureUnit",
-                "optional": false,
-                "type": "Ogre.TextureUnitState"
+                "optional": true,
+                "type": "Ogre.TextureUnitState|nil"
               },
               {
                 "name": "arg4",
@@ -145272,8 +145270,8 @@
             "params": [
               {
                 "name": "entity",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               }
             ],
             "returns": [
@@ -145290,8 +145288,8 @@
             "params": [
               {
                 "name": "parent",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               },
               {
                 "name": "type",
@@ -145314,8 +145312,8 @@
             "params": [
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],
@@ -145330,8 +145328,8 @@
             "params": [
               {
                 "name": "entity",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               }
             ],
             "returns": [],
@@ -166700,12 +166698,11 @@
             "params": [
               {
                 "name": "arg1",
-                "optional": false,
-                "type": "Ogre.Camera"
+                "optional": true,
+                "type": "Ogre.Camera|nil"
               }
             ],
-            "returns": [],
-            "type_source": "header"
+            "returns": []
           },
           "static": false
         }
@@ -175149,8 +175146,8 @@
               },
               {
                 "name": "obj",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               },
               {
                 "name": "floor",
@@ -175184,6 +175181,11 @@
                 "name": "arg1",
                 "optional": false,
                 "type": "Building"
+              },
+              {
+                "name": "arg2",
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               }
             ],
             "returns": []
@@ -175202,8 +175204,8 @@
               },
               {
                 "name": "entity",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               },
               {
                 "name": "floor",
@@ -175228,8 +175230,8 @@
               },
               {
                 "name": "entity",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               },
               {
                 "name": "floor",
@@ -181995,8 +181997,8 @@
             "params": [
               {
                 "name": "node",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               },
               {
                 "name": "bStatic",
@@ -182026,8 +182028,8 @@
               },
               {
                 "name": "attach",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [
@@ -182050,8 +182052,8 @@
               },
               {
                 "name": "attach",
-                "optional": false,
-                "type": "Ogre.SceneNode"
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
               }
             ],
             "returns": [],

@@ -3641,10 +3641,6 @@
           "type": "table"
         },
         {
-          "name": "bounds",
-          "type": "lightuserdata"
-        },
-        {
           "name": "mesh",
           "type": "lightuserdata|nil"
         },
@@ -5971,10 +5967,6 @@
         {
           "name": "isMaterialValid",
           "type": "fun(self: ResourceLoadRequestTexture): boolean"
-        },
-        {
-          "name": "textureUnitState",
-          "type": "lightuserdata|nil"
         }
       ],
       "name": "ResourceLoadRequestTexture"
@@ -6109,10 +6101,6 @@
         {
           "name": "effectData",
           "type": "GameData|nil"
-        },
-        {
-          "name": "node",
-          "type": "lightuserdata|nil"
         }
       ],
       "name": "ParticlePool_ParticleData"
@@ -6408,10 +6396,6 @@
         {
           "name": "depth",
           "type": "integer"
-        },
-        {
-          "name": "texture",
-          "type": "lightuserdata"
         }
       ],
       "name": "Terrain_BloodQueue"

@@ -1000,11 +1000,89 @@ def lua_object_type(raw):
     return raw
 
 
+VALUE_READERS = {}
+VALUE_READER_DEFINITION = re.compile(
+    r"\bbool\s+(\w+Binding)::read\s*\(\s*lua_State\s*\*\s*\w+\s*,\s*int\s+(\w+)\s*,"
+)
+
+
+def reader_forms(body, idx):
+    """Lua forms a ``read(L, idx, T& out)`` helper accepts at its ``idx`` slot.
+
+    Each is a placeholder resolved in ``build_inventory``: ``ref:binding:Y`` for
+    an object tested against ``YBinding::getMetatableName()``, ``string`` for a
+    string test or read, ``number`` for a number test or read (``integer`` when
+    the number is cast to an integer type), ``boolean`` and ``table`` likewise.
+    """
+    slot = re.escape(idx)
+    forms = []
+
+    def add(form):
+        if form not in forms:
+            forms.append(form)
+
+    for match in re.finditer(
+        r"(?:testObject|checkObject)\s*<[^;]*?>\s*\(\s*L\s*,\s*" + slot
+        + r"\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName", body
+    ):
+        add("ref:binding:" + match.group(1))
+    if re.search(r"\blua_type\s*\(\s*L\s*,\s*" + slot + r"\s*\)\s*==\s*LUA_TSTRING"
+                 r"|\blua_(?:is|to|tol)string\s*\(\s*L\s*,\s*" + slot + r"\b"
+                 r"|\bluaL_check(?:l)?string\s*\(\s*L\s*,\s*" + slot + r"\b", body):
+        add("string")
+    if re.search(r"\blua_type\s*\(\s*L\s*,\s*" + slot + r"\s*\)\s*==\s*LUA_TNUMBER"
+                 r"|\blua_(?:is|to)number\s*\(\s*L\s*,\s*" + slot + r"\b"
+                 r"|\bluaL_checknumber\s*\(\s*L\s*,\s*" + slot + r"\b", body):
+        cast = re.search(
+            r"\(\s*(?:\w+::)?(?:u?int\w*|size_t|long|short|unsigned\s*\w*)\s*\)\s*lua_tonumber\s*\(\s*L\s*,\s*"
+            + slot + r"\b", body
+        )
+        add("integer" if cast or re.search(r"\blua_tointeger\s*\(\s*L\s*,\s*" + slot + r"\b", body) else "number")
+    if re.search(r"\blua_type\s*\(\s*L\s*,\s*" + slot + r"\s*\)\s*==\s*LUA_TBOOLEAN"
+                 r"|\blua_toboolean\s*\(\s*L\s*,\s*" + slot + r"\b", body):
+        add("boolean")
+    if re.search(r"\blua_istable\s*\(\s*L\s*,\s*" + slot + r"\s*\)"
+                 r"|\b(?:read|check)(?:Vector[234]|Quaternion|ColourValue)\s*\(\s*L\s*,\s*" + slot + r"\b", body):
+        add("table")
+    return forms
+
+
+def index_value_readers(implementations):
+    """Record what each ``bool XBinding::read(L, idx, T&)`` helper accepts.
+
+    Generated value types (Ogre.Radian, Ogre.Degree, Ogre.IdString) read their
+    own userdata plus the forms their converting constructors take; a caller
+    ``XBinding::read(L, n, out)`` in a hand-written binding accepts that union.
+    """
+    VALUE_READERS.clear()
+    for implementation in implementations.values():
+        text = strip_cpp_comments(implementation["text"])
+        for match in VALUE_READER_DEFINITION.finditer(text):
+            body = find_function_body(text, match.group(0))
+            if body:
+                VALUE_READERS[match.group(1)] = reader_forms(body, match.group(2))
+
+
+def value_reader_types(binding):
+    """Placeholder union for ``XBinding::read(L, idx, out)``; the class itself when unknown."""
+    return "|".join(VALUE_READERS.get(binding) or ["ref:binding:" + binding])
+
+
 def infer_setter_value_types(body):
-    """Infer a property's Lua type from stack slot two in its setter."""
+    """Infer a property's Lua type from stack slot two in its setter.
+
+    Object reads yield ``ref:binding:`` placeholders (resolved in ``build_inventory``)
+    when the metatable argument names the binding, so a ``*checkObject<Ogre::Aabb>``
+    copy or a ``readOgreObjectCompat<Ogre::SceneNode>`` read is typed by its class.
+    """
     value_types = set()
     patterns = (
         (r"checkObject\s*<\s*([^>]+?)\s*>\s*\(\s*L\s*,\s*2", lambda m: lua_object_type(m.group(1))),
+        (r"(?:checkObject|testObject)\s*<[^;]*?>\s*\(\s*L\s*,\s*2\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
+         lambda m: "ref:binding:" + m.group(1)),
+        (r"\breadOgreObjectCompat\s*<[^;]*?>\s*\(\s*L\s*,\s*2\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
+         lambda m: "ref:binding:" + m.group(1) + "|nil"),
+        (r"\b([A-Za-z_]\w*Binding)::read\s*\(\s*L\s*,\s*2\s*,", lambda m: value_reader_types(m.group(1))),
         (r"luaL_(?:opt)?checkinteger\s*\(\s*L\s*,\s*2", lambda m: "integer"),
         (r"luaL_(?:opt)?checknumber\s*\(\s*L\s*,\s*2", lambda m: "number"),
         (r"luaL_(?:opt)?check(?:l)?string\s*\(\s*L\s*,\s*2", lambda m: "string"),
@@ -1014,6 +1092,9 @@ def infer_setter_value_types(body):
     for pattern, type_for in patterns:
         for match in re.finditer(pattern, body):
             value_types.add(type_for(match))
+    if "any" in value_types and len(value_types) > 1:
+        # An unparsed C++ type name next to a resolvable reference adds nothing.
+        value_types.discard("any")
     if value_types and re.search(r"lua_isnoneornil\s*\(\s*L\s*,\s*2", body):
         value_types.add("nil")
     return sorted(value_types)
@@ -1099,7 +1180,15 @@ STACK_READ_PATTERNS = (
     (r"(?:readVector\d|checkVector\d)\s*\(\s*L\s*,\s*(\d+)", lambda m: "table"),
     (r"lua_touserdata\s*\(\s*L\s*,\s*(\d+)", lambda m: "lightuserdata"),
     (r"LuaCodec\s*<\s*[^>]+>\s*::read\s*\(\s*L\s*,\s*(\d+)", lambda m: "any"),
+    # Typed Ogre userdata (or a registered derived type), nil, or the deprecated
+    # lightuserdata form (src/Compatibility/OgreLightuserdataCompat.h).
+    (r"\breadOgreObjectCompat\s*<\s*([^>]+?)\s*>\s*\(\s*L\s*,\s*(\d+)\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
+     lambda m: "ref:binding:" + m.group(3) + "|nil"),
+    # A generated value type's read helper accepts its own userdata and the
+    # forms its converting constructors take (see index_value_readers).
+    (r"\b([A-Za-z_]\w*Binding)::read\s*\(\s*L\s*,\s*(\d+)\s*,", lambda m: value_reader_types(m.group(1))),
 )
+COMPAT_READ = re.compile(r"\breadOgreObjectCompat\s*<[^;]*?>\s*\(\s*L\s*,\s*(\d+)\s*,")
 ERROR_RETURN = re.compile(r"\breturn\s+luaL_(?:error|argerror|typerror)\b")
 
 
@@ -1234,6 +1323,8 @@ def infer_method_signature(method, implementation, binding):
         max_index = max(args)
 
     dispatch_optional = dispatch_optional_slots(body, first_index)
+    # readOgreObjectCompat returns null for a nil or absent slot.
+    compat_optional = {int(index) for index in COMPAT_READ.findall(body)}
     params = []
     for index in range(first_index, max_index + 1):
         values = args.get(index, {"any"})
@@ -1242,6 +1333,7 @@ def infer_method_signature(method, implementation, binding):
         value_type = "any" if "any" in values else "|".join(sorted(values))
         optional = (
             index in dispatch_optional
+            or index in compat_optional
             or re.search(r"lua_gettop\s*\(\s*L\s*\)\s*>=\s*" + str(index), body)
             or re.search(r"luaL_opt\w+\s*\(\s*L\s*,\s*" + str(index) + r"\s*,", body)
             or re.search(r"lua_is(?:noneor)?nil\s*\(\s*L\s*,\s*" + str(index) + r"\s*\)", body)
@@ -1874,6 +1966,7 @@ def build_inventory():
     }
     classes = []
     provenance_entries = []
+    index_value_readers(implementations)
     for binding in sorted(reached):
         implementation = implementations.get(binding)
         if not implementation:
@@ -2086,7 +2179,7 @@ def build_inventory():
                 not return_types or return_types == {"MyGUI.Widget"}
             )
             if used_setter_types:
-                return_types = set(setter_types)
+                return_types = {resolve_placeholder(item, entry["lua_type"]) for item in setter_types}
             if return_types:
                 prop["type"] = "|".join(sorted(return_types))
                 if used_setter_types:

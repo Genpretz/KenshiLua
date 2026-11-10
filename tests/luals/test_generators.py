@@ -704,6 +704,86 @@ class BindingInventoryTests(unittest.TestCase):
         """
         self.assertEqual(set(), generate_binding_inventory.dispatch_optional_slots(guarded, 2))
 
+    def test_typed_ogre_readers_and_pushes_in_hand_written_bindings(self):
+        module = generate_binding_inventory
+        module.index_value_readers({
+            "RadianBinding": {"text": """
+                bool RadianBinding::read(lua_State* L, int idx, Ogre::Radian& out)
+                {
+                    Ogre::Radian* own = testObject<Ogre::Radian>(L, idx, RadianBinding::getMetatableName());
+                    if (own) { out = *own; return true; }
+                    Ogre::Degree* degree = testObject<Ogre::Degree>(L, idx, DegreeBinding::getMetatableName());
+                    if (degree) { out = Ogre::Radian(*degree); return true; }
+                    return false;
+                }
+            """},
+            "IdStringBinding": {"text": """
+                bool IdStringBinding::read(lua_State* L, int idx, Ogre::IdString& out)
+                {
+                    Ogre::IdString* own = testObject<Ogre::IdString>(L, idx, IdStringBinding::getMetatableName());
+                    if (own) { out = *own; return true; }
+                    if (lua_type(L, idx) == LUA_TSTRING) { out = Ogre::IdString(lua_tostring(L, idx)); return true; }
+                    if (lua_type(L, idx) == LUA_TNUMBER) { out = Ogre::IdString((Ogre::uint32)lua_tonumber(L, idx)); return true; }
+                    return false;
+                }
+            """},
+        })
+        self.addCleanup(module.VALUE_READERS.clear)
+        self.assertEqual({
+            "RadianBinding": ["ref:binding:RadianBinding", "ref:binding:DegreeBinding"],
+            "IdStringBinding": ["ref:binding:IdStringBinding", "string", "integer"],
+        }, module.VALUE_READERS)
+
+        body = """
+            Building* building = checkObject<Building>(L, 2, BuildingBinding::getMetatableName());
+            Ogre::MovableObject* entity = readOgreObjectCompat<Ogre::MovableObject>(L, 3, MovableObjectBinding::getMetatableName(), "site");
+            Ogre::Radian angle;
+            if (!RadianBinding::read(L, 4, angle)) return luaL_argerror(L, 4, "Ogre.Radian or Ogre.Degree expected");
+            Ogre::IdString id;
+            IdStringBinding::read(L, 5, id);
+            inst->bounds = *checkObject<Ogre::Aabb>(L, 6, AabbBinding::getMetatableName());
+            return 0;
+        """
+        reads = {}
+        for index, match, type_for in module.stack_reads(body):
+            reads.setdefault(index, set()).add(type_for(match))
+        self.assertEqual({"ref:binding:MovableObjectBinding|nil"}, reads[3])
+        self.assertEqual({"ref:binding:RadianBinding|ref:binding:DegreeBinding"}, reads[4])
+        self.assertEqual({"ref:binding:IdStringBinding|string|integer"}, reads[5])
+        # The dereferenced checkObject reads slot 6; its class comes from the metatable argument.
+        self.assertEqual({"any"}, reads[6])
+        self.assertIn((6, "ref:binding:AabbBinding"), list(module.object_reads(body)))
+        self.assertEqual({3}, {int(index) for index in module.COMPAT_READ.findall(body)})
+        self.assertEqual("ref:binding:UnknownBinding", module.value_reader_types("UnknownBinding"))
+
+        # Setters: the binding reference outranks the unparsed C++ name; the compat read adds nil.
+        self.assertEqual(["ref:binding:AabbBinding"], module.infer_setter_value_types(
+            "inst->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName()); return 0;"
+        ))
+        self.assertEqual(["ref:binding:SceneNodeBinding|nil"], module.infer_setter_value_types(
+            'inst->node = readOgreObjectCompat<Ogre::SceneNode>(L, 2, SceneNodeBinding::getMetatableName(), "site"); return 0;'
+        ))
+        self.assertEqual(["ref:binding:RadianBinding|ref:binding:DegreeBinding"], module.infer_setter_value_types(
+            "Ogre::Radian angle; if (!RadianBinding::read(L, 2, angle)) return luaL_argerror(L, 2, \"angle\"); return 0;"
+        ))
+
+        # Getters: typed pushes as the return expression and as a statement, shared pointers and hooks.
+        returns = module.infer_return_contract
+        self.assertEqual((["nil"], ["SceneNodeBinding"], [], [], False), returns("""
+            if (!inst->node) { lua_pushnil(L); return 1; }
+            pushObject<Ogre::SceneNode>(L, inst->node, SceneNodeBinding::getMetatableName());
+            return 1;
+        """))
+        self.assertEqual(([], ["AabbBinding"], [], [], False), returns(
+            "return pushValue<Ogre::Aabb>(L, inst->bounds, AabbBinding::getMetatableName());"
+        ))
+        self.assertEqual(([], ["TexturePtrBinding"], [], [], False), returns(
+            "return pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, inst->texture, TexturePtrBinding::getMetatableName());"
+        ))
+        self.assertEqual(["Ogre.MovableObject"], returns(
+            "OgreBindings::pushMovableObject(L, instance->ent); return 1;"
+        )[0])
+
     def test_mygui_value_bindings_keep_distinct_types(self):
         inventory = generate_binding_inventory.build_inventory()
         types = {entry["binding"]: entry["lua_type"] for entry in inventory["classes"]}

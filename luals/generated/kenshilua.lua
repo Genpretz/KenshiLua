@@ -4855,8 +4855,6 @@ taskPriority = {
 ---@field hash integer
 --- Translation offset supplied for this navigation-mesh generation task, exposed as a copied Vector3 table with `x`, `y`, and `z` components.
 ---@field offset table
---- Geometry bounds for the generation task. The lightuserdata points to the task's embedded `Ogre::Aabb`; assignment copies an `Ogre::Aabb` from the supplied address.
----@field bounds lightuserdata
 --- Havok navigation mesh associated with this generation task, exposed as borrowed opaque lightuserdata, or nil when no mesh is assigned.
 ---@field mesh lightuserdata|nil
 --- Pointer to the resulting NavInstance object containing the baked navigation mesh.
@@ -4865,6 +4863,8 @@ taskPriority = {
 ---@field flags integer
 --- Pointer to the next NavMeshGenerator_Task in the generation queue.
 ---@field next NavMeshGenerator_Task|nil
+--- Geometry bounds for the generation task, read as an `Ogre.Aabb` copy of the task's embedded box; assignment copies the supplied `Ogre.Aabb` into the task.
+---@field bounds Ogre.Aabb
 
 --- Spatial terrain chunk representing an individual zone tile within Kenshi's continuous 64x64 world grid. Manages heightmap data, PhysX collision sectors, multi-layer biome textures, scent tracking, and dynamic actor population. Coordinates directly with `ZoneManager` for master grid paging, `ZoneMapContent` for chunk entity instances, `ZoneSmell` for predator scent trails, and `MapFeatureList` for static geographical landmarks.
 ---@class ZoneMap
@@ -5172,7 +5172,7 @@ taskPriority = {
 --- Starts the world simulation engine, binding against the OGRE 3D graphics renderer and initializing physics and audio subsystems.
 ---@field start fun(self: GameWorld, _rend: lightuserdata): boolean
 --- Destroys an active world object, entity, or building manager and reclaims its memory.
----@field destroy fun(self: GameWorld, obj?: GameData|Ogre.MovableObject|RootObject|TownBuildingsManager, justUnloaded?: boolean, debugInfo?: string): boolean|nil
+---@field destroy fun(self: GameWorld, obj?: GameData|Ogre.MovableObject|RootObject|TownBuildingsManager|nil, justUnloaded?: boolean, debugInfo?: string): boolean|nil
 --- Resets the world engine, clearing all loaded entities, zones, and simulation state.
 ---@field resetGame fun(self: GameWorld)
 --- Clears and frees all active world entities, platoon rosters, zone data, and game state during session reset.
@@ -5870,7 +5870,7 @@ taskPriority = {
 ---@field createScrollBarAbs fun(self: ForgottenGUI, parent?: MyGUI.Widget, top: integer, left: integer, width: integer, height: integer, range: integer, value: integer): MyGUI.ScrollBar
 --- Creates a scrollable multi-item list box with normalized relative coordinates.
 ---@field createListbox fun(self: ForgottenGUI, parent?: MyGUI.Window, top: number, left: number, width: number, height: number): MyGUI.ListBox
----@field setup fun(self: ForgottenGUI, mRoot: Ogre.Root, window: Ogre.RenderWindow)
+---@field setup fun(self: ForgottenGUI, mRoot?: Ogre.Root|nil, window?: Ogre.RenderWindow|nil)
 ---@field showCharacterEditor fun(self: ForgottenGUI, characters: Lektor<Character>, mode: integer, races?: OgreVector<GameDataReference>)
 --- GUI display scaling vector factoring display resolution.
 ---@field Scale table
@@ -7813,7 +7813,7 @@ taskPriority = {
 --- Serializes the item into a savegame record, recording position, orientation, charges, quality, stolen status, and persistent anchor.
 ---@field serialise fun(self: Item, container: GameDataContainer, refList: GameData, offsetPosToSubtract: lightuserdata): GameSaveState
 --- Virtual callback invoked when attaching an item mesh to a character's skeleton or equipment attach node; base implementation is a no-op.
----@field createItemEntityCallback_Equipping fun(self: Item, ent: Ogre.Entity, node: Ogre.SceneNode)
+---@field createItemEntityCallback_Equipping fun(self: Item, ent?: Ogre.Entity|nil, node?: Ogre.SceneNode|nil)
 --- Registers theft of this item from an entity or storage container, tracing ownership through containers to find the true victim.
 ---@field notifyTheftFrom fun(self: Item, arg1: RootObject|hand)
 --- Static helper resolving true owner handle from a polymorphic `RootObject`, recursively resolving through containers.
@@ -7821,7 +7821,7 @@ taskPriority = {
 --- Sets the persistent anchor handle for this item.
 ---@field setPersistant fun(self: Item, arg1?: boolean|hand)
 --- Virtual event hook triggered after the OGRE visual entity is created; base implementation is a no-op.
----@field itemEntityCreated fun(self: Item, arg1: Ogre.Entity)
+---@field itemEntityCreated fun(self: Item, arg1?: Ogre.Entity|nil)
 --- Active simulation status flag indicating rigid body is instantiated in PhysX scene.
 ---@field _isPhysical boolean
 --- Asynchronous resource loading mutex flag preventing redundant mesh requests.
@@ -9131,10 +9131,10 @@ taskPriority = {
 ---@class ResourceLoadRequestTexture
 --- Returns true when the material is non-null and its shared-pointer reference count exceeds the resource system's retained-reference count plus one.
 ---@field isMaterialValid fun(self: ResourceLoadRequestTexture): boolean
---- Material texture slot that receives the loaded texture when the engine completes the request. Read-only borrowed `Ogre::TextureUnitState` lightuserdata, not a Lua texture object.
----@field textureUnitState lightuserdata|nil
 ---@field setTexture fun(self: ResourceLoadRequestTexture, texture: Ogre.TexturePtr)
 ---@field material Ogre.MaterialPtr
+--- Material texture slot that receives the loaded texture when the engine completes the request. Read-only borrowed `Ogre::TextureUnitState` lightuserdata, not a Lua texture object.
+---@field textureUnitState Ogre.TextureUnitState|nil
 
 --- Message box dialog layout derived from BaseLayout, displaying notifications, prompts, and modal confirmation buttons.
 ---@class Box : BaseLayout
@@ -9220,7 +9220,7 @@ taskPriority = {
 --- GameData template specifying the particle effect configuration.
 ---@field effectData GameData|nil
 --- Raw pointer (lightuserdata) to the Ogre::SceneNode hosting the particle effect.
----@field node lightuserdata|nil
+---@field node Ogre.SceneNode|nil
 
 --- Represents a single editable field row (label and edit widget) in the in-game GameData/FCS editor window.
 ---@class GameDataEditorWindow_DataItem
@@ -9375,8 +9375,8 @@ taskPriority = {
 ---@field sector integer
 --- Layer depth or splat index for the blood decal on the terrain texture.
 ---@field depth integer
---- Address of the unbound Ogre texture shared pointer; writes always raise an error.
----@field texture lightuserdata
+--- Shared pointer to the blood decal's Ogre texture, read as an `Ogre.TexturePtr`; assignment copies the supplied shared pointer.
+---@field texture Ogre.TexturePtr
 
 --- A 3-element integer tuple used for discrete grid coordinates, date/time values, or 3D integer indices. Brackets use Lua indices 1–3. The explicit subscript method uses SDK indices 0–2.
 ---@class TripleInt
@@ -10971,12 +10971,12 @@ taskPriority = {
 ---@field setAABB fun(self: Building, aabb: Ogre.Aabb)
 ---@field getBuildingPartMaterial fun(data: GameData, coloured: boolean, instanced: boolean, inside: boolean, pos: Ogre.Vector3): Ogre.MaterialPtr
 ---@field setBuildingPartMaterial fun(entity: Ogre.Entity, data: GameData, instanced: boolean, inside: boolean, pos: Ogre.Vector3)
----@field updateWorldAABB fun(self: Building, entity: Ogre.MovableObject)
----@field getPartMaterial fun(self: Building, matData: GameData, ent: Ogre.Entity, instanced?: boolean, inside?: boolean): Ogre.MaterialPtr
----@field loadPartEntity fun(self: Building, to: PhysicsCollection, part: GameData, parentNode: Ogre.SceneNode, renderQueueGroup: integer, flags: integer, fromParent?: GameData): PhysicalEntity
----@field loadEntity fun(self: Building, partData: GameData, parentNode: Ogre.SceneNode, renderQueueGroup: integer): Ogre.MovableObject
----@field loadInstances fun(self: Building, part: GameData, parent: PhysicalEntity, node: Ogre.SceneNode)
----@field findPhysicalEntity fun(self: Building, obj: Ogre.MovableObject): PhysicalEntity
+---@field updateWorldAABB fun(self: Building, entity?: Ogre.MovableObject|nil)
+---@field getPartMaterial fun(self: Building, matData: GameData, ent?: Ogre.Entity|nil, instanced?: boolean, inside?: boolean): Ogre.MaterialPtr
+---@field loadPartEntity fun(self: Building, to: PhysicsCollection, part: GameData, parentNode?: Ogre.SceneNode|nil, renderQueueGroup: integer, flags: integer, fromParent?: GameData): PhysicalEntity
+---@field loadEntity fun(self: Building, partData: GameData, parentNode?: Ogre.SceneNode|nil, renderQueueGroup: integer): Ogre.MovableObject
+---@field loadInstances fun(self: Building, part: GameData, parent: PhysicalEntity, node?: Ogre.SceneNode|nil)
+---@field findPhysicalEntity fun(self: Building, obj?: Ogre.MovableObject|nil): PhysicalEntity
 ---@field findPhysicalEntityInCollection fun(obj: Ogre.MovableObject, list: PhysicsCollection): PhysicalEntity
 ---@field AABB Ogre.Aabb
 --- Active construction progression, material delivery state, and dismantle tracking.
@@ -16206,7 +16206,7 @@ taskPriority = {
 --- Collects auxiliary text for the tooltip generation including localized descriptors or secondary attributes.
 ---@field getTooltipData2 fun(self: Crossbow, lines: OgreVector<StringPair>)
 --- Inherited API from `Item`. Virtual callback invoked when attaching an item mesh to a character's skeleton or equipment attach node; base implementation is a no-op.
----@field createItemEntityCallback_Equipping fun(self: Crossbow, ent: Ogre.Entity, node: Ogre.SceneNode)
+---@field createItemEntityCallback_Equipping fun(self: Crossbow, ent?: Ogre.Entity|nil, node?: Ogre.SceneNode|nil)
 --- Ranged weapon runtime attributes.
 ---@field gunClass lightuserdata
 
@@ -18479,10 +18479,10 @@ taskPriority = {
 ---@field error fun(self: KingOfRenderThread, arg1: string)
 ---@field errorD fun(self: KingOfRenderThread, arg1: string)
 ---@field loadTerrain fun(self: KingOfRenderThread, arg1: string)
----@field analyseModel fun(self: KingOfRenderThread, arg1: string, model: Ogre.Entity)
+---@field analyseModel fun(self: KingOfRenderThread, arg1: string, model?: Ogre.Entity|nil)
 ---@field getBonesVertices fun(self: KingOfRenderThread, arg1: string, arg2: string, facing: integer): Lektor<integer>
 ---@field getMeshData fun(self: KingOfRenderThread, arg1: string): MeshDataLookup|nil
----@field addTerrainBloodSplat fun(self: KingOfRenderThread, x: number, z: number, rad: number, rotationAngle: number, UVOffset: iVector2, arg6: string, slowSpreading?: boolean)
+---@field addTerrainBloodSplat fun(self: KingOfRenderThread, x: number, z: number, rad: number, rotationAngle: Ogre.Degree|Ogre.Radian|number, UVOffset: iVector2, arg6: string, slowSpreading?: boolean)
 ---@field deleteTitleScreen fun(self: KingOfRenderThread)
 ---@field TIME number
 ---@field camera CameraClass|nil
@@ -21674,7 +21674,7 @@ taskPriority = {
 --- Performs the per-frame tick for the ragdoll-to-animation blend. If it's the first update, bones are set to manually controlled. It interpolates bone orientations and positions using `nlerp`, and restores regular animation control once the blend duration completes.
 ---@field update fun(self: RagdollAnimation)
 --- Configures the blend sequence by evaluating a target `Ogre::Animation` and matching its track data against the ragdoll bones. It computes the start offsets and target orientations for the transition.
----@field setTargetAnimation fun(self: RagdollAnimation, ent: Ogre.Entity, skel: Ogre.OldSkeletonInstance, animation: Ogre.Animation, duration: number)
+---@field setTargetAnimation fun(self: RagdollAnimation, ent?: Ogre.Entity|nil, skel?: Ogre.OldSkeletonInstance|nil, animation?: Ogre.Animation|nil, duration: number)
 --- Returns the name of the target animation clip that the ragdoll is blending towards. Used to queue the standard animation state machine upon blend completion.
 ---@field getTargetAnimation fun(self: RagdollAnimation): string
 --- Retrieves the currently elapsed time within the ragdoll transition blend. Represents the active progress of the blend transition.
@@ -21854,7 +21854,7 @@ taskPriority = {
 ---@field go fun(self: Renderer)
 ---@field initialiseScene fun(self: Renderer)
 ---@field createDebugBox fun(self: Renderer, a: table, b: table): Ogre.Entity|nil
----@field destroy fun(self: Renderer, arg1: Ogre.Light|Ogre.SceneNode, arg2?: boolean)
+---@field destroy fun(self: Renderer, arg1?: Ogre.Light|Ogre.SceneNode|nil, arg2?: boolean)
 ---@field getSceneManager fun(self: Renderer): Ogre.SceneManager|nil
 ---@field getRenderSystem fun(self: Renderer): Ogre.RenderSystem|nil
 ---@field getRootSceneNode fun(self: Renderer): Ogre.SceneNode|nil
@@ -22014,11 +22014,11 @@ taskPriority = {
 ---@field getInstance fun(): ResourceLoader|nil
 --- Stops background loading threads and cleans up resource queues.
 ---@field destroy fun(self: ResourceLoader, arg1?: Ogre.Entity|Ogre.InstancedEntity|Ogre.MaterialPtr|Ogre.MovableObject, arg2?: boolean)
----@field loadTextureUnit fun(self: ResourceLoader, arg1: string, material: Ogre.MaterialPtr, textureUnit: Ogre.TextureUnitState, arg4: string)
----@field isTextureLoaded fun(self: ResourceLoader, entity: Ogre.Entity): boolean
----@field getSceneNode fun(self: ResourceLoader, parent: Ogre.SceneNode, type: integer): Ogre.SceneNode|nil
----@field releaseSceneNode fun(self: ResourceLoader, node: Ogre.SceneNode)
----@field removeRequest fun(self: ResourceLoader, entity: Ogre.Entity)
+---@field loadTextureUnit fun(self: ResourceLoader, arg1: string, material: Ogre.MaterialPtr, textureUnit?: Ogre.TextureUnitState|nil, arg4: string)
+---@field isTextureLoaded fun(self: ResourceLoader, entity?: Ogre.Entity|nil): boolean
+---@field getSceneNode fun(self: ResourceLoader, parent?: Ogre.SceneNode|nil, type: integer): Ogre.SceneNode|nil
+---@field releaseSceneNode fun(self: ResourceLoader, node?: Ogre.SceneNode|nil)
+---@field removeRequest fun(self: ResourceLoader, entity?: Ogre.Entity|nil)
 ---@field abortLoadRequest fun(self: ResourceLoader, requestId: number): boolean
 --- Mutex protecting concurrent access to the mesh loading queue.
 ---@field loadingMeshQueueMutex lightuserdata
@@ -23653,7 +23653,7 @@ taskPriority = {
 ---@field getBoundingRadius fun(self: Terrain): number
 --- Returns the Ogre movable object type string for the terrain.
 ---@field getMovableType fun(self: Terrain): string
----@field _notifyCurrentCamera fun(self: Terrain, arg1: Ogre.Camera)
+---@field _notifyCurrentCamera fun(self: Terrain, arg1?: Ogre.Camera|nil)
 --- Raw pointer (lightuserdata) to the TerrainCamera used for rendering blood splatters and decal projections.
 ---@field mBloodCamera lightuserdata
 ---@field mBloodMaterial Ogre.MaterialPtr
@@ -24286,10 +24286,10 @@ taskPriority = {
 ---@field factoryObjectCreatedCallback fun(self: TownBuildingsManager, arg1: RootObject)
 --- Retrieves the currently visible floor level index for the specified building.
 ---@field getFloorVisible fun(self: TownBuildingsManager, building: Building, floor?: integer): boolean|integer
----@field addEntity fun(self: TownBuildingsManager, building: Building, obj: Ogre.MovableObject, floor: integer, isSign?: boolean, instance?: boolean): Ogre.MovableObject
----@field removeEntity fun(self: TownBuildingsManager, arg1: Building)
----@field addInteriorShell fun(self: TownBuildingsManager, building: Building, entity: Ogre.MovableObject, floor: integer)
----@field removeInteriorShell fun(self: TownBuildingsManager, building: Building, entity: Ogre.MovableObject, floor: integer)
+---@field addEntity fun(self: TownBuildingsManager, building: Building, obj?: Ogre.MovableObject|nil, floor: integer, isSign?: boolean, instance?: boolean): Ogre.MovableObject
+---@field removeEntity fun(self: TownBuildingsManager, arg1: Building, arg2?: Ogre.MovableObject|nil)
+---@field addInteriorShell fun(self: TownBuildingsManager, building: Building, entity?: Ogre.MovableObject|nil, floor: integer)
+---@field removeInteriorShell fun(self: TownBuildingsManager, building: Building, entity?: Ogre.MovableObject|nil, floor: integer)
 --- Map associating building instances with multi-floor visual mesh entities.
 ---@field buildingEntities OgreUnorderedMap<Building, TownBuildingsManager_BuildingInfo>
 --- OGRE hardware instancing manager dictionary keyed by mesh name.
@@ -25087,9 +25087,9 @@ taskPriority = {
 --- Rounds floating-point input to the nearest integer multiple of roundTo.
 ---@field roundToNearest fun(self: UtilityT, input: number, roundTo: integer): number
 ---@field getMouseRay fun(self: UtilityT): Ogre.Ray
----@field cascadeSetStatic fun(self: UtilityT, node: Ogre.SceneNode, bStatic?: boolean)
----@field placeOrientedMarker fun(self: UtilityT, pos: table, rot: Ogre.Quaternion, attach: Ogre.SceneNode): Ogre.Entity|nil
----@field placeBox fun(self: UtilityT, pos: table, attach: Ogre.SceneNode)
+---@field cascadeSetStatic fun(self: UtilityT, node?: Ogre.SceneNode|nil, bStatic?: boolean)
+---@field placeOrientedMarker fun(self: UtilityT, pos: table, rot: Ogre.Quaternion, attach?: Ogre.SceneNode|nil): Ogre.Entity|nil
+---@field placeBox fun(self: UtilityT, pos: table, attach?: Ogre.SceneNode|nil)
 ---@field getDebugMaterial fun(self: UtilityT, colour: integer, xray?: boolean): Ogre.MaterialPtr
 ---@field cachedViewMatrix Ogre.Matrix4
 --- Raw pointer (lightuserdata) to an Ogre::Entity visual debug marker instance.

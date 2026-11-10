@@ -17072,23 +17072,6 @@
       "member": "getBonesVertices"
     },
     {
-      "category": "binding_converts",
-      "class": "KingOfRenderThread",
-      "expected": "fun(number, number, number, Ogre.Radian, iVector2, string, boolean)",
-      "header": "void addTerrainBloodSplat(const float x, const float z, const float rad, const Ogre::Radian rotationAngle, const iVector2 UVOffset, const std::string material, bool slowSpreading)",
-      "issues": [
-        {
-          "actual": "number",
-          "category": "binding_converts",
-          "expected": "Ogre.Radian",
-          "position": "param 4"
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: KingOfRenderThread, x: number, z: number, rad: number, rotationAngle: number, UVOffset: iVector2, arg6: string, slowSpreading?: boolean)",
-      "member": "addTerrainBloodSplat"
-    },
-    {
       "category": "unmapped_header_type",
       "class": "LevelEditor",
       "expected": "?FoliageEraser*",
@@ -20744,15 +20727,6 @@
       "member": "taskMutex"
     },
     {
-      "category": "type_mismatch",
-      "class": "NavMeshGenerator_Task",
-      "expected": "Ogre.Aabb",
-      "header": "Ogre::Aabb",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "bounds"
-    },
-    {
       "category": "unmapped_header_type",
       "class": "NavMeshGenerator_Task",
       "expected": "?hkaiNavMesh*",
@@ -21576,15 +21550,6 @@
       "kind": "property",
       "lua": "lightuserdata",
       "member": "particles"
-    },
-    {
-      "category": "type_mismatch",
-      "class": "ParticlePool_ParticleData",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "node"
     },
     {
       "category": "unmapped_header_type",
@@ -23311,15 +23276,6 @@
       "member": "entity"
     },
     {
-      "category": "type_mismatch",
-      "class": "ResourceLoadRequestTexture",
-      "expected": "Ogre.TextureUnitState|nil",
-      "header": "Ogre::TextureUnitState*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "textureUnitState"
-    },
-    {
       "category": "enum_typed_as_integer",
       "class": "ResourceLoader",
       "expected": "fun(Ogre.SceneNode, SceneMemoryMgrTypes): Ogre.SceneNode|nil",
@@ -23333,7 +23289,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(self: ResourceLoader, parent: Ogre.SceneNode, type: integer): Ogre.SceneNode|nil",
+      "lua": "fun(self: ResourceLoader, parent?: Ogre.SceneNode|nil, type: integer): Ogre.SceneNode|nil",
       "member": "getSceneNode"
     },
     {
@@ -25730,15 +25686,6 @@
       "member": "mTerrain"
     },
     {
-      "category": "type_mismatch",
-      "class": "Terrain_BloodQueue",
-      "expected": "Ogre.TexturePtr",
-      "header": "Ogre::SharedPtr<Ogre::Texture>",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "texture"
-    },
-    {
       "category": "binding_converts",
       "class": "Terrain_Hit",
       "expected": "Ogre.Vector3",
@@ -26563,29 +26510,6 @@
       "kind": "method",
       "lua": "fun(self: TownBase_ResidentData, arg1: TownBase_ResidentData): TownBase_ResidentData",
       "member": "operator_assign"
-    },
-    {
-      "category": "multiple",
-      "class": "TownBuildingsManager",
-      "expected": "fun(Building, Ogre.MovableObject)",
-      "header": "void removeEntity(Building* building, Ogre::MovableObject* entity)",
-      "issues": [
-        {
-          "actual": 1,
-          "category": "params_missing",
-          "expected": 2,
-          "position": null
-        },
-        {
-          "actual": 1,
-          "category": "binding_shape_differs",
-          "expected": 2,
-          "position": null
-        }
-      ],
-      "kind": "method",
-      "lua": "fun(self: TownBuildingsManager, arg1: Building)",
-      "member": "removeEntity"
     },
     {
       "category": "unmapped_header_type",
@@ -27633,7 +27557,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(self: UtilityT, pos: table, rot: Ogre.Quaternion, attach: Ogre.SceneNode): Ogre.Entity|nil",
+      "lua": "fun(self: UtilityT, pos: table, rot: Ogre.Quaternion, attach?: Ogre.SceneNode|nil): Ogre.Entity|nil",
       "member": "placeOrientedMarker"
     },
     {
@@ -27650,7 +27574,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(self: UtilityT, pos: table, attach: Ogre.SceneNode)",
+      "lua": "fun(self: UtilityT, pos: table, attach?: Ogre.SceneNode|nil)",
       "member": "placeBox"
     },
     {
@@ -29613,23 +29537,21 @@
   },
   "schema_version": 2,
   "summary": {
-    "binding_converts": 749,
+    "binding_converts": 748,
     "binding_pushes_raw_pointer": 59,
-    "binding_shape_differs": 202,
-    "blocking_issues": 5,
+    "binding_shape_differs": 201,
+    "blocking_issues": 0,
     "constants": 43,
     "constants_matching_class_index": 43,
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 480,
     "methods": 8796,
-    "methods_matching_header": 5029,
+    "methods_matching_header": 5031,
     "methods_matching_provenance": 1209,
     "no_header_declaration": 223,
-    "params_missing": 1,
     "properties": 3763,
-    "properties_matching_header": 3111,
+    "properties_matching_header": 3115,
     "properties_matching_provenance": 28,
-    "type_mismatch": 4,
     "unmapped_header_type": 353
   }
 }
