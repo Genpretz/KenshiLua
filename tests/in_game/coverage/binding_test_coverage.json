@@ -1000,9 +1000,11 @@
         "no provider"
       ],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 1,
+        "covered_members": [
+          "getValue"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/KeyCode.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.KeyCode",
@@ -1010,9 +1012,7 @@
       "phase": "menu",
       "provider": null,
       "suite_file": "MyGUI/KeyCode",
-      "uncovered_members": [
-        "getValue"
-      ],
+      "uncovered_members": [],
       "untyped_properties": []
     },
     {
@@ -5414,8 +5414,8 @@
     "MyGUI": {
       "baseline_cases": 233,
       "classes": 54,
-      "covered_members": 79,
-      "handwritten_cases": 46,
+      "covered_members": 80,
+      "handwritten_cases": 47,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5432,7 +5432,7 @@
       ],
       "members": 669,
       "no_provider": 27,
-      "uncovered_members": 590,
+      "uncovered_members": 589,
       "unreachable": 0,
       "with_provider": 27
     },

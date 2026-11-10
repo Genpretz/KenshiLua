@@ -8,7 +8,7 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 54 | 27 | 0 | 27 | 669 | 79 | 590 | 233 | 46 |
+| MyGUI | 54 | 27 | 0 | 27 | 669 | 80 | 589 | 233 | 47 |
 | Ogre | 68 | 57 | 11 | 0 | 1453 | 79 | 1374 | 264 | 52 |
 
 ## MyGUI
@@ -42,7 +42,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
 | MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.ItemBox | menu | none | 4 | 0 | 14 | no provider |
-| MyGUI.KeyCode | menu | none | 1 | 0 | 1 | no provider |
+| MyGUI.KeyCode | menu | none | 1 | 1 | 0 | no provider |
 | MyGUI.LayerManager | menu | lua | 3 | 0 | 11 | none |
 | MyGUI.LayoutManager | menu | lua | 3 | 0 | 3 | none |
 | MyGUI.ListBox | menu | lua | 8 | 0 | 22 | none |
