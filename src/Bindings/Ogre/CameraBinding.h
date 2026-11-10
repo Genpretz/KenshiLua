@@ -66,7 +66,9 @@ public:
     static int getAutoAspectRatio(lua_State* L);
     static int setCullingFrustum(lua_State* L);
     static int getCullingFrustum(lua_State* L);
+    static int isVisible(lua_State* L);
     static int getFrustumPlane(lua_State* L);
+    static int projectSphere(lua_State* L);
     static int getNearClipDistance(lua_State* L);
     static int getFarClipDistance(lua_State* L);
     static int getViewMatrix(lua_State* L);

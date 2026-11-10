@@ -36099,7 +36099,8 @@
         {
           "callback": "CameraBinding::getCameraToViewportRay",
           "cpp": [
-            "Ogre::Camera::getCameraToViewportRay(Ogre::Real, Ogre::Real) const"
+            "Ogre::Camera::getCameraToViewportRay(Ogre::Real, Ogre::Real) const",
+            "Ogre::Camera::getCameraToViewportRay(Ogre::Real, Ogre::Real, Ogre::Ray*) const"
           ],
           "name": "getCameraToViewportRay",
           "signature": {
@@ -36120,6 +36121,26 @@
                 "returns": [
                   "Ogre.Ray"
                 ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "screenx",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "screeny",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "outRay",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  }
+                ],
+                "returns": []
               }
             ],
             "params": [
@@ -36132,6 +36153,11 @@
                 "name": "screeny",
                 "optional": false,
                 "type": "number"
+              },
+              {
+                "name": "outRay",
+                "optional": true,
+                "type": "Ogre.Ray"
               }
             ],
             "returns": [
@@ -36144,7 +36170,8 @@
         {
           "callback": "CameraBinding::getCameraToViewportBoxVolume",
           "cpp": [
-            "Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real, Ogre::Real, Ogre::Real, Ogre::Real, bool)"
+            "Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real, Ogre::Real, Ogre::Real, Ogre::Real, bool)",
+            "Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real, Ogre::Real, Ogre::Real, Ogre::Real, Ogre::PlaneBoundedVolume*, bool)"
           ],
           "name": "getCameraToViewportBoxVolume",
           "signature": {
@@ -36180,6 +36207,41 @@
                 "returns": [
                   "Ogre.PlaneBoundedVolume"
                 ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "screenLeft",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "screenTop",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "screenRight",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "screenBottom",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "outVolume",
+                    "optional": false,
+                    "type": "Ogre.PlaneBoundedVolume"
+                  },
+                  {
+                    "name": "includeFarPlane",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
               }
             ],
             "params": [
@@ -36202,6 +36264,11 @@
                 "name": "screenBottom",
                 "optional": false,
                 "type": "number"
+              },
+              {
+                "name": "includeFarPlane",
+                "optional": true,
+                "type": "Ogre.PlaneBoundedVolume|boolean"
               },
               {
                 "name": "includeFarPlane",
@@ -36497,6 +36564,83 @@
           "static": false
         },
         {
+          "callback": "CameraBinding::isVisible",
+          "cpp": [
+            "Ogre::Camera::isVisible(const Ogre::AxisAlignedBox&, Ogre::FrustumPlane*) const",
+            "Ogre::Camera::isVisible(const Ogre::Sphere&, Ogre::FrustumPlane*) const",
+            "Ogre::Camera::isVisible(const Ogre::Vector3&, Ogre::FrustumPlane*) const"
+          ],
+          "name": "isVisible",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "bound",
+                    "optional": false,
+                    "type": "Ogre.AxisAlignedBox"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "Ogre.FrustumPlane"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "bound",
+                    "optional": false,
+                    "type": "Ogre.Sphere"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "Ogre.FrustumPlane"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "vert",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "Ogre.FrustumPlane"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "bound",
+                "optional": false,
+                "type": "Ogre.AxisAlignedBox|Ogre.Sphere|Ogre.Vector3"
+              }
+            ],
+            "return_values": [
+              "boolean",
+              "Ogre.FrustumPlane"
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "CameraBinding::getFrustumPlane",
           "cpp": [
             "Ogre::Camera::getFrustumPlane(unsigned short) const"
@@ -36526,6 +36670,55 @@
             ],
             "returns": [
               "Ogre.Plane"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "CameraBinding::projectSphere",
+          "cpp": [
+            "Ogre::Camera::projectSphere(const Ogre::Sphere&, Ogre::Real*, Ogre::Real*, Ogre::Real*, Ogre::Real*) const"
+          ],
+          "name": "projectSphere",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "sphere",
+                    "optional": false,
+                    "type": "Ogre.Sphere"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "number",
+                  "number",
+                  "number",
+                  "number"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "sphere",
+                "optional": false,
+                "type": "Ogre.Sphere"
+              }
+            ],
+            "return_values": [
+              "boolean",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "returns": [
+              "boolean"
             ],
             "type_source": "provenance"
           },
@@ -53918,6 +54111,35 @@
                 "optional": false,
                 "type": "number"
               }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ColourValueBinding::getHSB",
+          "cpp": [
+            "Ogre::ColourValue::getHSB(Ogre::Real*, Ogre::Real*, Ogre::Real*) const"
+          ],
+          "name": "getHSB",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "return_values": [
+                  "number",
+                  "number",
+                  "number"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "return_values": [
+              "number",
+              "number",
+              "number"
             ],
             "returns": [],
             "type_source": "provenance"
@@ -80813,6 +81035,37 @@
           "static": false
         },
         {
+          "callback": "FrustumBinding::getFrustumExtents",
+          "cpp": [
+            "Ogre::Frustum::getFrustumExtents(Ogre::Real&, Ogre::Real&, Ogre::Real&, Ogre::Real&) const"
+          ],
+          "name": "getFrustumExtents",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "return_values": [
+                  "number",
+                  "number",
+                  "number",
+                  "number"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "return_values": [
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "FrustumBinding::getProjectionMatrixRS",
           "cpp": [
             "Ogre::Frustum::getProjectionMatrixRS() const"
@@ -80900,6 +81153,47 @@
             "returns": [
               "Ogre.Matrix4"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FrustumBinding::calcViewMatrixRelative",
+          "cpp": [
+            "Ogre::Frustum::calcViewMatrixRelative(const Ogre::Vector3&, Ogre::Matrix4&) const"
+          ],
+          "name": "calcViewMatrixRelative",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "relPos",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "matToUpdate",
+                    "optional": false,
+                    "type": "Ogre.Matrix4"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "relPos",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "matToUpdate",
+                "optional": false,
+                "type": "Ogre.Matrix4"
+              }
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false
@@ -81062,6 +81356,83 @@
             ],
             "returns": [
               "Ogre.Plane"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FrustumBinding::isVisible",
+          "cpp": [
+            "Ogre::Frustum::isVisible(const Ogre::AxisAlignedBox&, Ogre::FrustumPlane*) const",
+            "Ogre::Frustum::isVisible(const Ogre::Sphere&, Ogre::FrustumPlane*) const",
+            "Ogre::Frustum::isVisible(const Ogre::Vector3&, Ogre::FrustumPlane*) const"
+          ],
+          "name": "isVisible",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "bound",
+                    "optional": false,
+                    "type": "Ogre.AxisAlignedBox"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "Ogre.FrustumPlane"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "bound",
+                    "optional": false,
+                    "type": "Ogre.Sphere"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "Ogre.FrustumPlane"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "vert",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "Ogre.FrustumPlane"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "bound",
+                "optional": false,
+                "type": "Ogre.AxisAlignedBox|Ogre.Sphere|Ogre.Vector3"
+              }
+            ],
+            "return_values": [
+              "boolean",
+              "Ogre.FrustumPlane"
+            ],
+            "returns": [
+              "boolean"
             ],
             "type_source": "provenance"
           },
@@ -81488,6 +81859,55 @@
             "params": [],
             "returns": [
               "Ogre.Plane"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "FrustumBinding::projectSphere",
+          "cpp": [
+            "Ogre::Frustum::projectSphere(const Ogre::Sphere&, Ogre::Real*, Ogre::Real*, Ogre::Real*, Ogre::Real*) const"
+          ],
+          "name": "projectSphere",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "sphere",
+                    "optional": false,
+                    "type": "Ogre.Sphere"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "number",
+                  "number",
+                  "number",
+                  "number"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "sphere",
+                "optional": false,
+                "type": "Ogre.Sphere"
+              }
+            ],
+            "return_values": [
+              "boolean",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "returns": [
+              "boolean"
             ],
             "type_source": "provenance"
           },
@@ -110873,6 +111293,37 @@
           "static": false
         },
         {
+          "callback": "MaterialBinding::copyDetailsTo",
+          "cpp": [
+            "Ogre::Material::copyDetailsTo(Ogre::MaterialPtr&) const"
+          ],
+          "name": "copyDetailsTo",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "mat",
+                    "optional": false,
+                    "type": "Ogre.MaterialPtr"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "mat",
+                "optional": false,
+                "type": "Ogre.MaterialPtr"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "MaterialBinding::compile",
           "cpp": [
             "Ogre::Material::compile(bool)"
@@ -114001,9 +114452,14 @@
         {
           "callback": "MathBinding::intersects",
           "cpp": [
+            "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::Sphere&, bool)",
+            "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::Plane&)",
+            "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::AxisAlignedBox&)",
             "Ogre::Math::intersects(const Ogre::Sphere&, const Ogre::AxisAlignedBox&)",
             "Ogre::Math::intersects(const Ogre::Plane&, const Ogre::AxisAlignedBox&)",
-            "Ogre::Math::intersects(const Ogre::Sphere&, const Ogre::Plane&)"
+            "Ogre::Math::intersects(const Ogre::Sphere&, const Ogre::Plane&)",
+            "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&, bool, bool)",
+            "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&, bool, bool)"
           ],
           "name": "intersects",
           "signature": {
@@ -114011,6 +114467,62 @@
               {
                 "params": [
                   {
+                    "name": "ray",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  },
+                  {
+                    "name": "sphere",
+                    "optional": false,
+                    "type": "Ogre.Sphere"
+                  },
+                  {
+                    "name": "discardInside",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "ray",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  },
+                  {
+                    "name": "plane",
+                    "optional": false,
+                    "type": "Ogre.Plane"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "ray",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  },
+                  {
+                    "name": "box",
+                    "optional": false,
+                    "type": "Ogre.AxisAlignedBox"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
                     "name": "sphere",
                     "optional": false,
                     "type": "Ogre.Sphere"
@@ -114057,23 +114569,128 @@
                 ],
                 "returns": [
                   "boolean"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "ray",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  },
+                  {
+                    "name": "a",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "b",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "c",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "positiveSide",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "negativeSide",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "ray",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  },
+                  {
+                    "name": "a",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "b",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "c",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "normal",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "positiveSide",
+                    "optional": true,
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "negativeSide",
+                    "optional": true,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
                 ]
               }
             ],
             "params": [
               {
-                "name": "sphere",
+                "name": "ray",
                 "optional": false,
-                "type": "Ogre.Plane|Ogre.Sphere"
+                "type": "Ogre.Plane|Ogre.Ray|Ogre.Sphere"
               },
               {
-                "name": "box",
+                "name": "sphere",
                 "optional": false,
-                "type": "Ogre.AxisAlignedBox|Ogre.Plane"
+                "type": "Ogre.AxisAlignedBox|Ogre.Plane|Ogre.Sphere|Ogre.Vector3"
+              },
+              {
+                "name": "discardInside",
+                "optional": true,
+                "type": "Ogre.Vector3|boolean"
+              },
+              {
+                "name": "c",
+                "optional": true,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "positiveSide",
+                "optional": true,
+                "type": "Ogre.Vector3|boolean"
+              },
+              {
+                "name": "negativeSide",
+                "optional": true,
+                "type": "boolean"
+              },
+              {
+                "name": "negativeSide",
+                "optional": true,
+                "type": "boolean"
               }
             ],
             "returns": [
-              "boolean"
+              "boolean",
+              "{first: boolean, second: number}"
             ],
             "type_source": "provenance"
           },
@@ -114560,6 +115177,61 @@
           "static": true
         },
         {
+          "callback": "MathBinding::makeViewMatrix",
+          "cpp": [
+            "Ogre::Math::makeViewMatrix(const Ogre::Vector3&, const Ogre::Quaternion&, const Ogre::Matrix4*)"
+          ],
+          "name": "makeViewMatrix",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "position",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "orientation",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  },
+                  {
+                    "name": "reflectMatrix",
+                    "optional": true,
+                    "type": "Ogre.Matrix4|nil"
+                  }
+                ],
+                "returns": [
+                  "Ogre.Matrix4"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "position",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "orientation",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "reflectMatrix",
+                "optional": true,
+                "type": "Ogre.Matrix4|nil"
+              }
+            ],
+            "returns": [
+              "Ogre.Matrix4"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
           "callback": "MathBinding::boundingRadiusFromAABB",
           "cpp": [
             "Ogre::Math::boundingRadiusFromAABB(const Ogre::AxisAlignedBox&)"
@@ -114694,6 +115366,37 @@
       "lua_type": "Ogre.Matrix3",
       "metatable": "KenshiLua.Ogre.Matrix3",
       "methods": [
+        {
+          "callback": "Matrix3Binding::swap",
+          "cpp": [
+            "Ogre::Matrix3::swap(Ogre::Matrix3&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "other",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "other",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
         {
           "callback": "Matrix3Binding::GetColumn",
           "cpp": [
@@ -115037,7 +115740,8 @@
         {
           "callback": "Matrix3Binding::Inverse",
           "cpp": [
-            "Ogre::Matrix3::Inverse(Ogre::Real) const"
+            "Ogre::Matrix3::Inverse(Ogre::Real) const",
+            "Ogre::Matrix3::Inverse(Ogre::Matrix3&, Ogre::Real) const"
           ],
           "name": "Inverse",
           "signature": {
@@ -115053,9 +115757,31 @@
                 "returns": [
                   "Ogre.Matrix3"
                 ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "rkInverse",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  },
+                  {
+                    "name": "fTolerance",
+                    "optional": true,
+                    "type": "number"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
               }
             ],
             "params": [
+              {
+                "name": "fTolerance",
+                "optional": true,
+                "type": "Ogre.Matrix3|number"
+              },
               {
                 "name": "fTolerance",
                 "optional": true,
@@ -115063,7 +115789,8 @@
               }
             ],
             "returns": [
-              "Ogre.Matrix3"
+              "Ogre.Matrix3",
+              "boolean"
             ],
             "type_source": "provenance"
           },
@@ -115088,6 +115815,57 @@
             "returns": [
               "number"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::SingularValueDecomposition",
+          "cpp": [
+            "Ogre::Matrix3::SingularValueDecomposition(Ogre::Matrix3&, Ogre::Vector3&, Ogre::Matrix3&) const"
+          ],
+          "name": "SingularValueDecomposition",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rkL",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  },
+                  {
+                    "name": "rkS",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "rkR",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "rkL",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              },
+              {
+                "name": "rkS",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "rkR",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              }
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false
@@ -115163,6 +115941,57 @@
           "static": false
         },
         {
+          "callback": "Matrix3Binding::QDUDecomposition",
+          "cpp": [
+            "Ogre::Matrix3::QDUDecomposition(Ogre::Matrix3&, Ogre::Vector3&, Ogre::Vector3&) const"
+          ],
+          "name": "QDUDecomposition",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rkQ",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  },
+                  {
+                    "name": "rkD",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "rkU",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "rkQ",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              },
+              {
+                "name": "rkD",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "rkU",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "Matrix3Binding::SpectralNorm",
           "cpp": [
             "Ogre::Matrix3::SpectralNorm() const"
@@ -115181,6 +116010,63 @@
             "returns": [
               "number"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToAngleAxis",
+          "cpp": [
+            "Ogre::Matrix3::ToAngleAxis(Ogre::Vector3&, Ogre::Radian&) const",
+            "Ogre::Matrix3::ToAngleAxis(Ogre::Vector3&, Ogre::Degree&) const"
+          ],
+          "name": "ToAngleAxis",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rkAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "rfAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "rkAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "rfAngle",
+                    "optional": false,
+                    "type": "Ogre.Degree"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "rkAxis",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "rfAngle",
+                "optional": false,
+                "type": "Ogre.Degree|Ogre.Radian"
+              }
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false
@@ -115222,6 +116108,336 @@
               }
             ],
             "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToEulerAnglesXYZ",
+          "cpp": [
+            "Ogre::Matrix3::ToEulerAnglesXYZ(Ogre::Radian&, Ogre::Radian&, Ogre::Radian&) const"
+          ],
+          "name": "ToEulerAnglesXYZ",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfYAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfPAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfRAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "rfYAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfPAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfRAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToEulerAnglesXZY",
+          "cpp": [
+            "Ogre::Matrix3::ToEulerAnglesXZY(Ogre::Radian&, Ogre::Radian&, Ogre::Radian&) const"
+          ],
+          "name": "ToEulerAnglesXZY",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfYAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfPAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfRAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "rfYAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfPAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfRAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToEulerAnglesYXZ",
+          "cpp": [
+            "Ogre::Matrix3::ToEulerAnglesYXZ(Ogre::Radian&, Ogre::Radian&, Ogre::Radian&) const"
+          ],
+          "name": "ToEulerAnglesYXZ",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfYAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfPAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfRAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "rfYAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfPAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfRAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToEulerAnglesYZX",
+          "cpp": [
+            "Ogre::Matrix3::ToEulerAnglesYZX(Ogre::Radian&, Ogre::Radian&, Ogre::Radian&) const"
+          ],
+          "name": "ToEulerAnglesYZX",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfYAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfPAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfRAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "rfYAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfPAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfRAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToEulerAnglesZXY",
+          "cpp": [
+            "Ogre::Matrix3::ToEulerAnglesZXY(Ogre::Radian&, Ogre::Radian&, Ogre::Radian&) const"
+          ],
+          "name": "ToEulerAnglesZXY",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfYAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfPAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfRAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "rfYAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfPAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfRAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix3Binding::ToEulerAnglesZYX",
+          "cpp": [
+            "Ogre::Matrix3::ToEulerAnglesZYX(Ogre::Radian&, Ogre::Radian&, Ogre::Radian&) const"
+          ],
+          "name": "ToEulerAnglesZYX",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfYAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfPAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rfRAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "rfYAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfPAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              },
+              {
+                "name": "rfRAngle",
+                "optional": false,
+                "type": "Ogre.Radian"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
             "type_source": "provenance"
           },
           "static": false
@@ -115554,6 +116770,57 @@
             "type_source": "provenance"
           },
           "static": false
+        },
+        {
+          "callback": "Matrix3Binding::TensorProduct",
+          "cpp": [
+            "Ogre::Matrix3::TensorProduct(const Ogre::Vector3&, const Ogre::Vector3&, Ogre::Matrix3&)"
+          ],
+          "name": "TensorProduct",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rkU",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "rkV",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "rkProduct",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "rkU",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "rkV",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "rkProduct",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
@@ -115710,6 +116977,37 @@
       "lua_type": "Ogre.Matrix4",
       "metatable": "KenshiLua.Ogre.Matrix4",
       "methods": [
+        {
+          "callback": "Matrix4Binding::swap",
+          "cpp": [
+            "Ogre::Matrix4::swap(Ogre::Matrix4&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "other",
+                    "optional": false,
+                    "type": "Ogre.Matrix4"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "other",
+                "optional": false,
+                "type": "Ogre.Matrix4"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
         {
           "callback": "Matrix4Binding::concatenate",
           "cpp": [
@@ -116111,6 +117409,37 @@
           "static": false
         },
         {
+          "callback": "Matrix4Binding::extract3x3Matrix",
+          "cpp": [
+            "Ogre::Matrix4::extract3x3Matrix(Ogre::Matrix3&) const"
+          ],
+          "name": "extract3x3Matrix",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "m3x3",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "m3x3",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "Matrix4Binding::hasScale",
           "cpp": [
             "Ogre::Matrix4::hasScale() const"
@@ -116305,6 +117634,57 @@
             "Ogre::Matrix4::makeInverseTransform(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Quaternion&)"
           ],
           "name": "makeInverseTransform",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "position",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "scale",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "orientation",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "position",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "scale",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "orientation",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "Matrix4Binding::decomposition",
+          "cpp": [
+            "Ogre::Matrix4::decomposition(Ogre::Vector3&, Ogre::Vector3&, Ogre::Quaternion&) const"
+          ],
+          "name": "decomposition",
           "signature": {
             "overloads": [
               {
@@ -119916,6 +121296,51 @@
               }
             ],
             "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "MeshBinding::suggestTangentVectorBuildParams",
+          "cpp": [
+            "Ogre::Mesh::suggestTangentVectorBuildParams(Ogre::VertexElementSemantic, unsigned short&, unsigned short&)"
+          ],
+          "name": "suggestTangentVectorBuildParams",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "targetSemantic",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "return_values": [
+                  "boolean",
+                  "integer",
+                  "integer"
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "targetSemantic",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "return_values": [
+              "boolean",
+              "integer",
+              "integer"
+            ],
+            "returns": [
+              "boolean"
+            ],
             "type_source": "provenance"
           },
           "static": false
@@ -135270,7 +136695,8 @@
           "callback": "PlaneBoundedVolumeBinding::intersects",
           "cpp": [
             "Ogre::PlaneBoundedVolume::intersects(const Ogre::AxisAlignedBox&) const",
-            "Ogre::PlaneBoundedVolume::intersects(const Ogre::Sphere&) const"
+            "Ogre::PlaneBoundedVolume::intersects(const Ogre::Sphere&) const",
+            "Ogre::PlaneBoundedVolume::intersects(const Ogre::Ray&)"
           ],
           "name": "intersects",
           "signature": {
@@ -135298,17 +136724,30 @@
                 "returns": [
                   "boolean"
                 ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "ray",
+                    "optional": false,
+                    "type": "Ogre.Ray"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
               }
             ],
             "params": [
               {
                 "name": "box",
                 "optional": false,
-                "type": "Ogre.AxisAlignedBox|Ogre.Sphere"
+                "type": "Ogre.AxisAlignedBox|Ogre.Ray|Ogre.Sphere"
               }
             ],
             "returns": [
-              "boolean"
+              "boolean",
+              "{first: boolean, second: number}"
             ],
             "type_source": "provenance"
           },
@@ -142427,6 +143866,37 @@
       "metatable": "KenshiLua.Ogre.Quaternion",
       "methods": [
         {
+          "callback": "QuaternionBinding::swap",
+          "cpp": [
+            "Ogre::Quaternion::swap(Ogre::Quaternion&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "other",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "other",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "QuaternionBinding::operator_index",
           "cpp": [
             "Ogre::Quaternion::operator[](const size_t) const"
@@ -142467,6 +143937,37 @@
             "Ogre::Quaternion::FromRotationMatrix(const Ogre::Matrix3&)"
           ],
           "name": "FromRotationMatrix",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "kRot",
+                    "optional": false,
+                    "type": "Ogre.Matrix3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "kRot",
+                "optional": false,
+                "type": "Ogre.Matrix3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "QuaternionBinding::ToRotationMatrix",
+          "cpp": [
+            "Ogre::Quaternion::ToRotationMatrix(Ogre::Matrix3&) const"
+          ],
+          "name": "ToRotationMatrix",
           "signature": {
             "overloads": [
               {
@@ -142534,11 +144035,119 @@
           "static": false
         },
         {
+          "callback": "QuaternionBinding::ToAngleAxis",
+          "cpp": [
+            "Ogre::Quaternion::ToAngleAxis(Ogre::Radian&, Ogre::Vector3&) const",
+            "Ogre::Quaternion::ToAngleAxis(Ogre::Degree&, Ogre::Vector3&) const"
+          ],
+          "name": "ToAngleAxis",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rfAngle",
+                    "optional": false,
+                    "type": "Ogre.Radian"
+                  },
+                  {
+                    "name": "rkAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "dAngle",
+                    "optional": false,
+                    "type": "Ogre.Degree"
+                  },
+                  {
+                    "name": "rkAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "rfAngle",
+                "optional": false,
+                "type": "Ogre.Degree|Ogre.Radian"
+              },
+              {
+                "name": "rkAxis",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "QuaternionBinding::FromAxes",
           "cpp": [
             "Ogre::Quaternion::FromAxes(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
           "name": "FromAxes",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "xAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "yAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  },
+                  {
+                    "name": "zAxis",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "xAxis",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "yAxis",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              },
+              {
+                "name": "zAxis",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "QuaternionBinding::ToAxes",
+          "cpp": [
+            "Ogre::Quaternion::ToAxes(Ogre::Vector3&, Ogre::Vector3&, Ogre::Vector3&) const"
+          ],
+          "name": "ToAxes",
           "signature": {
             "overloads": [
               {
@@ -143360,6 +144969,77 @@
             "returns": [
               "Ogre.Quaternion"
             ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "QuaternionBinding::Intermediate",
+          "cpp": [
+            "Ogre::Quaternion::Intermediate(const Ogre::Quaternion&, const Ogre::Quaternion&, const Ogre::Quaternion&, Ogre::Quaternion&, Ogre::Quaternion&)"
+          ],
+          "name": "Intermediate",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "rkQ0",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  },
+                  {
+                    "name": "rkQ1",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  },
+                  {
+                    "name": "rkQ2",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  },
+                  {
+                    "name": "rka",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  },
+                  {
+                    "name": "rkB",
+                    "optional": false,
+                    "type": "Ogre.Quaternion"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "rkQ0",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "rkQ1",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "rkQ2",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "rka",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "rkB",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              }
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": true
@@ -145101,6 +146781,80 @@
             "type_source": "provenance"
           },
           "static": false
+        },
+        {
+          "callback": "RayBinding::intersects",
+          "cpp": [
+            "Ogre::Ray::intersects(const Ogre::Plane&) const",
+            "Ogre::Ray::intersects(const Ogre::PlaneBoundedVolume&) const",
+            "Ogre::Ray::intersects(const Ogre::Sphere&) const",
+            "Ogre::Ray::intersects(const Ogre::AxisAlignedBox&) const"
+          ],
+          "name": "intersects",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "p",
+                    "optional": false,
+                    "type": "Ogre.Plane"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "p",
+                    "optional": false,
+                    "type": "Ogre.PlaneBoundedVolume"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "s",
+                    "optional": false,
+                    "type": "Ogre.Sphere"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "box",
+                    "optional": false,
+                    "type": "Ogre.AxisAlignedBox"
+                  }
+                ],
+                "returns": [
+                  "{first: boolean, second: number}"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "p",
+                "optional": false,
+                "type": "Ogre.AxisAlignedBox|Ogre.Plane|Ogre.PlaneBoundedVolume|Ogre.Sphere"
+              }
+            ],
+            "returns": [
+              "{first: boolean, second: number}"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
         }
       ],
       "parent_binding": null,
@@ -145379,6 +147133,35 @@
             "returns": [
               "string"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RenderTargetBinding::getMetrics",
+          "cpp": [
+            "Ogre::RenderTarget::getMetrics(unsigned int&, unsigned int&, unsigned int&)"
+          ],
+          "name": "getMetrics",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "return_values": [
+                  "integer",
+                  "integer",
+                  "integer"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "return_values": [
+              "integer",
+              "integer",
+              "integer"
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false
@@ -146744,6 +148527,39 @@
             "returns": [
               "boolean"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RenderWindowBinding::getMetrics",
+          "cpp": [
+            "Ogre::RenderWindow::getMetrics(unsigned int&, unsigned int&, unsigned int&, int&, int&) const"
+          ],
+          "name": "getMetrics",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "return_values": [
+                  "integer",
+                  "integer",
+                  "integer",
+                  "integer",
+                  "integer"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "return_values": [
+              "integer",
+              "integer",
+              "integer",
+              "integer",
+              "integer"
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false
@@ -150576,12 +152392,23 @@
         {
           "callback": "ResourceManagerBinding::remove",
           "cpp": [
+            "Ogre::ResourceManager::remove(Ogre::ResourcePtr&)",
             "Ogre::ResourceManager::remove(const Ogre::String&)",
             "Ogre::ResourceManager::remove(Ogre::ResourceHandle)"
           ],
           "name": "remove",
           "signature": {
             "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "r",
+                    "optional": false,
+                    "type": "Ogre.ResourcePtr"
+                  }
+                ],
+                "returns": []
+              },
               {
                 "params": [
                   {
@@ -150605,9 +152432,9 @@
             ],
             "params": [
               {
-                "name": "name",
+                "name": "r",
                 "optional": false,
-                "type": "integer|string"
+                "type": "Ogre.ResourcePtr|integer|string"
               }
             ],
             "returns": [],
@@ -152056,6 +153883,43 @@
                 "optional": true,
                 "type": "string"
               }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "RootBinding::convertColourValue",
+          "cpp": [
+            "Ogre::Root::convertColourValue(const Ogre::ColourValue&, Ogre::uint32*)"
+          ],
+          "name": "convertColourValue",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "colour",
+                    "optional": false,
+                    "type": "Ogre.ColourValue"
+                  }
+                ],
+                "return_values": [
+                  "integer"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "colour",
+                "optional": false,
+                "type": "Ogre.ColourValue"
+              }
+            ],
+            "return_values": [
+              "integer"
             ],
             "returns": [],
             "type_source": "provenance"
@@ -161073,6 +162937,45 @@
             "returns": [
               "Ogre.AxisAlignedBox"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "SceneManagerBinding::getMinMaxDepthRange",
+          "cpp": [
+            "Ogre::SceneManager::getMinMaxDepthRange(const Ogre::Frustum*, Ogre::Real&, Ogre::Real&) const"
+          ],
+          "name": "getMinMaxDepthRange",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "shadowMapCamera",
+                    "optional": false,
+                    "type": "Ogre.Frustum"
+                  }
+                ],
+                "return_values": [
+                  "number",
+                  "number"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "shadowMapCamera",
+                "optional": false,
+                "type": "Ogre.Frustum"
+              }
+            ],
+            "return_values": [
+              "number",
+              "number"
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false
@@ -173981,6 +175884,37 @@
               }
             ],
             "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "TextureBinding::copyToTexture",
+          "cpp": [
+            "Ogre::Texture::copyToTexture(Ogre::TexturePtr&)"
+          ],
+          "name": "copyToTexture",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "target",
+                    "optional": false,
+                    "type": "Ogre.TexturePtr"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "target",
+                "optional": false,
+                "type": "Ogre.TexturePtr"
+              }
+            ],
             "returns": [],
             "type_source": "provenance"
           },
@@ -189157,6 +191091,37 @@
       "metatable": "KenshiLua.Ogre.Vector2",
       "methods": [
         {
+          "callback": "Vector2Binding::swap",
+          "cpp": [
+            "Ogre::Vector2::swap(Ogre::Vector2&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "other",
+                    "optional": false,
+                    "type": "Ogre.Vector2"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "other",
+                "optional": false,
+                "type": "Ogre.Vector2"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "Vector2Binding::operator_index",
           "cpp": [
             "Ogre::Vector2::operator[](const size_t) const"
@@ -190302,6 +192267,37 @@
       "lua_type": "Ogre.Vector3",
       "metatable": "KenshiLua.Ogre.Vector3",
       "methods": [
+        {
+          "callback": "Vector3Binding::swap",
+          "cpp": [
+            "Ogre::Vector3::swap(Ogre::Vector3&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "other",
+                    "optional": false,
+                    "type": "Ogre.Vector3"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "other",
+                "optional": false,
+                "type": "Ogre.Vector3"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
         {
           "callback": "Vector3Binding::operator_index",
           "cpp": [
@@ -191658,6 +193654,37 @@
       "metatable": "KenshiLua.Ogre.Vector4",
       "methods": [
         {
+          "callback": "Vector4Binding::swap",
+          "cpp": [
+            "Ogre::Vector4::swap(Ogre::Vector4&)"
+          ],
+          "name": "swap",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "other",
+                    "optional": false,
+                    "type": "Ogre.Vector4"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "other",
+                "optional": false,
+                "type": "Ogre.Vector4"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "Vector4Binding::operator_index",
           "cpp": [
             "Ogre::Vector4::operator[](const size_t) const"
@@ -192666,6 +194693,37 @@
           "static": false
         },
         {
+          "callback": "ViewportBinding::getActualDimensions",
+          "cpp": [
+            "Ogre::Viewport::getActualDimensions(int&, int&, int&, int&) const"
+          ],
+          "name": "getActualDimensions",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "return_values": [
+                  "integer",
+                  "integer",
+                  "integer",
+                  "integer"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "return_values": [
+              "integer",
+              "integer",
+              "integer",
+              "integer"
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
           "callback": "ViewportBinding::setOverlaysEnabled",
           "cpp": [
             "Ogre::Viewport::setOverlaysEnabled(bool)"
@@ -192846,6 +194904,82 @@
             "returns": [
               "string"
             ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "ViewportBinding::pointOrientedToScreen",
+          "cpp": [
+            "Ogre::Viewport::pointOrientedToScreen(const Ogre::Vector2&, int, Ogre::Vector2&)",
+            "Ogre::Viewport::pointOrientedToScreen(Ogre::Real, Ogre::Real, int, Ogre::Real&, Ogre::Real&)"
+          ],
+          "name": "pointOrientedToScreen",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "v",
+                    "optional": false,
+                    "type": "Ogre.Vector2"
+                  },
+                  {
+                    "name": "orientationMode",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "outv",
+                    "optional": false,
+                    "type": "Ogre.Vector2"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "orientedX",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "orientedY",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "orientationMode",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "return_values": [
+                  "number",
+                  "number"
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "v",
+                "optional": false,
+                "type": "Ogre.Vector2|number"
+              },
+              {
+                "name": "orientationMode",
+                "optional": false,
+                "type": "integer|number"
+              },
+              {
+                "name": "outv",
+                "optional": false,
+                "type": "Ogre.Vector2|integer"
+              }
+            ],
+            "returns": [],
             "type_source": "provenance"
           },
           "static": false

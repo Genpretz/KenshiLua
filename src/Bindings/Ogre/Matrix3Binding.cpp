@@ -22,6 +22,24 @@ Ogre::Matrix3* Matrix3Binding::getInstance(lua_State* L, int idx)
 
 // Methods
 
+// Ogre::Matrix3::swap(Ogre::Matrix3 & other) -> void  [OgreMatrix3.h:101, inline]
+int Matrix3Binding::swap(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Matrix3* other = checkObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName());
+        self->swap(*other);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::swap: %s", error.c_str());
+}
+
 // Ogre::Matrix3::GetColumn(size_t iCol) const -> Ogre::Vector3  [OgreMatrix3.h:131, exported]
 int Matrix3Binding::GetColumn(lua_State* L)
 {
@@ -271,10 +289,8 @@ int Matrix3Binding::Transpose(lua_State* L)
 }
 
 // Ogre::Matrix3::Inverse(Ogre::Real fTolerance = 1e-06) const -> Ogre::Matrix3  [OgreMatrix3.h:183, exported]
-int Matrix3Binding::Inverse(lua_State* L)
+static int Matrix3_Inverse_0(lua_State* L, Ogre::Matrix3* self, int argc)
 {
-    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
-    int argc = lua_gettop(L) - 1;
     std::string error;
     try
     {
@@ -296,6 +312,43 @@ int Matrix3Binding::Inverse(lua_State* L)
     return luaL_error(L, "Ogre::Matrix3::Inverse: %s", error.c_str());
 }
 
+// Ogre::Matrix3::Inverse(Ogre::Matrix3 & rkInverse, Ogre::Real fTolerance = 1e-06) const -> bool  [OgreMatrix3.h:182, exported]
+static int Matrix3_Inverse_1(lua_State* L, Ogre::Matrix3* self, int argc)
+{
+    std::string error;
+    try
+    {
+        Ogre::Matrix3* rkInverse = checkObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName());
+        if (argc >= 2)
+        {
+            Ogre::Real fTolerance = (Ogre::Real)luaL_checknumber(L, 3);
+            bool result = self->Inverse(*rkInverse, fTolerance);
+            lua_pushboolean(L, result ? 1 : 0);
+            return 1;
+        }
+        bool result = self->Inverse(*rkInverse);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::Inverse: %s", error.c_str());
+}
+
+// Overloads: Inverse([number fTolerance]) and Inverse(Matrix3 rkInverse, [number fTolerance]).
+int Matrix3Binding::Inverse(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 0) return Matrix3_Inverse_0(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return Matrix3_Inverse_0(L, self, argc);
+    if (argc == 1 && testObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName()) != nullptr) return Matrix3_Inverse_1(L, self, argc);
+    if (argc == 2 && testObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName()) != nullptr && lua_type(L, 3) == LUA_TNUMBER) return Matrix3_Inverse_1(L, self, argc);
+    return luaL_error(L, "Ogre::Matrix3::Inverse: no matching overload; expected Inverse([number fTolerance]) or Inverse(Matrix3 rkInverse, [number fTolerance])");
+}
+
 // Ogre::Matrix3::Determinant() const -> Ogre::Real  [OgreMatrix3.h:184, exported]
 int Matrix3Binding::Determinant(lua_State* L)
 {
@@ -312,6 +365,28 @@ int Matrix3Binding::Determinant(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Matrix3::Determinant: %s", error.c_str());
+}
+
+// Ogre::Matrix3::SingularValueDecomposition(Ogre::Matrix3 & rkL, Ogre::Vector3 & rkS, Ogre::Matrix3 & rkR) const -> void  [OgreMatrix3.h:187, exported]
+int Matrix3Binding::SingularValueDecomposition(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Matrix3* rkL = checkObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName());
+        Ogre::Vector3 rkS;
+        checkVector3(L, 3, rkS);
+        Ogre::Matrix3* rkR = checkObject<Ogre::Matrix3>(L, 4, Matrix3Binding::getMetatableName());
+        self->SingularValueDecomposition(*rkL, rkS, *rkR);
+        storeVector3(L, 3, rkS);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::SingularValueDecomposition: %s", error.c_str());
 }
 
 // Ogre::Matrix3::SingularValueComposition(const Ogre::Matrix3 & rkL, const Ogre::Vector3 & rkS, const Ogre::Matrix3 & rkR) -> void  [OgreMatrix3.h:189, exported]
@@ -352,6 +427,30 @@ int Matrix3Binding::Orthonormalize(lua_State* L)
     return luaL_error(L, "Ogre::Matrix3::Orthonormalize: %s", error.c_str());
 }
 
+// Ogre::Matrix3::QDUDecomposition(Ogre::Matrix3 & rkQ, Ogre::Vector3 & rkD, Ogre::Vector3 & rkU) const -> void  [OgreMatrix3.h:196, exported]
+int Matrix3Binding::QDUDecomposition(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Matrix3* rkQ = checkObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName());
+        Ogre::Vector3 rkD;
+        checkVector3(L, 3, rkD);
+        Ogre::Vector3 rkU;
+        checkVector3(L, 4, rkU);
+        self->QDUDecomposition(*rkQ, rkD, rkU);
+        storeVector3(L, 3, rkD);
+        storeVector3(L, 4, rkU);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::QDUDecomposition: %s", error.c_str());
+}
+
 // Ogre::Matrix3::SpectralNorm() const -> Ogre::Real  [OgreMatrix3.h:199, exported]
 int Matrix3Binding::SpectralNorm(lua_State* L)
 {
@@ -368,6 +467,58 @@ int Matrix3Binding::SpectralNorm(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Matrix3::SpectralNorm: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToAngleAxis(Ogre::Vector3 & rkAxis, Ogre::Radian & rfAngle) const -> void  [OgreMatrix3.h:202, exported]
+static int Matrix3_ToAngleAxis_0(lua_State* L, Ogre::Matrix3* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Vector3 rkAxis;
+        checkVector3(L, 2, rkAxis);
+        Ogre::Radian* rfAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        self->ToAngleAxis(rkAxis, *rfAngle);
+        storeVector3(L, 2, rkAxis);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToAngleAxis: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToAngleAxis(Ogre::Vector3 & rkAxis, Ogre::Degree & rfAngle) const -> void  [OgreMatrix3.h:203, inline]
+static int Matrix3_ToAngleAxis_1(lua_State* L, Ogre::Matrix3* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Vector3 rkAxis;
+        checkVector3(L, 2, rkAxis);
+        Ogre::Degree* rfAngle = checkObject<Ogre::Degree>(L, 3, DegreeBinding::getMetatableName());
+        self->ToAngleAxis(rkAxis, *rfAngle);
+        storeVector3(L, 2, rkAxis);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToAngleAxis: %s", error.c_str());
+}
+
+// Overloads: ToAngleAxis(Vector3 rkAxis, Radian rfAngle) and ToAngleAxis(Vector3 rkAxis, Degree rfAngle).
+int Matrix3Binding::ToAngleAxis(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 2 && lua_istable(L, 2) && testObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName()) != nullptr) return Matrix3_ToAngleAxis_0(L, self, argc);
+    if (argc == 2 && lua_istable(L, 2) && testObject<Ogre::Degree>(L, 3, DegreeBinding::getMetatableName()) != nullptr) return Matrix3_ToAngleAxis_1(L, self, argc);
+    return luaL_error(L, "Ogre::Matrix3::ToAngleAxis: no matching overload; expected ToAngleAxis(Vector3 rkAxis, Radian rfAngle) or ToAngleAxis(Vector3 rkAxis, Degree rfAngle)");
 }
 
 // Ogre::Matrix3::FromAngleAxis(const Ogre::Vector3 & rkAxis, const Ogre::Radian & fRadians) -> void  [OgreMatrix3.h:208, exported]
@@ -389,6 +540,132 @@ int Matrix3Binding::FromAngleAxis(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Matrix3::FromAngleAxis: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToEulerAnglesXYZ(Ogre::Radian & rfYAngle, Ogre::Radian & rfPAngle, Ogre::Radian & rfRAngle) const -> bool  [OgreMatrix3.h:213, exported]
+int Matrix3Binding::ToEulerAnglesXYZ(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfYAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Radian* rfPAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        Ogre::Radian* rfRAngle = checkObject<Ogre::Radian>(L, 4, RadianBinding::getMetatableName());
+        bool result = self->ToEulerAnglesXYZ(*rfYAngle, *rfPAngle, *rfRAngle);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToEulerAnglesXYZ: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToEulerAnglesXZY(Ogre::Radian & rfYAngle, Ogre::Radian & rfPAngle, Ogre::Radian & rfRAngle) const -> bool  [OgreMatrix3.h:215, exported]
+int Matrix3Binding::ToEulerAnglesXZY(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfYAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Radian* rfPAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        Ogre::Radian* rfRAngle = checkObject<Ogre::Radian>(L, 4, RadianBinding::getMetatableName());
+        bool result = self->ToEulerAnglesXZY(*rfYAngle, *rfPAngle, *rfRAngle);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToEulerAnglesXZY: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToEulerAnglesYXZ(Ogre::Radian & rfYAngle, Ogre::Radian & rfPAngle, Ogre::Radian & rfRAngle) const -> bool  [OgreMatrix3.h:217, exported]
+int Matrix3Binding::ToEulerAnglesYXZ(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfYAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Radian* rfPAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        Ogre::Radian* rfRAngle = checkObject<Ogre::Radian>(L, 4, RadianBinding::getMetatableName());
+        bool result = self->ToEulerAnglesYXZ(*rfYAngle, *rfPAngle, *rfRAngle);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToEulerAnglesYXZ: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToEulerAnglesYZX(Ogre::Radian & rfYAngle, Ogre::Radian & rfPAngle, Ogre::Radian & rfRAngle) const -> bool  [OgreMatrix3.h:219, exported]
+int Matrix3Binding::ToEulerAnglesYZX(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfYAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Radian* rfPAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        Ogre::Radian* rfRAngle = checkObject<Ogre::Radian>(L, 4, RadianBinding::getMetatableName());
+        bool result = self->ToEulerAnglesYZX(*rfYAngle, *rfPAngle, *rfRAngle);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToEulerAnglesYZX: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToEulerAnglesZXY(Ogre::Radian & rfYAngle, Ogre::Radian & rfPAngle, Ogre::Radian & rfRAngle) const -> bool  [OgreMatrix3.h:221, exported]
+int Matrix3Binding::ToEulerAnglesZXY(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfYAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Radian* rfPAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        Ogre::Radian* rfRAngle = checkObject<Ogre::Radian>(L, 4, RadianBinding::getMetatableName());
+        bool result = self->ToEulerAnglesZXY(*rfYAngle, *rfPAngle, *rfRAngle);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToEulerAnglesZXY: %s", error.c_str());
+}
+
+// Ogre::Matrix3::ToEulerAnglesZYX(Ogre::Radian & rfYAngle, Ogre::Radian & rfPAngle, Ogre::Radian & rfRAngle) const -> bool  [OgreMatrix3.h:223, exported]
+int Matrix3Binding::ToEulerAnglesZYX(lua_State* L)
+{
+    Ogre::Matrix3* self = Matrix3Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfYAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Radian* rfPAngle = checkObject<Ogre::Radian>(L, 3, RadianBinding::getMetatableName());
+        Ogre::Radian* rfRAngle = checkObject<Ogre::Radian>(L, 4, RadianBinding::getMetatableName());
+        bool result = self->ToEulerAnglesZYX(*rfYAngle, *rfPAngle, *rfRAngle);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::ToEulerAnglesZYX: %s", error.c_str());
 }
 
 // Ogre::Matrix3::FromEulerAnglesXYZ(const Ogre::Radian & fYAngle, const Ogre::Radian & fPAngle, const Ogre::Radian & fRAngle) -> void  [OgreMatrix3.h:225, exported]
@@ -549,6 +826,27 @@ int Matrix3Binding::hasScale(lua_State* L)
 
 // Statics and constructors
 
+// Ogre::Matrix3::TensorProduct(const Ogre::Vector3 & rkU, const Ogre::Vector3 & rkV, Ogre::Matrix3 & rkProduct) -> void  [OgreMatrix3.h:235, exported]
+int Matrix3Binding::TensorProduct(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        Ogre::Vector3 rkU;
+        checkVector3(L, 1, rkU);
+        Ogre::Vector3 rkV;
+        checkVector3(L, 2, rkV);
+        Ogre::Matrix3* rkProduct = checkObject<Ogre::Matrix3>(L, 3, Matrix3Binding::getMetatableName());
+        Ogre::Matrix3::TensorProduct(rkU, rkV, *rkProduct);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix3::TensorProduct: %s", error.c_str());
+}
+
 // Ogre::Matrix3::Matrix3() -> void  [OgreMatrix3.h:75, inline]
 static int Matrix3_Matrix3_0(lua_State* L, int argc)
 {
@@ -649,24 +947,11 @@ static int Matrix3_class_index(lua_State* L)
 /*
 Skipped methods needing manual binding:
   line 76: void Matrix3(...) - raw pointer argument or return
-  line 101: void swap(...) - out parameter (Ogre::Matrix3 & other)
   line 115: const Ogre::Real * operator_index(...) - operator
   line 120: Ogre::Real * operator_index(...) - operator
   line 136: Ogre::Matrix3 & operator_assign(...) - operator
   line 148: bool operator_ne(...) - operator
-  line 182: bool Inverse(...) - out parameter (Ogre::Matrix3 & rkInverse)
-  line 187: void SingularValueDecomposition(...) - out parameter (Ogre::Matrix3 & rkL)
-  line 196: void QDUDecomposition(...) - out parameter (Ogre::Matrix3 & rkQ)
-  line 202: void ToAngleAxis(...) - out parameter (Ogre::Vector3 & rkAxis)
-  line 203: void ToAngleAxis(...) - out parameter (Ogre::Vector3 & rkAxis)
-  line 213: bool ToEulerAnglesXYZ(...) - out parameter (Ogre::Radian & rfYAngle)
-  line 215: bool ToEulerAnglesXZY(...) - out parameter (Ogre::Radian & rfYAngle)
-  line 217: bool ToEulerAnglesYXZ(...) - out parameter (Ogre::Radian & rfYAngle)
-  line 219: bool ToEulerAnglesYZX(...) - out parameter (Ogre::Radian & rfYAngle)
-  line 221: bool ToEulerAnglesZXY(...) - out parameter (Ogre::Radian & rfYAngle)
-  line 223: bool ToEulerAnglesZYX(...) - out parameter (Ogre::Radian & rfYAngle)
   line 232: void EigenSolveSymmetric(...) - raw pointer argument or return
-  line 235: void TensorProduct(...) - out parameter (Ogre::Matrix3 & rkProduct)
 */
 
 // Registration
@@ -690,6 +975,7 @@ void Matrix3Binding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "swap", Matrix3Binding::swap },
         { "GetColumn", Matrix3Binding::GetColumn },
         { "SetColumn", Matrix3Binding::SetColumn },
         { "FromAxes", Matrix3Binding::FromAxes },
@@ -701,10 +987,19 @@ void Matrix3Binding::registerBinding(lua_State* L)
         { "Transpose", Matrix3Binding::Transpose },
         { "Inverse", Matrix3Binding::Inverse },
         { "Determinant", Matrix3Binding::Determinant },
+        { "SingularValueDecomposition", Matrix3Binding::SingularValueDecomposition },
         { "SingularValueComposition", Matrix3Binding::SingularValueComposition },
         { "Orthonormalize", Matrix3Binding::Orthonormalize },
+        { "QDUDecomposition", Matrix3Binding::QDUDecomposition },
         { "SpectralNorm", Matrix3Binding::SpectralNorm },
+        { "ToAngleAxis", Matrix3Binding::ToAngleAxis },
         { "FromAngleAxis", Matrix3Binding::FromAngleAxis },
+        { "ToEulerAnglesXYZ", Matrix3Binding::ToEulerAnglesXYZ },
+        { "ToEulerAnglesXZY", Matrix3Binding::ToEulerAnglesXZY },
+        { "ToEulerAnglesYXZ", Matrix3Binding::ToEulerAnglesYXZ },
+        { "ToEulerAnglesYZX", Matrix3Binding::ToEulerAnglesYZX },
+        { "ToEulerAnglesZXY", Matrix3Binding::ToEulerAnglesZXY },
+        { "ToEulerAnglesZYX", Matrix3Binding::ToEulerAnglesZYX },
         { "FromEulerAnglesXYZ", Matrix3Binding::FromEulerAnglesXYZ },
         { "FromEulerAnglesXZY", Matrix3Binding::FromEulerAnglesXZY },
         { "FromEulerAnglesYXZ", Matrix3Binding::FromEulerAnglesYXZ },
@@ -733,6 +1028,7 @@ void Matrix3Binding::registerBinding(lua_State* L)
     lua_pop(L, 1);
 
     pushGlobalTablePath(L, "Ogre.Matrix3");
+    registerStaticMethod(L, "TensorProduct", Matrix3Binding::TensorProduct);
     registerConstructor(L, Matrix3Binding::construct);
     lua_getmetatable(L, -1);
     lua_pushcfunction(L, Matrix3_class_index);

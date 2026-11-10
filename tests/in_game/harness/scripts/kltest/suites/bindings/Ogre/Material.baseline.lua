@@ -13,6 +13,7 @@ local class = {
     methods = {
         { name = "clone", static = false },
         { name = "compile", static = false },
+        { name = "copyDetailsTo", static = false },
         { name = "getCompilationRequired", static = false },
         { name = "getNumLodLevels", static = false },
         { name = "getNumSupportedTechniques", static = false },

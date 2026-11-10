@@ -9,6 +9,7 @@
 #include "Bindings/Ogre/TextureBinding.h"
 #include "Bindings/Ogre/ImageBinding.h"
 #include "Bindings/Ogre/ResourceBinding.h"
+#include "Bindings/Ogre/TexturePtrBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
 
@@ -472,6 +473,24 @@ int TextureBinding::freeInternalResources(lua_State* L)
     return luaL_error(L, "Ogre::Texture::freeInternalResources: %s", error.c_str());
 }
 
+// Ogre::Texture::copyToTexture(Ogre::TexturePtr & target) -> void  [OgreTexture.h:275, exported]
+int TextureBinding::copyToTexture(lua_State* L)
+{
+    Ogre::Texture* self = TextureBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::SharedPtr<Ogre::Texture>* target = checkObject<Ogre::SharedPtr<Ogre::Texture> >(L, 2, TexturePtrBinding::getMetatableName());
+        self->copyToTexture(*target);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Texture::copyToTexture: %s", error.c_str());
+}
+
 // Ogre::Texture::loadImage(const Ogre::Image & img) -> void  [OgreTexture.h:283, exported]
 int TextureBinding::loadImage(lua_State* L)
 {
@@ -752,12 +771,11 @@ int TextureBinding::convertToImage(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 275: void copyToTexture(...) - out parameter (Ogre::TexturePtr & target)
   line 295: void loadRawData(...) - unsupported arg type (Ogre::DataStreamPtr)
   line 303: void _loadImages(...) - internal API (underscore prefix)
   line 382: Ogre::HardwarePixelBufferSharedPtr getBuffer(...) - not exported from OgreMain_x64
   line 396: void getCustomAttribute(...) - raw pointer argument or return
-  line 406: void createShaderAccessPoint(...) - out parameter (Ogre::PixelFormat * format)
+  line 406: void createShaderAccessPoint(...) - pointer not confirmed as one value (Ogre::PixelFormat * format)
 */
 
 // Registration
@@ -801,6 +819,7 @@ void TextureBinding::registerBinding(lua_State* L)
         { "setUsage", TextureBinding::setUsage },
         { "createInternalResources", TextureBinding::createInternalResources },
         { "freeInternalResources", TextureBinding::freeInternalResources },
+        { "copyToTexture", TextureBinding::copyToTexture },
         { "loadImage", TextureBinding::loadImage },
         { "getFormat", TextureBinding::getFormat },
         { "getDesiredFormat", TextureBinding::getDesiredFormat },

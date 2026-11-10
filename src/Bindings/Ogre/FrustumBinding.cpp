@@ -19,6 +19,7 @@
 #include "Bindings/Ogre/RadianBinding.h"
 #include "Bindings/Ogre/RenderSystemBinding.h"
 #include "Bindings/Ogre/SceneManagerBinding.h"
+#include "Bindings/Ogre/SphereBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
 
@@ -334,6 +335,31 @@ int FrustumBinding::resetFrustumExtents(lua_State* L)
     return luaL_error(L, "Ogre::Frustum::resetFrustumExtents: %s", error.c_str());
 }
 
+// Ogre::Frustum::getFrustumExtents(Ogre::Real & outleft, Ogre::Real & outright, Ogre::Real & outtop, Ogre::Real & outbottom) const -> void  [OgreFrustum.h:325, exported]
+int FrustumBinding::getFrustumExtents(lua_State* L)
+{
+    Ogre::Frustum* self = FrustumBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Real outleft = 0;
+        Ogre::Real outright = 0;
+        Ogre::Real outtop = 0;
+        Ogre::Real outbottom = 0;
+        self->getFrustumExtents(outleft, outright, outtop, outbottom);
+        lua_pushnumber(L, (lua_Number)outleft);
+        lua_pushnumber(L, (lua_Number)outright);
+        lua_pushnumber(L, (lua_Number)outtop);
+        lua_pushnumber(L, (lua_Number)outbottom);
+        return 4;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::getFrustumExtents: %s", error.c_str());
+}
+
 // Ogre::Frustum::getProjectionMatrixRS() const -> const Ogre::Matrix4 &  [OgreFrustum.h:336, exported]
 int FrustumBinding::getProjectionMatrixRS(lua_State* L)
 {
@@ -404,6 +430,26 @@ int FrustumBinding::getViewMatrix(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Frustum::getViewMatrix: %s", error.c_str());
+}
+
+// Ogre::Frustum::calcViewMatrixRelative(const Ogre::Vector3 & relPos, Ogre::Matrix4 & matToUpdate) const -> void  [OgreFrustum.h:368, exported]
+int FrustumBinding::calcViewMatrixRelative(lua_State* L)
+{
+    Ogre::Frustum* self = FrustumBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Vector3 relPos;
+        checkVector3(L, 2, relPos);
+        Ogre::Matrix4* matToUpdate = checkObject<Ogre::Matrix4>(L, 3, Matrix4Binding::getMetatableName());
+        self->calcViewMatrixRelative(relPos, *matToUpdate);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::calcViewMatrixRelative: %s", error.c_str());
 }
 
 // Ogre::Frustum::setCustomViewMatrix(bool enable, const Ogre::Matrix4 & viewMatrix = Matrix4::IDENTITY) -> void  [OgreFrustum.h:387, exported]
@@ -511,6 +557,81 @@ int FrustumBinding::getFrustumPlane(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Frustum::getFrustumPlane: %s", error.c_str());
+}
+
+// Ogre::Frustum::isVisible(const Ogre::AxisAlignedBox & bound, Ogre::FrustumPlane * culledBy = 0) const -> bool  [OgreFrustum.h:446, exported]
+static int Frustum_isVisible_0(lua_State* L, Ogre::Frustum* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::AxisAlignedBox bound = *checkObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName());
+        Ogre::FrustumPlane culledBy = (Ogre::FrustumPlane)0;
+        bool result = self->isVisible(bound, &culledBy);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)culledBy);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::isVisible: %s", error.c_str());
+}
+
+// Ogre::Frustum::isVisible(const Ogre::Sphere & bound, Ogre::FrustumPlane * culledBy = 0) const -> bool  [OgreFrustum.h:459, exported]
+static int Frustum_isVisible_1(lua_State* L, Ogre::Frustum* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Sphere bound = *checkObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName());
+        Ogre::FrustumPlane culledBy = (Ogre::FrustumPlane)0;
+        bool result = self->isVisible(bound, &culledBy);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)culledBy);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::isVisible: %s", error.c_str());
+}
+
+// Ogre::Frustum::isVisible(const Ogre::Vector3 & vert, Ogre::FrustumPlane * culledBy = 0) const -> bool  [OgreFrustum.h:472, exported]
+static int Frustum_isVisible_2(lua_State* L, Ogre::Frustum* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Vector3 vert;
+        checkVector3(L, 2, vert);
+        Ogre::FrustumPlane culledBy = (Ogre::FrustumPlane)0;
+        bool result = self->isVisible(vert, &culledBy);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)culledBy);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::isVisible: %s", error.c_str());
+}
+
+// Overloads: isVisible(AxisAlignedBox bound), isVisible(Sphere bound) and isVisible(Vector3 vert).
+int FrustumBinding::isVisible(lua_State* L)
+{
+    Ogre::Frustum* self = FrustumBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 1 && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Frustum_isVisible_0(L, self, argc);
+    if (argc == 1 && testObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName()) != nullptr) return Frustum_isVisible_1(L, self, argc);
+    if (argc == 1 && lua_istable(L, 2)) return Frustum_isVisible_2(L, self, argc);
+    return luaL_error(L, "Ogre::Frustum::isVisible: no matching overload; expected isVisible(AxisAlignedBox bound) or isVisible(Sphere bound) or isVisible(Vector3 vert)");
 }
 
 // Ogre::Frustum::getBoundingBox() const -> const Ogre::AxisAlignedBox &  [OgreFrustum.h:475, exported]
@@ -800,6 +921,33 @@ int FrustumBinding::getReflectionPlane(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Frustum::getReflectionPlane: %s", error.c_str());
+}
+
+// Ogre::Frustum::projectSphere(const Ogre::Sphere & sphere, Ogre::Real * left, Ogre::Real * top, Ogre::Real * right, Ogre::Real * bottom) const -> bool  [OgreFrustum.h:595, exported]
+int FrustumBinding::projectSphere(lua_State* L)
+{
+    Ogre::Frustum* self = FrustumBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Sphere sphere = *checkObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName());
+        Ogre::Real left = 0;
+        Ogre::Real top = 0;
+        Ogre::Real right = 0;
+        Ogre::Real bottom = 0;
+        bool result = self->projectSphere(sphere, &left, &top, &right, &bottom);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushnumber(L, (lua_Number)left);
+        lua_pushnumber(L, (lua_Number)top);
+        lua_pushnumber(L, (lua_Number)right);
+        lua_pushnumber(L, (lua_Number)bottom);
+        return 5;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Frustum::projectSphere: %s", error.c_str());
 }
 
 // Ogre::Frustum::enableCustomNearClipPlane(const Ogre::Plane & plane) -> void  [OgreFrustum.h:647, exported]
@@ -1264,29 +1412,23 @@ Skipped methods needing manual binding:
   line 211: Ogre::Real getSquaredViewDepth(...) - not exported from OgreMain_x64
   line 217: const Ogre::LightList & getLights(...) - not exported from OgreMain_x64
   line 308: void _updateCustomGpuParameter(...) - internal API (underscore prefix)
-  line 325: void getFrustumExtents(...) - out parameter (Ogre::Real & outleft)
   line 345: void setUserAny(...) - deprecated
   line 350: const Ogre::Any & getUserAny(...) - deprecated
   line 356: Ogre::UserObjectBindings & getUserObjectBindings(...) - returns unbound Ogre type Ogre::UserObjectBindings (tier 3)
   line 362: const Ogre::UserObjectBindings & getUserObjectBindings(...) - returns unbound Ogre type Ogre::UserObjectBindings (tier 3)
-  line 368: void calcViewMatrixRelative(...) - out parameter (Ogre::Matrix4 & matToUpdate)
   line 400: Ogre::Renderable::RenderSystemData * getRenderSystemData(...) - returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3)
   line 408: void setRenderSystemData(...) - returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3)
   line 416: void setHlms(...) - returns unbound Ogre type Ogre::Hlms (tier 3)
   line 424: const Ogre::Plane * getFrustumPlanes(...) - raw pointer argument or return
   line 427: const Ogre::Plane * _getCachedFrustumPlanes(...) - internal API (underscore prefix)
-  line 446: bool isVisible(...) - out parameter (Ogre::FrustumPlane * culledBy)
-  line 459: bool isVisible(...) - out parameter (Ogre::FrustumPlane * culledBy)
-  line 472: bool isVisible(...) - out parameter (Ogre::FrustumPlane * culledBy)
   line 478: void _updateRenderQueue(...) - internal API (underscore prefix)
   line 484: void _notifyCurrentCamera(...) - internal API (underscore prefix)
   line 490: void getRenderOperation(...) - returns unbound Ogre type Ogre::RenderOperation (tier 3)
-  line 493: void getWorldTransforms(...) - out parameter (Ogre::Matrix4 * xform)
+  line 493: void getWorldTransforms(...) - pointer not confirmed as one value (Ogre::Matrix4 * xform)
   line 499: const Ogre::LightList & getLights(...) - returns unbound Ogre type Ogre::LightList (tier 3)
   line 501: void getCustomWorldSpaceCorners(...) - raw pointer argument or return
   line 511: const Ogre::Vector3 * getWorldSpaceCorners(...) - raw pointer argument or return
   line 566: void enableReflection(...) - returns unbound Ogre type Ogre::MovablePlane (tier 3)
-  line 595: bool projectSphere(...) - out parameter (Ogre::Real * left)
   line 625: void enableCustomNearClipPlane(...) - returns unbound Ogre type Ogre::MovablePlane (tier 3)
   line 655: void visitRenderables(...) - returns unbound Ogre type Ogre::Renderable::Visitor (tier 3)
 */
@@ -1321,15 +1463,18 @@ void FrustumBinding::registerBinding(lua_State* L)
         { "getFocalLength", FrustumBinding::getFocalLength },
         { "setFrustumExtents", FrustumBinding::setFrustumExtents },
         { "resetFrustumExtents", FrustumBinding::resetFrustumExtents },
+        { "getFrustumExtents", FrustumBinding::getFrustumExtents },
         { "getProjectionMatrixRS", FrustumBinding::getProjectionMatrixRS },
         { "getProjectionMatrixWithRSDepth", FrustumBinding::getProjectionMatrixWithRSDepth },
         { "getProjectionMatrix", FrustumBinding::getProjectionMatrix },
         { "getViewMatrix", FrustumBinding::getViewMatrix },
+        { "calcViewMatrixRelative", FrustumBinding::calcViewMatrixRelative },
         { "setCustomViewMatrix", FrustumBinding::setCustomViewMatrix },
         { "isCustomViewMatrixEnabled", FrustumBinding::isCustomViewMatrixEnabled },
         { "setCustomProjectionMatrix", FrustumBinding::setCustomProjectionMatrix },
         { "isCustomProjectionMatrixEnabled", FrustumBinding::isCustomProjectionMatrixEnabled },
         { "getFrustumPlane", FrustumBinding::getFrustumPlane },
+        { "isVisible", FrustumBinding::isVisible },
         { "getBoundingBox", FrustumBinding::getBoundingBox },
         { "getMovableType", FrustumBinding::getMovableType },
         { "getMaterial", FrustumBinding::getMaterial },
@@ -1346,6 +1491,7 @@ void FrustumBinding::registerBinding(lua_State* L)
         { "isReflected", FrustumBinding::isReflected },
         { "getReflectionMatrix", FrustumBinding::getReflectionMatrix },
         { "getReflectionPlane", FrustumBinding::getReflectionPlane },
+        { "projectSphere", FrustumBinding::projectSphere },
         { "enableCustomNearClipPlane", FrustumBinding::enableCustomNearClipPlane },
         { "disableCustomNearClipPlane", FrustumBinding::disableCustomNearClipPlane },
         { "isCustomNearClipPlaneEnabled", FrustumBinding::isCustomNearClipPlaneEnabled },

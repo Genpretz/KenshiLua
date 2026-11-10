@@ -40,6 +40,7 @@ enum_file = "FxEnumBinding.cpp"
 [rules]
 unknown_pointer = "skip"
 out_params = "%(out_params)s"
+%(out_scalars)ssingle_value_pointers = ["Fx::Node::intersects", "Fx::Node::isVisible", "Fx::Node::view", "Fx::Node::hit"]
 deny_patterns = ["_*"]
 exceptions = "Fx::Exception"
 ignore_bases = ["Fx::Alloc"]
@@ -56,6 +57,7 @@ lua = "Vector3f"
 push = "pushVector3"
 read = "readVector3"
 check = "checkVector3"
+store = "storeVector3"
 fields = ["x", "y", "z"]
 
 [types.values]
@@ -291,7 +293,8 @@ def build_project(root, out_params="skip", companion=False):
     write_def(libraries / "mg" / "Mg_x64.def", MG_EXPORTS, indented=True, data_marks={"??_7Widget@Mg@@6B@"})
     write_fake_lib(libraries / "KenshiLike.lib", KL_SYMBOLS)
     bindings = root / "src" / "Bindings"
-    for name, text in (("OgreLike", OGRE_LIKE_TOML % {"out_params": out_params}), ("MyGUILike", MYGUI_LIKE_TOML),
+    for name, text in (("OgreLike", OGRE_LIKE_TOML % {"out_params": out_params,
+                                                    "out_scalars": 'out_scalars = "return"\n' if out_params == "fill" else ""}), ("MyGUILike", MYGUI_LIKE_TOML),
                        ("KenshiLike", KENSHI_LIKE_TOML)):
         (bindings / name).mkdir(parents=True, exist_ok=True)
         (bindings / name / "binding.toml").write_text(text.lstrip(), encoding="utf-8")

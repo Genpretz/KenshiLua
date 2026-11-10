@@ -1,0 +1,27 @@
+local runner = require("kltest.runner")
+
+-- Hand-written cases for Ogre.Matrix3: members that fill Radian and Matrix3 arguments the caller
+-- passes, as in C++, while still returning the C++ result.
+runner.register_menu_suite("bindings/Ogre/Matrix3/cases", function(ctx)
+    ctx.test("Ogre.Matrix3.ToEulerAnglesYXZ: fills three Radians and returns the C++ result", function(t)
+        local m = Ogre.Matrix3()
+        m:FromEulerAnglesYXZ(Ogre.Radian(0.5), Ogre.Radian(0.25), Ogre.Radian(0.125))
+        local yaw, pitch, roll = Ogre.Radian(), Ogre.Radian(), Ogre.Radian()
+        local unique = m:ToEulerAnglesYXZ(yaw, pitch, roll)
+        t.assert_equal(type(unique), "boolean", "the C++ bool result comes back")
+        t.assert_near(yaw:valueRadians(), 0.5, 1e-5, "yaw filled")
+        t.assert_near(pitch:valueRadians(), 0.25, 1e-5, "pitch filled")
+        t.assert_near(roll:valueRadians(), 0.125, 1e-5, "roll filled")
+    end)
+
+    ctx.test("Ogre.Matrix3.Inverse: fills the Matrix3 passed in; the returning overload still works", function(t)
+        local m = Ogre.Matrix3()
+        m:FromEulerAnglesYXZ(Ogre.Radian(0.5), Ogre.Radian(0), Ogre.Radian(0))
+        local inverse = Ogre.Matrix3()
+        t.assert_equal(m:Inverse(inverse), true, "a rotation is invertible")
+        local yaw, pitch, roll = Ogre.Radian(), Ogre.Radian(), Ogre.Radian()
+        inverse:ToEulerAnglesYXZ(yaw, pitch, roll)
+        t.assert_near(yaw:valueRadians(), -0.5, 1e-5, "the filled inverse undoes the yaw")
+        t.assert_true(m:Inverse() == inverse, "the overload returning a Matrix3 gives the same inverse")
+    end)
+end, { exclude_from = { "smoke" } })

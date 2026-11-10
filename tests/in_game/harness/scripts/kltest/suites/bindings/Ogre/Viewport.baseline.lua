@@ -12,6 +12,7 @@ local class = {
     custom_indexer = false,
     methods = {
         { name = "clear", static = false },
+        { name = "getActualDimensions", static = false },
         { name = "getActualHeight", static = false },
         { name = "getActualLeft", static = false },
         { name = "getActualTop", static = false },
@@ -29,6 +30,7 @@ local class = {
         { name = "getTop", static = false },
         { name = "getVisibilityMask", static = false },
         { name = "getWidth", static = false },
+        { name = "pointOrientedToScreen", static = false },
         { name = "setDefaultOrientationMode", static = true },
         { name = "setDimensions", static = false },
         { name = "setDrawBuffer", static = false },

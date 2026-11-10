@@ -114,6 +114,28 @@ static int Vector3_set_z(lua_State* L)
 
 // Methods
 
+// Ogre::Vector3::swap(Ogre::Vector3 & other) -> void  [OgreVector3.h:98, inline]
+int Vector3Binding::swap(lua_State* L)
+{
+    Ogre::Vector3 self;
+    checkVector3(L, 1, self);
+    std::string error;
+    try
+    {
+        Ogre::Vector3 other;
+        checkVector3(L, 2, other);
+        self.swap(other);
+        Vector3_store(L, 1, self);
+        storeVector3(L, 2, other);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Vector3::swap: %s", error.c_str());
+}
+
 // Ogre::Vector3::operator[](const size_t i) const -> Ogre::Real  [OgreVector3.h:105, inline]
 int Vector3Binding::operator_index(lua_State* L)
 {
@@ -1275,8 +1297,7 @@ static int Vector3_class_index(lua_State* L)
 Skipped methods needing manual binding:
   line 69: void Vector3(...) - raw pointer argument or return
   line 76: void Vector3(...) - raw pointer argument or return
-  line 83: void Vector3(...) - out parameter (Ogre::Real *const r)
-  line 98: void swap(...) - out parameter (Ogre::Vector3 & other)
+  line 83: void Vector3(...) - pointer not confirmed as one value (Ogre::Real *const r)
   line 112: Ogre::Real & operator_index(...) - operator
   line 119: Ogre::Real * ptr(...) - raw pointer argument or return
   line 124: const Ogre::Real * ptr(...) - raw pointer argument or return
@@ -1314,6 +1335,7 @@ void Vector3Binding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "swap", Vector3Binding::swap },
         { "operator_index", Vector3Binding::operator_index },
         { "operator_eq", Vector3Binding::operator_eq },
         { "operator_add", Vector3Binding::operator_add },

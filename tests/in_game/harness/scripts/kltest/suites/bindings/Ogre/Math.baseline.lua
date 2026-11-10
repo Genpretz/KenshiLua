@@ -55,6 +55,7 @@ local class = {
         { name = "getAngleUnit", static = true },
         { name = "intersects", static = true },
         { name = "isNaN", static = true },
+        { name = "makeViewMatrix", static = true },
         { name = "pointInTri2D", static = true },
         { name = "pointInTri3D", static = true },
         { name = "saturate", static = true },

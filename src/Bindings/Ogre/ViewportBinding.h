@@ -34,6 +34,7 @@ public:
     static int getOrientationMode(lua_State* L);
     static int setMaterialScheme(lua_State* L);
     static int getMaterialScheme(lua_State* L);
+    static int getActualDimensions(lua_State* L);
     static int setOverlaysEnabled(lua_State* L);
     static int getOverlaysEnabled(lua_State* L);
     static int setSkiesEnabled(lua_State* L);
@@ -41,6 +42,7 @@ public:
     static int getVisibilityMask(lua_State* L);
     static int setRenderQueueInvocationSequenceName(lua_State* L);
     static int getRenderQueueInvocationSequenceName(lua_State* L);
+    static int pointOrientedToScreen(lua_State* L);
     static int setDrawBuffer(lua_State* L);
     static int getDrawBuffer(lua_State* L);
     static int setDefaultOrientationMode(lua_State* L);

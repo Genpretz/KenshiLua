@@ -17,7 +17,7 @@ REASON_BUCKETS = (
     ("cannot bind", ("not exported from ", "no RVA", "default argument needs unexported symbol ")),
     ("deferred type", ("returns unbound ", "not in allow list")),
     ("unsupported type", ("unsupported return type", "unsupported arg type", "unsupported type", "raw pointer argument or return",
-                          "Ogre iterator type", "out parameter (")),
+                          "Ogre iterator type", "out parameter (", "pointer not confirmed as one value (")),
     ("excluded by design", ("re-enters render loop", "owned by the game's startup and shutdown",
                             "requires a C++ listener implementation", "internal API (underscore prefix)",
                             "operator", "deprecated", "template method", "variadic", "macro-generated member (",

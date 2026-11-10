@@ -18,10 +18,14 @@ public:
 
     static int tostring(lua_State* L);
 
+    static int swap(lua_State* L);
     static int operator_index(lua_State* L);
     static int FromRotationMatrix(lua_State* L);
+    static int ToRotationMatrix(lua_State* L);
     static int FromAngleAxis(lua_State* L);
+    static int ToAngleAxis(lua_State* L);
     static int FromAxes(lua_State* L);
+    static int ToAxes(lua_State* L);
     static int xAxis(lua_State* L);
     static int yAxis(lua_State* L);
     static int zAxis(lua_State* L);
@@ -45,6 +49,7 @@ public:
     static int isNaN(lua_State* L);
     static int Slerp(lua_State* L);
     static int SlerpExtraSpins(lua_State* L);
+    static int Intermediate(lua_State* L);
     static int Squad(lua_State* L);
     static int nlerp(lua_State* L);
     static int construct(lua_State* L);

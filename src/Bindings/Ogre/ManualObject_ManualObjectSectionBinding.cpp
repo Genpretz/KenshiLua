@@ -471,7 +471,7 @@ Skipped methods needing manual binding:
   line 408: void setRenderSystemData(...) - returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3)
   line 416: void setHlms(...) - returns unbound Ogre type Ogre::Hlms (tier 3)
   line 417: void getRenderOperation(...) - returns unbound Ogre type Ogre::RenderOperation (tier 3)
-  line 419: void getWorldTransforms(...) - out parameter (Ogre::Matrix4 * xform)
+  line 419: void getWorldTransforms(...) - pointer not confirmed as one value (Ogre::Matrix4 * xform)
   line 423: const Ogre::LightList & getLights(...) - returns unbound Ogre type Ogre::LightList (tier 3)
 */
 

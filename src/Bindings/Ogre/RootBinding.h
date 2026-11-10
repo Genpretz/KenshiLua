@@ -35,6 +35,7 @@ public:
     static int endRenderingQueued(lua_State* L);
     static int addResourceLocation(lua_State* L);
     static int removeResourceLocation(lua_State* L);
+    static int convertColourValue(lua_State* L);
     static int getAutoCreatedWindow(lua_State* L);
     static int detachRenderTarget(lua_State* L);
     static int destroyRenderTarget(lua_State* L);

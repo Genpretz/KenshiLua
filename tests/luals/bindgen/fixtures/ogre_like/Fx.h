@@ -2,6 +2,8 @@
 // defaults with static data, overloads, nested enums, operators, templates.
 #pragma once
 
+#include <utility>
+
 #define FX_EXPORT
 #define FX_DECLARE_IMPL(name) void name##Impl();
 #define FX_DEPRECATED __declspec(deprecated)
@@ -114,6 +116,14 @@ namespace Fx
         int pick(int a);
         int pick(Real a);
         bool intersects(const Vector3f& point, Real* distance) const;
+        inline void getAxes(Vector3f& axis, Angle& angle) const { axis = Vector3f(0, 1, 0); angle = Angle(1.0f); }
+        inline std::pair<bool, Real> cast(const Vector3f& direction) const { return std::pair<bool, Real>(direction.x > 0, 2.0f); }
+        inline void getExtents(Real& left, Real& right) const { left = -1.0f; right = 1.0f; }
+        inline bool isVisible(const Vector3f& point, TransformSpace* space = 0) const { if (space) *space = TS_WORLD; return true; }
+        inline void view(const Vector3f& eye, const Angle* tilt = 0) const {}
+        inline void getCorners(Vector3f* corners) const {}
+        inline bool hit(const Vector3f& point, Real* distance) const { *distance = 1.0f; return true; }
+        inline std::pair<bool, Real> hit(const Vector3f& point) const { return std::pair<bool, Real>(true, 1.0f); }
         const char* getName() const;
         void setName(const char* name);
         void setParent(Node* parent = 0);

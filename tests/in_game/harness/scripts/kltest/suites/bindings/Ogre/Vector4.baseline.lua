@@ -24,6 +24,7 @@ local class = {
         { name = "operator_sub", static = false },
         { name = "operator_sub_assign", static = false },
         { name = "operator_unm", static = false },
+        { name = "swap", static = false },
     },
     properties = {
         { name = "w", readable = true, writable = true },

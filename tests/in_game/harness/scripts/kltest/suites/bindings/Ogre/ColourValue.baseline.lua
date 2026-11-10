@@ -15,6 +15,7 @@ local class = {
         { name = "getAsARGB", static = false },
         { name = "getAsBGRA", static = false },
         { name = "getAsRGBA", static = false },
+        { name = "getHSB", static = false },
         { name = "operator_add", static = false },
         { name = "operator_add_assign", static = false },
         { name = "operator_div", static = false },

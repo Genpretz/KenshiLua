@@ -1926,15 +1926,19 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 106,
-        "methods": 60,
+        "inherited": 110,
+        "methods": 62,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "getCameraToViewportRay",
+          "getFrustumExtents",
+          "isVisible"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Camera.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.Camera",
@@ -1950,7 +1954,6 @@
         "getAutoTrackOffset",
         "getAutoTrackTarget",
         "getCameraToViewportBoxVolume",
-        "getCameraToViewportRay",
         "getCullingFrustum",
         "getDerivedDirection",
         "getDerivedOrientation",
@@ -1988,6 +1991,7 @@
         "move",
         "moveRelative",
         "pitch",
+        "projectSphere",
         "resetWindow",
         "roll",
         "rotate",
@@ -2014,14 +2018,16 @@
         "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 21,
+        "methods": 22,
         "properties": 4
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 1,
+        "covered_members": [
+          "getHSB"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/ColourValue.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.ColourValue",
@@ -2211,7 +2217,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 43,
-        "methods": 63,
+        "methods": 67,
         "properties": 0
       },
       "blockers": [],
@@ -2230,6 +2236,7 @@
       },
       "suite_file": "Ogre/Frustum",
       "uncovered_members": [
+        "calcViewMatrixRelative",
         "disableCustomNearClipPlane",
         "disableReflection",
         "enableCustomNearClipPlane",
@@ -2241,6 +2248,7 @@
         "getFOVy",
         "getFarClipDistance",
         "getFocalLength",
+        "getFrustumExtents",
         "getFrustumOffset",
         "getFrustumPlane",
         "getHlmsCasterHash",
@@ -2271,8 +2279,10 @@
         "isCustomProjectionMatrixEnabled",
         "isCustomViewMatrixEnabled",
         "isReflected",
+        "isVisible",
         "postRender",
         "preRender",
+        "projectSphere",
         "removeCustomParameter",
         "resetFrustumExtents",
         "setAspectRatio",
@@ -2694,16 +2704,18 @@
         "cases": 4,
         "enums": 0,
         "inherited": 27,
-        "methods": 34,
+        "methods": 35,
         "properties": 0
       },
       "blockers": [
         "provider phase game"
       ],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 1,
+        "covered_members": [
+          "copyDetailsTo"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Material.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.Material",
@@ -2832,19 +2844,20 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 48,
+        "methods": 49,
         "properties": 0
       },
       "blockers": [
         "unreachable: static-only class; its members live on the Ogre.Math class table and the hand-written cases call them"
       ],
       "handwritten": {
-        "cases": 4,
+        "cases": 5,
         "covered_members": [
           "DegreesToRadians",
           "RealEqual",
           "Sqrt",
-          "intersects"
+          "intersects",
+          "makeViewMatrix"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Math.lua"
       },
@@ -2910,14 +2923,17 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 22,
+        "methods": 33,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "Inverse",
+          "ToEulerAnglesYXZ"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Matrix3.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.Matrix3",
@@ -2939,18 +2955,27 @@
         "FromEulerAnglesZXY",
         "FromEulerAnglesZYX",
         "GetColumn",
-        "Inverse",
         "Orthonormalize",
+        "QDUDecomposition",
         "SetColumn",
         "SingularValueComposition",
+        "SingularValueDecomposition",
         "SpectralNorm",
+        "TensorProduct",
+        "ToAngleAxis",
+        "ToEulerAnglesXYZ",
+        "ToEulerAnglesXZY",
+        "ToEulerAnglesYZX",
+        "ToEulerAnglesZXY",
+        "ToEulerAnglesZYX",
         "Transpose",
         "hasScale",
         "operator_add",
         "operator_eq",
         "operator_mul",
         "operator_sub",
-        "operator_unm"
+        "operator_unm",
+        "swap"
       ],
       "untyped_properties": []
     },
@@ -2959,7 +2984,7 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 23,
+        "methods": 26,
         "properties": 0
       },
       "blockers": [],
@@ -2981,7 +3006,9 @@
         "adjoint",
         "concatenate",
         "concatenateAffine",
+        "decomposition",
         "determinant",
+        "extract3x3Matrix",
         "extractQuaternion",
         "getScale",
         "getTrans",
@@ -2999,6 +3026,7 @@
         "operator_sub",
         "setScale",
         "setTrans",
+        "swap",
         "transformAffine",
         "transpose"
       ],
@@ -3009,7 +3037,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 27,
-        "methods": 48,
+        "methods": 49,
         "properties": 0
       },
       "blockers": [
@@ -3075,6 +3103,7 @@
         "setLodStrategyName",
         "setSkeletonName",
         "setVertexBufferPolicy",
+        "suggestTangentVectorBuildParams",
         "unnameSubMesh",
         "updateManualLodLevel",
         "updateMaterialForAllSubMeshes"
@@ -3561,16 +3590,18 @@
         "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 29,
+        "methods": 34,
         "properties": 4
       },
       "blockers": [],
       "handwritten": {
-        "cases": 5,
+        "cases": 7,
         "covered_members": [
           "Dot",
           "FromAngleAxis",
           "Norm",
+          "ToAngleAxis",
+          "ToAxes",
           "operator_mul",
           "xAxis"
         ],
@@ -3589,11 +3620,13 @@
         "Exp",
         "FromAxes",
         "FromRotationMatrix",
+        "Intermediate",
         "Inverse",
         "Log",
         "Slerp",
         "SlerpExtraSpins",
         "Squad",
+        "ToRotationMatrix",
         "UnitInverse",
         "equals",
         "getPitch",
@@ -3608,6 +3641,7 @@
         "operator_sub",
         "operator_unm",
         "orientationEquals",
+        "swap",
         "yAxis",
         "zAxis"
       ],
@@ -3661,14 +3695,16 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 6,
+        "methods": 7,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 1,
+        "covered_members": [
+          "intersects"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Ray.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.Ray",
@@ -3748,7 +3784,7 @@
         "cases": 4,
         "enums": 2,
         "inherited": 0,
-        "methods": 32,
+        "methods": 33,
         "properties": 0
       },
       "blockers": [],
@@ -3775,6 +3811,7 @@
         "getFSAA",
         "getFSAAHint",
         "getHeight",
+        "getMetrics",
         "getName",
         "getNumViewports",
         "getPriority",
@@ -3832,8 +3869,8 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 32,
-        "methods": 17,
+        "inherited": 33,
+        "methods": 18,
         "properties": 0
       },
       "blockers": [],
@@ -3852,6 +3889,7 @@
       },
       "suite_file": "Ogre/RenderWindow",
       "uncovered_members": [
+        "getMetrics",
         "getVSyncInterval",
         "getViewPointToPixelScale",
         "isActive",
@@ -4058,7 +4096,7 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 39,
+        "methods": 40,
         "properties": 0
       },
       "blockers": [],
@@ -4079,6 +4117,7 @@
       "uncovered_members": [
         "addResourceLocation",
         "clearEventTimes",
+        "convertColourValue",
         "createSceneManager",
         "destroyAllRenderQueueInvocationSequences",
         "destroyRenderQueueInvocationSequence",
@@ -4124,7 +4163,7 @@
         "cases": 4,
         "enums": 1,
         "inherited": 0,
-        "methods": 116,
+        "methods": 117,
         "properties": 0
       },
       "blockers": [],
@@ -4189,6 +4228,7 @@
         "getFogStart",
         "getInstanceManager",
         "getInstancingThreadedCullingMethod",
+        "getMinMaxDepthRange",
         "getName",
         "getNormaliseNormalsOnScale",
         "getNumCompositorTextures",
@@ -4534,7 +4574,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 27,
-        "methods": 40,
+        "methods": 41,
         "properties": 0
       },
       "blockers": [
@@ -4556,6 +4596,7 @@
       "suite_file": "Ogre/Texture",
       "uncovered_members": [
         "convertToImage",
+        "copyToTexture",
         "createInternalResources",
         "freeInternalResources",
         "getDepth",
@@ -4739,7 +4780,7 @@
         "cases": 5,
         "enums": 0,
         "inherited": 0,
-        "methods": 30,
+        "methods": 31,
         "properties": 2
       },
       "blockers": [],
@@ -4787,7 +4828,8 @@
         "randomDeviant",
         "reflect",
         "squaredDistance",
-        "squaredLength"
+        "squaredLength",
+        "swap"
       ],
       "untyped_properties": []
     },
@@ -4796,12 +4838,12 @@
         "cases": 6,
         "enums": 0,
         "inherited": 0,
-        "methods": 36,
+        "methods": 37,
         "properties": 3
       },
       "blockers": [],
       "handwritten": {
-        "cases": 9,
+        "cases": 10,
         "covered_members": [
           "angleBetween",
           "crossProduct",
@@ -4811,7 +4853,8 @@
           "operator_add",
           "operator_index",
           "operator_mul",
-          "positionEquals"
+          "positionEquals",
+          "swap"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/Vector3.lua"
       },
@@ -4860,7 +4903,7 @@
         "cases": 7,
         "enums": 0,
         "inherited": 0,
-        "methods": 13,
+        "methods": 14,
         "properties": 4
       },
       "blockers": [],
@@ -4891,7 +4934,8 @@
         "operator_mul_assign",
         "operator_sub",
         "operator_sub_assign",
-        "operator_unm"
+        "operator_unm",
+        "swap"
       ],
       "untyped_properties": []
     },
@@ -4900,7 +4944,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 0,
-        "methods": 26,
+        "methods": 28,
         "properties": 1
       },
       "blockers": [],
@@ -4920,6 +4964,7 @@
       "suite_file": "Ogre/Viewport",
       "uncovered_members": [
         "clear",
+        "getActualDimensions",
         "getActualHeight",
         "getActualLeft",
         "getActualTop",
@@ -4937,6 +4982,7 @@
         "getTop",
         "getVisibilityMask",
         "getWidth",
+        "pointOrientedToScreen",
         "setDefaultOrientationMode",
         "setDimensions",
         "setDrawBuffer",
@@ -4975,8 +5021,8 @@
     "Ogre": {
       "baseline_cases": 264,
       "classes": 68,
-      "covered_members": 68,
-      "handwritten_cases": 40,
+      "covered_members": 79,
+      "handwritten_cases": 52,
       "library_enums": [
         "Ogre.CompareFunction",
         "Ogre.CullingMode",
@@ -5004,9 +5050,9 @@
         "Ogre.TextureType",
         "Ogre.TextureUsage"
       ],
-      "members": 1401,
+      "members": 1441,
       "no_provider": 0,
-      "uncovered_members": 1333,
+      "uncovered_members": 1362,
       "unreachable": 11,
       "with_provider": 57
     }

@@ -35,7 +35,8 @@ python tools/bindings/check_binding_structure.py [--library ...]
 7.1 headers (`KENSHILUA_VC10_INCLUDE`, `KENSHILUA_SDK71_INCLUDE`) and `BOOST_ROOT`, so it
 sees the STL the build uses; `KENSHILUA_LIBCLANG` points at a `libclang.dll` other than
 the wheel's. Member decisions follow `binding.toml`: allowlists, `deny = { name = "reason" }`
-entries, out-parameter and unknown-pointer rules, table math types, owned value types,
+entries, the out-argument rules (`out_params`, `out_scalars`, and `single_value_pointers` for
+pointers confirmed to hold one value), the unknown-pointer rule, table math types, owned value types,
 `SharedPtr` types and polymorphic push hooks. A `<Class>Binding.manual.cpp` companion next
 to a generated file is picked up by `emit --all`, which makes `Register.cpp` call its
 `registerManual_<Class>`.

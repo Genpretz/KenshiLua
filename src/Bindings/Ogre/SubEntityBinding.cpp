@@ -552,7 +552,7 @@ Skipped methods needing manual binding:
   line 144: void getWorldTransforms(...) - not exported from OgreMain_x64
   line 149: Ogre::Technique * getTechnique(...) - returns unbound Ogre type Ogre::Technique (tier 3)
   line 153: void getRenderOperation(...) - returns unbound Ogre type Ogre::RenderOperation (tier 3)
-  line 182: void getWorldTransforms(...) - out parameter (Ogre::Matrix4 * xform)
+  line 182: void getWorldTransforms(...) - pointer not confirmed as one value (Ogre::Matrix4 * xform)
   line 189: const Ogre::LightList & getLights(...) - returns unbound Ogre type Ogre::LightList (tier 3)
   line 201: Ogre::VertexData * _getSkelAnimVertexData(...) - internal API (underscore prefix)
   line 210: Ogre::VertexData * _getSoftwareVertexAnimVertexData(...) - internal API (underscore prefix)

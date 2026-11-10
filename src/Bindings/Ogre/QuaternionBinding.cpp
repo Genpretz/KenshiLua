@@ -135,6 +135,28 @@ static int Quaternion_set_z(lua_State* L)
 
 // Methods
 
+// Ogre::Quaternion::swap(Ogre::Quaternion & other) -> void  [OgreQuaternion.h:99, inline]
+int QuaternionBinding::swap(lua_State* L)
+{
+    Ogre::Quaternion self;
+    checkQuaternion(L, 1, self);
+    std::string error;
+    try
+    {
+        Ogre::Quaternion other;
+        checkQuaternion(L, 2, other);
+        self.swap(other);
+        Quaternion_store(L, 1, self);
+        storeQuaternion(L, 2, other);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Quaternion::swap: %s", error.c_str());
+}
+
 // Ogre::Quaternion::operator[](const size_t i) const -> Ogre::Real  [OgreQuaternion.h:108, inline]
 int QuaternionBinding::operator_index(lua_State* L)
 {
@@ -175,6 +197,25 @@ int QuaternionBinding::FromRotationMatrix(lua_State* L)
     return luaL_error(L, "Ogre::Quaternion::FromRotationMatrix: %s", error.c_str());
 }
 
+// Ogre::Quaternion::ToRotationMatrix(Ogre::Matrix3 & kRot) const -> void  [OgreQuaternion.h:136, exported]
+int QuaternionBinding::ToRotationMatrix(lua_State* L)
+{
+    Ogre::Quaternion self;
+    checkQuaternion(L, 1, self);
+    std::string error;
+    try
+    {
+        Ogre::Matrix3* kRot = checkObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName());
+        self.ToRotationMatrix(*kRot);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Quaternion::ToRotationMatrix: %s", error.c_str());
+}
+
 // Ogre::Quaternion::FromAngleAxis(const Ogre::Radian & rfAngle, const Ogre::Vector3 & rkAxis) -> void  [OgreQuaternion.h:140, exported]
 int QuaternionBinding::FromAngleAxis(lua_State* L)
 {
@@ -196,6 +237,59 @@ int QuaternionBinding::FromAngleAxis(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Quaternion::FromAngleAxis: %s", error.c_str());
+}
+
+// Ogre::Quaternion::ToAngleAxis(Ogre::Radian & rfAngle, Ogre::Vector3 & rkAxis) const -> void  [OgreQuaternion.h:141, exported]
+static int Quaternion_ToAngleAxis_0(lua_State* L, Ogre::Quaternion& self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Radian* rfAngle = checkObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName());
+        Ogre::Vector3 rkAxis;
+        checkVector3(L, 3, rkAxis);
+        self.ToAngleAxis(*rfAngle, rkAxis);
+        storeVector3(L, 3, rkAxis);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Quaternion::ToAngleAxis: %s", error.c_str());
+}
+
+// Ogre::Quaternion::ToAngleAxis(Ogre::Degree & dAngle, Ogre::Vector3 & rkAxis) const -> void  [OgreQuaternion.h:142, inline]
+static int Quaternion_ToAngleAxis_1(lua_State* L, Ogre::Quaternion& self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Degree* dAngle = checkObject<Ogre::Degree>(L, 2, DegreeBinding::getMetatableName());
+        Ogre::Vector3 rkAxis;
+        checkVector3(L, 3, rkAxis);
+        self.ToAngleAxis(*dAngle, rkAxis);
+        storeVector3(L, 3, rkAxis);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Quaternion::ToAngleAxis: %s", error.c_str());
+}
+
+// Overloads: ToAngleAxis(Radian rfAngle, Vector3 rkAxis) and ToAngleAxis(Degree dAngle, Vector3 rkAxis).
+int QuaternionBinding::ToAngleAxis(lua_State* L)
+{
+    Ogre::Quaternion self;
+    checkQuaternion(L, 1, self);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 2 && testObject<Ogre::Radian>(L, 2, RadianBinding::getMetatableName()) != nullptr && lua_istable(L, 3)) return Quaternion_ToAngleAxis_0(L, self, argc);
+    if (argc == 2 && testObject<Ogre::Degree>(L, 2, DegreeBinding::getMetatableName()) != nullptr && lua_istable(L, 3)) return Quaternion_ToAngleAxis_1(L, self, argc);
+    return luaL_error(L, "Ogre::Quaternion::ToAngleAxis: no matching overload; expected ToAngleAxis(Radian rfAngle, Vector3 rkAxis) or ToAngleAxis(Degree dAngle, Vector3 rkAxis)");
 }
 
 // Ogre::Quaternion::FromAxes(const Ogre::Vector3 & xAxis, const Ogre::Vector3 & yAxis, const Ogre::Vector3 & zAxis) -> void  [OgreQuaternion.h:151, exported]
@@ -221,6 +315,33 @@ int QuaternionBinding::FromAxes(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Quaternion::FromAxes: %s", error.c_str());
+}
+
+// Ogre::Quaternion::ToAxes(Ogre::Vector3 & xAxis, Ogre::Vector3 & yAxis, Ogre::Vector3 & zAxis) const -> void  [OgreQuaternion.h:154, exported]
+int QuaternionBinding::ToAxes(lua_State* L)
+{
+    Ogre::Quaternion self;
+    checkQuaternion(L, 1, self);
+    std::string error;
+    try
+    {
+        Ogre::Vector3 xAxis;
+        checkVector3(L, 2, xAxis);
+        Ogre::Vector3 yAxis;
+        checkVector3(L, 3, yAxis);
+        Ogre::Vector3 zAxis;
+        checkVector3(L, 4, zAxis);
+        self.ToAxes(xAxis, yAxis, zAxis);
+        storeVector3(L, 2, xAxis);
+        storeVector3(L, 3, yAxis);
+        storeVector3(L, 4, zAxis);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Quaternion::ToAxes: %s", error.c_str());
 }
 
 // Ogre::Quaternion::xAxis() const -> Ogre::Vector3  [OgreQuaternion.h:159, exported]
@@ -792,6 +913,34 @@ int QuaternionBinding::SlerpExtraSpins(lua_State* L)
     return luaL_error(L, "Ogre::Quaternion::SlerpExtraSpins: %s", error.c_str());
 }
 
+// Ogre::Quaternion::Intermediate(const Ogre::Quaternion & rkQ0, const Ogre::Quaternion & rkQ1, const Ogre::Quaternion & rkQ2, Ogre::Quaternion & rka, Ogre::Quaternion & rkB) -> void  [OgreQuaternion.h:287, exported]
+int QuaternionBinding::Intermediate(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        Ogre::Quaternion rkQ0;
+        checkQuaternion(L, 1, rkQ0);
+        Ogre::Quaternion rkQ1;
+        checkQuaternion(L, 2, rkQ1);
+        Ogre::Quaternion rkQ2;
+        checkQuaternion(L, 3, rkQ2);
+        Ogre::Quaternion rka;
+        checkQuaternion(L, 4, rka);
+        Ogre::Quaternion rkB;
+        checkQuaternion(L, 5, rkB);
+        Ogre::Quaternion::Intermediate(rkQ0, rkQ1, rkQ2, rka, rkB);
+        storeQuaternion(L, 4, rka);
+        storeQuaternion(L, 5, rkB);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Quaternion::Intermediate: %s", error.c_str());
+}
+
 // Ogre::Quaternion::Squad(Ogre::Real fT, const Ogre::Quaternion & rkP, const Ogre::Quaternion & rkA, const Ogre::Quaternion & rkB, const Ogre::Quaternion & rkQ, bool shortestPath = false) -> Ogre::Quaternion  [OgreQuaternion.h:292, exported]
 int QuaternionBinding::Squad(lua_State* L)
 {
@@ -1020,21 +1169,15 @@ static int Quaternion_class_index(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 87: void Quaternion(...) - out parameter (const Ogre::Vector3 * akAxis)
-  line 92: void Quaternion(...) - out parameter (Ogre::Real * valptr)
-  line 99: void swap(...) - out parameter (Ogre::Quaternion & other)
+  line 87: void Quaternion(...) - pointer not confirmed as one value (const Ogre::Vector3 * akAxis)
+  line 92: void Quaternion(...) - pointer not confirmed as one value (Ogre::Real * valptr)
   line 116: Ogre::Real & operator_index(...) - operator
   line 124: Ogre::Real * ptr(...) - raw pointer argument or return
   line 130: const Ogre::Real * ptr(...) - raw pointer argument or return
-  line 136: void ToRotationMatrix(...) - out parameter (Ogre::Matrix3 & kRot)
-  line 141: void ToAngleAxis(...) - out parameter (Ogre::Radian & rfAngle)
-  line 142: void ToAngleAxis(...) - out parameter (Ogre::Degree & dAngle)
-  line 150: void FromAxes(...) - out parameter (const Ogre::Vector3 * akAxis)
-  line 153: void ToAxes(...) - out parameter (Ogre::Vector3 * akAxis)
-  line 154: void ToAxes(...) - out parameter (Ogre::Vector3 & xAxis)
+  line 150: void FromAxes(...) - pointer not confirmed as one value (const Ogre::Vector3 * akAxis)
+  line 153: void ToAxes(...) - pointer not confirmed as one value (Ogre::Vector3 * akAxis)
   line 171: Ogre::Quaternion & operator_assign(...) - operator
   line 191: bool operator_ne(...) - operator
-  line 287: void Intermediate(...) - out parameter (Ogre::Quaternion & rka)
 */
 
 // Registration
@@ -1062,10 +1205,14 @@ void QuaternionBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "swap", QuaternionBinding::swap },
         { "operator_index", QuaternionBinding::operator_index },
         { "FromRotationMatrix", QuaternionBinding::FromRotationMatrix },
+        { "ToRotationMatrix", QuaternionBinding::ToRotationMatrix },
         { "FromAngleAxis", QuaternionBinding::FromAngleAxis },
+        { "ToAngleAxis", QuaternionBinding::ToAngleAxis },
         { "FromAxes", QuaternionBinding::FromAxes },
+        { "ToAxes", QuaternionBinding::ToAxes },
         { "xAxis", QuaternionBinding::xAxis },
         { "yAxis", QuaternionBinding::yAxis },
         { "zAxis", QuaternionBinding::zAxis },
@@ -1118,6 +1265,7 @@ void QuaternionBinding::registerBinding(lua_State* L)
     pushGlobalTablePath(L, "Ogre.Quaternion");
     registerStaticMethod(L, "Slerp", QuaternionBinding::Slerp);
     registerStaticMethod(L, "SlerpExtraSpins", QuaternionBinding::SlerpExtraSpins);
+    registerStaticMethod(L, "Intermediate", QuaternionBinding::Intermediate);
     registerStaticMethod(L, "Squad", QuaternionBinding::Squad);
     registerStaticMethod(L, "nlerp", QuaternionBinding::nlerp);
     registerConstructor(L, QuaternionBinding::construct);

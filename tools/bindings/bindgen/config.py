@@ -14,7 +14,8 @@ class ConfigError(BindgenError):
 OUTPUT_MODES = ("managed", "scaffold", "legacy")
 INCLUDE_STYLES = ("angle", "quote_prefixed")
 UNKNOWN_POINTER = ("skip", "lightuserdata")
-OUT_PARAMS = ("skip", "return_extra")
+OUT_PARAMS = ("skip", "fill")
+OUT_SCALARS = ("skip", "return")
 STATIC_METHODS = ("class_table",)
 CONSTRUCTORS = ("value_types_only", "none")
 LAYOUT_CHECKS = ("none", "first_last")
@@ -24,6 +25,8 @@ MEMBER_POLICY = ("skip",)
 RULE_DEFAULTS = {
     "unknown_pointer": "skip",
     "out_params": "skip",
+    "out_scalars": "skip",
+    "single_value_pointers": [],
     "static_methods": "class_table",
     "constructors": "value_types_only",
     "layout_checks": "none",
@@ -198,6 +201,10 @@ class LibraryConfig:
         self.unknown_pointer = _expect_choice(rules, "unknown_pointer", UNKNOWN_POINTER, rwhere,
                                               RULE_DEFAULTS["unknown_pointer"])
         self.out_params = _expect_choice(rules, "out_params", OUT_PARAMS, rwhere, RULE_DEFAULTS["out_params"])
+        self.out_scalars = _expect_choice(rules, "out_scalars", OUT_SCALARS, rwhere, RULE_DEFAULTS["out_scalars"])
+        if self.out_scalars != "skip" and self.out_params != "fill":
+            raise ConfigError("%s: out_scalars = \"%s\" needs out_params = \"fill\"" % (rwhere, self.out_scalars))
+        self.single_value_pointers = set(_string_list(rules, "single_value_pointers", rwhere))
         self.static_methods = _expect_choice(rules, "static_methods", STATIC_METHODS, rwhere,
                                              RULE_DEFAULTS["static_methods"])
         self.constructors = _expect_choice(rules, "constructors", CONSTRUCTORS, rwhere,
@@ -232,12 +239,14 @@ class LibraryConfig:
             swhere = "%s tables.'%s'" % (twhere, cpp)
             if not isinstance(spec, dict):
                 raise ConfigError(swhere + " must be a table")
-            _unknown_keys(spec, ("lua", "push", "read", "check", "fields"), swhere)
+            _unknown_keys(spec, ("lua", "push", "read", "check", "store", "fields"), swhere)
             self.tables[cpp] = {
                 "lua": _expect(spec, "lua", str, swhere, required=True),
                 "push": _expect(spec, "push", str, swhere, required=True),
                 "read": _expect(spec, "read", str, swhere, required=True),
                 "check": _expect(spec, "check", str, swhere, required=True),
+                # Writes a value back into the table at an index; needed by out_params = "fill".
+                "store": _expect(spec, "store", str, swhere, default=""),
                 "fields": _string_list(spec, "fields", swhere),
             }
         self.values = {}

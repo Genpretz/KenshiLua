@@ -8481,7 +8481,7 @@ taskPriority = {
 ---@field setIsInsideBuilding fun(self: RootObject, h: hand)
 --- Retrieves the layout instance string identifier used for building interior items and modular architectural furniture.
 ---@field getLayoutInstanceID fun(self: RootObject): string
---- Retrieves the world-space axis-aligned bounding box (`Ogre::Aabb`) enclosing the entity's physical geometry.
+--- Retrieves the world-space axis-aligned bounding box (`Ogre::Aabb`) enclosing the entity's physical geometry. C++ returns a reference; Lua receives a copy taken at the time of the call, which does not follow later changes.
 ---@field getAABB fun(self: RootObject): Ogre.Aabb
 --- Fills an output list with available datapanel tab categories supported by this entity.
 ---@field getGUIDataCategories fun(self: RootObject, out: Lektor<StringPair>)
@@ -10457,7 +10457,7 @@ taskPriority = {
 ---@field audioValue fun(self: Character, arg1: string, arg2: number|string)
 --- Returns the display name of the permanent job at the specified index.
 ---@field getPermajobName fun(self: Character, slot: integer): string
---- Returns the world-space axis-aligned bounding box enclosing this character.
+--- Returns the world-space axis-aligned bounding box enclosing this character. C++ returns a reference; Lua receives a copy taken at the time of the call, which does not follow later changes.
 ---@field getAABB fun(self: Character): Ogre.Aabb
 --- Populates and returns the list of handles for all characters currently targeting this character in combat.
 ---@field getAllAttackers fun(self: Character): table
@@ -10966,7 +10966,7 @@ taskPriority = {
 ---@field getEntityMaterialName fun(obj: Ogre.MovableObject): string
 ---@field restoreMaterialToPhysical fun(self: Building, physical: PhysicsCollection, inside?: boolean)
 ---@field setPartVisible fun(self: Building, part: PhysicalEntity, on?: boolean)
---- Inherited API from `RootObject`. Retrieves the world-space axis-aligned bounding box (`Ogre::Aabb`) enclosing the entity's physical geometry.
+--- Returns the building's axis-aligned bounding box. Without an argument, C++ returns a reference and Lua receives a copy taken at the time of the call, which does not follow later changes. With `scale`, C++ returns a new box, as Lua does.
 ---@field getAABB fun(self: Building, arg1?: number): Ogre.Aabb
 ---@field setAABB fun(self: Building, aabb: Ogre.Aabb)
 ---@field getBuildingPartMaterial fun(data: GameData, coloured: boolean, instanced: boolean, inside: boolean, pos: Ogre.Vector3): Ogre.MaterialPtr
@@ -14593,8 +14593,8 @@ taskPriority = {
 ---@field getLodBias fun(self: Ogre.Camera): number
 ---@field setLodCamera fun(self: Ogre.Camera, lodCam: Ogre.Camera)
 ---@field getLodCamera fun(self: Ogre.Camera): Ogre.Camera|nil
----@field getCameraToViewportRay fun(self: Ogre.Camera, screenx: number, screeny: number): Ogre.Ray
----@field getCameraToViewportBoxVolume fun(self: Ogre.Camera, screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, includeFarPlane?: boolean): Ogre.PlaneBoundedVolume
+---@field getCameraToViewportRay (fun(self: Ogre.Camera, screenx: number, screeny: number): Ogre.Ray)|(fun(self: Ogre.Camera, screenx: number, screeny: number, outRay: Ogre.Ray))
+---@field getCameraToViewportBoxVolume (fun(self: Ogre.Camera, screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, includeFarPlane?: boolean): Ogre.PlaneBoundedVolume)|(fun(self: Ogre.Camera, screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, outVolume: Ogre.PlaneBoundedVolume, includeFarPlane?: boolean))
 ---@field setWindow fun(self: Ogre.Camera, left: number, top: number, right: number, bottom: number)
 ---@field resetWindow fun(self: Ogre.Camera)
 ---@field isWindowSet fun(self: Ogre.Camera): boolean
@@ -14605,7 +14605,9 @@ taskPriority = {
 ---@field getAutoAspectRatio fun(self: Ogre.Camera): boolean
 ---@field setCullingFrustum fun(self: Ogre.Camera, frustum: Ogre.Frustum)
 ---@field getCullingFrustum fun(self: Ogre.Camera): Ogre.Frustum|nil
+---@field isVisible (fun(self: Ogre.Camera, bound: Ogre.AxisAlignedBox): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Camera, bound: Ogre.Sphere): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Camera, vert: Ogre.Vector3): boolean, Ogre.FrustumPlane)
 ---@field getFrustumPlane fun(self: Ogre.Camera, plane: integer): Ogre.Plane
+---@field projectSphere fun(self: Ogre.Camera, sphere: Ogre.Sphere): boolean, number, number, number, number
 ---@field getNearClipDistance fun(self: Ogre.Camera): number
 ---@field getFarClipDistance fun(self: Ogre.Camera): number
 ---@field getViewMatrix (fun(self: Ogre.Camera): Ogre.Matrix4)|(fun(self: Ogre.Camera, ownFrustumOnly: boolean): Ogre.Matrix4)
@@ -15386,6 +15388,7 @@ taskPriority = {
 ---@field operator_mul_assign fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue
 ---@field operator_div_assign fun(self: Ogre.ColourValue, fScalar: number): Ogre.ColourValue
 ---@field setHSB fun(self: Ogre.ColourValue, hue: number, saturation: number, brightness: number)
+---@field getHSB fun(self: Ogre.ColourValue): number, number, number
 ---@field a number
 ---@field b number
 ---@field g number
@@ -17584,15 +17587,18 @@ taskPriority = {
 ---@field getFocalLength fun(self: Ogre.Frustum): number
 ---@field setFrustumExtents fun(self: Ogre.Frustum, left: number, right: number, top: number, bottom: number)
 ---@field resetFrustumExtents fun(self: Ogre.Frustum)
+---@field getFrustumExtents fun(self: Ogre.Frustum): number, number, number, number
 ---@field getProjectionMatrixRS fun(self: Ogre.Frustum): Ogre.Matrix4
 ---@field getProjectionMatrixWithRSDepth fun(self: Ogre.Frustum): Ogre.Matrix4
 ---@field getProjectionMatrix fun(self: Ogre.Frustum): Ogre.Matrix4
 ---@field getViewMatrix fun(self: Ogre.Frustum): Ogre.Matrix4
+---@field calcViewMatrixRelative fun(self: Ogre.Frustum, relPos: Ogre.Vector3, matToUpdate: Ogre.Matrix4)
 ---@field setCustomViewMatrix fun(self: Ogre.Frustum, enable: boolean, viewMatrix?: Ogre.Matrix4)
 ---@field isCustomViewMatrixEnabled fun(self: Ogre.Frustum): boolean
 ---@field setCustomProjectionMatrix fun(self: Ogre.Frustum, enable: boolean, projectionMatrix?: Ogre.Matrix4)
 ---@field isCustomProjectionMatrixEnabled fun(self: Ogre.Frustum): boolean
 ---@field getFrustumPlane fun(self: Ogre.Frustum, plane: integer): Ogre.Plane
+---@field isVisible (fun(self: Ogre.Frustum, bound: Ogre.AxisAlignedBox): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Frustum, bound: Ogre.Sphere): boolean, Ogre.FrustumPlane)|(fun(self: Ogre.Frustum, vert: Ogre.Vector3): boolean, Ogre.FrustumPlane)
 ---@field getBoundingBox fun(self: Ogre.Frustum): Ogre.AxisAlignedBox
 ---@field getMovableType fun(self: Ogre.Frustum): string
 ---@field getMaterial fun(self: Ogre.Frustum): Ogre.MaterialPtr
@@ -17609,6 +17615,7 @@ taskPriority = {
 ---@field isReflected fun(self: Ogre.Frustum): boolean
 ---@field getReflectionMatrix fun(self: Ogre.Frustum): Ogre.Matrix4
 ---@field getReflectionPlane fun(self: Ogre.Frustum): Ogre.Plane
+---@field projectSphere fun(self: Ogre.Frustum, sphere: Ogre.Sphere): boolean, number, number, number, number
 ---@field enableCustomNearClipPlane fun(self: Ogre.Frustum, plane: Ogre.Plane)
 ---@field disableCustomNearClipPlane fun(self: Ogre.Frustum)
 ---@field isCustomNearClipPlaneEnabled fun(self: Ogre.Frustum): boolean
@@ -19468,6 +19475,7 @@ taskPriority = {
 ---@field getUnsupportedTechniquesExplanation fun(self: Ogre.Material): string
 ---@field getNumLodLevels (fun(self: Ogre.Material, schemeName: string): integer)|(fun(self: Ogre.Material, schemeIndex: integer): integer)
 ---@field clone fun(self: Ogre.Material, newName: string, changeGroup?: boolean, newGroup?: string): Ogre.MaterialPtr
+---@field copyDetailsTo fun(self: Ogre.Material, mat: Ogre.MaterialPtr)
 ---@field compile fun(self: Ogre.Material, autoManageTextureUnits?: boolean)
 ---@field setPointSize fun(self: Ogre.Material, ps: number)
 ---@field setAmbient (fun(self: Ogre.Material, ambient: Ogre.ColourValue))|(fun(self: Ogre.Material, red: number, green: number, blue: number))
@@ -19554,7 +19562,7 @@ taskPriority = {
 ---@field DegreesToAngleUnits fun(degrees: number): number
 ---@field pointInTri2D fun(p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2): boolean
 ---@field pointInTri3D fun(p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3): boolean
----@field intersects (fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)
+---@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
 ---@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
 ---@field calculateTangentSpaceVector fun(position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
 ---@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
@@ -19563,10 +19571,12 @@ taskPriority = {
 ---@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
 ---@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
 ---@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
+---@field makeViewMatrix fun(position: Ogre.Vector3, orientation: Ogre.Quaternion, reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
 ---@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
 
 --- Engine class `Ogre.Matrix3`.
 ---@class Ogre.Matrix3
+---@field swap fun(self: Ogre.Matrix3, other: Ogre.Matrix3)
 ---@field GetColumn fun(self: Ogre.Matrix3, iCol: integer): Ogre.Vector3
 ---@field SetColumn fun(self: Ogre.Matrix3, iCol: integer, vec: Ogre.Vector3)
 ---@field FromAxes fun(self: Ogre.Matrix3, xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3)
@@ -19576,12 +19586,21 @@ taskPriority = {
 ---@field operator_mul (fun(self: Ogre.Matrix3, rkMatrix: Ogre.Matrix3): Ogre.Matrix3)|(fun(self: Ogre.Matrix3, rkVector: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Matrix3, fScalar: number): Ogre.Matrix3)
 ---@field operator_unm fun(self: Ogre.Matrix3): Ogre.Matrix3
 ---@field Transpose fun(self: Ogre.Matrix3): Ogre.Matrix3
----@field Inverse fun(self: Ogre.Matrix3, fTolerance?: number): Ogre.Matrix3
+---@field Inverse (fun(self: Ogre.Matrix3, fTolerance?: number): Ogre.Matrix3)|(fun(self: Ogre.Matrix3, rkInverse: Ogre.Matrix3, fTolerance?: number): boolean)
 ---@field Determinant fun(self: Ogre.Matrix3): number
+---@field SingularValueDecomposition fun(self: Ogre.Matrix3, rkL: Ogre.Matrix3, rkS: Ogre.Vector3, rkR: Ogre.Matrix3)
 ---@field SingularValueComposition fun(self: Ogre.Matrix3, rkL: Ogre.Matrix3, rkS: Ogre.Vector3, rkR: Ogre.Matrix3)
 ---@field Orthonormalize fun(self: Ogre.Matrix3)
+---@field QDUDecomposition fun(self: Ogre.Matrix3, rkQ: Ogre.Matrix3, rkD: Ogre.Vector3, rkU: Ogre.Vector3)
 ---@field SpectralNorm fun(self: Ogre.Matrix3): number
+---@field ToAngleAxis (fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3, rfAngle: Ogre.Radian))|(fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3, rfAngle: Ogre.Degree))
 ---@field FromAngleAxis fun(self: Ogre.Matrix3, rkAxis: Ogre.Vector3, fRadians: Ogre.Radian)
+---@field ToEulerAnglesXYZ fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
+---@field ToEulerAnglesXZY fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
+---@field ToEulerAnglesYXZ fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
+---@field ToEulerAnglesYZX fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
+---@field ToEulerAnglesZXY fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
+---@field ToEulerAnglesZYX fun(self: Ogre.Matrix3, rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian): boolean
 ---@field FromEulerAnglesXYZ fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
 ---@field FromEulerAnglesXZY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
 ---@field FromEulerAnglesYXZ fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
@@ -19589,9 +19608,11 @@ taskPriority = {
 ---@field FromEulerAnglesZXY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
 ---@field FromEulerAnglesZYX fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian)
 ---@field hasScale fun(self: Ogre.Matrix3): boolean
+---@field TensorProduct fun(rkU: Ogre.Vector3, rkV: Ogre.Vector3, rkProduct: Ogre.Matrix3)
 
 --- Engine class `Ogre.Matrix4`.
 ---@class Ogre.Matrix4
+---@field swap fun(self: Ogre.Matrix4, other: Ogre.Matrix4)
 ---@field concatenate fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
 ---@field operator_mul (fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4)|(fun(self: Ogre.Matrix4, p: Ogre.Plane): Ogre.Plane)|(fun(self: Ogre.Matrix4, v: Ogre.Vector3): Ogre.Vector3)|(fun(self: Ogre.Matrix4, v: Ogre.Vector4): Ogre.Vector4)|(fun(self: Ogre.Matrix4, scalar: number): Ogre.Matrix4)
 ---@field operator_add fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
@@ -19602,6 +19623,7 @@ taskPriority = {
 ---@field getTrans fun(): Ogre.Vector3
 ---@field makeTrans (fun(self: Ogre.Matrix4, v: Ogre.Vector3))|(fun(self: Ogre.Matrix4, tx: number, ty: number, tz: number))
 ---@field setScale fun(self: Ogre.Matrix4, v: Ogre.Vector3)
+---@field extract3x3Matrix fun(self: Ogre.Matrix4, m3x3: Ogre.Matrix3)
 ---@field hasScale fun(self: Ogre.Matrix4): boolean
 ---@field hasNegativeScale fun(self: Ogre.Matrix4): boolean
 ---@field extractQuaternion fun(self: Ogre.Matrix4): Ogre.Quaternion
@@ -19610,6 +19632,7 @@ taskPriority = {
 ---@field inverse fun(self: Ogre.Matrix4): Ogre.Matrix4
 ---@field makeTransform fun(self: Ogre.Matrix4, position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion)
 ---@field makeInverseTransform fun(self: Ogre.Matrix4, position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion)
+---@field decomposition fun(self: Ogre.Matrix4, position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion)
 ---@field isAffine fun(self: Ogre.Matrix4): boolean
 ---@field inverseAffine fun(self: Ogre.Matrix4): Ogre.Matrix4
 ---@field concatenateAffine fun(self: Ogre.Matrix4, m2: Ogre.Matrix4): Ogre.Matrix4
@@ -19963,6 +19986,7 @@ taskPriority = {
 ---@field isIndexBufferShadowed fun(self: Ogre.Mesh): boolean
 ---@field mergeAdjacentTexcoords fun(self: Ogre.Mesh, finalTexCoordSet: integer, texCoordSetToDestroy: integer)
 ---@field buildTangentVectors fun(self: Ogre.Mesh, targetSemantic?: integer, sourceTexCoordSet?: integer, index?: integer, splitMirrored?: boolean, splitRotated?: boolean, storeParityInW?: boolean)
+---@field suggestTangentVectorBuildParams fun(self: Ogre.Mesh, targetSemantic: integer): boolean, integer, integer
 ---@field buildEdgeList fun(self: Ogre.Mesh)
 ---@field freeEdgeList fun(self: Ogre.Mesh)
 ---@field prepareForShadowVolume fun(self: Ogre.Mesh)
@@ -21108,7 +21132,7 @@ taskPriority = {
 
 --- Engine class `Ogre.PlaneBoundedVolume`.
 ---@class Ogre.PlaneBoundedVolume
----@field intersects (fun(self: Ogre.PlaneBoundedVolume, box: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.PlaneBoundedVolume, sphere: Ogre.Sphere): boolean)
+---@field intersects (fun(self: Ogre.PlaneBoundedVolume, box: Ogre.AxisAlignedBox): boolean)|(fun(self: Ogre.PlaneBoundedVolume, sphere: Ogre.Sphere): boolean)|(fun(self: Ogre.PlaneBoundedVolume, ray: Ogre.Ray): {first: boolean, second: number})
 ---@field outside Ogre.Plane.Side
 
 --- Container-handle registry that resolves characters, platoons, and active platoons.
@@ -21620,10 +21644,14 @@ taskPriority = {
 
 --- Engine class `Ogre.Quaternion`.
 ---@class Ogre.Quaternion
+---@field swap fun(self: Ogre.Quaternion, other: Ogre.Quaternion)
 ---@field operator_index fun(self: Ogre.Quaternion, i: integer): number
 ---@field FromRotationMatrix fun(self: Ogre.Quaternion, kRot: Ogre.Matrix3)
+---@field ToRotationMatrix fun(self: Ogre.Quaternion, kRot: Ogre.Matrix3)
 ---@field FromAngleAxis fun(self: Ogre.Quaternion, rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3)
+---@field ToAngleAxis (fun(self: Ogre.Quaternion, rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3))|(fun(self: Ogre.Quaternion, dAngle: Ogre.Degree, rkAxis: Ogre.Vector3))
 ---@field FromAxes fun(self: Ogre.Quaternion, xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3)
+---@field ToAxes fun(self: Ogre.Quaternion, xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3)
 ---@field xAxis fun(self: Ogre.Quaternion): Ogre.Vector3
 ---@field yAxis fun(self: Ogre.Quaternion): Ogre.Vector3
 ---@field zAxis fun(self: Ogre.Quaternion): Ogre.Vector3
@@ -21647,6 +21675,7 @@ taskPriority = {
 ---@field isNaN fun(self: Ogre.Quaternion): boolean
 ---@field Slerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
 ---@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, iExtraSpins: integer): Ogre.Quaternion
+---@field Intermediate fun(rkQ0: Ogre.Quaternion, rkQ1: Ogre.Quaternion, rkQ2: Ogre.Quaternion, rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
 ---@field Squad fun(fT: number, rkP: Ogre.Quaternion, rkA: Ogre.Quaternion, rkB: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
 ---@field nlerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
 ---@field w number
@@ -21838,6 +21867,7 @@ taskPriority = {
 ---@field getDirection fun(self: Ogre.Ray): Ogre.Vector3
 ---@field getPoint fun(self: Ogre.Ray, t: number): Ogre.Vector3
 ---@field operator_mul fun(self: Ogre.Ray, t: number): Ogre.Vector3
+---@field intersects (fun(self: Ogre.Ray, p: Ogre.Plane): {first: boolean, second: number})|(fun(self: Ogre.Ray, p: Ogre.PlaneBoundedVolume): {first: boolean, second: number})|(fun(self: Ogre.Ray, s: Ogre.Sphere): {first: boolean, second: number})|(fun(self: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})
 
 --- Stores diplomatic relation state, trust values, perceived strength, and treaty/war flags between two factions (wrapping `FactionRelations::RelationData`).
 ---@class RelationData
@@ -21873,6 +21903,7 @@ taskPriority = {
 --- Engine class `Ogre.RenderTarget`.
 ---@class Ogre.RenderTarget
 ---@field getName fun(self: Ogre.RenderTarget): string
+---@field getMetrics fun(self: Ogre.RenderTarget): integer, integer, integer
 ---@field getWidth fun(self: Ogre.RenderTarget): integer
 ---@field getHeight fun(self: Ogre.RenderTarget): integer
 ---@field getColourDepth fun(self: Ogre.RenderTarget): integer
@@ -21939,6 +21970,7 @@ taskPriority = {
 ---@field isActive fun(self: Ogre.RenderWindow): boolean
 ---@field isPrimary fun(self: Ogre.RenderWindow): boolean
 ---@field isFullScreen fun(self: Ogre.RenderWindow): boolean
+---@field getMetrics fun(self: Ogre.RenderWindow): integer, integer, integer, integer, integer
 ---@field suggestPixelFormat fun(self: Ogre.RenderWindow): Ogre.PixelFormat
 ---@field isDeactivatedOnFocusChange fun(self: Ogre.RenderWindow): boolean
 ---@field setDeactivateOnFocusChange fun(self: Ogre.RenderWindow, deactivate: boolean)
@@ -22168,7 +22200,7 @@ taskPriority = {
 ---@field getMemoryBudget fun(self: Ogre.ResourceManager): integer
 ---@field getMemoryUsage fun(self: Ogre.ResourceManager): integer
 ---@field unload (fun(self: Ogre.ResourceManager, name: string))|(fun(self: Ogre.ResourceManager, handle: integer))
----@field remove (fun(self: Ogre.ResourceManager, name: string))|(fun(self: Ogre.ResourceManager, handle: integer))
+---@field remove (fun(self: Ogre.ResourceManager, r: Ogre.ResourcePtr))|(fun(self: Ogre.ResourceManager, name: string))|(fun(self: Ogre.ResourceManager, handle: integer))
 ---@field removeUnreferencedResources fun(self: Ogre.ResourceManager, reloadableOnly?: boolean)
 ---@field getResourceByName fun(self: Ogre.ResourceManager, name: string, groupName?: string): Ogre.ResourcePtr
 ---@field getByHandle fun(self: Ogre.ResourceManager, handle: integer): Ogre.ResourcePtr
@@ -22236,6 +22268,7 @@ taskPriority = {
 ---@field endRenderingQueued fun(self: Ogre.Root): boolean
 ---@field addResourceLocation fun(self: Ogre.Root, name: string, locType: string, groupName?: string, recursive?: boolean)
 ---@field removeResourceLocation fun(self: Ogre.Root, name: string, groupName?: string)
+---@field convertColourValue fun(self: Ogre.Root, colour: Ogre.ColourValue): integer
 ---@field getAutoCreatedWindow fun(self: Ogre.Root): Ogre.RenderWindow|nil
 ---@field detachRenderTarget (fun(self: Ogre.Root, pWin: Ogre.RenderTarget): Ogre.RenderTarget|nil)|(fun(self: Ogre.Root, name: string): Ogre.RenderTarget|nil)
 ---@field destroyRenderTarget (fun(self: Ogre.Root, target: Ogre.RenderTarget))|(fun(self: Ogre.Root, name: string))
@@ -22630,6 +22663,7 @@ taskPriority = {
 ---@field getCurrentViewport fun(self: Ogre.SceneManager): Ogre.Viewport|nil
 ---@field getCameraInProgress fun(self: Ogre.SceneManager): Ogre.Camera|nil
 ---@field getCurrentCastersBox fun(self: Ogre.SceneManager): Ogre.AxisAlignedBox
+---@field getMinMaxDepthRange fun(self: Ogre.SceneManager, shadowMapCamera: Ogre.Frustum): number, number
 ---@field setRelativeOrigin fun(self: Ogre.SceneManager, relativeOrigin: Ogre.Vector3, bPermanent: boolean)
 ---@field getRelativeOrigin fun(self: Ogre.SceneManager): Ogre.Vector3
 ---@field waitForPendingUserScalableTask fun(self: Ogre.SceneManager)
@@ -23938,6 +23972,7 @@ taskPriority = {
 ---@field setUsage fun(self: Ogre.Texture, u: integer)
 ---@field createInternalResources fun(self: Ogre.Texture)
 ---@field freeInternalResources fun(self: Ogre.Texture)
+---@field copyToTexture fun(self: Ogre.Texture, target: Ogre.TexturePtr)
 ---@field loadImage fun(self: Ogre.Texture, img: Ogre.Image)
 ---@field getFormat fun(self: Ogre.Texture): Ogre.PixelFormat
 ---@field getDesiredFormat fun(self: Ogre.Texture): Ogre.PixelFormat
@@ -25291,6 +25326,7 @@ taskPriority = {
 
 --- Engine class `Ogre.Vector2`.
 ---@class Ogre.Vector2
+---@field swap fun(self: Ogre.Vector2, other: Ogre.Vector2)
 ---@field operator_index fun(self: Ogre.Vector2, i: integer): number
 ---@field operator_eq fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): boolean
 ---@field operator_add fun(self: Ogre.Vector2, rkVector: Ogre.Vector2): Ogre.Vector2
@@ -25326,6 +25362,7 @@ taskPriority = {
 
 --- Three-component vector. Lua tables with `x`, `y`, `z` fields are accepted wherever a `Ogre.Vector3` is expected; values returned from the engine are tables carrying the `KenshiLua.Ogre.Vector3` metatable.
 ---@class Ogre.Vector3
+---@field swap fun(self: Ogre.Vector3, other: Ogre.Vector3)
 ---@field operator_index fun(self: Ogre.Vector3, i: integer): number
 ---@field operator_eq fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): boolean
 ---@field operator_add fun(self: Ogre.Vector3, rkVector: Ogre.Vector3): Ogre.Vector3
@@ -25368,6 +25405,7 @@ taskPriority = {
 
 --- Engine class `Ogre.Vector4`.
 ---@class Ogre.Vector4
+---@field swap fun(self: Ogre.Vector4, other: Ogre.Vector4)
 ---@field operator_index fun(self: Ogre.Vector4, i: integer): number
 ---@field operator_eq fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): boolean
 ---@field operator_add fun(self: Ogre.Vector4, rkVector: Ogre.Vector4): Ogre.Vector4
@@ -25403,6 +25441,7 @@ taskPriority = {
 ---@field getOrientationMode fun(self: Ogre.Viewport): Ogre.OrientationMode
 ---@field setMaterialScheme fun(self: Ogre.Viewport, schemeName: string)
 ---@field getMaterialScheme fun(self: Ogre.Viewport): string
+---@field getActualDimensions fun(self: Ogre.Viewport): integer, integer, integer, integer
 ---@field setOverlaysEnabled fun(self: Ogre.Viewport, enabled: boolean)
 ---@field getOverlaysEnabled fun(self: Ogre.Viewport): boolean
 ---@field setSkiesEnabled fun(self: Ogre.Viewport, enabled: boolean)
@@ -25410,6 +25449,7 @@ taskPriority = {
 ---@field getVisibilityMask fun(self: Ogre.Viewport): integer
 ---@field setRenderQueueInvocationSequenceName fun(self: Ogre.Viewport, sequenceName: string)
 ---@field getRenderQueueInvocationSequenceName fun(self: Ogre.Viewport): string
+---@field pointOrientedToScreen (fun(self: Ogre.Viewport, v: Ogre.Vector2, orientationMode: integer, outv: Ogre.Vector2))|(fun(self: Ogre.Viewport, orientedX: number, orientedY: number, orientationMode: integer): number, number)
 ---@field setDrawBuffer fun(self: Ogre.Viewport, colourBuffer: integer)
 ---@field getDrawBuffer fun(self: Ogre.Viewport): integer
 ---@field setDefaultOrientationMode fun(orientationMode: Ogre.OrientationMode)
@@ -26742,7 +26782,7 @@ taskPriority = {
 ---@field DegreesToAngleUnits fun(degrees: number): number
 ---@field pointInTri2D fun(p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2): boolean
 ---@field pointInTri3D fun(p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3): boolean
----@field intersects (fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)
+---@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
 ---@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
 ---@field calculateTangentSpaceVector fun(position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
 ---@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
@@ -26751,6 +26791,7 @@ taskPriority = {
 ---@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector4
 ---@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3): Ogre.Vector3
 ---@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
+---@field makeViewMatrix fun(position: Ogre.Vector3, orientation: Ogre.Quaternion, reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
 ---@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
 ---@field LOG2 number
 ---@field POS_INFINITY number
@@ -26766,6 +26807,7 @@ taskPriority = {
 ---@overload fun(): Ogre.Matrix3
 ---@overload fun(rkMatrix: Ogre.Matrix3): Ogre.Matrix3
 ---@overload fun(fEntry00: number, fEntry01: number, fEntry02: number, fEntry10: number, fEntry11: number, fEntry12: number, fEntry20: number, fEntry21: number, fEntry22: number): Ogre.Matrix3
+---@field TensorProduct fun(rkU: Ogre.Vector3, rkV: Ogre.Vector3, rkProduct: Ogre.Matrix3)
 ---@field EPSILON number
 ---@field ZERO Ogre.Matrix3
 ---@field IDENTITY Ogre.Matrix3
@@ -26905,6 +26947,7 @@ taskPriority = {
 ---@overload fun(fW: number, fX: number, fY: number, fZ: number): Ogre.Quaternion
 ---@field Slerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
 ---@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, iExtraSpins: integer): Ogre.Quaternion
+---@field Intermediate fun(rkQ0: Ogre.Quaternion, rkQ1: Ogre.Quaternion, rkQ2: Ogre.Quaternion, rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
 ---@field Squad fun(fT: number, rkP: Ogre.Quaternion, rkA: Ogre.Quaternion, rkB: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
 ---@field nlerp fun(fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean): Ogre.Quaternion
 ---@field msEpsilon number

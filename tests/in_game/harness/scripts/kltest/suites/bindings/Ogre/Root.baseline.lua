@@ -13,6 +13,7 @@ local class = {
     methods = {
         { name = "addResourceLocation", static = false },
         { name = "clearEventTimes", static = false },
+        { name = "convertColourValue", static = false },
         { name = "createSceneManager", static = false },
         { name = "destroyAllRenderQueueInvocationSequences", static = false },
         { name = "destroyRenderQueueInvocationSequence", static = false },

@@ -1042,6 +1042,50 @@ namespace KenshiLua
         }
     }
 
+    // Write a value back into the caller's table at idx, for a C++ call that fills a
+    // Vector2&, Vector3&, Vector4&, Quaternion& or ColourValue& argument (OgreBindingsPlan.md 4.7).
+    template <class V2>
+    inline void storeVector2(lua_State* L, int idx, const V2& v)
+    {
+        lua_pushnumber(L, v.x); lua_setfield(L, idx, "x");
+        lua_pushnumber(L, v.y); lua_setfield(L, idx, "y");
+    }
+
+    template <class V3>
+    inline void storeVector3(lua_State* L, int idx, const V3& v)
+    {
+        lua_pushnumber(L, v.x); lua_setfield(L, idx, "x");
+        lua_pushnumber(L, v.y); lua_setfield(L, idx, "y");
+        lua_pushnumber(L, v.z); lua_setfield(L, idx, "z");
+    }
+
+    template <class V4>
+    inline void storeVector4(lua_State* L, int idx, const V4& v)
+    {
+        lua_pushnumber(L, v.x); lua_setfield(L, idx, "x");
+        lua_pushnumber(L, v.y); lua_setfield(L, idx, "y");
+        lua_pushnumber(L, v.z); lua_setfield(L, idx, "z");
+        lua_pushnumber(L, v.w); lua_setfield(L, idx, "w");
+    }
+
+    template <class Q4>
+    inline void storeQuaternion(lua_State* L, int idx, const Q4& q)
+    {
+        lua_pushnumber(L, q.w); lua_setfield(L, idx, "w");
+        lua_pushnumber(L, q.x); lua_setfield(L, idx, "x");
+        lua_pushnumber(L, q.y); lua_setfield(L, idx, "y");
+        lua_pushnumber(L, q.z); lua_setfield(L, idx, "z");
+    }
+
+    template <class CV>
+    inline void storeColourValue(lua_State* L, int idx, const CV& c)
+    {
+        lua_pushnumber(L, c.r); lua_setfield(L, idx, "r");
+        lua_pushnumber(L, c.g); lua_setfield(L, idx, "g");
+        lua_pushnumber(L, c.b); lua_setfield(L, idx, "b");
+        lua_pushnumber(L, c.a); lua_setfield(L, idx, "a");
+    }
+
     template <class TI>
     inline void checkTripleInt(lua_State* L, int idx, TI& out)
     {

@@ -953,6 +953,14 @@ class LibraryTypeMapper:
             return self.config.namespace + "::" + name
         return name
 
+    def is_scalar(self, lua_type):
+        """Lua types a call cannot change in place: number, boolean and enum values."""
+        return lua_type in ("boolean", "integer", "number") or lua_type in self.lua_enums
+
+    def fillable(self, lua_type):
+        """Lua types a call can fill in place: table math types, value types and shared pointers."""
+        return lua_type in set(self.table_types.values()) | set(self.value_types.values()) | set(self.shared_types.values())
+
     def enum_table(self, base):
         """Lua enum table for a C++ enum: Ogre::Node::TransformSpace -> Ogre.Node.TransformSpace."""
         candidates = [base, self.qualify(base)]
@@ -968,6 +976,14 @@ class LibraryTypeMapper:
 
     def lua_type(self, cpp_type):
         text = normalize_type(cpp_type)
+        pair = re.match(r"^(?:const\s+)?std::pair<(.*)>\s*&?$", text)
+        if pair:
+            # std::pair keeps its C++ shape in Lua: a table with first and second.
+            parts = split_top_level(pair.group(1))
+            if len(parts) == 2:
+                first, _ = self.lua_type(parts[0])
+                second, _ = self.lua_type(parts[1])
+                return "{first: %s, second: %s}" % (first, second), False
         pointers = re.sub(r"<.*>", "", text).count("*")
         base = re.sub(r"\b(?:const|volatile|struct|class|enum)\s*", "", text).rstrip("*& ").strip()
         if base in {"char", "wchar_t"} and pointers == 1:
@@ -1011,8 +1027,13 @@ class LibraryTypeMapper:
         return "?" + base + ("*" * pointers), False
 
 
-def provenance_signature(signature, mapper, static=False, out_params="skip"):
-    """Lua contract {"params": [...], "returns": [...]} for a provenance signature."""
+def provenance_signature(signature, mapper, static=False, out_params="skip", out_scalars="skip"):
+    """Lua contract {"params": [...], "returns": [...]} for a provenance signature.
+
+    With out_params = "fill" (OgreBindingsPlan.md 4.7) an argument the call fills keeps its
+    position and type, as in C++. A number, boolean or enum the call fills is not a Lua
+    argument under out_scalars = "return"; its value follows the result instead.
+    """
     params = []
     extra_returns = []
     for index, param in enumerate(signature.get("params", [])):
@@ -1020,14 +1041,20 @@ def provenance_signature(signature, mapper, static=False, out_params="skip"):
         if lua_type is None:
             lua_type = "any"
         text = param["type"]
-        is_out = (text.endswith("&") and not re.search(r"\bconst\b", text)) or (
-            text.endswith("*") and not re.search(r"\bconst\b", text)
-            and lua_type in {"boolean", "integer", "number", "string"} | set(mapper.table_types.values()) | set(mapper.value_types.values())
-        )
-        if is_out and out_params == "return_extra":
-            extra_returns.append(lua_type)
-            params.append({"name": param["name"] or "arg%d" % (index + 1), "type": lua_type + "|nil", "optional": True})
-            continue
+        mutable = (text.endswith("&") or text.endswith("*")) and not re.search(r"\bconst\b", text)
+        if out_params == "fill" and mutable:
+            inner, _ = mapper.lua_type(re.sub(r"[\s*&]+$", "", text))
+            if mapper.is_scalar(inner):
+                if out_scalars == "return":
+                    extra_returns.append(inner)
+                    continue
+            elif mapper.fillable(inner):
+                params.append({
+                    "name": param["name"] or "arg%d" % (index + 1),
+                    "type": inner,
+                    "optional": param.get("default") is not None,
+                })
+                continue
         if nullable and param.get("default") in ("0", "NULL", "nullptr"):
             lua_type = lua_type + "|nil"
         params.append({
@@ -1040,8 +1067,10 @@ def provenance_signature(signature, mapper, static=False, out_params="skip"):
         lua_type, nullable = mapper.lua_type(signature["returns"])
         if lua_type:
             returns.append(lua_type + ("|nil" if nullable else ""))
-    returns.extend(extra_returns)
     contract = {"params": params, "returns": returns, "type_source": "provenance"}
+    if extra_returns:
+        # Ordered results: the call's own result, then each number slot in C++ order.
+        contract["return_values"] = returns + extra_returns
     if static:
         contract["static"] = True
     return contract

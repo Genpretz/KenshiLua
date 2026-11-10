@@ -633,6 +633,30 @@ int ColourValueBinding::setHSB(lua_State* L)
     return luaL_error(L, "Ogre::ColourValue::setHSB: %s", error.c_str());
 }
 
+// Ogre::ColourValue::getHSB(Ogre::Real * hue, Ogre::Real * saturation, Ogre::Real * brightness) const -> void  [OgreColourValue.h:315, exported]
+int ColourValueBinding::getHSB(lua_State* L)
+{
+    Ogre::ColourValue self;
+    checkColourValue(L, 1, self);
+    std::string error;
+    try
+    {
+        Ogre::Real hue = 0;
+        Ogre::Real saturation = 0;
+        Ogre::Real brightness = 0;
+        self.getHSB(&hue, &saturation, &brightness);
+        lua_pushnumber(L, (lua_Number)hue);
+        lua_pushnumber(L, (lua_Number)saturation);
+        lua_pushnumber(L, (lua_Number)brightness);
+        return 3;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::ColourValue::getHSB: %s", error.c_str());
+}
+
 // Statics and constructors
 
 // Ogre::ColourValue::ColourValue(float red = 1.0f, float green = 1.0f, float blue = 1.0f, float alpha = 1.0f) -> void  [OgreColourValue.h:67, inline]
@@ -757,7 +781,6 @@ Skipped methods needing manual binding:
   line 152: float & operator_index(...) - operator
   line 160: float * ptr(...) - raw pointer argument or return
   line 165: const float * ptr(...) - raw pointer argument or return
-  line 315: void getHSB(...) - out parameter (Ogre::Real * hue)
 */
 
 // Registration
@@ -806,6 +829,7 @@ void ColourValueBinding::registerBinding(lua_State* L)
         { "operator_mul_assign", ColourValueBinding::operator_mul_assign },
         { "operator_div_assign", ColourValueBinding::operator_div_assign },
         { "setHSB", ColourValueBinding::setHSB },
+        { "getHSB", ColourValueBinding::getHSB },
         { 0, 0 }
     };
 

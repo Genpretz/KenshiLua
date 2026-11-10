@@ -25,7 +25,7 @@ bool TurnBinding::read(lua_State* L, int idx, Fx::Turn& out)
 
 // Methods
 
-// Fx::Turn::value() const -> Fx::Real  [Fx.h:58, inline]
+// Fx::Turn::value() const -> Fx::Real  [Fx.h:60, inline]
 int TurnBinding::value(lua_State* L)
 {
     Fx::Turn* self = TurnBinding::getInstance(L, 1);
@@ -45,7 +45,7 @@ int TurnBinding::value(lua_State* L)
 
 // Statics and constructors
 
-// Fx::Turn::Turn(Fx::Real d = 0) -> void  [Fx.h:57, inline]
+// Fx::Turn::Turn(Fx::Real d = 0) -> void  [Fx.h:59, inline]
 static int Turn_Turn_0(lua_State* L, int argc)
 {
     std::string error;
@@ -69,7 +69,7 @@ static int Turn_Turn_0(lua_State* L, int argc)
     return luaL_error(L, "Fx.Turn: %s", error.c_str());
 }
 
-// Fx::Turn::Turn(const Fx::Turn & other) -> void  [Fx.h:53, inline]
+// Fx::Turn::Turn(const Fx::Turn & other) -> void  [Fx.h:55, inline]
 static int Turn_Turn_1(lua_State* L, int argc)
 {
     (void)argc;

@@ -7,6 +7,7 @@
 #include <ogre/OgreCamera.h>
 #include <ogre/OgreException.h>
 #include "Bindings/Ogre/CameraBinding.h"
+#include "Bindings/Ogre/AxisAlignedBoxBinding.h"
 #include "Bindings/Ogre/DegreeBinding.h"
 #include "Bindings/Ogre/FrustumBinding.h"
 #include "Bindings/Ogre/Matrix3Binding.h"
@@ -17,6 +18,7 @@
 #include "Bindings/Ogre/RayBinding.h"
 #include "Bindings/Ogre/SceneManagerBinding.h"
 #include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Bindings/Ogre/SphereBinding.h"
 #include "Bindings/Ogre/ViewportBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
@@ -822,9 +824,9 @@ int CameraBinding::getLodCamera(lua_State* L)
 }
 
 // Ogre::Camera::getCameraToViewportRay(Ogre::Real screenx, Ogre::Real screeny) const -> Ogre::Ray  [OgreCamera.h:498, exported]
-int CameraBinding::getCameraToViewportRay(lua_State* L)
+static int Camera_getCameraToViewportRay_0(lua_State* L, Ogre::Camera* self, int argc)
 {
-    Ogre::Camera* self = CameraBinding::getInstance(L, 1);
+    (void)argc;
     std::string error;
     try
     {
@@ -841,11 +843,39 @@ int CameraBinding::getCameraToViewportRay(lua_State* L)
     return luaL_error(L, "Ogre::Camera::getCameraToViewportRay: %s", error.c_str());
 }
 
-// Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real screenLeft, Ogre::Real screenTop, Ogre::Real screenRight, Ogre::Real screenBottom, bool includeFarPlane = false) -> Ogre::PlaneBoundedVolume  [OgreCamera.h:516, exported]
-int CameraBinding::getCameraToViewportBoxVolume(lua_State* L)
+// Ogre::Camera::getCameraToViewportRay(Ogre::Real screenx, Ogre::Real screeny, Ogre::Ray * outRay) const -> void  [OgreCamera.h:504, exported]
+static int Camera_getCameraToViewportRay_1(lua_State* L, Ogre::Camera* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Real screenx = (Ogre::Real)luaL_checknumber(L, 2);
+        Ogre::Real screeny = (Ogre::Real)luaL_checknumber(L, 3);
+        Ogre::Ray* outRay = checkObject<Ogre::Ray>(L, 4, RayBinding::getMetatableName());
+        self->getCameraToViewportRay(screenx, screeny, outRay);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::getCameraToViewportRay: %s", error.c_str());
+}
+
+// Overloads: getCameraToViewportRay(number screenx, number screeny) and getCameraToViewportRay(number screenx, number screeny, Ray outRay).
+int CameraBinding::getCameraToViewportRay(lua_State* L)
 {
     Ogre::Camera* self = CameraBinding::getInstance(L, 1);
     int argc = lua_gettop(L) - 1;
+    if (argc == 2 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER) return Camera_getCameraToViewportRay_0(L, self, argc);
+    if (argc == 3 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER && testObject<Ogre::Ray>(L, 4, RayBinding::getMetatableName()) != nullptr) return Camera_getCameraToViewportRay_1(L, self, argc);
+    return luaL_error(L, "Ogre::Camera::getCameraToViewportRay: no matching overload; expected getCameraToViewportRay(number screenx, number screeny) or getCameraToViewportRay(number screenx, number screeny, Ray outRay)");
+}
+
+// Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real screenLeft, Ogre::Real screenTop, Ogre::Real screenRight, Ogre::Real screenBottom, bool includeFarPlane = false) -> Ogre::PlaneBoundedVolume  [OgreCamera.h:516, exported]
+static int Camera_getCameraToViewportBoxVolume_0(lua_State* L, Ogre::Camera* self, int argc)
+{
     std::string error;
     try
     {
@@ -869,6 +899,45 @@ int CameraBinding::getCameraToViewportBoxVolume(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Camera::getCameraToViewportBoxVolume: %s", error.c_str());
+}
+
+// Ogre::Camera::getCameraToViewportBoxVolume(Ogre::Real screenLeft, Ogre::Real screenTop, Ogre::Real screenRight, Ogre::Real screenBottom, Ogre::PlaneBoundedVolume * outVolume, bool includeFarPlane = false) -> void  [OgreCamera.h:530, exported]
+static int Camera_getCameraToViewportBoxVolume_1(lua_State* L, Ogre::Camera* self, int argc)
+{
+    std::string error;
+    try
+    {
+        Ogre::Real screenLeft = (Ogre::Real)luaL_checknumber(L, 2);
+        Ogre::Real screenTop = (Ogre::Real)luaL_checknumber(L, 3);
+        Ogre::Real screenRight = (Ogre::Real)luaL_checknumber(L, 4);
+        Ogre::Real screenBottom = (Ogre::Real)luaL_checknumber(L, 5);
+        Ogre::PlaneBoundedVolume* outVolume = checkObject<Ogre::PlaneBoundedVolume>(L, 6, PlaneBoundedVolumeBinding::getMetatableName());
+        if (argc >= 6)
+        {
+            bool includeFarPlane = lua_toboolean(L, 7) != 0;
+            self->getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom, outVolume, includeFarPlane);
+            return 0;
+        }
+        self->getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom, outVolume);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::getCameraToViewportBoxVolume: %s", error.c_str());
+}
+
+// Overloads: getCameraToViewportBoxVolume(number screenLeft, number screenTop, number screenRight, number screenBottom, [boolean includeFarPlane]) and getCameraToViewportBoxVolume(number screenLeft, number screenTop, number screenRight, number screenBottom, PlaneBoundedVolume outVolume, [boolean includeFarPlane]).
+int CameraBinding::getCameraToViewportBoxVolume(lua_State* L)
+{
+    Ogre::Camera* self = CameraBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 4 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER && lua_type(L, 4) == LUA_TNUMBER && lua_type(L, 5) == LUA_TNUMBER) return Camera_getCameraToViewportBoxVolume_0(L, self, argc);
+    if (argc == 5 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER && lua_type(L, 4) == LUA_TNUMBER && lua_type(L, 5) == LUA_TNUMBER && lua_type(L, 6) == LUA_TBOOLEAN) return Camera_getCameraToViewportBoxVolume_0(L, self, argc);
+    if (argc == 5 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER && lua_type(L, 4) == LUA_TNUMBER && lua_type(L, 5) == LUA_TNUMBER && testObject<Ogre::PlaneBoundedVolume>(L, 6, PlaneBoundedVolumeBinding::getMetatableName()) != nullptr) return Camera_getCameraToViewportBoxVolume_1(L, self, argc);
+    if (argc == 6 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER && lua_type(L, 4) == LUA_TNUMBER && lua_type(L, 5) == LUA_TNUMBER && testObject<Ogre::PlaneBoundedVolume>(L, 6, PlaneBoundedVolumeBinding::getMetatableName()) != nullptr && lua_type(L, 7) == LUA_TBOOLEAN) return Camera_getCameraToViewportBoxVolume_1(L, self, argc);
+    return luaL_error(L, "Ogre::Camera::getCameraToViewportBoxVolume: no matching overload; expected getCameraToViewportBoxVolume(number screenLeft, number screenTop, number screenRight, number screenBottom, [boolean includeFarPlane]) or getCameraToViewportBoxVolume(number screenLeft, number screenTop, number screenRight, number screenBottom, PlaneBoundedVolume outVolume, [boolean includeFarPlane])");
 }
 
 // Ogre::Camera::setWindow(Ogre::Real left, Ogre::Real top, Ogre::Real right, Ogre::Real bottom) -> void  [OgreCamera.h:551, exported]
@@ -1053,6 +1122,81 @@ int CameraBinding::getCullingFrustum(lua_State* L)
     return luaL_error(L, "Ogre::Camera::getCullingFrustum: %s", error.c_str());
 }
 
+// Ogre::Camera::isVisible(const Ogre::AxisAlignedBox & bound, Ogre::FrustumPlane * culledBy = 0) const -> bool  [OgreCamera.h:608, exported]
+static int Camera_isVisible_0(lua_State* L, Ogre::Camera* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::AxisAlignedBox bound = *checkObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName());
+        Ogre::FrustumPlane culledBy = (Ogre::FrustumPlane)0;
+        bool result = self->isVisible(bound, &culledBy);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)culledBy);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::isVisible: %s", error.c_str());
+}
+
+// Ogre::Camera::isVisible(const Ogre::Sphere & bound, Ogre::FrustumPlane * culledBy = 0) const -> bool  [OgreCamera.h:610, exported]
+static int Camera_isVisible_1(lua_State* L, Ogre::Camera* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Sphere bound = *checkObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName());
+        Ogre::FrustumPlane culledBy = (Ogre::FrustumPlane)0;
+        bool result = self->isVisible(bound, &culledBy);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)culledBy);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::isVisible: %s", error.c_str());
+}
+
+// Ogre::Camera::isVisible(const Ogre::Vector3 & vert, Ogre::FrustumPlane * culledBy = 0) const -> bool  [OgreCamera.h:612, exported]
+static int Camera_isVisible_2(lua_State* L, Ogre::Camera* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Vector3 vert;
+        checkVector3(L, 2, vert);
+        Ogre::FrustumPlane culledBy = (Ogre::FrustumPlane)0;
+        bool result = self->isVisible(vert, &culledBy);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)culledBy);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::isVisible: %s", error.c_str());
+}
+
+// Overloads: isVisible(AxisAlignedBox bound), isVisible(Sphere bound) and isVisible(Vector3 vert).
+int CameraBinding::isVisible(lua_State* L)
+{
+    Ogre::Camera* self = CameraBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 1 && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Camera_isVisible_0(L, self, argc);
+    if (argc == 1 && testObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName()) != nullptr) return Camera_isVisible_1(L, self, argc);
+    if (argc == 1 && lua_istable(L, 2)) return Camera_isVisible_2(L, self, argc);
+    return luaL_error(L, "Ogre::Camera::isVisible: no matching overload; expected isVisible(AxisAlignedBox bound) or isVisible(Sphere bound) or isVisible(Vector3 vert)");
+}
+
 // Ogre::Camera::getFrustumPlane(unsigned short plane) const -> const Ogre::Plane &  [OgreCamera.h:616, exported]
 int CameraBinding::getFrustumPlane(lua_State* L)
 {
@@ -1070,6 +1214,33 @@ int CameraBinding::getFrustumPlane(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Camera::getFrustumPlane: %s", error.c_str());
+}
+
+// Ogre::Camera::projectSphere(const Ogre::Sphere & sphere, Ogre::Real * left, Ogre::Real * top, Ogre::Real * right, Ogre::Real * bottom) const -> bool  [OgreCamera.h:618, exported]
+int CameraBinding::projectSphere(lua_State* L)
+{
+    Ogre::Camera* self = CameraBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Sphere sphere = *checkObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName());
+        Ogre::Real left = 0;
+        Ogre::Real top = 0;
+        Ogre::Real right = 0;
+        Ogre::Real bottom = 0;
+        bool result = self->projectSphere(sphere, &left, &top, &right, &bottom);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushnumber(L, (lua_Number)left);
+        lua_pushnumber(L, (lua_Number)top);
+        lua_pushnumber(L, (lua_Number)right);
+        lua_pushnumber(L, (lua_Number)bottom);
+        return 5;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Camera::projectSphere: %s", error.c_str());
 }
 
 // Ogre::Camera::getNearClipDistance() const -> Ogre::Real  [OgreCamera.h:621, exported]
@@ -1329,19 +1500,13 @@ Skipped methods needing manual binding:
   line 378: unsigned int _getNumRenderedFaces(...) - internal API (underscore prefix)
   line 382: unsigned int _getNumRenderedBatches(...) - internal API (underscore prefix)
   line 401: const Ogre::Vector3 & _getCachedDerivedPosition(...) - internal API (underscore prefix)
-  line 420: void getWorldTransforms(...) - out parameter (Ogre::Matrix4 * mat)
-  line 504: void getCameraToViewportRay(...) - out parameter (Ogre::Ray * outRay)
-  line 530: void getCameraToViewportBoxVolume(...) - out parameter (Ogre::PlaneBoundedVolume * outVolume)
+  line 420: void getWorldTransforms(...) - pointer not confirmed as one value (Ogre::Matrix4 * mat)
   line 535: Ogre::Real _getLodBiasInverse(...) - internal API (underscore prefix)
   line 539: void _autoTrack(...) - internal API (underscore prefix)
   line 557: const Ogre::vector<Ogre::Plane>::type & getWindowPlanes(...) - unsupported return type (Ogre::vector<Ogre::Plane>::type)
   line 571: void _notifyViewport(...) - internal API (underscore prefix)
   line 605: void forwardIntersect(...) - unsupported arg type (Ogre::vector<Ogre::Vector4>::type)
-  line 608: bool isVisible(...) - out parameter (Ogre::FrustumPlane * culledBy)
-  line 610: bool isVisible(...) - out parameter (Ogre::FrustumPlane * culledBy)
-  line 612: bool isVisible(...) - out parameter (Ogre::FrustumPlane * culledBy)
   line 614: const Ogre::Vector3 * getWorldSpaceCorners(...) - raw pointer argument or return
-  line 618: bool projectSphere(...) - out parameter (Ogre::Real * left)
   line 685: void _resetRenderedRqs(...) - internal API (underscore prefix)
   line 697: void _setRenderedRqs(...) - internal API (underscore prefix)
 */
@@ -1409,7 +1574,9 @@ void CameraBinding::registerBinding(lua_State* L)
         { "getAutoAspectRatio", CameraBinding::getAutoAspectRatio },
         { "setCullingFrustum", CameraBinding::setCullingFrustum },
         { "getCullingFrustum", CameraBinding::getCullingFrustum },
+        { "isVisible", CameraBinding::isVisible },
         { "getFrustumPlane", CameraBinding::getFrustumPlane },
+        { "projectSphere", CameraBinding::projectSphere },
         { "getNearClipDistance", CameraBinding::getNearClipDistance },
         { "getFarClipDistance", CameraBinding::getFarClipDistance },
         { "getViewMatrix", CameraBinding::getViewMatrix },

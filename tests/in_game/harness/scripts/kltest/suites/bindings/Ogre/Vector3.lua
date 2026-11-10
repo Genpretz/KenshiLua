@@ -87,6 +87,13 @@ runner.register_menu_suite("bindings/Ogre/Vector3/cases", function(ctx)
         t.assert_near(angle:valueDegrees(), 90, 1e-3, "right angle")
     end)
 
+    ctx.test("Ogre.Vector3.swap: exchanges the contents of both tables, as in C++", function(t)
+        local a, b = Ogre.Vector3(1, 2, 3), Ogre.Vector3(4, 5, 6)
+        a:swap(b)
+        t.assert_true(a:positionEquals(Ogre.Vector3(4, 5, 6), 1e-6), "the receiver holds the other value")
+        t.assert_true(b:positionEquals(Ogre.Vector3(1, 2, 3), 1e-6), "the argument table is written back")
+    end)
+
     ctx.test("Ogre.Vector3.positionEquals: extra fields on the table keep working", function(t)
         local v = Ogre.Vector3(1, 2, 3)
         v.tag = "marker"

@@ -31,6 +31,7 @@ public:
     static int getUnsupportedTechniquesExplanation(lua_State* L);
     static int getNumLodLevels(lua_State* L);
     static int clone(lua_State* L);
+    static int copyDetailsTo(lua_State* L);
     static int compile(lua_State* L);
     static int setPointSize(lua_State* L);
     static int setAmbient(lua_State* L);

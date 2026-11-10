@@ -50,7 +50,7 @@ static int Vector3f_newindex(lua_State* L)
 
 // Getters and setters
 
-// Fx::Vector3f::x: Fx::Real  [Fx.h:19]
+// Fx::Vector3f::x: Fx::Real  [Fx.h:21]
 static int Vector3f_get_x(lua_State* L)
 {
     Fx::Vector3f self;
@@ -69,7 +69,7 @@ static int Vector3f_set_x(lua_State* L)
     return 0;
 }
 
-// Fx::Vector3f::y: Fx::Real  [Fx.h:19]
+// Fx::Vector3f::y: Fx::Real  [Fx.h:21]
 static int Vector3f_get_y(lua_State* L)
 {
     Fx::Vector3f self;
@@ -88,7 +88,7 @@ static int Vector3f_set_y(lua_State* L)
     return 0;
 }
 
-// Fx::Vector3f::z: Fx::Real  [Fx.h:19]
+// Fx::Vector3f::z: Fx::Real  [Fx.h:21]
 static int Vector3f_get_z(lua_State* L)
 {
     Fx::Vector3f self;
@@ -109,7 +109,7 @@ static int Vector3f_set_z(lua_State* L)
 
 // Methods
 
-// Fx::Vector3f::length() const -> Fx::Real  [Fx.h:23, inline]
+// Fx::Vector3f::length() const -> Fx::Real  [Fx.h:25, inline]
 int Vector3fBinding::length(lua_State* L)
 {
     Fx::Vector3f self;
@@ -128,7 +128,7 @@ int Vector3fBinding::length(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::length: %s", error.c_str());
 }
 
-// Fx::Vector3f::operator[](const unsigned int i) const -> Fx::Real  [Fx.h:24, inline]
+// Fx::Vector3f::operator[](const unsigned int i) const -> Fx::Real  [Fx.h:26, inline]
 int Vector3fBinding::operator_index(lua_State* L)
 {
     Fx::Vector3f self;
@@ -148,7 +148,7 @@ int Vector3fBinding::operator_index(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator[]: %s", error.c_str());
 }
 
-// Fx::Vector3f::operator+(const Fx::Vector3f & rhs) const -> Fx::Vector3f  [Fx.h:25, inline]
+// Fx::Vector3f::operator+(const Fx::Vector3f & rhs) const -> Fx::Vector3f  [Fx.h:27, inline]
 int Vector3fBinding::operator_add(lua_State* L)
 {
     Fx::Vector3f self;
@@ -169,7 +169,7 @@ int Vector3fBinding::operator_add(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator+: %s", error.c_str());
 }
 
-// Fx::Vector3f::operator*(const Fx::Real s) const -> Fx::Vector3f  [Fx.h:26, inline]
+// Fx::Vector3f::operator*(const Fx::Real s) const -> Fx::Vector3f  [Fx.h:28, inline]
 int Vector3fBinding::operator_mul(lua_State* L)
 {
     Fx::Vector3f self;
@@ -205,7 +205,7 @@ static int Vector3f_meta_mul(lua_State* L)
     return luaL_error(L, "Fx.Vector3f: unsupported operands for *");
 }
 
-// Fx::Vector3f::operator-() const -> Fx::Vector3f  [Fx.h:27, inline]
+// Fx::Vector3f::operator-() const -> Fx::Vector3f  [Fx.h:29, inline]
 int Vector3fBinding::operator_unm(lua_State* L)
 {
     Fx::Vector3f self;
@@ -224,7 +224,7 @@ int Vector3fBinding::operator_unm(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator-: %s", error.c_str());
 }
 
-// Fx::Vector3f::operator==(const Fx::Vector3f & rhs) const -> bool  [Fx.h:28, inline]
+// Fx::Vector3f::operator==(const Fx::Vector3f & rhs) const -> bool  [Fx.h:30, inline]
 int Vector3fBinding::operator_eq(lua_State* L)
 {
     Fx::Vector3f self;
@@ -245,7 +245,7 @@ int Vector3fBinding::operator_eq(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator==: %s", error.c_str());
 }
 
-// Fx::Vector3f::normalise() -> Fx::Real  [Fx.h:30, inline]
+// Fx::Vector3f::normalise() -> Fx::Real  [Fx.h:32, inline]
 int Vector3fBinding::normalise(lua_State* L)
 {
     Fx::Vector3f self;
@@ -267,7 +267,7 @@ int Vector3fBinding::normalise(lua_State* L)
 
 // Statics and constructors
 
-// Fx::Vector3f::Vector3f() -> void  [Fx.h:20, inline]
+// Fx::Vector3f::Vector3f() -> void  [Fx.h:22, inline]
 static int Vector3f_Vector3f_0(lua_State* L, int argc)
 {
     (void)argc;
@@ -285,7 +285,7 @@ static int Vector3f_Vector3f_0(lua_State* L, int argc)
     return luaL_error(L, "Fx.Vector3f: %s", error.c_str());
 }
 
-// Fx::Vector3f::Vector3f(const Fx::Vector3f & other) -> void  [Fx.h:16, inline]
+// Fx::Vector3f::Vector3f(const Fx::Vector3f & other) -> void  [Fx.h:18, inline]
 static int Vector3f_Vector3f_1(lua_State* L, int argc)
 {
     (void)argc;
@@ -305,7 +305,7 @@ static int Vector3f_Vector3f_1(lua_State* L, int argc)
     return luaL_error(L, "Fx.Vector3f: %s", error.c_str());
 }
 
-// Fx::Vector3f::Vector3f(const Fx::Real fX, const Fx::Real fY, const Fx::Real fZ) -> void  [Fx.h:21, inline]
+// Fx::Vector3f::Vector3f(const Fx::Real fX, const Fx::Real fY, const Fx::Real fZ) -> void  [Fx.h:23, inline]
 static int Vector3f_Vector3f_2(lua_State* L, int argc)
 {
     (void)argc;
@@ -351,14 +351,14 @@ static int Vector3f_class_index(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 22: void Vector3f(...) - not exported from Fx_x64
-  line 29: bool operator_ne(...) - operator
-  line 31: void swap(...) - out parameter (Fx::Vector3f & other)
+  line 24: void Vector3f(...) - not exported from Fx_x64
+  line 31: bool operator_ne(...) - operator
+  line 33: void swap(...) - out parameter (Fx::Vector3f & other)
 */
 
 /*
 Skipped properties needing manual binding:
-  line 32: ZERO (const Fx::Vector3f) - not exported from Fx_x64
+  line 34: ZERO (const Fx::Vector3f) - not exported from Fx_x64
 */
 
 // Registration

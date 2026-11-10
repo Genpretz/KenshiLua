@@ -40,6 +40,29 @@ int RenderTargetBinding::getName(lua_State* L)
     return luaL_error(L, "Ogre::RenderTarget::getName: %s", error.c_str());
 }
 
+// Ogre::RenderTarget::getMetrics(unsigned int & width, unsigned int & height, unsigned int & colourDepth) -> void  [OgreRenderTarget.h:97, exported]
+int RenderTargetBinding::getMetrics(lua_State* L)
+{
+    Ogre::RenderTarget* self = RenderTargetBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        unsigned int width = (unsigned int)0;
+        unsigned int height = (unsigned int)0;
+        unsigned int colourDepth = (unsigned int)0;
+        self->getMetrics(width, height, colourDepth);
+        lua_pushinteger(L, (lua_Integer)width);
+        lua_pushinteger(L, (lua_Integer)height);
+        lua_pushinteger(L, (lua_Integer)colourDepth);
+        return 3;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::RenderTarget::getMetrics: %s", error.c_str());
+}
+
 // Ogre::RenderTarget::getWidth() const -> Ogre::uint32  [OgreRenderTarget.h:99, exported]
 int RenderTargetBinding::getWidth(lua_State* L)
 {
@@ -629,7 +652,6 @@ int RenderTargetBinding::isRenderWindow(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 97: void getMetrics(...) - out parameter (unsigned int & width)
   line 115: DepthBuffer * getDepthBuffer(...) - returns unbound Ogre type DepthBuffer (tier 3)
   line 118: bool attachDepthBuffer(...) - returns unbound Ogre type DepthBuffer (tier 3)
   line 126: void _detachDepthBuffer(...) - internal API (underscore prefix)
@@ -664,6 +686,7 @@ void RenderTargetBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "getName", RenderTargetBinding::getName },
+        { "getMetrics", RenderTargetBinding::getMetrics },
         { "getWidth", RenderTargetBinding::getWidth },
         { "getHeight", RenderTargetBinding::getHeight },
         { "getColourDepth", RenderTargetBinding::getColourDepth },

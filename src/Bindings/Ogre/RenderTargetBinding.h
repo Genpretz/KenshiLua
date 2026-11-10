@@ -20,6 +20,7 @@ public:
     static int tostring(lua_State* L);
 
     static int getName(lua_State* L);
+    static int getMetrics(lua_State* L);
     static int getWidth(lua_State* L);
     static int getHeight(lua_State* L);
     static int getColourDepth(lua_State* L);

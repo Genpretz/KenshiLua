@@ -56,6 +56,7 @@ local class = {
         { name = "getFogStart", static = false },
         { name = "getInstanceManager", static = false },
         { name = "getInstancingThreadedCullingMethod", static = false },
+        { name = "getMinMaxDepthRange", static = false },
         { name = "getName", static = false },
         { name = "getNormaliseNormalsOnScale", static = false },
         { name = "getNumCompositorTextures", static = false },

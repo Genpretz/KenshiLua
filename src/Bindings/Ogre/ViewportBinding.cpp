@@ -344,6 +344,31 @@ int ViewportBinding::getMaterialScheme(lua_State* L)
     return luaL_error(L, "Ogre::Viewport::getMaterialScheme: %s", error.c_str());
 }
 
+// Ogre::Viewport::getActualDimensions(int & left, int & top, int & width, int & height) const -> void  [OgreViewport.h:209, exported]
+int ViewportBinding::getActualDimensions(lua_State* L)
+{
+    Ogre::Viewport* self = ViewportBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        int left = (int)0;
+        int top = (int)0;
+        int width = (int)0;
+        int height = (int)0;
+        self->getActualDimensions(left, top, width, height);
+        lua_pushinteger(L, (lua_Integer)left);
+        lua_pushinteger(L, (lua_Integer)top);
+        lua_pushinteger(L, (lua_Integer)width);
+        lua_pushinteger(L, (lua_Integer)height);
+        return 4;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Viewport::getActualDimensions: %s", error.c_str());
+}
+
 // Ogre::Viewport::setOverlaysEnabled(bool enabled) -> void  [OgreViewport.h:225, exported]
 int ViewportBinding::setOverlaysEnabled(lua_State* L)
 {
@@ -470,6 +495,63 @@ int ViewportBinding::getRenderQueueInvocationSequenceName(lua_State* L)
     return luaL_error(L, "Ogre::Viewport::getRenderQueueInvocationSequenceName: %s", error.c_str());
 }
 
+// Ogre::Viewport::pointOrientedToScreen(const Ogre::Vector2 & v, int orientationMode, Ogre::Vector2 & outv) -> void  [OgreViewport.h:284, exported]
+static int Viewport_pointOrientedToScreen_0(lua_State* L, Ogre::Viewport* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Vector2 v;
+        checkVector2(L, 2, v);
+        int orientationMode = (int)luaL_checkinteger(L, 3);
+        Ogre::Vector2 outv;
+        checkVector2(L, 4, outv);
+        self->pointOrientedToScreen(v, orientationMode, outv);
+        storeVector2(L, 4, outv);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Viewport::pointOrientedToScreen: %s", error.c_str());
+}
+
+// Ogre::Viewport::pointOrientedToScreen(Ogre::Real orientedX, Ogre::Real orientedY, int orientationMode, Ogre::Real & screenX, Ogre::Real & screenY) -> void  [OgreViewport.h:285, exported]
+static int Viewport_pointOrientedToScreen_1(lua_State* L, Ogre::Viewport* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Real orientedX = (Ogre::Real)luaL_checknumber(L, 2);
+        Ogre::Real orientedY = (Ogre::Real)luaL_checknumber(L, 3);
+        int orientationMode = (int)luaL_checkinteger(L, 4);
+        Ogre::Real screenX = 0;
+        Ogre::Real screenY = 0;
+        self->pointOrientedToScreen(orientedX, orientedY, orientationMode, screenX, screenY);
+        lua_pushnumber(L, (lua_Number)screenX);
+        lua_pushnumber(L, (lua_Number)screenY);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Viewport::pointOrientedToScreen: %s", error.c_str());
+}
+
+// Overloads: pointOrientedToScreen(Vector2 v, integer orientationMode, Vector2 outv) and pointOrientedToScreen(number orientedX, number orientedY, integer orientationMode).
+int ViewportBinding::pointOrientedToScreen(lua_State* L)
+{
+    Ogre::Viewport* self = ViewportBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 3 && lua_istable(L, 2) && lua_type(L, 3) == LUA_TNUMBER && lua_istable(L, 4)) return Viewport_pointOrientedToScreen_0(L, self, argc);
+    if (argc == 3 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER && lua_type(L, 4) == LUA_TNUMBER) return Viewport_pointOrientedToScreen_1(L, self, argc);
+    return luaL_error(L, "Ogre::Viewport::pointOrientedToScreen: no matching overload; expected pointOrientedToScreen(Vector2 v, integer orientationMode, Vector2 outv) or pointOrientedToScreen(number orientedX, number orientedY, integer orientationMode)");
+}
+
 // Ogre::Viewport::setDrawBuffer(Ogre::ColourBufferType colourBuffer) -> void  [OgreViewport.h:299, exported]
 int ViewportBinding::setDrawBuffer(lua_State* L)
 {
@@ -547,13 +629,10 @@ Skipped methods needing manual binding:
   line 93: void _updateDimensions(...) - internal API (underscore prefix)
   line 97: void _updateCullPhase01(...) - internal API (underscore prefix)
   line 98: void _updateRenderPhase02(...) - internal API (underscore prefix)
-  line 209: void getActualDimensions(...) - out parameter (int & left)
   line 212: bool _isUpdated(...) - internal API (underscore prefix)
   line 213: void _clearUpdatedFlag(...) - internal API (underscore prefix)
   line 258: void _setVisibilityMask(...) - internal API (underscore prefix)
   line 281: Ogre::RenderQueueInvocationSequence * _getRenderQueueInvocationSequence(...) - internal API (underscore prefix)
-  line 284: void pointOrientedToScreen(...) - out parameter (Ogre::Vector2 & outv)
-  line 285: void pointOrientedToScreen(...) - out parameter (Ogre::Real & screenX)
 */
 
 // Registration
@@ -587,6 +666,7 @@ void ViewportBinding::registerBinding(lua_State* L)
         { "getOrientationMode", ViewportBinding::getOrientationMode },
         { "setMaterialScheme", ViewportBinding::setMaterialScheme },
         { "getMaterialScheme", ViewportBinding::getMaterialScheme },
+        { "getActualDimensions", ViewportBinding::getActualDimensions },
         { "setOverlaysEnabled", ViewportBinding::setOverlaysEnabled },
         { "getOverlaysEnabled", ViewportBinding::getOverlaysEnabled },
         { "setSkiesEnabled", ViewportBinding::setSkiesEnabled },
@@ -594,6 +674,7 @@ void ViewportBinding::registerBinding(lua_State* L)
         { "getVisibilityMask", ViewportBinding::getVisibilityMask },
         { "setRenderQueueInvocationSequenceName", ViewportBinding::setRenderQueueInvocationSequenceName },
         { "getRenderQueueInvocationSequenceName", ViewportBinding::getRenderQueueInvocationSequenceName },
+        { "pointOrientedToScreen", ViewportBinding::pointOrientedToScreen },
         { "setDrawBuffer", ViewportBinding::setDrawBuffer },
         { "getDrawBuffer", ViewportBinding::getDrawBuffer },
         { 0, 0 }

@@ -1296,6 +1296,7 @@ def generate_markdown(data_by_class, enums, parents, documented, other_reference
         "- **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.",
         "- **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.",
         "- **MyGUI User Interface**: For MyGUI widgets, dialogs, layouts, properties, and event callbacks, see the dedicated [MyGUI Reference](MyGUIReference.md).",
+        "- **Ogre Values Returned by Reference**: When C++ returns an Ogre value by reference, such as the box from `Character:getAABB()`, Lua receives a copy taken at the time of the call. Unlike the C++ reference, the copy does not follow later changes; see [Values and Lifetimes](OgreReference.md#values-and-lifetimes) in the Ogre Reference.",
     ]
     for title, file, description in other_references:
         lines.append(f"- **{title.replace(' Reference', '')}**: For {description}, see the dedicated [{title}]({file}).")
@@ -1561,13 +1562,13 @@ def format_cpp_signature(signature) -> str:
 
 def provenance_overload(signature, mapper, config, static: bool):
     """One documented overload from a provenance line, typed as the LuaLS definitions type it."""
-    contract = sdk_headers.provenance_signature(signature, mapper, static=static, out_params=config.out_params)
+    contract = sdk_headers.provenance_signature(signature, mapper, static=static, out_params=config.out_params, out_scalars=config.out_scalars)
     return {
         "args": [
             {"name": param["name"] + ("?" if param.get("optional") else ""), "type": param["type"]}
             for param in contract["params"]
         ],
-        "ret_type": ", ".join(contract["returns"]) if contract["returns"] else "void",
+        "ret_type": ", ".join(contract.get("return_values") or contract["returns"]) or "void",
         "source": f"{signature['header']}:{signature['line']}",
         "cpp": format_cpp_signature(signature),
     }

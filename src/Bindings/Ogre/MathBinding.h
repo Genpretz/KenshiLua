@@ -66,6 +66,7 @@ public:
     static int calculateFaceNormalWithoutNormalize(lua_State* L);
     static int calculateBasicFaceNormalWithoutNormalize(lua_State* L);
     static int gaussianDistribution(lua_State* L);
+    static int makeViewMatrix(lua_State* L);
     static int boundingRadiusFromAABB(lua_State* L);
 };
 } // namespace KenshiLua

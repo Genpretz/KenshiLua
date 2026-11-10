@@ -254,6 +254,33 @@ int RenderWindowBinding::isFullScreen(lua_State* L)
     return luaL_error(L, "Ogre::RenderWindow::isFullScreen: %s", error.c_str());
 }
 
+// Ogre::RenderWindow::getMetrics(unsigned int & width, unsigned int & height, unsigned int & colourDepth, int & left, int & top) const -> void  [OgreRenderWindow.h:203, exported]
+int RenderWindowBinding::getMetrics(lua_State* L)
+{
+    Ogre::RenderWindow* self = RenderWindowBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        unsigned int width = (unsigned int)0;
+        unsigned int height = (unsigned int)0;
+        unsigned int colourDepth = (unsigned int)0;
+        int left = (int)0;
+        int top = (int)0;
+        self->getMetrics(width, height, colourDepth, left, top);
+        lua_pushinteger(L, (lua_Integer)width);
+        lua_pushinteger(L, (lua_Integer)height);
+        lua_pushinteger(L, (lua_Integer)colourDepth);
+        lua_pushinteger(L, (lua_Integer)left);
+        lua_pushinteger(L, (lua_Integer)top);
+        return 5;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::RenderWindow::getMetrics: %s", error.c_str());
+}
+
 // Ogre::RenderWindow::suggestPixelFormat() const -> Ogre::PixelFormat  [OgreRenderWindow.h:207, inline]
 int RenderWindowBinding::suggestPixelFormat(lua_State* L)
 {
@@ -334,7 +361,6 @@ Skipped methods needing manual binding:
   line 124: void resize(...) - owned by the game's startup and shutdown
   line 134: void reposition(...) - not exported from OgreMain_x64
   line 186: bool isClosed(...) - not exported from OgreMain_x64
-  line 203: void getMetrics(...) - out parameter (unsigned int & width)
 */
 
 // Registration
@@ -366,6 +392,7 @@ void RenderWindowBinding::registerBinding(lua_State* L)
         { "isActive", RenderWindowBinding::isActive },
         { "isPrimary", RenderWindowBinding::isPrimary },
         { "isFullScreen", RenderWindowBinding::isFullScreen },
+        { "getMetrics", RenderWindowBinding::getMetrics },
         { "suggestPixelFormat", RenderWindowBinding::suggestPixelFormat },
         { "isDeactivatedOnFocusChange", RenderWindowBinding::isDeactivatedOnFocusChange },
         { "setDeactivateOnFocusChange", RenderWindowBinding::setDeactivateOnFocusChange },

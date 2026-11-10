@@ -394,6 +394,27 @@ int RootBinding::removeResourceLocation(lua_State* L)
     return luaL_error(L, "Ogre::Root::removeResourceLocation: %s", error.c_str());
 }
 
+// Ogre::Root::convertColourValue(const Ogre::ColourValue & colour, Ogre::uint32 * pDest) -> void  [OgreRoot.h:685, exported]
+int RootBinding::convertColourValue(lua_State* L)
+{
+    Ogre::Root* self = RootBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::ColourValue colour;
+        checkColourValue(L, 2, colour);
+        Ogre::uint32 pDest = (Ogre::uint32)0;
+        self->convertColourValue(colour, &pDest);
+        lua_pushinteger(L, (lua_Integer)pDest);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Root::convertColourValue: %s", error.c_str());
+}
+
 // Ogre::Root::getAutoCreatedWindow() -> Ogre::RenderWindow *  [OgreRoot.h:695, exported]
 int RootBinding::getAutoCreatedWindow(lua_State* L)
 {
@@ -891,7 +912,6 @@ Skipped methods needing manual binding:
   line 575: void shutdown(...) - owned by the game's startup and shutdown
   line 657: Ogre::DataStreamPtr createFileStream(...) - unsupported return type (Ogre::DataStreamPtr)
   line 674: Ogre::DataStreamPtr openFileStream(...) - unsupported return type (Ogre::DataStreamPtr)
-  line 685: void convertColourValue(...) - out parameter (Ogre::uint32 * pDest)
   line 699: Ogre::RenderWindow * createRenderWindow(...) - owned by the game's startup and shutdown
   line 704: bool createRenderWindows(...) - owned by the game's startup and shutdown
   line 743: void loadPlugin(...) - owned by the game's startup and shutdown
@@ -952,6 +972,7 @@ void RootBinding::registerBinding(lua_State* L)
         { "endRenderingQueued", RootBinding::endRenderingQueued },
         { "addResourceLocation", RootBinding::addResourceLocation },
         { "removeResourceLocation", RootBinding::removeResourceLocation },
+        { "convertColourValue", RootBinding::convertColourValue },
         { "getAutoCreatedWindow", RootBinding::getAutoCreatedWindow },
         { "detachRenderTarget", RootBinding::detachRenderTarget },
         { "destroyRenderTarget", RootBinding::destroyRenderTarget },

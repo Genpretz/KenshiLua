@@ -44,7 +44,26 @@ unbound_reference = "docs/UnboundReference.md"
 
 [rules]
 unknown_pointer = "skip"
-out_params = "skip"
+# An argument a call fills is passed and filled as in C++ (OgreBindingsPlan.md 4.7).
+out_params = "fill"
+# Documented deviation, approved 2026-11-10: Lua cannot change a number in place, so a number,
+# boolean or enum argument a call fills is left out in Lua and returned after the result.
+out_scalars = "return"
+# Members whose pointer arguments hold one value, checked against Ogre's documentation
+# (makeViewMatrix against its source, which applies reflectMatrix as one matrix). Any other
+# pointer to a value may be an array and is skipped.
+single_value_pointers = [
+    "Ogre::Camera::getCameraToViewportBoxVolume",
+    "Ogre::Camera::getCameraToViewportRay",
+    "Ogre::Camera::isVisible",
+    "Ogre::Camera::projectSphere",
+    "Ogre::ColourValue::getHSB",
+    "Ogre::Frustum::isVisible",
+    "Ogre::Frustum::projectSphere",
+    "Ogre::Math::intersects",
+    "Ogre::Math::makeViewMatrix",
+    "Ogre::Root::convertColourValue",
+]
 static_methods = "class_table"
 constructors = "value_types_only"
 layout_checks = "none"
@@ -72,6 +91,7 @@ lua = "Vector2"
 push = "pushVector2"
 read = "readVector2"
 check = "checkVector2"
+store = "storeVector2"
 fields = ["x", "y"]
 
 [types.tables."Ogre::Vector3"]
@@ -79,6 +99,7 @@ lua = "Vector3"
 push = "pushVector3"
 read = "readVector3"
 check = "checkVector3"
+store = "storeVector3"
 fields = ["x", "y", "z"]
 
 [types.tables."Ogre::Vector4"]
@@ -86,6 +107,7 @@ lua = "Vector4"
 push = "pushVector4"
 read = "readVector4"
 check = "checkVector4"
+store = "storeVector4"
 fields = ["x", "y", "z", "w"]
 
 [types.tables."Ogre::Quaternion"]
@@ -93,6 +115,7 @@ lua = "Quaternion"
 push = "pushQuaternion"
 read = "readQuaternion"
 check = "checkQuaternion"
+store = "storeQuaternion"
 fields = ["w", "x", "y", "z"]
 
 [types.tables."Ogre::ColourValue"]
@@ -100,6 +123,7 @@ lua = "ColourValue"
 push = "pushColourValue"
 read = "readColourValue"
 check = "checkColourValue"
+store = "storeColourValue"
 fields = ["r", "g", "b", "a"]
 
 [types.values]

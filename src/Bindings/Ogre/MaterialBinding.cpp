@@ -283,6 +283,24 @@ int MaterialBinding::clone(lua_State* L)
     return luaL_error(L, "Ogre::Material::clone: %s", error.c_str());
 }
 
+// Ogre::Material::copyDetailsTo(Ogre::MaterialPtr & mat) const -> void  [OgreMaterial.h:283, exported]
+int MaterialBinding::copyDetailsTo(lua_State* L)
+{
+    Ogre::Material* self = MaterialBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::SharedPtr<Ogre::Material>* mat = checkObject<Ogre::SharedPtr<Ogre::Material> >(L, 2, MaterialPtrBinding::getMetatableName());
+        self->copyDetailsTo(*mat);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Material::copyDetailsTo: %s", error.c_str());
+}
+
 // Ogre::Material::compile(bool autoManageTextureUnits = true) -> void  [OgreMaterial.h:300, exported]
 int MaterialBinding::compile(lua_State* L)
 {
@@ -914,7 +932,6 @@ Skipped methods needing manual binding:
   line 231: Ogre::Material::TechniqueIterator getSupportedTechniqueIterator(...) - Ogre iterator type
   line 234: Ogre::Technique * getSupportedTechnique(...) - returns unbound Ogre type Ogre::Technique (tier 3)
   line 268: Ogre::Technique * getBestTechnique(...) - returns unbound Ogre type Ogre::Technique (tier 3)
-  line 283: void copyDetailsTo(...) - out parameter (Ogre::MaterialPtr & mat)
   line 459: void setColourWriteEnabled(...) - not exported from OgreMain_x64
   line 595: void _notifyNeedsRecompile(...) - internal API (underscore prefix)
   line 611: void setLodLevels(...) - returns unbound Ogre type Ogre::Material::LodValueArray (tier 3)
@@ -952,6 +969,7 @@ void MaterialBinding::registerBinding(lua_State* L)
         { "getUnsupportedTechniquesExplanation", MaterialBinding::getUnsupportedTechniquesExplanation },
         { "getNumLodLevels", MaterialBinding::getNumLodLevels },
         { "clone", MaterialBinding::clone },
+        { "copyDetailsTo", MaterialBinding::copyDetailsTo },
         { "compile", MaterialBinding::compile },
         { "setPointSize", MaterialBinding::setPointSize },
         { "setAmbient", MaterialBinding::setAmbient },

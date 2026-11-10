@@ -714,6 +714,29 @@ int MeshBinding::buildTangentVectors(lua_State* L)
     return luaL_error(L, "Ogre::Mesh::buildTangentVectors: %s", error.c_str());
 }
 
+// Ogre::Mesh::suggestTangentVectorBuildParams(Ogre::VertexElementSemantic targetSemantic, unsigned short & outSourceCoordSet, unsigned short & outIndex) -> bool  [OgreMesh.h:686, exported]
+int MeshBinding::suggestTangentVectorBuildParams(lua_State* L)
+{
+    Ogre::Mesh* self = MeshBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::VertexElementSemantic targetSemantic = (Ogre::VertexElementSemantic)luaL_checkinteger(L, 2);
+        unsigned short outSourceCoordSet = (unsigned short)0;
+        unsigned short outIndex = (unsigned short)0;
+        bool result = self->suggestTangentVectorBuildParams(targetSemantic, outSourceCoordSet, outIndex);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)outSourceCoordSet);
+        lua_pushinteger(L, (lua_Integer)outIndex);
+        return 3;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Mesh::suggestTangentVectorBuildParams: %s", error.c_str());
+}
+
 // Ogre::Mesh::buildEdgeList() -> void  [OgreMesh.h:692, exported]
 int MeshBinding::buildEdgeList(lua_State* L)
 {
@@ -1132,7 +1155,6 @@ Skipped methods needing manual binding:
   line 594: unsigned short _rationaliseBoneAssignments(...) - internal API (underscore prefix)
   line 603: void _compileBoneAssignments(...) - internal API (underscore prefix)
   line 610: void _updateCompiledBoneAssignments(...) - internal API (underscore prefix)
-  line 686: bool suggestTangentVectorBuildParams(...) - out parameter (unsigned short & outSourceCoordSet)
   line 723: Ogre::EdgeData * getEdgeList(...) - returns unbound Ogre type Ogre::EdgeData (tier 3)
   line 732: const Ogre::EdgeData * getEdgeList(...) - returns unbound Ogre type Ogre::EdgeData (tier 3)
   line 755: void prepareMatricesForVertexBlend(...) - raw pointer argument or return
@@ -1206,6 +1228,7 @@ void MeshBinding::registerBinding(lua_State* L)
         { "isIndexBufferShadowed", MeshBinding::isIndexBufferShadowed },
         { "mergeAdjacentTexcoords", MeshBinding::mergeAdjacentTexcoords },
         { "buildTangentVectors", MeshBinding::buildTangentVectors },
+        { "suggestTangentVectorBuildParams", MeshBinding::suggestTangentVectorBuildParams },
         { "buildEdgeList", MeshBinding::buildEdgeList },
         { "freeEdgeList", MeshBinding::freeEdgeList },
         { "prepareForShadowVolume", MeshBinding::prepareForShadowVolume },

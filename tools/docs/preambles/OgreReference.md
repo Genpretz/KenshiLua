@@ -7,6 +7,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 - **Value types** (`Ogre.Aabb`, `Ogre.AxisAlignedBox`, `Ogre.Ray`, `Ogre.Plane`, `Ogre.Sphere`, `Ogre.Radian`, `Ogre.Degree`, `Ogre.Matrix3`, `Ogre.Matrix4`, `Ogre.IdString`) are copies owned by Lua and released by the garbage collector. Construct them through their class table (`Ogre.Radian(0.5)`).
 - **Shared pointers** (`Ogre.MaterialPtr`, `Ogre.TexturePtr`, `Ogre.MeshPtr`, `Ogre.SkeletonPtr`, `Ogre.ResourcePtr`) hold their own reference to the resource; `get()` returns the resource object itself.
 - **Engine objects** (`Ogre.SceneNode`, `Ogre.Entity`, `Ogre.Camera`, managers, ...) are borrowed from the engine. Lua never destroys them; a reference kept after the engine destroys the object is dangling.
+- **Values returned by reference** (differs from C++): when C++ returns a value by reference, such as the `const Ogre::Vector3&` from `SceneNode:getPosition()` or the `const Ogre::Aabb&` from Kenshi's `Character:getAABB()`, Lua receives a copy taken at the time of the call. In C++ the reference follows later changes to the original; in Lua, call the method again to read the current value.
 - **Errors**: an `Ogre::Exception` thrown by a call is raised as a Lua error carrying the exception's full description.
 
 ### Method Invocations
@@ -14,7 +15,24 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 - **Static Methods** are registered on the class table only: `Ogre.LogManager.getSingleton()`, `Ogre.Matrix4.getScale(m)`.
 - **Constants** (static data members such as `Ogre.Vector3.ZERO`) are read from the class table.
 - **Overloaded Methods**: Each C++ overload the binding dispatches is listed with an overload index (`[1]`, `[2]`); the dispatcher picks the overload from the argument count and types.
-- **Optional arguments** carry a `?` suffix and take the C++ default when omitted.
+- **Optional arguments** carry a `?` suffix and take the C++ default when omitted. An argument C++ accepts as a null pointer is optional; leave it out or pass `nil`.
+- **Arguments a call fills**: as in C++, pass the object and the call fills it. A table value such as `Ogre.Vector3` has its fields overwritten, and a value such as `Ogre.Radian` is filled directly:
+  ```lua
+  local angle, axis = Ogre.Radian(), Ogre.Vector3()
+  orientation:ToAngleAxis(angle, axis)
+  ```
+- **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++:
+  ```lua
+  local hit = ray:intersects(plane)
+  if hit.first then local point = ray:getPoint(hit.second) end
+  ```
+- **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order:
+  ```lua
+  local left, right, top, bottom = camera:getFrustumExtents()
+  local visible, culledBy = camera:isVisible(box)
+  ```
+  A value Ogre fills only in some cases, such as `culledBy` when the box is visible, is returned as 0 in the other cases. When such an overload would take the same Lua arguments as another overload, only the other one is bound; **Skipped Members** names it.
+- **Arrays**: a member that passes an array through a pointer, such as `Quaternion::ToAxes(Vector3*)`, is not bound, because its declaration does not give the array's length. **Skipped Members** lists it with the reason "pointer not confirmed as one value".
 - **Operators**: C++ operators are bound as `operator_<name>` methods (`operator_add`, `operator_eq`); the **Metamethods** line of a class lists the Lua metamethods wired to them.
 - **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md#ogre).
 - **Source** columns give the SDK header and line the member was generated from; **Skipped Members** lists the SDK members the generator left out of a class and why. The [Unbound Reference](UnboundReference.md) collects them for every class.

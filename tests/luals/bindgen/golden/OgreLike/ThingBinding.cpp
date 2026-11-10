@@ -17,7 +17,7 @@ Fx::Thing* ThingBinding::getInstance(lua_State* L, int idx)
 
 /*
 Skipped methods needing manual binding:
-  line 73: Fx::uint32 getId(...) - not in allow list
+  line 75: Fx::uint32 getId(...) - not in allow list
 */
 
 // Registration

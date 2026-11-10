@@ -12,6 +12,7 @@
 #include "Bindings/Ogre/AxisAlignedBoxBinding.h"
 #include "Bindings/Ogre/CameraBinding.h"
 #include "Bindings/Ogre/EntityBinding.h"
+#include "Bindings/Ogre/FrustumBinding.h"
 #include "Bindings/Ogre/IdStringBinding.h"
 #include "Bindings/Ogre/InstanceManagerBinding.h"
 #include "Bindings/Ogre/InstancedEntityBinding.h"
@@ -2474,6 +2475,28 @@ int SceneManagerBinding::getCurrentCastersBox(lua_State* L)
     return luaL_error(L, "Ogre::SceneManager::getCurrentCastersBox: %s", error.c_str());
 }
 
+// Ogre::SceneManager::getMinMaxDepthRange(const Ogre::Frustum * shadowMapCamera, Ogre::Real & outMin, Ogre::Real & outMax) const -> void  [OgreSceneManager.h:3118, exported]
+int SceneManagerBinding::getMinMaxDepthRange(lua_State* L)
+{
+    Ogre::SceneManager* self = SceneManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Frustum* shadowMapCamera = checkObject<Ogre::Frustum>(L, 2, FrustumBinding::getMetatableName());
+        Ogre::Real outMin = 0;
+        Ogre::Real outMax = 0;
+        self->getMinMaxDepthRange(shadowMapCamera, outMin, outMax);
+        lua_pushnumber(L, (lua_Number)outMin);
+        lua_pushnumber(L, (lua_Number)outMax);
+        return 2;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::SceneManager::getMinMaxDepthRange: %s", error.c_str());
+}
+
 // Ogre::SceneManager::setRelativeOrigin(const Ogre::Vector3 & relativeOrigin, bool bPermanent) -> void  [OgreSceneManager.h:3152, exported]
 int SceneManagerBinding::setRelativeOrigin(lua_State* L)
 {
@@ -2665,7 +2688,6 @@ Skipped methods needing manual binding:
   line 3086: void setQueuedRenderableVisitor(...) - returns unbound Ogre type Ogre::SceneManager::SceneMgrQueuedRenderableVisitor (tier 3)
   line 3089: Ogre::SceneManager::SceneMgrQueuedRenderableVisitor * getQueuedRenderableVisitor(...) - returns unbound Ogre type Ogre::SceneManager::SceneMgrQueuedRenderableVisitor (tier 3)
   line 3105: Ogre::AxisAlignedBox _calculateCurrentCastersBox(...) - internal API (underscore prefix)
-  line 3118: void getMinMaxDepthRange(...) - out parameter (Ogre::Real & outMin)
   line 3170: void addLodListener(...) - requires a C++ listener implementation
   line 3177: void removeLodListener(...) - requires a C++ listener implementation
   line 3180: void _notifyMovableObjectLodChanged(...) - internal API (underscore prefix)
@@ -2812,6 +2834,7 @@ void SceneManagerBinding::registerBinding(lua_State* L)
         { "getCurrentViewport", SceneManagerBinding::getCurrentViewport },
         { "getCameraInProgress", SceneManagerBinding::getCameraInProgress },
         { "getCurrentCastersBox", SceneManagerBinding::getCurrentCastersBox },
+        { "getMinMaxDepthRange", SceneManagerBinding::getMinMaxDepthRange },
         { "setRelativeOrigin", SceneManagerBinding::setRelativeOrigin },
         { "getRelativeOrigin", SceneManagerBinding::getRelativeOrigin },
         { "waitForPendingUserScalableTask", SceneManagerBinding::waitForPendingUserScalableTask },

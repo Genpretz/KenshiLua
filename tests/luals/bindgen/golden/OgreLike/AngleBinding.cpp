@@ -27,7 +27,7 @@ bool AngleBinding::read(lua_State* L, int idx, Fx::Angle& out)
 
 // Methods
 
-// Fx::Angle::value() const -> Fx::Real  [Fx.h:43, inline]
+// Fx::Angle::value() const -> Fx::Real  [Fx.h:45, inline]
 int AngleBinding::value(lua_State* L)
 {
     Fx::Angle* self = AngleBinding::getInstance(L, 1);
@@ -45,7 +45,7 @@ int AngleBinding::value(lua_State* L)
     return luaL_error(L, "Fx::Angle::value: %s", error.c_str());
 }
 
-// Fx::Angle::operator+(const Fx::Angle & a) const -> Fx::Angle  [Fx.h:44, inline]
+// Fx::Angle::operator+(const Fx::Angle & a) const -> Fx::Angle  [Fx.h:46, inline]
 static int Angle_operator_add_0(lua_State* L, Fx::Angle* self, int argc)
 {
     (void)argc;
@@ -65,7 +65,7 @@ static int Angle_operator_add_0(lua_State* L, Fx::Angle* self, int argc)
     return luaL_error(L, "Fx::Angle::operator+: %s", error.c_str());
 }
 
-// Fx::Angle::operator+(const Fx::Turn & t) const -> Fx::Angle  [Fx.h:45, exported]
+// Fx::Angle::operator+(const Fx::Turn & t) const -> Fx::Angle  [Fx.h:47, exported]
 static int Angle_operator_add_1(lua_State* L, Fx::Angle* self, int argc)
 {
     (void)argc;
@@ -96,7 +96,7 @@ int AngleBinding::operator_add(lua_State* L)
     return luaL_error(L, "Fx::Angle::operator+: no matching overload; expected operator_add(Angle a) or operator_add(Turn t)");
 }
 
-// Fx::Angle::operator+=(const Fx::Angle & a) -> Fx::Angle &  [Fx.h:46, inline]
+// Fx::Angle::operator+=(const Fx::Angle & a) -> Fx::Angle &  [Fx.h:48, inline]
 int AngleBinding::operator_add_assign(lua_State* L)
 {
     Fx::Angle* self = AngleBinding::getInstance(L, 1);
@@ -116,7 +116,7 @@ int AngleBinding::operator_add_assign(lua_State* L)
     return luaL_error(L, "Fx::Angle::operator+=: %s", error.c_str());
 }
 
-// Fx::Angle::operator*(Fx::Real f) const -> Fx::Angle  [Fx.h:47, inline]
+// Fx::Angle::operator*(Fx::Real f) const -> Fx::Angle  [Fx.h:49, inline]
 int AngleBinding::operator_mul(lua_State* L)
 {
     Fx::Angle* self = AngleBinding::getInstance(L, 1);
@@ -150,7 +150,7 @@ static int Angle_meta_mul(lua_State* L)
     return luaL_error(L, "Fx.Angle: unsupported operands for *");
 }
 
-// Fx::Angle::operator<(const Fx::Angle & a) const -> bool  [Fx.h:48, inline]
+// Fx::Angle::operator<(const Fx::Angle & a) const -> bool  [Fx.h:50, inline]
 int AngleBinding::operator_lt(lua_State* L)
 {
     Fx::Angle* self = AngleBinding::getInstance(L, 1);
@@ -170,7 +170,7 @@ int AngleBinding::operator_lt(lua_State* L)
     return luaL_error(L, "Fx::Angle::operator<: %s", error.c_str());
 }
 
-// Fx::Angle::operator==(const Fx::Angle & a) const -> bool  [Fx.h:49, inline]
+// Fx::Angle::operator==(const Fx::Angle & a) const -> bool  [Fx.h:51, inline]
 int AngleBinding::operator_eq(lua_State* L)
 {
     Fx::Angle* self = AngleBinding::getInstance(L, 1);
@@ -192,7 +192,7 @@ int AngleBinding::operator_eq(lua_State* L)
 
 // Statics and constructors
 
-// Fx::Angle::Angle(Fx::Real r = 0) -> void  [Fx.h:41, inline]
+// Fx::Angle::Angle(Fx::Real r = 0) -> void  [Fx.h:43, inline]
 static int Angle_Angle_0(lua_State* L, int argc)
 {
     std::string error;
@@ -216,7 +216,7 @@ static int Angle_Angle_0(lua_State* L, int argc)
     return luaL_error(L, "Fx.Angle: %s", error.c_str());
 }
 
-// Fx::Angle::Angle(const Fx::Turn & t) -> void  [Fx.h:42, exported]
+// Fx::Angle::Angle(const Fx::Turn & t) -> void  [Fx.h:44, exported]
 static int Angle_Angle_1(lua_State* L, int argc)
 {
     (void)argc;
@@ -236,7 +236,7 @@ static int Angle_Angle_1(lua_State* L, int argc)
     return luaL_error(L, "Fx.Angle: %s", error.c_str());
 }
 
-// Fx::Angle::Angle(const Fx::Angle & other) -> void  [Fx.h:37, inline]
+// Fx::Angle::Angle(const Fx::Angle & other) -> void  [Fx.h:39, inline]
 static int Angle_Angle_2(lua_State* L, int argc)
 {
     (void)argc;
@@ -269,7 +269,7 @@ int AngleBinding::construct(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 50: Fx::Angle & operator_assign(...) - operator
+  line 52: Fx::Angle & operator_assign(...) - operator
 */
 
 // Registration

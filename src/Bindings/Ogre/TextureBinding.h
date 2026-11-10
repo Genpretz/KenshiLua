@@ -44,6 +44,7 @@ public:
     static int setUsage(lua_State* L);
     static int createInternalResources(lua_State* L);
     static int freeInternalResources(lua_State* L);
+    static int copyToTexture(lua_State* L);
     static int loadImage(lua_State* L);
     static int getFormat(lua_State* L);
     static int getDesiredFormat(lua_State* L);

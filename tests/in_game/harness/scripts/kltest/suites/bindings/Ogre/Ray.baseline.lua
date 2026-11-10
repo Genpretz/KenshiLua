@@ -14,6 +14,7 @@ local class = {
         { name = "getDirection", static = false },
         { name = "getOrigin", static = false },
         { name = "getPoint", static = false },
+        { name = "intersects", static = false },
         { name = "operator_mul", static = false },
         { name = "setDirection", static = false },
         { name = "setOrigin", static = false },

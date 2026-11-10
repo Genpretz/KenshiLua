@@ -132,6 +132,7 @@ public:
     static int getCurrentViewport(lua_State* L);
     static int getCameraInProgress(lua_State* L);
     static int getCurrentCastersBox(lua_State* L);
+    static int getMinMaxDepthRange(lua_State* L);
     static int setRelativeOrigin(lua_State* L);
     static int getRelativeOrigin(lua_State* L);
     static int waitForPendingUserScalableTask(lua_State* L);

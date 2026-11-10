@@ -1869,6 +1869,8 @@ def merge_contracts(contracts):
     """
     if len(contracts) == 1:
         merged = {"params": contracts[0]["params"], "returns": contracts[0]["returns"], "type_source": "provenance"}
+        if "return_values" in contracts[0]:
+            merged["return_values"] = contracts[0]["return_values"]
     else:
         width = max(len(contract["params"]) for contract in contracts)
         params = []
@@ -1885,7 +1887,15 @@ def merge_contracts(contracts):
             params.append({"name": name or "arg%d" % (index + 1), "type": "|".join(sorted(types)), "optional": optional})
         returns = sorted({item for contract in contracts for item in contract["returns"]})
         merged = {"params": params, "returns": returns, "type_source": "provenance"}
-    merged["overloads"] = [{"params": c["params"], "returns": c["returns"]} for c in contracts]
+        values = [contract.get("return_values") for contract in contracts]
+        if values[0] and all(value == values[0] for value in values):
+            merged["return_values"] = values[0]
+    merged["overloads"] = []
+    for contract in contracts:
+        overload = {"params": contract["params"], "returns": contract["returns"]}
+        if "return_values" in contract:
+            overload["return_values"] = contract["return_values"]
+        merged["overloads"].append(overload)
     return merged
 
 
@@ -1922,7 +1932,7 @@ def apply_provenance_contracts(provenance_entries, classes):
                 continue
             contracts = [
                 sdk_headers.provenance_signature(signature, mapper, static=method.get("static", False),
-                                                 out_params=config.out_params)
+                                                 out_params=config.out_params, out_scalars=config.out_scalars)
                 for signature in signatures
             ]
             method["signature"] = merge_contracts(contracts)
@@ -1932,7 +1942,7 @@ def apply_provenance_contracts(provenance_entries, classes):
             ]
         if provenance["constructors"]:
             entry["constructors"] = [
-                sdk_headers.provenance_signature(signature, mapper, static=True, out_params=config.out_params)["params"]
+                sdk_headers.provenance_signature(signature, mapper, static=True, out_params=config.out_params, out_scalars=config.out_scalars)["params"]
                 for signature in provenance["constructors"]
             ]
         for prop in entry["properties"]:

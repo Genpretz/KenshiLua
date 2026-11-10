@@ -8,6 +8,7 @@
 #include <ogre/OgreException.h>
 #include "Bindings/Ogre/PlaneBoundedVolumeBinding.h"
 #include "Bindings/Ogre/AxisAlignedBoxBinding.h"
+#include "Bindings/Ogre/RayBinding.h"
 #include "Bindings/Ogre/SphereBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
@@ -78,14 +79,38 @@ static int PlaneBoundedVolume_intersects_1(lua_State* L, Ogre::PlaneBoundedVolum
     return luaL_error(L, "Ogre::PlaneBoundedVolume::intersects: %s", error.c_str());
 }
 
-// Overloads: intersects(AxisAlignedBox box) and intersects(Sphere sphere).
+// Ogre::PlaneBoundedVolume::intersects(const Ogre::Ray & ray) -> std::pair<bool, Ogre::Real>  [OgrePlaneBoundedVolume.h:121, inline]
+static int PlaneBoundedVolume_intersects_2(lua_State* L, Ogre::PlaneBoundedVolume* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Ray ray = *checkObject<Ogre::Ray>(L, 2, RayBinding::getMetatableName());
+        std::pair<bool, Ogre::Real> result = self->intersects(ray);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::PlaneBoundedVolume::intersects: %s", error.c_str());
+}
+
+// Overloads: intersects(AxisAlignedBox box), intersects(Sphere sphere) and intersects(Ray ray).
 int PlaneBoundedVolumeBinding::intersects(lua_State* L)
 {
     Ogre::PlaneBoundedVolume* self = PlaneBoundedVolumeBinding::getInstance(L, 1);
     int argc = lua_gettop(L) - 1;
     if (argc == 1 && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return PlaneBoundedVolume_intersects_0(L, self, argc);
     if (argc == 1 && testObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName()) != nullptr) return PlaneBoundedVolume_intersects_1(L, self, argc);
-    return luaL_error(L, "Ogre::PlaneBoundedVolume::intersects: no matching overload; expected intersects(AxisAlignedBox box) or intersects(Sphere sphere)");
+    if (argc == 1 && testObject<Ogre::Ray>(L, 2, RayBinding::getMetatableName()) != nullptr) return PlaneBoundedVolume_intersects_2(L, self, argc);
+    return luaL_error(L, "Ogre::PlaneBoundedVolume::intersects: no matching overload; expected intersects(AxisAlignedBox box) or intersects(Sphere sphere) or intersects(Ray ray)");
 }
 
 // Statics and constructors
@@ -155,11 +180,6 @@ int PlaneBoundedVolumeBinding::construct(lua_State* L)
     if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return PlaneBoundedVolume_PlaneBoundedVolume_2(L, argc);
     return luaL_error(L, "Ogre.PlaneBoundedVolume: no matching constructor; expected PlaneBoundedVolume() or PlaneBoundedVolume(PlaneBoundedVolume other) or PlaneBoundedVolume(Side theOutside)");
 }
-
-/*
-Skipped methods needing manual binding:
-  line 121: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-*/
 
 /*
 Skipped properties needing manual binding:

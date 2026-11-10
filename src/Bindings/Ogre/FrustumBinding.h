@@ -33,15 +33,18 @@ public:
     static int getFocalLength(lua_State* L);
     static int setFrustumExtents(lua_State* L);
     static int resetFrustumExtents(lua_State* L);
+    static int getFrustumExtents(lua_State* L);
     static int getProjectionMatrixRS(lua_State* L);
     static int getProjectionMatrixWithRSDepth(lua_State* L);
     static int getProjectionMatrix(lua_State* L);
     static int getViewMatrix(lua_State* L);
+    static int calcViewMatrixRelative(lua_State* L);
     static int setCustomViewMatrix(lua_State* L);
     static int isCustomViewMatrixEnabled(lua_State* L);
     static int setCustomProjectionMatrix(lua_State* L);
     static int isCustomProjectionMatrixEnabled(lua_State* L);
     static int getFrustumPlane(lua_State* L);
+    static int isVisible(lua_State* L);
     static int getBoundingBox(lua_State* L);
     static int getMovableType(lua_State* L);
     static int getMaterial(lua_State* L);
@@ -58,6 +61,7 @@ public:
     static int isReflected(lua_State* L);
     static int getReflectionMatrix(lua_State* L);
     static int getReflectionPlane(lua_State* L);
+    static int projectSphere(lua_State* L);
     static int enableCustomNearClipPlane(lua_State* L);
     static int disableCustomNearClipPlane(lua_State* L);
     static int isCustomNearClipPlaneEnabled(lua_State* L);

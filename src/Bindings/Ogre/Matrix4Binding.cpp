@@ -38,6 +38,24 @@ bool Matrix4Binding::read(lua_State* L, int idx, Ogre::Matrix4& out)
 
 // Methods
 
+// Ogre::Matrix4::swap(Ogre::Matrix4 & other) -> void  [OgreMatrix4.h:149, inline]
+int Matrix4Binding::swap(lua_State* L)
+{
+    Ogre::Matrix4* self = Matrix4Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Matrix4* other = checkObject<Ogre::Matrix4>(L, 2, Matrix4Binding::getMetatableName());
+        self->swap(*other);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix4::swap: %s", error.c_str());
+}
+
 // Ogre::Matrix4::concatenate(const Ogre::Matrix4 & m2) const -> Ogre::Matrix4  [OgreMatrix4.h:218, inline]
 int Matrix4Binding::concatenate(lua_State* L)
 {
@@ -369,6 +387,24 @@ int Matrix4Binding::setScale(lua_State* L)
     return luaL_error(L, "Ogre::Matrix4::setScale: %s", error.c_str());
 }
 
+// Ogre::Matrix4::extract3x3Matrix(Ogre::Matrix3 & m3x3) const -> void  [OgreMatrix4.h:508, inline]
+int Matrix4Binding::extract3x3Matrix(lua_State* L)
+{
+    Ogre::Matrix4* self = Matrix4Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Matrix3* m3x3 = checkObject<Ogre::Matrix3>(L, 2, Matrix3Binding::getMetatableName());
+        self->extract3x3Matrix(*m3x3);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix4::extract3x3Matrix: %s", error.c_str());
+}
+
 // Ogre::Matrix4::hasScale() const -> bool  [OgreMatrix4.h:523, inline]
 int Matrix4Binding::hasScale(lua_State* L)
 {
@@ -521,6 +557,32 @@ int Matrix4Binding::makeInverseTransform(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::Matrix4::makeInverseTransform: %s", error.c_str());
+}
+
+// Ogre::Matrix4::decomposition(Ogre::Vector3 & position, Ogre::Vector3 & scale, Ogre::Quaternion & orientation) const -> void  [OgreMatrix4.h:610, exported]
+int Matrix4Binding::decomposition(lua_State* L)
+{
+    Ogre::Matrix4* self = Matrix4Binding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Ogre::Vector3 position;
+        checkVector3(L, 2, position);
+        Ogre::Vector3 scale;
+        checkVector3(L, 3, scale);
+        Ogre::Quaternion orientation;
+        checkQuaternion(L, 4, orientation);
+        self->decomposition(position, scale, orientation);
+        storeVector3(L, 2, position);
+        storeVector3(L, 3, scale);
+        storeQuaternion(L, 4, orientation);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Matrix4::decomposition: %s", error.c_str());
 }
 
 // Ogre::Matrix4::isAffine() const -> bool  [OgreMatrix4.h:617, inline]
@@ -884,13 +946,10 @@ static int Matrix4_class_index(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 149: void swap(...) - out parameter (Ogre::Matrix4 & other)
   line 169: Ogre::Real * operator_index(...) - operator
   line 175: const Ogre::Real * operator_index(...) - operator
   line 369: bool operator_ne(...) - operator
   line 382: void operator_assign(...) - operator
-  line 508: void extract3x3Matrix(...) - out parameter (Ogre::Matrix3 & m3x3)
-  line 610: void decomposition(...) - out parameter (Ogre::Vector3 & position)
 */
 
 // Registration
@@ -913,6 +972,7 @@ void Matrix4Binding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "swap", Matrix4Binding::swap },
         { "concatenate", Matrix4Binding::concatenate },
         { "operator_mul", Matrix4Binding::operator_mul },
         { "operator_add", Matrix4Binding::operator_add },
@@ -923,6 +983,7 @@ void Matrix4Binding::registerBinding(lua_State* L)
         { "getTrans", Matrix4Binding::getTrans },
         { "makeTrans", Matrix4Binding::makeTrans },
         { "setScale", Matrix4Binding::setScale },
+        { "extract3x3Matrix", Matrix4Binding::extract3x3Matrix },
         { "hasScale", Matrix4Binding::hasScale },
         { "hasNegativeScale", Matrix4Binding::hasNegativeScale },
         { "extractQuaternion", Matrix4Binding::extractQuaternion },
@@ -931,6 +992,7 @@ void Matrix4Binding::registerBinding(lua_State* L)
         { "inverse", Matrix4Binding::inverse },
         { "makeTransform", Matrix4Binding::makeTransform },
         { "makeInverseTransform", Matrix4Binding::makeInverseTransform },
+        { "decomposition", Matrix4Binding::decomposition },
         { "isAffine", Matrix4Binding::isAffine },
         { "inverseAffine", Matrix4Binding::inverseAffine },
         { "concatenateAffine", Matrix4Binding::concatenateAffine },

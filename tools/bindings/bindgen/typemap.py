@@ -246,6 +246,8 @@ class TypeRef:
                 if spec["element"] == element:
                     return "shared_ptr", name
             return "unknown", bare
+        if base == "std::pair" and len(self.template_args) == 2 and not self.pointer:
+            return "pair", bare
         if base and env.is_bound(base) and self.pointer <= 1:
             return "bound", base
         if base and env.known.get(base) and self.pointer <= 1:
@@ -255,6 +257,14 @@ class TypeRef:
         if base and env.is_library_type(base) and self.base_kind in ("class", "struct") and config.unknown_pointer == "skip":
             return "library_unbound", base
         return "unknown", bare
+
+    def pair_elements(self):
+        """TypeRefs for the canonical first and second types of a std::pair."""
+        refs = []
+        for arg in self.template_args:
+            text = arg.strip()
+            refs.append(TypeRef({"type": text, "canonical": text, "pointer": 0}, self.env, self.owner))
+        return refs
 
     def scalar_canonical(self):
         text = self.canonical.replace("&", "").strip()

@@ -30,7 +30,7 @@ RESERVED_NAMES = {"L", "self", "argc", "result", "error", "idx", "ud", "int", "f
 
 SKIP_REASONS = [
     "operator", "ambiguous overload: ", "manual dispatch in ", "manual binding (published contract) in ",
-    "unsupported return type (", "unsupported arg type (", "out parameter (", "not exported from ", "no RVA",
+    "unsupported return type (", "unsupported arg type (", "out parameter (", "pointer not confirmed as one value (", "not exported from ", "no RVA",
     "default argument needs unexported symbol ", "macro-generated member (", "internal API (underscore prefix)",
     "deprecated", "template method", "variadic", "event (manual on/off)", "re-enters render loop",
     "owned by the game's startup and shutdown", "requires a C++ listener implementation",
@@ -42,6 +42,11 @@ SECTION_GETTERS = "// Getters and setters"
 SECTION_METHODS = "// Methods"
 SECTION_STATICS = "// Statics and constructors"
 SECTION_REGISTRATION = "// Registration"
+
+# Out-argument strategies (plan 4.7) dispatch like the type they read.
+DISPATCH_STRATEGY = {"fill_table": "table", "fill_value": "value", "fill_shared_ptr": "shared_ptr",
+                     "in_ptr_value": "value"}
+NULL_DEFAULTS = ("0", "NULL", "nullptr", "((void*)0)")
 
 BANNER_MANAGED = "// GENERATED FILE - do not edit. Regenerate with: {command}"
 BANNER_SCAFFOLD = "// GENERATED SCAFFOLD. Regenerate with: {command}"
@@ -80,6 +85,7 @@ class Member:
         self.params = []
         self.arities = []
         self.dropped = []           # (arity, reason)
+        self.returned = []          # trailing number slots returned after the result (out_scalars)
         self.metamethod = None      # __add ...
         self.helper = None          # static helper name when dispatched
         self.index_in_group = 0
@@ -501,10 +507,22 @@ class Planner:
             ref = TypeRef(raw, self.env, plan.qualified)
             pname = sanitize(raw.get("name", ""), used)
             default = raw.get("default")
-            strategy, reason, nullable, out = self.param_strategy(ref, raw, plan)
+            strategy, reason, nullable, out = self.param_strategy(ref, raw, plan, member)
             if reason:
                 return member.skip(reason)
             member.params.append(ParamPlan(ref, pname, default, raw.get("default_symbols"), strategy, nullable, out))
+        # Number slots Lua receives as extra results must trail every argument Lua passes, and
+        # those arguments must all be required, so the C++ call always has every argument.
+        returned = [p for p in member.params if p.out]
+        if returned:
+            first = member.params.index(returned[0])
+            label = "%s %s" % (returned[0].ref.spelling, returned[0].name)
+            if not all(p.out for p in member.params[first:]):
+                return member.skip("out parameter (%s) before other arguments" % label)
+            if any(p.optional for p in member.params[:first]):
+                return member.skip("out parameter (%s) after optional arguments" % label)
+            member.params = member.params[:first]
+            member.returned = returned
         # operator[] on table types: scalar result required
         if is_operator and member.lua_name == "operator_index":
             if member.ret.category not in ("number", "integer") or member.is_const is False:
@@ -547,13 +565,17 @@ class Planner:
             if not ref.is_indirect:
                 return "unsupported return type (%s)" % ref.bare
             return ""
+        if cat == "pair":
+            if all(element.category in ("bool", "integer", "number", "enum") for element in ref.pair_elements()):
+                return ""
+            return "unsupported return type (%s)" % ref.bare
         if cat == "library_unbound":
             return "returns unbound %s type %s (tier 3)" % (self.config.name, ref.bare)
         if cat == "lightuserdata":
             return ""
         return "unsupported return type (%s)" % ref.bare
 
-    def param_strategy(self, ref, raw, plan):
+    def param_strategy(self, ref, raw, plan, member=None):
         """Return (strategy, skip_reason, nullable, out)."""
         cat = ref.category
         default = raw.get("default")
@@ -563,28 +585,28 @@ class Planner:
             return "", "raw pointer argument or return", False, False
         if cat in ("bool", "integer", "number", "enum"):
             if ref.pointer or (ref.reference and not ref.const):
-                return self.out_param(ref, raw, cat)
+                return self.out_param(ref, raw, cat, member)
             return cat, "", False, False
         if cat == "string":
             if ref.reference and not ref.const and ref.pointer == 0:
-                return self.out_param(ref, raw, cat)
+                return self.out_param(ref, raw, cat, member)
             return "string", "", False, False
         if cat == "table":
             if ref.pointer or (ref.reference and not ref.const):
-                return self.out_param(ref, raw, cat)
+                return self.out_param(ref, raw, cat, member)
             return "table", "", False, False
         if cat == "value":
             if ref.pointer or (ref.reference and not ref.const):
-                return self.out_param(ref, raw, cat)
+                return self.out_param(ref, raw, cat, member)
             spec = self.converting_sources(ref.detail)
             return ("value_read" if spec else "value"), "", False, False
         if cat == "shared_ptr":
             if ref.pointer or (ref.reference and not ref.const):
-                return self.out_param(ref, raw, cat)
+                return self.out_param(ref, raw, cat, member)
             return "shared_ptr", "", False, False
         if cat == "special":
             if ref.pointer or (ref.reference and not ref.const):
-                return self.out_param(ref, raw, cat)
+                return self.out_param(ref, raw, cat, member)
             return "special", "", False, False
         if cat == "bound":
             if ref.pointer == 1:
@@ -599,14 +621,39 @@ class Planner:
             return "", "raw pointer argument or return", False, False
         return "", "unsupported arg type (%s)" % ref.bare, False, False
 
-    def out_param(self, ref, raw, cat):
-        if ref.is_raw_scalar_pointer() and ref.const:
-            return "", "raw pointer argument or return", False, False
-        if self.config.out_params == "return_extra" and cat in ("bool", "integer", "number", "enum", "table", "value", "string"):
-            if cat == "string" and ref.pointer:
+    def out_param(self, ref, raw, cat, member=None):
+        """A non-const reference, or a pointer, to a scalar, table, value or shared pointer (plan 4.7).
+
+        With out_params = "fill" the caller passes the object and the call fills it, as in C++.
+        Lua cannot change a number in place, so a number, boolean or enum slot is either skipped
+        or, with out_scalars = "return", left out of the Lua arguments and returned after the
+        result. A pointer can hold an array, so a pointer argument binds only when its member is
+        listed in single_value_pointers.
+        """
+        config = self.config
+        label = "%s %s" % (raw.get("type", "?"), raw.get("name", ""))
+        if ref.pointer:
+            if ref.is_raw_scalar_pointer() and ref.const:
                 return "", "raw pointer argument or return", False, False
-            return "out_" + cat, "", False, True
-        return "", "out parameter (%s %s)" % (raw.get("type", "?"), raw.get("name", "")), False, False
+            key = "%s::%s" % (member.declared_in, member.name) if member is not None else ""
+            if key not in config.single_value_pointers:
+                return "", "pointer not confirmed as one value (%s)" % label, False, False
+        if config.out_params != "fill":
+            return "", "out parameter (%s)" % label, False, False
+        if ref.pointer and ref.const:
+            if cat == "value":
+                default = raw.get("default")
+                return "in_ptr_value", "", default is not None and default.strip() in NULL_DEFAULTS, False
+            return "", "unsupported arg type (%s)" % ref.bare, False, False
+        if cat in ("bool", "integer", "number", "enum"):
+            if config.out_scalars != "return":
+                return "", "out parameter (%s)" % label, False, False
+            return "ret_" + cat, "", False, True
+        if cat == "table" and config.tables[ref.detail].get("store"):
+            return "fill_table", "", False, False
+        if cat in ("value", "shared_ptr"):
+            return "fill_" + cat, "", False, False
+        return "", "out parameter (%s)" % label, False, False
 
     def converting_sources(self, value_type):
         """Lua-readable types a value type is implicitly constructible from (plan 4.2)."""
@@ -751,6 +798,16 @@ class Planner:
             key = tuple(self.lua_read_key(p) for p in member.params)
             if key in seen:
                 other = seen[key]
+                if other.returned and not member.returned:
+                    kept[kept.index(other)] = member
+                    seen[key] = member
+                    plan.skipped_members.append(other.skip(
+                        "ambiguous overload: same Lua arguments as %s, which has no out arguments" % member.lua_signature()))
+                    continue
+                if member.returned and not other.returned:
+                    plan.skipped_members.append(member.skip(
+                        "ambiguous overload: same Lua arguments as %s, which has no out arguments" % other.lua_signature()))
+                    continue
                 if other.is_const and not member.is_const:
                     kept[kept.index(other)] = member
                     seen[key] = member
@@ -786,7 +843,8 @@ class Planner:
 
     def lua_read_key(self, param):
         """What Lua sees of a parameter: the read strategy plus the type where it matters."""
-        typed = ("value", "value_read", "bound", "bound_ref", "shared_ptr", "special", "table", "enum")
+        typed = ("value", "value_read", "bound", "bound_ref", "shared_ptr", "special", "table", "enum",
+                 "fill_table", "fill_value", "fill_shared_ptr", "in_ptr_value")
         return (param.strategy, param.ref.detail if param.strategy in typed else "", param.nullable)
 
     def specificity(self, member, arity):
@@ -796,7 +854,7 @@ class Planner:
         return score
 
     def param_rank(self, param):
-        strategy = param.strategy
+        strategy = DISPATCH_STRATEGY.get(param.strategy, param.strategy)
         if strategy in ("bound", "bound_ref", "shared_ptr", "special"):
             return 6 + min(self.env.depth(param.ref.detail), 1) if strategy == "bound" else 6
         if strategy in ("value", "value_read"):
@@ -812,9 +870,7 @@ class Planner:
         return 1
 
     def test_category(self, param):
-        strategy = param.strategy
-        if strategy.startswith("out_"):
-            return ("optional", strategy[4:])
+        strategy = DISPATCH_STRATEGY.get(param.strategy, param.strategy)
         if strategy in ("integer", "number", "enum"):
             return ("number", "")
         if strategy == "string":
@@ -861,6 +917,7 @@ class Planner:
         for member in plan.bound_members():
             refs.append(member.ret)
             refs.extend(p.ref for p in member.params)
+            refs.extend(p.ref for p in member.returned)
         for field in plan.fields + plan.constants:
             refs.append(field.ref)
         for ref in refs:
@@ -1078,27 +1135,21 @@ class Renderer:
             hook = self.check_hook(ref.detail)
             read = ("%s(L, %d)" % (hook, idx)) if hook else "checkObject<%s>(L, %d, %s)" % (cpp03(ref.detail), idx, self.meta_expr(ref.detail))
             lines.append("%s* %s = %s;" % (cpp03(ref.detail), name, read))
-        elif strategy.startswith("out_"):
-            inner = strategy[4:]
-            base_local = cpp03(value_spelling(ref.spelling).replace("*", "").strip())
-            lines.append("%s %s%s;" % (base_local, name, self.default_init(ref, inner)))
-            lines.append("if (!lua_isnoneornil(L, %d))" % idx)
-            lines.append("{")
-            inner_lines = []
-            if inner == "bool":
-                inner_lines.append("%s = lua_toboolean(L, %d) != 0;" % (name, idx))
-            elif inner in ("integer", "enum"):
-                inner_lines.append("%s = (%s)luaL_checkinteger(L, %d);" % (name, base_local, idx))
-            elif inner == "number":
-                inner_lines.append("%s = (%s)luaL_checknumber(L, %d);" % (name, base_local, idx))
-            elif inner == "table":
-                inner_lines.append("%s(L, %d, %s);" % (self.config.tables[ref.detail]["check"], idx, name))
-            elif inner == "value":
-                inner_lines.append("%s = *checkObject<%s>(L, %d, %s);" % (name, cpp03(ref.detail), idx, self.meta_expr(ref.detail)))
-            elif inner == "string":
-                inner_lines.append("%s = luaL_checkstring(L, %d);" % (name, idx))
-            lines.extend("    " + text for text in inner_lines)
-            lines.append("}")
+        elif strategy == "fill_value":
+            lines.append("%s* %s = checkObject<%s>(L, %d, %s);" % (cpp03(ref.detail), name, cpp03(ref.detail), idx, self.meta_expr(ref.detail)))
+        elif strategy == "fill_shared_ptr":
+            pointee = cpp03(ref.pointee_spelling())
+            lines.append("%s* %s = checkObject<%s>(L, %d, %s);" % (pointee, name, pointee, idx, self.shared_meta_expr(ref.detail)))
+        elif strategy == "fill_table":
+            spec = self.config.tables[ref.detail]
+            lines.append("%s %s;" % (cpp03(ref.detail), name))
+            lines.append("%s(L, %d, %s);" % (spec["check"], idx, name))
+        elif strategy == "in_ptr_value":
+            read = "checkObject<%s>(L, %d, %s)" % (cpp03(ref.detail), idx, self.meta_expr(ref.detail))
+            if param.nullable:
+                lines.append("const %s* %s = lua_isnoneornil(L, %d) ? nullptr : %s;" % (cpp03(ref.detail), name, idx, read))
+            else:
+                lines.append("const %s* %s = %s;" % (cpp03(ref.detail), name, read))
         else:
             raise EmitError("no reader for strategy %s" % strategy)
 
@@ -1125,10 +1176,13 @@ class Renderer:
         return " or ".join(seen) + " expected"
 
     def call_argument(self, param):
-        if param.strategy == "bound_ref":
+        strategy = param.strategy
+        if strategy == "bound_ref":
             return "*" + param.name
-        if param.strategy.startswith("out_") and param.ref.pointer:
-            return "&" + param.name
+        if strategy in ("fill_value", "fill_shared_ptr"):
+            return param.name if param.ref.pointer else "*" + param.name
+        if strategy == "fill_table" or strategy.startswith("ret_"):
+            return "&" + param.name if param.ref.pointer else param.name
         return param.name
 
     # Return pushing
@@ -1172,6 +1226,14 @@ class Renderer:
                 lines.append("pushObject<%s>(L, %s, %s);" % (cpp03(ref.detail), pointer, self.meta_expr(ref.detail)))
         elif cat == "lightuserdata":
             lines.append("if (!%s) lua_pushnil(L); else lua_pushlightuserdata(L, (void*)%s);" % (expr, expr))
+        elif cat == "pair":
+            # std::pair keeps its C++ shape: a table with first and second.
+            first, second = ref.pair_elements()
+            lines.append("lua_createtable(L, 0, 2);")
+            self.push_lines(first, "%s.first" % expr, lines)
+            lines.append('lua_setfield(L, -2, "first");')
+            self.push_lines(second, "%s.second" % expr, lines)
+            lines.append('lua_setfield(L, -2, "second");')
         else:
             raise EmitError("cannot push %s" % ref.spelling)
         return 1
@@ -1199,7 +1261,7 @@ class Renderer:
             self.read_param(member.params[position], base_index + position, lines)
         args = ", ".join(self.call_argument(p) for p in member.params[:arity])
         call = self.call_expression(member, args)
-        self._call_at_arity(member, arity, lines)
+        self._call_at_arity(member, arity, base_index, lines)
 
     def call_expression(self, member, args):
         plan = self.plan
@@ -1272,10 +1334,14 @@ class Renderer:
             self._ladder_level(member, next_arity, arities, base_index, inner)
             lines.extend("    " + text if text else "" for text in inner)
             lines.append("}")
-        self._call_at_arity(member, arity, lines)
+        self._call_at_arity(member, arity, base_index, lines)
 
-    def _call_at_arity(self, member, arity, lines):
-        args = ", ".join(self.call_argument(p) for p in member.params[:arity])
+    def _call_at_arity(self, member, arity, base_index, lines):
+        returned = member.returned if arity == len(member.params) else []
+        for param in returned:
+            local = cpp03(value_spelling(param.ref.spelling).replace("*", "").strip())
+            lines.append("%s %s%s;" % (local, param.name, self.default_init(param.ref, param.strategy[4:])))
+        args = ", ".join(self.call_argument(p) for p in member.params[:arity] + returned)
         call = self.call_expression(member, args)
         ret = member.ret
         pushed = 0
@@ -1292,8 +1358,11 @@ class Renderer:
             lines.append("%s_store(L, 1, self);" % self.plan.lua_name)
         for position in range(arity):
             param = member.params[position]
-            if param.out:
-                pushed += self.push_lines(param.ref, param.name, lines)
+            if param.strategy == "fill_table":
+                store = self.config.tables[param.ref.detail]["store"]
+                lines.append("%s(L, %d, %s);" % (store, base_index + position, param.name))
+        for param in returned:
+            pushed += self.push_lines(param.ref, param.name, lines)
         lines.append("return %d;" % pushed)
 
     def member_label(self, member):
@@ -1303,9 +1372,7 @@ class Renderer:
 
     def param_test(self, param, idx, exact=True, competitors=()):
         ref = param.ref
-        strategy = param.strategy
-        if strategy.startswith("out_"):
-            return None
+        strategy = DISPATCH_STRATEGY.get(param.strategy, param.strategy)
         if strategy in ("integer", "number", "enum"):
             return "lua_type(L, %d) == LUA_TNUMBER" % idx
         if strategy == "string":

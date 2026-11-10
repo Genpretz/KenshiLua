@@ -32,6 +32,7 @@ public:
     static int isActive(lua_State* L);
     static int isPrimary(lua_State* L);
     static int isFullScreen(lua_State* L);
+    static int getMetrics(lua_State* L);
     static int suggestPixelFormat(lua_State* L);
     static int isDeactivatedOnFocusChange(lua_State* L);
     static int setDeactivateOnFocusChange(lua_State* L);

@@ -121,8 +121,26 @@ int ResourceManagerBinding::unload(lua_State* L)
     return luaL_error(L, "Ogre::ResourceManager::unload: no matching overload; expected unload(string name) or unload(integer handle)");
 }
 
-// Ogre::ResourceManager::remove(const Ogre::String & name) -> void  [OgreResourceManager.h:295, exported]
+// Ogre::ResourceManager::remove(Ogre::ResourcePtr & r) -> void  [OgreResourceManager.h:276, exported]
 static int ResourceManager_remove_0(lua_State* L, Ogre::ResourceManager* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::SharedPtr<Ogre::Resource>* r = checkObject<Ogre::SharedPtr<Ogre::Resource> >(L, 2, ResourcePtrBinding::getMetatableName());
+        self->remove(*r);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::ResourceManager::remove: %s", error.c_str());
+}
+
+// Ogre::ResourceManager::remove(const Ogre::String & name) -> void  [OgreResourceManager.h:295, exported]
+static int ResourceManager_remove_1(lua_State* L, Ogre::ResourceManager* self, int argc)
 {
     (void)argc;
     std::string error;
@@ -140,7 +158,7 @@ static int ResourceManager_remove_0(lua_State* L, Ogre::ResourceManager* self, i
 }
 
 // Ogre::ResourceManager::remove(Ogre::ResourceHandle handle) -> void  [OgreResourceManager.h:314, exported]
-static int ResourceManager_remove_1(lua_State* L, Ogre::ResourceManager* self, int argc)
+static int ResourceManager_remove_2(lua_State* L, Ogre::ResourceManager* self, int argc)
 {
     (void)argc;
     std::string error;
@@ -157,14 +175,15 @@ static int ResourceManager_remove_1(lua_State* L, Ogre::ResourceManager* self, i
     return luaL_error(L, "Ogre::ResourceManager::remove: %s", error.c_str());
 }
 
-// Overloads: remove(string name) and remove(integer handle).
+// Overloads: remove(ResourcePtr r), remove(string name) and remove(integer handle).
 int ResourceManagerBinding::remove(lua_State* L)
 {
     Ogre::ResourceManager* self = ResourceManagerBinding::getInstance(L, 1);
     int argc = lua_gettop(L) - 1;
-    if (argc == 1 && lua_type(L, 2) == LUA_TSTRING) return ResourceManager_remove_0(L, self, argc);
-    if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return ResourceManager_remove_1(L, self, argc);
-    return luaL_error(L, "Ogre::ResourceManager::remove: no matching overload; expected remove(string name) or remove(integer handle)");
+    if (argc == 1 && testObject<Ogre::SharedPtr<Ogre::Resource> >(L, 2, ResourcePtrBinding::getMetatableName()) != nullptr) return ResourceManager_remove_0(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TSTRING) return ResourceManager_remove_1(L, self, argc);
+    if (argc == 1 && lua_type(L, 2) == LUA_TNUMBER) return ResourceManager_remove_2(L, self, argc);
+    return luaL_error(L, "Ogre::ResourceManager::remove: no matching overload; expected remove(ResourcePtr r) or remove(string name) or remove(integer handle)");
 }
 
 // Ogre::ResourceManager::removeUnreferencedResources(bool reloadableOnly = true) -> void  [OgreResourceManager.h:345, exported]
@@ -368,7 +387,6 @@ Skipped methods needing manual binding:
   line 226: void reloadAll(...) - owned by the game's startup and shutdown
   line 242: void unloadUnreferencedResources(...) - owned by the game's startup and shutdown
   line 257: void reloadUnreferencedResources(...) - owned by the game's startup and shutdown
-  line 276: void remove(...) - out parameter (Ogre::ResourcePtr & r)
   line 329: void removeAll(...) - owned by the game's startup and shutdown
   line 368: void _notifyResourceTouched(...) - internal API (underscore prefix)
   line 373: void _notifyResourceLoaded(...) - internal API (underscore prefix)

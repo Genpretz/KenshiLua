@@ -11,6 +11,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 - **Value types** (`Ogre.Aabb`, `Ogre.AxisAlignedBox`, `Ogre.Ray`, `Ogre.Plane`, `Ogre.Sphere`, `Ogre.Radian`, `Ogre.Degree`, `Ogre.Matrix3`, `Ogre.Matrix4`, `Ogre.IdString`) are copies owned by Lua and released by the garbage collector. Construct them through their class table (`Ogre.Radian(0.5)`).
 - **Shared pointers** (`Ogre.MaterialPtr`, `Ogre.TexturePtr`, `Ogre.MeshPtr`, `Ogre.SkeletonPtr`, `Ogre.ResourcePtr`) hold their own reference to the resource; `get()` returns the resource object itself.
 - **Engine objects** (`Ogre.SceneNode`, `Ogre.Entity`, `Ogre.Camera`, managers, ...) are borrowed from the engine. Lua never destroys them; a reference kept after the engine destroys the object is dangling.
+- **Values returned by reference** (differs from C++): when C++ returns a value by reference, such as the `const Ogre::Vector3&` from `SceneNode:getPosition()` or the `const Ogre::Aabb&` from Kenshi's `Character:getAABB()`, Lua receives a copy taken at the time of the call. In C++ the reference follows later changes to the original; in Lua, call the method again to read the current value.
 - **Errors**: an `Ogre::Exception` thrown by a call is raised as a Lua error carrying the exception's full description.
 
 ### Method Invocations
@@ -18,7 +19,24 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 - **Static Methods** are registered on the class table only: `Ogre.LogManager.getSingleton()`, `Ogre.Matrix4.getScale(m)`.
 - **Constants** (static data members such as `Ogre.Vector3.ZERO`) are read from the class table.
 - **Overloaded Methods**: Each C++ overload the binding dispatches is listed with an overload index (`[1]`, `[2]`); the dispatcher picks the overload from the argument count and types.
-- **Optional arguments** carry a `?` suffix and take the C++ default when omitted.
+- **Optional arguments** carry a `?` suffix and take the C++ default when omitted. An argument C++ accepts as a null pointer is optional; leave it out or pass `nil`.
+- **Arguments a call fills**: as in C++, pass the object and the call fills it. A table value such as `Ogre.Vector3` has its fields overwritten, and a value such as `Ogre.Radian` is filled directly:
+  ```lua
+  local angle, axis = Ogre.Radian(), Ogre.Vector3()
+  orientation:ToAngleAxis(angle, axis)
+  ```
+- **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++:
+  ```lua
+  local hit = ray:intersects(plane)
+  if hit.first then local point = ray:getPoint(hit.second) end
+  ```
+- **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order:
+  ```lua
+  local left, right, top, bottom = camera:getFrustumExtents()
+  local visible, culledBy = camera:isVisible(box)
+  ```
+  A value Ogre fills only in some cases, such as `culledBy` when the box is visible, is returned as 0 in the other cases. When such an overload would take the same Lua arguments as another overload, only the other one is bound; **Skipped Members** names it.
+- **Arrays**: a member that passes an array through a pointer, such as `Quaternion::ToAxes(Vector3*)`, is not bound, because its declaration does not give the array's length. **Skipped Members** lists it with the reason "pointer not confirmed as one value".
 - **Operators**: C++ operators are bound as `operator_<name>` methods (`operator_add`, `operator_eq`); the **Metamethods** line of a class lists the Lua metamethods wired to them.
 - **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md#ogre).
 - **Source** columns give the SDK header and line the member was generated from; **Skipped Members** lists the SDK members the generator left out of a class and why. The [Unbound Reference](UnboundReference.md) collects them for every class.
@@ -423,8 +441,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getLodBias | `` | `number` | `OgreCamera.h:469` | `obj:getLodBias()` |
 | setLodCamera | `lodCam: Ogre.Camera` | `void` | `OgreCamera.h:483` | `obj:setLodCamera(lodCam)` |
 | getLodCamera | `` | `Ogre.Camera\|nil` | `OgreCamera.h:491` | `obj:getLodCamera()` |
-| getCameraToViewportRay | `screenx: number, screeny: number` | `Ogre.Ray` | `OgreCamera.h:498` | `obj:getCameraToViewportRay(screenx, screeny)` |
-| getCameraToViewportBoxVolume | `screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, includeFarPlane?: boolean` | `Ogre.PlaneBoundedVolume` | `OgreCamera.h:516` | `obj:getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom, includeFarPlane)` |
+| getCameraToViewportRay [1] | `screenx: number, screeny: number` | `Ogre.Ray` | `OgreCamera.h:498` | `obj:getCameraToViewportRay(screenx, screeny)` |
+| getCameraToViewportRay [2] | `screenx: number, screeny: number, outRay: Ogre.Ray` | `void` | `OgreCamera.h:504` | `obj:getCameraToViewportRay(screenx, screeny, outRay)` |
+| getCameraToViewportBoxVolume [1] | `screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, includeFarPlane?: boolean` | `Ogre.PlaneBoundedVolume` | `OgreCamera.h:516` | `obj:getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom, includeFarPlane)` |
+| getCameraToViewportBoxVolume [2] | `screenLeft: number, screenTop: number, screenRight: number, screenBottom: number, outVolume: Ogre.PlaneBoundedVolume, includeFarPlane?: boolean` | `void` | `OgreCamera.h:530` | `obj:getCameraToViewportBoxVolume(screenLeft, screenTop, screenRight, screenBottom, outVolume, includeFarPlane)` |
 | setWindow | `left: number, top: number, right: number, bottom: number` | `void` | `OgreCamera.h:551` | `obj:setWindow(left, top, right, bottom)` |
 | resetWindow | `` | `void` | `OgreCamera.h:553` | `obj:resetWindow()` |
 | isWindowSet | `` | `boolean` | `OgreCamera.h:555` | `obj:isWindowSet()` |
@@ -435,7 +455,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getAutoAspectRatio | `` | `boolean` | `OgreCamera.h:584` | `obj:getAutoAspectRatio()` |
 | setCullingFrustum | `frustum: Ogre.Frustum` | `void` | `OgreCamera.h:597` | `obj:setCullingFrustum(frustum)` |
 | getCullingFrustum | `` | `Ogre.Frustum\|nil` | `OgreCamera.h:599` | `obj:getCullingFrustum()` |
+| isVisible [1] | `bound: Ogre.AxisAlignedBox` | `boolean, Ogre.FrustumPlane` | `OgreCamera.h:608` | `obj:isVisible(bound)` |
+| isVisible [2] | `bound: Ogre.Sphere` | `boolean, Ogre.FrustumPlane` | `OgreCamera.h:610` | `obj:isVisible(bound)` |
+| isVisible [3] | `vert: Ogre.Vector3` | `boolean, Ogre.FrustumPlane` | `OgreCamera.h:612` | `obj:isVisible(vert)` |
 | getFrustumPlane | `plane: integer` | `Ogre.Plane` | `OgreCamera.h:616` | `obj:getFrustumPlane(plane)` |
+| projectSphere | `sphere: Ogre.Sphere` | `boolean, number, number, number, number` | `OgreCamera.h:618` | `obj:projectSphere(sphere)` |
 | getNearClipDistance | `` | `number` | `OgreCamera.h:621` | `obj:getNearClipDistance()` |
 | getFarClipDistance | `` | `number` | `OgreCamera.h:623` | `obj:getFarClipDistance()` |
 | getViewMatrix [1] | `` | `Ogre.Matrix4` | `OgreCamera.h:625` | `obj:getViewMatrix()` |
@@ -453,12 +477,12 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Inherited Members
 **From [`Ogre.Frustum`](#ogrefrustum):**
 
-- Methods: `disableCustomNearClipPlane`, `disableReflection`, `enableCustomNearClipPlane`, `enableReflection`, `getAspectRatio`, `getBoundingBox`, `getCastsShadows`, `getCustomParameter`, `getFocalLength`, `getFOVy`, `getFrustumOffset`, `getHlmsCasterHash`, `getHlmsHash`, `getMaterial`, `getNumWorldTransforms`, `getOrientationMode`, `getOrthoWindowHeight`, `getOrthoWindowWidth`, `getPlaneBoundedVolume`, `getPolygonModeOverrideable`, `getProjectionMatrix`, `getProjectionMatrixRS`, `getProjectionMatrixWithRSDepth`, `getProjectionType`, `getReflectionMatrix`, `getReflectionPlane`, `getSquaredViewDepth`, `getUseIdentityProjection`, `getUseIdentityView`, `hasCustomParameter`, `isCustomNearClipPlaneEnabled`, `isCustomProjectionMatrixEnabled`, `isCustomViewMatrixEnabled`, `isReflected`, `postRender`, `preRender`, `removeCustomParameter`, `resetFrustumExtents`, `setAspectRatio`, `setCustomParameter`, `setCustomProjectionMatrix`, `setCustomViewMatrix`, `setFarClipDistance`, `setFocalLength`, `setFOVy`, `setFrustumExtents`, `setFrustumOffset`, `setNearClipDistance`, `setOrientationMode`, `setOrthoWindow`, `setOrthoWindowHeight`, `setOrthoWindowWidth`, `setPolygonModeOverrideable`, `setProjectionType`, `setUseIdentityProjection`, `setUseIdentityView`
+- Methods: `calcViewMatrixRelative`, `disableCustomNearClipPlane`, `disableReflection`, `enableCustomNearClipPlane`, `enableReflection`, `getAspectRatio`, `getBoundingBox`, `getCastsShadows`, `getCustomParameter`, `getFocalLength`, `getFOVy`, `getFrustumExtents`, `getFrustumOffset`, `getHlmsCasterHash`, `getHlmsHash`, `getMaterial`, `getNumWorldTransforms`, `getOrientationMode`, `getOrthoWindowHeight`, `getOrthoWindowWidth`, `getPlaneBoundedVolume`, `getPolygonModeOverrideable`, `getProjectionMatrix`, `getProjectionMatrixRS`, `getProjectionMatrixWithRSDepth`, `getProjectionType`, `getReflectionMatrix`, `getReflectionPlane`, `getSquaredViewDepth`, `getUseIdentityProjection`, `getUseIdentityView`, `hasCustomParameter`, `isCustomNearClipPlaneEnabled`, `isCustomProjectionMatrixEnabled`, `isCustomViewMatrixEnabled`, `isReflected`, `postRender`, `preRender`, `removeCustomParameter`, `resetFrustumExtents`, `setAspectRatio`, `setCustomParameter`, `setCustomProjectionMatrix`, `setCustomViewMatrix`, `setFarClipDistance`, `setFocalLength`, `setFOVy`, `setFrustumExtents`, `setFrustumOffset`, `setNearClipDistance`, `setOrientationMode`, `setOrthoWindow`, `setOrthoWindowHeight`, `setOrthoWindowWidth`, `setPolygonModeOverrideable`, `setProjectionType`, `setUseIdentityProjection`, `setUseIdentityView`
 
 **From [`Ogre.MovableObject`](#ogremovableobject):**
 
 - Fields: `mGlobalIndex`, `mParentIndex`
-- Methods: `addQueryFlags`, `addVisibilityFlags`, `detachFromParent`, `getCastShadows`, `getId`, `getLightMask`, `getLocalAabb`, `getName`, `getParentNode`, `getParentSceneNode`, `getQueryFlags`, `getReceivesShadows`, `getRenderingDistance`, `getRenderingMinPixelSize`, `getRenderQueueGroup`, `getVisibilityFlags`, `getVisible`, `getWorldAabb`, `getWorldAabbUpdated`, `getWorldRadius`, `getWorldRadiusUpdated`, `instanceBatchCullFrustumThreaded`, `isAttached`, `isDebugDisplayEnabled`, `isStatic`, `isVisible`, `removeQueryFlags`, `removeVisibilityFlags`, `setCastShadows`, `setDebugDisplayEnabled`, `setLightMask`, `setLocalAabb`, `setName`, `setQueryFlags`, `setRenderingDistance`, `setRenderingMinPixelSize`, `setRenderQueueGroup`, `setRenderQueueGroupAndPriority`, `setStatic`, `setVisibilityFlags`, `setVisible`
+- Methods: `addQueryFlags`, `addVisibilityFlags`, `detachFromParent`, `getCastShadows`, `getId`, `getLightMask`, `getLocalAabb`, `getName`, `getParentNode`, `getParentSceneNode`, `getQueryFlags`, `getReceivesShadows`, `getRenderingDistance`, `getRenderingMinPixelSize`, `getRenderQueueGroup`, `getVisibilityFlags`, `getVisible`, `getWorldAabb`, `getWorldAabbUpdated`, `getWorldRadius`, `getWorldRadiusUpdated`, `instanceBatchCullFrustumThreaded`, `isAttached`, `isDebugDisplayEnabled`, `isStatic`, `removeQueryFlags`, `removeVisibilityFlags`, `setCastShadows`, `setDebugDisplayEnabled`, `setLightMask`, `setLocalAabb`, `setName`, `setQueryFlags`, `setRenderingDistance`, `setRenderingMinPixelSize`, `setRenderQueueGroup`, `setRenderQueueGroupAndPriority`, `setStatic`, `setVisibilityFlags`, `setVisible`
 - Static methods: `getDefaultQueryFlags`, `getDefaultVisibilityFlags`, `setDefaultQueryFlags`, `setDefaultVisibilityFlags`
 
 ### Skipped Members
@@ -473,19 +497,13 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 378 | `unsigned int _getNumRenderedFaces(...)` | internal API (underscore prefix) |
 | 382 | `unsigned int _getNumRenderedBatches(...)` | internal API (underscore prefix) |
 | 401 | `const Ogre::Vector3 & _getCachedDerivedPosition(...)` | internal API (underscore prefix) |
-| 420 | `void getWorldTransforms(...)` | out parameter (Ogre::Matrix4 * mat) |
-| 504 | `void getCameraToViewportRay(...)` | out parameter (Ogre::Ray * outRay) |
-| 530 | `void getCameraToViewportBoxVolume(...)` | out parameter (Ogre::PlaneBoundedVolume * outVolume) |
+| 420 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * mat) |
 | 535 | `Ogre::Real _getLodBiasInverse(...)` | internal API (underscore prefix) |
 | 539 | `void _autoTrack(...)` | internal API (underscore prefix) |
 | 557 | `const Ogre::vector<Ogre::Plane>::type & getWindowPlanes(...)` | unsupported return type (Ogre::vector<Ogre::Plane>::type) |
 | 571 | `void _notifyViewport(...)` | internal API (underscore prefix) |
 | 605 | `void forwardIntersect(...)` | unsupported arg type (Ogre::vector<Ogre::Vector4>::type) |
-| 608 | `bool isVisible(...)` | out parameter (Ogre::FrustumPlane * culledBy) |
-| 610 | `bool isVisible(...)` | out parameter (Ogre::FrustumPlane * culledBy) |
-| 612 | `bool isVisible(...)` | out parameter (Ogre::FrustumPlane * culledBy) |
 | 614 | `const Ogre::Vector3 * getWorldSpaceCorners(...)` | raw pointer argument or return |
-| 618 | `bool projectSphere(...)` | out parameter (Ogre::Real * left) |
 | 685 | `void _resetRenderedRqs(...)` | internal API (underscore prefix) |
 | 697 | `void _setRenderedRqs(...)` | internal API (underscore prefix) |
 
@@ -530,6 +548,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | operator_mul_assign | `fScalar: number` | `Ogre.ColourValue` | `OgreColourValue.h:280` | `obj:operator_mul_assign(fScalar)` |
 | operator_div_assign | `fScalar: number` | `Ogre.ColourValue` | `OgreColourValue.h:289` | `obj:operator_div_assign(fScalar)` |
 | setHSB | `hue: number, saturation: number, brightness: number` | `void` | `OgreColourValue.h:308` | `obj:setHSB(hue, saturation, brightness)` |
+| getHSB | `` | `number, number, number` | `OgreColourValue.h:315` | `obj:getHSB()` |
 
 ### Constants
 | Lua Name | Type | C++ Member | Example |
@@ -554,7 +573,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 152 | `float & operator_index(...)` | operator |
 | 160 | `float * ptr(...)` | raw pointer argument or return |
 | 165 | `const float * ptr(...)` | raw pointer argument or return |
-| 315 | `void getHSB(...)` | out parameter (Ogre::Real * hue) |
 
 ## Ogre.CompositorWorkspace
 **Header:** `extern/KenshiLib/Include/ogre/Compositor/OgreCompositorWorkspace.h`
@@ -762,15 +780,20 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getFocalLength | `` | `number` | `OgreFrustum.h:315` | `obj:getFocalLength()` |
 | setFrustumExtents | `left: number, right: number, top: number, bottom: number` | `void` | `OgreFrustum.h:321` | `obj:setFrustumExtents(left, right, top, bottom)` |
 | resetFrustumExtents | `` | `void` | `OgreFrustum.h:323` | `obj:resetFrustumExtents()` |
+| getFrustumExtents | `` | `number, number, number, number` | `OgreFrustum.h:325` | `obj:getFrustumExtents()` |
 | getProjectionMatrixRS | `` | `Ogre.Matrix4` | `OgreFrustum.h:336` | `obj:getProjectionMatrixRS()` |
 | getProjectionMatrixWithRSDepth | `` | `Ogre.Matrix4` | `OgreFrustum.h:348` | `obj:getProjectionMatrixWithRSDepth()` |
 | getProjectionMatrix | `` | `Ogre.Matrix4` | `OgreFrustum.h:358` | `obj:getProjectionMatrix()` |
 | getViewMatrix | `` | `Ogre.Matrix4` | `OgreFrustum.h:362` | `obj:getViewMatrix()` |
+| calcViewMatrixRelative | `relPos: Ogre.Vector3, matToUpdate: Ogre.Matrix4` | `void` | `OgreFrustum.h:368` | `obj:calcViewMatrixRelative(relPos, matToUpdate)` |
 | setCustomViewMatrix | `enable: boolean, viewMatrix?: Ogre.Matrix4` | `void` | `OgreFrustum.h:387` | `obj:setCustomViewMatrix(enable, viewMatrix)` |
 | isCustomViewMatrixEnabled | `` | `boolean` | `OgreFrustum.h:390` | `obj:isCustomViewMatrixEnabled()` |
 | setCustomProjectionMatrix | `enable: boolean, projectionMatrix?: Ogre.Matrix4` | `void` | `OgreFrustum.h:414` | `obj:setCustomProjectionMatrix(enable, projectionMatrix)` |
 | isCustomProjectionMatrixEnabled | `` | `boolean` | `OgreFrustum.h:417` | `obj:isCustomProjectionMatrixEnabled()` |
 | getFrustumPlane | `plane: integer` | `Ogre.Plane` | `OgreFrustum.h:433` | `obj:getFrustumPlane(plane)` |
+| isVisible [1] | `bound: Ogre.AxisAlignedBox` | `boolean, Ogre.FrustumPlane` | `OgreFrustum.h:446` | `obj:isVisible(bound)` |
+| isVisible [2] | `bound: Ogre.Sphere` | `boolean, Ogre.FrustumPlane` | `OgreFrustum.h:459` | `obj:isVisible(bound)` |
+| isVisible [3] | `vert: Ogre.Vector3` | `boolean, Ogre.FrustumPlane` | `OgreFrustum.h:472` | `obj:isVisible(vert)` |
 | getBoundingBox | `` | `Ogre.AxisAlignedBox` | `OgreFrustum.h:475` | `obj:getBoundingBox()` |
 | getMovableType | `` | `string` | `OgreFrustum.h:481` | `obj:getMovableType()` |
 | getMaterial | `` | `Ogre.MaterialPtr` | `OgreFrustum.h:487` | `obj:getMaterial()` |
@@ -787,6 +810,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | isReflected | `` | `boolean` | `OgreFrustum.h:572` | `obj:isReflected()` |
 | getReflectionMatrix | `` | `Ogre.Matrix4` | `OgreFrustum.h:574` | `obj:getReflectionMatrix()` |
 | getReflectionPlane | `` | `Ogre.Plane` | `OgreFrustum.h:576` | `obj:getReflectionPlane()` |
+| projectSphere | `sphere: Ogre.Sphere` | `boolean, number, number, number, number` | `OgreFrustum.h:595` | `obj:projectSphere(sphere)` |
 | enableCustomNearClipPlane | `plane: Ogre.Plane` | `void` | `OgreFrustum.h:647` | `obj:enableCustomNearClipPlane(plane)` |
 | disableCustomNearClipPlane | `` | `void` | `OgreFrustum.h:649` | `obj:disableCustomNearClipPlane()` |
 | isCustomNearClipPlaneEnabled | `` | `boolean` | `OgreFrustum.h:651` | `obj:isCustomNearClipPlaneEnabled()` |
@@ -821,7 +845,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 **From [`Ogre.MovableObject`](#ogremovableobject):**
 
 - Fields: `mGlobalIndex`, `mParentIndex`
-- Methods: `addQueryFlags`, `addVisibilityFlags`, `detachFromParent`, `getCastShadows`, `getId`, `getLightMask`, `getLocalAabb`, `getName`, `getParentNode`, `getParentSceneNode`, `getQueryFlags`, `getReceivesShadows`, `getRenderingDistance`, `getRenderingMinPixelSize`, `getRenderQueueGroup`, `getVisibilityFlags`, `getVisible`, `getWorldAabb`, `getWorldAabbUpdated`, `getWorldRadius`, `getWorldRadiusUpdated`, `instanceBatchCullFrustumThreaded`, `isAttached`, `isDebugDisplayEnabled`, `isStatic`, `isVisible`, `removeQueryFlags`, `removeVisibilityFlags`, `setCastShadows`, `setDebugDisplayEnabled`, `setLightMask`, `setLocalAabb`, `setName`, `setQueryFlags`, `setRenderingDistance`, `setRenderingMinPixelSize`, `setRenderQueueGroup`, `setRenderQueueGroupAndPriority`, `setStatic`, `setVisibilityFlags`, `setVisible`
+- Methods: `addQueryFlags`, `addVisibilityFlags`, `detachFromParent`, `getCastShadows`, `getId`, `getLightMask`, `getLocalAabb`, `getName`, `getParentNode`, `getParentSceneNode`, `getQueryFlags`, `getReceivesShadows`, `getRenderingDistance`, `getRenderingMinPixelSize`, `getRenderQueueGroup`, `getVisibilityFlags`, `getVisible`, `getWorldAabb`, `getWorldAabbUpdated`, `getWorldRadius`, `getWorldRadiusUpdated`, `instanceBatchCullFrustumThreaded`, `isAttached`, `isDebugDisplayEnabled`, `isStatic`, `removeQueryFlags`, `removeVisibilityFlags`, `setCastShadows`, `setDebugDisplayEnabled`, `setLightMask`, `setLocalAabb`, `setName`, `setQueryFlags`, `setRenderingDistance`, `setRenderingMinPixelSize`, `setRenderQueueGroup`, `setRenderQueueGroupAndPriority`, `setStatic`, `setVisibilityFlags`, `setVisible`
 - Static methods: `getDefaultQueryFlags`, `getDefaultVisibilityFlags`, `setDefaultQueryFlags`, `setDefaultVisibilityFlags`
 
 ### Skipped Members
@@ -834,29 +858,23 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 211 | `Ogre::Real getSquaredViewDepth(...)` | not exported from OgreMain_x64 |
 | 217 | `const Ogre::LightList & getLights(...)` | not exported from OgreMain_x64 |
 | 308 | `void _updateCustomGpuParameter(...)` | internal API (underscore prefix) |
-| 325 | `void getFrustumExtents(...)` | out parameter (Ogre::Real & outleft) |
 | 345 | `void setUserAny(...)` | deprecated |
 | 350 | `const Ogre::Any & getUserAny(...)` | deprecated |
 | 356 | `Ogre::UserObjectBindings & getUserObjectBindings(...)` | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | 362 | `const Ogre::UserObjectBindings & getUserObjectBindings(...)` | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
-| 368 | `void calcViewMatrixRelative(...)` | out parameter (Ogre::Matrix4 & matToUpdate) |
 | 400 | `Ogre::Renderable::RenderSystemData * getRenderSystemData(...)` | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | 408 | `void setRenderSystemData(...)` | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | 416 | `void setHlms(...)` | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | 424 | `const Ogre::Plane * getFrustumPlanes(...)` | raw pointer argument or return |
 | 427 | `const Ogre::Plane * _getCachedFrustumPlanes(...)` | internal API (underscore prefix) |
-| 446 | `bool isVisible(...)` | out parameter (Ogre::FrustumPlane * culledBy) |
-| 459 | `bool isVisible(...)` | out parameter (Ogre::FrustumPlane * culledBy) |
-| 472 | `bool isVisible(...)` | out parameter (Ogre::FrustumPlane * culledBy) |
 | 478 | `void _updateRenderQueue(...)` | internal API (underscore prefix) |
 | 484 | `void _notifyCurrentCamera(...)` | internal API (underscore prefix) |
 | 490 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
-| 493 | `void getWorldTransforms(...)` | out parameter (Ogre::Matrix4 * xform) |
+| 493 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | 499 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 501 | `void getCustomWorldSpaceCorners(...)` | raw pointer argument or return |
 | 511 | `const Ogre::Vector3 * getWorldSpaceCorners(...)` | raw pointer argument or return |
 | 566 | `void enableReflection(...)` | returns unbound Ogre type Ogre::MovablePlane (tier 3) |
-| 595 | `bool projectSphere(...)` | out parameter (Ogre::Real * left) |
 | 625 | `void enableCustomNearClipPlane(...)` | returns unbound Ogre type Ogre::MovablePlane (tier 3) |
 | 655 | `void visitRenderables(...)` | returns unbound Ogre type Ogre::Renderable::Visitor (tier 3) |
 
@@ -1288,7 +1306,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 408 | `void setRenderSystemData(...)` | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | 416 | `void setHlms(...)` | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | 417 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
-| 419 | `void getWorldTransforms(...)` | out parameter (Ogre::Matrix4 * xform) |
+| 419 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | 423 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 
 ## Ogre.Material
@@ -1314,6 +1332,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getNumLodLevels [1] | `schemeName: string` | `integer` | `OgreMaterial.h:251` | `obj:getNumLodLevels(schemeName)` |
 | getNumLodLevels [2] | `schemeIndex: integer` | `integer` | `OgreMaterial.h:245` | `obj:getNumLodLevels(schemeIndex)` |
 | clone | `newName: string, changeGroup?: boolean, newGroup?: string` | `Ogre.MaterialPtr` | `OgreMaterial.h:276` | `obj:clone(newName, changeGroup, newGroup)` |
+| copyDetailsTo | `mat: Ogre.MaterialPtr` | `void` | `OgreMaterial.h:283` | `obj:copyDetailsTo(mat)` |
 | compile | `autoManageTextureUnits?: boolean` | `void` | `OgreMaterial.h:300` | `obj:compile(autoManageTextureUnits)` |
 | setPointSize | `ps: number` | `void` | `OgreMaterial.h:316` | `obj:setPointSize(ps)` |
 | setAmbient [1] | `ambient: Ogre.ColourValue` | `void` | `OgreMaterial.h:338` | `obj:setAmbient(ambient)` |
@@ -1360,7 +1379,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 231 | `Ogre::Material::TechniqueIterator getSupportedTechniqueIterator(...)` | Ogre iterator type |
 | 234 | `Ogre::Technique * getSupportedTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
 | 268 | `Ogre::Technique * getBestTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
-| 283 | `void copyDetailsTo(...)` | out parameter (Ogre::MaterialPtr & mat) |
 | 459 | `void setColourWriteEnabled(...)` | not exported from OgreMain_x64 |
 | 595 | `void _notifyNeedsRecompile(...)` | internal API (underscore prefix) |
 | 611 | `void setLodLevels(...)` | returns unbound Ogre type Ogre::Material::LodValueArray (tier 3) |
@@ -1513,9 +1531,14 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | DegreesToAngleUnits | `degrees: number` | `number` | `OgreMath.h:513` | `Ogre.Math.DegreesToAngleUnits(degrees)` |
 | pointInTri2D | `p: Ogre.Vector2, a: Ogre.Vector2, b: Ogre.Vector2, c: Ogre.Vector2` | `boolean` | `OgreMath.h:536` | `Ogre.Math.pointInTri2D(p, a, b, c)` |
 | pointInTri3D | `p: Ogre.Vector3, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3` | `boolean` | `OgreMath.h:563` | `Ogre.Math.pointInTri3D(p, a, b, c, normal)` |
-| intersects [1] | `sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox` | `boolean` | `OgreMath.h:657` | `Ogre.Math.intersects(sphere, box)` |
-| intersects [2] | `plane: Ogre.Plane, box: Ogre.AxisAlignedBox` | `boolean` | `OgreMath.h:660` | `Ogre.Math.intersects(plane, box)` |
-| intersects [3] | `sphere: Ogre.Sphere, plane: Ogre.Plane` | `boolean` | `OgreMath.h:682` | `Ogre.Math.intersects(sphere, plane)` |
+| intersects [1] | `ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean` | `{first: boolean, second: number}` | `OgreMath.h:569` | `Ogre.Math.intersects(ray, sphere, discardInside)` |
+| intersects [2] | `ray: Ogre.Ray, plane: Ogre.Plane` | `{first: boolean, second: number}` | `OgreMath.h:566` | `Ogre.Math.intersects(ray, plane)` |
+| intersects [3] | `ray: Ogre.Ray, box: Ogre.AxisAlignedBox` | `{first: boolean, second: number}` | `OgreMath.h:573` | `Ogre.Math.intersects(ray, box)` |
+| intersects [4] | `sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox` | `boolean` | `OgreMath.h:657` | `Ogre.Math.intersects(sphere, box)` |
+| intersects [5] | `plane: Ogre.Plane, box: Ogre.AxisAlignedBox` | `boolean` | `OgreMath.h:660` | `Ogre.Math.intersects(plane, box)` |
+| intersects [6] | `sphere: Ogre.Sphere, plane: Ogre.Plane` | `boolean` | `OgreMath.h:682` | `Ogre.Math.intersects(sphere, plane)` |
+| intersects [7] | `ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean` | `{first: boolean, second: number}` | `OgreMath.h:648` | `Ogre.Math.intersects(ray, a, b, c, positiveSide, negativeSide)` |
+| intersects [8] | `ray: Ogre.Ray, a: Ogre.Vector3, b: Ogre.Vector3, c: Ogre.Vector3, normal: Ogre.Vector3, positiveSide?: boolean, negativeSide?: boolean` | `{first: boolean, second: number}` | `OgreMath.h:624` | `Ogre.Math.intersects(ray, a, b, c, normal, positiveSide, negativeSide)` |
 | RealEqual | `a: number, b: number, tolerance?: number` | `boolean` | `OgreMath.h:686` | `Ogre.Math.RealEqual(a, b, tolerance)` |
 | calculateTangentSpaceVector | `position1: Ogre.Vector3, position2: Ogre.Vector3, position3: Ogre.Vector3, u1: number, v1: number, u2: number, v2: number, u3: number, v3: number` | `Ogre.Vector3` | `OgreMath.h:690` | `Ogre.Math.calculateTangentSpaceVector(position1, position2, position3, u1, v1, u2, v2, u3, v3)` |
 | buildReflectionMatrix | `p: Ogre.Plane` | `Ogre.Matrix4` | `OgreMath.h:695` | `Ogre.Math.buildReflectionMatrix(p)` |
@@ -1524,6 +1547,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | calculateFaceNormalWithoutNormalize | `v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3` | `Ogre.Vector4` | `OgreMath.h:701` | `Ogre.Math.calculateFaceNormalWithoutNormalize(v1, v2, v3)` |
 | calculateBasicFaceNormalWithoutNormalize | `v1: Ogre.Vector3, v2: Ogre.Vector3, v3: Ogre.Vector3` | `Ogre.Vector3` | `OgreMath.h:703` | `Ogre.Math.calculateBasicFaceNormalWithoutNormalize(v1, v2, v3)` |
 | gaussianDistribution | `x: number, offset?: number, scale?: number` | `number` | `OgreMath.h:708` | `Ogre.Math.gaussianDistribution(x, offset, scale)` |
+| makeViewMatrix | `position: Ogre.Vector3, orientation: Ogre.Quaternion, reflectMatrix?: Ogre.Matrix4\|nil` | `Ogre.Matrix4` | `OgreMath.h:718` | `Ogre.Math.makeViewMatrix(position, orientation, reflectMatrix)` |
 | boundingRadiusFromAABB | `aabb: Ogre.AxisAlignedBox` | `number` | `OgreMath.h:722` | `Ogre.Math.boundingRadiusFromAABB(aabb)` |
 
 ### Constants
@@ -1543,16 +1567,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|
 | 387 | `T lerp(...)` | template method |
 | 470 | `void SetRandomValueProvider(...)` | returns unbound Ogre type Ogre::Math::RandomValueProvider (tier 3) |
-| 566 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 569 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 573 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 597 | `bool intersects(...)` | out parameter (Ogre::Real * d1) |
-| 624 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 648 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 667 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 675 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
+| 597 | `bool intersects(...)` | ambiguous overload: same Lua arguments as intersects(Ray ray, AxisAlignedBox box), which has no out arguments |
+| 667 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported arg type (Ogre::vector<Ogre::Plane>::type) |
+| 675 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported arg type (Ogre::list<Ogre::Plane>::type) |
 | 712 | `T Clamp(...)` | template method |
-| 718 | `Ogre::Matrix4 makeViewMatrix(...)` | out parameter (const Ogre::Matrix4 * reflectMatrix) |
 
 ## Ogre.Matrix3
 **Header:** `extern/KenshiLib/Include/ogre/OgreMatrix3.h`
@@ -1564,6 +1582,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
+| swap | `other: Ogre.Matrix3` | `void` | `OgreMatrix3.h:101` | `obj:swap(other)` |
 | GetColumn | `iCol: integer` | `Ogre.Vector3` | `OgreMatrix3.h:131` | `obj:GetColumn(iCol)` |
 | SetColumn | `iCol: integer, vec: Ogre.Vector3` | `void` | `OgreMatrix3.h:132` | `obj:SetColumn(iCol, vec)` |
 | FromAxes | `xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3` | `void` | `OgreMatrix3.h:133` | `obj:FromAxes(xAxis, yAxis, zAxis)` |
@@ -1575,12 +1594,23 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | operator_mul [3] | `fScalar: number` | `Ogre.Matrix3` | `OgreMatrix3.h:175` | `obj:operator_mul(fScalar)` |
 | operator_unm | `` | `Ogre.Matrix3` | `OgreMatrix3.h:165` | `obj:operator_unm()` |
 | Transpose | `` | `Ogre.Matrix3` | `OgreMatrix3.h:181` | `obj:Transpose()` |
-| Inverse | `fTolerance?: number` | `Ogre.Matrix3` | `OgreMatrix3.h:183` | `obj:Inverse(fTolerance)` |
+| Inverse [1] | `fTolerance?: number` | `Ogre.Matrix3` | `OgreMatrix3.h:183` | `obj:Inverse(fTolerance)` |
+| Inverse [2] | `rkInverse: Ogre.Matrix3, fTolerance?: number` | `boolean` | `OgreMatrix3.h:182` | `obj:Inverse(rkInverse, fTolerance)` |
 | Determinant | `` | `number` | `OgreMatrix3.h:184` | `obj:Determinant()` |
+| SingularValueDecomposition | `rkL: Ogre.Matrix3, rkS: Ogre.Vector3, rkR: Ogre.Matrix3` | `void` | `OgreMatrix3.h:187` | `obj:SingularValueDecomposition(rkL, rkS, rkR)` |
 | SingularValueComposition | `rkL: Ogre.Matrix3, rkS: Ogre.Vector3, rkR: Ogre.Matrix3` | `void` | `OgreMatrix3.h:189` | `obj:SingularValueComposition(rkL, rkS, rkR)` |
 | Orthonormalize | `` | `void` | `OgreMatrix3.h:193` | `obj:Orthonormalize()` |
+| QDUDecomposition | `rkQ: Ogre.Matrix3, rkD: Ogre.Vector3, rkU: Ogre.Vector3` | `void` | `OgreMatrix3.h:196` | `obj:QDUDecomposition(rkQ, rkD, rkU)` |
 | SpectralNorm | `` | `number` | `OgreMatrix3.h:199` | `obj:SpectralNorm()` |
+| ToAngleAxis [1] | `rkAxis: Ogre.Vector3, rfAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:202` | `obj:ToAngleAxis(rkAxis, rfAngle)` |
+| ToAngleAxis [2] | `rkAxis: Ogre.Vector3, rfAngle: Ogre.Degree` | `void` | `OgreMatrix3.h:203` | `obj:ToAngleAxis(rkAxis, rfAngle)` |
 | FromAngleAxis | `rkAxis: Ogre.Vector3, fRadians: Ogre.Radian` | `void` | `OgreMatrix3.h:208` | `obj:FromAngleAxis(rkAxis, fRadians)` |
+| ToEulerAnglesXYZ | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:213` | `obj:ToEulerAnglesXYZ(rfYAngle, rfPAngle, rfRAngle)` |
+| ToEulerAnglesXZY | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:215` | `obj:ToEulerAnglesXZY(rfYAngle, rfPAngle, rfRAngle)` |
+| ToEulerAnglesYXZ | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:217` | `obj:ToEulerAnglesYXZ(rfYAngle, rfPAngle, rfRAngle)` |
+| ToEulerAnglesYZX | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:219` | `obj:ToEulerAnglesYZX(rfYAngle, rfPAngle, rfRAngle)` |
+| ToEulerAnglesZXY | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:221` | `obj:ToEulerAnglesZXY(rfYAngle, rfPAngle, rfRAngle)` |
+| ToEulerAnglesZYX | `rfYAngle: Ogre.Radian, rfPAngle: Ogre.Radian, rfRAngle: Ogre.Radian` | `boolean` | `OgreMatrix3.h:223` | `obj:ToEulerAnglesZYX(rfYAngle, rfPAngle, rfRAngle)` |
 | FromEulerAnglesXYZ | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:225` | `obj:FromEulerAnglesXYZ(fYAngle, fPAngle, fRAngle)` |
 | FromEulerAnglesXZY | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:226` | `obj:FromEulerAnglesXZY(fYAngle, fPAngle, fRAngle)` |
 | FromEulerAnglesYXZ | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:227` | `obj:FromEulerAnglesYXZ(fYAngle, fPAngle, fRAngle)` |
@@ -1588,6 +1618,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | FromEulerAnglesZXY | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:229` | `obj:FromEulerAnglesZXY(fYAngle, fPAngle, fRAngle)` |
 | FromEulerAnglesZYX | `fYAngle: Ogre.Radian, fPAngle: Ogre.Radian, fRAngle: Ogre.Radian` | `void` | `OgreMatrix3.h:230` | `obj:FromEulerAnglesZYX(fYAngle, fPAngle, fRAngle)` |
 | hasScale | `` | `boolean` | `OgreMatrix3.h:239` | `obj:hasScale()` |
+
+### Static Methods
+| Lua Name | Arguments | Return Type | Source | Example |
+|---|---|---|---|---|
+| TensorProduct | `rkU: Ogre.Vector3, rkV: Ogre.Vector3, rkProduct: Ogre.Matrix3` | `void` | `OgreMatrix3.h:235` | `Ogre.Matrix3.TensorProduct(rkU, rkV, rkProduct)` |
 
 ### Constants
 | Lua Name | Type | C++ Member | Example |
@@ -1607,24 +1642,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Header Line | Declaration | Reason |
 |---|---|---|
 | 76 | `void Matrix3(...)` | raw pointer argument or return |
-| 101 | `void swap(...)` | out parameter (Ogre::Matrix3 & other) |
 | 115 | `const Ogre::Real * operator_index(...)` | operator |
 | 120 | `Ogre::Real * operator_index(...)` | operator |
 | 136 | `Ogre::Matrix3 & operator_assign(...)` | operator |
 | 148 | `bool operator_ne(...)` | operator |
-| 182 | `bool Inverse(...)` | out parameter (Ogre::Matrix3 & rkInverse) |
-| 187 | `void SingularValueDecomposition(...)` | out parameter (Ogre::Matrix3 & rkL) |
-| 196 | `void QDUDecomposition(...)` | out parameter (Ogre::Matrix3 & rkQ) |
-| 202 | `void ToAngleAxis(...)` | out parameter (Ogre::Vector3 & rkAxis) |
-| 203 | `void ToAngleAxis(...)` | out parameter (Ogre::Vector3 & rkAxis) |
-| 213 | `bool ToEulerAnglesXYZ(...)` | out parameter (Ogre::Radian & rfYAngle) |
-| 215 | `bool ToEulerAnglesXZY(...)` | out parameter (Ogre::Radian & rfYAngle) |
-| 217 | `bool ToEulerAnglesYXZ(...)` | out parameter (Ogre::Radian & rfYAngle) |
-| 219 | `bool ToEulerAnglesYZX(...)` | out parameter (Ogre::Radian & rfYAngle) |
-| 221 | `bool ToEulerAnglesZXY(...)` | out parameter (Ogre::Radian & rfYAngle) |
-| 223 | `bool ToEulerAnglesZYX(...)` | out parameter (Ogre::Radian & rfYAngle) |
 | 232 | `void EigenSolveSymmetric(...)` | raw pointer argument or return |
-| 235 | `void TensorProduct(...)` | out parameter (Ogre::Matrix3 & rkProduct) |
 
 ## Ogre.Matrix4
 **Header:** `extern/KenshiLib/Include/ogre/OgreMatrix4.h`
@@ -1636,6 +1658,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
+| swap | `other: Ogre.Matrix4` | `void` | `OgreMatrix4.h:149` | `obj:swap(other)` |
 | concatenate | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:218` | `obj:concatenate(m2)` |
 | operator_mul [1] | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:247` | `obj:operator_mul(m2)` |
 | operator_mul [2] | `p: Ogre.Plane` | `Ogre.Plane` | `OgreMatrix4.h:282` | `obj:operator_mul(p)` |
@@ -1651,6 +1674,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | makeTrans [1] | `v: Ogre.Vector3` | `void` | `OgreMatrix4.h:421` | `obj:makeTrans(v)` |
 | makeTrans [2] | `tx: number, ty: number, tz: number` | `void` | `OgreMatrix4.h:429` | `obj:makeTrans(tx, ty, tz)` |
 | setScale | `v: Ogre.Vector3` | `void` | `OgreMatrix4.h:472` | `obj:setScale(v)` |
+| extract3x3Matrix | `m3x3: Ogre.Matrix3` | `void` | `OgreMatrix4.h:508` | `obj:extract3x3Matrix(m3x3)` |
 | hasScale | `` | `boolean` | `OgreMatrix4.h:523` | `obj:hasScale()` |
 | hasNegativeScale | `` | `boolean` | `OgreMatrix4.h:540` | `obj:hasNegativeScale()` |
 | extractQuaternion | `` | `Ogre.Quaternion` | `OgreMatrix4.h:547` | `obj:extractQuaternion()` |
@@ -1659,6 +1683,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | inverse | `` | `Ogre.Matrix4` | `OgreMatrix4.h:591` | `obj:inverse()` |
 | makeTransform | `position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion` | `void` | `OgreMatrix4.h:599` | `obj:makeTransform(position, scale, orientation)` |
 | makeInverseTransform | `position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion` | `void` | `OgreMatrix4.h:606` | `obj:makeInverseTransform(position, scale, orientation)` |
+| decomposition | `position: Ogre.Vector3, scale: Ogre.Vector3, orientation: Ogre.Quaternion` | `void` | `OgreMatrix4.h:610` | `obj:decomposition(position, scale, orientation)` |
 | isAffine | `` | `boolean` | `OgreMatrix4.h:617` | `obj:isAffine()` |
 | inverseAffine | `` | `Ogre.Matrix4` | `OgreMatrix4.h:626` | `obj:inverseAffine()` |
 | concatenateAffine | `m2: Ogre.Matrix4` | `Ogre.Matrix4` | `OgreMatrix4.h:632` | `obj:concatenateAffine(m2)` |
@@ -1691,13 +1716,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 149 | `void swap(...)` | out parameter (Ogre::Matrix4 & other) |
 | 169 | `Ogre::Real * operator_index(...)` | operator |
 | 175 | `const Ogre::Real * operator_index(...)` | operator |
 | 369 | `bool operator_ne(...)` | operator |
 | 382 | `void operator_assign(...)` | operator |
-| 508 | `void extract3x3Matrix(...)` | out parameter (Ogre::Matrix3 & m3x3) |
-| 610 | `void decomposition(...)` | out parameter (Ogre::Vector3 & position) |
 
 ## Ogre.Mesh
 **Header:** `extern/KenshiLib/Include/ogre/OgreMesh.h`
@@ -1742,6 +1764,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | isIndexBufferShadowed | `` | `boolean` | `OgreMesh.h:575` | `obj:isIndexBufferShadowed()` |
 | mergeAdjacentTexcoords | `finalTexCoordSet: integer, texCoordSetToDestroy: integer` | `void` | `OgreMesh.h:627` | `obj:mergeAdjacentTexcoords(finalTexCoordSet, texCoordSetToDestroy)` |
 | buildTangentVectors | `targetSemantic?: integer, sourceTexCoordSet?: integer, index?: integer, splitMirrored?: boolean, splitRotated?: boolean, storeParityInW?: boolean` | `void` | `OgreMesh.h:661` | `obj:buildTangentVectors(targetSemantic, sourceTexCoordSet, index, splitMirrored, splitRotated, storeParityInW)` |
+| suggestTangentVectorBuildParams | `targetSemantic: integer` | `boolean, integer, integer` | `OgreMesh.h:686` | `obj:suggestTangentVectorBuildParams(targetSemantic)` |
 | buildEdgeList | `` | `void` | `OgreMesh.h:692` | `obj:buildEdgeList()` |
 | freeEdgeList | `` | `void` | `OgreMesh.h:694` | `obj:freeEdgeList()` |
 | prepareForShadowVolume | `` | `void` | `OgreMesh.h:714` | `obj:prepareForShadowVolume()` |
@@ -1802,7 +1825,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 594 | `unsigned short _rationaliseBoneAssignments(...)` | internal API (underscore prefix) |
 | 603 | `void _compileBoneAssignments(...)` | internal API (underscore prefix) |
 | 610 | `void _updateCompiledBoneAssignments(...)` | internal API (underscore prefix) |
-| 686 | `bool suggestTangentVectorBuildParams(...)` | out parameter (unsigned short & outSourceCoordSet) |
 | 723 | `Ogre::EdgeData * getEdgeList(...)` | returns unbound Ogre type Ogre::EdgeData (tier 3) |
 | 732 | `const Ogre::EdgeData * getEdgeList(...)` | returns unbound Ogre type Ogre::EdgeData (tier 3) |
 | 755 | `void prepareMatricesForVertexBlend(...)` | raw pointer argument or return |
@@ -2340,6 +2362,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|---|---|
 | intersects [1] | `box: Ogre.AxisAlignedBox` | `boolean` | `OgrePlaneBoundedVolume.h:65` | `obj:intersects(box)` |
 | intersects [2] | `sphere: Ogre.Sphere` | `boolean` | `OgrePlaneBoundedVolume.h:96` | `obj:intersects(sphere)` |
+| intersects [3] | `ray: Ogre.Ray` | `{first: boolean, second: number}` | `OgrePlaneBoundedVolume.h:121` | `obj:intersects(ray)` |
 
 ### Constructors
 | Lua Name | Arguments | Return Type | Source | Example |
@@ -2351,7 +2374,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 121 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
 | 54 | `Ogre::PlaneBoundedVolume::PlaneList planes` | unsupported type |
 
 ## Ogre.Pose
@@ -2396,10 +2418,15 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
+| swap | `other: Ogre.Quaternion` | `void` | `OgreQuaternion.h:99` | `obj:swap(other)` |
 | operator_index | `i: integer` | `number` | `OgreQuaternion.h:108` | `obj:operator_index(i)` |
 | FromRotationMatrix | `kRot: Ogre.Matrix3` | `void` | `OgreQuaternion.h:135` | `obj:FromRotationMatrix(kRot)` |
+| ToRotationMatrix | `kRot: Ogre.Matrix3` | `void` | `OgreQuaternion.h:136` | `obj:ToRotationMatrix(kRot)` |
 | FromAngleAxis | `rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:140` | `obj:FromAngleAxis(rfAngle, rkAxis)` |
+| ToAngleAxis [1] | `rfAngle: Ogre.Radian, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:141` | `obj:ToAngleAxis(rfAngle, rkAxis)` |
+| ToAngleAxis [2] | `dAngle: Ogre.Degree, rkAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:142` | `obj:ToAngleAxis(dAngle, rkAxis)` |
 | FromAxes | `xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:151` | `obj:FromAxes(xAxis, yAxis, zAxis)` |
+| ToAxes | `xAxis: Ogre.Vector3, yAxis: Ogre.Vector3, zAxis: Ogre.Vector3` | `void` | `OgreQuaternion.h:154` | `obj:ToAxes(xAxis, yAxis, zAxis)` |
 | xAxis | `` | `Ogre.Vector3` | `OgreQuaternion.h:159` | `obj:xAxis()` |
 | yAxis | `` | `Ogre.Vector3` | `OgreQuaternion.h:164` | `obj:yAxis()` |
 | zAxis | `` | `Ogre.Vector3` | `OgreQuaternion.h:169` | `obj:zAxis()` |
@@ -2429,6 +2456,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|---|---|
 | Slerp | `fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean` | `Ogre.Quaternion` | `OgreQuaternion.h:275` | `Ogre.Quaternion.Slerp(fT, rkP, rkQ, shortestPath)` |
 | SlerpExtraSpins | `fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, iExtraSpins: integer` | `Ogre.Quaternion` | `OgreQuaternion.h:282` | `Ogre.Quaternion.SlerpExtraSpins(fT, rkP, rkQ, iExtraSpins)` |
+| Intermediate | `rkQ0: Ogre.Quaternion, rkQ1: Ogre.Quaternion, rkQ2: Ogre.Quaternion, rka: Ogre.Quaternion, rkB: Ogre.Quaternion` | `void` | `OgreQuaternion.h:287` | `Ogre.Quaternion.Intermediate(rkQ0, rkQ1, rkQ2, rka, rkB)` |
 | Squad | `fT: number, rkP: Ogre.Quaternion, rkA: Ogre.Quaternion, rkB: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean` | `Ogre.Quaternion` | `OgreQuaternion.h:292` | `Ogre.Quaternion.Squad(fT, rkP, rkA, rkB, rkQ, shortestPath)` |
 | nlerp | `fT: number, rkP: Ogre.Quaternion, rkQ: Ogre.Quaternion, shortestPath?: boolean` | `Ogre.Quaternion` | `OgreQuaternion.h:310` | `Ogre.Quaternion.nlerp(fT, rkP, rkQ, shortestPath)` |
 
@@ -2452,21 +2480,15 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 87 | `void Quaternion(...)` | out parameter (const Ogre::Vector3 * akAxis) |
-| 92 | `void Quaternion(...)` | out parameter (Ogre::Real * valptr) |
-| 99 | `void swap(...)` | out parameter (Ogre::Quaternion & other) |
+| 87 | `void Quaternion(...)` | pointer not confirmed as one value (const Ogre::Vector3 * akAxis) |
+| 92 | `void Quaternion(...)` | pointer not confirmed as one value (Ogre::Real * valptr) |
 | 116 | `Ogre::Real & operator_index(...)` | operator |
 | 124 | `Ogre::Real * ptr(...)` | raw pointer argument or return |
 | 130 | `const Ogre::Real * ptr(...)` | raw pointer argument or return |
-| 136 | `void ToRotationMatrix(...)` | out parameter (Ogre::Matrix3 & kRot) |
-| 141 | `void ToAngleAxis(...)` | out parameter (Ogre::Radian & rfAngle) |
-| 142 | `void ToAngleAxis(...)` | out parameter (Ogre::Degree & dAngle) |
-| 150 | `void FromAxes(...)` | out parameter (const Ogre::Vector3 * akAxis) |
-| 153 | `void ToAxes(...)` | out parameter (Ogre::Vector3 * akAxis) |
-| 154 | `void ToAxes(...)` | out parameter (Ogre::Vector3 & xAxis) |
+| 150 | `void FromAxes(...)` | pointer not confirmed as one value (const Ogre::Vector3 * akAxis) |
+| 153 | `void ToAxes(...)` | pointer not confirmed as one value (Ogre::Vector3 * akAxis) |
 | 171 | `Ogre::Quaternion & operator_assign(...)` | operator |
 | 191 | `bool operator_ne(...)` | operator |
-| 287 | `void Intermediate(...)` | out parameter (Ogre::Quaternion & rka) |
 
 ## Ogre.Radian
 **Header:** `extern/KenshiLib/Include/ogre/OgreMath.h`
@@ -2533,6 +2555,10 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getDirection | `` | `Ogre.Vector3` | `OgreRay.h:63` | `obj:getDirection()` |
 | getPoint | `t: number` | `Ogre.Vector3` | `OgreRay.h:66` | `obj:getPoint(t)` |
 | operator_mul | `t: number` | `Ogre.Vector3` | `OgreRay.h:71` | `obj:operator_mul(t)` |
+| intersects [1] | `p: Ogre.Plane` | `{first: boolean, second: number}` | `OgreRay.h:81` | `obj:intersects(p)` |
+| intersects [2] | `p: Ogre.PlaneBoundedVolume` | `{first: boolean, second: number}` | `OgreRay.h:91` | `obj:intersects(p)` |
+| intersects [3] | `s: Ogre.Sphere` | `{first: boolean, second: number}` | `OgreRay.h:101` | `obj:intersects(s)` |
+| intersects [4] | `box: Ogre.AxisAlignedBox` | `{first: boolean, second: number}` | `OgreRay.h:111` | `obj:intersects(box)` |
 
 ### Constructors
 | Lua Name | Arguments | Return Type | Source | Example |
@@ -2540,14 +2566,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Ogre.Ray [1] | `` | `Ogre.Ray` | `OgreRay.h:51` | `local obj = Ogre.Ray()` |
 | Ogre.Ray [2] | `other: Ogre.Ray` | `Ogre.Ray` | `OgreRay.h:45` | `local obj = Ogre.Ray(other)` |
 | Ogre.Ray [3] | `origin: Ogre.Vector3, direction: Ogre.Vector3` | `Ogre.Ray` | `OgreRay.h:52` | `local obj = Ogre.Ray(origin, direction)` |
-
-### Skipped Members
-| Header Line | Declaration | Reason |
-|---|---|---|
-| 81 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 91 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 101 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
-| 111 | `std::pair<bool, Ogre::Real> intersects(...)` | unsupported return type (std::pair<bool, Ogre::Real>) |
 
 ## Ogre.RenderQueue
 **Header:** `extern/KenshiLib/Include/ogre/OgreRenderQueue.h`
@@ -2744,6 +2762,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
 | getName | `` | `string` | `OgreRenderTarget.h:94` | `obj:getName()` |
+| getMetrics | `` | `integer, integer, integer` | `OgreRenderTarget.h:97` | `obj:getMetrics()` |
 | getWidth | `` | `integer` | `OgreRenderTarget.h:99` | `obj:getWidth()` |
 | getHeight | `` | `integer` | `OgreRenderTarget.h:100` | `obj:getHeight()` |
 | getColourDepth | `` | `integer` | `OgreRenderTarget.h:101` | `obj:getColourDepth()` |
@@ -2779,7 +2798,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 97 | `void getMetrics(...)` | out parameter (unsigned int & width) |
 | 115 | `DepthBuffer * getDepthBuffer(...)` | returns unbound Ogre type DepthBuffer (tier 3) |
 | 118 | `bool attachDepthBuffer(...)` | returns unbound Ogre type DepthBuffer (tier 3) |
 | 126 | `void _detachDepthBuffer(...)` | internal API (underscore prefix) |
@@ -2837,6 +2855,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | isActive | `` | `boolean` | `OgreRenderWindow.h:182` | `obj:isActive()` |
 | isPrimary | `` | `boolean` | `OgreRenderWindow.h:194` | `obj:isPrimary()` |
 | isFullScreen | `` | `boolean` | `OgreRenderWindow.h:198` | `obj:isFullScreen()` |
+| getMetrics | `` | `integer, integer, integer, integer, integer` | `OgreRenderWindow.h:203` | `obj:getMetrics()` |
 | suggestPixelFormat | `` | `Ogre.PixelFormat` | `OgreRenderWindow.h:207` | `obj:suggestPixelFormat()` |
 | isDeactivatedOnFocusChange | `` | `boolean` | `OgreRenderWindow.h:211` | `obj:isDeactivatedOnFocusChange()` |
 | setDeactivateOnFocusChange | `deactivate: boolean` | `void` | `OgreRenderWindow.h:217` | `obj:setDeactivateOnFocusChange(deactivate)` |
@@ -2856,7 +2875,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 124 | `void resize(...)` | owned by the game's startup and shutdown |
 | 134 | `void reposition(...)` | not exported from OgreMain_x64 |
 | 186 | `bool isClosed(...)` | not exported from OgreMain_x64 |
-| 203 | `void getMetrics(...)` | out parameter (unsigned int & width) |
 
 ## Ogre.Resource
 **Header:** `extern/KenshiLib/Include/ogre/OgreResource.h`
@@ -3020,8 +3038,9 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getMemoryUsage | `` | `integer` | `OgreResourceManager.h:183` | `obj:getMemoryUsage()` |
 | unload [1] | `name: string` | `void` | `OgreResourceManager.h:191` | `obj:unload(name)` |
 | unload [2] | `handle: integer` | `void` | `OgreResourceManager.h:199` | `obj:unload(handle)` |
-| remove [1] | `name: string` | `void` | `OgreResourceManager.h:295` | `obj:remove(name)` |
-| remove [2] | `handle: integer` | `void` | `OgreResourceManager.h:314` | `obj:remove(handle)` |
+| remove [1] | `r: Ogre.ResourcePtr` | `void` | `OgreResourceManager.h:276` | `obj:remove(r)` |
+| remove [2] | `name: string` | `void` | `OgreResourceManager.h:295` | `obj:remove(name)` |
+| remove [3] | `handle: integer` | `void` | `OgreResourceManager.h:314` | `obj:remove(handle)` |
 | removeUnreferencedResources | `reloadableOnly?: boolean` | `void` | `OgreResourceManager.h:345` | `obj:removeUnreferencedResources(reloadableOnly)` |
 | getResourceByName | `name: string, groupName?: string` | `Ogre.ResourcePtr` | `OgreResourceManager.h:349` | `obj:getResourceByName(name, groupName)` |
 | getByHandle | `handle: integer` | `Ogre.ResourcePtr` | `OgreResourceManager.h:352` | `obj:getByHandle(handle)` |
@@ -3044,7 +3063,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 226 | `void reloadAll(...)` | owned by the game's startup and shutdown |
 | 242 | `void unloadUnreferencedResources(...)` | owned by the game's startup and shutdown |
 | 257 | `void reloadUnreferencedResources(...)` | owned by the game's startup and shutdown |
-| 276 | `void remove(...)` | out parameter (Ogre::ResourcePtr & r) |
 | 329 | `void removeAll(...)` | owned by the game's startup and shutdown |
 | 368 | `void _notifyResourceTouched(...)` | internal API (underscore prefix) |
 | 373 | `void _notifyResourceLoaded(...)` | internal API (underscore prefix) |
@@ -3122,6 +3140,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | endRenderingQueued | `` | `boolean` | `OgreRoot.h:520` | `obj:endRenderingQueued()` |
 | addResourceLocation | `name: string, locType: string, groupName?: string, recursive?: boolean` | `void` | `OgreRoot.h:623` | `obj:addResourceLocation(name, locType, groupName, recursive)` |
 | removeResourceLocation | `name: string, groupName?: string` | `void` | `OgreRoot.h:633` | `obj:removeResourceLocation(name, groupName)` |
+| convertColourValue | `colour: Ogre.ColourValue` | `integer` | `OgreRoot.h:685` | `obj:convertColourValue(colour)` |
 | getAutoCreatedWindow | `` | `Ogre.RenderWindow\|nil` | `OgreRoot.h:695` | `obj:getAutoCreatedWindow()` |
 | detachRenderTarget [1] | `pWin: Ogre.RenderTarget` | `Ogre.RenderTarget\|nil` | `OgreRoot.h:712` | `obj:detachRenderTarget(pWin)` |
 | detachRenderTarget [2] | `name: string` | `Ogre.RenderTarget\|nil` | `OgreRoot.h:719` | `obj:detachRenderTarget(name)` |
@@ -3178,7 +3197,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 575 | `void shutdown(...)` | owned by the game's startup and shutdown |
 | 657 | `Ogre::DataStreamPtr createFileStream(...)` | unsupported return type (Ogre::DataStreamPtr) |
 | 674 | `Ogre::DataStreamPtr openFileStream(...)` | unsupported return type (Ogre::DataStreamPtr) |
-| 685 | `void convertColourValue(...)` | out parameter (Ogre::uint32 * pDest) |
 | 699 | `Ogre::RenderWindow * createRenderWindow(...)` | owned by the game's startup and shutdown |
 | 704 | `bool createRenderWindows(...)` | owned by the game's startup and shutdown |
 | 743 | `void loadPlugin(...)` | owned by the game's startup and shutdown |
@@ -3331,6 +3349,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getCurrentViewport | `` | `Ogre.Viewport\|nil` | `OgreSceneManager.h:3099` | `obj:getCurrentViewport()` |
 | getCameraInProgress | `` | `Ogre.Camera\|nil` | `OgreSceneManager.h:3103` | `obj:getCameraInProgress()` |
 | getCurrentCastersBox | `` | `Ogre.AxisAlignedBox` | `OgreSceneManager.h:3112` | `obj:getCurrentCastersBox()` |
+| getMinMaxDepthRange | `shadowMapCamera: Ogre.Frustum` | `number, number` | `OgreSceneManager.h:3118` | `obj:getMinMaxDepthRange(shadowMapCamera)` |
 | setRelativeOrigin | `relativeOrigin: Ogre.Vector3, bPermanent: boolean` | `void` | `OgreSceneManager.h:3152` | `obj:setRelativeOrigin(relativeOrigin, bPermanent)` |
 | getRelativeOrigin | `` | `Ogre.Vector3` | `OgreSceneManager.h:3155` | `obj:getRelativeOrigin()` |
 | waitForPendingUserScalableTask | `` | `void` | `OgreSceneManager.h:3225` | `obj:waitForPendingUserScalableTask()` |
@@ -3446,7 +3465,6 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 3086 | `void setQueuedRenderableVisitor(...)` | returns unbound Ogre type Ogre::SceneManager::SceneMgrQueuedRenderableVisitor (tier 3) |
 | 3089 | `Ogre::SceneManager::SceneMgrQueuedRenderableVisitor * getQueuedRenderableVisitor(...)` | returns unbound Ogre type Ogre::SceneManager::SceneMgrQueuedRenderableVisitor (tier 3) |
 | 3105 | `Ogre::AxisAlignedBox _calculateCurrentCastersBox(...)` | internal API (underscore prefix) |
-| 3118 | `void getMinMaxDepthRange(...)` | out parameter (Ogre::Real & outMin) |
 | 3170 | `void addLodListener(...)` | requires a C++ listener implementation |
 | 3177 | `void removeLodListener(...)` | requires a C++ listener implementation |
 | 3180 | `void _notifyMovableObjectLodChanged(...)` | internal API (underscore prefix) |
@@ -3684,7 +3702,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 144 | `void getWorldTransforms(...)` | not exported from OgreMain_x64 |
 | 149 | `Ogre::Technique * getTechnique(...)` | returns unbound Ogre type Ogre::Technique (tier 3) |
 | 153 | `void getRenderOperation(...)` | returns unbound Ogre type Ogre::RenderOperation (tier 3) |
-| 182 | `void getWorldTransforms(...)` | out parameter (Ogre::Matrix4 * xform) |
+| 182 | `void getWorldTransforms(...)` | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | 189 | `const Ogre::LightList & getLights(...)` | returns unbound Ogre type Ogre::LightList (tier 3) |
 | 201 | `Ogre::VertexData * _getSkelAnimVertexData(...)` | internal API (underscore prefix) |
 | 210 | `Ogre::VertexData * _getSoftwareVertexAnimVertexData(...)` | internal API (underscore prefix) |
@@ -3791,6 +3809,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | setUsage | `u: integer` | `void` | `OgreTexture.h:254` | `obj:setUsage(u)` |
 | createInternalResources | `` | `void` | `OgreTexture.h:267` | `obj:createInternalResources()` |
 | freeInternalResources | `` | `void` | `OgreTexture.h:271` | `obj:freeInternalResources()` |
+| copyToTexture | `target: Ogre.TexturePtr` | `void` | `OgreTexture.h:275` | `obj:copyToTexture(target)` |
 | loadImage | `img: Ogre.Image` | `void` | `OgreTexture.h:283` | `obj:loadImage(img)` |
 | getFormat | `` | `Ogre.PixelFormat` | `OgreTexture.h:306` | `obj:getFormat()` |
 | getDesiredFormat | `` | `Ogre.PixelFormat` | `OgreTexture.h:312` | `obj:getDesiredFormat()` |
@@ -3816,12 +3835,11 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 275 | `void copyToTexture(...)` | out parameter (Ogre::TexturePtr & target) |
 | 295 | `void loadRawData(...)` | unsupported arg type (Ogre::DataStreamPtr) |
 | 303 | `void _loadImages(...)` | internal API (underscore prefix) |
 | 382 | `Ogre::HardwarePixelBufferSharedPtr getBuffer(...)` | not exported from OgreMain_x64 |
 | 396 | `void getCustomAttribute(...)` | raw pointer argument or return |
-| 406 | `void createShaderAccessPoint(...)` | out parameter (Ogre::PixelFormat * format) |
+| 406 | `void createShaderAccessPoint(...)` | pointer not confirmed as one value (Ogre::PixelFormat * format) |
 
 ## Ogre.TextureManager
 **Header:** `extern/KenshiLib/Include/ogre/OgreTextureManager.h`
@@ -4064,6 +4082,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
+| swap | `other: Ogre.Vector2` | `void` | `OgreVector2.h:94` | `obj:swap(other)` |
 | operator_index | `i: integer` | `number` | `OgreVector2.h:100` | `obj:operator_index(i)` |
 | operator_eq | `rkVector: Ogre.Vector2` | `boolean` | `OgreVector2.h:145` | `obj:operator_eq(rkVector)` |
 | operator_add | `rkVector: Ogre.Vector2` | `Ogre.Vector2` | `OgreVector2.h:156` | `obj:operator_add(rkVector)` |
@@ -4124,8 +4143,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|
 | 75 | `void Vector2(...)` | raw pointer argument or return |
 | 81 | `void Vector2(...)` | raw pointer argument or return |
-| 87 | `void Vector2(...)` | out parameter (Ogre::Real *const r) |
-| 94 | `void swap(...)` | out parameter (Ogre::Vector2 & other) |
+| 87 | `void Vector2(...)` | pointer not confirmed as one value (Ogre::Real *const r) |
 | 107 | `Ogre::Real & operator_index(...)` | operator |
 | 115 | `Ogre::Real * ptr(...)` | raw pointer argument or return |
 | 120 | `const Ogre::Real * ptr(...)` | raw pointer argument or return |
@@ -4152,6 +4170,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
+| swap | `other: Ogre.Vector3` | `void` | `OgreVector3.h:98` | `obj:swap(other)` |
 | operator_index | `i: integer` | `number` | `OgreVector3.h:105` | `obj:operator_index(i)` |
 | operator_eq | `rkVector: Ogre.Vector3` | `boolean` | `OgreVector3.h:151` | `obj:operator_eq(rkVector)` |
 | operator_add | `rkVector: Ogre.Vector3` | `Ogre.Vector3` | `OgreVector3.h:162` | `obj:operator_add(rkVector)` |
@@ -4220,8 +4239,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|
 | 69 | `void Vector3(...)` | raw pointer argument or return |
 | 76 | `void Vector3(...)` | raw pointer argument or return |
-| 83 | `void Vector3(...)` | out parameter (Ogre::Real *const r) |
-| 98 | `void swap(...)` | out parameter (Ogre::Vector3 & other) |
+| 83 | `void Vector3(...)` | pointer not confirmed as one value (Ogre::Real *const r) |
 | 112 | `Ogre::Real & operator_index(...)` | operator |
 | 119 | `Ogre::Real * ptr(...)` | raw pointer argument or return |
 | 124 | `const Ogre::Real * ptr(...)` | raw pointer argument or return |
@@ -4249,6 +4267,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 ### Methods
 | Lua Name | Arguments | Return Type | Source | Example |
 |---|---|---|---|---|
+| swap | `other: Ogre.Vector4` | `void` | `OgreVector4.h:100` | `obj:swap(other)` |
 | operator_index | `i: integer` | `number` | `OgreVector4.h:108` | `obj:operator_index(i)` |
 | operator_eq | `rkVector: Ogre.Vector4` | `boolean` | `OgreVector4.h:156` | `obj:operator_eq(rkVector)` |
 | operator_add | `rkVector: Ogre.Vector4` | `Ogre.Vector4` | `OgreVector4.h:182` | `obj:operator_add(rkVector)` |
@@ -4288,8 +4307,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 |---|---|---|
 | 64 | `void Vector4(...)` | raw pointer argument or return |
 | 72 | `void Vector4(...)` | raw pointer argument or return |
-| 80 | `void Vector4(...)` | out parameter (Ogre::Real *const r) |
-| 100 | `void swap(...)` | out parameter (Ogre::Vector4 & other) |
+| 80 | `void Vector4(...)` | pointer not confirmed as one value (Ogre::Real *const r) |
 | 115 | `Ogre::Real & operator_index(...)` | operator |
 | 123 | `Ogre::Real * ptr(...)` | raw pointer argument or return |
 | 128 | `const Ogre::Real * ptr(...)` | raw pointer argument or return |
@@ -4327,6 +4345,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getOrientationMode | `` | `Ogre.OrientationMode` | `OgreViewport.h:182` | `obj:getOrientationMode()` |
 | setMaterialScheme | `schemeName: string` | `void` | `OgreViewport.h:199` | `obj:setMaterialScheme(schemeName)` |
 | getMaterialScheme | `` | `string` | `OgreViewport.h:204` | `obj:getMaterialScheme()` |
+| getActualDimensions | `` | `integer, integer, integer, integer` | `OgreViewport.h:209` | `obj:getActualDimensions()` |
 | setOverlaysEnabled | `enabled: boolean` | `void` | `OgreViewport.h:225` | `obj:setOverlaysEnabled(enabled)` |
 | getOverlaysEnabled | `` | `boolean` | `OgreViewport.h:229` | `obj:getOverlaysEnabled()` |
 | setSkiesEnabled | `enabled: boolean` | `void` | `OgreViewport.h:241` | `obj:setSkiesEnabled(enabled)` |
@@ -4334,6 +4353,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | getVisibilityMask | `` | `integer` | `OgreViewport.h:263` | `obj:getVisibilityMask()` |
 | setRenderQueueInvocationSequenceName | `sequenceName: string` | `void` | `OgreViewport.h:277` | `obj:setRenderQueueInvocationSequenceName(sequenceName)` |
 | getRenderQueueInvocationSequenceName | `` | `string` | `OgreViewport.h:279` | `obj:getRenderQueueInvocationSequenceName()` |
+| pointOrientedToScreen [1] | `v: Ogre.Vector2, orientationMode: integer, outv: Ogre.Vector2` | `void` | `OgreViewport.h:284` | `obj:pointOrientedToScreen(v, orientationMode, outv)` |
+| pointOrientedToScreen [2] | `orientedX: number, orientedY: number, orientationMode: integer` | `number, number` | `OgreViewport.h:285` | `obj:pointOrientedToScreen(orientedX, orientedY, orientationMode)` |
 | setDrawBuffer | `colourBuffer: integer` | `void` | `OgreViewport.h:299` | `obj:setDrawBuffer(colourBuffer)` |
 | getDrawBuffer | `` | `integer` | `OgreViewport.h:302` | `obj:getDrawBuffer()` |
 
@@ -4349,10 +4370,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 93 | `void _updateDimensions(...)` | internal API (underscore prefix) |
 | 97 | `void _updateCullPhase01(...)` | internal API (underscore prefix) |
 | 98 | `void _updateRenderPhase02(...)` | internal API (underscore prefix) |
-| 209 | `void getActualDimensions(...)` | out parameter (int & left) |
 | 212 | `bool _isUpdated(...)` | internal API (underscore prefix) |
 | 213 | `void _clearUpdatedFlag(...)` | internal API (underscore prefix) |
 | 258 | `void _setVisibilityMask(...)` | internal API (underscore prefix) |
 | 281 | `Ogre::RenderQueueInvocationSequence * _getRenderQueueInvocationSequence(...)` | internal API (underscore prefix) |
-| 284 | `void pointOrientedToScreen(...)` | out parameter (Ogre::Vector2 & outv) |
-| 285 | `void pointOrientedToScreen(...)` | out parameter (Ogre::Real & screenX) |

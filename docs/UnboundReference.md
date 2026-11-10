@@ -116,7 +116,6 @@ This document registers all C++ SDK classes and complex types that are currently
 | `lektor<NxActor*>*` | 2 |
 | `lektor<PhysicsCollection::LightEnt const*>&` | 1 |
 | `lektor<std::pair<std::string, bool> >` | 1 |
-| `std::pair<bool, Ogre::Real>` | 4 |
 | `ushort` | 2 |
 | `vector<Vector4>::type*` | 1 |
 
@@ -402,7 +401,7 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### Ogre
 
-1223 skipped method(s): cannot bind 57, deferred type 465, excluded by design 528, unsupported type 173.
+1172 skipped method(s): cannot bind 57, deferred type 465, excluded by design 528, unsupported type 122.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -472,13 +471,8 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/CameraBinding.cpp | forwardIntersect | `void` | unsupported type | unsupported arg type (vector<Vector4>::type*) |
 | Ogre/CameraBinding.cpp | getWindowPlanes | `const Ogre::vector<Ogre::Plane>::type &` | unsupported type | unsupported return type (Ogre::vector<Ogre::Plane>::type) |
 | Ogre/CameraBinding.cpp | getWorldSpaceCorners | `const Ogre::Vector3 *` | unsupported type | raw pointer argument or return |
-| Ogre/CameraBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * mat) |
-| Ogre/CameraBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
-| Ogre/CameraBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
-| Ogre/CameraBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
-| Ogre/CameraBinding.cpp | projectSphere | `bool` | unsupported type | out parameter (Ogre::Real * left) |
+| Ogre/CameraBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * mat) |
 | Ogre/CameraBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
-| Ogre/ColourValueBinding.cpp | getHSB | `void` | unsupported type | out parameter (Ogre::Real * hue) |
 | Ogre/ColourValueBinding.cpp | operator_ne | `bool` | excluded by design | operator |
 | Ogre/ColourValueBinding.cpp | ptr | `float *` | unsupported type | raw pointer argument or return |
 | Ogre/ColourValueBinding.cpp | ptr | `const float *` | unsupported type | raw pointer argument or return |
@@ -538,9 +532,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/FrustumBinding.cpp | _notifyCurrentCamera | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/FrustumBinding.cpp | _updateCustomGpuParameter | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/FrustumBinding.cpp | _updateRenderQueue | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/FrustumBinding.cpp | calcViewMatrixRelative | `void` | unsupported type | out parameter (Ogre::Matrix4 & matToUpdate) |
 | Ogre/FrustumBinding.cpp | getCustomWorldSpaceCorners | `void` | unsupported type | raw pointer argument or return |
-| Ogre/FrustumBinding.cpp | getFrustumExtents | `void` | unsupported type | out parameter (Ogre::Real & outleft) |
 | Ogre/FrustumBinding.cpp | getFrustumPlanes | `const Ogre::Plane *` | unsupported type | raw pointer argument or return |
 | Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/FrustumBinding.cpp | getLights | `const Ogre::LightList &` | deferred type | returns unbound Ogre type Ogre::LightList (tier 3) |
@@ -553,11 +545,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/FrustumBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/FrustumBinding.cpp | getWorldSpaceCorners | `const Ogre::Vector3 *` | unsupported type | raw pointer argument or return |
 | Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * xform) |
-| Ogre/FrustumBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
-| Ogre/FrustumBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
-| Ogre/FrustumBinding.cpp | isVisible | `bool` | unsupported type | out parameter (Ogre::FrustumPlane * culledBy) |
-| Ogre/FrustumBinding.cpp | projectSphere | `bool` | unsupported type | out parameter (Ogre::Real * left) |
+| Ogre/FrustumBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/FrustumBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | Ogre/FrustumBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | Ogre/FrustumBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
@@ -683,14 +671,13 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserObjectBindings | `Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * xform) |
+| Ogre/ManualObject_ManualObjectSectionBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | Ogre/ManualObject_ManualObjectSectionBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
 | Ogre/MaterialBinding.cpp | _getLodValues | `const Ogre::Material::LodValueArray *` | excluded by design | internal API (underscore prefix) |
 | Ogre/MaterialBinding.cpp | _notifyNeedsRecompile | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MaterialBinding.cpp | applyTextureAliases | `bool` | unsupported type | unsupported arg type (const AliasTextureNamePairList&) |
-| Ogre/MaterialBinding.cpp | copyDetailsTo | `void` | unsupported type | out parameter (Ogre::MaterialPtr & mat) |
 | Ogre/MaterialBinding.cpp | createTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
 | Ogre/MaterialBinding.cpp | getBestTechnique | `Ogre::Technique *` | deferred type | returns unbound Ogre type Ogre::Technique (tier 3) |
 | Ogre/MaterialBinding.cpp | getLodValueIterator | `Ogre::Material::LodValueIterator` | unsupported type | Ogre iterator type |
@@ -726,32 +713,16 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MathBinding.cpp | Clamp | `T` | excluded by design | template method |
 | Ogre/MathBinding.cpp | SetRandomValueProvider | `void` | deferred type | returns unbound Ogre type Ogre::Math::RandomValueProvider (tier 3) |
 | Ogre/MathBinding.cpp | lerp | `T` | excluded by design | template method |
-| Ogre/MathBinding.cpp | makeViewMatrix | `Ogre::Matrix4` | unsupported type | out parameter (const Ogre::Matrix4 * reflectMatrix) |
 | Ogre/Matrix3Binding.cpp | EigenSolveSymmetric | `void` | unsupported type | raw pointer argument or return |
 | Ogre/Matrix3Binding.cpp | Matrix3 | `void` | unsupported type | raw pointer argument or return |
-| Ogre/Matrix3Binding.cpp | QDUDecomposition | `void` | unsupported type | out parameter (Ogre::Matrix3 & rkQ) |
-| Ogre/Matrix3Binding.cpp | SingularValueDecomposition | `void` | unsupported type | out parameter (Ogre::Matrix3 & rkL) |
-| Ogre/Matrix3Binding.cpp | TensorProduct | `void` | unsupported type | out parameter (Ogre::Matrix3 & rkProduct) |
-| Ogre/Matrix3Binding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Vector3 & rkAxis) |
-| Ogre/Matrix3Binding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Vector3 & rkAxis) |
-| Ogre/Matrix3Binding.cpp | ToEulerAnglesXYZ | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
-| Ogre/Matrix3Binding.cpp | ToEulerAnglesXZY | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
-| Ogre/Matrix3Binding.cpp | ToEulerAnglesYXZ | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
-| Ogre/Matrix3Binding.cpp | ToEulerAnglesYZX | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
-| Ogre/Matrix3Binding.cpp | ToEulerAnglesZXY | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
-| Ogre/Matrix3Binding.cpp | ToEulerAnglesZYX | `bool` | unsupported type | out parameter (Ogre::Radian & rfYAngle) |
 | Ogre/Matrix3Binding.cpp | operator_assign | `Ogre::Matrix3 &` | excluded by design | operator |
 | Ogre/Matrix3Binding.cpp | operator_index | `const Ogre::Real *` | excluded by design | operator |
 | Ogre/Matrix3Binding.cpp | operator_index | `Ogre::Real *` | excluded by design | operator |
 | Ogre/Matrix3Binding.cpp | operator_ne | `bool` | excluded by design | operator |
-| Ogre/Matrix3Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Matrix3 & other) |
-| Ogre/Matrix4Binding.cpp | decomposition | `void` | unsupported type | out parameter (Ogre::Vector3 & position) |
-| Ogre/Matrix4Binding.cpp | extract3x3Matrix | `void` | unsupported type | out parameter (Ogre::Matrix3 & m3x3) |
 | Ogre/Matrix4Binding.cpp | operator_assign | `void` | excluded by design | operator |
 | Ogre/Matrix4Binding.cpp | operator_index | `Ogre::Real *` | excluded by design | operator |
 | Ogre/Matrix4Binding.cpp | operator_index | `const Ogre::Real *` | excluded by design | operator |
 | Ogre/Matrix4Binding.cpp | operator_ne | `bool` | excluded by design | operator |
-| Ogre/Matrix4Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Matrix4 & other) |
 | Ogre/MeshBinding.cpp | _calcBoundsFromVertexBuffer | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MeshBinding.cpp | _compileBoneAssignments | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MeshBinding.cpp | _computeBoneBoundingRadius | `void` | excluded by design | internal API (underscore prefix) |
@@ -797,7 +768,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MeshBinding.cpp | softwareVertexBlend | `void` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
 | Ogre/MeshBinding.cpp | softwareVertexMorph | `void` | deferred type | returns unbound Ogre type Ogre::HardwareVertexBufferSharedPtr (tier 3) |
 | Ogre/MeshBinding.cpp | softwareVertexPoseBlend | `void` | unsupported type | unsupported arg type (Real, const map<size_t, Vector3>::type&, const map<size_t, Vector3>::type&, VertexData*) |
-| Ogre/MeshBinding.cpp | suggestTangentVectorBuildParams | `bool` | unsupported type | out parameter (unsigned short & outSourceCoordSet) |
 | Ogre/MeshManagerBinding.cpp | _initialise | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MeshManagerBinding.cpp | create | `Ogre::MeshPtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/MeshManagerBinding.cpp | createBezierPatch | `Ogre::PatchMeshPtr` | unsupported type | unsupported return type (Ogre::PatchMeshPtr) |
@@ -929,19 +899,12 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/PoseBinding.cpp | getVertexOffsetIterator | `Ogre::Pose::VertexOffsetIterator` | deferred type | not in allow list |
 | Ogre/PoseBinding.cpp | getVertexOffsets | `const Ogre::Pose::VertexOffsetMap &` | deferred type | not in allow list |
 | Ogre/PoseBinding.cpp | removeVertex | `void` | deferred type | not in allow list |
-| Ogre/QuaternionBinding.cpp | Intermediate | `void` | unsupported type | out parameter (Ogre::Quaternion & rka) |
-| Ogre/QuaternionBinding.cpp | Quaternion | `void` | unsupported type | out parameter (const Ogre::Vector3 * akAxis) |
-| Ogre/QuaternionBinding.cpp | Quaternion | `void` | unsupported type | out parameter (Ogre::Real * valptr) |
-| Ogre/QuaternionBinding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Radian & rfAngle) |
-| Ogre/QuaternionBinding.cpp | ToAngleAxis | `void` | unsupported type | out parameter (Ogre::Degree & dAngle) |
-| Ogre/QuaternionBinding.cpp | ToAxes | `void` | unsupported type | out parameter (Ogre::Vector3 * akAxis) |
-| Ogre/QuaternionBinding.cpp | ToAxes | `void` | unsupported type | out parameter (Ogre::Vector3 & xAxis) |
-| Ogre/QuaternionBinding.cpp | ToRotationMatrix | `void` | unsupported type | out parameter (Ogre::Matrix3 & kRot) |
+| Ogre/QuaternionBinding.cpp | Quaternion | `void` | unsupported type | pointer not confirmed as one value (const Ogre::Vector3 * akAxis) |
+| Ogre/QuaternionBinding.cpp | Quaternion | `void` | unsupported type | pointer not confirmed as one value (Ogre::Real * valptr) |
 | Ogre/QuaternionBinding.cpp | operator_assign | `Ogre::Quaternion &` | excluded by design | operator |
 | Ogre/QuaternionBinding.cpp | operator_ne | `bool` | excluded by design | operator |
 | Ogre/QuaternionBinding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
 | Ogre/QuaternionBinding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
-| Ogre/QuaternionBinding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Quaternion & other) |
 | Ogre/RadianBinding.cpp | operator_assign | `Ogre::Radian &` | excluded by design | operator |
 | Ogre/RadianBinding.cpp | operator_assign | `Ogre::Radian &` | excluded by design | operator |
 | Ogre/RadianBinding.cpp | operator_assign | `Ogre::Radian &` | excluded by design | operator |
@@ -949,10 +912,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/RadianBinding.cpp | operator_gt | `bool` | excluded by design | operator |
 | Ogre/RadianBinding.cpp | operator_ne | `bool` | excluded by design | operator |
 | Ogre/RadianBinding.cpp | operator_plus | `const Ogre::Radian &` | excluded by design | operator |
-| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
-| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
-| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
-| Ogre/RayBinding.cpp | intersects | `std::pair<bool, Ogre::Real>` | unsupported type | unsupported return type (std::pair<bool, Ogre::Real>) |
 | Ogre/RenderQueueBinding.cpp | _getQueueGroupIterator | `Ogre::RenderQueue::QueueGroupIterator` | excluded by design | internal API (underscore prefix) |
 | Ogre/RenderQueueBinding.cpp | _getQueueGroupIterator | `Ogre::RenderQueue::ConstQueueGroupIterator` | excluded by design | internal API (underscore prefix) |
 | Ogre/RenderQueueBinding.cpp | addRenderable | `void` | deferred type | not in allow list |
@@ -1130,14 +1089,12 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/RenderTargetBinding.cpp | copyContentsToMemory | `void` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/RenderTargetBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
 | Ogre/RenderTargetBinding.cpp | getDepthBuffer | `DepthBuffer *` | deferred type | returns unbound Ogre type DepthBuffer (tier 3) |
-| Ogre/RenderTargetBinding.cpp | getMetrics | `void` | unsupported type | out parameter (unsigned int & width) |
 | Ogre/RenderTargetBinding.cpp | removeAllListeners | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/RenderTargetBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/RenderTargetBinding.cpp | requiresTextureFlipping | `bool` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/RenderTargetBinding.cpp | swapBuffers | `void` | excluded by design | re-enters render loop |
 | Ogre/RenderWindowBinding.cpp | create | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/RenderWindowBinding.cpp | destroy | `void` | excluded by design | owned by the game's startup and shutdown |
-| Ogre/RenderWindowBinding.cpp | getMetrics | `void` | unsupported type | out parameter (unsigned int & width) |
 | Ogre/RenderWindowBinding.cpp | isClosed | `bool` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/RenderWindowBinding.cpp | reposition | `void` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/RenderWindowBinding.cpp | resize | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -1237,7 +1194,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/RootBinding.cpp | addMovableObjectFactory | `void` | deferred type | returns unbound Ogre type Ogre::MovableObjectFactory (tier 3) |
 | Ogre/RootBinding.cpp | addRenderSystem | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/RootBinding.cpp | addSceneManagerFactory | `void` | deferred type | returns unbound Ogre type Ogre::SceneManagerFactory (tier 3) |
-| Ogre/RootBinding.cpp | convertColourValue | `void` | unsupported type | out parameter (Ogre::uint32 * pDest) |
 | Ogre/RootBinding.cpp | createFileStream | `Ogre::DataStreamPtr` | unsupported type | unsupported return type (Ogre::DataStreamPtr) |
 | Ogre/RootBinding.cpp | createRenderQueueInvocationSequence | `Ogre::RenderQueueInvocationSequence *` | deferred type | returns unbound Ogre type Ogre::RenderQueueInvocationSequence (tier 3) |
 | Ogre/RootBinding.cpp | createRenderWindow | `Ogre::RenderWindow *` | excluded by design | owned by the game's startup and shutdown |
@@ -1356,7 +1312,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SceneManagerBinding.cpp | getGlobalLightList | `const Ogre::LightListInfo &` | deferred type | returns unbound Ogre type Ogre::LightListInfo (tier 3) |
 | Ogre/SceneManagerBinding.cpp | getLightClippingPlanes | `const Ogre::PlaneList &` | unsupported type | unsupported return type (Ogre::PlaneList) |
 | Ogre/SceneManagerBinding.cpp | getLightScissorRect | `const Ogre::RealRect &` | deferred type | returns unbound Ogre type Ogre::RealRect (tier 3) |
-| Ogre/SceneManagerBinding.cpp | getMinMaxDepthRange | `void` | unsupported type | out parameter (Ogre::Real & outMin) |
 | Ogre/SceneManagerBinding.cpp | getMovableObjectIterator | `Ogre::SceneManager::MovableObjectIterator` | unsupported type | Ogre iterator type |
 | Ogre/SceneManagerBinding.cpp | getOption | `bool` | unsupported type | raw pointer argument or return |
 | Ogre/SceneManagerBinding.cpp | getOptionKeys | `bool` | unsupported type | unsupported arg type (StringVector&) |
@@ -1438,7 +1393,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SubEntityBinding.cpp | getUserObjectBindings | `const Ogre::UserObjectBindings &` | deferred type | returns unbound Ogre type Ogre::UserObjectBindings (tier 3) |
 | Ogre/SubEntityBinding.cpp | getVertexDataForBinding | `Ogre::VertexData *` | deferred type | returns unbound Ogre type Ogre::VertexData (tier 3) |
 | Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | cannot bind | not exported from OgreMain_x64 |
-| Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | unsupported type | out parameter (Ogre::Matrix4 * xform) |
+| Ogre/SubEntityBinding.cpp | getWorldTransforms | `void` | unsupported type | pointer not confirmed as one value (Ogre::Matrix4 * xform) |
 | Ogre/SubEntityBinding.cpp | setHlms | `void` | deferred type | returns unbound Ogre type Ogre::Hlms (tier 3) |
 | Ogre/SubEntityBinding.cpp | setRenderSystemData | `void` | deferred type | returns unbound Ogre type Ogre::Renderable::RenderSystemData (tier 3) |
 | Ogre/SubEntityBinding.cpp | setUserAny | `void` | excluded by design | deprecated |
@@ -1449,8 +1404,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SubMeshBinding.cpp | getBoneAssignmentIterator | `Ogre::SubMesh::BoneAssignmentIterator` | unsupported type | Ogre iterator type |
 | Ogre/SubMeshBinding.cpp | getBoneAssignments | `const Ogre::SubMesh::VertexBoneAssignmentList &` | unsupported type | unsupported return type (Ogre::SubMesh::VertexBoneAssignmentList) |
 | Ogre/TextureBinding.cpp | _loadImages | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/TextureBinding.cpp | copyToTexture | `void` | unsupported type | out parameter (Ogre::TexturePtr & target) |
-| Ogre/TextureBinding.cpp | createShaderAccessPoint | `void` | unsupported type | out parameter (Ogre::PixelFormat * format) |
+| Ogre/TextureBinding.cpp | createShaderAccessPoint | `void` | unsupported type | pointer not confirmed as one value (Ogre::PixelFormat * format) |
 | Ogre/TextureBinding.cpp | getBuffer | `Ogre::HardwarePixelBufferSharedPtr` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/TextureBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
 | Ogre/TextureBinding.cpp | loadRawData | `void` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, PixelFormat) |
@@ -1588,7 +1542,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/TimerBinding.cpp | setOption | `bool` | unsupported type | raw pointer argument or return |
 | Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | raw pointer argument or return |
 | Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | raw pointer argument or return |
-| Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | out parameter (Ogre::Real *const r) |
+| Ogre/Vector2Binding.cpp | Vector2 | `void` | unsupported type | pointer not confirmed as one value (Ogre::Real *const r) |
 | Ogre/Vector2Binding.cpp | operator_assign | `Ogre::Vector2 &` | excluded by design | operator |
 | Ogre/Vector2Binding.cpp | operator_assign | `Ogre::Vector2 &` | excluded by design | operator |
 | Ogre/Vector2Binding.cpp | operator_gt | `bool` | excluded by design | operator |
@@ -1596,10 +1550,9 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/Vector2Binding.cpp | operator_plus | `const Ogre::Vector2 &` | excluded by design | operator |
 | Ogre/Vector2Binding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
 | Ogre/Vector2Binding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
-| Ogre/Vector2Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Vector2 & other) |
 | Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | raw pointer argument or return |
 | Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | raw pointer argument or return |
-| Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | out parameter (Ogre::Real *const r) |
+| Ogre/Vector3Binding.cpp | Vector3 | `void` | unsupported type | pointer not confirmed as one value (Ogre::Real *const r) |
 | Ogre/Vector3Binding.cpp | operator_assign | `Ogre::Vector3 &` | excluded by design | operator |
 | Ogre/Vector3Binding.cpp | operator_assign | `Ogre::Vector3 &` | excluded by design | operator |
 | Ogre/Vector3Binding.cpp | operator_gt | `bool` | excluded by design | operator |
@@ -1607,10 +1560,9 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/Vector3Binding.cpp | operator_plus | `const Ogre::Vector3 &` | excluded by design | operator |
 | Ogre/Vector3Binding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
 | Ogre/Vector3Binding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
-| Ogre/Vector3Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Vector3 & other) |
 | Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | raw pointer argument or return |
 | Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | raw pointer argument or return |
-| Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | out parameter (Ogre::Real *const r) |
+| Ogre/Vector4Binding.cpp | Vector4 | `void` | unsupported type | pointer not confirmed as one value (Ogre::Real *const r) |
 | Ogre/Vector4Binding.cpp | operator_assign | `Ogre::Vector4 &` | excluded by design | operator |
 | Ogre/Vector4Binding.cpp | operator_assign | `Ogre::Vector4 &` | excluded by design | operator |
 | Ogre/Vector4Binding.cpp | operator_assign | `Ogre::Vector4 &` | excluded by design | operator |
@@ -1618,7 +1570,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/Vector4Binding.cpp | operator_plus | `const Ogre::Vector4 &` | excluded by design | operator |
 | Ogre/Vector4Binding.cpp | ptr | `Ogre::Real *` | unsupported type | raw pointer argument or return |
 | Ogre/Vector4Binding.cpp | ptr | `const Ogre::Real *` | unsupported type | raw pointer argument or return |
-| Ogre/Vector4Binding.cpp | swap | `void` | unsupported type | out parameter (Ogre::Vector4 & other) |
 | Ogre/ViewportBinding.cpp | _clearUpdatedFlag | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/ViewportBinding.cpp | _getRenderQueueInvocationSequence | `Ogre::RenderQueueInvocationSequence *` | excluded by design | internal API (underscore prefix) |
 | Ogre/ViewportBinding.cpp | _isUpdated | `bool` | excluded by design | internal API (underscore prefix) |
@@ -1626,7 +1577,4 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ViewportBinding.cpp | _updateCullPhase01 | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/ViewportBinding.cpp | _updateDimensions | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/ViewportBinding.cpp | _updateRenderPhase02 | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/ViewportBinding.cpp | getActualDimensions | `void` | unsupported type | out parameter (int & left) |
-| Ogre/ViewportBinding.cpp | pointOrientedToScreen | `void` | unsupported type | out parameter (Ogre::Vector2 & outv) |
-| Ogre/ViewportBinding.cpp | pointOrientedToScreen | `void` | unsupported type | out parameter (Ogre::Real & screenX) |
 

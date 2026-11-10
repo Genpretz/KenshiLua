@@ -49,6 +49,7 @@ public:
     static int isIndexBufferShadowed(lua_State* L);
     static int mergeAdjacentTexcoords(lua_State* L);
     static int buildTangentVectors(lua_State* L);
+    static int suggestTangentVectorBuildParams(lua_State* L);
     static int buildEdgeList(lua_State* L);
     static int freeEdgeList(lua_State* L);
     static int prepareForShadowVolume(lua_State* L);

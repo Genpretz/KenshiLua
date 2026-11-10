@@ -13,6 +13,7 @@
 #include "Bindings/Ogre/Matrix4Binding.h"
 #include "Bindings/Ogre/PlaneBinding.h"
 #include "Bindings/Ogre/RadianBinding.h"
+#include "Bindings/Ogre/RayBinding.h"
 #include "Bindings/Ogre/SphereBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Lua/BindingHelpers.h"
@@ -1018,8 +1019,90 @@ int MathBinding::pointInTri3D(lua_State* L)
     return luaL_error(L, "Ogre::Math::pointInTri3D: %s", error.c_str());
 }
 
-// Ogre::Math::intersects(const Ogre::Sphere & sphere, const Ogre::AxisAlignedBox & box) -> bool  [OgreMath.h:657, exported]
+// Ogre::Math::intersects(const Ogre::Ray & ray, const Ogre::Sphere & sphere, bool discardInside = true) -> std::pair<bool, Ogre::Real>  [OgreMath.h:569, exported]
 static int Math_intersects_0(lua_State* L, int argc)
+{
+    std::string error;
+    try
+    {
+        Ogre::Ray ray = *checkObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName());
+        Ogre::Sphere sphere = *checkObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName());
+        if (argc >= 3)
+        {
+            bool discardInside = lua_toboolean(L, 3) != 0;
+            std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, sphere, discardInside);
+            lua_createtable(L, 0, 2);
+            lua_pushboolean(L, result.first ? 1 : 0);
+            lua_setfield(L, -2, "first");
+            lua_pushnumber(L, (lua_Number)result.second);
+            lua_setfield(L, -2, "second");
+            return 1;
+        }
+        std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, sphere);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Math::intersects: %s", error.c_str());
+}
+
+// Ogre::Math::intersects(const Ogre::Ray & ray, const Ogre::Plane & plane) -> std::pair<bool, Ogre::Real>  [OgreMath.h:566, exported]
+static int Math_intersects_1(lua_State* L, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Ray ray = *checkObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName());
+        Ogre::Plane plane = *checkObject<Ogre::Plane>(L, 2, PlaneBinding::getMetatableName());
+        std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, plane);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Math::intersects: %s", error.c_str());
+}
+
+// Ogre::Math::intersects(const Ogre::Ray & ray, const Ogre::AxisAlignedBox & box) -> std::pair<bool, Ogre::Real>  [OgreMath.h:573, exported]
+static int Math_intersects_2(lua_State* L, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        Ogre::Ray ray = *checkObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName());
+        Ogre::AxisAlignedBox box = *checkObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName());
+        std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, box);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Math::intersects: %s", error.c_str());
+}
+
+// Ogre::Math::intersects(const Ogre::Sphere & sphere, const Ogre::AxisAlignedBox & box) -> bool  [OgreMath.h:657, exported]
+static int Math_intersects_3(lua_State* L, int argc)
 {
     (void)argc;
     std::string error;
@@ -1039,7 +1122,7 @@ static int Math_intersects_0(lua_State* L, int argc)
 }
 
 // Ogre::Math::intersects(const Ogre::Plane & plane, const Ogre::AxisAlignedBox & box) -> bool  [OgreMath.h:660, exported]
-static int Math_intersects_1(lua_State* L, int argc)
+static int Math_intersects_4(lua_State* L, int argc)
 {
     (void)argc;
     std::string error;
@@ -1059,7 +1142,7 @@ static int Math_intersects_1(lua_State* L, int argc)
 }
 
 // Ogre::Math::intersects(const Ogre::Sphere & sphere, const Ogre::Plane & plane) -> bool  [OgreMath.h:682, exported]
-static int Math_intersects_2(lua_State* L, int argc)
+static int Math_intersects_5(lua_State* L, int argc)
 {
     (void)argc;
     std::string error;
@@ -1078,14 +1161,126 @@ static int Math_intersects_2(lua_State* L, int argc)
     return luaL_error(L, "Ogre::Math::intersects: %s", error.c_str());
 }
 
-// Overloads: intersects(Sphere sphere, AxisAlignedBox box), intersects(Plane plane, AxisAlignedBox box) and intersects(Sphere sphere, Plane plane).
+// Ogre::Math::intersects(const Ogre::Ray & ray, const Ogre::Vector3 & a, const Ogre::Vector3 & b, const Ogre::Vector3 & c, bool positiveSide = true, bool negativeSide = true) -> std::pair<bool, Ogre::Real>  [OgreMath.h:648, exported]
+static int Math_intersects_6(lua_State* L, int argc)
+{
+    std::string error;
+    try
+    {
+        Ogre::Ray ray = *checkObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName());
+        Ogre::Vector3 a;
+        checkVector3(L, 2, a);
+        Ogre::Vector3 b;
+        checkVector3(L, 3, b);
+        Ogre::Vector3 c;
+        checkVector3(L, 4, c);
+        if (argc >= 5)
+        {
+            bool positiveSide = lua_toboolean(L, 5) != 0;
+            if (argc >= 6)
+            {
+                bool negativeSide = lua_toboolean(L, 6) != 0;
+                std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, a, b, c, positiveSide, negativeSide);
+                lua_createtable(L, 0, 2);
+                lua_pushboolean(L, result.first ? 1 : 0);
+                lua_setfield(L, -2, "first");
+                lua_pushnumber(L, (lua_Number)result.second);
+                lua_setfield(L, -2, "second");
+                return 1;
+            }
+            std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, a, b, c, positiveSide);
+            lua_createtable(L, 0, 2);
+            lua_pushboolean(L, result.first ? 1 : 0);
+            lua_setfield(L, -2, "first");
+            lua_pushnumber(L, (lua_Number)result.second);
+            lua_setfield(L, -2, "second");
+            return 1;
+        }
+        std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, a, b, c);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Math::intersects: %s", error.c_str());
+}
+
+// Ogre::Math::intersects(const Ogre::Ray & ray, const Ogre::Vector3 & a, const Ogre::Vector3 & b, const Ogre::Vector3 & c, const Ogre::Vector3 & normal, bool positiveSide = true, bool negativeSide = true) -> std::pair<bool, Ogre::Real>  [OgreMath.h:624, exported]
+static int Math_intersects_7(lua_State* L, int argc)
+{
+    std::string error;
+    try
+    {
+        Ogre::Ray ray = *checkObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName());
+        Ogre::Vector3 a;
+        checkVector3(L, 2, a);
+        Ogre::Vector3 b;
+        checkVector3(L, 3, b);
+        Ogre::Vector3 c;
+        checkVector3(L, 4, c);
+        Ogre::Vector3 normal;
+        checkVector3(L, 5, normal);
+        if (argc >= 6)
+        {
+            bool positiveSide = lua_toboolean(L, 6) != 0;
+            if (argc >= 7)
+            {
+                bool negativeSide = lua_toboolean(L, 7) != 0;
+                std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, a, b, c, normal, positiveSide, negativeSide);
+                lua_createtable(L, 0, 2);
+                lua_pushboolean(L, result.first ? 1 : 0);
+                lua_setfield(L, -2, "first");
+                lua_pushnumber(L, (lua_Number)result.second);
+                lua_setfield(L, -2, "second");
+                return 1;
+            }
+            std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, a, b, c, normal, positiveSide);
+            lua_createtable(L, 0, 2);
+            lua_pushboolean(L, result.first ? 1 : 0);
+            lua_setfield(L, -2, "first");
+            lua_pushnumber(L, (lua_Number)result.second);
+            lua_setfield(L, -2, "second");
+            return 1;
+        }
+        std::pair<bool, Ogre::Real> result = Ogre::Math::intersects(ray, a, b, c, normal);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Math::intersects: %s", error.c_str());
+}
+
+// Overloads: intersects(Ray ray, Sphere sphere, [boolean discardInside]), intersects(Ray ray, Plane plane), intersects(Ray ray, AxisAlignedBox box), intersects(Sphere sphere, AxisAlignedBox box), intersects(Plane plane, AxisAlignedBox box), intersects(Sphere sphere, Plane plane), intersects(Ray ray, Vector3 a, Vector3 b, Vector3 c, [boolean positiveSide], [boolean negativeSide]) and intersects(Ray ray, Vector3 a, Vector3 b, Vector3 c, Vector3 normal, [boolean positiveSide], [boolean negativeSide]).
 int MathBinding::intersects(lua_State* L)
 {
     int argc = lua_gettop(L);
-    if (argc == 2 && testObject<Ogre::Sphere>(L, 1, SphereBinding::getMetatableName()) != nullptr && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Math_intersects_0(L, argc);
-    if (argc == 2 && testObject<Ogre::Plane>(L, 1, PlaneBinding::getMetatableName()) != nullptr && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Math_intersects_1(L, argc);
-    if (argc == 2 && testObject<Ogre::Sphere>(L, 1, SphereBinding::getMetatableName()) != nullptr && testObject<Ogre::Plane>(L, 2, PlaneBinding::getMetatableName()) != nullptr) return Math_intersects_2(L, argc);
-    return luaL_error(L, "Ogre::Math::intersects: no matching overload; expected intersects(Sphere sphere, AxisAlignedBox box) or intersects(Plane plane, AxisAlignedBox box) or intersects(Sphere sphere, Plane plane)");
+    if (argc == 2 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && testObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName()) != nullptr) return Math_intersects_0(L, argc);
+    if (argc == 3 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && testObject<Ogre::Sphere>(L, 2, SphereBinding::getMetatableName()) != nullptr && lua_type(L, 3) == LUA_TBOOLEAN) return Math_intersects_0(L, argc);
+    if (argc == 2 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && testObject<Ogre::Plane>(L, 2, PlaneBinding::getMetatableName()) != nullptr) return Math_intersects_1(L, argc);
+    if (argc == 2 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Math_intersects_2(L, argc);
+    if (argc == 2 && testObject<Ogre::Sphere>(L, 1, SphereBinding::getMetatableName()) != nullptr && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Math_intersects_3(L, argc);
+    if (argc == 2 && testObject<Ogre::Plane>(L, 1, PlaneBinding::getMetatableName()) != nullptr && testObject<Ogre::AxisAlignedBox>(L, 2, AxisAlignedBoxBinding::getMetatableName()) != nullptr) return Math_intersects_4(L, argc);
+    if (argc == 2 && testObject<Ogre::Sphere>(L, 1, SphereBinding::getMetatableName()) != nullptr && testObject<Ogre::Plane>(L, 2, PlaneBinding::getMetatableName()) != nullptr) return Math_intersects_5(L, argc);
+    if (argc == 4 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && lua_istable(L, 2) && lua_istable(L, 3) && lua_istable(L, 4)) return Math_intersects_6(L, argc);
+    if (argc == 5 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && lua_istable(L, 2) && lua_istable(L, 3) && lua_istable(L, 4) && lua_type(L, 5) == LUA_TBOOLEAN) return Math_intersects_6(L, argc);
+    if (argc == 6 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && lua_istable(L, 2) && lua_istable(L, 3) && lua_istable(L, 4) && lua_type(L, 5) == LUA_TBOOLEAN && lua_type(L, 6) == LUA_TBOOLEAN) return Math_intersects_6(L, argc);
+    if (argc == 5 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && lua_istable(L, 2) && lua_istable(L, 3) && lua_istable(L, 4) && lua_istable(L, 5)) return Math_intersects_7(L, argc);
+    if (argc == 6 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && lua_istable(L, 2) && lua_istable(L, 3) && lua_istable(L, 4) && lua_istable(L, 5) && lua_type(L, 6) == LUA_TBOOLEAN) return Math_intersects_7(L, argc);
+    if (argc == 7 && testObject<Ogre::Ray>(L, 1, RayBinding::getMetatableName()) != nullptr && lua_istable(L, 2) && lua_istable(L, 3) && lua_istable(L, 4) && lua_istable(L, 5) && lua_type(L, 6) == LUA_TBOOLEAN && lua_type(L, 7) == LUA_TBOOLEAN) return Math_intersects_7(L, argc);
+    return luaL_error(L, "Ogre::Math::intersects: no matching overload; expected intersects(Ray ray, Sphere sphere, [boolean discardInside]) or intersects(Ray ray, Plane plane) or intersects(Ray ray, AxisAlignedBox box) or intersects(Sphere sphere, AxisAlignedBox box) or intersects(Plane plane, AxisAlignedBox box) or intersects(Sphere sphere, Plane plane) or intersects(Ray ray, Vector3 a, Vector3 b, Vector3 c, [boolean positiveSide], [boolean negativeSide]) or intersects(Ray ray, Vector3 a, Vector3 b, Vector3 c, Vector3 normal, [boolean positiveSide], [boolean negativeSide])");
 }
 
 // Ogre::Math::RealEqual(Ogre::Real a, Ogre::Real b, Ogre::Real tolerance = std::numeric_limits < Real >::epsilon()) -> bool  [OgreMath.h:686, exported]
@@ -1287,6 +1482,35 @@ int MathBinding::gaussianDistribution(lua_State* L)
     return luaL_error(L, "Ogre::Math::gaussianDistribution: %s", error.c_str());
 }
 
+// Ogre::Math::makeViewMatrix(const Ogre::Vector3 & position, const Ogre::Quaternion & orientation, const Ogre::Matrix4 * reflectMatrix = 0) -> Ogre::Matrix4  [OgreMath.h:718, exported]
+int MathBinding::makeViewMatrix(lua_State* L)
+{
+    int argc = lua_gettop(L);
+    std::string error;
+    try
+    {
+        Ogre::Vector3 position;
+        checkVector3(L, 1, position);
+        Ogre::Quaternion orientation;
+        checkQuaternion(L, 2, orientation);
+        if (argc >= 3)
+        {
+            const Ogre::Matrix4* reflectMatrix = lua_isnoneornil(L, 3) ? nullptr : checkObject<Ogre::Matrix4>(L, 3, Matrix4Binding::getMetatableName());
+            Ogre::Matrix4 result = Ogre::Math::makeViewMatrix(position, orientation, reflectMatrix);
+            pushValue<Ogre::Matrix4>(L, result, Matrix4Binding::getMetatableName());
+            return 1;
+        }
+        Ogre::Matrix4 result = Ogre::Math::makeViewMatrix(position, orientation);
+        pushValue<Ogre::Matrix4>(L, result, Matrix4Binding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Math::makeViewMatrix: %s", error.c_str());
+}
+
 // Ogre::Math::boundingRadiusFromAABB(const Ogre::AxisAlignedBox & aabb) -> Ogre::Real  [OgreMath.h:722, exported]
 int MathBinding::boundingRadiusFromAABB(lua_State* L)
 {
@@ -1357,16 +1581,10 @@ static int Math_class_index(lua_State* L)
 Skipped methods needing manual binding:
   line 387: T lerp(...) - template method
   line 470: void SetRandomValueProvider(...) - returns unbound Ogre type Ogre::Math::RandomValueProvider (tier 3)
-  line 566: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-  line 569: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-  line 573: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-  line 597: bool intersects(...) - out parameter (Ogre::Real * d1)
-  line 624: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-  line 648: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-  line 667: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
-  line 675: std::pair<bool, Ogre::Real> intersects(...) - unsupported return type (std::pair<bool, Ogre::Real>)
+  line 597: bool intersects(...) - ambiguous overload: same Lua arguments as intersects(Ray ray, AxisAlignedBox box), which has no out arguments
+  line 667: std::pair<bool, Ogre::Real> intersects(...) - unsupported arg type (Ogre::vector<Ogre::Plane>::type)
+  line 675: std::pair<bool, Ogre::Real> intersects(...) - unsupported arg type (Ogre::list<Ogre::Plane>::type)
   line 712: T Clamp(...) - template method
-  line 718: Ogre::Matrix4 makeViewMatrix(...) - out parameter (const Ogre::Matrix4 * reflectMatrix)
 */
 
 // Registration
@@ -1453,6 +1671,7 @@ void MathBinding::registerBinding(lua_State* L)
     registerStaticMethod(L, "calculateFaceNormalWithoutNormalize", MathBinding::calculateFaceNormalWithoutNormalize);
     registerStaticMethod(L, "calculateBasicFaceNormalWithoutNormalize", MathBinding::calculateBasicFaceNormalWithoutNormalize);
     registerStaticMethod(L, "gaussianDistribution", MathBinding::gaussianDistribution);
+    registerStaticMethod(L, "makeViewMatrix", MathBinding::makeViewMatrix);
     registerStaticMethod(L, "boundingRadiusFromAABB", MathBinding::boundingRadiusFromAABB);
     lua_newtable(L);
     lua_pushcfunction(L, Math_class_index);

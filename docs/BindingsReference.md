@@ -12,6 +12,7 @@
 - **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.
 - **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.
 - **MyGUI User Interface**: For MyGUI widgets, dialogs, layouts, properties, and event callbacks, see the dedicated [MyGUI Reference](MyGUIReference.md).
+- **Ogre Values Returned by Reference**: When C++ returns an Ogre value by reference, such as the box from `Character:getAABB()`, Lua receives a copy taken at the time of the call. Unlike the C++ reference, the copy does not follow later changes; see [Values and Lifetimes](OgreReference.md#values-and-lifetimes) in the Ogre Reference.
 - **Ogre**: For Ogre 2.0.0 (Tindalos) engine objects, math values and resources, see the dedicated [Ogre Reference](OgreReference.md).
 
 ### Inheritance

@@ -19,6 +19,7 @@ local class = {
         { name = "getFSAA", static = false },
         { name = "getFSAAHint", static = false },
         { name = "getHeight", static = false },
+        { name = "getMetrics", static = false },
         { name = "getName", static = false },
         { name = "getNumViewports", static = false },
         { name = "getPriority", static = false },

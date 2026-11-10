@@ -19,7 +19,7 @@ Fx::Node* NodeBinding::getInstance(lua_State* L, int idx)
 
 // Getters and setters
 
-// Fx::Node::scale: Fx::Real  [Fx.h:127]
+// Fx::Node::scale: Fx::Real  [Fx.h:137]
 static int Node_get_scale(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -35,7 +35,7 @@ static int Node_set_scale(lua_State* L)
     return 0;
 }
 
-// Fx::Node::visible: bool  [Fx.h:128]
+// Fx::Node::visible: bool  [Fx.h:138]
 static int Node_get_visible(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -51,7 +51,7 @@ static int Node_set_visible(lua_State* L)
     return 0;
 }
 
-// Fx::Node::offset: Fx::Vector3f  [Fx.h:129]
+// Fx::Node::offset: Fx::Vector3f  [Fx.h:139]
 static int Node_get_offset(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -70,7 +70,7 @@ static int Node_set_offset(lua_State* L)
 
 // Methods
 
-// Fx::Node::setPosition(const Fx::Vector3f & pos) -> void  [Fx.h:102, exported]
+// Fx::Node::setPosition(const Fx::Vector3f & pos) -> void  [Fx.h:104, exported]
 static int Node_setPosition_0(lua_State* L, Fx::Node* self, int argc)
 {
     (void)argc;
@@ -89,7 +89,7 @@ static int Node_setPosition_0(lua_State* L, Fx::Node* self, int argc)
     return luaL_error(L, "Fx::Node::setPosition: %s", error.c_str());
 }
 
-// Fx::Node::setPosition(Fx::Real x, Fx::Real y, Fx::Real z) -> void  [Fx.h:103, exported]
+// Fx::Node::setPosition(Fx::Real x, Fx::Real y, Fx::Real z) -> void  [Fx.h:105, exported]
 static int Node_setPosition_1(lua_State* L, Fx::Node* self, int argc)
 {
     (void)argc;
@@ -119,7 +119,7 @@ int NodeBinding::setPosition(lua_State* L)
     return luaL_error(L, "Fx::Node::setPosition: no matching overload; expected setPosition(Vector3f pos) or setPosition(number x, number y, number z)");
 }
 
-// Fx::Node::getPosition() const -> const Fx::Vector3f &  [Fx.h:104, exported]
+// Fx::Node::getPosition() const -> const Fx::Vector3f &  [Fx.h:106, exported]
 int NodeBinding::getPosition(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -137,7 +137,7 @@ int NodeBinding::getPosition(lua_State* L)
     return luaL_error(L, "Fx::Node::getPosition: %s", error.c_str());
 }
 
-// Fx::Node::yaw(const Fx::Angle & angle, Fx::Node::TransformSpace relativeTo = TS_LOCAL) -> void  [Fx.h:105, exported]
+// Fx::Node::yaw(const Fx::Angle & angle, Fx::Node::TransformSpace relativeTo = TS_LOCAL) -> void  [Fx.h:107, exported]
 int NodeBinding::yaw(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -163,7 +163,7 @@ int NodeBinding::yaw(lua_State* L)
     return luaL_error(L, "Fx::Node::yaw: %s", error.c_str());
 }
 
-// Fx::Node::translate(const Fx::Vector3f & d, Fx::Node::TransformSpace relativeTo = TS_PARENT) -> void  [Fx.h:106, exported]
+// Fx::Node::translate(const Fx::Vector3f & d, Fx::Node::TransformSpace relativeTo = TS_PARENT) -> void  [Fx.h:108, exported]
 int NodeBinding::translate(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -189,7 +189,7 @@ int NodeBinding::translate(lua_State* L)
     return luaL_error(L, "Fx::Node::translate: %s", error.c_str());
 }
 
-// Fx::Node::look(const Fx::Vector3f & target, const Fx::Vector3f & up = Vector3f::UNIT_Y) -> void  [Fx.h:107, exported]
+// Fx::Node::look(const Fx::Vector3f & target, const Fx::Vector3f & up = Vector3f::UNIT_Y) -> void  [Fx.h:109, exported]
 int NodeBinding::look(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -216,7 +216,7 @@ int NodeBinding::look(lua_State* L)
     return luaL_error(L, "Fx::Node::look: %s", error.c_str());
 }
 
-// Fx::Node::orient(const Fx::Vector3f & target, const Fx::Vector3f & up = Vector3f::ZERO) -> void  [Fx.h:108, exported]
+// Fx::Node::orient(const Fx::Vector3f & target, const Fx::Vector3f & up = Vector3f::ZERO) -> void  [Fx.h:110, exported]
 int NodeBinding::orient(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -237,7 +237,7 @@ int NodeBinding::orient(lua_State* L)
     return luaL_error(L, "Fx::Node::orient: %s", error.c_str());
 }
 
-// Fx::Node::getParent() const -> Fx::Node *  [Fx.h:109, exported]
+// Fx::Node::getParent() const -> Fx::Node *  [Fx.h:111, exported]
 int NodeBinding::getParent(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -255,7 +255,7 @@ int NodeBinding::getParent(lua_State* L)
     return luaL_error(L, "Fx::Node::getParent: %s", error.c_str());
 }
 
-// Fx::Node::getChild(unsigned int index) const -> Fx::Node *  [Fx.h:110, exported]
+// Fx::Node::getChild(unsigned int index) const -> Fx::Node *  [Fx.h:112, exported]
 int NodeBinding::getChild(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -274,7 +274,7 @@ int NodeBinding::getChild(lua_State* L)
     return luaL_error(L, "Fx::Node::getChild: %s", error.c_str());
 }
 
-// Fx::Node::intersects(const Fx::Vector3f & point, Fx::Real * distance) const -> bool  [Fx.h:116, exported]
+// Fx::Node::intersects(const Fx::Vector3f & point, Fx::Real * distance) const -> bool  [Fx.h:118, exported]
 int NodeBinding::intersects(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -284,10 +284,6 @@ int NodeBinding::intersects(lua_State* L)
         Fx::Vector3f point;
         checkVector3(L, 2, point);
         Fx::Real distance = 0;
-        if (!lua_isnoneornil(L, 3))
-        {
-            distance = (Fx::Real)luaL_checknumber(L, 3);
-        }
         bool result = self->intersects(point, &distance);
         lua_pushboolean(L, result ? 1 : 0);
         lua_pushnumber(L, (lua_Number)distance);
@@ -300,7 +296,145 @@ int NodeBinding::intersects(lua_State* L)
     return luaL_error(L, "Fx::Node::intersects: %s", error.c_str());
 }
 
-// Fx::Node::getName() const -> const char *  [Fx.h:117, exported]
+// Fx::Node::getAxes(Fx::Vector3f & axis, Fx::Angle & angle) const -> void  [Fx.h:119, inline]
+int NodeBinding::getAxes(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Vector3f axis;
+        checkVector3(L, 2, axis);
+        Fx::Angle* angle = checkObject<Fx::Angle>(L, 3, AngleBinding::getMetatableName());
+        self->getAxes(axis, *angle);
+        storeVector3(L, 2, axis);
+        return 0;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::getAxes: %s", error.c_str());
+}
+
+// Fx::Node::cast(const Fx::Vector3f & direction) const -> std::pair<bool, Fx::Real>  [Fx.h:120, inline]
+int NodeBinding::cast(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Vector3f direction;
+        checkVector3(L, 2, direction);
+        std::pair<bool, Fx::Real> result = self->cast(direction);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::cast: %s", error.c_str());
+}
+
+// Fx::Node::getExtents(Fx::Real & left, Fx::Real & right) const -> void  [Fx.h:121, inline]
+int NodeBinding::getExtents(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Real left = 0;
+        Fx::Real right = 0;
+        self->getExtents(left, right);
+        lua_pushnumber(L, (lua_Number)left);
+        lua_pushnumber(L, (lua_Number)right);
+        return 2;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::getExtents: %s", error.c_str());
+}
+
+// Fx::Node::isVisible(const Fx::Vector3f & point, Fx::Node::TransformSpace * space = 0) const -> bool  [Fx.h:122, inline]
+int NodeBinding::isVisible(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Vector3f point;
+        checkVector3(L, 2, point);
+        Fx::Node::TransformSpace space = (Fx::Node::TransformSpace)0;
+        bool result = self->isVisible(point, &space);
+        lua_pushboolean(L, result ? 1 : 0);
+        lua_pushinteger(L, (lua_Integer)space);
+        return 2;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::isVisible: %s", error.c_str());
+}
+
+// Fx::Node::view(const Fx::Vector3f & eye, const Fx::Angle * tilt = 0) const -> void  [Fx.h:123, inline]
+int NodeBinding::view(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        Fx::Vector3f eye;
+        checkVector3(L, 2, eye);
+        if (argc >= 2)
+        {
+            const Fx::Angle* tilt = lua_isnoneornil(L, 3) ? nullptr : checkObject<Fx::Angle>(L, 3, AngleBinding::getMetatableName());
+            self->view(eye, tilt);
+            return 0;
+        }
+        self->view(eye);
+        return 0;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::view: %s", error.c_str());
+}
+
+// Fx::Node::hit(const Fx::Vector3f & point) const -> std::pair<bool, Fx::Real>  [Fx.h:126, inline]
+int NodeBinding::hit(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Vector3f point;
+        checkVector3(L, 2, point);
+        std::pair<bool, Fx::Real> result = self->hit(point);
+        lua_createtable(L, 0, 2);
+        lua_pushboolean(L, result.first ? 1 : 0);
+        lua_setfield(L, -2, "first");
+        lua_pushnumber(L, (lua_Number)result.second);
+        lua_setfield(L, -2, "second");
+        return 1;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::hit: %s", error.c_str());
+}
+
+// Fx::Node::getName() const -> const char *  [Fx.h:127, exported]
 int NodeBinding::getName(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -318,7 +452,7 @@ int NodeBinding::getName(lua_State* L)
     return luaL_error(L, "Fx::Node::getName: %s", error.c_str());
 }
 
-// Fx::Node::setName(const char * name) -> void  [Fx.h:118, exported]
+// Fx::Node::setName(const char * name) -> void  [Fx.h:128, exported]
 int NodeBinding::setName(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -336,7 +470,7 @@ int NodeBinding::setName(lua_State* L)
     return luaL_error(L, "Fx::Node::setName: %s", error.c_str());
 }
 
-// Fx::Node::setParent(Fx::Node * parent = 0) -> void  [Fx.h:119, exported]
+// Fx::Node::setParent(Fx::Node * parent = 0) -> void  [Fx.h:129, exported]
 int NodeBinding::setParent(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -360,7 +494,7 @@ int NodeBinding::setParent(lua_State* L)
     return luaL_error(L, "Fx::Node::setParent: %s", error.c_str());
 }
 
-// Fx::Positioned::baseScale() const -> Fx::Real  [Fx.h:88, inline]
+// Fx::Positioned::baseScale() const -> Fx::Real  [Fx.h:90, inline]
 int NodeBinding::baseScale(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -378,7 +512,7 @@ int NodeBinding::baseScale(lua_State* L)
     return luaL_error(L, "Fx::Positioned::baseScale: %s", error.c_str());
 }
 
-// Fx::Thing::getId() const -> Fx::uint32  [Fx.h:73, inline]
+// Fx::Thing::getId() const -> Fx::uint32  [Fx.h:75, inline]
 int NodeBinding::getId(lua_State* L)
 {
     Fx::Node* self = NodeBinding::getInstance(L, 1);
@@ -398,7 +532,7 @@ int NodeBinding::getId(lua_State* L)
 
 // Statics and constructors
 
-// Fx::Node::find(const char * name) -> Fx::Node *  [Fx.h:125, exported]
+// Fx::Node::find(const char * name) -> Fx::Node *  [Fx.h:135, exported]
 int NodeBinding::find(lua_State* L)
 {
     std::string error;
@@ -416,7 +550,7 @@ int NodeBinding::find(lua_State* L)
     return luaL_error(L, "Fx::Node::find: %s", error.c_str());
 }
 
-// Fx::Node::count() -> unsigned int  [Fx.h:126, exported]
+// Fx::Node::count() -> unsigned int  [Fx.h:136, exported]
 int NodeBinding::count(lua_State* L)
 {
     std::string error;
@@ -435,22 +569,24 @@ int NodeBinding::count(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 111: Fx::Node * getChild(...) - not exported from Fx_x64
-  line 112: void setListener(...) - requires a C++ listener implementation
-  line 113: Fx::Deferred * getDeferred(...) - returns unbound OgreLike type Fx::Deferred (tier 3)
-  line 114: int pick(...) - ambiguous overload: pick(integer a) vs pick(number a)
-  line 115: int pick(...) - ambiguous overload: pick(integer a) vs pick(number a)
-  line 120: T * as(...) - template method
-  line 121: void trace(...) - variadic
-  line 122: void legacy(...) - deprecated
-  line 123: void hiddenImpl(...) - macro-generated member (FX_DECLARE_IMPL)
-  line 124: void _notifyMoved(...) - internal API (underscore prefix)
-  line 108: void orient(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
+  line 113: Fx::Node * getChild(...) - not exported from Fx_x64
+  line 114: void setListener(...) - requires a C++ listener implementation
+  line 115: Fx::Deferred * getDeferred(...) - returns unbound OgreLike type Fx::Deferred (tier 3)
+  line 116: int pick(...) - ambiguous overload: pick(integer a) vs pick(number a)
+  line 117: int pick(...) - ambiguous overload: pick(integer a) vs pick(number a)
+  line 124: void getCorners(...) - pointer not confirmed as one value (Fx::Vector3f * corners)
+  line 125: bool hit(...) - ambiguous overload: same Lua arguments as hit(Vector3f point), which has no out arguments
+  line 130: T * as(...) - template method
+  line 131: void trace(...) - variadic
+  line 132: void legacy(...) - deprecated
+  line 133: void hiddenImpl(...) - macro-generated member (FX_DECLARE_IMPL)
+  line 134: void _notifyMoved(...) - internal API (underscore prefix)
+  line 110: void orient(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
 */
 
 /*
 Skipped properties needing manual binding:
-  line 130: listener (Fx::Listener *) - returns unbound OgreLike type Fx::Listener (tier 3)
+  line 140: listener (Fx::Listener *) - returns unbound OgreLike type Fx::Listener (tier 3)
 */
 
 // Registration
@@ -478,6 +614,12 @@ void NodeBinding::registerBinding(lua_State* L)
         { "getParent", NodeBinding::getParent },
         { "getChild", NodeBinding::getChild },
         { "intersects", NodeBinding::intersects },
+        { "getAxes", NodeBinding::getAxes },
+        { "cast", NodeBinding::cast },
+        { "getExtents", NodeBinding::getExtents },
+        { "isVisible", NodeBinding::isVisible },
+        { "view", NodeBinding::view },
+        { "hit", NodeBinding::hit },
         { "getName", NodeBinding::getName },
         { "setName", NodeBinding::setName },
         { "setParent", NodeBinding::setParent },

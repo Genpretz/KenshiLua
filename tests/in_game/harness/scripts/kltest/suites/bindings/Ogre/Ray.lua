@@ -1,0 +1,22 @@
+local runner = require("kltest.runner")
+
+-- Hand-written cases for Ogre.Ray: the intersects overloads return std::pair<bool, Real>, which
+-- keeps its C++ shape as a table with first and second.
+runner.register_menu_suite("bindings/Ogre/Ray/cases", function(ctx)
+    ctx.test("Ogre.Ray.intersects: returns a pair with first and second, as in C++", function(t)
+        local ray = Ogre.Ray(Ogre.Vector3(0, 10, 0), Ogre.Vector3(0, -1, 0))
+        local ground = Ogre.Plane(Ogre.Vector3(0, 1, 0), 0)
+        local hit = ray:intersects(ground)
+        t.assert_equal(type(hit), "table", "the pair is a table")
+        t.assert_equal(hit.first, true, "first: the ray hits the plane")
+        t.assert_near(hit.second, 10, 1e-4, "second: the distance along the ray")
+        local point = ray:getPoint(hit.second)
+        t.assert_near(point.y, 0, 1e-4, "the hit point lies on the plane")
+        local away = Ogre.Ray(Ogre.Vector3(0, 10, 0), Ogre.Vector3(0, 1, 0))
+        t.assert_equal(away:intersects(ground).first, false, "a ray pointing away misses")
+        local box = Ogre.AxisAlignedBox(Ogre.Vector3(-1, -1, -1), Ogre.Vector3(1, 1, 1))
+        local boxHit = ray:intersects(box)
+        t.assert_equal(boxHit.first, true, "the ray hits the box")
+        t.assert_near(boxHit.second, 9, 1e-4, "distance to the top face")
+    end)
+end, { exclude_from = { "smoke" } })

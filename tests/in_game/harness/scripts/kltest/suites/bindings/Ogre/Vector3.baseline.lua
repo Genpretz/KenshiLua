@@ -47,6 +47,7 @@ local class = {
         { name = "reflect", static = false },
         { name = "squaredDistance", static = false },
         { name = "squaredLength", static = false },
+        { name = "swap", static = false },
     },
     properties = {
         { name = "x", readable = true, writable = true },

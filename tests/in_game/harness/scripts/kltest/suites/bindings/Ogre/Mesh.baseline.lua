@@ -56,6 +56,7 @@ local class = {
         { name = "setLodStrategyName", static = false },
         { name = "setSkeletonName", static = false },
         { name = "setVertexBufferPolicy", static = false },
+        { name = "suggestTangentVectorBuildParams", static = false },
         { name = "unnameSubMesh", static = false },
         { name = "updateManualLodLevel", static = false },
         { name = "updateMaterialForAllSubMeshes", static = false },

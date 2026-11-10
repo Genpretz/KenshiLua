@@ -160,6 +160,11 @@ class RegistryAndConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(BindgenError, "out_params"):
             config_module.load_config(path, root)
 
+    def test_out_scalars_needs_the_fill_rule(self):
+        path, root = self.write_config('[library]\nname = "X"\n[rules]\nout_scalars = "return"\n')
+        with self.assertRaisesRegex(BindgenError, "out_scalars"):
+            config_module.load_config(path, root)
+
     def test_managed_config_needs_headers_link_and_root(self):
         path, root = self.write_config('[library]\nname = "X"\n[output]\nmode = "managed"\n[headers]\nroot = "r"\nfiles = ["a.h"]\n')
         with self.assertRaisesRegex(BindgenError, r"\[link\]"):
@@ -459,9 +464,9 @@ class EmitterGoldenTests(unittest.TestCase):
             raise unittest.SkipTest("golden models missing; run with KENSHILUA_UPDATE_GOLDEN=1 and libclang")
         cls.files, cls.plans = cls.project.render("OgreLike")
         cls.kenshi_files, cls.kenshi_plans = cls.project.render("KenshiLike", ["Farm"])
-        extra_project = FixtureProject(out_params="return_extra")
-        cls.extra_files, _ = extra_project.render("OgreLike", ["Node"])
-        extra_project.cleanup()
+        fill_project = FixtureProject(out_params="fill")
+        cls.fill_files, _ = fill_project.render("OgreLike", ["Node"])
+        fill_project.cleanup()
 
     @classmethod
     def tearDownClass(cls):
@@ -473,8 +478,8 @@ class EmitterGoldenTests(unittest.TestCase):
     def test_ogre_like_golden_output(self):
         compare_golden(self, "OgreLike", self.files)
 
-    def test_return_extra_golden_output(self):
-        compare_golden(self, "OgreLike_return_extra", self.extra_files)
+    def test_fill_golden_output(self):
+        compare_golden(self, "OgreLike_fill", self.fill_files)
 
     def test_kenshi_like_scaffold_golden_output(self):
         compare_golden(self, "KenshiLike", self.kenshi_files)
@@ -503,14 +508,34 @@ class EmitterGoldenTests(unittest.TestCase):
         self.assertNotIn("int NodeBinding::pick(", node)
 
     def test_out_parameter_rule_in_both_modes(self):
-        self.assertIn("bool intersects(...) - out parameter (Fx::Real * distance)", self.files["NodeBinding.cpp"])
-        extra = self.extra_files["NodeBinding.cpp"]
-        self.assertIn("int NodeBinding::intersects(lua_State* L)", extra)
-        self.assertIn("Fx::Real distance = 0;", extra)
-        self.assertIn("if (!lua_isnoneornil(L, 3))", extra)
-        self.assertIn("self->intersects(point, &distance)", extra)
-        self.assertIn("lua_pushnumber(L, (lua_Number)distance);", extra)
-        self.assertIn("return 2;", extra)
+        node = self.files["NodeBinding.cpp"]
+        self.assertIn("bool intersects(...) - out parameter (Fx::Real * distance)", node)
+        self.assertIn("void getAxes(...) - out parameter (Fx::Vector3f & axis)", node)
+        self.assertIn("void getCorners(...) - pointer not confirmed as one value (Fx::Vector3f * corners)", node)
+        # A pair return is not an out parameter: it binds in both modes, shaped as in C++.
+        self.assertIn('lua_setfield(L, -2, "first");', node)
+        fill = self.fill_files["NodeBinding.cpp"]
+        # Number slots: left out of the Lua arguments, returned after the result (out_scalars = "return").
+        self.assertIn("Fx::Real distance = 0;", fill)
+        self.assertIn("self->intersects(point, &distance)", fill)
+        self.assertIn("lua_pushnumber(L, (lua_Number)distance);", fill)
+        self.assertIn("self->getExtents(left, right);", fill)
+        self.assertIn("Fx::Node::TransformSpace space = (Fx::Node::TransformSpace)0;", fill)
+        self.assertIn("bool result = self->isVisible(point, &space);", fill)
+        # Objects the call fills: passed by the caller, filled in place, tables written back.
+        self.assertIn("checkVector3(L, 2, axis);", fill)
+        self.assertIn("Fx::Angle* angle = checkObject<Fx::Angle>(L, 3, AngleBinding::getMetatableName());", fill)
+        self.assertIn("self->getAxes(axis, *angle);", fill)
+        self.assertIn("storeVector3(L, 2, axis);", fill)
+        # Pairs keep first and second.
+        self.assertIn("std::pair<bool, Fx::Real> result = self->cast(direction);", fill)
+        self.assertIn('lua_setfield(L, -2, "second");', fill)
+        # A null-default input pointer is an optional argument.
+        self.assertIn("const Fx::Angle* tilt = lua_isnoneornil(L, 3) ? nullptr : checkObject<Fx::Angle>(L, 3, AngleBinding::getMetatableName());", fill)
+        # Arrays stay skipped; the overload with out arguments yields to the one without.
+        self.assertIn("void getCorners(...) - pointer not confirmed as one value (Fx::Vector3f * corners)", fill)
+        self.assertIn("bool hit(...) - ambiguous overload: same Lua arguments as hit(Vector3f point), which has no out arguments", fill)
+        self.assertIn("std::pair<bool, Fx::Real> result = self->hit(point);", fill)
 
     def test_link_and_type_skip_reasons(self):
         node = self.files["NodeBinding.cpp"]

@@ -39,6 +39,7 @@ public:
     static int operator_mul_assign(lua_State* L);
     static int operator_div_assign(lua_State* L);
     static int setHSB(lua_State* L);
+    static int getHSB(lua_State* L);
     static int construct(lua_State* L);
 };
 } // namespace KenshiLua

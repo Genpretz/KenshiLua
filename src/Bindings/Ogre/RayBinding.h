@@ -25,6 +25,7 @@ public:
     static int getDirection(lua_State* L);
     static int getPoint(lua_State* L);
     static int operator_mul(lua_State* L);
+    static int intersects(lua_State* L);
     static int construct(lua_State* L);
 };
 } // namespace KenshiLua
