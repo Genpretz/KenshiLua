@@ -107,7 +107,7 @@ local function captureLayoutCoords(widget, prefix, out)
     for i = 0, widget:getChildCount() - 1 do
         local child = widget:getChildAt(i)
         if startsWith(child:getName(), prefix) then
-            local l, t, w, h = child:getRealCoord()
+            local l, t, w, h = AH.realCoord(child)
             out[#out + 1] = { widget = child, l = l, t = t, w = w, h = h }
         end
         captureLayoutCoords(child, prefix, out)
@@ -350,8 +350,10 @@ local function addRow(st, entry, index, scrollView, rowWidth, rowHeight)
         selected = false,
         check = check,
     }
-    assert(box:findWidget(prefix .. "NameTextBox")):setCaption(tostring(c:getName()))
-    assert(box:findWidget(prefix .. "PriceTextBox")):setCaption(moneyText(row.price))
+    local nameText = assert(box:findWidget(prefix .. "NameTextBox")) --[[@as MyGUI.TextBox]]
+    local priceText = assert(box:findWidget(prefix .. "PriceTextBox")) --[[@as MyGUI.TextBox]]
+    nameText:setCaption(tostring(c:getName()))
+    priceText:setCaption(moneyText(row.price))
     row.check:setStateSelected(false)
     row.check:on("eventMouseButtonClick", function()
         toggleRow(st, row)
@@ -430,8 +432,10 @@ function S.open(dialogue, filter)
 
     local ok, err = pcall(function()
         st.totalColour = st.totalText:getTextColour()
-        find("CaptionTextBox"):setCaption("Sell Animals")
-        find("TotalMoneyBuyer"):setCaption(moneyText(st.buyerMoney))
+        local captionText = find("CaptionTextBox") --[[@as MyGUI.TextBox]]
+        local buyerMoneyText = find("TotalMoneyBuyer") --[[@as MyGUI.TextBox]]
+        captionText:setCaption("Sell Animals")
+        buyerMoneyText:setCaption(moneyText(st.buyerMoney))
         st.confirm:on("eventMouseButtonClick", function()
             local okSale, errSale = pcall(confirmSale, st)
             if not okSale then
@@ -446,7 +450,7 @@ function S.open(dialogue, filter)
         local scrollView = assert(find("CharacterSelectionItemBox"), "sale window has no item list")
         ---@cast scrollView MyGUI.ScrollView
         scrollView:setVisibleHScroll(false)
-        local _, _, _, screenH = root:getCoord()
+        local screenH = root:getHeight()
         local viewW = scrollView:getViewCoord().width
         local rowWidth = math.max(viewW, 1)
         local rowHeight = math.floor(BOX_REAL_HEIGHT * screenH)
@@ -458,7 +462,8 @@ function S.open(dialogue, filter)
         end
         scrollView:setViewOffset(MyGUI.IntPoint(0, 0))
         if #entries == 0 then
-            find("CaptionTextBox"):setCaption(filter and "No matching animals nearby to sell" or "No animals nearby to sell")
+            local captionText = find("CaptionTextBox") --[[@as MyGUI.TextBox]]
+            captionText:setCaption(filter and "No matching animals nearby to sell" or "No animals nearby to sell")
         end
         updateTotals(st)
         root:upLayerItem()

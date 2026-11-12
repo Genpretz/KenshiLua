@@ -1326,6 +1326,15 @@ namespace KenshiLua
             };
 
             static const WidgetPropertyAlias g_widgetPropertyAliases[] = {
+                { "KenshiLua.MyGUI.Widget", "caption", "getCaption", "setCaption" },
+                { "KenshiLua.MyGUI.Widget", "text", "getCaption", "setCaption" },
+                { "KenshiLua.MyGUI.Widget", "visible", "getVisible", "setVisible" },
+                { "KenshiLua.MyGUI.Widget", "enabled", "getEnabled", "setEnabled" },
+                { "KenshiLua.MyGUI.Widget", "alpha", "getAlpha", "setAlpha" },
+                { "KenshiLua.MyGUI.Widget", "name", "getName", 0 },
+                { "KenshiLua.MyGUI.Widget", "type", "getTypeName", 0 },
+                { "KenshiLua.MyGUI.TextBox", "caption", "getCaption", "setCaption" },
+                { "KenshiLua.MyGUI.TextBox", "text", "getCaption", "setCaption" },
                 { "KenshiLua.MyGUI.TextBox", "fontName", "getFontName", "setFontName" },
                 { "KenshiLua.MyGUI.TextBox", "fontHeight", "getFontHeight", "setFontHeight" },
                 { "KenshiLua.MyGUI.Button", "stateSelected", "getStateSelected", "setStateSelected" },
@@ -1370,7 +1379,7 @@ namespace KenshiLua
 
             // The generated widget classes whose instances can carry a deprecated property.
             static const char* const g_generatedWidgets[] = {
-                "Button", "Canvas", "ComboBox", "DDContainer", "EditBox", "ImageBox", "ItemBox", "ListBox", "MenuBar",
+                "Widget", "Button", "Canvas", "ComboBox", "DDContainer", "EditBox", "ImageBox", "ItemBox", "ListBox", "MenuBar",
                 "MenuControl", "MenuItem", "MultiListBox", "PopupMenu", "ProgressBar", "ScrollBar", "ScrollView",
                 "TabControl", "TabItem", "TextBox", "Window"
             };
@@ -1596,6 +1605,314 @@ namespace KenshiLua
                 return 0;
             }
 
+            // Old setters also took a table ({left = 1, top = 2}, or x and y), and setColour a string,
+            // a table or four numbers. C++ takes the value. Upvalue 1 is the generated method, 2 the
+            // value kind, 3 the Lua class name for the warning.
+            enum LegacyValueKind
+            {
+                LegacyValue_Point,
+                LegacyValue_Size,
+                LegacyValue_Coord,
+                LegacyValue_Colour
+            };
+
+            static int lua_compat_widgetValueSetter(lua_State* L)
+            {
+                const int kind = (int)lua_tointeger(L, lua_upvalueindex(2));
+                const int argType = lua_type(L, 2);
+                const bool legacy = argType == LUA_TTABLE ||
+                    (kind == LegacyValue_Colour && (argType == LUA_TSTRING || argType == LUA_TNUMBER));
+                if (!legacy)
+                {
+                    lua_pushvalue(L, lua_upvalueindex(1));
+                    lua_insert(L, 1);
+                    lua_call(L, lua_gettop(L) - 1, 0);
+                    return 0;
+                }
+                const std::string type = lua_tostring(L, lua_upvalueindex(3));
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                switch (kind)
+                {
+                case LegacyValue_Point:
+                    warnWidgetAlias(L, (type + ":setPosition(table)").c_str(), (type + ":setPosition(MyGUI.IntPoint(left, top))").c_str());
+                    widget->setPosition(MyGUIBindings::readIntPoint(L, 2));
+                    break;
+                case LegacyValue_Size:
+                    warnWidgetAlias(L, (type + ":setSize(table)").c_str(), (type + ":setSize(MyGUI.IntSize(width, height))").c_str());
+                    widget->setSize(MyGUIBindings::readIntSize(L, 2));
+                    break;
+                case LegacyValue_Coord:
+                    warnWidgetAlias(L, (type + ":setCoord(table)").c_str(),
+                        (type + ":setCoord(MyGUI.IntCoord(left, top, width, height))").c_str());
+                    widget->setCoord(MyGUIBindings::readIntCoord(L, 2));
+                    break;
+                default:
+                    warnWidgetAlias(L, (type + ":setColour(table, string or numbers)").c_str(),
+                        (type + ":setColour(MyGUI.Colour(red, green, blue, alpha))").c_str());
+                    widget->setColour(MyGUIBindings::readColour(L, 2));
+                    break;
+                }
+                return 0;
+            }
+
+            // Widget has no caption in C++; the old methods reached TextBox (Button and Window derive
+            // from it) or fell back to the Caption property.
+            static int lua_compat_widgetGetCaption(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:getCaption()", "TextBox:getCaption()");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                if (MyGUI::TextBox* text = widget->castType<MyGUI::TextBox>(false))
+                {
+                    lua_pushstring(L, text->getCaption().asUTF8_c_str());
+                    return 1;
+                }
+                lua_pushstring(L, "");
+                return 1;
+            }
+
+            static int lua_compat_widgetSetCaption(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:setCaption(text)", "TextBox:setCaption(text)");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                const char* caption = luaL_checkstring(L, 2);
+                if (MyGUI::TextBox* text = widget->castType<MyGUI::TextBox>(false))
+                    text->setCaption(caption);
+                else
+                    widget->setProperty("Caption", caption);
+                return 0;
+            }
+
+            // getRealPosition, getRealSize and getRealCoord have no C++ getter: they divide the
+            // coordinate by the parent's size, and give zeros for a root widget.
+            static int pushRealCoord(lua_State* L, const char* legacy, bool sizeOnly, int count)
+            {
+                warnWidgetAlias(L, legacy, "Widget:getCoord() divided by Widget:getParentSize()");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                const MyGUI::IntCoord coord = widget->getCoord();
+                const int values[4] = {
+                    sizeOnly ? coord.width : coord.left,
+                    sizeOnly ? coord.height : coord.top,
+                    coord.width,
+                    coord.height
+                };
+                MyGUI::IntSize parentSize;
+                if (widget->getParent())
+                    parentSize = widget->getParentSize();
+                const bool scaled = parentSize.width > 0 && parentSize.height > 0;
+                for (int i = 0; i < count; ++i)
+                {
+                    const int extent = i % 2 == 0 ? parentSize.width : parentSize.height;
+                    lua_pushnumber(L, scaled ? (lua_Number)((float)values[i] / (float)extent) : 0.0);
+                }
+                return count;
+            }
+
+            static int lua_compat_widgetGetRealPosition(lua_State* L)
+            {
+                return pushRealCoord(L, "Widget:getRealPosition()", false, 2);
+            }
+
+            static int lua_compat_widgetGetRealSize(lua_State* L)
+            {
+                return pushRealCoord(L, "Widget:getRealSize()", true, 2);
+            }
+
+            static int lua_compat_widgetGetRealCoord(lua_State* L)
+            {
+                return pushRealCoord(L, "Widget:getRealCoord()", false, 4);
+            }
+
+            static int lua_compat_widgetGetCoordReal(lua_State* L)
+            {
+                return pushRealCoord(L, "Widget:getCoordReal()", false, 4);
+            }
+
+            static int lua_compat_widgetSetCoordReal(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:setCoordReal(left, top, width, height)", "Widget:setRealCoord(left, top, width, height)");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                widget->setRealCoord((float)luaL_checknumber(L, 2), (float)luaL_checknumber(L, 3),
+                    (float)luaL_checknumber(L, 4), (float)luaL_checknumber(L, 5));
+                return 0;
+            }
+
+            static int lua_compat_widgetGetType(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:getType()", "Widget:getTypeName()");
+                const std::string& type = WidgetBinding::getInstance(L, 1)->getTypeName();
+                lua_pushlstring(L, type.c_str(), type.size());
+                return 1;
+            }
+
+            // The old method always returned an empty string; the alias returns the layer's name.
+            static int lua_compat_widgetGetLayerName(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:getLayerName()", "Widget:getLayer():getName()");
+                MyGUI::ILayer* layer = WidgetBinding::getInstance(L, 1)->getLayer();
+                lua_pushstring(L, layer ? layer->getName().c_str() : "");
+                return 1;
+            }
+
+            static int lua_compat_widgetGetRootWidget(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:getRootWidget()", "Widget:getParent() until Widget:isRootWidget()");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                while (widget->getParent())
+                    widget = widget->getParent();
+                return MyGUIBindings::pushWidget(L, widget);
+            }
+
+            // The old Widget:destroy(): releases the widget's callbacks and tracking, then destroys it.
+            static void legacyDestroyWidget(MyGUI::Widget* widget)
+            {
+                MyGUIBindings::cleanupWidgetRecursive(widget);
+                try
+                {
+                    if (MyGUI::Gui::getInstancePtr())
+                        MyGUI::Gui::getInstance().destroyWidget(widget);
+                }
+                catch (...)
+                {
+                }
+            }
+
+            static int lua_compat_widgetDestroy(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:destroy()", "MyGUI.Gui.getInstance():destroyWidget(widget)");
+                legacyDestroyWidget(WidgetBinding::getInstance(L, 1));
+                return 0;
+            }
+
+            // The old raise went through LayerManager::upLayerItem, kept here.
+            static int lua_compat_widgetBringToFront(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:bringToFront()", "Widget:upLayerItem()");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                if (MyGUI::LayerManager::getInstancePtr())
+                    MyGUI::LayerManager::getInstance().upLayerItem(widget);
+                return 0;
+            }
+
+            // Widget:createWidget(type, skin, left, top, width, height[, align][, name]): C++ needs the
+            // align. The Real form takes fractions of the parent.
+            static int legacyCreateChild(lua_State* L, bool real)
+            {
+                MyGUI::Widget* parent = WidgetBinding::getInstance(L, 1);
+                const char* type = luaL_checkstring(L, 2);
+                const char* skin = luaL_checkstring(L, 3);
+                int align = (int)MyGUI::Align::Default;
+                const char* name = "";
+                if (lua_gettop(L) >= 8)
+                {
+                    if (lua_type(L, 8) == LUA_TNUMBER)
+                    {
+                        align = (int)lua_tointeger(L, 8);
+                        name = luaL_optstring(L, 9, "");
+                    }
+                    else if (lua_isstring(L, 8))
+                    {
+                        name = lua_tostring(L, 8);
+                    }
+                }
+                MyGUIBindings::validateWidgetSkin(type, skin);
+                const MyGUI::Align alignValue = MyGUI::Align((MyGUI::Align::Enum)align);
+                MyGUI::Widget* child = real
+                    ? parent->createWidgetRealT(type, skin, (float)luaL_checknumber(L, 4), (float)luaL_checknumber(L, 5),
+                        (float)luaL_checknumber(L, 6), (float)luaL_checknumber(L, 7), alignValue, name)
+                    : parent->createWidgetT(type, skin, (int)luaL_checkinteger(L, 4), (int)luaL_checkinteger(L, 5),
+                        (int)luaL_checkinteger(L, 6), (int)luaL_checkinteger(L, 7), alignValue, name);
+                if (!child)
+                {
+                    lua_pushnil(L);
+                    return 1;
+                }
+                MyGUIBindings::trackLuaCreatedWidget(L, child, parent);
+                return MyGUIBindings::pushWidget(L, child);
+            }
+
+            static int lua_compat_widgetCreateWidget(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:createWidget(type, skin, left, top, width, height, ...)",
+                    "Widget:createWidgetT(type, skin, left, top, width, height, align, name)");
+                return legacyCreateChild(L, false);
+            }
+
+            static int lua_compat_widgetCreateWidgetReal(lua_State* L)
+            {
+                warnWidgetAlias(L, "Widget:createWidgetReal(type, skin, left, top, width, height, ...)",
+                    "Widget:createWidgetRealT(type, skin, left, top, width, height, align, name)");
+                return legacyCreateChild(L, true);
+            }
+
+            // MyGUI.createButton, MyGUI.createButtonReal and the other typed factories. Upvalue 1 is
+            // the widget type, 2 the default skin, 3 the flags below.
+            enum LegacyFactoryFlags
+            {
+                LegacyFactory_Real = 1,
+                LegacyFactory_Caption = 2,
+                LegacyFactory_ValidateSkin = 4
+            };
+
+            static int lua_compat_typedFactory(lua_State* L)
+            {
+                const std::string type = lua_tostring(L, lua_upvalueindex(1));
+                const std::string defaultSkin = lua_tostring(L, lua_upvalueindex(2));
+                const int flags = (int)lua_tointeger(L, lua_upvalueindex(3));
+                const bool real = (flags & LegacyFactory_Real) != 0;
+                const char* method = real ? "createWidgetRealT" : "createWidgetT";
+                const std::string legacy = "MyGUI.create" + type + (real ? "Real" : "") + "(...)";
+                const std::string canonical = std::string("MyGUI.Gui.getInstance():") + method + "(\"" + type +
+                    "\", skin, coord, align, layer, name) or parent:" + method + "(\"" + type + "\", skin, coord, align, name)";
+                warnWidgetAlias(L, legacy.c_str(), canonical.c_str());
+
+                int startIdx = 1;
+                const char* caption = nullptr;
+                if ((flags & LegacyFactory_Caption) && lua_type(L, 1) == LUA_TSTRING && lua_type(L, 2) == LUA_TSTRING)
+                {
+                    caption = lua_tostring(L, 1);
+                    startIdx = 2;
+                }
+                MyGUIBindings::WidgetCreateParams p = MyGUIBindings::parseWidgetParams(L, startIdx, defaultSkin, real);
+                if (flags & LegacyFactory_ValidateSkin)
+                    MyGUIBindings::validateWidgetSkin(type, p.skin);
+                if (!MyGUI::Gui::getInstancePtr())
+                    return luaL_error(L, "MyGUI is not initialized");
+
+                MyGUI::Widget* widget = nullptr;
+                if (p.parent)
+                {
+                    widget = p.isRelative
+                        ? p.parent->createWidgetRealT(type, p.skin, p.relLeft, p.relTop, p.relWidth, p.relHeight, p.align, p.name)
+                        : p.parent->createWidgetT(type, p.skin, p.left, p.top, p.width, p.height, p.align, p.name);
+                }
+                else
+                {
+                    widget = p.isRelative
+                        ? MyGUI::Gui::getInstance().createWidgetRealT(type, p.skin, p.relLeft, p.relTop, p.relWidth, p.relHeight, p.align, p.layer, p.name)
+                        : MyGUI::Gui::getInstance().createWidgetT(type, p.skin, p.left, p.top, p.width, p.height, p.align, p.layer, p.name);
+                }
+                if (!widget)
+                {
+                    lua_pushnil(L);
+                    return 1;
+                }
+                if (caption)
+                    widget->setProperty("Caption", caption);
+                MyGUIBindings::trackLuaCreatedWidget(L, widget, p.parent);
+                return MyGUIBindings::pushWidget(L, widget);
+            }
+
+            // Upvalue 1 is the old global's name.
+            static int lua_compat_globalUpLayerItem(lua_State* L)
+            {
+                const std::string legacy = std::string("MyGUI.") + lua_tostring(L, lua_upvalueindex(1)) + "(widget)";
+                warnWidgetAlias(L, legacy.c_str(), "MyGUI.LayerManager.getInstance():upLayerItem(widget)");
+                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                if (MyGUI::LayerManager::getInstancePtr())
+                    MyGUI::LayerManager::getInstance().upLayerItem(widget);
+                return 0;
+            }
+
             static int lua_compat_resetKeyFocus(lua_State* L)
             {
                 if (MyGUI::InputManager::getInstancePtr())
@@ -1719,7 +2036,7 @@ namespace KenshiLua
 
             static int lua_compat_setPositionReal(lua_State* L)
             {
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 int vw = 1920, vh = 1080;
                 getViewportSize(vw, vh);
 
@@ -1779,7 +2096,7 @@ namespace KenshiLua
 
             static int lua_compat_getImageSize(lua_State* L)
             {
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w)
                 {
                     MyGUI::IntSize sz = w->getSize();
@@ -1922,8 +2239,8 @@ namespace KenshiLua
 
             static int lua_compat_attachToWidget(lua_State* L)
             {
-                MyGUI::Widget* self = WidgetBinding::getWidget(L, 1);
-                MyGUI::Widget* parent = WidgetBinding::getWidget(L, 2);
+                MyGUI::Widget* self = WidgetBinding::getInstance(L, 1);
+                MyGUI::Widget* parent = WidgetBinding::getInstance(L, 2);
                 if (self && parent)
                 {
                     MyGUI::IntPoint pp = parent->getPosition();
@@ -2008,7 +2325,7 @@ namespace KenshiLua
                 const char* val = luaL_tolstring(L, 2, &len);
                 const char* valStr = val ? val : "";
 
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w)
                 {
                     w->setProperty(prop, valStr);
@@ -2054,7 +2371,7 @@ namespace KenshiLua
                     }
                 }
 
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w && prop && w->isUserString(prop))
                 {
                     lua_pushstring(L, w->getUserString(prop).c_str());
@@ -2097,7 +2414,7 @@ namespace KenshiLua
                     }
                 }
 
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w && prop && w->isUserString(prop))
                 {
                     double d = atof(w->getUserString(prop).c_str());
@@ -2117,7 +2434,7 @@ namespace KenshiLua
                 bool b = lua_toboolean(L, 2) != 0;
                 const char* valStr = b ? "true" : "false";
 
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w)
                 {
                     w->setProperty(prop, valStr);
@@ -2165,7 +2482,7 @@ namespace KenshiLua
                     }
                 }
 
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w && prop && w->isUserString(prop))
                 {
                     bool b = (w->getUserString(prop) == "true");
@@ -2187,7 +2504,7 @@ namespace KenshiLua
                 char buf[64];
                 _snprintf(buf, sizeof(buf), "%d %d", width, height);
 
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w)
                 {
                     w->setProperty(prop, buf);
@@ -2235,7 +2552,7 @@ namespace KenshiLua
 
                 if (val.empty())
                 {
-                    MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                    MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                     if (w && prop && w->isUserString(prop))
                     {
                         val = w->getUserString(prop);
@@ -2254,7 +2571,7 @@ namespace KenshiLua
 
             static int lua_compat_setVisibleSmooth(lua_State* L)
             {
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w)
                 {
                     w->setVisible(lua_toboolean(L, 2) != 0);
@@ -2277,10 +2594,11 @@ namespace KenshiLua
 
             static int lua_compat_destroySmooth(lua_State* L)
             {
-                MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+                MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
                 if (w)
                 {
-                    return WidgetBinding::destroy(L);
+                    legacyDestroyWidget(w);
+                    return 0;
                 }
                 if (lua_istable(L, 1) || lua_isuserdata(L, 1))
                 {
@@ -2388,6 +2706,60 @@ namespace KenshiLua
                 installGlobalIfMissing("isPointerVisible", lua_compat_isPointerVisible);
                 installGlobalIfMissing("loadLayout", lua_compat_loadLayout);
                 installGlobalIfMissing("unloadLayout", lua_compat_unloadLayout);
+
+                // The typed factories (MyGUI.createButton, createButtonReal, ...) and the layer raise.
+                static const struct {
+                    const char* type;
+                    const char* defaultSkin;
+                    int flags;
+                } s_typedFactories[] = {
+                    { "Button", "Button", LegacyFactory_Caption | LegacyFactory_ValidateSkin },
+                    { "Window", "WindowCS", LegacyFactory_Caption | LegacyFactory_ValidateSkin },
+                    { "TextBox", "TextBox", LegacyFactory_Caption | LegacyFactory_ValidateSkin },
+                    { "EditBox", "EditBox", LegacyFactory_Caption | LegacyFactory_ValidateSkin },
+                    { "ListBox", "ListBox", LegacyFactory_ValidateSkin },
+                    { "ComboBox", "ComboBox", LegacyFactory_ValidateSkin },
+                    { "TabControl", "TabControl", 0 },
+                    { "MultiListBox", "MultiListBox", 0 },
+                    { "ScrollBar", "ScrollBarH", 0 },
+                    { "ScrollView", "ScrollView", 0 },
+                    { "ProgressBar", "ProgressBar", 0 },
+                    { "ImageBox", "ImageBox", 0 },
+                    { "ItemBox", "ItemBox", 0 },
+                    { "DDContainer", "DDContainer", 0 },
+                    { "Canvas", "Canvas", 0 },
+                    { "MenuBar", "MenuBar", 0 },
+                    { "PopupMenu", "PopupMenu", 0 }
+                };
+                for (size_t i = 0; i < sizeof(s_typedFactories) / sizeof(s_typedFactories[0]); ++i)
+                {
+                    for (int real = 0; real <= 1; ++real)
+                    {
+                        const std::string name = std::string("create") + s_typedFactories[i].type + (real ? "Real" : "");
+                        lua_getfield(L, -1, name.c_str());
+                        const bool missing = lua_isnil(L, -1);
+                        lua_pop(L, 1);
+                        if (!missing)
+                            continue;
+                        lua_pushstring(L, s_typedFactories[i].type);
+                        lua_pushstring(L, s_typedFactories[i].defaultSkin);
+                        lua_pushinteger(L, s_typedFactories[i].flags | (real ? LegacyFactory_Real : 0));
+                        lua_pushcclosure(L, lua_compat_typedFactory, 3);
+                        lua_setfield(L, -2, name.c_str());
+                    }
+                }
+                static const char* const s_upLayerItemGlobals[] = { "upLayerItem", "bringToFront" };
+                for (size_t i = 0; i < sizeof(s_upLayerItemGlobals) / sizeof(s_upLayerItemGlobals[0]); ++i)
+                {
+                    lua_getfield(L, -1, s_upLayerItemGlobals[i]);
+                    const bool missing = lua_isnil(L, -1);
+                    lua_pop(L, 1);
+                    if (!missing)
+                        continue;
+                    lua_pushstring(L, s_upLayerItemGlobals[i]);
+                    lua_pushcclosure(L, lua_compat_globalUpLayerItem, 1);
+                    lua_setfield(L, -2, s_upLayerItemGlobals[i]);
+                }
 
                 // createWidget adapter
                 lua_getfield(L, -1, "createWidget");
@@ -2600,6 +2972,75 @@ namespace KenshiLua
                     else
                     {
                         lua_pop(L, 1);
+                    }
+                }
+                lua_pop(L, 1);
+            }
+
+            // Invented Widget methods. Installed before the older shared shims below, which only fill
+            // names still missing, so these keep the old Widget behaviour of each name.
+            static const struct {
+                const char* name;
+                lua_CFunction fn;
+            } s_widgetMethodAliases[] = {
+                { "getCaption", lua_compat_widgetGetCaption },
+                { "setCaption", lua_compat_widgetSetCaption },
+                { "getRealPosition", lua_compat_widgetGetRealPosition },
+                { "getRealSize", lua_compat_widgetGetRealSize },
+                { "getRealCoord", lua_compat_widgetGetRealCoord },
+                { "getCoordReal", lua_compat_widgetGetCoordReal },
+                { "setCoordReal", lua_compat_widgetSetCoordReal },
+                { "getType", lua_compat_widgetGetType },
+                { "getLayerName", lua_compat_widgetGetLayerName },
+                { "getRootWidget", lua_compat_widgetGetRootWidget },
+                { "destroy", lua_compat_widgetDestroy },
+                { "bringToFront", lua_compat_widgetBringToFront },
+                { "createWidget", lua_compat_widgetCreateWidget },
+                { "createWidgetReal", lua_compat_widgetCreateWidgetReal }
+            };
+            luaL_getmetatable(L, "KenshiLua.MyGUI.Widget");
+            if (lua_istable(L, -1))
+            {
+                for (size_t i = 0; i < sizeof(s_widgetMethodAliases) / sizeof(s_widgetMethodAliases[0]); ++i)
+                {
+                    lua_pushcfunction(L, s_widgetMethodAliases[i].fn);
+                    lua_setfield(L, -2, s_widgetMethodAliases[i].name);
+                }
+            }
+            lua_pop(L, 1);
+
+            // The table, string and number forms of the value setters, on every widget class that
+            // binds its own C++ override of the setter.
+            static const struct {
+                const char* name;
+                int kind;
+            } s_valueSetters[] = {
+                { "setPosition", LegacyValue_Point },
+                { "setSize", LegacyValue_Size },
+                { "setCoord", LegacyValue_Coord },
+                { "setColour", LegacyValue_Colour }
+            };
+            for (size_t i = 0; i < sizeof(g_generatedWidgets) / sizeof(g_generatedWidgets[0]); ++i)
+            {
+                const std::string metatable = std::string("KenshiLua.MyGUI.") + g_generatedWidgets[i];
+                luaL_getmetatable(L, metatable.c_str());
+                if (lua_istable(L, -1))
+                {
+                    for (size_t j = 0; j < sizeof(s_valueSetters) / sizeof(s_valueSetters[0]); ++j)
+                    {
+                        lua_pushstring(L, s_valueSetters[j].name);
+                        lua_rawget(L, -2);
+                        if (lua_iscfunction(L, -1) && lua_tocfunction(L, -1) != lua_compat_widgetValueSetter)
+                        {
+                            lua_pushinteger(L, s_valueSetters[j].kind);
+                            lua_pushstring(L, g_generatedWidgets[i]);
+                            lua_pushcclosure(L, lua_compat_widgetValueSetter, 3);
+                            lua_setfield(L, -2, s_valueSetters[j].name);
+                        }
+                        else
+                        {
+                            lua_pop(L, 1);
+                        }
                     }
                 }
                 lua_pop(L, 1);

@@ -51,9 +51,9 @@
 #include "Bindings/MyGUI/TextBoxBinding.h"
 #include "Bindings/MyGUI/TextureUsageBinding.h"
 #include "Bindings/MyGUI/VertexColourTypeBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/WidgetStyleBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h"
-#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -61,6 +61,7 @@ namespace KenshiLua
 void registerManual_MyGUI(lua_State* L);
 void registerManual_Gui(lua_State* L);
 void registerManual_LayerManager(lua_State* L);
+void registerManual_Widget(lua_State* L);
 
 static void registerInheritance(lua_State* L)
 {
@@ -139,6 +140,8 @@ void MyGUIBindings::registerAll(lua_State* L)
     TextBoxBinding::registerBinding(L);
     TextureUsageBinding::registerBinding(L);
     VertexColourTypeBinding::registerBinding(L);
+    WidgetBinding::registerBinding(L);
+    registerManual_Widget(L);
     WidgetStyleBinding::registerBinding(L);
     WindowBinding::registerBinding(L);
     registerInheritance(L);

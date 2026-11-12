@@ -14,6 +14,7 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/ListBoxBinding.h"
@@ -676,7 +677,7 @@ int ManagementScreenBinding::addButtonPress(lua_State* L)
 {
     ManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ManagementScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int a2 = (int)luaL_checkinteger(L, 3);
     int a3 = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton a4 = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -688,7 +689,7 @@ int ManagementScreenBinding::removeButtonPress(lua_State* L)
 {
     ManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ManagementScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int a2 = (int)luaL_checkinteger(L, 3);
     int a3 = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton a4 = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -700,7 +701,7 @@ int ManagementScreenBinding::mouseOverCallback(lua_State* L)
 {
     ManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ManagementScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int a2 = (int)luaL_checkinteger(L, 3);
     int a3 = (int)luaL_checkinteger(L, 4);
     instance->mouseOverCallback(sender, a2, a3);

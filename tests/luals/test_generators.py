@@ -1095,21 +1095,11 @@ class BindingInventoryTests(unittest.TestCase):
     def test_local_mygui_inheritance_is_inventoried(self):
         inventory = generate_binding_inventory.build_inventory()
         bindings = {entry["binding"]: entry for entry in inventory["classes"]}
-        # The generated widgets parent as in C++, the hand-written Widget included.
+        # The generated widgets parent as in C++.
         self.assertEqual("TextBoxBinding", bindings["ButtonBinding"]["parent_binding"])
         self.assertEqual("EditBoxBinding", bindings["ComboBoxBinding"]["parent_binding"])
         self.assertEqual("TextBoxBinding", bindings["WindowBinding"]["parent_binding"])
         self.assertEqual("WidgetBinding", bindings["TextBoxBinding"]["parent_binding"])
-
-    def test_custom_mygui_properties_are_inventoried(self):
-        inventory = generate_binding_inventory.build_inventory()
-        bindings = {entry["binding"]: entry for entry in inventory["classes"]}
-        expected = {
-            "WidgetBinding": {"alpha", "caption", "enabled", "visible"},
-        }
-        for binding, property_names in expected.items():
-            actual = {prop["name"] for prop in bindings[binding]["properties"]}
-            self.assertTrue(property_names.issubset(actual), binding)
 
     def test_runtime_global_functions_are_inventoried(self):
         inventory = generate_binding_inventory.build_inventory()

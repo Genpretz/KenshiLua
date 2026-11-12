@@ -3,6 +3,7 @@
 #include "TitleScreenBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Gui/GUIWindowBinding.h"
 #include "Bindings/Kenshi/Gui/NewGameWindowBinding.h"
 
@@ -26,14 +27,14 @@ static int TitleScreen_get_creditsPanel(lua_State* L)
 {
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->creditsPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->creditsPanel, WidgetBinding::getMetatableName());
 }
 
 static int TitleScreen_get_creditsText(lua_State* L)
 {
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->creditsText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->creditsText, WidgetBinding::getMetatableName());
 }
 
 static int TitleScreen_get_creditsLoaded(lua_State* L)
@@ -81,7 +82,7 @@ static int TitleScreen_set_creditsPanel(lua_State* L)
 {
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
-    instance->creditsPanel = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::Widget*)checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->creditsPanel = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::Widget*)checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -89,7 +90,7 @@ static int TitleScreen_set_creditsText(lua_State* L)
 {
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
-    instance->creditsText = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::TextBox*)checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->creditsText = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::TextBox*)checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -180,7 +181,7 @@ int TitleScreenBinding::loadGame(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->loadGame(sender);
     return 0;
 }
@@ -190,7 +191,7 @@ int TitleScreenBinding::importGame(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->importGame(sender);
     return 0;
 }
@@ -200,7 +201,7 @@ int TitleScreenBinding::showOptions(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->showOptions(sender);
     return 0;
 }
@@ -210,7 +211,7 @@ int TitleScreenBinding::credits(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->credits(sender);
     return 0;
 }
@@ -220,7 +221,7 @@ int TitleScreenBinding::exitGame(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->exitGame(sender);
     return 0;
 }
@@ -230,7 +231,7 @@ int TitleScreenBinding::continueGame(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->continueGame(sender);
     return 0;
 }
@@ -240,8 +241,8 @@ int TitleScreenBinding::hover(lua_State* L)
     TitleScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TitleScreen is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
-    MyGUI::Widget* a2 = lua_isnoneornil(L, 3) ? nullptr : checkObject<MyGUI::Widget>(L, 3, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
+    MyGUI::Widget* a2 = lua_isnoneornil(L, 3) ? nullptr : checkObject<MyGUI::Widget>(L, 3, WidgetBinding::getMetatableName());
     instance->hover(sender, a2);
     return 0;
 }

@@ -44,7 +44,7 @@ end
 ---@field husbandryPanel MyGUI.Widget|nil
 ---@field infoText table<string, string>
 ---@field portrait MyGUI.ImageBox|nil
----@field nameText MyGUI.Widget|nil
+---@field nameText MyGUI.TextBox|nil
 ---@field productsArea MyGUI.ScrollView|nil
 ---@field viewWidth number
 ---@field viewHeight number
@@ -86,7 +86,7 @@ local function captureLayoutCoords(widget, prefix, out)
     for i = 0, widget:getChildCount() - 1 do
         local child = widget:getChildAt(i)
         if startsWith(child:getName(), prefix) then
-            local left, top, width, height = child:getRealCoord()
+            local left, top, width, height = AH.realCoord(child)
             out[#out + 1] = {
                 widget = child,
                 left = left,
@@ -150,7 +150,8 @@ local function reflowWindow(root, position, layoutCoords)
 end
 
 local function rememberWindowPosition(root, viewWidth, viewHeight)
-    local left, top = root:getPosition()
+    local position = root:getPosition()
+    local left, top = position.left, position.top
     if not viewWidth or not viewHeight then
         viewWidth, viewHeight = currentViewSize()
     end
@@ -377,21 +378,21 @@ local function fillInfoPanel(panel, cacheKey, lines)
     state.infoText[cacheKey] = text
 
     while panel:getChildCount() > 0 do
-        panel:getChildAt(0):destroy()
+        MyGUI.Gui.getInstance():destroyWidget(panel:getChildAt(0))
     end
 
     local rowCount = math.max(#lines, 1)
     local rowHeight = 1 / rowCount
     for i = 1, #lines do
         local rowTop = (i - 1) * rowHeight
-        local key = assert(panel:createWidget(
+        local key = assert(panel:createWidgetT(
             "TextBox", "Kenshi_TextboxStandardText", 0, 0, 1, 1,
             MyGUI.Align.Default, state.prefix .. cacheKey .. "Key" .. i))
         key:setRealCoord(0, rowTop, 0.48, rowHeight)
         key:setProperty("TextAlign", "Left VCenter")
         key:setCaption(lines[i][1])
 
-        local value = assert(panel:createWidget(
+        local value = assert(panel:createWidgetT(
             "TextBox", "Kenshi_TextboxStandardText", 0, 0, 1, 1,
             MyGUI.Align.Default, state.prefix .. cacheKey .. "Value" .. i))
         value:setRealCoord(0.48, rowTop, 0.52, rowHeight)
@@ -450,14 +451,14 @@ local function destroyWindow()
         end
         windowState.layout = nil
     elseif AH.husbandryWindow then
-        pcall(function() AH.husbandryWindow:destroy() end)
+        pcall(function() MyGUI.Gui.getInstance():destroyWidget(AH.husbandryWindow) end)
     end
     AH.husbandryWindow = nil
     windowState = nil
 end
 
 local function createLabel(parent, x, y, w, h, name)
-    local lbl = assert(parent:createWidget(
+    local lbl = assert(parent:createWidgetT(
         "TextBox", "Kenshi_TextboxStandardText", x, y, w, h, MyGUI.Align.Default, name))
     lbl:setProperty("TextAlign", "Left VCenter")
     return lbl
@@ -485,7 +486,7 @@ local function rebuildProducts(entry)
         local child = productsArea:getChildAt(0)
         -- The child count above guarantees that index 0 exists.
         ---@cast child -nil
-        child:destroy()
+        MyGUI.Gui.getInstance():destroyWidget(child)
     end
 
     local products = (entry.def and entry.def.products) or {}
@@ -508,9 +509,9 @@ local function rebuildProducts(entry)
     local viewCoord = productsArea:getViewCoord()
     local canvasWidth, viewHeight = viewCoord.width, viewCoord.height
     if canvasWidth <= 0 or viewHeight <= 0 then
-        local _, _, productsWidth, productsHeight = productsArea:getCoord()
-        canvasWidth = math.max(productsWidth, 1)
-        viewHeight = math.max(productsHeight, 1)
+        local productsCoord = productsArea:getCoord()
+        canvasWidth = math.max(productsCoord.width, 1)
+        viewHeight = math.max(productsCoord.height, 1)
     end
 
     local contentRows = math.max(rowCount, 1)
@@ -539,9 +540,9 @@ local function rebuildProducts(entry)
         local rowTop = (i - 1) * rowStep
         local status = createLabel(productsArea, 0, rowTop, statusWidth, rowHeight,
             "AH_ProductStatus" .. i)
-        local button = assert(productsArea:createWidget(
+        local button = assert(productsArea:createWidgetT(
             "Button", "Kenshi_Button2", buttonLeft, rowTop,
-            buttonWidth, rowHeight, align, "AH_ProductHarvest" .. i))
+            buttonWidth, rowHeight, align, "AH_ProductHarvest" .. i)) --[[@as MyGUI.Button]]
         button:setCaption("Harvest")
         button:on("eventMouseButtonClick", function()
             if windowState ~= state or state.target ~= targetHandle then
@@ -597,7 +598,8 @@ function AH.openHusbandryWindow(targetHandle, harvesterHandle)
     end
 
     if windowState and AH.husbandryWindow and AH.husbandryWindow:getVisible() then
-        local left, top = AH.husbandryWindow:getPosition()
+        local position = AH.husbandryWindow:getPosition()
+        local left, top = position.left, position.top
         windowState.viewWidth, windowState.viewHeight, windowState.layoutScale =
             reflowWindow(AH.husbandryWindow, {
             left = left,
@@ -663,7 +665,7 @@ function AH.openHusbandryWindow(targetHandle, harvesterHandle)
     local portrait = find("AH_Portrait")
     ---@cast portrait MyGUI.ImageBox|nil
     state.portrait = portrait
-    state.nameText = find("AH_Name")
+    state.nameText = find("AH_Name") --[[@as MyGUI.TextBox?]]
 
     local generalArea = assert(find("AH_GeneralInfoArea"),
         "Husbandry layout missing AH_GeneralInfoArea")
@@ -736,29 +738,30 @@ local function addMenuRow(menuGUI, targetHandle, harvesterHandle)
 
     local count = ol:getChildCount()
     local oc, bc = menuGUI.optionCoords, menuGUI.buttonCoords
-    local _, _, olw, olh = ol:getCoord()
+    local olCoord = ol:getCoord()
+    local olw, olh = olCoord.width, olCoord.height
     local rowTop, rowH = 0, oc.height
     -- Match the engine's own buttons by copying the first row's button coordinates;
     -- rows without a value column stretch the button wider than buttonCoords.
     local bl, bt, bw, bh = bc.left, bc.top, olw - 2 * bc.left, bc.height
     if count > 0 then
-        local _, t, _, h = ol:getChildAt(count - 1):getCoord()
-        rowTop, rowH = t + h, h
+        local last = ol:getChildAt(count - 1):getCoord()
+        rowTop, rowH = last.top + last.height, last.height
         local first = ol:getChildAt(0)
         if first:getChildCount() > 0 then
-            bl, bt, bw, bh = first:getChildAt(0):getCoord()
+            local firstButton = first:getChildAt(0):getCoord()
+            bl, bt, bw, bh = firstButton.left, firstButton.top, firstButton.width, firstButton.height
         end
     end
 
     local align = MyGUI.Align.Default
-    local row = ol:createWidget("Widget", "PanelEmpty", 0, rowTop, olw, rowH, align, ROW_NAME)
-    local button = row:createWidget("Button", "Kenshi_Button1", bl, bt, bw, bh, align, BUTTON_NAME)
+    local row = ol:createWidgetT("Widget", "PanelEmpty", 0, rowTop, olw, rowH, align, ROW_NAME)
+    local button = row:createWidgetT("Button", "Kenshi_Button1", bl, bt, bw, bh, align, BUTTON_NAME)
     button:setCaption("Husbandry")
 
-    local _, _, mw, mh = main:getCoord()
-    main:setSize(mw, mh + rowH)
-    local _, _, _, olh2 = ol:getCoord()
-    if olh2 < olh + rowH then
+    local mainSize = main:getSize()
+    main:setSize(mainSize.width, mainSize.height + rowH)
+    if ol:getHeight() < olh + rowH then
         ol:setSize(olw, olh + rowH)
     end
 
@@ -837,7 +840,8 @@ local function onFrame()
         local ok, err = pcall(function()
             local viewWidth, viewHeight = currentViewSize()
             if viewWidth ~= windowState.viewWidth or viewHeight ~= windowState.viewHeight then
-                local left, top = w:getPosition()
+                local position = w:getPosition()
+                local left, top = position.left, position.top
                 windowState.viewWidth, windowState.viewHeight, windowState.layoutScale =
                     reflowWindow(w, {
                     left = left,
@@ -872,7 +876,7 @@ local function shutdown()
     -- Look up the row again: the engine may already have destroyed the menu.
     local row = MyGUI.Gui.getInstance():findWidgetT(ROW_NAME, false)
     if row then
-        row:destroy()
+        MyGUI.Gui.getInstance():destroyWidget(row)
     end
     destroyWindow()
 end

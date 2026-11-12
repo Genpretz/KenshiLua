@@ -4,6 +4,7 @@
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/Gui/ToolTipBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 
 namespace KenshiLua
@@ -26,7 +27,7 @@ static int ToolTipFixed_set_parentPanel(lua_State* L)
 {
     ToolTipFixed* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipFixed is nil");
-    instance->parentPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->parentPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -89,7 +90,7 @@ int ToolTipFixedBinding::clear(lua_State* L)
 {
     ToolTipFixed* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipFixed is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->clear(widget);
     return 0;
 }
@@ -98,7 +99,7 @@ int ToolTipFixedBinding::_NV_clear(lua_State* L)
 {
     ToolTipFixed* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipFixed is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_NV_clear(widget);
     return 0;
 }
@@ -134,7 +135,7 @@ int ToolTipFixedBinding::_setup(lua_State* L)
 {
     ToolTipFixed* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipFixed is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_setup(widget);
     return 0;
 }
@@ -143,7 +144,7 @@ int ToolTipFixedBinding::_NV__setup(lua_State* L)
 {
     ToolTipFixed* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipFixed is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_NV__setup(widget);
     return 0;
 }
@@ -152,7 +153,7 @@ int ToolTipFixedBinding::mouseMoved(lua_State* L)
 {
     ToolTipFixed* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipFixed is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     instance->mouseMoved(sender, left, top);

@@ -4,6 +4,7 @@
 #include "BaseLayoutBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 
 namespace KenshiLua
 {
@@ -20,7 +21,7 @@ static int ResourceLinePanel_get_button(lua_State* L)
 {
     ResourceLinePanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ResourceLinePanel is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->button, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->button, WidgetBinding::getMetatableName());
 }
 
 // --- Setters for ResourceLinePanel ---
@@ -30,7 +31,7 @@ int ResourceLinePanelBinding::getWidget(lua_State* L)
     if (!instance) return luaL_error(L, "ResourceLinePanel is nil");
 
     MyGUI::Widget* result = ((wraps::BaseLayout*)instance)->mMainWidget;
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 

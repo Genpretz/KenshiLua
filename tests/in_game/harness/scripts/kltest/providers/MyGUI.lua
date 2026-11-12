@@ -21,10 +21,10 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            return MyGUI.createButton("Kenshi_Button1", 0, 0, 100, 24, "kltest_baseline_button")
+            return MyGUI.Gui.getInstance():createWidgetT("Button", "Kenshi_Button1", 0, 0, 100, 24, MyGUI.Align.Default, "Window", "kltest_baseline_button")
         end,
         cleanup = function(_ctx, _providers, instance)
-            instance:destroy()
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.Canvas"] = {
@@ -75,10 +75,10 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            return MyGUI.createEditBox("Kenshi_EditBox", 0, 0, 100, 24, "kltest_baseline_editbox")
+            return MyGUI.Gui.getInstance():createWidgetT("EditBox", "Kenshi_EditBox", 0, 0, 100, 24, MyGUI.Align.Default, "Window", "kltest_baseline_editbox")
         end,
         cleanup = function(_ctx, _providers, instance)
-            instance:destroy()
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.EnumeratorLayerSnapshot"] = {
@@ -212,10 +212,10 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            return MyGUI.createListBox("Kenshi_ListBox", 0, 0, 100, 60, "kltest_baseline_listbox")
+            return MyGUI.Gui.getInstance():createWidgetT("ListBox", "Kenshi_ListBox", 0, 0, 100, 60, MyGUI.Align.Default, "Window", "kltest_baseline_listbox")
         end,
         cleanup = function(_ctx, _providers, instance)
-            instance:destroy()
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.MenuBar"] = {
@@ -328,10 +328,10 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            return MyGUI.createTextBox("Kenshi_TextboxPaintedText", 0, 0, 100, 24, "kltest_baseline_textbox")
+            return MyGUI.Gui.getInstance():createWidgetT("TextBox", "Kenshi_TextboxPaintedText", 0, 0, 100, 24, MyGUI.Align.Default, "Window", "kltest_baseline_textbox")
         end,
         cleanup = function(_ctx, _providers, instance)
-            instance:destroy()
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.Widget"] = {
@@ -341,17 +341,17 @@ M.types = {
             return MyGUI.Gui.getInstance():createWidgetT("Widget", "PanelEmpty", 0, 0, 16, 16, MyGUI.Align.Default, "Window", "kltest_baseline_widget")
         end,
         cleanup = function(_ctx, _providers, instance)
-            instance:destroy()
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.Window"] = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            return MyGUI.createWindow("Kenshi_WindowCX", 0, 0, 200, 150, "kltest_baseline_window")
+            return MyGUI.Gui.getInstance():createWidgetT("Window", "Kenshi_WindowCX", 0, 0, 200, 150, MyGUI.Align.Default, "Window", "kltest_baseline_window")
         end,
         cleanup = function(_ctx, _providers, instance)
-            instance:destroy()
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
 }

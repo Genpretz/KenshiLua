@@ -3,6 +3,7 @@
 #include "SliderBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 
 namespace KenshiLua
 {
@@ -27,21 +28,21 @@ static int Slider_get_mScrollbar(lua_State* L)
 {
     Slider* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Slider is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mScrollbar, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mScrollbar, WidgetBinding::getMetatableName());
 }
 
 static int Slider_get_mSliderName(lua_State* L)
 {
     Slider* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Slider is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mSliderName, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mSliderName, WidgetBinding::getMetatableName());
 }
 
 static int Slider_get_mSliderValue(lua_State* L)
 {
     Slider* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Slider is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mSliderValue, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mSliderValue, WidgetBinding::getMetatableName());
 }
 
 static int Slider_get_mLoValue(lua_State* L)

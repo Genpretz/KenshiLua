@@ -1294,7 +1294,7 @@ int ForgottenGUIBinding::createDatapanel(lua_State* L)
     {
         // createDatapanel(name, win, scrolls)
         const char* name = luaL_checkstring(L, 2);
-        MyGUI::Widget* win = WidgetBinding::getWidget(L, 3);
+        MyGUI::Widget* win = WidgetBinding::getInstance(L, 3);
         if (!win) return luaL_argerror(L, 3, "ForgottenGUI:createDatapanel expects a MyGUI widget");
         bool scrolls = lua_toboolean(L, 4) != 0;
         DatapanelGUI* result = instance->createDatapanel(name, win, scrolls);
@@ -1381,7 +1381,7 @@ int ForgottenGUIBinding::widgetHasMouse(lua_State* L)
     ForgottenGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ForgottenGUI is nil");
 
-    MyGUI::Widget* w = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* w = WidgetBinding::getInstance(L, 2);
     bool result = instance->widgetHasMouse(w);
     lua_pushboolean(L, result ? 1 : 0);
     return 1;
@@ -1392,7 +1392,7 @@ int ForgottenGUIBinding::destroyWidget(lua_State* L)
     ForgottenGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ForgottenGUI is nil");
 
-    MyGUI::Widget* w = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* w = WidgetBinding::getInstance(L, 2);
     instance->destroyWidget(w);
     return 0;
 }
@@ -1424,7 +1424,7 @@ int ForgottenGUIBinding::keepWindownOnScreen(lua_State* L)
     ForgottenGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ForgottenGUI is nil");
 
-    MyGUI::Widget* win = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* win = WidgetBinding::getInstance(L, 2);
     instance->keepWindownOnScreen(win);
     return 0;
 }

@@ -4,6 +4,7 @@
 #include "ProspectingWindowBinding.h"
 #include "BaseLayoutBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h" 
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/Gui/DatapanelGUIBinding.h"
@@ -259,7 +260,7 @@ int ProspectingWindowBinding::resourceSelected(lua_State* L)
     ProspectingWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ProspectingWindow is nil");
 
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->resourceSelected(widget);
     return 0;
 }

@@ -5,16 +5,14 @@
 ## Overview
 
 The **MyGUI** subsystem in KenshiLua provides a comprehensive set of UI bindings for creating and managing game user interfaces. It offers:
-- **Global Factory & Utility Functions**: Convenient `MyGUI.createButton(...)`, `MyGUI.createWindow(...)`, etc.
-- **Pixel & Relative Coordinates**: Precise integer pixel positioning or resolution-independent relative positioning (`0.0` to `1.0`).
+- **Widget creation as in C++**: `MyGUI.Gui.getInstance():createWidgetT(type, skin, coord, align, layer, name)` creates a root widget and `parent:createWidgetT(type, skin, coord, align, name)` a child. The `createWidgetRealT` forms take fractions (`0.0` to `1.0`) of the screen or the parent. `MyGUI.Gui.getInstance():destroyWidget(widget)` destroys a widget and its children.
 - **Rich Object-Oriented Widgets**: Full support for buttons, textboxes, editboxes, windows, scrollbars, listboxes, comboboxes, tab controls, menus, and canvases.
-- **Metatable Inheritance**: Child widgets inherit all base properties and methods from `MyGUI.Widget` (e.g. `setCaption`, `setPosition`, `setVisible`, `destroy`, `on`, `off`).
+- **Metatable Inheritance**: Child widgets inherit every method of `MyGUI.Widget` (e.g. `setPosition`, `getCoord`, `setVisible`, `getParent`, `on`, `off`).
 - **Lifecycle Safety**: All widgets instantiated from Lua are tracked automatically and cleaned up upon script reload or shutdown.
-- **Event Callbacks**: Unified event registration via `widget:on(eventType, handler)` and `widget:off(idOrEvent)` supporting clicks, text edits, drag/scroll, keys, and focus changes.
 
 ### Calling Conventions
 
-Classes are moving one at a time to bindings generated from MyGUI's C++ headers. A generated class follows the C++ API, with these rules:
+The classes are generated from MyGUI's C++ headers and follow the C++ API, with these rules:
 - **Arguments a call fills**: as in C++, pass the object and the call fills it.
 - **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++.
 - **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.
@@ -24,6 +22,7 @@ Classes are moving one at a time to bindings generated from MyGUI's C++ headers.
 - **Item data**: MyGUI's `Any` item data has no Lua form. A member whose last arguments are item data with a default is bound without them, as a C++ call may stop before a defaulted argument (`listBox:addItem(name)`); `setItemDataAt` and `getItemDataAt` are not bound.
 - **Overloads Lua cannot tell apart**: when two C++ overloads take the same Lua values at one argument count, that count raises an error naming the forms and the other counts still work. Enums are integers in Lua, so `Canvas:createTexture(width, height, mode)` collides with `createTexture(mode, usage, format)`; pass `MyGUI.IntSize(width, height)` or add the usage.
 - **Widget results**: a widget a call returns has the metatable of its actual class, whatever class C++ declares, so a `MenuControl` result can be a `MyGUI.PopupMenu`.
+- **Widget events** (differs from C++): C++ widgets expose events as delegate members (`eventMouseButtonClick += ...`), which Lua cannot express. `widget:on(eventName, handler)` attaches a function and returns its callback id (`registerCallback` is the same), and `widget:off(idOrEventName)` releases it. The [Event Callbacks Reference](#event-callbacks-reference) lists the events and their arguments.
 
 ```text
 +-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+
@@ -81,7 +80,6 @@ Widgets created later, in response to something the player does, do not need thi
 ## Table of Contents
 
 - [When to create widgets](#when-to-create-widgets)
-- [Global API (`MyGUI.*`)](#global-api-mygui)
 - [Core Types](#core-types)
   - [`IntPoint`](#intpoint)
   - [`IntSize`](#intsize)
@@ -148,50 +146,6 @@ Widgets created later, in response to something the player does, do not need thi
   - [`MyGUI.WidgetStyle`](#myguiwidgetstyle)
 
 ---
-
-## Global API (`MyGUI.*`)
-
-These helper functions are available directly on the global `MyGUI` table.
-
-### Functions
-| Function | Parameters | Return Type | Description / Example |
-|---|---|---|---|
-| `createButton` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `Button` | `MyGUI.createButton(skin, left, top, width, height, name, parentOrLayer)` |
-| `createButtonReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `Button` | `MyGUI.createButtonReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createWindow` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, layer: string` | `Window` | `MyGUI.createWindow(skin, left, top, width, height, name, layer)` |
-| `createWindowReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, layer: string` | `Window` | `MyGUI.createWindowReal(skin, left, top, width, height, name, layer)` |
-| `createTextBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `TextBox` | `MyGUI.createTextBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createTextBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `TextBox` | `MyGUI.createTextBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createEditBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `EditBox` | `MyGUI.createEditBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createEditBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `EditBox` | `MyGUI.createEditBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createListBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ListBox` | `MyGUI.createListBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createListBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ListBox` | `MyGUI.createListBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createComboBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ComboBox` | `MyGUI.createComboBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createComboBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ComboBox` | `MyGUI.createComboBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createTabControl` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `TabControl` | `MyGUI.createTabControl(skin, left, top, width, height, name, parentOrLayer)` |
-| `createTabControlReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `TabControl` | `MyGUI.createTabControlReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createMultiListBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `MultiListBox` | `MyGUI.createMultiListBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createMultiListBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `MultiListBox` | `MyGUI.createMultiListBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createScrollBar` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ScrollBar` | `MyGUI.createScrollBar(skin, left, top, width, height, name, parentOrLayer)` |
-| `createScrollBarReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ScrollBar` | `MyGUI.createScrollBarReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createScrollView` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ScrollView` | `MyGUI.createScrollView(skin, left, top, width, height, name, parentOrLayer)` |
-| `createScrollViewReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ScrollView` | `MyGUI.createScrollViewReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createProgressBar` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ProgressBar` | `MyGUI.createProgressBar(skin, left, top, width, height, name, parentOrLayer)` |
-| `createProgressBarReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ProgressBar` | `MyGUI.createProgressBarReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createImageBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ImageBox` | `MyGUI.createImageBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createImageBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ImageBox` | `MyGUI.createImageBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createItemBox` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `ItemBox` | `MyGUI.createItemBox(skin, left, top, width, height, name, parentOrLayer)` |
-| `createItemBoxReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `ItemBox` | `MyGUI.createItemBoxReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createDDContainer` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `DDContainer` | `MyGUI.createDDContainer(skin, left, top, width, height, name, parentOrLayer)` |
-| `createDDContainerReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `DDContainer` | `MyGUI.createDDContainerReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createCanvas` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `Canvas` | `MyGUI.createCanvas(skin, left, top, width, height, name, parentOrLayer)` |
-| `createCanvasReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `Canvas` | `MyGUI.createCanvasReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createMenuBar` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `MenuBar` | `MyGUI.createMenuBar(skin, left, top, width, height, name, parentOrLayer)` |
-| `createMenuBarReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `MenuBar` | `MyGUI.createMenuBarReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `createPopupMenu` | `skin: string, left: integer, top: integer, width: integer, height: integer, name: string, parentOrLayer: string or Widget` | `PopupMenu` | `MyGUI.createPopupMenu(skin, left, top, width, height, name, parentOrLayer)` |
-| `createPopupMenuReal` | `skin: string, left: number, top: number, width: number, height: number, name: string, parentOrLayer: string or Widget` | `PopupMenu` | `MyGUI.createPopupMenuReal(skin, left, top, width, height, name, parentOrLayer)` |
-| `upLayerItem` | `widget: Widget` | `void` | `MyGUI.upLayerItem(widget)` |
-| `bringToFront` | `widget: Widget` | `void` | `MyGUI.bringToFront(widget)` |
 
 ## Core Types
 
@@ -604,105 +558,101 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 > [!NOTE]
 > All widget classes (Button, EditBox, Window, etc.) inherit all properties and methods from `MyGUI.Widget`.
 
-#### Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `caption` | `string` | RW | `w.caption = 'Title'` |
-| `visible` | `boolean` | RW | `w.visible = true` |
-| `enabled` | `boolean` | RW | `w.enabled = false` |
-| `alpha` | `number` | RW | `w.alpha = 0.85` |
-| `align` | `Align` | RW | `w.align = MyGUI.Align.Center` |
-| `position` | `IntPoint` | RW | `w.position = MyGUI.IntPoint(100, 50)` |
-| `size` | `IntSize` | RW | `w.size = MyGUI.IntSize(200, 100)` |
-| `coord` | `IntCoord` | RW | `w.coord = MyGUI.IntCoord(10, 10, 300, 200)` |
-| `pointer` | `string` | RW | `w.pointer = 'hand'` |
-| `depth` | `integer` | RW | `w.depth = 10` |
-| `needKeyFocus` | `boolean` | RW | `w.needKeyFocus = true` |
-| `needMouseFocus` | `boolean` | RW | `w.needMouseFocus = true` |
-| `inheritsAlpha` | `boolean` | RW | `w.inheritsAlpha = true` |
-| `inheritsPick` | `boolean` | RW | `w.inheritsPick = false` |
-| `maskPick` | `boolean` | RW | `w.maskPick = false` |
-| `widgetStyle` | `WidgetStyle` | RW | `w.widgetStyle = MyGUI.WidgetStyle.Popup` |
-| `name` | `string` | R | `local name = w.name` |
-| `type` | `string` | R | `local typeName = w.type` |
-| `layerName` | `string` | R | `local layer = w.layerName` |
-| `parent` | `Widget` | R | `local parent = w.parent` |
-| `rootWidget` | `Widget` | R | `local root = w.rootWidget` |
-| `childCount` | `integer` | R | `local count = w.childCount` |
-
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setPosition` | `x: integer, y: integer` | `void` | `w:setPosition(x, y)` |
-| `getPosition` | `` | `integer, integer` | `w:getPosition()` |
-| `setSize` | `width: integer, height: integer` | `void` | `w:setSize(width, height)` |
-| `getSize` | `` | `integer, integer` | `w:getSize()` |
-| `setCoord` | `left: integer, top: integer, width: integer, height: integer` | `void` | `w:setCoord(left, top, width, height)` |
-| `getCoord` | `` | `integer, integer, integer, integer` | `w:getCoord()` |
-| `setRealPosition` | `left: number, top: number` | `void` | `w:setRealPosition(left, top)` |
-| `getRealPosition` | `` | `integer, integer` | `w:getRealPosition()` |
-| `setRealSize` | `width: number, height: number` | `void` | `w:setRealSize(width, height)` |
-| `getRealSize` | `` | `integer, integer` | `w:getRealSize()` |
-| `setRealCoord` | `left: number, top: number, width: number, height: number` | `void` | `w:setRealCoord(left, top, width, height)` |
-| `getRealCoord` | `` | `integer, integer, integer, integer` | `w:getRealCoord()` |
-| `setCoordReal` | `left: number, top: number, width: number, height: number` | `void` | `w:setCoordReal(left, top, width, height)` |
-| `getCoordReal` | `` | `integer, integer, integer, integer` | `w:getCoordReal()` |
-| `setVisible` | `v: boolean` | `void` | `w:setVisible(v)` |
+| `getTypeName` | `` | `string` | `w:getTypeName()` |
+| `createWidgetT` | `_type: string, _skin: string, _coord: MyGUI.IntCoord, _align: MyGUI.Align, _name?: string` | `MyGUI.Widget\|nil` | `w:createWidgetT(_type, _skin, _coord, _align, _name?)` |
+| `createWidgetT` | `_style: MyGUI.WidgetStyle, _type: string, _skin: string, _coord: MyGUI.IntCoord, _align: MyGUI.Align, _layer?: string, _name?: string` | `MyGUI.Widget\|nil` | `w:createWidgetT(_style, _type, _skin, _coord, _align, _layer?, _name?)` |
+| `createWidgetT` | `_type: string, _skin: string, _left: integer, _top: integer, _width: integer, _height: integer, _align: MyGUI.Align, _name?: string` | `MyGUI.Widget\|nil` | `w:createWidgetT(_type, _skin, _left, _top, _width, _height, _align, _name?)` |
+| `createWidgetRealT` | `_type: string, _skin: string, _coord: MyGUI.FloatCoord, _align: MyGUI.Align, _name?: string` | `MyGUI.Widget\|nil` | `w:createWidgetRealT(_type, _skin, _coord, _align, _name?)` |
+| `createWidgetRealT` | `_type: string, _skin: string, _left: number, _top: number, _width: number, _height: number, _align: MyGUI.Align, _name?: string` | `MyGUI.Widget\|nil` | `w:createWidgetRealT(_type, _skin, _left, _top, _width, _height, _align, _name?)` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `w:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `w:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `w:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `w:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `w:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `w:setCoord(_left, _top, _width, _height)` |
+| `setRealPosition` | `_value: MyGUI.FloatPoint` | `void` | `w:setRealPosition(_value)` |
+| `setRealPosition` | `_left: number, _top: number` | `void` | `w:setRealPosition(_left, _top)` |
+| `setRealSize` | `_value: MyGUI.FloatSize` | `void` | `w:setRealSize(_value)` |
+| `setRealSize` | `_width: number, _height: number` | `void` | `w:setRealSize(_width, _height)` |
+| `setRealCoord` | `_value: MyGUI.FloatCoord` | `void` | `w:setRealCoord(_value)` |
+| `setRealCoord` | `_left: number, _top: number, _width: number, _height: number` | `void` | `w:setRealCoord(_left, _top, _width, _height)` |
+| `getName` | `` | `string` | `w:getName()` |
+| `setVisible` | `_value: boolean` | `void` | `w:setVisible(_value)` |
 | `getVisible` | `` | `boolean` | `w:getVisible()` |
-| `getInheritedVisible` | `` | `boolean` | `w:getInheritedVisible()` |
-| `setAlign` | `a: integer` | `void` | `w:setAlign(a)` |
-| `getAlign` | `` | `integer` | `w:getAlign()` |
-| `setAlpha` | `alpha: number` | `void` | `w:setAlpha(alpha)` |
-| `getAlpha` | `` | `number` | `w:getAlpha()` |
-| `setInheritsAlpha` | `val: boolean` | `void` | `w:setInheritsAlpha(val)` |
-| `getInheritsAlpha` | `` | `boolean` | `w:getInheritsAlpha()` |
-| `setColour` | `col: Colour` | `void` | `w:setColour(col)` |
-| `setDepth` | `depth: integer` | `void` | `w:setDepth(depth)` |
+| `setDepth` | `_value: integer` | `void` | `w:setDepth(_value)` |
 | `getDepth` | `` | `integer` | `w:getDepth()` |
-| `setEnabled` | `e: boolean` | `void` | `w:setEnabled(e)` |
+| `getInheritedVisible` | `` | `boolean` | `w:getInheritedVisible()` |
+| `setAlign` | `_value: MyGUI.Align` | `void` | `w:setAlign(_value)` |
+| `getAlign` | `` | `MyGUI.Align` | `w:getAlign()` |
+| `setAlpha` | `_value: number` | `void` | `w:setAlpha(_value)` |
+| `getAlpha` | `` | `number` | `w:getAlpha()` |
+| `setInheritsAlpha` | `_value: boolean` | `void` | `w:setInheritsAlpha(_value)` |
+| `getInheritsAlpha` | `` | `boolean` | `w:getInheritsAlpha()` |
+| `setColour` | `_value: MyGUI.Colour` | `void` | `w:setColour(_value)` |
+| `isRootWidget` | `` | `boolean` | `w:isRootWidget()` |
+| `getParent` | `` | `MyGUI.Widget\|nil` | `w:getParent()` |
+| `getParentSize` | `` | `MyGUI.IntSize` | `w:getParentSize()` |
+| `getChildCount` | `` | `integer` | `w:getChildCount()` |
+| `getChildAt` | `_index: integer` | `MyGUI.Widget\|nil` | `w:getChildAt(_index)` |
+| `findWidget` | `_name: string` | `MyGUI.Widget\|nil` | `w:findWidget(_name)` |
+| `setEnabled` | `_value: boolean` | `void` | `w:setEnabled(_value)` |
+| `setEnabledSilent` | `_value: boolean` | `void` | `w:setEnabledSilent(_value)` |
 | `getEnabled` | `` | `boolean` | `w:getEnabled()` |
 | `getInheritedEnabled` | `` | `boolean` | `w:getInheritedEnabled()` |
-| `setCaption` | `text: string` | `void` | `w:setCaption(text)` |
-| `getCaption` | `` | `string` | `w:getCaption()` |
-| `setWidgetStyle` | `style: integer, layer: string` | `void` | `w:setWidgetStyle(style, layer)` |
-| `getWidgetStyle` | `` | `integer` | `w:getWidgetStyle()` |
-| `setNeedKeyFocus` | `val: boolean` | `void` | `w:setNeedKeyFocus(val)` |
-| `getNeedKeyFocus` | `` | `boolean` | `w:getNeedKeyFocus()` |
-| `setNeedMouseFocus` | `val: boolean` | `void` | `w:setNeedMouseFocus(val)` |
-| `getNeedMouseFocus` | `` | `boolean` | `w:getNeedMouseFocus()` |
-| `setInheritsPick` | `val: boolean` | `void` | `w:setInheritsPick(val)` |
-| `getInheritsPick` | `` | `boolean` | `w:getInheritsPick()` |
-| `setMaskPick` | `filename: string` | `void` | `w:setMaskPick(filename)` |
-| `setPointer` | `pointer: string` | `void` | `w:setPointer(pointer)` |
+| `getClientCoord` | `` | `MyGUI.IntCoord` | `w:getClientCoord()` |
+| `getClientWidget` | `` | `MyGUI.Widget\|nil` | `w:getClientWidget()` |
+| `detachFromWidget` | `_layer?: string` | `void` | `w:detachFromWidget(_layer?)` |
+| `attachToWidget` | `_parent: MyGUI.Widget, _style?: MyGUI.WidgetStyle, _layer?: string` | `void` | `w:attachToWidget(_parent, _style?, _layer?)` |
+| `changeWidgetSkin` | `_skinName: string` | `void` | `w:changeWidgetSkin(_skinName)` |
+| `setWidgetStyle` | `_style: MyGUI.WidgetStyle, _layer?: string` | `void` | `w:setWidgetStyle(_style, _layer?)` |
+| `getWidgetStyle` | `` | `MyGUI.WidgetStyle` | `w:getWidgetStyle()` |
+| `setProperty` | `_key: string, _value: string` | `void` | `w:setProperty(_key, _value)` |
+| `getPosition` | `` | `MyGUI.IntPoint` | `w:getPosition()` |
+| `getSize` | `` | `MyGUI.IntSize` | `w:getSize()` |
+| `getCoord` | `` | `MyGUI.IntCoord` | `w:getCoord()` |
+| `getAbsolutePosition` | `` | `MyGUI.IntPoint` | `w:getAbsolutePosition()` |
+| `getAbsoluteRect` | `` | `MyGUI.IntRect` | `w:getAbsoluteRect()` |
+| `getAbsoluteCoord` | `` | `MyGUI.IntCoord` | `w:getAbsoluteCoord()` |
+| `getAbsoluteLeft` | `` | `integer` | `w:getAbsoluteLeft()` |
+| `getAbsoluteTop` | `` | `integer` | `w:getAbsoluteTop()` |
+| `getLeft` | `` | `integer` | `w:getLeft()` |
+| `getRight` | `` | `integer` | `w:getRight()` |
+| `getTop` | `` | `integer` | `w:getTop()` |
+| `getBottom` | `` | `integer` | `w:getBottom()` |
+| `getWidth` | `` | `integer` | `w:getWidth()` |
+| `getHeight` | `` | `integer` | `w:getHeight()` |
+| `setUserString` | `_key: string, _value: string` | `void` | `w:setUserString(_key, _value)` |
+| `getUserString` | `_key: string` | `string` | `w:getUserString(_key)` |
+| `clearUserString` | `_key: string` | `boolean` | `w:clearUserString(_key)` |
+| `isUserString` | `_key: string` | `boolean` | `w:isUserString(_key)` |
+| `clearUserStrings` | `` | `void` | `w:clearUserStrings()` |
+| `setNeedToolTip` | `_value: boolean` | `void` | `w:setNeedToolTip(_value)` |
+| `getNeedToolTip` | `` | `boolean` | `w:getNeedToolTip()` |
+| `setPointer` | `_value: string` | `void` | `w:setPointer(_value)` |
 | `getPointer` | `` | `string` | `w:getPointer()` |
-| `setUserString` | `key: string, val: string` | `void` | `w:setUserString(key, val)` |
-| `getUserString` | `key: string` | `string` | `w:getUserString(key)` |
-| `isUserString` | `key: string` | `boolean` | `w:isUserString(key)` |
-| `clearUserString` | `key: string` | `void` | `w:clearUserString(key)` |
-| `createWidget` | `type: string, skin: string, left: integer, top: integer, width: integer, height: integer, align: Align, name: string` | `Widget` | `w:createWidget(type, skin, left, top, width, height, align, name)` |
-| `createWidgetReal` | `type: string, skin: string, left: number, top: number, width: number, height: number, align: Align, name: string` | `Widget` | `w:createWidgetReal(type, skin, left, top, width, height, align, name)` |
-| `getParent` | `` | `integer, integer` | `w:getParent()` |
-| `getRootWidget` | `` | `Widget` | `w:getRootWidget()` |
-| `isRootWidget` | `` | `Widget` | `w:isRootWidget()` |
-| `getChildCount` | `` | `integer` | `w:getChildCount()` |
-| `getChildAt` | `idx: integer` | `Widget` | `w:getChildAt(idx)` |
-| `findWidget` | `name: string` | `Widget` | `w:findWidget(name)` |
-| `getEnumerator` | `` | `EnumeratorWidgetPtrSnapshot` | `w:getEnumerator()` |
-| `getClientWidget` | `` | `Widget` | `w:getClientWidget()` |
-| `getClientCoord` | `` | `integer, integer, integer, integer` | `w:getClientCoord()` |
-| `getType` | `` | `string` | `w:getType()` |
-| `getName` | `` | `string` | `w:getName()` |
-| `getLayerName` | `` | `string` | `w:getLayerName()` |
-| `getAbsoluteCoord` | `` | `integer, integer, integer, integer` | `w:getAbsoluteCoord()` |
-| `getAbsolutePosition` | `` | `integer, integer` | `w:getAbsolutePosition()` |
-| `getAbsoluteRect` | `` | `integer, integer, integer, integer` | `w:getAbsoluteRect()` |
-| `changeWidgetSkin` | `skin: string` | `void` | `w:changeWidgetSkin(skin)` |
-| `setProperty` | `key: string, value: string` | `void` | `w:setProperty(key, value)` |
-| `destroy` | `` | `void` | `w:destroy()` |
-| `on` | `eventType: string, handler: function` | `integer` | `w:on(eventType, handler)` |
-| `off` | `idOrEvent: any` | `boolean` | `w:off(idOrEvent)` |
+| `setNeedKeyFocus` | `_value: boolean` | `void` | `w:setNeedKeyFocus(_value)` |
+| `getNeedKeyFocus` | `` | `boolean` | `w:getNeedKeyFocus()` |
+| `setNeedMouseFocus` | `_value: boolean` | `void` | `w:setNeedMouseFocus(_value)` |
+| `getNeedMouseFocus` | `` | `boolean` | `w:getNeedMouseFocus()` |
+| `setInheritsPick` | `_value: boolean` | `void` | `w:setInheritsPick(_value)` |
+| `getInheritsPick` | `` | `boolean` | `w:getInheritsPick()` |
+| `setMaskPick` | `_filename: string` | `void` | `w:setMaskPick(_filename)` |
+| `isMaskPickInside` | `_point: MyGUI.IntPoint, _coord: MyGUI.IntCoord` | `boolean` | `w:isMaskPickInside(_point, _coord)` |
+| `getRootMouseFocus` | `` | `boolean` | `w:getRootMouseFocus()` |
+| `getRootKeyFocus` | `` | `boolean` | `w:getRootKeyFocus()` |
+| `getLayer` | `` | `MyGUI.ILayer\|nil` | `w:getLayer()` |
+| `detachFromLayer` | `` | `void` | `w:detachFromLayer()` |
 | `upLayerItem` | `` | `void` | `w:upLayerItem()` |
-| `bringToFront` | `` | `void` | `w:bringToFront()` |
+| `removeAllRenderItems` | `` | `void` | `w:removeAllRenderItems()` |
+| `saveLayerItem` | `` | `void` | `w:saveLayerItem()` |
+| `restoreLayerItem` | `` | `void` | `w:restoreLayerItem()` |
+| `getEnumerator` | `` | `MyGUI.EnumeratorWidgetPtrSnapshot` | `w:getEnumerator()` |
+| `on` | `eventName: MyGUI.WidgetEventName\|string, handler: MyGUI.WidgetEventHandler` | `integer` | `w:on(eventName, handler)` |
+| `off` | `callbackIdOrEventName: MyGUI.WidgetEventName\|integer\|string` | `boolean` | `w:off(callbackIdOrEventName)` |
+| `registerCallback` | `eventName: MyGUI.WidgetEventName\|string, handler: MyGUI.WidgetEventHandler` | `integer` | `w:registerCallback(eventName, handler)` |
 
 ## Widget Classes
 
@@ -1637,12 +1587,13 @@ Event callbacks are attached to widgets using `widget:on(eventType, callbackFunc
 
 ### Usage Example
 ```lua
-local win = MyGUI.createWindow("Kenshi_WindowCX", 100, 100, 300, 200, "ExampleWindow", "Window")
+local align = MyGUI.Align.Default
+local win = MyGUI.Gui.getInstance():createWidgetT("Window", "Kenshi_WindowCX", 100, 100, 300, 200, align, "Window", "ExampleWindow")
 win:upLayerItem()
-local btn = win:createWidget("Button", "Kenshi_Button1", 20, 20, 120, 30, 0, "MyButton")
+local btn = win:createWidgetT("Button", "Kenshi_Button1", 20, 20, 120, 30, align, "MyButton")
 btn:setCaption("Click Me")
 local callbackId = btn:on("eventMouseButtonClick", function(sender)
-    print("Button clicked:", sender.caption)
+    print("Button clicked:", sender:getCaption())
 end)
 
 -- Detaching when done

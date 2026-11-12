@@ -447,6 +447,16 @@ function AH.isHealthy(c)
     return true
 end
 
+-- A widget's coordinate as fractions of its parent's size, the values setRealCoord takes.
+function AH.realCoord(widget)
+    local coord, parentSize = widget:getCoord(), widget:getParentSize()
+    if parentSize.width <= 0 or parentSize.height <= 0 then
+        return 0, 0, 0, 0
+    end
+    return coord.left / parentSize.width, coord.top / parentSize.height,
+        coord.width / parentSize.width, coord.height / parentSize.height
+end
+
 function AH.distance(a, b)
     local pa, pb = a:getPosition(), b:getPosition()
     local dx, dy, dz = pa.x - pb.x, pa.y - pb.y, pa.z - pb.z

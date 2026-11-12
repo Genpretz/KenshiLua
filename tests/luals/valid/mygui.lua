@@ -1,6 +1,9 @@
--- LuaLS regression fixture: MyGUI factories, inherited widget members, and managers.
+-- LuaLS regression fixture: MyGUI widget creation, inherited widget members, and managers.
 
-local button = MyGUI.createButton("Button", 0, 0, 120, 24)
+local gui = MyGUI.Gui.getInstance()
+local align = MyGUI.Align.Default
+
+local button = gui:createWidgetT("Button", "Button", 0, 0, 120, 24, align, "Window") --[[@as MyGUI.Button?]]
 if button then
     button:setCaption("LuaLS fixture")
     button:setPosition(MyGUI.IntPoint(0, 0))
@@ -9,7 +12,6 @@ if button then
     button:setRealPosition(0.0, 0.0)
     button:setRealSize(0.1, 0.1)
     button:setRealCoord(0.0, 0.0, 0.1, 0.1)
-    button:setCoordReal(0.0, 0.0, 0.1, 0.1)
     button:setAlign(MyGUI.Align.Default)
     button:setAlpha(1.0)
     button:setInheritsAlpha(true)
@@ -25,16 +27,13 @@ if button then
     button:setUserString("fixture", "value")
     assert(button:getUserString("fixture") == "value" and button:isUserString("fixture"))
     button:clearUserString("fixture")
-    local positionX, positionY = button:getPosition()
-    local width, height = button:getSize()
-    local left, top, coordWidth, coordHeight = button:getCoord()
-    local realX, realY = button:getRealPosition()
-    local realWidth, realHeight = button:getRealSize()
-    local realLeft, realTop, realCoordWidth, realCoordHeight = button:getRealCoord()
-    local aliasLeft, aliasTop, aliasWidth, aliasHeight = button:getCoordReal()
-    assert(positionX + positionY + width + height + left + top + coordWidth + coordHeight >= 0)
-    assert(realX + realY + realWidth + realHeight + realLeft + realTop + realCoordWidth + realCoordHeight >= 0)
-    assert(aliasLeft + aliasTop + aliasWidth + aliasHeight >= 0)
+    local position = button:getPosition()
+    local size = button:getSize()
+    local coord = button:getCoord()
+    local parentSize = button:getParentSize()
+    assert(position.left + position.top + size.width + size.height + coord.left + coord.width >= 0)
+    assert(button:getLeft() + button:getTop() + button:getRight() + button:getBottom() >= 0)
+    assert(button:getWidth() + button:getHeight() + parentSize.width >= 0)
     assert(button:getInheritedVisible() and button:getInheritedEnabled())
     assert(button:getAlign() == MyGUI.Align.Default and button:getAlpha() == 1.0)
     assert(button:getInheritsAlpha() and button:getDepth() == 0)
@@ -45,14 +44,20 @@ if button then
     if client then
         client:setVisible(true)
     end
-    local clientLeft, clientTop, clientWidth, clientHeight = button:getClientCoord()
-    local absoluteLeft, absoluteTop, absoluteWidth, absoluteHeight = button:getAbsoluteCoord()
-    local absoluteX, absoluteY = button:getAbsolutePosition()
-    local rectLeft, rectTop, rectRight, rectBottom = button:getAbsoluteRect()
-    assert(clientLeft + clientTop + clientWidth + clientHeight >= 0)
-    assert(absoluteLeft + absoluteTop + absoluteWidth + absoluteHeight + absoluteX + absoluteY >= 0)
-    assert(rectLeft + rectTop + rectRight + rectBottom >= 0)
-    assert(type(button:getLayerName()) == "string" and type(button:isRootWidget()) == "boolean")
+    local clientCoord = button:getClientCoord()
+    local absoluteCoord = button:getAbsoluteCoord()
+    local absolutePosition = button:getAbsolutePosition()
+    local rect = button:getAbsoluteRect()
+    assert(clientCoord.width + absoluteCoord.width + absolutePosition.left + rect.right >= 0)
+    assert(button:getAbsoluteLeft() + button:getAbsoluteTop() >= 0)
+    local layer = button:getLayer()
+    assert((layer == nil or type(layer:getName()) == "string") and type(button:isRootWidget()) == "boolean")
+    assert(button:getTypeName() == "Button" and MyGUI.Button.getClassTypeName() == "Button")
+    local child = button:createWidgetT("Widget", "PanelEmpty", MyGUI.IntCoord(0, 0, 10, 10), align, "child")
+    if child then
+        child:upLayerItem()
+        gui:destroyWidget(child)
+    end
     local callbackId = button:on("eventMouseButtonClick", function(sender)
         sender:setVisible(true)
     end)
@@ -61,19 +66,15 @@ if button then
         sender:setVisible(true)
     end)
     button:off(compatibilityCallbackId)
-    button.alpha = button:getAlpha()
-    button.caption = button:getCaption()
-    button.text = button.caption
-    button.enabled = button:getEnabled()
-    button.visible = button:getVisible()
-    assert(type(button.name) == "string" and type(button.type) == "string")
+    button:setCaption(button:getCaption())
+    assert(type(button:getName()) == "string")
     button:setStateSelected(true)
     button:setModeImage(true)
     button:setImageResource("LuaLS fixture")
     assert(button:getStateSelected())
 end
 
-local progress = MyGUI.createProgressBar("ProgressBar", 0, 30, 120, 24)
+local progress = gui:createWidgetT("ProgressBar", "ProgressBar", 0, 30, 120, 24, align, "Window") --[[@as MyGUI.ProgressBar?]]
 if progress then
     progress:setProgressRange(100)
     progress:setProgressPosition(25)
@@ -82,7 +83,7 @@ if progress then
     assert(progress:getProgressRange() == 100 and progress:getProgressPosition() == 25)
 end
 
-local window = MyGUI.createWindow("Window", 0, 60, 320, 200)
+local window = gui:createWidgetT("Window", "Window", 0, 60, 320, 200, align, "Window") --[[@as MyGUI.Window?]]
 if window then
     window:setAutoAlpha(true)
     window:setSnap(true)
@@ -98,14 +99,14 @@ if window then
     assert(window:getAutoAlpha() and window:getSnap() and window:getMovable())
 end
 
-local dragContainer = MyGUI.createDDContainer("DDContainer", 0, 270, 120, 80)
+local dragContainer = gui:createWidgetT("DDContainer", "DDContainer", 0, 270, 120, 80, align, "Window") --[[@as MyGUI.DDContainer?]]
 if dragContainer then
     dragContainer:setNeedDragDrop(true)
     assert(dragContainer:getNeedDragDrop())
     dragContainer:resetDrag()
 end
 
-local image = MyGUI.createImageBox("ImageBox", 130, 270, 120, 80)
+local image = gui:createWidgetT("ImageBox", "ImageBox", 130, 270, 120, 80, align, "Window") --[[@as MyGUI.ImageBox?]]
 if image then
     image:setImageTexture("LuaLS fixture")
     image:setImageCoord(MyGUI.IntCoord(0, 0, 32, 32))
@@ -119,7 +120,7 @@ if image then
     image:setItemResource("LuaLS fixture")
 end
 
-local scrollView = MyGUI.createScrollView("ScrollView", 260, 270, 180, 120)
+local scrollView = gui:createWidgetT("ScrollView", "ScrollView", 260, 270, 180, 120, align, "Window") --[[@as MyGUI.ScrollView?]]
 if scrollView then
     scrollView:setVisibleHScroll(true)
     scrollView:setVisibleVScroll(true)
@@ -134,7 +135,7 @@ if scrollView then
     assert(viewCoord.left + viewCoord.top + viewCoord.width + viewCoord.height >= 0)
 end
 
-local textBox = MyGUI.createTextBox("TextBox", 0, 400, 180, 40)
+local textBox = gui:createWidgetT("TextBox", "TextBox", 0, 400, 180, 40, align, "Window") --[[@as MyGUI.TextBox?]]
 if textBox then
     textBox:setFontName("Default")
     textBox:setFontHeight(16)
@@ -149,7 +150,7 @@ if textBox then
     assert(measured.width + measured.height >= 0 and textColour ~= nil)
 end
 
-local itemBox = MyGUI.createItemBox("ItemBox", 190, 400, 180, 100)
+local itemBox = gui:createWidgetT("ItemBox", "ItemBox", 190, 400, 180, 100, align, "Window") --[[@as MyGUI.ItemBox?]]
 if itemBox then
     itemBox:addItem()
     itemBox:insertItemAt(0)
@@ -171,7 +172,7 @@ if itemBox then
     itemBox:removeAllItems()
 end
 
-local canvas = MyGUI.createCanvas("Canvas", 380, 400, 180, 100)
+local canvas = gui:createWidgetT("Canvas", "Canvas", 380, 400, 180, 100, align, "Window") --[[@as MyGUI.Canvas?]]
 if canvas then
     canvas:createTexture(MyGUI.IntSize(128, 128), MyGUI.Canvas.TextureResizeMode.TRM_PT_CONST_SIZE)
     canvas:setTextureManaged(true)
@@ -191,7 +192,7 @@ if canvas then
     canvas:destroyTexture()
 end
 
-local listBox = MyGUI.createListBox("ListBox", 0, 510, 180, 120)
+local listBox = gui:createWidgetT("ListBox", "ListBox", 0, 510, 180, 120, align, "Window") --[[@as MyGUI.ListBox?]]
 if listBox then
     listBox:addItem("first")
     listBox:insertItemAt(0, "inserted")
@@ -218,7 +219,7 @@ if listBox then
     listBox:removeAllItems()
 end
 
-local comboBox = MyGUI.createComboBox("ComboBox", 190, 510, 180, 30)
+local comboBox = gui:createWidgetT("ComboBox", "ComboBox", 190, 510, 180, 30, align, "Window") --[[@as MyGUI.ComboBox?]]
 if comboBox then
     comboBox:addItem("first")
     comboBox:insertItemAt(0, "inserted")
@@ -244,7 +245,7 @@ if comboBox then
     comboBox:removeAllItems()
 end
 
-local tabControl = MyGUI.createTabControl("TabControl", 380, 510, 240, 140)
+local tabControl = gui:createWidgetT("TabControl", "TabControl", 380, 510, 240, 140, align, "Window") --[[@as MyGUI.TabControl?]]
 if tabControl then
     local firstTab = tabControl:addItem("first")
     local insertedTab = tabControl:insertItemAt(0, "inserted")
@@ -273,7 +274,7 @@ if tabControl then
     tabControl:removeAllItems()
 end
 
-local scrollBar = MyGUI.createScrollBar("ScrollBar", 630, 510, 20, 140)
+local scrollBar = gui:createWidgetT("ScrollBar", "ScrollBar", 630, 510, 20, 140, align, "Window") --[[@as MyGUI.ScrollBar?]]
 if scrollBar then
     scrollBar:setScrollRange(100)
     scrollBar:setScrollPosition(25)
@@ -293,7 +294,7 @@ if scrollBar then
     assert(scrollBar:getMoveToClick() and scrollBar:getRepeatEnabled())
 end
 
-local menu = MyGUI.createMenuBar("MenuBar", 0, 660, 300, 30)
+local menu = gui:createWidgetT("MenuBar", "MenuBar", 0, 660, 300, 30, align, "Window") --[[@as MyGUI.MenuBar?]]
 if menu then
     local fileItem = menu:addItem("File", MyGUI.MenuItemType.Popup, "file")
     local editItem = menu:insertItemAt(0, "Edit", MyGUI.MenuItemType.Normal, "edit")
@@ -333,7 +334,7 @@ if menu then
     menu:removeAllItems()
 end
 
-local multiList = MyGUI.createMultiListBox("MultiListBox", 310, 660, 320, 160)
+local multiList = gui:createWidgetT("MultiListBox", "MultiListBox", 310, 660, 320, 160, align, "Window") --[[@as MyGUI.MultiListBox?]]
 if multiList then
     multiList:addColumn("Name", 160)
     multiList:insertColumnAt(0, "ID", 80)
@@ -358,7 +359,7 @@ if multiList then
     multiList:removeAllColumns()
 end
 
-local editBox = MyGUI.createEditBox("EditBox", 0, 830, 300, 80)
+local editBox = gui:createWidgetT("EditBox", "EditBox", 0, 830, 300, 80, align, "Window") --[[@as MyGUI.EditBox?]]
 if editBox then
     editBox:setOnlyText("LuaLS fixture text")
     editBox:addText(" appended")

@@ -37,42 +37,42 @@ static int TutorialpediaGUI_get_tutorialsList(lua_State* L)
 {
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->tutorialsList, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->tutorialsList, WidgetBinding::getMetatableName());
 }
 
 static int TutorialpediaGUI_get_descriptionText(lua_State* L)
 {
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->descriptionText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->descriptionText, WidgetBinding::getMetatableName());
 }
 
 static int TutorialpediaGUI_get_activateButton(lua_State* L)
 {
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->activateButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->activateButton, WidgetBinding::getMetatableName());
 }
 
 static int TutorialpediaGUI_get_prevButton(lua_State* L)
 {
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->prevButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->prevButton, WidgetBinding::getMetatableName());
 }
 
 static int TutorialpediaGUI_get_nextButton(lua_State* L)
 {
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->nextButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->nextButton, WidgetBinding::getMetatableName());
 }
 
 static int TutorialpediaGUI_get_pagingText(lua_State* L)
 {
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->pagingText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->pagingText, WidgetBinding::getMetatableName());
 }
 
 // --- Setters for TutorialpediaGUI ---
@@ -184,7 +184,7 @@ int TutorialpediaGUIBinding::tutorialPrevEvent(lua_State* L)
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->tutorialPrevEvent(sender);
     return 0;
 }
@@ -194,7 +194,7 @@ int TutorialpediaGUIBinding::tutorialNextEvent(lua_State* L)
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->tutorialNextEvent(sender);
     return 0;
 }
@@ -204,7 +204,7 @@ int TutorialpediaGUIBinding::tutorialActivateButtonEvent(lua_State* L)
     TutorialpediaGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialpediaGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->tutorialActivateButtonEvent(sender);
     return 0;
 }

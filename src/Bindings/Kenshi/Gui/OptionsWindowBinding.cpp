@@ -10,6 +10,7 @@
 #include "Bindings/Kenshi/Gui/ToolTipBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h" 
 #include "Bindings/Kenshi/Util/LektorBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 
 namespace KenshiLua
 {
@@ -381,7 +382,7 @@ int OptionsWindowBinding::closeButton(lua_State* L)
     OptionsWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OptionsWindow is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->closeButton(sender);
     return 0;
 }

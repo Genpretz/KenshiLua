@@ -14,6 +14,7 @@
 #include "Bindings/Kenshi/Gui/MultiSliderBinding.h"
 #include "Bindings/Kenshi/Util/OgreFastArrayBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/ButtonBinding.h"
 #include "Bindings/MyGUI/TextBoxBinding.h"
@@ -161,7 +162,7 @@ static int CharacterEditWindow_set_panelTabs(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    instance->panelTabs = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->panelTabs = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -326,7 +327,7 @@ static int CharacterEditWindow_set_descriptionPanel(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    instance->descriptionPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->descriptionPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -356,7 +357,7 @@ static int CharacterEditWindow_set_statsPanel(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    instance->statsPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->statsPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -1043,7 +1044,7 @@ int CharacterEditWindowBinding::prevRace(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->prevRace(sender);
     return 0;
 }
@@ -1052,7 +1053,7 @@ int CharacterEditWindowBinding::nextRace(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->nextRace(sender);
     return 0;
 }
@@ -1061,7 +1062,7 @@ int CharacterEditWindowBinding::prevSubRace(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->prevSubRace(sender);
     return 0;
 }
@@ -1070,7 +1071,7 @@ int CharacterEditWindowBinding::nextSubRace(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->nextSubRace(sender);
     return 0;
 }
@@ -1079,7 +1080,7 @@ int CharacterEditWindowBinding::changeGender(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeGender(sender);
     return 0;
 }
@@ -1099,7 +1100,7 @@ int CharacterEditWindowBinding::prevCharacter(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->prevCharacter(sender);
     return 0;
 }
@@ -1108,7 +1109,7 @@ int CharacterEditWindowBinding::nextCharacter(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->nextCharacter(sender);
     return 0;
 }
@@ -1117,7 +1118,7 @@ int CharacterEditWindowBinding::changeCategory(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeCategory(sender);
     return 0;
 }
@@ -1126,7 +1127,7 @@ int CharacterEditWindowBinding::resetAppearance(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->resetAppearance(sender);
     return 0;
 }
@@ -1135,7 +1136,7 @@ int CharacterEditWindowBinding::randomiseAll(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->randomiseAll(sender);
     return 0;
 }
@@ -1144,7 +1145,7 @@ int CharacterEditWindowBinding::randomisePart(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->randomisePart(sender);
     return 0;
 }
@@ -1153,7 +1154,7 @@ int CharacterEditWindowBinding::importCharacter(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->importCharacter(sender);
     return 0;
 }
@@ -1162,7 +1163,7 @@ int CharacterEditWindowBinding::exportCharacter(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->exportCharacter(sender);
     return 0;
 }
@@ -1171,7 +1172,7 @@ int CharacterEditWindowBinding::toggleClothes(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleClothes(sender);
     return 0;
 }
@@ -1180,7 +1181,7 @@ int CharacterEditWindowBinding::confirmButton(lua_State* L)
 {
     CharacterEditWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CharacterEditWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->confirmButton(sender);
     return 0;
 }

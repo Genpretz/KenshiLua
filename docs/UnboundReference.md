@@ -64,6 +64,7 @@ This document registers all C++ SDK classes and complex types that are currently
 | `const FoliageEraser*` | 1 |
 | `const Matrix&` | 5 |
 | `const MyGUI::IBDrawItemInfo&` | 4 |
+| `const MyGUI::MapString &` | 1 |
 | `const MyGUI::ToolTipInfo&` | 1 |
 | `const NxQuat&` | 1 |
 | `const ObjectMemoryManagerVec&` | 1 |
@@ -400,7 +401,7 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### MyGUI
 
-266 skipped method(s): cannot bind 1, deferred type 47, excluded by design 190, manual binding 2, unsupported type 26.
+345 skipped method(s): cannot bind 1, deferred type 62, excluded by design 249, manual binding 3, unsupported type 30.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -668,6 +669,85 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/TextBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
 | MyGUI/TextBoxBinding.cpp | isType | `bool` | excluded by design | template method |
 | MyGUI/TextureUsageBinding.cpp | operator_bor_assign | `MyGUI::TextureUsage &` | excluded by design | operator |
+| MyGUI/WidgetBinding.cpp | _checkPoint | `bool` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _createSkinWidget | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _destroyChildWidget | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _forcePick | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getContainer | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getInternalData | `ValueType *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getItemIndex | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getMargin | `const MyGUI::IntRect &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getMarginBottom | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getMarginLeft | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getMarginRight | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getMarginTop | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getTextureName | `const std::string &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getViewBottom | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getViewHeight | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getViewLeft | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getViewRight | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getViewTop | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _getViewWidth | `int` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _initialise | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _isMargin | `bool` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _resetContainer | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseKeyButtonPressed | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseKeyButtonReleased | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseKeyChangeRootFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseKeyLostFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseKeySetFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseButtonClick | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseButtonDoubleClick | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseButtonPressed | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseButtonReleased | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseChangeRootFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseDrag | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseLostFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseMove | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseSetFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _riseMouseWheel | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setAlign | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setContainer | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setCroppedParent | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setInternalData | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setRootKeyFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setRootMouseFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setTextureName | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _setWidgetState | `bool` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _shutdown | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | _updateChilds | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/WidgetBinding.cpp | addChildItem | `void` | deferred type | returns unbound MyGUI type MyGUI::LayerItem (tier 3) |
+| MyGUI/WidgetBinding.cpp | addChildNode | `void` | deferred type | returns unbound MyGUI type MyGUI::LayerItem (tier 3) |
+| MyGUI/WidgetBinding.cpp | addRenderItem | `void` | deferred type | returns unbound MyGUI type MyGUI::ISubWidget (tier 3) |
+| MyGUI/WidgetBinding.cpp | attachItemToNode | `void` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/WidgetBinding.cpp | attachItemToNode | `void` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/WidgetBinding.cpp | castType | `Type *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | castType | `const Type *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | compare | `bool` | deferred type | returns unbound MyGUI type MyGUI::delegates::IDelegateUnlink (tier 3) |
+| MyGUI/WidgetBinding.cpp | createWidget | `T *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | createWidget | `T *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | createWidget | `T *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | createWidgetReal | `T *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | createWidgetReal | `T *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | findWidgets | `void` | unsupported type | out parameter (MyGUI::VectorWidgetPtr & _result) |
+| MyGUI/WidgetBinding.cpp | getCroppedParent | `MyGUI::ICroppedRectangle *` | deferred type | returns unbound MyGUI type MyGUI::ICroppedRectangle (tier 3) |
+| MyGUI/WidgetBinding.cpp | getEnumerator | `MyGUI::EnumeratorWidgetPtr` | manual binding | manual binding (published contract) in WidgetBinding.manual.cpp |
+| MyGUI/WidgetBinding.cpp | getLayerItemByPoint | `MyGUI::ILayerItem *` | deferred type | returns unbound MyGUI type MyGUI::ILayerItem (tier 3) |
+| MyGUI/WidgetBinding.cpp | getLayerItemCoord | `const MyGUI::IntCoord &` | excluded by design | protected in MyGUI::Widget, which overrides the public ILayerItem member |
+| MyGUI/WidgetBinding.cpp | getLayerNode | `MyGUI::ILayerNode *` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/WidgetBinding.cpp | getSubWidgetMain | `MyGUI::ISubWidgetRect *` | deferred type | returns unbound MyGUI type MyGUI::ISubWidgetRect (tier 3) |
+| MyGUI/WidgetBinding.cpp | getSubWidgetText | `MyGUI::ISubWidgetText *` | deferred type | returns unbound MyGUI type MyGUI::ISubWidgetText (tier 3) |
+| MyGUI/WidgetBinding.cpp | getUserData | `ValueType *` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | getUserStrings | `const MyGUI::MapString &` | unsupported type | unsupported return type (MyGUI::MapString) |
+| MyGUI/WidgetBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/WidgetBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/WidgetBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/WidgetBinding.cpp | removeChildItem | `void` | deferred type | returns unbound MyGUI type MyGUI::LayerItem (tier 3) |
+| MyGUI/WidgetBinding.cpp | removeChildNode | `void` | deferred type | returns unbound MyGUI type MyGUI::LayerItem (tier 3) |
+| MyGUI/WidgetBinding.cpp | resizeLayerItemView | `void` | excluded by design | the game calls it when the window resizes |
+| MyGUI/WidgetBinding.cpp | setRenderItemTexture | `void` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
+| MyGUI/WidgetBinding.cpp | setUserData | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
 | MyGUI/WindowBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
 | MyGUI/WindowBinding.cpp | isType | `bool` | excluded by design | template method |
 

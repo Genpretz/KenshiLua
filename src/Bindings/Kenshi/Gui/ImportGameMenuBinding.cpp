@@ -5,6 +5,7 @@
 #include "NewGameOptionsWindowBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 
 namespace KenshiLua
@@ -56,7 +57,7 @@ int ImportGameMenuBinding::importPress(lua_State* L)
 {
     ImportGameMenu* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ImportGameMenu is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->importPress(sender);
     return 0;
 }
@@ -65,7 +66,7 @@ int ImportGameMenuBinding::toggleAdvancedOptions(lua_State* L)
 {
     ImportGameMenu* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ImportGameMenu is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleAdvancedOptions(sender);
     return 0;
 }

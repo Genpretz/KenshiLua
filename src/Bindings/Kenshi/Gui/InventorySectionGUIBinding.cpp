@@ -29,7 +29,7 @@ static int InventorySectionGUI_set_widget(lua_State* L)
 {
     InventorySectionGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventorySectionGUI is nil");
-    instance->widget = lua_isnoneornil(L, 2) ? nullptr : WidgetBinding::getWidget(L, 2);
+    instance->widget = lua_isnoneornil(L, 2) ? nullptr : WidgetBinding::getInstance(L, 2);
     return 0;
 }
 

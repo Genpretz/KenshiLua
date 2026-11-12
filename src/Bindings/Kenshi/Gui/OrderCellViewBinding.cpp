@@ -67,7 +67,7 @@ int OrderCellViewBinding::resize(lua_State* L)
 int OrderCellViewBinding::getCellDimension(lua_State* L)
 {
     int idx = (lua_gettop(L) >= 3 && testObject<OrderCellView>(L, 1, OrderCellViewBinding::getMetatableName())) ? 2 : 1;
-    MyGUI::Widget* sender = WidgetBinding::getWidget(L, idx);
+    MyGUI::Widget* sender = WidgetBinding::getInstance(L, idx);
     MyGUI::IntCoord coord(0, 0, 0, 0);
     bool drop = false;
     if (lua_gettop(L) >= idx + 2)

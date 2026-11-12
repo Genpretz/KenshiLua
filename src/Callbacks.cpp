@@ -159,6 +159,7 @@
 #include "Bindings/Kenshi/ZoneManagerBinding.h"
 #include "Bindings/Kenshi/ZoneMapBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/GuiBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/IntPointBinding.h"
@@ -331,7 +332,7 @@ namespace KenshiLua
     static inline const char* MainTabPortraitPlatoonMetatable()                     { return MainTabPortraitPlatoonBinding::getMetatableName(); }
     static inline const char* MedicalSystemMetatable()                              { return MedicalSystemBinding::getMetatableName(); }
     static inline const char* HealthPartStatusMetatable()                           { return MedicalSystem_HealthPartStatusBinding::getMetatableName(); }
-    static inline const char* MyGuiWidgetMetatable()                                { return MyGUIBinding::getMetatableName(); }
+    static inline const char* MyGuiWidgetMetatable()                                { return WidgetBinding::getMetatableName(); }
     static inline const char* NewGameOptionsWindowMetatable()                       { return NewGameOptionsWindowBinding::getMetatableName(); }
     static inline const char* OrdersPanelMetatable()                                { return OrdersPanelBinding::getMetatableName(); }
     static inline const char* OrderCellViewMetatable()                              { return OrderCellViewBinding::getMetatableName(); }

@@ -14,7 +14,6 @@ namespace KenshiLua
 class MyGUIBinding
 {
 public:
-    static const char* getMetatableName() { return "KenshiLua.MyGUI.Widget"; }
     static void registerBinding(lua_State* L);
     static void destroyWidgetsBySource(const std::string& source);
     static void shutdown();

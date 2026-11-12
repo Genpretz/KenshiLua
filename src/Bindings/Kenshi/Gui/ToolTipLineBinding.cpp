@@ -3,6 +3,7 @@
 #include "ToolTipLineBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/EditBoxBinding.h"
 
@@ -50,7 +51,7 @@ static int ToolTipLine_set_content(lua_State* L)
 {
     ToolTipLine* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipLine is nil");
-    instance->content = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->content = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 

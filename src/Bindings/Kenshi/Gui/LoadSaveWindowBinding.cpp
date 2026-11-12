@@ -7,6 +7,7 @@
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "SaveInfoBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/MultiListBoxBinding.h"
 
@@ -136,7 +137,7 @@ int LoadSaveWindowBinding::close(lua_State* L)
     LoadSaveWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LoadSaveWindow is nil");
 
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->close(sender);
     return 0;
 }
@@ -158,7 +159,7 @@ int LoadSaveWindowBinding::keyPressed(lua_State* L)
     LoadSaveWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LoadSaveWindow is nil");
 
-    MyGUI::Widget* w = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* w = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     MyGUI::KeyCode key = MyGUI::KeyCode::Enum((int)luaL_checkinteger(L, 3));
     unsigned int a3 = (unsigned int)luaL_optinteger(L, 4, 0);
     instance->keyPressed(w, key, a3);
@@ -170,7 +171,7 @@ int LoadSaveWindowBinding::toggleCheck(lua_State* L)
     LoadSaveWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LoadSaveWindow is nil");
 
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleCheck(sender);
     return 0;
 }
@@ -180,7 +181,7 @@ int LoadSaveWindowBinding::createInfo(lua_State* L)
     LoadSaveWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "LoadSaveWindow is nil");
 
-    MyGUI::Widget* panel = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* panel = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->createInfo(panel);
     return 0;
 }

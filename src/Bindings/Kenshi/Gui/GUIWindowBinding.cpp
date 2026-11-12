@@ -5,6 +5,7 @@
 #include "GUIWindowBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 
 namespace KenshiLua
 {
@@ -19,7 +20,7 @@ static int GUIWindow_get_win(lua_State* L)
 {
     GUIWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GUIWindow is nil");
-    return pushObject<MyGUI::Widget>(L, instance->win, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->win, WidgetBinding::getMetatableName());
 }
 
 static int GUIWindow_get_selectedObject(lua_State* L)
@@ -256,7 +257,7 @@ int GUIWindowBinding::getWidget(lua_State* L)
     if (!instance) return luaL_error(L, "GUIWindow is nil");
 
     MyGUI::Widget* result = instance->getWidget();
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 int GUIWindowBinding::resize(lua_State* L)

@@ -7,6 +7,7 @@
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/InventoryBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include <MyGUI.h>
 #include "Util/KenshiLibPlaceholders.h"
@@ -26,14 +27,14 @@ static int CraftingInventoryLayout_get_queueBtn(lua_State* L)
 {
     CraftingInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CraftingInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->queueBtn, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->queueBtn, WidgetBinding::getMetatableName());
 }
 
 static int CraftingInventoryLayout_get_craftingName(lua_State* L)
 {
     CraftingInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CraftingInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->craftingName, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->craftingName, WidgetBinding::getMetatableName());
 }
 
 static int CraftingInventoryLayout_get_outputType(lua_State* L)
@@ -49,7 +50,7 @@ static int CraftingInventoryLayout_set_queueBtn(lua_State* L)
 {
     CraftingInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CraftingInventoryLayout is nil");
-    instance->queueBtn = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::Button*)checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->queueBtn = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::Button*)checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -57,7 +58,7 @@ static int CraftingInventoryLayout_set_craftingName(lua_State* L)
 {
     CraftingInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "CraftingInventoryLayout is nil");
-    instance->craftingName = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::TextBox*)checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->craftingName = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::TextBox*)checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -142,7 +143,7 @@ int CraftingInventoryLayoutBinding::getQueueButton(lua_State* L)
     if (!instance) return luaL_error(L, "CraftingInventoryLayout is nil");
 
     MyGUI::Button* result = instance->getQueueButton();
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 /*

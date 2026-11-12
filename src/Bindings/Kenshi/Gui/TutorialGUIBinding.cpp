@@ -33,14 +33,14 @@ static int TutorialGUI_get_highlightItemWidget(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->highlightItemWidget, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->highlightItemWidget, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_highlightPanel(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->highlightPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->highlightPanel, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_highlightDirection(lua_State* L)
@@ -63,49 +63,49 @@ static int TutorialGUI_get_window(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->window, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->window, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_windowPrevButton(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->windowPrevButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->windowPrevButton, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_windowNextButton(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->windowNextButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->windowNextButton, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_windowText(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->windowText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->windowText, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_dismissButton(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->dismissButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->dismissButton, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_pagingText(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->pagingText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->pagingText, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_tooltipsPanel(lua_State* L)
 {
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->tooltipsPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->tooltipsPanel, WidgetBinding::getMetatableName());
 }
 
 static int TutorialGUI_get_currentTutorialItem(lua_State* L)
@@ -346,7 +346,7 @@ int TutorialGUIBinding::windowPrevEvent(lua_State* L)
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->windowPrevEvent(sender);
     return 0;
 }
@@ -356,7 +356,7 @@ int TutorialGUIBinding::windowNextEvent(lua_State* L)
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->windowNextEvent(sender);
     return 0;
 }
@@ -366,7 +366,7 @@ int TutorialGUIBinding::dismissButtonEvent(lua_State* L)
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->dismissButtonEvent(sender);
     return 0;
 }
@@ -376,7 +376,7 @@ int TutorialGUIBinding::tooltipOpen(lua_State* L)
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->tooltipOpen(sender);
     return 0;
 }
@@ -386,7 +386,7 @@ int TutorialGUIBinding::tooltipClose(lua_State* L)
     TutorialGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TutorialGUI is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->tooltipClose(sender);
     return 0;
 }

@@ -243,7 +243,7 @@ python tools/testing/run_kenshi_tests.py --platform steam --suite bindings --fil
   "types": {
     "MyGUI.Gui": { "steps": "gui" },
     "MyGUI.EnumeratorWidgetPtrSnapshot": { "steps": "gui.getEnumerator()" },
-    "MyGUI.Button": { "lua": "return MyGUI.createButton(\"Kenshi_Button1\", 0, 0, 100, 24)", "cleanup": "instance:destroy()" },
+    "MyGUI.Button": { "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"Button\", \"Kenshi_Button1\", 0, 0, 100, 24, MyGUI.Align.Default, \"Window\")", "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)" },
     "MyGUI.IntPoint": { "construct": "MyGUI.IntPoint(1, 2)" },
     "MyGUI.Canvas": { "unreachable": "needs a render texture the harness does not create" }
   }

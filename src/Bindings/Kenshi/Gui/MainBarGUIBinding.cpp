@@ -12,6 +12,7 @@
 #include "Bindings/Kenshi/Gui/ToolTipBinding.h"
 #include "Bindings/Kenshi/Gui/ToolTipFixedBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Gui/PortraitDataBinding.h"
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/BoostUnorderedBinding.h"
@@ -60,7 +61,7 @@ static int MainBarGUI_get_bountyPanel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, instance->bountyPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->bountyPanel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_bountyDatapanel(lua_State* L)
@@ -82,56 +83,56 @@ static int MainBarGUI_get_portraitsTabPanel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->portraitsTabPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->portraitsTabPanel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_floorDownButton(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->floorDownButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->floorDownButton, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_floorUpButton(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->floorUpButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->floorUpButton, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_floorText(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->floorText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->floorText, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_dayText(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->dayText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->dayText, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_moneyLabel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->moneyLabel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->moneyLabel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_moneyText(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->moneyText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->moneyText, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_timeText(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->timeText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->timeText, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_medicalPanel(lua_State* L)
@@ -153,14 +154,14 @@ static int MainBarGUI_get_extendInfoPanelButton(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->extendInfoPanelButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->extendInfoPanelButton, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_extendedInfoPanel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, instance->extendedInfoPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->extendedInfoPanel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_extendedInfoPanelDuration(lua_State* L)
@@ -191,14 +192,14 @@ static int MainBarGUI_get_biomePanel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, instance->biomePanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->biomePanel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_biomePanelText(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->biomePanelText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->biomePanelText, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_biomePanelVisibleTimer(lua_State* L)
@@ -273,14 +274,14 @@ static int MainBarGUI_get_pausePanel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, instance->pausePanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->pausePanel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_loadingPanel(lua_State* L)
 {
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
-    return pushObject<MyGUI::Widget>(L, instance->loadingPanel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->loadingPanel, WidgetBinding::getMetatableName());
 }
 
 static int MainBarGUI_get_datapanels(lua_State* L)
@@ -663,7 +664,7 @@ int MainBarGUIBinding::getPausePanel(lua_State* L)
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
     MyGUI::Widget* result = instance->getPausePanel();
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 int MainBarGUIBinding::getLoadingPanel(lua_State* L)
@@ -672,7 +673,7 @@ int MainBarGUIBinding::getLoadingPanel(lua_State* L)
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
     MyGUI::Widget* result = instance->getLoadingPanel();
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 int MainBarGUIBinding::getMedicalPanel(lua_State* L)
@@ -768,7 +769,7 @@ int MainBarGUIBinding::_getWidget(lua_State* L)
 
     const std::string name = luaL_checkstring(L, 2);
     MyGUI::Widget* result = instance->_getWidget(name);
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 int MainBarGUIBinding::autoChangeSelectedObject(lua_State* L)
@@ -847,7 +848,7 @@ int MainBarGUIBinding::closeMapWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->closeMapWindow(_sender);
     return 0;
 }
@@ -857,7 +858,7 @@ int MainBarGUIBinding::toggleMapWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleMapWindow(_sender);
     return 0;
 }
@@ -867,7 +868,7 @@ int MainBarGUIBinding::toggleFactionWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleFactionWindow(_sender);
     return 0;
 }
@@ -877,7 +878,7 @@ int MainBarGUIBinding::toggleTechWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleTechWindow(_sender);
     return 0;
 }
@@ -887,7 +888,7 @@ int MainBarGUIBinding::toggleCraftWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleCraftWindow(_sender);
     return 0;
 }
@@ -897,7 +898,7 @@ int MainBarGUIBinding::toggleSquadWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleSquadWindow(_sender);
     return 0;
 }
@@ -907,7 +908,7 @@ int MainBarGUIBinding::changeFloorButtonUp(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeFloorButtonUp(_sender);
     return 0;
 }
@@ -917,7 +918,7 @@ int MainBarGUIBinding::changeFloorButtonDown(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeFloorButtonDown(_sender);
     return 0;
 }
@@ -966,7 +967,7 @@ int MainBarGUIBinding::extendInfoPanel(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int _a2 = (int)luaL_checkinteger(L, 3);
     int _a3 = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton _id((MyGUI::MouseButton::Enum)luaL_checkinteger(L, 5));
@@ -980,7 +981,7 @@ int MainBarGUIBinding::toggleInventory(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleInventory(_sender);
     return 0;
 }
@@ -990,7 +991,7 @@ int MainBarGUIBinding::toggleStatsWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleStatsWindow(_sender);
     return 0;
 }
@@ -1000,7 +1001,7 @@ int MainBarGUIBinding::toggleHelpWindow(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _a1 = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _a1 = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleHelpWindow(_a1);
     return 0;
 }
@@ -1010,7 +1011,7 @@ int MainBarGUIBinding::changeSpeed(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeSpeed(_sender);
     return 0;
 }
@@ -1020,7 +1021,7 @@ int MainBarGUIBinding::buildButton(lua_State* L)
     MainBarGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainBarGUI is nil");
 
-    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* _sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->buildButton(_sender);
     return 0;
 }

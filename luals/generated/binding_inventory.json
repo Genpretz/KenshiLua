@@ -84089,7 +84089,7 @@
               {
                 "name": "win",
                 "optional": false,
-                "type": "number"
+                "type": "MyGUI.Widget|number"
               },
               {
                 "name": "scrolls",
@@ -138429,7 +138429,7 @@
           "static": false
         }
       ],
-      "parent_binding": "MyGUIBinding",
+      "parent_binding": "WidgetBinding",
       "parent_metatable": "KenshiLua.MyGUI.Widget",
       "properties": [
         {
@@ -138469,14 +138469,12 @@
     {
       "binding": "MyGUIBinding",
       "generated": false,
-      "global_names": [
-        "MyGUI"
-      ],
+      "global_names": [],
       "has_constructor": false,
-      "kind": "global_table",
+      "kind": "binding",
       "library": "MyGUI",
       "lua_type": "MyGUI",
-      "metatable": "KenshiLua.MyGUI.Widget",
+      "metatable": "",
       "methods": [],
       "parent_binding": null,
       "parent_metatable": "",
@@ -164098,8 +164096,7 @@
                 "type": "MyGUI.Widget"
               }
             ],
-            "returns": [],
-            "type_source": "header"
+            "returns": []
           },
           "static": false
         }
@@ -184059,7 +184056,7 @@
           "static": false
         }
       ],
-      "parent_binding": "MyGUIBinding",
+      "parent_binding": "WidgetBinding",
       "parent_metatable": "KenshiLua.MyGUI.Widget",
       "properties": [
         {
@@ -215250,23 +215247,401 @@
     },
     {
       "binding": "WidgetBinding",
-      "generated": false,
-      "global_names": [],
+      "cpp_type": "MyGUI::Widget",
+      "generated": true,
+      "global_names": [
+        "MyGUI.Widget"
+      ],
       "has_constructor": false,
+      "header": "MyGUI_Widget.h",
       "kind": "class",
       "library": "MyGUI",
       "lua_type": "MyGUI.Widget",
+      "manual_source": "src/Bindings/MyGUI/WidgetBinding.manual.cpp",
       "metatable": "KenshiLua.MyGUI.Widget",
       "methods": [
         {
-          "callback": "setPosition",
+          "callback": "WidgetBinding::getTypeName",
+          "cpp": [
+            "MyGUI::Widget::getTypeName() const"
+          ],
+          "name": "getTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::createWidgetT",
+          "cpp": [
+            "MyGUI::Widget::createWidgetT(const std::string&, const std::string&, const MyGUI::IntCoord&, MyGUI::Align, const std::string&)",
+            "MyGUI::Widget::createWidgetT(MyGUI::WidgetStyle, const std::string&, const std::string&, const MyGUI::IntCoord&, MyGUI::Align, const std::string&, const std::string&)",
+            "MyGUI::Widget::createWidgetT(const std::string&, const std::string&, int, int, int, int, MyGUI::Align, const std::string&)"
+          ],
+          "name": "createWidgetT",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_skin",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_coord",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  },
+                  {
+                    "name": "_align",
+                    "optional": false,
+                    "type": "MyGUI.Align"
+                  },
+                  {
+                    "name": "_name",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_style",
+                    "optional": false,
+                    "type": "MyGUI.WidgetStyle"
+                  },
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_skin",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_coord",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  },
+                  {
+                    "name": "_align",
+                    "optional": false,
+                    "type": "MyGUI.Align"
+                  },
+                  {
+                    "name": "_layer",
+                    "optional": true,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_name",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_skin",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_align",
+                    "optional": false,
+                    "type": "MyGUI.Align"
+                  },
+                  {
+                    "name": "_name",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_type",
+                "optional": false,
+                "type": "MyGUI.WidgetStyle|string"
+              },
+              {
+                "name": "_skin",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "_coord",
+                "optional": false,
+                "type": "MyGUI.IntCoord|integer|string"
+              },
+              {
+                "name": "_align",
+                "optional": false,
+                "type": "MyGUI.Align|MyGUI.IntCoord|integer"
+              },
+              {
+                "name": "_name",
+                "optional": true,
+                "type": "MyGUI.Align|integer|string"
+              },
+              {
+                "name": "_layer",
+                "optional": true,
+                "type": "integer|string"
+              },
+              {
+                "name": "_name",
+                "optional": true,
+                "type": "MyGUI.Align|string"
+              },
+              {
+                "name": "_name",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.Widget|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::createWidgetRealT",
+          "cpp": [
+            "MyGUI::Widget::createWidgetRealT(const std::string&, const std::string&, const MyGUI::FloatCoord&, MyGUI::Align, const std::string&)",
+            "MyGUI::Widget::createWidgetRealT(const std::string&, const std::string&, float, float, float, float, MyGUI::Align, const std::string&)"
+          ],
+          "name": "createWidgetRealT",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_skin",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_coord",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  },
+                  {
+                    "name": "_align",
+                    "optional": false,
+                    "type": "MyGUI.Align"
+                  },
+                  {
+                    "name": "_name",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              },
+              {
+                "params": [
+                  {
+                    "name": "_type",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_skin",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_align",
+                    "optional": false,
+                    "type": "MyGUI.Align"
+                  },
+                  {
+                    "name": "_name",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_type",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "_skin",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "_coord",
+                "optional": false,
+                "type": "MyGUI.FloatCoord|number"
+              },
+              {
+                "name": "_align",
+                "optional": false,
+                "type": "MyGUI.Align|number"
+              },
+              {
+                "name": "_name",
+                "optional": true,
+                "type": "number|string"
+              },
+              {
+                "name": "_height",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "name": "_align",
+                "optional": true,
+                "type": "MyGUI.Align"
+              },
+              {
+                "name": "_name",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "MyGUI.Widget|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setPosition",
+          "cpp": [
+            "MyGUI::Widget::setPosition(const MyGUI::IntPoint&)",
+            "MyGUI::Widget::setPosition(int, int)"
+          ],
           "name": "setPosition",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
-                "name": "_left",
+                "name": "_value",
                 "optional": false,
-                "type": "integer"
+                "type": "MyGUI.IntPoint|integer"
               },
               {
                 "name": "_top",
@@ -215275,32 +215650,50 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getPosition",
-          "name": "getPosition",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setSize",
+          "callback": "WidgetBinding::setSize",
+          "cpp": [
+            "MyGUI::Widget::setSize(const MyGUI::IntSize&)",
+            "MyGUI::Widget::setSize(int, int)"
+          ],
           "name": "setSize",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntSize"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
-                "name": "_width",
+                "name": "_value",
                 "optional": false,
-                "type": "integer"
+                "type": "MyGUI.IntSize|integer"
               },
               {
                 "name": "_height",
@@ -215309,41 +215702,69 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getSize",
-          "name": "getSize",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setCoord",
+          "callback": "WidgetBinding::setCoord",
+          "cpp": [
+            "MyGUI::Widget::setCoord(const MyGUI::IntCoord&)",
+            "MyGUI::Widget::setCoord(int, int, int, int)"
+          ],
           "name": "setCoord",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
-                "name": "_left",
+                "name": "_value",
                 "optional": false,
-                "type": "integer"
+                "type": "MyGUI.IntCoord|integer"
               },
               {
                 "name": "_top",
-                "optional": false,
+                "optional": true,
                 "type": "integer"
               },
               {
                 "name": "_width",
-                "optional": false,
+                "optional": true,
                 "type": "integer"
               },
               {
@@ -215353,253 +215774,413 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getCoord",
-          "name": "getCoord",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer",
-              "integer",
-              "integer"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setRealPosition",
+          "callback": "WidgetBinding::setRealPosition",
+          "cpp": [
+            "MyGUI::Widget::setRealPosition(const MyGUI::FloatPoint&)",
+            "MyGUI::Widget::setRealPosition(float, float)"
+          ],
           "name": "setRealPosition",
           "signature": {
-            "params": [
+            "overloads": [
               {
-                "name": "_left",
-                "optional": false,
-                "type": "number"
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatPoint"
+                  }
+                ],
+                "returns": []
               },
               {
-                "name": "_top",
-                "optional": false,
-                "type": "number"
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
               }
             ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getRealPosition",
-          "name": "getRealPosition",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "number",
-              "number"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setRealSize",
-          "name": "setRealSize",
-          "signature": {
-            "params": [
-              {
-                "name": "_width",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_height",
-                "optional": false,
-                "type": "number"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getRealSize",
-          "name": "getRealSize",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "number",
-              "number"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setRealCoord",
-          "name": "setRealCoord",
-          "signature": {
-            "params": [
-              {
-                "name": "_left",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_top",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_width",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_height",
-                "optional": false,
-                "type": "number"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getRealCoord",
-          "name": "getRealCoord",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "number",
-              "number",
-              "number",
-              "number"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setRealCoord",
-          "name": "setCoordReal",
-          "signature": {
-            "params": [
-              {
-                "name": "_left",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_top",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_width",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_height",
-                "optional": false,
-                "type": "number"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getRealCoord",
-          "name": "getCoordReal",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "number",
-              "number",
-              "number",
-              "number"
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setVisible",
-          "name": "setVisible",
-          "signature": {
             "params": [
               {
                 "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatPoint|number"
+              },
+              {
+                "name": "_top",
                 "optional": true,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setRealSize",
+          "cpp": [
+            "MyGUI::Widget::setRealSize(const MyGUI::FloatSize&)",
+            "MyGUI::Widget::setRealSize(float, float)"
+          ],
+          "name": "setRealSize",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatSize"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatSize|number"
+              },
+              {
+                "name": "_height",
+                "optional": true,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setRealCoord",
+          "cpp": [
+            "MyGUI::Widget::setRealCoord(const MyGUI::FloatCoord&)",
+            "MyGUI::Widget::setRealCoord(float, float, float, float)"
+          ],
+          "name": "setRealCoord",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.FloatCoord"
+                  }
+                ],
+                "returns": []
+              },
+              {
+                "params": [
+                  {
+                    "name": "_left",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_top",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_width",
+                    "optional": false,
+                    "type": "number"
+                  },
+                  {
+                    "name": "_height",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.FloatCoord|number"
+              },
+              {
+                "name": "_top",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "name": "_width",
+                "optional": true,
+                "type": "number"
+              },
+              {
+                "name": "_height",
+                "optional": true,
+                "type": "number"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getName",
+          "cpp": [
+            "MyGUI::Widget::getName() const"
+          ],
+          "name": "getName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setVisible",
+          "cpp": [
+            "MyGUI::Widget::setVisible(bool)"
+          ],
+          "name": "setVisible",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
                 "type": "boolean"
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getVisible",
+          "callback": "WidgetBinding::getVisible",
+          "cpp": [
+            "MyGUI::Widget::getVisible() const"
+          ],
           "name": "getVisible",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getInheritedVisible",
-          "name": "getInheritedVisible",
+          "callback": "WidgetBinding::setDepth",
+          "cpp": [
+            "MyGUI::Widget::setDepth(int)"
+          ],
+          "name": "setDepth",
           "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setAlign",
-          "name": "setAlign",
-          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
-                "name": "arg1",
+                "name": "_value",
                 "optional": false,
                 "type": "integer"
               }
             ],
-            "returns": []
+            "returns": [],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getAlign",
-          "name": "getAlign",
+          "callback": "WidgetBinding::getDepth",
+          "cpp": [
+            "MyGUI::Widget::getDepth() const"
+          ],
+          "name": "getDepth",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "integer"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setAlpha",
+          "callback": "WidgetBinding::getInheritedVisible",
+          "cpp": [
+            "MyGUI::Widget::getInheritedVisible() const"
+          ],
+          "name": "getInheritedVisible",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setAlign",
+          "cpp": [
+            "MyGUI::Widget::setAlign(MyGUI::Align)"
+          ],
+          "name": "setAlign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.Align"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "MyGUI.Align"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getAlign",
+          "cpp": [
+            "MyGUI::Widget::getAlign() const"
+          ],
+          "name": "getAlign",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.Align"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.Align"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setAlpha",
+          "cpp": [
+            "MyGUI::Widget::setAlpha(float)"
+          ],
           "name": "setAlpha",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "number"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_value",
@@ -215608,52 +216189,106 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getAlpha",
+          "callback": "WidgetBinding::getAlpha",
+          "cpp": [
+            "MyGUI::Widget::getAlpha() const"
+          ],
           "name": "getAlpha",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "number"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "number"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setInheritsAlpha",
+          "callback": "WidgetBinding::setInheritsAlpha",
+          "cpp": [
+            "MyGUI::Widget::setInheritsAlpha(bool)"
+          ],
           "name": "setInheritsAlpha",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_value",
-                "optional": true,
+                "optional": false,
                 "type": "boolean"
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getInheritsAlpha",
+          "callback": "WidgetBinding::getInheritsAlpha",
+          "cpp": [
+            "MyGUI::Widget::getInheritsAlpha() const"
+          ],
           "name": "getInheritsAlpha",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setColour",
+          "callback": "WidgetBinding::setColour",
+          "cpp": [
+            "MyGUI::Widget::setColour(const MyGUI::Colour&)"
+          ],
           "name": "setColour",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "MyGUI.Colour"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_value",
@@ -215662,487 +216297,123 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setDepth",
-          "name": "setDepth",
-          "signature": {
-            "params": [
-              {
-                "name": "_value",
-                "optional": false,
-                "type": "integer"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getDepth",
-          "name": "getDepth",
-          "signature": {
-            "params": [],
-            "returns": [
-              "integer"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setEnabled",
-          "name": "setEnabled",
-          "signature": {
-            "params": [
-              {
-                "name": "_value",
-                "optional": true,
-                "type": "boolean"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getEnabled",
-          "name": "getEnabled",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "getInheritedEnabled",
-          "name": "getInheritedEnabled",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setCaption",
-          "name": "setCaption",
-          "signature": {
-            "params": [
-              {
-                "name": "arg1",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "getCaption",
-          "name": "getCaption",
-          "signature": {
-            "params": [],
-            "returns": [
-              "string"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setWidgetStyle",
-          "name": "setWidgetStyle",
-          "signature": {
-            "params": [
-              {
-                "name": "arg1",
-                "optional": false,
-                "type": "integer"
-              },
-              {
-                "name": "_layer",
-                "optional": true,
-                "type": "string"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getWidgetStyle",
-          "name": "getWidgetStyle",
-          "signature": {
-            "params": [],
-            "returns": [
-              "integer"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setNeedKeyFocus",
-          "name": "setNeedKeyFocus",
-          "signature": {
-            "params": [
-              {
-                "name": "_value",
-                "optional": true,
-                "type": "boolean"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getNeedKeyFocus",
-          "name": "getNeedKeyFocus",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setNeedMouseFocus",
-          "name": "setNeedMouseFocus",
-          "signature": {
-            "params": [
-              {
-                "name": "_value",
-                "optional": true,
-                "type": "boolean"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getNeedMouseFocus",
-          "name": "getNeedMouseFocus",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setInheritsPick",
-          "name": "setInheritsPick",
-          "signature": {
-            "params": [
-              {
-                "name": "_value",
-                "optional": true,
-                "type": "boolean"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getInheritsPick",
-          "name": "getInheritsPick",
-          "signature": {
-            "params": [],
-            "returns": [
-              "boolean"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setMaskPick",
-          "name": "setMaskPick",
-          "signature": {
-            "params": [
-              {
-                "name": "arg1",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "setPointer",
-          "name": "setPointer",
-          "signature": {
-            "params": [
-              {
-                "name": "_value",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getPointer",
-          "name": "getPointer",
-          "signature": {
-            "params": [],
-            "returns": [
-              "string"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "setUserString",
-          "name": "setUserString",
-          "signature": {
-            "params": [
-              {
-                "name": "_key",
-                "optional": false,
-                "type": "string"
-              },
-              {
-                "name": "_value",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getUserString",
-          "name": "getUserString",
-          "signature": {
-            "params": [
-              {
-                "name": "_key",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": [
-              "string"
-            ],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "isUserString",
-          "name": "isUserString",
-          "signature": {
-            "params": [
-              {
-                "name": "_key",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": [
-              "boolean"
-            ],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "clearUserString",
-          "name": "clearUserString",
-          "signature": {
-            "params": [
-              {
-                "name": "_key",
-                "optional": false,
-                "type": "string"
-              }
-            ],
-            "returns": [],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "createWidget",
-          "name": "createWidget",
-          "signature": {
-            "params": [
-              {
-                "name": "_type",
-                "optional": false,
-                "type": "string"
-              },
-              {
-                "name": "_skin",
-                "optional": false,
-                "type": "string"
-              },
-              {
-                "name": "_left",
-                "optional": false,
-                "type": "integer"
-              },
-              {
-                "name": "_top",
-                "optional": false,
-                "type": "integer"
-              },
-              {
-                "name": "_width",
-                "optional": false,
-                "type": "integer"
-              },
-              {
-                "name": "_height",
-                "optional": false,
-                "type": "integer"
-              },
-              {
-                "name": "arg7",
-                "optional": true,
-                "type": "integer|string"
-              },
-              {
-                "name": "_name",
-                "optional": true,
-                "type": "string"
-              }
-            ],
-            "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "createWidgetReal",
-          "name": "createWidgetReal",
-          "signature": {
-            "params": [
-              {
-                "name": "_type",
-                "optional": false,
-                "type": "string"
-              },
-              {
-                "name": "_skin",
-                "optional": false,
-                "type": "string"
-              },
-              {
-                "name": "_left",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_top",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_width",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "_height",
-                "optional": false,
-                "type": "number"
-              },
-              {
-                "name": "arg7",
-                "optional": true,
-                "type": "integer|string"
-              },
-              {
-                "name": "_name",
-                "optional": true,
-                "type": "string"
-              }
-            ],
-            "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ],
-            "type_source": "header"
-          },
-          "static": false
-        },
-        {
-          "callback": "getParent",
-          "name": "getParent",
-          "signature": {
-            "params": [],
-            "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "getRootWidget",
-          "name": "getRootWidget",
-          "signature": {
-            "params": [],
-            "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "isRootWidget",
+          "callback": "WidgetBinding::isRootWidget",
+          "cpp": [
+            "MyGUI::Widget::isRootWidget() const"
+          ],
           "name": "isRootWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "boolean"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getChildCount",
+          "callback": "WidgetBinding::getParent",
+          "cpp": [
+            "MyGUI::Widget::getParent() const"
+          ],
+          "name": "getParent",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.Widget|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getParentSize",
+          "cpp": [
+            "MyGUI::Widget::getParentSize() const"
+          ],
+          "name": "getParentSize",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getChildCount",
+          "cpp": [
+            "MyGUI::Widget::getChildCount()"
+          ],
           "name": "getChildCount",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
               "integer"
-            ]
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getChildAt",
+          "callback": "WidgetBinding::getChildAt",
+          "cpp": [
+            "MyGUI::Widget::getChildAt(size_t)"
+          ],
           "name": "getChildAt",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_index",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_index",
@@ -216151,17 +216422,33 @@
               }
             ],
             "returns": [
-              "MyGUI.Widget",
-              "nil"
+              "MyGUI.Widget|nil"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "findWidget",
+          "callback": "WidgetBinding::findWidget",
+          "cpp": [
+            "MyGUI::Widget::findWidget(const std::string&)"
+          ],
           "name": "findWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_name",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
             "params": [
               {
                 "name": "_name",
@@ -216170,131 +216457,267 @@
               }
             ],
             "returns": [
-              "MyGUI.Widget",
-              "nil"
+              "MyGUI.Widget|nil"
             ],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getEnumerator",
-          "name": "getEnumerator",
+          "callback": "WidgetBinding::setEnabled",
+          "cpp": [
+            "MyGUI::Widget::setEnabled(bool)"
+          ],
+          "name": "setEnabled",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setEnabledSilent",
+          "cpp": [
+            "MyGUI::Widget::setEnabledSilent(bool)"
+          ],
+          "name": "setEnabledSilent",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getEnabled",
+          "cpp": [
+            "MyGUI::Widget::getEnabled() const"
+          ],
+          "name": "getEnabled",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "MyGUI.Widget"
-            ]
+              "boolean"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getClientWidget",
-          "name": "getClientWidget",
+          "callback": "WidgetBinding::getInheritedEnabled",
+          "cpp": [
+            "MyGUI::Widget::getInheritedEnabled() const"
+          ],
+          "name": "getInheritedEnabled",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "MyGUI.Widget",
-              "nil"
-            ]
+              "boolean"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getClientCoord",
+          "callback": "WidgetBinding::getClientCoord",
+          "cpp": [
+            "MyGUI::Widget::getClientCoord()"
+          ],
           "name": "getClientCoord",
           "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer",
-              "integer",
-              "integer"
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
             ],
-            "returns": []
-          },
-          "static": false
-        },
-        {
-          "callback": "getType",
-          "name": "getType",
-          "signature": {
             "params": [],
             "returns": [
-              "string"
-            ]
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getName",
-          "name": "getName",
+          "callback": "WidgetBinding::getClientWidget",
+          "cpp": [
+            "MyGUI::Widget::getClientWidget()"
+          ],
+          "name": "getClientWidget",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.Widget|nil"
+                ]
+              }
+            ],
             "params": [],
             "returns": [
-              "string"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "getLayerName",
-          "name": "getLayerName",
-          "signature": {
-            "params": [],
-            "returns": [
-              "string"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "getAbsoluteCoord",
-          "name": "getAbsoluteCoord",
-          "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer",
-              "integer",
-              "integer"
+              "MyGUI.Widget|nil"
             ],
-            "returns": []
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getAbsolutePosition",
-          "name": "getAbsolutePosition",
+          "callback": "WidgetBinding::detachFromWidget",
+          "cpp": [
+            "MyGUI::Widget::detachFromWidget(const std::string&)"
+          ],
+          "name": "detachFromWidget",
           "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer"
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_layer",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
             ],
-            "returns": []
+            "params": [
+              {
+                "name": "_layer",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "getAbsoluteRect",
-          "name": "getAbsoluteRect",
+          "callback": "WidgetBinding::attachToWidget",
+          "cpp": [
+            "MyGUI::Widget::attachToWidget(MyGUI::Widget*, MyGUI::WidgetStyle, const std::string&)"
+          ],
+          "name": "attachToWidget",
           "signature": {
-            "params": [],
-            "return_values": [
-              "integer",
-              "integer",
-              "integer",
-              "integer"
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_parent",
+                    "optional": false,
+                    "type": "MyGUI.Widget"
+                  },
+                  {
+                    "name": "_style",
+                    "optional": true,
+                    "type": "MyGUI.WidgetStyle"
+                  },
+                  {
+                    "name": "_layer",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
             ],
-            "returns": []
+            "params": [
+              {
+                "name": "_parent",
+                "optional": false,
+                "type": "MyGUI.Widget"
+              },
+              {
+                "name": "_style",
+                "optional": true,
+                "type": "MyGUI.WidgetStyle"
+              },
+              {
+                "name": "_layer",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "changeWidgetSkin",
+          "callback": "WidgetBinding::changeWidgetSkin",
+          "cpp": [
+            "MyGUI::Widget::changeWidgetSkin(const std::string&)"
+          ],
           "name": "changeWidgetSkin",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_skinName",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_skinName",
@@ -216303,14 +216726,98 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "setProperty",
+          "callback": "WidgetBinding::setWidgetStyle",
+          "cpp": [
+            "MyGUI::Widget::setWidgetStyle(MyGUI::WidgetStyle, const std::string&)"
+          ],
+          "name": "setWidgetStyle",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_style",
+                    "optional": false,
+                    "type": "MyGUI.WidgetStyle"
+                  },
+                  {
+                    "name": "_layer",
+                    "optional": true,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_style",
+                "optional": false,
+                "type": "MyGUI.WidgetStyle"
+              },
+              {
+                "name": "_layer",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getWidgetStyle",
+          "cpp": [
+            "MyGUI::Widget::getWidgetStyle() const"
+          ],
+          "name": "getWidgetStyle",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.WidgetStyle"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.WidgetStyle"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setProperty",
+          "cpp": [
+            "MyGUI::Widget::setProperty(const std::string&, const std::string&)"
+          ],
           "name": "setProperty",
           "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
             "params": [
               {
                 "name": "_key",
@@ -216324,103 +216831,1116 @@
               }
             ],
             "returns": [],
-            "type_source": "header"
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "destroy",
-          "name": "destroy",
+          "callback": "WidgetBinding::getPosition",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getPosition() const"
+          ],
+          "name": "getPosition",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
             "params": [],
-            "returns": []
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "on",
-          "name": "on",
+          "callback": "WidgetBinding::getSize",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getSize() const"
+          ],
+          "name": "getSize",
           "signature": {
-            "params": []
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntSize"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntSize"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "off",
-          "name": "off",
+          "callback": "WidgetBinding::getCoord",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getCoord() const"
+          ],
+          "name": "getCoord",
           "signature": {
-            "params": []
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "registerCallback",
-          "name": "registerCallback",
+          "callback": "WidgetBinding::getAbsolutePosition",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getAbsolutePosition() const"
+          ],
+          "name": "getAbsolutePosition",
           "signature": {
-            "params": []
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntPoint"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntPoint"
+            ],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "upLayerItem",
+          "callback": "WidgetBinding::getAbsoluteRect",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getAbsoluteRect() const"
+          ],
+          "name": "getAbsoluteRect",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntRect"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntRect"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getAbsoluteCoord",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getAbsoluteCoord() const"
+          ],
+          "name": "getAbsoluteCoord",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.IntCoord"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.IntCoord"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getAbsoluteLeft",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getAbsoluteLeft() const"
+          ],
+          "name": "getAbsoluteLeft",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getAbsoluteTop",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getAbsoluteTop() const"
+          ],
+          "name": "getAbsoluteTop",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getLeft",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getLeft() const"
+          ],
+          "name": "getLeft",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getRight",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getRight() const"
+          ],
+          "name": "getRight",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getTop",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getTop() const"
+          ],
+          "name": "getTop",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getBottom",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getBottom() const"
+          ],
+          "name": "getBottom",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getWidth",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getWidth() const"
+          ],
+          "name": "getWidth",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getHeight",
+          "cpp": [
+            "MyGUI::ICroppedRectangle::getHeight() const"
+          ],
+          "name": "getHeight",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setUserString",
+          "cpp": [
+            "MyGUI::UserData::setUserString(const std::string&, const std::string&)"
+          ],
+          "name": "setUserString",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_key",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getUserString",
+          "cpp": [
+            "MyGUI::UserData::getUserString(const std::string&) const"
+          ],
+          "name": "getUserString",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_key",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::clearUserString",
+          "cpp": [
+            "MyGUI::UserData::clearUserString(const std::string&)"
+          ],
+          "name": "clearUserString",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_key",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::isUserString",
+          "cpp": [
+            "MyGUI::UserData::isUserString(const std::string&) const"
+          ],
+          "name": "isUserString",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_key",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_key",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::clearUserStrings",
+          "cpp": [
+            "MyGUI::UserData::clearUserStrings()"
+          ],
+          "name": "clearUserStrings",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setNeedToolTip",
+          "cpp": [
+            "MyGUI::WidgetInput::setNeedToolTip(bool)"
+          ],
+          "name": "setNeedToolTip",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getNeedToolTip",
+          "cpp": [
+            "MyGUI::WidgetInput::getNeedToolTip() const"
+          ],
+          "name": "getNeedToolTip",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setPointer",
+          "cpp": [
+            "MyGUI::WidgetInput::setPointer(const std::string&)"
+          ],
+          "name": "setPointer",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getPointer",
+          "cpp": [
+            "MyGUI::WidgetInput::getPointer() const"
+          ],
+          "name": "getPointer",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setNeedKeyFocus",
+          "cpp": [
+            "MyGUI::WidgetInput::setNeedKeyFocus(bool)"
+          ],
+          "name": "setNeedKeyFocus",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getNeedKeyFocus",
+          "cpp": [
+            "MyGUI::WidgetInput::getNeedKeyFocus() const"
+          ],
+          "name": "getNeedKeyFocus",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setNeedMouseFocus",
+          "cpp": [
+            "MyGUI::WidgetInput::setNeedMouseFocus(bool)"
+          ],
+          "name": "setNeedMouseFocus",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getNeedMouseFocus",
+          "cpp": [
+            "MyGUI::WidgetInput::getNeedMouseFocus() const"
+          ],
+          "name": "getNeedMouseFocus",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setInheritsPick",
+          "cpp": [
+            "MyGUI::WidgetInput::setInheritsPick(bool)"
+          ],
+          "name": "setInheritsPick",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_value",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_value",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getInheritsPick",
+          "cpp": [
+            "MyGUI::WidgetInput::getInheritsPick() const"
+          ],
+          "name": "getInheritsPick",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::setMaskPick",
+          "cpp": [
+            "MyGUI::WidgetInput::setMaskPick(const std::string&)"
+          ],
+          "name": "setMaskPick",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_filename",
+                    "optional": false,
+                    "type": "string"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "_filename",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::isMaskPickInside",
+          "cpp": [
+            "MyGUI::WidgetInput::isMaskPickInside(const MyGUI::IntPoint&, const MyGUI::IntCoord&) const"
+          ],
+          "name": "isMaskPickInside",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "_point",
+                    "optional": false,
+                    "type": "MyGUI.IntPoint"
+                  },
+                  {
+                    "name": "_coord",
+                    "optional": false,
+                    "type": "MyGUI.IntCoord"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "_point",
+                "optional": false,
+                "type": "MyGUI.IntPoint"
+              },
+              {
+                "name": "_coord",
+                "optional": false,
+                "type": "MyGUI.IntCoord"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getRootMouseFocus",
+          "cpp": [
+            "MyGUI::WidgetInput::getRootMouseFocus() const"
+          ],
+          "name": "getRootMouseFocus",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getRootKeyFocus",
+          "cpp": [
+            "MyGUI::WidgetInput::getRootKeyFocus() const"
+          ],
+          "name": "getRootKeyFocus",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getLayer",
+          "cpp": [
+            "MyGUI::LayerItem::getLayer() const"
+          ],
+          "name": "getLayer",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "MyGUI.ILayer|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "MyGUI.ILayer|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::detachFromLayer",
+          "cpp": [
+            "MyGUI::LayerItem::detachFromLayer()"
+          ],
+          "name": "detachFromLayer",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::upLayerItem",
+          "cpp": [
+            "MyGUI::LayerItem::upLayerItem()"
+          ],
           "name": "upLayerItem",
           "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
             "params": [],
-            "returns": []
+            "returns": [],
+            "type_source": "provenance"
           },
           "static": false
         },
         {
-          "callback": "upLayerItem",
-          "name": "bringToFront",
+          "callback": "WidgetBinding::removeAllRenderItems",
+          "cpp": [
+            "MyGUI::LayerItem::removeAllRenderItems()"
+          ],
+          "name": "removeAllRenderItems",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::saveLayerItem",
+          "cpp": [
+            "MyGUI::LayerItem::saveLayerItem()"
+          ],
+          "name": "saveLayerItem",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::restoreLayerItem",
+          "cpp": [
+            "MyGUI::LayerItem::restoreLayerItem()"
+          ],
+          "name": "restoreLayerItem",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "WidgetBinding::getClassTypeName",
+          "cpp": [
+            "MyGUI::Widget::getClassTypeName()"
+          ],
+          "name": "getClassTypeName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "string"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "string"
+            ],
+            "type_source": "provenance"
+          },
+          "static": true
+        },
+        {
+          "callback": "Widget_getEnumerator",
+          "manual": true,
+          "name": "getEnumerator",
           "signature": {
             "params": [],
-            "returns": []
+            "returns": [
+              "MyGUI.EnumeratorWidgetPtrSnapshot"
+            ],
+            "type_source": "lua_comment"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIBindings::widget_on",
+          "manual": true,
+          "name": "on",
+          "signature": {
+            "params": [
+              {
+                "name": "eventName",
+                "optional": false,
+                "type": "MyGUI.WidgetEventName|string"
+              },
+              {
+                "name": "handler",
+                "optional": false,
+                "type": "MyGUI.WidgetEventHandler"
+              }
+            ],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "lua_comment"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIBindings::widget_off",
+          "manual": true,
+          "name": "off",
+          "signature": {
+            "params": [
+              {
+                "name": "callbackIdOrEventName",
+                "optional": false,
+                "type": "MyGUI.WidgetEventName|integer|string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "lua_comment"
+          },
+          "static": false
+        },
+        {
+          "callback": "MyGUIBindings::widget_registerCallback",
+          "manual": true,
+          "name": "registerCallback",
+          "signature": {
+            "params": [
+              {
+                "name": "eventName",
+                "optional": false,
+                "type": "MyGUI.WidgetEventName|string"
+              },
+              {
+                "name": "handler",
+                "optional": false,
+                "type": "MyGUI.WidgetEventHandler"
+              }
+            ],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "lua_comment"
           },
           "static": false
         }
       ],
       "parent_binding": null,
       "parent_metatable": "",
-      "properties": [
-        {
-          "access": "readwrite",
-          "name": "alpha",
-          "type": "number"
-        },
-        {
-          "access": "readwrite",
-          "name": "caption",
-          "type": "string"
-        },
-        {
-          "access": "readwrite",
-          "name": "enabled",
-          "type": "boolean"
-        },
-        {
-          "access": "readonly",
-          "name": "name",
-          "type": "string"
-        },
-        {
-          "access": "readwrite",
-          "name": "text",
-          "type": "string"
-        },
-        {
-          "access": "readonly",
-          "name": "type",
-          "type": "string"
-        },
-        {
-          "access": "readwrite",
-          "name": "visible",
-          "type": "boolean"
-        }
-      ],
+      "properties": [],
       "registered_from": [
-        "src/Bindings/MyGUI/MyGUIBinding.cpp"
+        "src/Bindings/MyGUI/MyGUIRegister.cpp"
       ],
       "source": "src/Bindings/MyGUI/WidgetBinding.cpp"
     },

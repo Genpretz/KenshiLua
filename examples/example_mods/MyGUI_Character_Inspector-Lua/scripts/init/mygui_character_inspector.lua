@@ -4,7 +4,7 @@
 
 -- Clean up any existing window from a previous run to avoid overlaying zombie windows
 if CharInspectorWindow then
-    CharInspectorWindow:destroy()
+    MyGUI.Gui.getInstance():destroyWidget(CharInspectorWindow)
     CharInspectorWindow = nil
 end
 
@@ -43,7 +43,7 @@ local function getOrCreateWindow()
     -- Create the main inspector Window using standard MyGUI parameters:
     -- (type, skin, x, y, width, height, align, layer, name)
     CharInspectorWindow = MyGUI.Gui.getInstance():createWidgetT("Window", "Kenshi_WindowCX", 150, 150, 450, 320,
-        MyGUI.Align.Center, "Window", "CharInspectorWindow")
+        MyGUI.Align.Center, "Window", "CharInspectorWindow") --[[@as MyGUI.Window?]]
     if not CharInspectorWindow then
         log("[CharInspector] Failed to create inspector window")
         return nil
@@ -68,7 +68,7 @@ local function getOrCreateWindow()
     -- Helper to create labels using Kenshi_TextboxPaintedText template from kenshi_templates.xml
     local function createLabel(x, y, w, h, name, parent)
         local p = parent or client
-        local lbl = p:createWidget("TextBox", "Kenshi_TextboxPaintedText", x, y, w, h, 0, name)
+        local lbl = p:createWidgetT("TextBox", "Kenshi_TextboxPaintedText", x, y, w, h, 0, name)
         if lbl then
             lbl:setProperty("TextAlign", "Left VCenter")
         end
@@ -85,7 +85,7 @@ local function getOrCreateWindow()
 
     -- 3. Action Buttons (height 40 to fit skin proportion, widths 190 to avoid text clipping)
     -- Heal Button
-    local btnHeal = client:createWidget("Button", "Kenshi_Button1", 20, 200, 190, 40, 0, "BtnHeal")
+    local btnHeal = client:createWidgetT("Button", "Kenshi_Button1", 20, 200, 190, 40, 0, "BtnHeal") --[[@as MyGUI.Button?]]
     if btnHeal then
         btnHeal:setCaption("Heal Completely")
         btnHeal:on("eventMouseButtonClick", function(widget)
@@ -97,7 +97,7 @@ local function getOrCreateWindow()
     end
 
     -- Buff Button (Sets Strength to 100)
-    local btnBuff = client:createWidget("Button", "Kenshi_Button1", 230, 200, 190, 40, 0, "BtnBuff")
+    local btnBuff = client:createWidgetT("Button", "Kenshi_Button1", 230, 200, 190, 40, 0, "BtnBuff") --[[@as MyGUI.Button?]]
     if btnBuff then
         btnBuff:setCaption("Set Strength 100")
         btnBuff:on("eventMouseButtonClick", function(widget)

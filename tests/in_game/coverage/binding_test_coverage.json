@@ -45,7 +45,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 96,
+        "inherited": 101,
         "methods": 9,
         "properties": 0
       },
@@ -82,7 +82,7 @@
       "baseline": {
         "cases": 5,
         "enums": 1,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 25,
         "properties": 0
       },
@@ -204,7 +204,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 158,
+        "inherited": 163,
         "methods": 26,
         "properties": 0
       },
@@ -258,7 +258,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 5,
         "properties": 0
       },
@@ -317,7 +317,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 96,
+        "inherited": 101,
         "methods": 63,
         "properties": 0
       },
@@ -739,7 +739,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 30,
         "properties": 0
       },
@@ -1022,7 +1022,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 82,
+        "inherited": 87,
         "methods": 25,
         "properties": 0
       },
@@ -1179,7 +1179,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 29,
         "properties": 0
       },
@@ -1265,7 +1265,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 123,
+        "inherited": 128,
         "methods": 2,
         "properties": 0
       },
@@ -1296,7 +1296,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 46,
         "properties": 0
       },
@@ -1371,7 +1371,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 104,
+        "inherited": 109,
         "methods": 19,
         "properties": 0
       },
@@ -1475,7 +1475,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 34,
         "properties": 0
       },
@@ -1603,7 +1603,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 123,
+        "inherited": 128,
         "methods": 2,
         "properties": 0
       },
@@ -1634,7 +1634,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 13,
         "properties": 0
       },
@@ -1774,7 +1774,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 30,
         "properties": 0
       },
@@ -1832,7 +1832,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 16,
         "properties": 0
       },
@@ -1910,7 +1910,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 43,
         "properties": 0
       },
@@ -1981,7 +1981,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 96,
+        "inherited": 101,
         "methods": 5,
         "properties": 0
       },
@@ -2013,7 +2013,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 78,
+        "inherited": 83,
         "methods": 19,
         "properties": 0
       },
@@ -2114,17 +2114,24 @@
     },
     {
       "baseline": {
-        "cases": 10,
+        "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 71,
-        "properties": 7
+        "methods": 84,
+        "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 7,
+        "covered_members": [
+          "createWidgetT",
+          "getCoord",
+          "getName",
+          "getPosition",
+          "getTypeName",
+          "on"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Widget.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.Widget",
@@ -2136,66 +2143,73 @@
       },
       "suite_file": "MyGUI/Widget",
       "uncovered_members": [
-        "bringToFront",
+        "attachToWidget",
         "changeWidgetSkin",
         "clearUserString",
-        "createWidget",
-        "createWidgetReal",
-        "destroy",
+        "clearUserStrings",
+        "createWidgetRealT",
+        "detachFromLayer",
+        "detachFromWidget",
         "findWidget",
         "getAbsoluteCoord",
+        "getAbsoluteLeft",
         "getAbsolutePosition",
         "getAbsoluteRect",
+        "getAbsoluteTop",
         "getAlign",
         "getAlpha",
-        "getCaption",
+        "getBottom",
         "getChildAt",
         "getChildCount",
+        "getClassTypeName",
         "getClientCoord",
         "getClientWidget",
-        "getCoord",
-        "getCoordReal",
         "getDepth",
         "getEnabled",
         "getEnumerator",
+        "getHeight",
         "getInheritedEnabled",
         "getInheritedVisible",
         "getInheritsAlpha",
         "getInheritsPick",
-        "getLayerName",
-        "getName",
+        "getLayer",
+        "getLeft",
         "getNeedKeyFocus",
         "getNeedMouseFocus",
+        "getNeedToolTip",
         "getParent",
+        "getParentSize",
         "getPointer",
-        "getPosition",
-        "getRealCoord",
-        "getRealPosition",
-        "getRealSize",
-        "getRootWidget",
+        "getRight",
+        "getRootKeyFocus",
+        "getRootMouseFocus",
         "getSize",
-        "getType",
+        "getTop",
         "getUserString",
         "getVisible",
         "getWidgetStyle",
+        "getWidth",
+        "isMaskPickInside",
         "isRootWidget",
         "isUserString",
         "off",
-        "on",
         "registerCallback",
+        "removeAllRenderItems",
+        "restoreLayerItem",
+        "saveLayerItem",
         "setAlign",
         "setAlpha",
-        "setCaption",
         "setColour",
         "setCoord",
-        "setCoordReal",
         "setDepth",
         "setEnabled",
+        "setEnabledSilent",
         "setInheritsAlpha",
         "setInheritsPick",
         "setMaskPick",
         "setNeedKeyFocus",
         "setNeedMouseFocus",
+        "setNeedToolTip",
         "setPointer",
         "setPosition",
         "setProperty",
@@ -2243,7 +2257,7 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 96,
+        "inherited": 101,
         "methods": 22,
         "properties": 0
       },
@@ -5630,10 +5644,10 @@
   "inventory": "luals/generated/binding_inventory.json",
   "libraries": {
     "MyGUI": {
-      "baseline_cases": 194,
+      "baseline_cases": 187,
       "classes": 54,
-      "covered_members": 103,
-      "handwritten_cases": 84,
+      "covered_members": 102,
+      "handwritten_cases": 91,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5648,9 +5662,9 @@
         "MyGUI.VertexColourType",
         "MyGUI.WidgetStyle"
       ],
-      "members": 821,
+      "members": 827,
       "no_provider": 12,
-      "uncovered_members": 718,
+      "uncovered_members": 725,
       "unreachable": 4,
       "with_provider": 38
     },

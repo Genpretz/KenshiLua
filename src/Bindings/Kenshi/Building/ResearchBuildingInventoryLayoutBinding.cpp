@@ -7,6 +7,7 @@
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/InventoryBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include <MyGUI.h>
 #include "Util/KenshiLibPlaceholders.h"
@@ -26,7 +27,7 @@ static int ResearchBuildingInventoryLayout_get_researchButton(lua_State* L)
 {
     ResearchBuildingInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ResearchBuildingInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->researchButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->researchButton, WidgetBinding::getMetatableName());
 }
 
 // --- Setters for ResearchBuildingInventoryLayout ---
@@ -34,7 +35,7 @@ static int ResearchBuildingInventoryLayout_set_researchButton(lua_State* L)
 {
     ResearchBuildingInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ResearchBuildingInventoryLayout is nil");
-    instance->researchButton = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::Button*)checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->researchButton = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::Button*)checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -44,7 +45,7 @@ int ResearchBuildingInventoryLayoutBinding::getResearchButton(lua_State* L)
     if (!instance) return luaL_error(L, "ResearchBuildingInventoryLayout is nil");
 
     MyGUI::Widget* result = instance->getResearchButton();
-    return pushObject<MyGUI::Widget>(L, result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, result, WidgetBinding::getMetatableName());
 }
 
 int ResearchBuildingInventoryLayoutBinding::setupSections(lua_State* L)

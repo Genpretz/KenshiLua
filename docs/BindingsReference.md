@@ -7340,11 +7340,11 @@
 | createInventoryWindow [1] | `owner: hand, inventory: Inventory, layout: InventoryLayout, trader: RootObject` | `InventoryGUI` | `obj:createInventoryWindow(owner, inventory, layout, trader)` |
 | createInventoryWindow [2] | `owner: hand, layout: InventoryLayout` | `InventoryGUI` | `obj:createInventoryWindow(owner, layout)` |
 | toggleInventory | `owner: hand, parentInv: InventoryGUI, attached: boolean` | `InventoryGUI` | `obj:toggleInventory(owner, parentInv, attached)` |
-| widgetHasMouse | `` | `boolean` | `obj:widgetHasMouse()` |
-| destroyWidget | `` | `void` | `obj:destroyWidget()` |
+| widgetHasMouse | `w: userdata` | `boolean` | `obj:widgetHasMouse(w)` |
+| destroyWidget | `w: userdata` | `void` | `obj:destroyWidget(w)` |
 | getDataLineColor | `actualVal: integer, normalVal: integer` | `void` | `obj:getDataLineColor(actualVal, normalVal)` |
 | addScreenLabel | `label: ScreenLabelInterface` | `void` | `obj:addScreenLabel(label)` |
-| keepWindownOnScreen | `` | `void` | `obj:keepWindownOnScreen()` |
+| keepWindownOnScreen | `win: userdata` | `void` | `obj:keepWindownOnScreen(win)` |
 | setInventoryPosition | `owner: hand, inventory: InventoryGUI` | `void` | `obj:setInventoryPosition(owner, inventory)` |
 | inventoriesSelectedObjectUpdate | `obj: hand` | `void` | `obj:inventoriesSelectedObjectUpdate(obj)` |
 | _showTradeWindow | `a: RootObject, b: RootObject, tradeType: TradeWindowType` | `void` | `obj:_showTradeWindow(a, b, tradeType)` |
@@ -9221,9 +9221,9 @@
 | getWindowCoord | `` | `MyGUI::IntCoord` | `obj:getWindowCoord()` |
 | autoChangeSelectedObject | `obj: hand` | `void` | `obj:autoChangeSelectedObject(obj)` |
 | placeItemFromMouse | `sectionName: string` | `boolean` | `obj:placeItemFromMouse(sectionName)` |
-| autoArrangeButton | `` | `void` | `obj:autoArrangeButton()` |
-| openBackpackButton | `` | `void` | `obj:openBackpackButton()` |
-| openLimbsInterface | `` | `void` | `obj:openLimbsInterface()` |
+| autoArrangeButton | `sender: userdata` | `void` | `obj:autoArrangeButton(sender)` |
+| openBackpackButton | `sender: userdata` | `void` | `obj:openBackpackButton(sender)` |
+| openLimbsInterface | `sender: userdata` | `void` | `obj:openLimbsInterface(sender)` |
 | windowButtonPressed | `widget: userdata, name: string` | `void` | `obj:windowButtonPressed(widget, name)` |
 | fencingConfirmation | `item: Item, thief: RootObject, fence: Character, sectionName: string` | `boolean` | `obj:fencingConfirmation(item, thief, fence, sectionName)` |
 | getTrader1Trader2 | `` | `InventoryGUI` | `obj:getTrader1Trader2()` |
@@ -9444,7 +9444,7 @@
 | createSectionGUI | `section: InventorySection` | `InventorySectionGUI` | `obj:createSectionGUI(section)` |
 | setSectionGUIDisabled | `sectionName: string, width: integer, height: integer` | `void` | `obj:setSectionGUIDisabled(sectionName, width, height)` |
 | resizeSection | `section: InventorySection, sectionGUI: InventorySectionGUI` | `MyGUI::IntSize` | `obj:resizeSection(section, sectionGUI)` |
-| resizeSectionWidget | `width: integer, height: integer` | `MyGUI::IntSize` | `obj:resizeSectionWidget(width, height)` |
+| resizeSectionWidget | `width: integer, height: integer, widget: userdata` | `MyGUI::IntSize` | `obj:resizeSectionWidget(width, height, widget)` |
 | setupSections | `gui: InventoryGUI, sections: userdata, inv: Inventory` | `void` | `obj:setupSections(gui, sections, inv)` |
 
 ### Static Methods
@@ -13259,7 +13259,7 @@
 | createInventoryLayout | `` | `InventoryLayout` | `obj:createInventoryLayout()` |
 | operate | `stats: Character, amount: number` | `void` | `obj:operate(stats, amount)` |
 | getGUIData | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIData(datapanel, category)` |
-| showResearchWindow | `` | `void` | `obj:showResearchWindow()` |
+| showResearchWindow | `widget: userdata` | `void` | `obj:showResearchWindow(widget)` |
 
 ### Inherited Members
 **From [`UseableStuff`](#useablestuff):**

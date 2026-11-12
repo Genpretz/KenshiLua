@@ -4,6 +4,7 @@
 #include "DataPanelLine_CheckBoxBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Gui/DataPanelLineBinding.h"
 #include "Bindings/Kenshi/Gui/DatapanelGUIBinding.h"
 
@@ -84,7 +85,7 @@ int DataPanelLine_CheckBoxBinding::getTextBox(lua_State* L)
     if (!instance) return luaL_error(L, "DataPanelLine_CheckBox is nil");
 
     MyGUI::EditBox* result = instance->getTextBox();
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, WidgetBinding::getMetatableName());
 }
 
 int DataPanelLine_CheckBoxBinding::getCheckBox(lua_State* L)
@@ -93,7 +94,7 @@ int DataPanelLine_CheckBoxBinding::getCheckBox(lua_State* L)
     if (!instance) return luaL_error(L, "DataPanelLine_CheckBox is nil");
 
     MyGUI::Button* result = instance->getCheckBox();
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, WidgetBinding::getMetatableName());
 }
 
 int DataPanelLine_CheckBoxBinding::createMe(lua_State* L)

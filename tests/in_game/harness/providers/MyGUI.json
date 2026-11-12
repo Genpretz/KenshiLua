@@ -8,8 +8,8 @@
   },
   "types": {
     "MyGUI.Button": {
-      "lua": "return MyGUI.createButton(\"Kenshi_Button1\", 0, 0, 100, 24, \"kltest_baseline_button\")",
-      "cleanup": "instance:destroy()"
+      "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"Button\", \"Kenshi_Button1\", 0, 0, 100, 24, MyGUI.Align.Default, \"Window\", \"kltest_baseline_button\")",
+      "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     },
     "MyGUI.Canvas": {
       "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"Canvas\", \"Canvas\", 0, 0, 64, 64, MyGUI.Align.Default, \"Window\", \"kltest_baseline_canvas\")",
@@ -30,8 +30,8 @@
       "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     },
     "MyGUI.EditBox": {
-      "lua": "return MyGUI.createEditBox(\"Kenshi_EditBox\", 0, 0, 100, 24, \"kltest_baseline_editbox\")",
-      "cleanup": "instance:destroy()"
+      "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"EditBox\", \"Kenshi_EditBox\", 0, 0, 100, 24, MyGUI.Align.Default, \"Window\", \"kltest_baseline_editbox\")",
+      "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     },
     "MyGUI.EnumeratorLayerSnapshot": {
       "lua": "local manager = MyGUI.LayerManager.getInstance()\nreturn manager and manager:getEnumerator() or nil"
@@ -87,8 +87,8 @@
       "lua": "return MyGUI.LayoutManager.getInstance()"
     },
     "MyGUI.ListBox": {
-      "lua": "return MyGUI.createListBox(\"Kenshi_ListBox\", 0, 0, 100, 60, \"kltest_baseline_listbox\")",
-      "cleanup": "instance:destroy()"
+      "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"ListBox\", \"Kenshi_ListBox\", 0, 0, 100, 60, MyGUI.Align.Default, \"Window\", \"kltest_baseline_listbox\")",
+      "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     },
     "MyGUI.MenuBar": {
       "unreachable": "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
@@ -139,16 +139,16 @@
       "cleanup": "local gui = MyGUI.Gui.getInstance()\ngui:destroyWidget(assert(gui:findWidgetT(\"kltest_baseline_tabitem_owner\", false)))"
     },
     "MyGUI.TextBox": {
-      "lua": "return MyGUI.createTextBox(\"Kenshi_TextboxPaintedText\", 0, 0, 100, 24, \"kltest_baseline_textbox\")",
-      "cleanup": "instance:destroy()"
+      "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"TextBox\", \"Kenshi_TextboxPaintedText\", 0, 0, 100, 24, MyGUI.Align.Default, \"Window\", \"kltest_baseline_textbox\")",
+      "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     },
     "MyGUI.Widget": {
       "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"Widget\", \"PanelEmpty\", 0, 0, 16, 16, MyGUI.Align.Default, \"Window\", \"kltest_baseline_widget\")",
-      "cleanup": "instance:destroy()"
+      "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     },
     "MyGUI.Window": {
-      "lua": "return MyGUI.createWindow(\"Kenshi_WindowCX\", 0, 0, 200, 150, \"kltest_baseline_window\")",
-      "cleanup": "instance:destroy()"
+      "lua": "return MyGUI.Gui.getInstance():createWidgetT(\"Window\", \"Kenshi_WindowCX\", 0, 0, 200, 150, MyGUI.Align.Default, \"Window\", \"kltest_baseline_window\")",
+      "cleanup": "MyGUI.Gui.getInstance():destroyWidget(instance)"
     }
   }
 }

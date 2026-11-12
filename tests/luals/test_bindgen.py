@@ -127,20 +127,23 @@ def compare_golden(test, directory_name, files):
 
 
 class RegistryAndConfigTests(unittest.TestCase):
-    def test_mygui_migrates_class_by_class(self):
-        # OgreBindingsPlan.md step 5: unmigrated classes keep their hand-written bindings, and the
-        # hand-written enum file stays because MyGUI has no [enums] section.
+    def test_mygui_is_generated_and_legacy_classes_are_not_emitted(self):
+        # OgreBindingsPlan.md step 5 is done: every MyGUI class is generated, and the hand-written
+        # enum file stays because MyGUI has no [enums] section. A class marked legacy = true is
+        # parsed for types but never planned.
         config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
-        legacy = {rule.name for rule in config.classes if rule.legacy}
-        self.assertIn("MyGUI::Widget", legacy)
-        self.assertNotIn("MyGUI::ClipboardManager", legacy)
+        self.assertEqual([], [rule.name for rule in config.classes if rule.legacy])
         self.assertFalse(config.generate_enums)
         self.assertTrue(registry_module.discover(PROJECT_ROOT).get("Ogre").generate_enums)
         model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
         env = emitter.build_environment(config, model, PROJECT_ROOT)
         planned = {plan.qualified for plan in emitter.plan_library(env)}
+        self.assertIn("MyGUI::Widget", planned)
+        next(rule for rule in config.classes if rule.name == "MyGUI::Widget").legacy = True
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        planned = {plan.qualified for plan in emitter.plan_library(env)}
+        self.assertNotIn("MyGUI::Widget", planned)
         self.assertIn("MyGUI::ClipboardManager", planned)
-        self.assertFalse(planned & legacy)
         with self.assertRaisesRegex(BindgenError, "still hand-written"):
             emitter.plan_library(env, ["Widget"])
 

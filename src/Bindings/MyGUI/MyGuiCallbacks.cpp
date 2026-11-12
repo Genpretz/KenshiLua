@@ -979,7 +979,7 @@ LuaWidgetCallbackManager::EventType LuaWidgetCallbackManager::parseEventType(con
 
 int widget_on(lua_State* L)
 {
-    MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+    MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
     const char* rawEventType = luaL_checkstring(L, 2);
     luaL_checktype(L, 3, LUA_TFUNCTION);
 
@@ -1033,7 +1033,7 @@ int widget_registerCallback(lua_State* L)
 
 int widget_off(lua_State* L)
 {
-    MyGUI::Widget* w = WidgetBinding::getWidget(L, 1);
+    MyGUI::Widget* w = WidgetBinding::getInstance(L, 1);
     if (lua_isnumber(L, 2))
     {
         int id = (int)lua_tointeger(L, 2);

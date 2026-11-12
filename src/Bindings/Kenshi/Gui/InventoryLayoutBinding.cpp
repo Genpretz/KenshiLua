@@ -162,7 +162,7 @@ int InventoryLayoutBinding::resizeSectionWidget(lua_State* L)
 
     int width = (int)luaL_checkinteger(L, 2);
     int height = (int)luaL_checkinteger(L, 3);
-    MyGUI::Widget* widget = WidgetBinding::getWidget(L, 4);
+    MyGUI::Widget* widget = WidgetBinding::getInstance(L, 4);
     MyGUI::types::TSize<int> result = instance->resizeSectionWidget(width, height, widget);
     return pushValue<MyGUI::IntSize>(L, result, IntSizeBinding::getMetatableName());
 }

@@ -6,6 +6,7 @@
 #include "OrdersPanelBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/CharacterBinding.h"
 #include "Bindings/Kenshi/Gui/MainBarGUIBinding.h"
 #include "Bindings/Kenshi/Gui/OrderDataBinding.h"
@@ -300,7 +301,7 @@ int OrdersPanelBinding::toggleStealth(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleStealth(sender);
     return 0;
 }
@@ -310,7 +311,7 @@ int OrdersPanelBinding::toggleRanged(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleRanged(sender);
     return 0;
 }
@@ -320,7 +321,7 @@ int OrdersPanelBinding::speedPrevious(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->speedPrevious(sender);
     return 0;
 }
@@ -330,7 +331,7 @@ int OrdersPanelBinding::speedNext(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->speedNext(sender);
     return 0;
 }
@@ -340,7 +341,7 @@ int OrdersPanelBinding::blockmodeButton(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->blockmodeButton(sender);
     return 0;
 }
@@ -350,7 +351,7 @@ int OrdersPanelBinding::holdButtonCallback(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->holdButtonCallback(sender);
     return 0;
 }
@@ -360,7 +361,7 @@ int OrdersPanelBinding::passiveButtonCallback(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->passiveButtonCallback(sender);
     return 0;
 }
@@ -370,7 +371,7 @@ int OrdersPanelBinding::chaseButtonCallback(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->chaseButtonCallback(sender);
     return 0;
 }
@@ -380,7 +381,7 @@ int OrdersPanelBinding::tauntButtonCallback(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->tauntButtonCallback(sender);
     return 0;
 }
@@ -390,7 +391,7 @@ int OrdersPanelBinding::medicButton(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->medicButton(sender);
     return 0;
 }
@@ -400,7 +401,7 @@ int OrdersPanelBinding::liftButton(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->liftButton(sender);
     return 0;
 }
@@ -410,7 +411,7 @@ int OrdersPanelBinding::prospectingButton(lua_State* L)
     OrdersPanel* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OrdersPanel is nil");
 
-    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->prospectingButton(sender);
     return 0;
 }

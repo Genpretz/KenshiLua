@@ -5,6 +5,7 @@
 #include "GenericInventoryLayoutBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include <MyGUI.h>
 
 namespace KenshiLua
@@ -20,7 +21,7 @@ static int GenericInventoryLayout_get_arrangeButton(lua_State* L)
 {
     GenericInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GenericInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->arrangeButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->arrangeButton, WidgetBinding::getMetatableName());
 }
 
 // --- Setters for GenericInventoryLayout ---
@@ -28,7 +29,7 @@ static int GenericInventoryLayout_set_arrangeButton(lua_State* L)
 {
     GenericInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GenericInventoryLayout is nil");
-    instance->arrangeButton = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->arrangeButton = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 

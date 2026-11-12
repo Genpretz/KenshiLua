@@ -7,6 +7,7 @@
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/InventoryBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include <MyGUI.h>
 #include "Util/KenshiLibPlaceholders.h"
@@ -26,7 +27,7 @@ static int BuildingContainerInventoryLayout_get_capacityText(lua_State* L)
 {
     BuildingContainerInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildingContainerInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->capacityText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->capacityText, WidgetBinding::getMetatableName());
 }
 
 // --- Setters for BuildingContainerInventoryLayout ---
@@ -34,7 +35,7 @@ static int BuildingContainerInventoryLayout_set_capacityText(lua_State* L)
 {
     BuildingContainerInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildingContainerInventoryLayout is nil");
-    instance->capacityText = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::EditBox*)checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->capacityText = lua_isnoneornil(L, 2) ? nullptr : (MyGUI::EditBox*)checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 

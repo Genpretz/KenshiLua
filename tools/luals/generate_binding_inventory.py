@@ -1532,7 +1532,7 @@ def validate_inventory(inventory):
     required = {
         "CharacterBinding": ("class", "Character"),
         "WidgetBinding": ("class", "MyGUI.Widget"),
-        "MyGUIBinding": ("global_table", "MyGUI"),
+        "AlignBinding": ("global_table", "MyGUI.Align"),
     }
     for binding, (kind, lua_type) in required.items():
         entry = bindings.get(binding)
@@ -2073,8 +2073,8 @@ def build_inventory():
         for entry in classes
         if entry.get("metatable") and entry["kind"] != "global_table"
     }
-    # A global-table binding can share an object metatable (MyGUIBinding uses
-    # MyGUI.Widget's), so objects pushed with it are instances of that class.
+    # A global-table binding can share an object metatable, so objects pushed with
+    # it are instances of that class.
     lua_types_by_binding = {
         entry["binding"]: (
             lua_types_by_metatable.get(entry.get("metatable"), entry["lua_type"])

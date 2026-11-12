@@ -11,10 +11,6 @@
 ---@alias MyGUI.WidgetEventHandler fun(sender: MyGUI.Widget, ...: any)
 --- Canonical MyGUI widget event names used with widget:on and widget:off.
 ---@alias MyGUI.WidgetEventName "eventMouseButtonClick"|"eventEditTextChange"|"eventWindowButtonPressed"|"eventMouseButtonPressed"|"eventMouseButtonReleased"|"eventMouseSetFocus"|"eventMouseLostFocus"|"eventMouseMove"|"eventMouseWheel"|"eventKeyButtonPressed"|"eventKeyButtonReleased"|"eventComboAccept"|"eventComboChangePosition"|"eventListSelectAccept"|"eventListChangePosition"|"eventWindowChangeCoord"|"eventScrollChangePosition"|"eventTabChangeSelect"|"eventMenuAccept"
---- Legacy MyGUI widget event name spellings accepted with a deprecation warning.
----@alias MyGUI.LegacyWidgetEventName "MouseButtonClick"|"EditTextChange"|"WindowButtonPressed"|"MouseButtonPressed"|"MouseButtonReleased"|"MouseSetFocus"|"MouseLostFocus"|"MouseMove"|"MouseWheel"|"KeyButtonPressed"|"KeyButtonReleased"|"ComboAccept"|"ComboChangePosition"|"ListSelectAccept"|"ListChangePosition"|"WindowChangeCoord"|"ScrollChangePosition"|"TabChangeSelect"|"MenuAccept"
---- First parameter accepted by MyGUI specialized factory methods (skin name string, coordinate, or dimension).
----@alias MyGUI.FactoryFirstArgument string|integer|MyGUI.IntCoord|table
 --- Stateless iterator function yielding `(key, value)` pairs on each invocation.
 ---@alias ContainerIterator<K, V> fun(): K, V
 
@@ -2879,239 +2875,8 @@ taskPriority = {
 --- Returns the layer next() moved to. Raises an error after next() returns false.
 ---@field current fun(self: MyGUI.EnumeratorLayerSnapshot): MyGUI.ILayer
 
---- Base class for all visual interface elements in MyGUI, providing hierarchy management, positioning, coordinate transformation, skinning, styling, and event handling.
----@class MyGUI.Widget
---- Sets the widget position (left, top) relative to its parent in pixels.
----@field setPosition fun(self: MyGUI.Widget, x: integer|MyGUI.IntPoint, y?: integer)
---- Returns the widget position (left, top) relative to its parent in pixels.
----@field getPosition fun(self: MyGUI.Widget): integer, integer
---- Sets the widget dimensions (width, height) in pixels.
----@field setSize fun(self: MyGUI.Widget, width: integer|MyGUI.IntSize, height?: integer)
---- Returns the widget dimensions (width, height) in pixels.
----@field getSize fun(self: MyGUI.Widget): integer, integer
---- Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
----@field setCoord fun(self: MyGUI.Widget, left: integer|MyGUI.IntCoord, top?: integer, width?: integer, height?: integer)
---- Returns the widget coordinates (left, top, width, height) relative to its parent in pixels.
----@field getCoord fun(self: MyGUI.Widget): integer, integer, integer, integer
---- Sets the widget position relative to its parent using normalized coordinates (0.0 to 1.0).
----@field setRealPosition fun(self: MyGUI.Widget, left: number, top: number)
---- Returns the widget position relative to its parent in normalized coordinates (0.0 to 1.0).
----@field getRealPosition fun(self: MyGUI.Widget): number, number
---- Sets the widget dimensions using normalized coordinates (0.0 to 1.0).
----@field setRealSize fun(self: MyGUI.Widget, width: number, height: number)
---- Returns the widget dimensions in normalized coordinates (0.0 to 1.0).
----@field getRealSize fun(self: MyGUI.Widget): number, number
---- Sets the widget position and dimensions using normalized coordinates (0.0 to 1.0).
----@field setRealCoord fun(self: MyGUI.Widget, left: number, top: number, width: number, height: number)
---- Returns the widget position and dimensions in normalized coordinates (0.0 to 1.0).
----@field getRealCoord fun(self: MyGUI.Widget): number, number, number, number
---- Alias of setRealCoord.
----@field setCoordReal fun(self: MyGUI.Widget, left: number, top: number, width: number, height: number)
---- Alias of getRealCoord.
----@field getCoordReal fun(self: MyGUI.Widget): number, number, number, number
---- Sets the visibility state of the widget.
----@field setVisible fun(self: MyGUI.Widget, visible: boolean)
---- Returns true if the widget is set to be visible.
----@field getVisible fun(self: MyGUI.Widget): boolean
---- Returns true if the widget and all of its ancestor widgets are visible.
----@field getInheritedVisible fun(self: MyGUI.Widget): boolean
---- Sets the widget alignment policy within its parent container using MyGUI.Align flags.
----@field setAlign fun(self: MyGUI.Widget, align: integer)
---- Returns the widget alignment policy flags (MyGUI.Align).
----@field getAlign fun(self: MyGUI.Widget): integer
---- Sets the opacity of the widget as a floating-point value between 0.0 (transparent) and 1.0 (opaque).
----@field setAlpha fun(self: MyGUI.Widget, alpha: number)
---- Returns the opacity of the widget between 0.0 and 1.0.
----@field getAlpha fun(self: MyGUI.Widget): number
---- Sets whether the widget inherits opacity from its parent widget.
----@field setInheritsAlpha fun(self: MyGUI.Widget, inherits: boolean)
---- Returns true if the widget inherits opacity from its parent widget.
----@field getInheritsAlpha fun(self: MyGUI.Widget): boolean
---- Sets the color tint applied to the widget.
----@field setColour fun(self: MyGUI.Widget, colour: MyGUI.Colour)
---- Sets the rendering depth of the widget within its layer.
----@field setDepth fun(self: MyGUI.Widget, depth: integer)
---- Returns the rendering depth of the widget within its layer.
----@field getDepth fun(self: MyGUI.Widget): integer
---- Enables or disables user interaction and input processing for the widget.
----@field setEnabled fun(self: MyGUI.Widget, enabled: boolean)
---- Returns true if the widget is enabled for user interaction.
----@field getEnabled fun(self: MyGUI.Widget): boolean
---- Returns true if the widget and all of its ancestor widgets are enabled.
----@field getInheritedEnabled fun(self: MyGUI.Widget): boolean
---- Sets the text caption displayed on the widget.
----@field setCaption fun(self: MyGUI.Widget, text: string)
---- Returns the text caption displayed on the widget.
----@field getCaption fun(self: MyGUI.Widget): string
---- Sets the widget hierarchy style (Child, Popup, or Overlapped) and optionally reassigns its render layer.
----@field setWidgetStyle fun(self: MyGUI.Widget, style: integer, layer?: string)
---- Returns the widget hierarchy style enum value (MyGUI.WidgetStyle).
----@field getWidgetStyle fun(self: MyGUI.Widget): integer
---- Sets whether the widget can accept keyboard input focus.
----@field setNeedKeyFocus fun(self: MyGUI.Widget, needed: boolean)
---- Returns true if the widget can accept keyboard input focus.
----@field getNeedKeyFocus fun(self: MyGUI.Widget): boolean
---- Sets whether the widget captures mouse hover and click events.
----@field setNeedMouseFocus fun(self: MyGUI.Widget, needed: boolean)
---- Returns true if the widget captures mouse hover and click events.
----@field getNeedMouseFocus fun(self: MyGUI.Widget): boolean
---- Sets whether mouse picking tests pass through to the parent widget.
----@field setInheritsPick fun(self: MyGUI.Widget, inherits: boolean)
---- Returns true if mouse picking tests pass through to the parent widget.
----@field getInheritsPick fun(self: MyGUI.Widget): boolean
---- Sets the texture mask filename used for non-rectangular pixel-accurate mouse picking.
----@field setMaskPick fun(self: MyGUI.Widget, filename: string)
---- Sets the mouse cursor pointer shape or resource name displayed when hovering over this widget.
----@field setPointer fun(self: MyGUI.Widget, pointer: string)
---- Returns the mouse cursor pointer shape or resource name associated with this widget.
----@field getPointer fun(self: MyGUI.Widget): string
---- Stores a custom string key-value pair on the widget.
----@field setUserString fun(self: MyGUI.Widget, key: string, value: string)
---- Retrieves a custom string value associated with the specified key.
----@field getUserString fun(self: MyGUI.Widget, key: string): string
---- Returns true if a custom user string exists for the specified key.
----@field isUserString fun(self: MyGUI.Widget, key: string): boolean
---- Removes the custom user string associated with the specified key.
----@field clearUserString fun(self: MyGUI.Widget, key: string)
---- Creates a new child widget with integer pixel coordinates and attaches it to this widget.
----@field createWidget fun(self: MyGUI.Widget, widgetType: string, skin: string, left: integer, top: integer, width: integer, height: integer, alignOrName?: integer|string, name?: string): MyGUI.Widget|nil
---- Creates a new child widget with normalized relative coordinates (0.0 to 1.0) and attaches it to this widget.
----@field createWidgetReal fun(self: MyGUI.Widget, widgetType: string, skin: string, left: number, top: number, width: number, height: number, alignOrName?: integer|string, name?: string): MyGUI.Widget|nil
---- Returns the parent widget, or nil if this widget has no parent.
----@field getParent fun(self: MyGUI.Widget): MyGUI.Widget|nil
---- Returns the highest-level root ancestor widget in this widget hierarchy.
----@field getRootWidget fun(self: MyGUI.Widget): MyGUI.Widget|nil
---- Returns true if this widget has no parent and resides directly on a layer.
----@field isRootWidget fun(self: MyGUI.Widget): boolean
---- Returns the number of child widgets directly attached to this widget.
----@field getChildCount fun(self: MyGUI.Widget): integer
---- Returns the child widget at the specified zero-based index, or nil if out of bounds.
----@field getChildAt fun(self: MyGUI.Widget, index: integer): MyGUI.Widget|nil
---- Searches this widget and its descendants recursively for a child widget with the specified name.
----@field findWidget fun(self: MyGUI.Widget, name: string): MyGUI.Widget|nil
---- Returns an enumerator over a copy of this widget's children, taken now. Widgets created later are not included.
----@field getEnumerator fun(self: MyGUI.Widget): MyGUI.EnumeratorWidgetPtrSnapshot
---- Returns a Window's client widget, or nil for a non-Window widget or when unavailable.
----@field getClientWidget fun(self: MyGUI.Widget): MyGUI.Widget|nil
---- Returns the inner client area coordinates (left, top, width, height) available for child widgets.
----@field getClientCoord fun(self: MyGUI.Widget): integer, integer, integer, integer
---- Returns the widget type name string.
----@field getType fun(self: MyGUI.Widget): string
---- Returns the unique string name assigned to this widget.
----@field getName fun(self: MyGUI.Widget): string
---- Currently returns an empty string.
----@field getLayerName fun(self: MyGUI.Widget): string
---- Returns the widget coordinates (left, top, width, height) in absolute screen pixels.
----@field getAbsoluteCoord fun(self: MyGUI.Widget): integer, integer, integer, integer
---- Returns the widget top-left position (left, top) in absolute screen pixels.
----@field getAbsolutePosition fun(self: MyGUI.Widget): integer, integer
---- Returns the widget bounding rectangle (left, top, right, bottom) in absolute screen pixels.
----@field getAbsoluteRect fun(self: MyGUI.Widget): integer, integer, integer, integer
---- Changes the skin resource applied to this widget.
----@field changeWidgetSkin fun(self: MyGUI.Widget, skin: string)
---- Sets an arbitrary skin or layout property on the widget by key name and string value.
----@field setProperty fun(self: MyGUI.Widget, key: string, value: string)
---- Destroys the widget and all of its child widgets, removing them from the GUI system.
----@field destroy fun(self: MyGUI.Widget)
---- Moves the widget to the top of its render layer z-order.
----@field upLayerItem fun(self: MyGUI.Widget)
---- Brings the widget to the front of all sibling widgets in its layer (alias of upLayerItem).
----@field bringToFront fun(self: MyGUI.Widget)
---- Registers a widget callback. Use the event-prefixed names in MyGUI.WidgetEventName. MyGUI.LegacyWidgetEventName and other historical spellings remain accepted with a deprecation warning.
----@field on fun(self: MyGUI.Widget, eventName: MyGUI.WidgetEventName|MyGUI.LegacyWidgetEventName|string, handler: MyGUI.WidgetEventHandler): integer
---- Unregisters a previously registered event callback by callback ID or event name.
----@field off fun(self: MyGUI.Widget, callbackIdOrEventName: integer|MyGUI.WidgetEventName|MyGUI.LegacyWidgetEventName|string): boolean
---- Compatibility alias of on.
----@field registerCallback fun(self: MyGUI.Widget, eventName: MyGUI.WidgetEventName|MyGUI.LegacyWidgetEventName|string, handler: MyGUI.WidgetEventHandler): integer
---- Widget opacity as a floating-point value from 0.0 (transparent) to 1.0 (opaque).
----@field alpha number
---- Text caption string displayed on the widget.
----@field caption string
---- Whether the widget is enabled for user interaction.
----@field enabled boolean
---- The unique string name assigned to the widget. Read-only at runtime.
----@field name string
---- Alias of caption.
----@field text string
---- The widget type name string. Read-only at runtime.
----@field type string
---- Whether the widget is currently visible.
----@field visible boolean
-
 --- Global MyGUI API table providing widget factory functions, layout loading, mouse pointer controls, clipboard utilities, screen dimensions, and access to core submodules.
 ---@class MyGUI.Api
---- Creates a Button widget with integer pixel coordinates.
----@field createButton fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Button|nil
---- Creates a Button widget with relative coordinates (0.0 to 1.0).
----@field createButtonReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Button|nil
---- Creates a Window widget with integer pixel coordinates on the specified layer.
----@field createWindow fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Window|nil
---- Creates a Window widget with relative coordinates (0.0 to 1.0) on the specified layer.
----@field createWindowReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Window|nil
---- Creates a static text label (TextBox) widget with integer pixel coordinates.
----@field createTextBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.TextBox|nil
---- Creates a static text label (TextBox) widget with relative coordinates (0.0 to 1.0).
----@field createTextBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.TextBox|nil
---- Creates an interactive text input (EditBox) widget with integer pixel coordinates.
----@field createEditBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.EditBox|nil
---- Creates an interactive text input (EditBox) widget with relative coordinates (0.0 to 1.0).
----@field createEditBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.EditBox|nil
---- Creates a single-column selectable list (ListBox) widget with integer pixel coordinates.
----@field createListBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ListBox|nil
---- Creates a single-column selectable list (ListBox) widget with relative coordinates (0.0 to 1.0).
----@field createListBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ListBox|nil
---- Creates a drop-down selection (ComboBox) widget with integer pixel coordinates.
----@field createComboBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ComboBox|nil
---- Creates a drop-down selection (ComboBox) widget with relative coordinates (0.0 to 1.0).
----@field createComboBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ComboBox|nil
---- Creates a multi-tab container (TabControl) widget with integer pixel coordinates.
----@field createTabControl fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.TabControl|nil
---- Creates a multi-tab container (TabControl) widget with relative coordinates (0.0 to 1.0).
----@field createTabControlReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.TabControl|nil
---- Creates a multi-column tabular list (MultiListBox) widget with integer pixel coordinates.
----@field createMultiListBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.MultiListBox|nil
---- Creates a multi-column tabular list (MultiListBox) widget with relative coordinates (0.0 to 1.0).
----@field createMultiListBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.MultiListBox|nil
---- Creates a scroll bar (ScrollBar) widget with integer pixel coordinates.
----@field createScrollBar fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ScrollBar|nil
---- Creates a scroll bar (ScrollBar) widget with relative coordinates (0.0 to 1.0).
----@field createScrollBarReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ScrollBar|nil
---- Creates a scrollable container view (ScrollView) widget with integer pixel coordinates.
----@field createScrollView fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ScrollView|nil
---- Creates a scrollable container view (ScrollView) widget with relative coordinates (0.0 to 1.0).
----@field createScrollViewReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ScrollView|nil
---- Creates a progress bar (ProgressBar) widget with integer pixel coordinates.
----@field createProgressBar fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ProgressBar|nil
---- Creates a progress bar (ProgressBar) widget with relative coordinates (0.0 to 1.0).
----@field createProgressBarReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ProgressBar|nil
---- Creates an image display (ImageBox) widget with integer pixel coordinates.
----@field createImageBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ImageBox|nil
---- Creates an image display (ImageBox) widget with relative coordinates (0.0 to 1.0).
----@field createImageBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ImageBox|nil
---- Creates an item grid container (ItemBox) widget with integer pixel coordinates.
----@field createItemBox fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ItemBox|nil
---- Creates an item grid container (ItemBox) widget with relative coordinates (0.0 to 1.0).
----@field createItemBoxReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.ItemBox|nil
---- Creates a drag-and-drop container (DDContainer) widget with integer pixel coordinates.
----@field createDDContainer fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.DDContainer|nil
---- Creates a drag-and-drop container (DDContainer) widget with relative coordinates (0.0 to 1.0).
----@field createDDContainerReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.DDContainer|nil
---- Creates a dynamic texture rendering canvas (Canvas) widget with integer pixel coordinates.
----@field createCanvas fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Canvas|nil
---- Creates a dynamic texture rendering canvas (Canvas) widget with relative coordinates (0.0 to 1.0).
----@field createCanvasReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.Canvas|nil
---- Creates a horizontal top-level menu bar (MenuBar) widget with integer pixel coordinates.
----@field createMenuBar fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.MenuBar|nil
---- Creates a horizontal top-level menu bar (MenuBar) widget with relative coordinates (0.0 to 1.0).
----@field createMenuBarReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.MenuBar|nil
---- Creates a floating contextual popup menu (PopupMenu) widget with integer pixel coordinates.
----@field createPopupMenu fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
---- Creates a floating contextual popup menu (PopupMenu) widget with relative coordinates (0.0 to 1.0).
----@field createPopupMenuReal fun(first: MyGUI.FactoryFirstArgument, ...: any): MyGUI.PopupMenu|nil
---- Moves the specified widget to the top of its layer rendering order within its current depth.
----@field upLayerItem fun(widget: MyGUI.Widget)
---- Brings the specified widget to the front of its current layer.
----@field bringToFront fun(widget: MyGUI.Widget)
 --- Constructor and static methods for integer 2D point values.
 ---@field IntPoint MyGUI.IntPointStatics
 --- Constructor and static methods for integer 2D size values.
@@ -3169,6 +2934,7 @@ taskPriority = {
 ---@field TabItem MyGUI.TabItemStatics
 ---@field TextBox MyGUI.TextBoxStatics
 ---@field Window MyGUI.WindowStatics
+---@field Widget MyGUI.WidgetStatics
 --- Nested enum table `MyGUI.Align`.
 ---@field Align MyGUI.Align
 --- Nested enum table `MyGUI.DDItemState`.
@@ -15925,9 +15691,7 @@ taskPriority = {
 ---@field setTextCursor fun(self: MyGUI.EditBox, _index: integer)
 --- Returns the character position of the text caret cursor.
 ---@field getTextCursor fun(self: MyGUI.EditBox): integer
---- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
 ---@field setCaption fun(self: MyGUI.EditBox, _value: string)
---- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
 ---@field getCaption fun(self: MyGUI.EditBox): string
 --- Sets the text content directly without parsing formatting or color tags.
 ---@field setOnlyText fun(self: MyGUI.EditBox, _value: string)
@@ -19816,7 +19580,6 @@ taskPriority = {
 --- Interactive menu item button widget contained within a MenuControl, supporting check states, IDs, and submenus.
 ---@class MyGUI.MenuItem : MyGUI.Button
 ---@field getTypeName fun(self: MyGUI.MenuItem): string
---- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
 ---@field setCaption fun(self: MyGUI.MenuItem, _value: string)
 --- Inherited API from `MyGUI.TextBox`. Sets the font resource name used to render the text.
 ---@field setFontName fun(self: MyGUI.MenuItem, _value: string)
@@ -23818,9 +23581,7 @@ taskPriority = {
 --- Page sheet widget representing a single tab page within a TabControl.
 ---@class MyGUI.TabItem : MyGUI.TextBox
 ---@field getTypeName fun(self: MyGUI.TabItem): string
---- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
 ---@field setCaption fun(self: MyGUI.TabItem, _value: string)
---- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
 ---@field getCaption fun(self: MyGUI.TabItem): string
 --- Sets width in pixels for this tab sheet's corresponding header button.
 ---@field setButtonWidth fun(self: MyGUI.TabItem, _value?: integer)
@@ -24215,9 +23976,7 @@ taskPriority = {
 ---@field getTextRegion fun(self: MyGUI.TextBox): MyGUI.IntCoord
 --- Returns the measured dimensions (width, height) of the rendered text in pixels.
 ---@field getTextSize fun(self: MyGUI.TextBox): MyGUI.IntSize
---- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
 ---@field setCaption fun(self: MyGUI.TextBox, _value: string)
---- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
 ---@field getCaption fun(self: MyGUI.TextBox): string
 --- Sets the font resource name used to render the text.
 ---@field setFontName fun(self: MyGUI.TextBox, _value: string)
@@ -26115,6 +25874,150 @@ taskPriority = {
 --- The `WeatherInstance` the fog follows, or nil. An instance without a `Weather` is rejected.
 ---@field weatherInstance WeatherInstance
 
+--- Base class for all visual interface elements in MyGUI, providing hierarchy management, positioning, coordinate transformation, skinning, styling, and event handling.
+---@class MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.Widget): string
+---@field createWidgetT (fun(self: MyGUI.Widget, _type: string, _skin: string, _coord: MyGUI.IntCoord, _align: MyGUI.Align, _name?: string): MyGUI.Widget|nil)|(fun(self: MyGUI.Widget, _style: MyGUI.WidgetStyle, _type: string, _skin: string, _coord: MyGUI.IntCoord, _align: MyGUI.Align, _layer?: string, _name?: string): MyGUI.Widget|nil)|(fun(self: MyGUI.Widget, _type: string, _skin: string, _left: integer, _top: integer, _width: integer, _height: integer, _align: MyGUI.Align, _name?: string): MyGUI.Widget|nil)
+---@field createWidgetRealT (fun(self: MyGUI.Widget, _type: string, _skin: string, _coord: MyGUI.FloatCoord, _align: MyGUI.Align, _name?: string): MyGUI.Widget|nil)|(fun(self: MyGUI.Widget, _type: string, _skin: string, _left: number, _top: number, _width: number, _height: number, _align: MyGUI.Align, _name?: string): MyGUI.Widget|nil)
+--- Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.Widget, _value: MyGUI.IntPoint))|(fun(self: MyGUI.Widget, _left: integer, _top: integer))
+--- Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.Widget, _value: MyGUI.IntSize))|(fun(self: MyGUI.Widget, _width: integer, _height: integer))
+--- Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.Widget, _value: MyGUI.IntCoord))|(fun(self: MyGUI.Widget, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Sets the widget position relative to its parent using normalized coordinates (0.0 to 1.0).
+---@field setRealPosition (fun(self: MyGUI.Widget, _value: MyGUI.FloatPoint))|(fun(self: MyGUI.Widget, _left: number, _top: number))
+--- Sets the widget dimensions using normalized coordinates (0.0 to 1.0).
+---@field setRealSize (fun(self: MyGUI.Widget, _value: MyGUI.FloatSize))|(fun(self: MyGUI.Widget, _width: number, _height: number))
+--- Sets the widget position and dimensions using normalized coordinates (0.0 to 1.0).
+---@field setRealCoord (fun(self: MyGUI.Widget, _value: MyGUI.FloatCoord))|(fun(self: MyGUI.Widget, _left: number, _top: number, _width: number, _height: number))
+--- Returns the unique string name assigned to this widget.
+---@field getName fun(self: MyGUI.Widget): string
+--- Sets the visibility state of the widget.
+---@field setVisible fun(self: MyGUI.Widget, _value: boolean)
+--- Returns true if the widget is set to be visible.
+---@field getVisible fun(self: MyGUI.Widget): boolean
+--- Sets the rendering depth of the widget within its layer.
+---@field setDepth fun(self: MyGUI.Widget, _value: integer)
+--- Returns the rendering depth of the widget within its layer.
+---@field getDepth fun(self: MyGUI.Widget): integer
+--- Returns true if the widget and all of its ancestor widgets are visible.
+---@field getInheritedVisible fun(self: MyGUI.Widget): boolean
+--- Sets the widget alignment policy within its parent container using MyGUI.Align flags.
+---@field setAlign fun(self: MyGUI.Widget, _value: MyGUI.Align)
+--- Returns the widget alignment policy flags (MyGUI.Align).
+---@field getAlign fun(self: MyGUI.Widget): MyGUI.Align
+--- Sets the opacity of the widget as a floating-point value between 0.0 (transparent) and 1.0 (opaque).
+---@field setAlpha fun(self: MyGUI.Widget, _value: number)
+--- Returns the opacity of the widget between 0.0 and 1.0.
+---@field getAlpha fun(self: MyGUI.Widget): number
+--- Sets whether the widget inherits opacity from its parent widget.
+---@field setInheritsAlpha fun(self: MyGUI.Widget, _value: boolean)
+--- Returns true if the widget inherits opacity from its parent widget.
+---@field getInheritsAlpha fun(self: MyGUI.Widget): boolean
+--- Sets the color tint applied to the widget.
+---@field setColour fun(self: MyGUI.Widget, _value: MyGUI.Colour)
+--- Returns true if this widget has no parent and resides directly on a layer.
+---@field isRootWidget fun(self: MyGUI.Widget): boolean
+--- Returns the parent widget, or nil if this widget has no parent.
+---@field getParent fun(self: MyGUI.Widget): MyGUI.Widget|nil
+---@field getParentSize fun(self: MyGUI.Widget): MyGUI.IntSize
+--- Returns the number of child widgets directly attached to this widget.
+---@field getChildCount fun(self: MyGUI.Widget): integer
+--- Returns the child widget at the specified zero-based index. An index out of range raises an error, as in MyGUI.
+---@field getChildAt fun(self: MyGUI.Widget, _index: integer): MyGUI.Widget|nil
+--- Searches this widget and its descendants recursively for a child widget with the specified name.
+---@field findWidget fun(self: MyGUI.Widget, _name: string): MyGUI.Widget|nil
+--- Enables or disables user interaction and input processing for the widget.
+---@field setEnabled fun(self: MyGUI.Widget, _value: boolean)
+---@field setEnabledSilent fun(self: MyGUI.Widget, _value: boolean)
+--- Returns true if the widget is enabled for user interaction.
+---@field getEnabled fun(self: MyGUI.Widget): boolean
+--- Returns true if the widget and all of its ancestor widgets are enabled.
+---@field getInheritedEnabled fun(self: MyGUI.Widget): boolean
+--- Returns the inner client area available for child widgets as a MyGUI.IntCoord.
+---@field getClientCoord fun(self: MyGUI.Widget): MyGUI.IntCoord
+--- Returns the widget's client area widget (for example a Window's), or nil when its skin has none.
+---@field getClientWidget fun(self: MyGUI.Widget): MyGUI.Widget|nil
+---@field detachFromWidget fun(self: MyGUI.Widget, _layer?: string)
+---@field attachToWidget fun(self: MyGUI.Widget, _parent: MyGUI.Widget, _style?: MyGUI.WidgetStyle, _layer?: string)
+--- Changes the skin resource applied to this widget.
+---@field changeWidgetSkin fun(self: MyGUI.Widget, _skinName: string)
+--- Sets the widget hierarchy style (Child, Popup, or Overlapped) and optionally reassigns its render layer.
+---@field setWidgetStyle fun(self: MyGUI.Widget, _style: MyGUI.WidgetStyle, _layer?: string)
+--- Returns the widget hierarchy style enum value (MyGUI.WidgetStyle).
+---@field getWidgetStyle fun(self: MyGUI.Widget): MyGUI.WidgetStyle
+--- Sets an arbitrary skin or layout property on the widget by key name and string value.
+---@field setProperty fun(self: MyGUI.Widget, _key: string, _value: string)
+--- Returns the widget position relative to its parent in pixels as a MyGUI.IntPoint.
+---@field getPosition fun(self: MyGUI.Widget): MyGUI.IntPoint
+--- Returns the widget dimensions in pixels as a MyGUI.IntSize.
+---@field getSize fun(self: MyGUI.Widget): MyGUI.IntSize
+--- Returns the widget coordinates relative to its parent in pixels as a MyGUI.IntCoord.
+---@field getCoord fun(self: MyGUI.Widget): MyGUI.IntCoord
+--- Returns the widget top-left position in absolute screen pixels as a MyGUI.IntPoint.
+---@field getAbsolutePosition fun(self: MyGUI.Widget): MyGUI.IntPoint
+--- Returns the widget bounding rectangle in absolute screen pixels as a MyGUI.IntRect.
+---@field getAbsoluteRect fun(self: MyGUI.Widget): MyGUI.IntRect
+--- Returns the widget coordinates in absolute screen pixels as a MyGUI.IntCoord.
+---@field getAbsoluteCoord fun(self: MyGUI.Widget): MyGUI.IntCoord
+---@field getAbsoluteLeft fun(self: MyGUI.Widget): integer
+---@field getAbsoluteTop fun(self: MyGUI.Widget): integer
+---@field getLeft fun(self: MyGUI.Widget): integer
+---@field getRight fun(self: MyGUI.Widget): integer
+---@field getTop fun(self: MyGUI.Widget): integer
+---@field getBottom fun(self: MyGUI.Widget): integer
+---@field getWidth fun(self: MyGUI.Widget): integer
+---@field getHeight fun(self: MyGUI.Widget): integer
+--- Stores a custom string key-value pair on the widget.
+---@field setUserString fun(self: MyGUI.Widget, _key: string, _value: string)
+--- Retrieves a custom string value associated with the specified key.
+---@field getUserString fun(self: MyGUI.Widget, _key: string): string
+--- Removes the custom user string associated with the specified key.
+---@field clearUserString fun(self: MyGUI.Widget, _key: string): boolean
+--- Returns true if a custom user string exists for the specified key.
+---@field isUserString fun(self: MyGUI.Widget, _key: string): boolean
+---@field clearUserStrings fun(self: MyGUI.Widget)
+---@field setNeedToolTip fun(self: MyGUI.Widget, _value: boolean)
+---@field getNeedToolTip fun(self: MyGUI.Widget): boolean
+--- Sets the mouse cursor pointer shape or resource name displayed when hovering over this widget.
+---@field setPointer fun(self: MyGUI.Widget, _value: string)
+--- Returns the mouse cursor pointer shape or resource name associated with this widget.
+---@field getPointer fun(self: MyGUI.Widget): string
+--- Sets whether the widget can accept keyboard input focus.
+---@field setNeedKeyFocus fun(self: MyGUI.Widget, _value: boolean)
+--- Returns true if the widget can accept keyboard input focus.
+---@field getNeedKeyFocus fun(self: MyGUI.Widget): boolean
+--- Sets whether the widget captures mouse hover and click events.
+---@field setNeedMouseFocus fun(self: MyGUI.Widget, _value: boolean)
+--- Returns true if the widget captures mouse hover and click events.
+---@field getNeedMouseFocus fun(self: MyGUI.Widget): boolean
+--- Sets whether mouse picking tests pass through to the parent widget.
+---@field setInheritsPick fun(self: MyGUI.Widget, _value: boolean)
+--- Returns true if mouse picking tests pass through to the parent widget.
+---@field getInheritsPick fun(self: MyGUI.Widget): boolean
+--- Sets the texture mask filename used for non-rectangular pixel-accurate mouse picking.
+---@field setMaskPick fun(self: MyGUI.Widget, _filename: string)
+---@field isMaskPickInside fun(self: MyGUI.Widget, _point: MyGUI.IntPoint, _coord: MyGUI.IntCoord): boolean
+---@field getRootMouseFocus fun(self: MyGUI.Widget): boolean
+---@field getRootKeyFocus fun(self: MyGUI.Widget): boolean
+---@field getLayer fun(self: MyGUI.Widget): MyGUI.ILayer|nil
+---@field detachFromLayer fun(self: MyGUI.Widget)
+--- Moves the widget's layer item to the top of its render layer z-order.
+---@field upLayerItem fun(self: MyGUI.Widget)
+---@field removeAllRenderItems fun(self: MyGUI.Widget)
+---@field saveLayerItem fun(self: MyGUI.Widget)
+---@field restoreLayerItem fun(self: MyGUI.Widget)
+---@field getClassTypeName fun(): string
+--- Returns an enumerator over a copy of this widget's children, taken now. Widgets created later are not included.
+---@field getEnumerator fun(self: MyGUI.Widget): MyGUI.EnumeratorWidgetPtrSnapshot
+--- Registers a Lua function for a widget event and returns its callback id. Use the event-prefixed names in MyGUI.WidgetEventName.
+---@field on fun(self: MyGUI.Widget, eventName: MyGUI.WidgetEventName|string, handler: MyGUI.WidgetEventHandler): integer
+--- Unregisters a previously registered event callback by callback ID or event name.
+---@field off fun(self: MyGUI.Widget, callbackIdOrEventName: MyGUI.WidgetEventName|integer|string): boolean
+--- Same as on.
+---@field registerCallback fun(self: MyGUI.Widget, eventName: MyGUI.WidgetEventName|string, handler: MyGUI.WidgetEventHandler): integer
+
 --- Specialized GeneratorBuilding that produces electrical power from wind speed without consuming fuel items.
 ---@class WindGeneratorBuilding : GeneratorBuilding
 --- Returns the current electrical power output generated from local wind speed.
@@ -26141,9 +26044,7 @@ taskPriority = {
 ---@field setAutoAlpha fun(self: MyGUI.Window, _value: boolean)
 --- Returns true if auto-alpha fading on mouse focus loss is enabled.
 ---@field getAutoAlpha fun(self: MyGUI.Window): boolean
---- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
 ---@field setCaption fun(self: MyGUI.Window, _value: string)
---- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
 ---@field getCaption fun(self: MyGUI.Window): string
 --- Returns the child widget representing the window title or caption bar, or nil if unavailable.
 ---@field getCaptionWidget fun(self: MyGUI.Window): MyGUI.TextBox|nil
@@ -27683,6 +27584,10 @@ taskPriority = {
 --- Returns the `WeatherSystem` singleton.
 ---@field getInstance fun(): WeatherSystem
 
+--- Static functions registered on the `MyGUI.Widget` global table.
+---@class MyGUI.WidgetStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `MyGUI.Window` global table.
 ---@class MyGUI.WindowStatics
 ---@field getClassTypeName fun(): string
@@ -28609,6 +28514,11 @@ Ogre.Viewport = {}
 ---@type WeatherSystemStatics
 ---@diagnostic disable-next-line: missing-fields
 WeatherSystem = {}
+
+--- Global table of static functions for `MyGUI.Widget`.
+---@type MyGUI.WidgetStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.Widget = {}
 
 --- Global table of static functions for `MyGUI.Window`.
 ---@type MyGUI.WindowStatics

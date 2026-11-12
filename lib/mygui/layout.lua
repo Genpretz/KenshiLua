@@ -43,7 +43,7 @@ Layout.resolveDefaultSkin = resolveDefaultSkin
 --- @param align integer
 --- @return MyGUI.Widget
 local function createWidget(parent, widgetType, skin, x, y, width, height, align)
-    local widget = parent:createWidget(widgetType, skin, x, y, width, height, align)
+    local widget = parent:createWidgetT(widgetType, skin, x, y, width, height, align)
     assert(widget, "MyGUI failed to create a " .. widgetType .. " widget")
     return widget
 end
@@ -83,8 +83,8 @@ end
 --- @return MyGUI.Widget|nil The added widget, or nil when widget is nil
 function VBox:addWidget(widget, width, height)
     if not widget then return nil end
-    local w = width or (widget.getSize and select(1, widget:getSize())) or self.opts.defaultWidth
-    local h = height or (widget.getSize and select(2, widget:getSize())) or self.opts.defaultHeight
+    local w = width or (widget.getWidth and widget:getWidth()) or self.opts.defaultWidth
+    local h = height or (widget.getHeight and widget:getHeight()) or self.opts.defaultHeight
 
     widget:setPosition(self.curX, self.curY)
     if width or height then
@@ -118,7 +118,7 @@ function VBox:addLabel(text, width, height, skin)
     local w = width or self.opts.defaultWidth
     local h = height or 20
     local s = resolveDefaultSkin("TextBox", skin)
-    local label = createWidget(self.parent, "TextBox", s, self.curX, self.curY, w, h, self.opts.align)
+    local label = createWidget(self.parent, "TextBox", s, self.curX, self.curY, w, h, self.opts.align) --[[@as MyGUI.TextBox]]
     label:setCaption(text or "")
     self.curY = self.curY + h + self.opts.spacing
     if w > self.maxWidth then self.maxWidth = w end
@@ -137,7 +137,7 @@ function VBox:addButton(caption, onClick, width, height, skin)
     local w = width or self.opts.defaultWidth
     local h = height or self.opts.defaultHeight
     local s = resolveDefaultSkin("Button", skin)
-    local btn = createWidget(self.parent, "Button", s, self.curX, self.curY, w, h, self.opts.align)
+    local btn = createWidget(self.parent, "Button", s, self.curX, self.curY, w, h, self.opts.align) --[[@as MyGUI.Button]]
     btn:setCaption(caption or "")
     if onClick and type(onClick) == "function" then
         btn:on("eventMouseButtonClick", onClick)
@@ -159,7 +159,7 @@ function VBox:addEditBox(defaultText, onChange, width, height, skin)
     local w = width or self.opts.defaultWidth
     local h = height or self.opts.defaultHeight
     local s = resolveDefaultSkin("EditBox", skin)
-    local edit = createWidget(self.parent, "EditBox", s, self.curX, self.curY, w, h, self.opts.align)
+    local edit = createWidget(self.parent, "EditBox", s, self.curX, self.curY, w, h, self.opts.align) --[[@as MyGUI.EditBox]]
     edit:setCaption(defaultText or "")
     if onChange and type(onChange) == "function" then
         edit:on("eventEditTextChange", onChange)
@@ -181,7 +181,7 @@ function VBox:addComboBox(items, onSelect, width, height, skin)
     local w = width or self.opts.defaultWidth
     local h = height or self.opts.defaultHeight
     local s = resolveDefaultSkin("ComboBox", skin)
-    local combo = createWidget(self.parent, "ComboBox", s, self.curX, self.curY, w, h, self.opts.align)
+    local combo = createWidget(self.parent, "ComboBox", s, self.curX, self.curY, w, h, self.opts.align) --[[@as MyGUI.ComboBox]]
     --- @cast combo MyGUI.ComboBox
     if items and type(items) == "table" then
         for _, item in ipairs(items) do
@@ -214,12 +214,12 @@ function VBox:addRow(labelText, rightContent, labelWidth, totalWidth, rowHeight)
     local rw = math.max(20, tw - lw - self.opts.spacing)
 
     local s = resolveDefaultSkin("TextBox")
-    local lbl = createWidget(self.parent, "TextBox", s, self.curX, self.curY, lw, rh, self.opts.align)
+    local lbl = createWidget(self.parent, "TextBox", s, self.curX, self.curY, lw, rh, self.opts.align) --[[@as MyGUI.TextBox]]
     lbl:setCaption(labelText or "")
 
     local rightWidget = nil
     if type(rightContent) == "string" then
-        rightWidget = createWidget(self.parent, "TextBox", s, self.curX + lw + self.opts.spacing, self.curY, rw, rh, self.opts.align)
+        rightWidget = createWidget(self.parent, "TextBox", s, self.curX + lw + self.opts.spacing, self.curY, rw, rh, self.opts.align) --[[@as MyGUI.TextBox]]
         rightWidget:setCaption(rightContent)
     elseif rightContent then
         rightWidget = rightContent
@@ -309,8 +309,8 @@ end
 --- @return MyGUI.Widget|nil The added widget, or nil when widget is nil
 function HBox:addWidget(widget, width, height)
     if not widget then return nil end
-    local w = width or (widget.getSize and select(1, widget:getSize())) or self.opts.defaultWidth
-    local h = height or (widget.getSize and select(2, widget:getSize())) or self.opts.defaultHeight
+    local w = width or (widget.getWidth and widget:getWidth()) or self.opts.defaultWidth
+    local h = height or (widget.getHeight and widget:getHeight()) or self.opts.defaultHeight
 
     widget:setPosition(self.curX, self.curY)
     if width or height then
@@ -339,7 +339,7 @@ function HBox:addLabel(text, width, height, skin)
     local w = width or self.opts.defaultWidth
     local h = height or 20
     local s = resolveDefaultSkin("TextBox", skin)
-    local label = createWidget(self.parent, "TextBox", s, self.curX, self.curY, w, h, self.opts.align)
+    local label = createWidget(self.parent, "TextBox", s, self.curX, self.curY, w, h, self.opts.align) --[[@as MyGUI.TextBox]]
     label:setCaption(text or "")
     self.curX = self.curX + w + self.opts.spacing
     if h > self.maxHeight then self.maxHeight = h end
@@ -352,7 +352,7 @@ function HBox:addButton(caption, onClick, width, height, skin)
     local w = width or self.opts.defaultWidth
     local h = height or self.opts.defaultHeight
     local s = resolveDefaultSkin("Button", skin)
-    local btn = createWidget(self.parent, "Button", s, self.curX, self.curY, w, h, self.opts.align)
+    local btn = createWidget(self.parent, "Button", s, self.curX, self.curY, w, h, self.opts.align) --[[@as MyGUI.Button]]
     btn:setCaption(caption or "")
     if onClick and type(onClick) == "function" then
         btn:on("eventMouseButtonClick", onClick)
@@ -442,12 +442,12 @@ end
 --- @param rightItem string|MyGUI.Widget String or Widget for second column
 function Grid:addRow(labelText, rightItem)
     local s = resolveDefaultSkin("TextBox")
-    local lbl = createWidget(self.parent, "TextBox", s, 0, 0, self.opts.colWidth, self.opts.rowHeight, self.opts.align)
+    local lbl = createWidget(self.parent, "TextBox", s, 0, 0, self.opts.colWidth, self.opts.rowHeight, self.opts.align) --[[@as MyGUI.TextBox]]
     lbl:setCaption(labelText or "")
     self:addWidget(lbl)
 
     if type(rightItem) == "string" then
-        local val = createWidget(self.parent, "TextBox", s, 0, 0, self.opts.colWidth, self.opts.rowHeight, self.opts.align)
+        local val = createWidget(self.parent, "TextBox", s, 0, 0, self.opts.colWidth, self.opts.rowHeight, self.opts.align) --[[@as MyGUI.TextBox]]
         val:setCaption(rightItem)
         self:addWidget(val)
     elseif rightItem then

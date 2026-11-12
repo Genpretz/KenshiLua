@@ -483,8 +483,8 @@ int TransformWindowBinding::confirmValue(lua_State* L)
     TransformWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TransformWindow is nil");
 
-    MyGUI::Widget* w1 = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
-    MyGUI::Widget* w2 = lua_isnoneornil(L, 3) ? nullptr : checkObject<MyGUI::Widget>(L, 3, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* w1 = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
+    MyGUI::Widget* w2 = lua_isnoneornil(L, 3) ? nullptr : checkObject<MyGUI::Widget>(L, 3, WidgetBinding::getMetatableName());
     instance->confirmValue(w1, w2);
     return 0;
 }

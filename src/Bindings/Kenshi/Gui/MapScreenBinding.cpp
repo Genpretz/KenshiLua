@@ -12,6 +12,7 @@
 #include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
 #include "Bindings/Kenshi/Util/OgreFastArrayBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/ColourBinding.h"
 #include "Bindings/MyGUI/ScrollViewBinding.h"
@@ -57,7 +58,7 @@ static int MapScreen_set_mainWidget(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    instance->mainWidget = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->mainWidget = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -173,7 +174,7 @@ static int MapScreen_set_mapOverlaysContainer(lua_State* L)
     if (!lua_istable(L, 2)) return luaL_error(L, "Argument 2 must be a table of widgets");
     for (int i = 0; i < 4; ++i) {
         lua_rawgeti(L, 2, i + 1);
-        instance->mapOverlaysContainer[i] = lua_isnoneornil(L, -1) ? nullptr : checkObject<MyGUI::Widget>(L, -1, MyGUIBinding::getMetatableName());
+        instance->mapOverlaysContainer[i] = lua_isnoneornil(L, -1) ? nullptr : checkObject<MyGUI::Widget>(L, -1, WidgetBinding::getMetatableName());
         lua_pop(L, 1);
     }
     return 0;
@@ -716,7 +717,7 @@ int MapScreenBinding::mapMouseWheel(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int rel = (int)luaL_checkinteger(L, 3);
     instance->mapMouseWheel(sender, rel);
     return 0;
@@ -726,7 +727,7 @@ int MapScreenBinding::mapMousePressed(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton id = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -738,7 +739,7 @@ int MapScreenBinding::mapMouseReleased(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton id = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -750,7 +751,7 @@ int MapScreenBinding::centerButton(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->centerButton(sender);
     return 0;
 }
@@ -759,7 +760,7 @@ int MapScreenBinding::zoomInButton(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->zoomInButton(sender);
     return 0;
 }
@@ -768,7 +769,7 @@ int MapScreenBinding::zoomOutButton(lua_State* L)
 {
     MapScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MapScreen is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->zoomOutButton(sender);
     return 0;
 }

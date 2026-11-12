@@ -2,6 +2,7 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/ButtonBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h"
@@ -484,7 +485,7 @@ int InteriorModeButtonWindowBinding::toggleVisButtonPressed(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->toggleVisButtonPressed(sender);
     return 0;
 }
@@ -493,7 +494,7 @@ int InteriorModeButtonWindowBinding::interiorModePressed(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->interiorModePressed(sender);
     return 0;
 }
@@ -502,7 +503,7 @@ int InteriorModeButtonWindowBinding::interiorModeButtonUpdate(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int a2 = (int)luaL_checkinteger(L, 3);
     int a3 = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton a4 = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -514,8 +515,8 @@ int InteriorModeButtonWindowBinding::interiorModeButtonUpdate2(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
-    MyGUI::Widget* sender2 = checkObject<MyGUI::Widget>(L, 3, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
+    MyGUI::Widget* sender2 = checkObject<MyGUI::Widget>(L, 3, WidgetBinding::getMetatableName());
     instance->interiorModeButtonUpdate2(sender, sender2);
     return 0;
 }
@@ -533,7 +534,7 @@ int InteriorModeButtonWindowBinding::centerButtonPressed(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->centerButtonPressed(sender);
     return 0;
 }
@@ -542,7 +543,7 @@ int InteriorModeButtonWindowBinding::saveButtonPressed(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->saveButtonPressed(sender);
     return 0;
 }
@@ -551,7 +552,7 @@ int InteriorModeButtonWindowBinding::deleteButtonPressed(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->deleteButtonPressed(sender);
     return 0;
 }
@@ -560,7 +561,7 @@ int InteriorModeButtonWindowBinding::clearNodes(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->clearNodes(sender);
     return 0;
 }
@@ -569,7 +570,7 @@ int InteriorModeButtonWindowBinding::clearAll(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->clearAll(sender);
     return 0;
 }
@@ -588,7 +589,7 @@ int InteriorModeButtonWindowBinding::saveButtonPressed2(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->saveButtonPressed2(sender);
     return 0;
 }
@@ -597,7 +598,7 @@ int InteriorModeButtonWindowBinding::deleteButtonPressed2(lua_State* L)
 {
     InteriorModeButtonWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InteriorModeButtonWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->deleteButtonPressed2(sender);
     return 0;
 }

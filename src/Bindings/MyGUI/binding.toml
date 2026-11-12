@@ -1,7 +1,6 @@
 # MyGUI binding library configuration (docs/in_progress/OgreBindingsPlan.md section 5).
-# The library is migrating class by class from hand-written to generated bindings that follow
-# MyGUI's C++ API. A [[classes]] entry with legacy = true keeps its hand-written binding until
-# it is migrated; the generator parses it for types but never emits or registers it.
+# Every class is generated from MyGUI's C++ API. Their deprecated hand-written forms live in
+# src/Compatibility/LegacyCompat.cpp.
 #   python tools/bindings/generate.py parse --library MyGUI
 
 [library]
@@ -109,11 +108,18 @@ required_globals = ["MyGUI"]
 descriptions = "luals/metadata/mygui_descriptions.json"
 coverage_require_complete = true
 
-# Classes bound today; the allowlist the regeneration (OgreBindingsPlan.md step 5) works through.
+# Classes bound today.
 
 [[classes]]
 name = "MyGUI::Widget"
-legacy = true
+# Widgets a script creates are destroyed when it reloads (MyGuiTypes.h). Events are bound by
+# WidgetBinding.manual.cpp as on, off and registerCallback, a documented deviation: C++ uses
+# delegate members, which Lua cannot express.
+after_call = { createWidgetT = "MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);", createWidgetRealT = "MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);" }
+[classes.deny]
+getEnumerator = "manual binding (published contract) in WidgetBinding.manual.cpp"
+resizeLayerItemView = "the game calls it when the window resizes"
+getLayerItemCoord = "protected in MyGUI::Widget, which overrides the public ILayerItem member"
 
 [[classes]]
 name = "MyGUI::Button"

@@ -4,6 +4,7 @@
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/Gui/ToolTipBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 
 namespace KenshiLua
@@ -53,7 +54,7 @@ int ToolTipInventoryBinding::_setup(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_setup(widget);
     return 0;
 }
@@ -62,7 +63,7 @@ int ToolTipInventoryBinding::_NV__setup(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_NV__setup(widget);
     return 0;
 }
@@ -71,7 +72,7 @@ int ToolTipInventoryBinding::setup(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->setup(widget);
     return 0;
 }
@@ -80,7 +81,7 @@ int ToolTipInventoryBinding::_NV_setup(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_NV_setup(widget);
     return 0;
 }
@@ -89,7 +90,7 @@ int ToolTipInventoryBinding::show(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     MyGUI::IntPoint pt = MyGUIBindings::readIntPoint(L, 3);
     instance->show(sender, pt);
     return 0;
@@ -99,7 +100,7 @@ int ToolTipInventoryBinding::_NV_show(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     MyGUI::IntPoint pt = MyGUIBindings::readIntPoint(L, 3);
     instance->_NV_show(sender, pt);
     return 0;
@@ -109,7 +110,7 @@ int ToolTipInventoryBinding::setContent(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->setContent(widget);
     return 0;
 }
@@ -118,7 +119,7 @@ int ToolTipInventoryBinding::_NV_setContent(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_NV_setContent(widget);
     return 0;
 }
@@ -127,7 +128,7 @@ int ToolTipInventoryBinding::clearData(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->clearData(widget);
     return 0;
 }
@@ -136,7 +137,7 @@ int ToolTipInventoryBinding::_NV_clearData(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->_NV_clearData(widget);
     return 0;
 }
@@ -145,7 +146,7 @@ int ToolTipInventoryBinding::mouseMoved(lua_State* L)
 {
     ToolTipInventory* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ToolTipInventory is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     instance->mouseMoved(sender, left, top);

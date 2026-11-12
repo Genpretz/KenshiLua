@@ -8,6 +8,7 @@
 #include "Bindings/Kenshi/Gui/BuildingGroupBinding.h"
 #include "Bindings/Kenshi/Gui/BuildingCategoryBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/ListBoxBinding.h"
 #include "Bindings/MyGUI/ButtonBinding.h"
@@ -238,7 +239,7 @@ static int BuildModeWindow_set_statsPanel(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    instance->statsPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->statsPanel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -512,7 +513,7 @@ int BuildModeWindowBinding::confirm(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->confirm(sender);
     return 0;
 }
@@ -521,7 +522,7 @@ int BuildModeWindowBinding::undo(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->undo(sender);
     return 0;
 }
@@ -530,7 +531,7 @@ int BuildModeWindowBinding::close(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->close(sender);
     return 0;
 }
@@ -539,7 +540,7 @@ int BuildModeWindowBinding::buildingTypePrev(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->buildingTypePrev(sender);
     return 0;
 }
@@ -548,7 +549,7 @@ int BuildModeWindowBinding::buildingTypeNext(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->buildingTypeNext(sender);
     return 0;
 }
@@ -557,7 +558,7 @@ int BuildModeWindowBinding::changeFloorButtonUp(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeFloorButtonUp(sender);
     return 0;
 }
@@ -566,7 +567,7 @@ int BuildModeWindowBinding::changeFloorButtonDown(lua_State* L)
 {
     BuildModeWindow* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildModeWindow is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->changeFloorButtonDown(sender);
     return 0;
 }

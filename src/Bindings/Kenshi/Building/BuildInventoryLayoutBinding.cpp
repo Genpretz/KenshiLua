@@ -6,6 +6,7 @@
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/ItemBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Gui/InventoryGUIBinding.h"
 #include "Bindings/Kenshi/InventoryBinding.h"
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
@@ -28,91 +29,91 @@ static int BuildInventoryLayout_get_input1NameText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::TextBox>(L, instance->input1NameText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::TextBox>(L, instance->input1NameText, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input2NameText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::TextBox>(L, instance->input2NameText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::TextBox>(L, instance->input2NameText, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input1StatusText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::TextBox>(L, instance->input1StatusText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::TextBox>(L, instance->input1StatusText, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input2StatusText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::TextBox>(L, instance->input2StatusText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::TextBox>(L, instance->input2StatusText, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input1ItemIcon(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::ImageBox>(L, instance->input1ItemIcon, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::ImageBox>(L, instance->input1ItemIcon, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input2ItemIcon(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::ImageBox>(L, instance->input2ItemIcon, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::ImageBox>(L, instance->input2ItemIcon, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_outputNameText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::TextBox>(L, instance->outputNameText, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::TextBox>(L, instance->outputNameText, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_outputItemIcon(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::ImageBox>(L, instance->outputItemIcon, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::ImageBox>(L, instance->outputItemIcon, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input1Panel(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->input1Panel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->input1Panel, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input2Panel(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::Widget>(L, instance->input2Panel, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, instance->input2Panel, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input1Progress(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::ProgressBar>(L, instance->input1Progress, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::ProgressBar>(L, instance->input1Progress, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_input2Progress(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::ProgressBar>(L, instance->input2Progress, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::ProgressBar>(L, instance->input2Progress, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_outputProgress(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    return pushObject<MyGUI::ProgressBar>(L, instance->outputProgress, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::ProgressBar>(L, instance->outputProgress, WidgetBinding::getMetatableName());
 }
 
 static int BuildInventoryLayout_get_inputs(lua_State* L)
@@ -157,7 +158,7 @@ static int BuildInventoryLayout_set_input1NameText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input1NameText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input1NameText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -165,7 +166,7 @@ static int BuildInventoryLayout_set_input2NameText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input2NameText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input2NameText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -173,7 +174,7 @@ static int BuildInventoryLayout_set_input1StatusText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input1StatusText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input1StatusText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -181,7 +182,7 @@ static int BuildInventoryLayout_set_input2StatusText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input2StatusText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input2StatusText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -189,7 +190,7 @@ static int BuildInventoryLayout_set_input1ItemIcon(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input1ItemIcon = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ImageBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input1ItemIcon = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ImageBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -197,7 +198,7 @@ static int BuildInventoryLayout_set_input2ItemIcon(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input2ItemIcon = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ImageBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input2ItemIcon = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ImageBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -205,7 +206,7 @@ static int BuildInventoryLayout_set_outputNameText(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->outputNameText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->outputNameText = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::TextBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -213,7 +214,7 @@ static int BuildInventoryLayout_set_outputItemIcon(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->outputItemIcon = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ImageBox>(L, 2, MyGUIBinding::getMetatableName());
+    instance->outputItemIcon = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ImageBox>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -221,7 +222,7 @@ static int BuildInventoryLayout_set_input1Panel(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input1Panel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input1Panel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -229,7 +230,7 @@ static int BuildInventoryLayout_set_input2Panel(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input2Panel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input2Panel = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -237,7 +238,7 @@ static int BuildInventoryLayout_set_input1Progress(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input1Progress = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ProgressBar>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input1Progress = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ProgressBar>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -245,7 +246,7 @@ static int BuildInventoryLayout_set_input2Progress(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->input2Progress = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ProgressBar>(L, 2, MyGUIBinding::getMetatableName());
+    instance->input2Progress = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ProgressBar>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -253,7 +254,7 @@ static int BuildInventoryLayout_set_outputProgress(lua_State* L)
 {
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
-    instance->outputProgress = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ProgressBar>(L, 2, MyGUIBinding::getMetatableName());
+    instance->outputProgress = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::ProgressBar>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 

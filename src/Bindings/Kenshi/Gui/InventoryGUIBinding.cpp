@@ -752,7 +752,7 @@ int InventoryGUIBinding::autoArrangeButton(lua_State* L)
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
 
-    MyGUI::Widget* sender = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* sender = WidgetBinding::getInstance(L, 2);
     instance->autoArrangeButton(sender);
     return 0;
 }
@@ -762,7 +762,7 @@ int InventoryGUIBinding::openBackpackButton(lua_State* L)
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
 
-    MyGUI::Widget* sender = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* sender = WidgetBinding::getInstance(L, 2);
     instance->openBackpackButton(sender);
     return 0;
 }
@@ -772,7 +772,7 @@ int InventoryGUIBinding::openLimbsInterface(lua_State* L)
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
 
-    MyGUI::Widget* sender = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* sender = WidgetBinding::getInstance(L, 2);
     instance->openLimbsInterface(sender);
     return 0;
 }
@@ -819,7 +819,7 @@ int InventoryGUIBinding::sectionMouseButtonPressed(lua_State* L)
 {
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton id = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -831,7 +831,7 @@ int InventoryGUIBinding::sectionMouseButtonReleased(lua_State* L)
 {
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton id = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));
@@ -843,7 +843,7 @@ int InventoryGUIBinding::onWindowFocus(lua_State* L)
 {
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     bool focus = lua_toboolean(L, 3) != 0;
     instance->onWindowFocus(sender, focus);
     return 0;

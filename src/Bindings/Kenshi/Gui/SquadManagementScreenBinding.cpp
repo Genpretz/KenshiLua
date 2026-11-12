@@ -3,6 +3,7 @@
 #include "SquadManagementScreenBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Gui/SquadDataBinding.h"
 #include "Bindings/Kenshi/Gui/SquadItemBoxBinding.h"
 #include "Bindings/Kenshi/Gui/PortraitSquadItemBoxBinding.h"
@@ -27,21 +28,21 @@ static int SquadManagementScreen_get_mainWidget(lua_State* L)
 {
     SquadManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "SquadManagementScreen is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mainWidget, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->mainWidget, WidgetBinding::getMetatableName());
 }
 
 static int SquadManagementScreen_get_btnAddSquad(lua_State* L)
 {
     SquadManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "SquadManagementScreen is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->btnAddSquad, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->btnAddSquad, WidgetBinding::getMetatableName());
 }
 
 static int SquadManagementScreen_get_txtFactionSize(lua_State* L)
 {
     SquadManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "SquadManagementScreen is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->txtFactionSize, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->txtFactionSize, WidgetBinding::getMetatableName());
 }
 
 static int SquadManagementScreen_get_factionSize(lua_State* L)
@@ -255,7 +256,7 @@ int SquadManagementScreenBinding::onAddSquad(lua_State* L)
     SquadManagementScreen* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "SquadManagementScreen is nil");
 
-    MyGUI::Widget* widget = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     instance->onAddSquad(widget);
     return 0;
 }

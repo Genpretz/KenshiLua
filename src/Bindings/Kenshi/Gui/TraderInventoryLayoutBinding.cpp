@@ -9,6 +9,7 @@
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h" 
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
@@ -81,7 +82,7 @@ int TraderInventoryLayoutBinding::notifyMouseWheel(lua_State* L)
     TraderInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "TraderInventoryLayout is nil");
 
-    MyGUI::Widget* widget = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* widget = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int rel = (int)luaL_checkinteger(L, 3);
     instance->notifyMouseWheel(widget, rel);
     return 0;

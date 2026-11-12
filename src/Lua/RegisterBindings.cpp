@@ -316,6 +316,7 @@
 #include "Bindings/Kenshi/MotionFilterBinding.h"
 #include "Bindings/Kenshi/MustEndWithSemiColonBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGUIBindings.h"
 #include "Bindings/Kenshi/NavInstanceBinding.h"
 #include "Bindings/Kenshi/NavMeshBinding.h"
@@ -589,7 +590,7 @@ static void registerInheritance(lua_State* L)
     setMetatableParent(L, LockedArmourBinding::getMetatableName(),                      ArmourBinding::getMetatableName());
     setMetatableParent(L, MainBarGUIBinding::getMetatableName(),                        GUIWindowBinding::getMetatableName());
     setMetatableParent(L, ManagementScreenBinding::getMetatableName(),                  BaseLayoutBinding::getMetatableName());
-    setMetatableParent(L, MultiSliderBinding::getMetatableName(),                       MyGUIBinding::getMetatableName());
+    setMetatableParent(L, MultiSliderBinding::getMetatableName(),                       WidgetBinding::getMetatableName());
     setMetatableParent(L, NavMeshBinding::getMetatableName(),                           ThreadClassBinding::getMetatableName());
     setMetatableParent(L, NavMeshGeneratorBinding::getMetatableName(),                  ThreadClassBinding::getMetatableName());
     setMetatableParent(L, NewGameOptionsWindowBinding::getMetatableName(),              BaseLayoutBinding::getMetatableName());
@@ -628,7 +629,7 @@ static void registerInheritance(lua_State* L)
     setMetatableParent(L, ShopTraderBinding::getMetatableName(),                        RootObjectBinding::getMetatableName());
     setMetatableParent(L, ShopTraderInventoryBinding::getMetatableName(),               InventoryBinding::getMetatableName());
     setMetatableParent(L, ShopTraderInventorySectionBinding::getMetatableName(),        InventorySectionBinding::getMetatableName());
-    setMetatableParent(L, SliderBinding::getMetatableName(),                            MyGUIBinding::getMetatableName());
+    setMetatableParent(L, SliderBinding::getMetatableName(),                            WidgetBinding::getMetatableName());
     setMetatableParent(L, SquadListWindowBinding::getMetatableName(),                   GamedataSelectionListBinding::getMetatableName());
     setMetatableParent(L, StaticEntBinding::getMetatableName(),                         PhysicalEntityBinding::getMetatableName());
     setMetatableParent(L, StorageBuildingBinding::getMetatableName(),                   UseableStuffBinding::getMetatableName());

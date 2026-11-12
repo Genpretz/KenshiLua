@@ -245,67 +245,6 @@ KNOWN_PROPERTIES = {
     ],
 }
 
-GLOBAL_SIGNATURE_OVERRIDES = {
-    "createWidget": ([{"name": "type", "type": "string"}, {"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "align", "type": "Align"}, {"name": "layer", "type": "string"}, {"name": "name", "type": "string"}], "Widget"),
-    "createWidgetReal": ([{"name": "type", "type": "string"}, {"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "align", "type": "Align"}, {"name": "layer", "type": "string"}, {"name": "name", "type": "string"}], "Widget"),
-    "createButton": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "Button"),
-    "createButtonReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "Button"),
-    "createWindow": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "layer", "type": "string"}], "Window"),
-    "createWindowReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "layer", "type": "string"}], "Window"),
-    "createTextBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "TextBox"),
-    "createTextBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "TextBox"),
-    "createEditBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "EditBox"),
-    "createEditBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "EditBox"),
-    "createListBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ListBox"),
-    "createListBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ListBox"),
-    "createComboBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ComboBox"),
-    "createComboBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ComboBox"),
-    "createTabControl": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "TabControl"),
-    "createTabControlReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "TabControl"),
-    "createMultiListBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "MultiListBox"),
-    "createMultiListBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "MultiListBox"),
-    "createScrollBar": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ScrollBar"),
-    "createScrollBarReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ScrollBar"),
-    "createScrollView": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ScrollView"),
-    "createScrollViewReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ScrollView"),
-    "createProgressBar": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ProgressBar"),
-    "createProgressBarReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ProgressBar"),
-    "createImageBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ImageBox"),
-    "createImageBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ImageBox"),
-    "createItemBox": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ItemBox"),
-    "createItemBoxReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "ItemBox"),
-    "createDDContainer": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "DDContainer"),
-    "createDDContainerReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "DDContainer"),
-    "createCanvas": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "Canvas"),
-    "createCanvasReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "Canvas"),
-    "createMenuBar": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "MenuBar"),
-    "createMenuBarReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "MenuBar"),
-    "createPopupMenu": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "PopupMenu"),
-    "createPopupMenuReal": ([{"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "name", "type": "string"}, {"name": "parentOrLayer", "type": "string or Widget"}], "PopupMenu"),
-    "findWidget": ([{"name": "name", "type": "string"}], "Widget"),
-    "findWidgetT": ([{"name": "name", "type": "string"}], "Widget"),
-    "destroyWidget": ([{"name": "widget", "type": "Widget"}], "void"),
-    "destroyWidgets": ([{"name": "prefix", "type": "string"}], "void"),
-    "hidePointer": ([], "void"),
-    "showPointer": ([], "void"),
-    "isPointerVisible": ([], "boolean"),
-    "setPointer": ([{"name": "pointerName", "type": "string"}], "void"),
-    "clearPointer": ([], "void"),
-    "getMousePosition": ([], "integer, integer"),
-    "loadLayout": ([{"name": "filename", "type": "string"}, {"name": "prefix", "type": "string"}], "table"),
-    "unloadLayout": ([{"name": "layoutWidgets", "type": "table"}], "void"),
-    "getViewSize": ([], "integer, integer"),
-    "getViewWidth": ([], "integer"),
-    "getViewHeight": ([], "integer"),
-    "setClipboardText": ([{"name": "text", "type": "string"}, {"name": "type", "type": "string"}], "void"),
-    "getClipboardText": ([{"name": "type", "type": "string"}], "string"),
-    "isSkinExist": ([{"name": "skinName", "type": "string"}], "boolean"),
-    "getDefaultSkin": ([{"name": "widgetType", "type": "string"}], "string"),
-    "setDefaultSkin": ([{"name": "widgetType", "type": "string"}, {"name": "skinName", "type": "string"}], "void"),
-    "upLayerItem": ([{"name": "widget", "type": "Widget"}], "void"),
-    "bringToFront": ([{"name": "widget", "type": "Widget"}], "void"),
-}
-
 CLASS_METHOD_OVERRIDES = {
     "SkinManager.isExist": ([{"name": "skinName", "type": "string"}], "boolean"),
     "SkinManager.getDefaultSkin": ([], "string"),
@@ -328,11 +267,6 @@ CLASS_METHOD_OVERRIDES = {
     "InputManager.addWidgetModal": ([{"name": "widget", "type": "Widget"}], "void"),
     "InputManager.removeWidgetModal": ([{"name": "widget", "type": "Widget"}], "void"),
     "InputManager.isModalAny": ([], "boolean"),
-    "Widget.setProperty": ([{"name": "key", "type": "string"}, {"name": "value", "type": "string"}], "void"),
-    "Widget.destroy": ([], "void"),
-    "Widget.on": ([{"name": "eventType", "type": "string"}, {"name": "handler", "type": "function"}], "integer"),
-    "Widget.off": ([{"name": "idOrEvent", "type": "any"}], "boolean"),
-    "Widget.getEnumerator": ([], "EnumeratorWidgetPtrSnapshot"),
     "Gui.getEnumerator": ([], "EnumeratorWidgetPtrSnapshot"),
     "LayerManager.attachToLayerNode": ([{"name": "name", "type": "string"}, {"name": "widget", "type": "Widget"}], "void"),
     "LayerManager.detachFromLayer": ([{"name": "widget", "type": "Widget"}], "void"),
@@ -352,37 +286,9 @@ CLASS_METHOD_OVERRIDES = {
     "EnumeratorLayerSnapshot.next": ([], "boolean"),
     "EnumeratorLayerSnapshot.current": ([], "ILayer"),
     "LayerManager.getEnumerator": ([], "EnumeratorLayerSnapshot"),
-    "Widget.upLayerItem": ([], "void"),
-    "Widget.bringToFront": ([], "void"),
-    "Widget.createWidget": ([{"name": "type", "type": "string"}, {"name": "skin", "type": "string"}, {"name": "left", "type": "integer"}, {"name": "top", "type": "integer"}, {"name": "width", "type": "integer"}, {"name": "height", "type": "integer"}, {"name": "align", "type": "Align"}, {"name": "name", "type": "string"}], "Widget"),
-    "Widget.createWidgetReal": ([{"name": "type", "type": "string"}, {"name": "skin", "type": "string"}, {"name": "left", "type": "number"}, {"name": "top", "type": "number"}, {"name": "width", "type": "number"}, {"name": "height", "type": "number"}, {"name": "align", "type": "Align"}, {"name": "name", "type": "string"}], "Widget"),
 }
 
-IGNORED_METHODS = {
-    "Widget.register",
-    "Widget.unregister",
-    "Widget.registerCallback",
-}
-
-def parse_global_methods(mygui_cpp_path: pathlib.Path):
-    content = mygui_cpp_path.read_text(encoding='utf-8', errors='ignore')
-    m = re.search(r"static const luaL_Reg globalMethods\[\]\s*=\s*\{(.*?)\};", content, re.DOTALL)
-    methods = []
-    if m:
-        for line in m.group(1).splitlines():
-            line = re.sub(r"//.*", "", line).strip()
-            if line and line != "{ 0, 0 }" and not line.startswith('{ 0,'):
-                mat = re.match(r"\{\s*\"([^\"]+)\"\s*,\s*([\w:]+)\s*\}", line.rstrip(','))
-                if mat:
-                    l_name, func = mat.group(1), mat.group(2)
-                    if l_name in GLOBAL_SIGNATURE_OVERRIDES:
-                        args, ret = GLOBAL_SIGNATURE_OVERRIDES[l_name]
-                    else:
-                        b = find_function_body(content, func)
-                        args = extract_args_from_body(b, is_static=True)
-                        ret = extract_return_type_from_body(b)
-                    methods.append((l_name, args, ret))
-    return methods
+IGNORED_METHODS = set()
 
 def parse_global_enums(enum_cpp_path: pathlib.Path):
     """Read the enum tables that setEnum fills and setNestedClassTable publishes under MyGUI."""
@@ -766,7 +672,7 @@ def parse_base_layout_class():
         "static_methods": [],
     }
 
-def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_classes, widget_classes, manager_classes, enumerator_classes, layer_classes):
+def generate_mygui_markdown(global_enums, type_classes, layout_classes, widget_classes, manager_classes, enumerator_classes, layer_classes):
     lines = [
         "# MyGUI Reference",
         "",
@@ -775,16 +681,14 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         "## Overview",
         "",
         "The **MyGUI** subsystem in KenshiLua provides a comprehensive set of UI bindings for creating and managing game user interfaces. It offers:",
-        "- **Global Factory & Utility Functions**: Convenient `MyGUI.createButton(...)`, `MyGUI.createWindow(...)`, etc.",
-        "- **Pixel & Relative Coordinates**: Precise integer pixel positioning or resolution-independent relative positioning (`0.0` to `1.0`).",
+        "- **Widget creation as in C++**: `MyGUI.Gui.getInstance():createWidgetT(type, skin, coord, align, layer, name)` creates a root widget and `parent:createWidgetT(type, skin, coord, align, name)` a child. The `createWidgetRealT` forms take fractions (`0.0` to `1.0`) of the screen or the parent. `MyGUI.Gui.getInstance():destroyWidget(widget)` destroys a widget and its children.",
         "- **Rich Object-Oriented Widgets**: Full support for buttons, textboxes, editboxes, windows, scrollbars, listboxes, comboboxes, tab controls, menus, and canvases.",
-        "- **Metatable Inheritance**: Child widgets inherit all base properties and methods from `MyGUI.Widget` (e.g. `setCaption`, `setPosition`, `setVisible`, `destroy`, `on`, `off`).",
+        "- **Metatable Inheritance**: Child widgets inherit every method of `MyGUI.Widget` (e.g. `setPosition`, `getCoord`, `setVisible`, `getParent`, `on`, `off`).",
         "- **Lifecycle Safety**: All widgets instantiated from Lua are tracked automatically and cleaned up upon script reload or shutdown.",
-        "- **Event Callbacks**: Unified event registration via `widget:on(eventType, handler)` and `widget:off(idOrEvent)` supporting clicks, text edits, drag/scroll, keys, and focus changes.",
         "",
         "### Calling Conventions",
         "",
-        "Classes are moving one at a time to bindings generated from MyGUI's C++ headers. A generated class follows the C++ API, with these rules:",
+        "The classes are generated from MyGUI's C++ headers and follow the C++ API, with these rules:",
         "- **Arguments a call fills**: as in C++, pass the object and the call fills it.",
         "- **Pair results**: a C++ `std::pair` result is a table with `first` and `second` fields, as in C++.",
         "- **Number, boolean and enum arguments a call fills** (differs from C++): Lua cannot change a number in place, so such an argument is left out in Lua. Its value is returned after the call's own result, in C++ order.",
@@ -794,6 +698,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         "- **Item data**: MyGUI's `Any` item data has no Lua form. A member whose last arguments are item data with a default is bound without them, as a C++ call may stop before a defaulted argument (`listBox:addItem(name)`); `setItemDataAt` and `getItemDataAt` are not bound.",
         "- **Overloads Lua cannot tell apart**: when two C++ overloads take the same Lua values at one argument count, that count raises an error naming the forms and the other counts still work. Enums are integers in Lua, so `Canvas:createTexture(width, height, mode)` collides with `createTexture(mode, usage, format)`; pass `MyGUI.IntSize(width, height)` or add the usage.",
         "- **Widget results**: a widget a call returns has the metatable of its actual class, whatever class C++ declares, so a `MenuControl` result can be a `MyGUI.PopupMenu`.",
+        "- **Widget events** (differs from C++): C++ widgets expose events as delegate members (`eventMouseButtonClick += ...`), which Lua cannot express. `widget:on(eventName, handler)` attaches a function and returns its callback id (`registerCallback` is the same), and `widget:off(idOrEventName)` releases it. The [Event Callbacks Reference](#event-callbacks-reference) lists the events and their arguments.",
         "",
         "```text",
         "+-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+",
@@ -851,7 +756,6 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
         "## Table of Contents",
         "",
         "- [When to create widgets](#when-to-create-widgets)",
-        "- [Global API (`MyGUI.*`)](#global-api-mygui)",
         "- [Core Types](#core-types)"
     ]
 
@@ -889,25 +793,6 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
 
     lines.append("")
     lines.append("---")
-    lines.append("")
-
-    # Section 1: Global API
-    lines.append("## Global API (`MyGUI.*`)")
-    lines.append("")
-    lines.append("These helper functions are available directly on the global `MyGUI` table.")
-    lines.append("")
-    lines.append("### Functions")
-    lines.append("| Function | Parameters | Return Type | Description / Example |")
-    lines.append("|---|---|---|---|")
-    
-    for name, args, ret in global_methods:
-        args_str = ", ".join([f"{a['name']}: {a['type']}" for a in args])
-        call_args = ", ".join([a['name'] for a in args])
-        example = f"`MyGUI.{name}({call_args})`"
-        fname = escape_table_cell(name)
-        fargs = escape_table_cell(args_str)
-        fret = escape_table_cell(ret)
-        lines.append(f"| `{fname}` | `{fargs}` | `{fret}` | {example} |")
     lines.append("")
 
     # Section 2: Core Types
@@ -1156,12 +1041,13 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
     lines.append("")
     lines.append("### Usage Example")
     lines.append("```lua")
-    lines.append("local win = MyGUI.createWindow(\"Kenshi_WindowCX\", 100, 100, 300, 200, \"ExampleWindow\", \"Window\")")
+    lines.append("local align = MyGUI.Align.Default")
+    lines.append("local win = MyGUI.Gui.getInstance():createWidgetT(\"Window\", \"Kenshi_WindowCX\", 100, 100, 300, 200, align, \"Window\", \"ExampleWindow\")")
     lines.append("win:upLayerItem()")
-    lines.append("local btn = win:createWidget(\"Button\", \"Kenshi_Button1\", 20, 20, 120, 30, 0, \"MyButton\")")
+    lines.append("local btn = win:createWidgetT(\"Button\", \"Kenshi_Button1\", 20, 20, 120, 30, align, \"MyButton\")")
     lines.append("btn:setCaption(\"Click Me\")")
     lines.append("local callbackId = btn:on(\"eventMouseButtonClick\", function(sender)")
-    lines.append("    print(\"Button clicked:\", sender.caption)")
+    lines.append("    print(\"Button clicked:\", sender:getCaption())")
     lines.append("end)")
     lines.append("")
     lines.append("-- Detaching when done")
@@ -1204,9 +1090,7 @@ def generate_mygui_markdown(global_methods, global_enums, type_classes, layout_c
 
 def build_reference():
     """Build the MyGUI reference text without modifying the committed output."""
-    mygui_cpp_path = MYGUI_DIR / "MyGUIBinding.cpp"
 
-    global_methods = parse_global_methods(mygui_cpp_path)
     global_enums = parse_global_enums(MYGUI_ENUM_BINDING)
     type_classes = parse_value_types()
     layout_classes = [parse_base_layout_class()]
@@ -1238,7 +1122,7 @@ def build_reference():
         else:
             widget_classes.append(c_info)
 
-    return generate_mygui_markdown(global_methods, global_enums, type_classes, layout_classes, widget_classes, manager_classes, enumerator_classes, layer_classes)
+    return generate_mygui_markdown(global_enums, type_classes, layout_classes, widget_classes, manager_classes, enumerator_classes, layer_classes)
 
 def main():
     md = build_reference()

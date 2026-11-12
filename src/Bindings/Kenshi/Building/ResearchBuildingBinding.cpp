@@ -177,7 +177,7 @@ int ResearchBuildingBinding::showResearchWindow(lua_State* L)
 {
     ResearchBuilding* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ResearchBuilding is nil");
-    MyGUI::Widget* widget = WidgetBinding::getWidget(L, 2);
+    MyGUI::Widget* widget = WidgetBinding::getInstance(L, 2);
     if (!widget) return luaL_error(L, "Argument 2 to showResearchWindow must be a Widget");
     instance->showResearchWindow(widget);
     return 0;

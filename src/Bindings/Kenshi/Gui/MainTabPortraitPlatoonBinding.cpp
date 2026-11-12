@@ -5,6 +5,7 @@
 #include "Bindings/Kenshi/ActivePlatoonBinding.h"
 #include "Bindings/Kenshi/Gui/MainBarGUIBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 
 namespace KenshiLua
 {
@@ -34,7 +35,7 @@ static int MainTabPortraitPlatoon_get_tab(lua_State* L)
 {
     MainTabPortraitPlatoon* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainTabPortraitPlatoon is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->tab, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->tab, WidgetBinding::getMetatableName());
 }
 
 static int MainTabPortraitPlatoon_get_tabIndex(lua_State* L)
@@ -49,7 +50,7 @@ static int MainTabPortraitPlatoon_get_flashImage(lua_State* L)
 {
     MainTabPortraitPlatoon* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainTabPortraitPlatoon is nil");
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->flashImage, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->flashImage, WidgetBinding::getMetatableName());
 }
 
 static int MainTabPortraitPlatoon_get_flashing(lua_State* L)
@@ -137,7 +138,7 @@ int MainTabPortraitPlatoonBinding::addTab(lua_State* L)
     MainTabPortraitPlatoon* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "MainTabPortraitPlatoon is nil");
 
-    MyGUI::Widget* tabControl = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* tabControl = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     if (!tabControl) return luaL_error(L, "Argument 2 to addTab must be MyGUI::Widget");
     bool visible = lua_toboolean(L, 3) != 0;
 

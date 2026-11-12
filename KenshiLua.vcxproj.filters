@@ -141,6 +141,7 @@
     <ClCompile Include="src\Bindings\MyGUI\TextureUsageBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\VertexColourTypeBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\WidgetBinding.cpp" />
+    <ClCompile Include="src\Bindings\MyGUI\WidgetBinding.manual.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\WidgetStyleBinding.cpp" />
     <ClCompile Include="src\Bindings\MyGUI\WindowBinding.cpp" />
     <ClCompile Include="src\Bindings\Kenshi\AABB2DBinding.cpp" />

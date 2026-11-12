@@ -1135,14 +1135,20 @@ def library_configs():
     """Binding libraries by name, from the src/Bindings/*/binding.toml registry."""
     return {config.name: config for config in sdk_headers.library_registry(PROJECT_ROOT)}
 
+# Managed libraries documented by their own reference generator. MyGUI's reference stays with
+# generate_mygui_reference.py, which writes its enum-struct functions and events table, until
+# this generator covers them (OgreBindingsPlan.md section 6.6).
+OWN_REFERENCE_GENERATOR = {"MyGUI"}
+
 def managed_configs():
     """Libraries whose sources the generator emits, in registry order.
 
-    A library still migrating from hand-written bindings (any [[classes]] entry with legacy = true,
-    MyGUI during OgreBindingsPlan.md step 5) keeps its own reference generator until it is done.
+    A library still migrating from hand-written bindings (any [[classes]] entry with legacy = true)
+    or listed in OWN_REFERENCE_GENERATOR keeps its own reference generator.
     """
     return [config for config in sdk_headers.library_registry(PROJECT_ROOT)
-            if config.mode == "managed" and not any(rule.legacy for rule in config.classes)]
+            if config.mode == "managed" and config.name not in OWN_REFERENCE_GENERATOR
+            and not any(rule.legacy for rule in config.classes)]
 
 def library_of(path: pathlib.Path) -> str:
     return sdk_headers.library_name_for_path(path, PROJECT_ROOT)

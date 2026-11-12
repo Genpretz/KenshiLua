@@ -2,6 +2,7 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
 #include "Bindings/MyGUI/TextBoxBinding.h"
 #include "Bindings/MyGUI/IntCoordBinding.h"
@@ -61,7 +62,7 @@ static int ContextMenuGUI_set_optionsList(lua_State* L)
 {
     ContextMenuGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ContextMenuGUI is nil");
-    instance->optionsList = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    instance->optionsList = lua_isnoneornil(L, 2) ? nullptr : checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     return 0;
 }
 
@@ -174,7 +175,7 @@ int ContextMenuGUIBinding::optionSelected(lua_State* L)
     ContextMenuGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ContextMenuGUI is nil");
 
-    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, MyGUIBinding::getMetatableName());
+    MyGUI::Widget* sender = checkObject<MyGUI::Widget>(L, 2, WidgetBinding::getMetatableName());
     int left = (int)luaL_checkinteger(L, 3);
     int top = (int)luaL_checkinteger(L, 4);
     MyGUI::MouseButton id = MyGUI::MouseButton::Enum((int)luaL_checkinteger(L, 5));

@@ -4,6 +4,7 @@
 #include "DataPanelLine_SliderEditableBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/MyGUI/MyGUIBinding.h"
+#include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/Kenshi/Gui/DataPanelLineBinding.h"
 #include "Bindings/Kenshi/Gui/DatapanelGUIBinding.h"
 
@@ -145,7 +146,7 @@ int DataPanelLine_SliderEditableBinding::getSlider(lua_State* L)
     if (!instance) return luaL_error(L, "DataPanelLine_SliderEditable is nil");
 
     MyGUI::ScrollBar* result = instance->getSlider();
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, WidgetBinding::getMetatableName());
 }
 
 int DataPanelLine_SliderEditableBinding::getEditBox(lua_State* L)
@@ -154,7 +155,7 @@ int DataPanelLine_SliderEditableBinding::getEditBox(lua_State* L)
     if (!instance) return luaL_error(L, "DataPanelLine_SliderEditable is nil");
 
     MyGUI::EditBox* result = instance->getEditBox();
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)result, WidgetBinding::getMetatableName());
 }
 
 int DataPanelLine_SliderEditableBinding::setValue(lua_State* L)

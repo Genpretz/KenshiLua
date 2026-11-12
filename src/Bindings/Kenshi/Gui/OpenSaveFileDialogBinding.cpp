@@ -25,7 +25,7 @@ static int OpenSaveFileDialog_get_filesList(lua_State* L)
     OpenSaveFileDialog* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OpenSaveFileDialog is nil");
     return MyGUIBindings::pushWidget(L, instance->filesList);
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->filesList, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->filesList, WidgetBinding::getMetatableName());
 }
 
 static int OpenSaveFileDialog_get_fileNameTxt(lua_State* L)
@@ -33,7 +33,7 @@ static int OpenSaveFileDialog_get_fileNameTxt(lua_State* L)
     OpenSaveFileDialog* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OpenSaveFileDialog is nil");
     return MyGUIBindings::pushWidget(L, instance->fileNameTxt);
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->fileNameTxt, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->fileNameTxt, WidgetBinding::getMetatableName());
 }
 
 static int OpenSaveFileDialog_get_currentFolderList(lua_State* L)
@@ -41,7 +41,7 @@ static int OpenSaveFileDialog_get_currentFolderList(lua_State* L)
     OpenSaveFileDialog* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OpenSaveFileDialog is nil");
     return MyGUIBindings::pushWidget(L, instance->currentFolderList);
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->currentFolderList, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->currentFolderList, WidgetBinding::getMetatableName());
 }
 
 static int OpenSaveFileDialog_get_openSaveButton(lua_State* L)
@@ -49,7 +49,7 @@ static int OpenSaveFileDialog_get_openSaveButton(lua_State* L)
     OpenSaveFileDialog* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "OpenSaveFileDialog is nil");
     return MyGUIBindings::pushWidget(L, instance->openSaveButton);
-    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->openSaveButton, MyGUIBinding::getMetatableName());
+    return pushObject<MyGUI::Widget>(L, (MyGUI::Widget*)instance->openSaveButton, WidgetBinding::getMetatableName());
 }
 
 static int OpenSaveFileDialog_get_currentFolder(lua_State* L)
