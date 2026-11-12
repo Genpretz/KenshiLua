@@ -8,37 +8,41 @@ local class = {
     lua_type = "MyGUI.ScrollBar",
     short_name = "ScrollBar",
     metatable = "KenshiLua.MyGUI.ScrollBar",
-    class_table = nil,
+    class_table = "MyGUI.ScrollBar",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
         { name = "getLineSize", static = false },
         { name = "getMinTrackSize", static = false },
         { name = "getMoveToClick", static = false },
         { name = "getRepeatEnabled", static = false },
+        { name = "getRepeatStepTime", static = false },
+        { name = "getRepeatTriggerTime", static = false },
         { name = "getScrollPage", static = false },
         { name = "getScrollPosition", static = false },
         { name = "getScrollRange", static = false },
         { name = "getScrollViewPage", static = false },
         { name = "getScrollWheelPage", static = false },
         { name = "getTrackSize", static = false },
+        { name = "getTypeName", static = false },
         { name = "getVerticalAlignment", static = false },
+        { name = "setCoord", static = false },
         { name = "setMinTrackSize", static = false },
         { name = "setMoveToClick", static = false },
+        { name = "setPosition", static = false },
         { name = "setRepeatEnabled", static = false },
+        { name = "setRepeatStepTime", static = false },
+        { name = "setRepeatTriggerTime", static = false },
         { name = "setScrollPage", static = false },
         { name = "setScrollPosition", static = false },
         { name = "setScrollRange", static = false },
         { name = "setScrollViewPage", static = false },
         { name = "setScrollWheelPage", static = false },
+        { name = "setSize", static = false },
         { name = "setTrackSize", static = false },
         { name = "setVerticalAlignment", static = false },
     },
-    properties = {
-        { name = "position", readable = true, writable = true },
-        { name = "range", readable = true, writable = true },
-        { name = "scrollPosition", readable = true, writable = true },
-        { name = "scrollRange", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Widget",
@@ -65,22 +69,8 @@ runner.register_menu_suite("bindings/MyGUI/ScrollBar/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.ScrollBar.tostring: names the class", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ScrollBar.position: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ScrollBar.range: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ScrollBar.scrollPosition: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ScrollBar.scrollRange: number or nil", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

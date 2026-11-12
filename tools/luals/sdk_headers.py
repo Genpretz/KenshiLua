@@ -782,7 +782,9 @@ def is_managed_source(text):
 
 
 BANNER_SOURCE = re.compile(r"^//\s*Source:\s+(\S+)\s+(class|struct|template)\s+(\S+)", re.MULTILINE)
-PROVENANCE_LINE = re.compile(r"^//\s*(\S.*?)\s+->\s+(.+?)\s+\[([^\]]+?):(\d+),\s*(\w+)\]\s*$", re.MULTILINE)
+# The optional ", args N" says Lua passes only the first N C++ arguments: a defaulted argument
+# Lua cannot express ends the call there (ListBox::addItem(name), Any data = Any::Null).
+PROVENANCE_LINE = re.compile(r"^//\s*(\S.*?)\s+->\s+(.+?)\s+\[([^\]]+?):(\d+),\s*(\w+)(?:,\s*args\s+(\d+))?\]\s*$", re.MULTILINE)
 FIELD_PROVENANCE_LINE = re.compile(r"^//\s*([A-Za-z_][\w:]*)::(\w+):\s+(.+?)\s+\[([^\]]+?):(\d+)\]\s*$", re.MULTILINE)
 LUA_CONTRACT_LINE = re.compile(r"^\s*//\s*lua:\s*(\w+)\s*\((.*?)\)\s*(?:->\s*(.*?))?\s*$", re.MULTILINE)
 FUNCTION_START = re.compile(
@@ -881,6 +883,8 @@ def parse_provenance(text, class_prefix=""):
             continue
         signature = dict(parsed, returns=normalize_type(match.group(2)), header=match.group(3),
                          line=int(match.group(4)), link=match.group(5))
+        if match.group(6) is not None:
+            signature["params"] = signature["params"][:int(match.group(6))]
         following = next(((binding, function) for start, binding, function in functions if start > match.end()), None)
         if following is None:
             continue

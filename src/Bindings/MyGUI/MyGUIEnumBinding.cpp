@@ -321,6 +321,18 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    void registerMyGUICanvasTextureResizeMode(lua_State* L)
+    {
+        lua_createtable(L, 0, 3);
+
+        setEnum(L, "TRM_PT_CONST_SIZE", MyGUI::Canvas::TRM_PT_CONST_SIZE);
+        setEnum(L, "TRM_PT_VIEW_REQUESTED", MyGUI::Canvas::TRM_PT_VIEW_REQUESTED);
+        setEnum(L, "TRM_PT_VIEW_ALL", MyGUI::Canvas::TRM_PT_VIEW_ALL);
+
+        setNestedClassTable(L, "MyGUI.Canvas", "TextureResizeMode");
+        lua_pop(L, 1);
+    }
+
     void registerMyGUIEnumBindings(lua_State* L)
     {
         registerMyGUIAlign(L);
@@ -335,6 +347,7 @@ namespace KenshiLua
         registerMyGUIPixelFormat(L);
         registerMyGUITextureUsage(L);
         registerMyGUIVertexColourType(L);
+        registerMyGUICanvasTextureResizeMode(L);
     }
 }
 

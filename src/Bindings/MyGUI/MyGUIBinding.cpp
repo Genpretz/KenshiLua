@@ -5,26 +5,6 @@
 #include "Bindings/MyGUI/EnumeratorWidgetPtrSnapshotBinding.h"
 #include "Bindings/MyGUI/EnumeratorLayerSnapshotBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
-#include "Bindings/MyGUI/ButtonBinding.h"
-#include "Bindings/MyGUI/WindowBinding.h"
-#include "Bindings/MyGUI/TextBoxBinding.h"
-#include "Bindings/MyGUI/EditBoxBinding.h"
-#include "Bindings/MyGUI/ListBoxBinding.h"
-#include "Bindings/MyGUI/ComboBoxBinding.h"
-#include "Bindings/MyGUI/TabControlBinding.h"
-#include "Bindings/MyGUI/TabItemBinding.h"
-#include "Bindings/MyGUI/MultiListBoxBinding.h"
-#include "Bindings/MyGUI/ScrollBarBinding.h"
-#include "Bindings/MyGUI/ScrollViewBinding.h"
-#include "Bindings/MyGUI/ProgressBarBinding.h"
-#include "Bindings/MyGUI/ImageBoxBinding.h"
-#include "Bindings/MyGUI/ItemBoxBinding.h"
-#include "Bindings/MyGUI/CanvasBinding.h"
-#include "Bindings/MyGUI/DDContainerBinding.h"
-#include "Bindings/MyGUI/MenuControlBinding.h"
-#include "Bindings/MyGUI/MenuBarBinding.h"
-#include "Bindings/MyGUI/PopupMenuBinding.h"
-#include "Bindings/MyGUI/MenuItemBinding.h"
 #include "Bindings/MyGUI/MyGUIEnumBinding.h"
 #include "Lua/BindingHelpers.h"
 
@@ -954,28 +934,9 @@ void MyGUIBinding::registerBinding(lua_State* L)
     EnumeratorWidgetPtrSnapshotBinding::registerBinding(L); CHECK_BINDING_STACK(L, "EnumeratorWidgetPtrSnapshotBinding");
     EnumeratorLayerSnapshotBinding::registerBinding(L); CHECK_BINDING_STACK(L, "EnumeratorLayerSnapshotBinding");
 
-    // 2. Register widget hierarchy (base to derived)
+    // 2. Register Widget; the generated widget classes register in MyGUIRegister.cpp and
+    //    parent onto it there.
     WidgetBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "WidgetBinding");
-    ButtonBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "ButtonBinding");
-    TextBoxBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "TextBoxBinding");
-    EditBoxBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "EditBoxBinding");
-    WindowBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "WindowBinding");
-    ListBoxBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "ListBoxBinding");
-    ComboBoxBinding::registerBinding(L);       CHECK_BINDING_STACK(L, "ComboBoxBinding");
-    TabControlBinding::registerBinding(L);     CHECK_BINDING_STACK(L, "TabControlBinding");
-    TabItemBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "TabItemBinding");
-    MultiListBoxBinding::registerBinding(L);   CHECK_BINDING_STACK(L, "MultiListBoxBinding");
-    ScrollBarBinding::registerBinding(L);      CHECK_BINDING_STACK(L, "ScrollBarBinding");
-    ScrollViewBinding::registerBinding(L);     CHECK_BINDING_STACK(L, "ScrollViewBinding");
-    ProgressBarBinding::registerBinding(L);    CHECK_BINDING_STACK(L, "ProgressBarBinding");
-    ImageBoxBinding::registerBinding(L);       CHECK_BINDING_STACK(L, "ImageBoxBinding");
-    DDContainerBinding::registerBinding(L);    CHECK_BINDING_STACK(L, "DDContainerBinding");
-    ItemBoxBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "ItemBoxBinding");
-    CanvasBinding::registerBinding(L);         CHECK_BINDING_STACK(L, "CanvasBinding");
-    MenuControlBinding::registerBinding(L);    CHECK_BINDING_STACK(L, "MenuControlBinding");
-    MenuBarBinding::registerBinding(L);        CHECK_BINDING_STACK(L, "MenuBarBinding");
-    PopupMenuBinding::registerBinding(L);      CHECK_BINDING_STACK(L, "PopupMenuBinding");
-    MenuItemBinding::registerBinding(L);       CHECK_BINDING_STACK(L, "MenuItemBinding");
 
     // 3. Register managers
     registerMyGUIEnumBindings(L);              CHECK_BINDING_STACK(L, "MyGUIEnumBinding");

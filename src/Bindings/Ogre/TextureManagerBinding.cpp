@@ -23,6 +23,34 @@ Ogre::TextureManager* TextureManagerBinding::getInstance(lua_State* L, int idx)
 
 // Methods
 
+// Ogre::TextureManager::create(const Ogre::String & name, const Ogre::String & group, bool isManual = false, Ogre::ManualResourceLoader * loader = 0, const Ogre::NameValuePairList * createParams = 0) -> Ogre::TexturePtr  [OgreTextureManager.h:70, exported, args 3]
+int TextureManagerBinding::create(lua_State* L)
+{
+    Ogre::TextureManager* self = TextureManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        if (argc >= 3)
+        {
+            bool isManual = lua_toboolean(L, 4) != 0;
+            Ogre::SharedPtr<Ogre::Texture> result = self->create(name, group, isManual);
+            pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::SharedPtr<Ogre::Texture> result = self->create(name, group);
+        pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::TextureManager::create: %s", error.c_str());
+}
+
 // Ogre::TextureManager::getByName(const Ogre::String & name, const Ogre::String & groupName = ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME) -> Ogre::TexturePtr  [OgreTextureManager.h:75, exported]
 int TextureManagerBinding::getByName(lua_State* L)
 {
@@ -238,6 +266,68 @@ int TextureManagerBinding::loadImage(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::TextureManager::loadImage: %s", error.c_str());
+}
+
+// Ogre::TextureManager::createManual(const Ogre::String & name, const Ogre::String & group, Ogre::TextureType texType, Ogre::uint width, Ogre::uint height, int numMipmaps, Ogre::PixelFormat format, int usage = TU_DEFAULT, Ogre::ManualResourceLoader * loader = 0, bool hwGammaCorrection = false, Ogre::uint fsaa = 0, const Ogre::String & fsaaHint = BLANKSTRING, bool explicitResolve = false) -> Ogre::TexturePtr  [OgreTextureManager.h:355, inline, args 8]
+static int TextureManager_createManual_0(lua_State* L, Ogre::TextureManager* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        Ogre::TextureType texType = (Ogre::TextureType)luaL_checkinteger(L, 4);
+        Ogre::uint width = (Ogre::uint)luaL_checkinteger(L, 5);
+        Ogre::uint height = (Ogre::uint)luaL_checkinteger(L, 6);
+        int numMipmaps = (int)luaL_checkinteger(L, 7);
+        Ogre::PixelFormat format = (Ogre::PixelFormat)luaL_checkinteger(L, 8);
+        Ogre::SharedPtr<Ogre::Texture> result = self->createManual(name, group, texType, width, height, numMipmaps, format);
+        pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::TextureManager::createManual: %s", error.c_str());
+}
+
+// Ogre::TextureManager::createManual(const Ogre::String & name, const Ogre::String & group, Ogre::TextureType texType, Ogre::uint width, Ogre::uint height, Ogre::uint depth, int numMipmaps, Ogre::PixelFormat format, int usage = TU_DEFAULT, Ogre::ManualResourceLoader * loader = 0, bool hwGammaCorrection = false, Ogre::uint fsaa = 0, const Ogre::String & fsaaHint = BLANKSTRING, bool explicitResolve = false) -> Ogre::TexturePtr  [OgreTextureManager.h:302, exported, args 9]
+static int TextureManager_createManual_1(lua_State* L, Ogre::TextureManager* self, int argc)
+{
+    (void)argc;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        Ogre::TextureType texType = (Ogre::TextureType)luaL_checkinteger(L, 4);
+        Ogre::uint width = (Ogre::uint)luaL_checkinteger(L, 5);
+        Ogre::uint height = (Ogre::uint)luaL_checkinteger(L, 6);
+        Ogre::uint depth = (Ogre::uint)luaL_checkinteger(L, 7);
+        int numMipmaps = (int)luaL_checkinteger(L, 8);
+        Ogre::PixelFormat format = (Ogre::PixelFormat)luaL_checkinteger(L, 9);
+        int usage = (int)luaL_checkinteger(L, 10);
+        Ogre::SharedPtr<Ogre::Texture> result = self->createManual(name, group, texType, width, height, depth, numMipmaps, format, usage);
+        pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::TextureManager::createManual: %s", error.c_str());
+}
+
+// Overloads: createManual(string name, string group, TextureType texType, integer width, integer height, integer numMipmaps, PixelFormat format, [integer usage]) and createManual(string name, string group, TextureType texType, integer width, integer height, integer depth, integer numMipmaps, PixelFormat format, [integer usage]).
+int TextureManagerBinding::createManual(lua_State* L)
+{
+    Ogre::TextureManager* self = TextureManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    if (argc == 7 && lua_type(L, 2) == LUA_TSTRING && lua_type(L, 3) == LUA_TSTRING && lua_type(L, 4) == LUA_TNUMBER && lua_type(L, 5) == LUA_TNUMBER && lua_type(L, 6) == LUA_TNUMBER && lua_type(L, 7) == LUA_TNUMBER && lua_type(L, 8) == LUA_TNUMBER) return TextureManager_createManual_0(L, self, argc);
+    if (argc == 9 && lua_type(L, 2) == LUA_TSTRING && lua_type(L, 3) == LUA_TSTRING && lua_type(L, 4) == LUA_TNUMBER && lua_type(L, 5) == LUA_TNUMBER && lua_type(L, 6) == LUA_TNUMBER && lua_type(L, 7) == LUA_TNUMBER && lua_type(L, 8) == LUA_TNUMBER && lua_type(L, 9) == LUA_TNUMBER && lua_type(L, 10) == LUA_TNUMBER) return TextureManager_createManual_1(L, self, argc);
+    return luaL_error(L, "Ogre::TextureManager::createManual: no matching overload; expected createManual(string name, string group, TextureType texType, integer width, integer height, integer numMipmaps, PixelFormat format, [integer usage]) or createManual(string name, string group, TextureType texType, integer width, integer height, integer depth, integer numMipmaps, PixelFormat format, [integer usage])");
 }
 
 // Ogre::TextureManager::setPreferredIntegerBitDepth(Ogre::ushort bits, bool reloadTextures = true) -> void  [OgreTextureManager.h:372, exported]
@@ -518,11 +608,13 @@ int TextureManagerBinding::getSingletonPtr(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 70: Ogre::TexturePtr create(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 102: Ogre::ResourceManager::ResourceCreateOrRetrieveResult createOrRetrieve(...) - unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult)
   line 248: Ogre::TexturePtr loadRawData(...) - unsupported arg type (Ogre::DataStreamPtr)
+  line 70: Ogre::TexturePtr create(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 302: Ogre::TexturePtr createManual(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
+  line 302: Ogre::TexturePtr createManual(...) - ambiguous overload: createManual(string name, string group, TextureType texType, integer width, integer height, integer depth, integer numMipmaps, PixelFormat format) vs createManual(string name, string group, TextureType texType, integer width, integer height, integer numMipmaps, PixelFormat format, integer usage)
   line 355: Ogre::TexturePtr createManual(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
+  line 355: Ogre::TexturePtr createManual(...) - ambiguous overload: createManual(string name, string group, TextureType texType, integer width, integer height, integer depth, integer numMipmaps, PixelFormat format) vs createManual(string name, string group, TextureType texType, integer width, integer height, integer numMipmaps, PixelFormat format, integer usage)
 */
 
 // Registration
@@ -541,10 +633,12 @@ void TextureManagerBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "create", TextureManagerBinding::create },
         { "getByName", TextureManagerBinding::getByName },
         { "prepare", TextureManagerBinding::prepare },
         { "load", TextureManagerBinding::load },
         { "loadImage", TextureManagerBinding::loadImage },
+        { "createManual", TextureManagerBinding::createManual },
         { "setPreferredIntegerBitDepth", TextureManagerBinding::setPreferredIntegerBitDepth },
         { "getPreferredIntegerBitDepth", TextureManagerBinding::getPreferredIntegerBitDepth },
         { "setPreferredFloatBitDepth", TextureManagerBinding::setPreferredFloatBitDepth },

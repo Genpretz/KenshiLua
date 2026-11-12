@@ -34,6 +34,7 @@ RULE_DEFAULTS = {
     "layout_checks": "none",
     "enum_nesting": "owner",
     "macro_members": "skip",
+    "bind_macros": [],
     "deprecated_members": "skip",
     "deny_patterns": ["_*"],
     "exceptions": "",
@@ -234,6 +235,9 @@ class LibraryConfig:
         self.enum_nesting = _expect_choice(rules, "enum_nesting", ENUM_NESTING, rwhere,
                                            RULE_DEFAULTS["enum_nesting"])
         self.macro_members = _expect_choice(rules, "macro_members", MEMBER_POLICY, rwhere, "skip")
+        # Macros whose members are ordinary public API and bind like any other member
+        # (MyGUI's MYGUI_RTTI_DERIVED declares getClassTypeName and getTypeName).
+        self.bind_macros = set(_string_list(rules, "bind_macros", rwhere))
         self.deprecated_members = _expect_choice(rules, "deprecated_members", MEMBER_POLICY, rwhere, "skip")
         self.deny_patterns = _string_list(rules, "deny_patterns", rwhere, default=list(RULE_DEFAULTS["deny_patterns"]))
         self.exceptions = _expect(rules, "exceptions", str, rwhere, default="")
@@ -300,11 +304,13 @@ class LibraryConfig:
             swhere = "%s polymorphic_push.'%s'" % (twhere, cpp)
             if not isinstance(spec, dict):
                 raise ConfigError(swhere + " must be a table")
-            _unknown_keys(spec, ("push", "check", "header"), swhere)
+            _unknown_keys(spec, ("push", "check", "header", "derived"), swhere)
             self.polymorphic_push[cpp] = {
                 "push": _expect(spec, "push", str, swhere, required=True),
                 "check": _expect(spec, "check", str, swhere, default=""),
                 "header": _expect(spec, "header", str, swhere, default=""),
+                # The push also serves every derived class (a MenuControl* may be a PopupMenu).
+                "derived": _expect(spec, "derived", bool, swhere, default=False),
             }
         self.singletons = _string_list(types, "singletons", twhere)
         # Structs wrapping a nested `enum Enum` (MyGUI::Align): integers in Lua, read through the

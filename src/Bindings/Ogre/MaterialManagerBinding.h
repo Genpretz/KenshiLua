@@ -19,6 +19,7 @@ public:
 
     static int tostring(lua_State* L);
 
+    static int create(lua_State* L);
     static int getByName(lua_State* L);
     static int initialise(lua_State* L);
     static int setDefaultTextureFiltering(lua_State* L);

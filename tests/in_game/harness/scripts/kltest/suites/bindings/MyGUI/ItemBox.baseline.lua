@@ -8,14 +8,20 @@ local class = {
     lua_type = "MyGUI.ItemBox",
     short_name = "ItemBox",
     metatable = "KenshiLua.MyGUI.ItemBox",
-    class_table = nil,
+    class_table = "MyGUI.ItemBox",
     custom_indexer = false,
     methods = {
         { name = "addItem", static = false },
         { name = "clearIndexSelected", static = false },
+        { name = "clearItemDataAt", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getIndexByWidget", static = false },
         { name = "getIndexSelected", static = false },
         { name = "getItemCount", static = false },
+        { name = "getTypeName", static = false },
+        { name = "getVerticalAlignment", static = false },
+        { name = "getViewOffset", static = false },
+        { name = "getViewSize", static = false },
         { name = "getWidgetByIndex", static = false },
         { name = "getWidgetDrag", static = false },
         { name = "insertItemAt", static = false },
@@ -24,7 +30,12 @@ local class = {
         { name = "removeAllItems", static = false },
         { name = "removeItemAt", static = false },
         { name = "resetDrag", static = false },
+        { name = "setCoord", static = false },
         { name = "setIndexSelected", static = false },
+        { name = "setPosition", static = false },
+        { name = "setSize", static = false },
+        { name = "setVerticalAlignment", static = false },
+        { name = "setViewOffset", static = false },
     },
     properties = {},
     chain = {
@@ -32,7 +43,7 @@ local class = {
             lua_type = "MyGUI.DDContainer",
             metatable = "KenshiLua.MyGUI.DDContainer",
             custom_indexer = false,
-            methods = { "getNeedDragDrop", "resetDrag", "setNeedDragDrop" },
+            methods = { "getNeedDragDrop", "getTypeName", "resetDrag", "setNeedDragDrop" },
             properties = {},
         },
         {
@@ -60,6 +71,8 @@ runner.register_menu_suite("bindings/MyGUI/ItemBox/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.ItemBox.tostring: names the class", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

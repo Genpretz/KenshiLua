@@ -588,7 +588,7 @@ Skipped methods needing manual binding:
   line 595: void clearResourceGroup(...) - owned by the game's startup and shutdown
   line 602: void destroyResourceGroup(...) - owned by the game's startup and shutdown
   line 651: void removeResourceLocation(...) - owned by the game's startup and shutdown
-  line 691: void declareResource(...) - unsupported arg type (Ogre::NameValuePairList)
+  line 691: void declareResource(...) - default argument needs unexported symbol std::map::map
   line 733: void declareResource(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 767: Ogre::DataStreamPtr openResource(...) - unsupported return type (Ogre::DataStreamPtr)
   line 782: Ogre::DataStreamListPtr openResources(...) - unsupported return type (Ogre::DataStreamListPtr)

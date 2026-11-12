@@ -256,14 +256,15 @@ int pushWidget(lua_State* L, MyGUI::Widget* widget)
             return pushObject<MyGUI::ComboBox>(L, static_cast<MyGUI::ComboBox*>(widget), ComboBoxBinding::getMetatableName());
         return pushObject<MyGUI::EditBox>(L, static_cast<MyGUI::EditBox*>(widget), EditBoxBinding::getMetatableName());
     }
+    // TabItem derives from TextBox, so it is tested first.
+    if (widget->isType<MyGUI::TabItem>())
+        return pushObject<MyGUI::TabItem>(L, static_cast<MyGUI::TabItem*>(widget), TabItemBinding::getMetatableName());
     if (widget->isType<MyGUI::TextBox>())
         return pushObject<MyGUI::TextBox>(L, static_cast<MyGUI::TextBox*>(widget), TextBoxBinding::getMetatableName());
     if (widget->isType<MyGUI::ListBox>())
         return pushObject<MyGUI::ListBox>(L, static_cast<MyGUI::ListBox*>(widget), ListBoxBinding::getMetatableName());
     if (widget->isType<MyGUI::TabControl>())
         return pushObject<MyGUI::TabControl>(L, static_cast<MyGUI::TabControl*>(widget), TabControlBinding::getMetatableName());
-    if (widget->isType<MyGUI::TabItem>())
-        return pushObject<MyGUI::TabItem>(L, static_cast<MyGUI::TabItem*>(widget), TabItemBinding::getMetatableName());
     if (widget->isType<MyGUI::MultiListBox>())
         return pushObject<MyGUI::MultiListBox>(L, static_cast<MyGUI::MultiListBox*>(widget), MultiListBoxBinding::getMetatableName());
     if (widget->isType<MyGUI::ScrollBar>())

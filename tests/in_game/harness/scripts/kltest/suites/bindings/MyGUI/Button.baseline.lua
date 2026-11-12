@@ -8,20 +8,28 @@ local class = {
     lua_type = "MyGUI.Button",
     short_name = "Button",
     metatable = "KenshiLua.MyGUI.Button",
-    class_table = nil,
+    class_table = "MyGUI.Button",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
         { name = "getModeImage", static = false },
         { name = "getStateSelected", static = false },
+        { name = "getTypeName", static = false },
+        { name = "setImageGroup", static = false },
+        { name = "setImageName", static = false },
         { name = "setImageResource", static = false },
         { name = "setModeImage", static = false },
         { name = "setStateSelected", static = false },
     },
-    properties = {
-        { name = "selected", readable = true, writable = true },
-        { name = "stateSelected", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
+        {
+            lua_type = "MyGUI.TextBox",
+            metatable = "KenshiLua.MyGUI.TextBox",
+            custom_indexer = false,
+            methods = { "getCaption", "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextShadow", "getTextShadowColour", "getTextSize", "getTypeName", "setCaption", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour", "setTextShadow", "setTextShadowColour" },
+            properties = {},
+        },
         {
             lua_type = "MyGUI.Widget",
             metatable = "KenshiLua.MyGUI.Widget",
@@ -49,18 +57,6 @@ runner.register_menu_suite("bindings/MyGUI/Button/baseline", function(ctx)
     ctx.test("MyGUI.Button.tostring: names the class", function(t)
         baseline.with_instance(t, class, function(inst)
             baseline.expect_tostring(t, inst, class)
-        end)
-    end)
-
-    ctx.test("MyGUI.Button.selected: boolean or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["selected"], { kind = "primitive", name = "boolean" }, "MyGUI.Button.selected")
-        end)
-    end)
-
-    ctx.test("MyGUI.Button.stateSelected: boolean or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["stateSelected"], { kind = "primitive", name = "boolean" }, "MyGUI.Button.stateSelected")
         end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -9224,7 +9224,7 @@
 | autoArrangeButton | `` | `void` | `obj:autoArrangeButton()` |
 | openBackpackButton | `` | `void` | `obj:openBackpackButton()` |
 | openLimbsInterface | `` | `void` | `obj:openLimbsInterface()` |
-| windowButtonPressed | `name: string` | `void` | `obj:windowButtonPressed(name)` |
+| windowButtonPressed | `widget: userdata, name: string` | `void` | `obj:windowButtonPressed(widget, name)` |
 | fencingConfirmation | `item: Item, thief: RootObject, fence: Character, sectionName: string` | `boolean` | `obj:fencingConfirmation(item, thief, fence, sectionName)` |
 | getTrader1Trader2 | `` | `InventoryGUI` | `obj:getTrader1Trader2()` |
 | sectionMouseButtonPressed | `sender: MyGUI::Widget, left: integer, top: integer, id: MyGUI::MouseButton` | `void` | `obj:sectionMouseButtonPressed(sender, left, top, id)` |

@@ -17,9 +17,11 @@ public:
 
     static int tostring(lua_State* L);
 
+    static int getTypeName(lua_State* L);
     static int getName(lua_State* L);
     static int getLayerNodeCount(lua_State* L);
     static int getPosition(lua_State* L);
     static int getSize(lua_State* L);
+    static int getClassTypeName(lua_State* L);
 };
 } // namespace KenshiLua

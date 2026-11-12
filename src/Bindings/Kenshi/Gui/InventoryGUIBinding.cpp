@@ -782,7 +782,7 @@ int InventoryGUIBinding::windowButtonPressed(lua_State* L)
     InventoryGUI* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryGUI is nil");
 
-    MyGUI::Window* widget = WindowBinding::getWindow(L, 2);
+    MyGUI::Window* widget = WindowBinding::getInstance(L, 2);
     std::string name = luaL_checkstring(L, 3);
     instance->windowButtonPressed(widget, name);
     return 0;

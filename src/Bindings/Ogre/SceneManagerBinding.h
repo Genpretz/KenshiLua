@@ -116,6 +116,7 @@ public:
     static int getNumInstancesPerBatch(lua_State* L);
     static int createInstancedEntity(lua_State* L);
     static int destroyInstancedEntity(lua_State* L);
+    static int createMovableObject(lua_State* L);
     static int hasMovableObject(lua_State* L);
     static int destroyMovableObject(lua_State* L);
     static int injectMovableObject(lua_State* L);

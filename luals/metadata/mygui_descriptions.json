@@ -86,10 +86,7 @@
                 "setModeImage": "Enables or disables image mode, where the button image changes dynamically based on state.",
                 "setStateSelected": "Sets whether the button is in the selected or toggled-on state."
             },
-            "properties": {
-                "selected": "Alias of stateSelected.",
-                "stateSelected": "Whether the button is in the selected or toggled-on state."
-            }
+            "properties": {}
         },
         "MyGUI.Canvas": {
             "description": "Widget that renders a dynamic procedural or user-managed texture with configurable resizing modes.",
@@ -175,14 +172,7 @@
                 "setMaxListLength": "Sets the maximum visible height or length of the drop-down list in pixels.",
                 "setSmoothShow": "Enables or disables smooth fading animation when displaying the drop-down list."
             },
-            "properties": {
-                "comboModeDrop": "Whether the combo box operates in drop-down list mode.",
-                "count": "Read-only alias of itemCount.",
-                "indexSelected": "Zero-based index of the currently selected item, or -1 if nothing is selected.",
-                "itemCount": "Total number of items in the drop-down list. Read-only.",
-                "modeDrop": "Alias of comboModeDrop.",
-                "selectedIndex": "Alias of indexSelected."
-            }
+            "properties": {}
         },
         "MyGUI.DDContainer": {
             "description": "Container widget that supports drag-and-drop operations for child elements.",
@@ -231,11 +221,7 @@
                 "setTextSelection": "Sets the start and end character indices of the selected text interval.",
                 "setTextSelectionColour": "Sets the text color applied to selected text."
             },
-            "properties": {
-                "multiLine": "Whether multi-line text input mode is enabled.",
-                "readOnly": "Whether the edit box is read-only, preventing user editing while permitting selection.",
-                "wordWrap": "Whether automatic word wrapping is enabled."
-            }
+            "properties": {}
         },
         "MyGUI.EnumeratorLayerSnapshot": {
             "description": "Walks the layers copied by LayerManager:getEnumerator(), like MyGUI's LayerManager::EnumeratorLayer.",
@@ -381,7 +367,6 @@
                 "resetItemSelect": "Clears currently selected image item.",
                 "setImageCoord": "Sets rectangular texture coordinates (left, top, width, height) from which tiles or subregions are sampled.",
                 "setImageIndex": "Sets current tile index within tiled texture.",
-                "setImageResource": "Alias of setItemResource.",
                 "setImageTexture": "Sets texture file name or resource name to display.",
                 "setImageTile": "Sets width and height of an individual sprite tile within texture coordinate area.",
                 "setItemResource": "Loads and selects an image resource by name, returning true if found.",
@@ -592,12 +577,7 @@
                 "setScrollVisible": "Shows or hides the vertical scroll bar.",
                 "swapItemsAt": "Swaps the positions of the two items at the specified zero-based indices."
             },
-            "properties": {
-                "count": "Read-only alias of itemCount.",
-                "indexSelected": "Zero-based index of the currently selected item, or -1 if nothing is selected.",
-                "itemCount": "Total number of items in the list. Read-only.",
-                "selectedIndex": "Alias of indexSelected."
-            }
+            "properties": {}
         },
         "MyGUI.MenuBar": {
             "description": "Horizontal top-level menu bar widget displaying a strip of menu headers.",
@@ -620,18 +600,15 @@
                 "getItemNameAt": "Returns display text of the menu item at the specified index.",
                 "getItemTypeAt": "Returns menu item type for the item at the specified index.",
                 "getPopupAccept": "Returns whether clicking items with submenus generates accept events and closes the menu.",
-                "getPopupMode": "Alias of getPopupAccept.",
                 "getVerticalAlignment": "Returns whether menu items are laid out vertically.",
                 "insertItemAt": "Inserts a new menu item at the specified index.",
                 "removeAllItems": "Removes all menu items.",
                 "removeItemAt": "Removes the menu item at the specified index.",
                 "setItemChildVisibleAt": "Shows or hides submenu popup for the item at the specified index.",
-                "setItemDataAt": "Associates arbitrary user string data with the menu item at the specified index.",
                 "setItemIdAt": "Sets unique string identifier of the menu item at the specified index.",
                 "setItemNameAt": "Sets display text of the menu item at the specified index.",
                 "setItemTypeAt": "Sets menu item type for the item at the specified index.",
                 "setPopupAccept": "Enables or disables accepting clicks on items that have submenus to trigger events and close the menu.",
-                "setPopupMode": "Alias of setPopupAccept.",
                 "setVerticalAlignment": "Sets whether menu items are laid out vertically."
             },
             "properties": {}
@@ -639,7 +616,6 @@
         "MyGUI.MenuItem": {
             "description": "Interactive menu item button widget contained within a MenuControl, supporting check states, IDs, and submenus.",
             "methods": {
-                "clearItemData": "Clears user data associated with this menu item.",
                 "createItemChild": "Creates and attaches a submenu MenuControl for this item, or returns nil on failure.",
                 "getItemChecked": "Returns whether this menu item is currently checked.",
                 "getItemChild": "Returns child submenu MenuControl attached to this menu item, or nil if none.",
@@ -647,19 +623,13 @@
                 "getItemIndex": "Returns 0-based index of this item in its parent menu, or -1 when the item is not attached to a menu.",
                 "getItemName": "Returns display text of the menu item.",
                 "getItemType": "Returns menu item type using MyGUI.MenuItemType.",
-                "removeItemChild": "Removes and destroys child submenu attached to this menu item.",
                 "setItemChecked": "Sets checkmark state for checkable menu items.",
                 "setItemChildVisible": "Shows or hides child submenu attached to this menu item.",
-                "setItemData": "Sets user string data associated with this menu item.",
                 "setItemId": "Sets unique string identifier of the menu item.",
                 "setItemName": "Sets display text of the menu item.",
                 "setItemType": "Sets menu item type using MyGUI.MenuItemType."
             },
-            "properties": {
-                "checked": "Checkmark state for checkable menu items.",
-                "itemId": "Unique string identifier of the menu item.",
-                "itemName": "Display text of the menu item."
-            }
+            "properties": {}
         },
         "MyGUI.MultiListBox": {
             "description": "Multi-column tabular list widget supporting column headers, custom column widths, and tabular row and sub-item data.",
@@ -688,13 +658,7 @@
                 "setSubItemNameAt": "Sets the cell text for the specified column and row indices.",
                 "swapItemsAt": "Swaps the positions of two rows at the specified zero-based indices."
             },
-            "properties": {
-                "columnCount": "Total number of columns in the multi-list box. Read-only.",
-                "count": "Read-only alias of itemCount.",
-                "indexSelected": "Zero-based index of the currently selected row, or -1 if nothing is selected.",
-                "itemCount": "Total number of rows in the multi-list box. Read-only.",
-                "selectedIndex": "Alias of indexSelected."
-            }
+            "properties": {}
         },
         "MyGUI.PointerManager": {
             "description": "Singleton controlling the mouse pointer: its image, default pointer, layer and visibility.",
@@ -730,12 +694,7 @@
                 "setProgressPosition": "Sets current progress position value.",
                 "setProgressRange": "Sets maximum progress range value."
             },
-            "properties": {
-                "position": "Alias of progressPosition.",
-                "progressPosition": "Current progress position value.",
-                "progressRange": "Maximum progress range value.",
-                "range": "Alias of progressRange."
-            }
+            "properties": {}
         },
         "MyGUI.RenderManager": {
             "description": "Singleton for MyGUI's rendering; the game provides it through MyGUI's Ogre platform.",
@@ -774,12 +733,7 @@
                 "setTrackSize": "Sets the slider track size in pixels.",
                 "setVerticalAlignment": "Sets whether the scroll bar is vertically oriented."
             },
-            "properties": {
-                "position": "Alias of scrollPosition.",
-                "range": "Alias of scrollRange.",
-                "scrollPosition": "Current scroll position (from 0 to range - 1).",
-                "scrollRange": "Total scroll range."
-            }
+            "properties": {}
         },
         "MyGUI.ScrollView": {
             "description": "Container widget that provides a scrollable viewport for content larger than its display area.",
@@ -814,7 +768,6 @@
             "description": "Multi-page container widget that organizes child content pages under clickable tab buttons.",
             "methods": {
                 "addItem": "Appends a new tab page with caption to the tab control.",
-                "clearIndexSelected": "Deselects the currently active tab page.",
                 "getButtonAutoWidth": "Returns whether tab buttons automatically adjust width to fit caption text.",
                 "getButtonDefaultWidth": "Returns default tab button width in pixels.",
                 "getButtonWidthAt": "Returns width in pixels of the tab button at index.",
@@ -834,12 +787,7 @@
                 "setItemNameAt": "Sets header caption text of the tab page at index.",
                 "setSmoothShow": "Enables or disables smooth fade transition when switching tab pages."
             },
-            "properties": {
-                "count": "Read-only alias of itemCount.",
-                "indexSelected": "Index of currently active tab page, or -1 when none is selected.",
-                "itemCount": "Read-only tab count.",
-                "selectedIndex": "Alias of indexSelected."
-            }
+            "properties": {}
         },
         "MyGUI.TabItem": {
             "description": "Page sheet widget representing a single tab page within a TabControl.",
@@ -863,10 +811,7 @@
                 "setTextAlign": "Sets the text alignment within the widget using MyGUI.Align flags.",
                 "setTextColour": "Sets the foreground text colour."
             },
-            "properties": {
-                "fontHeight": "Height of the font in pixels.",
-                "fontName": "Font resource name used to render text in this text box."
-            }
+            "properties": {}
         },
         "MyGUI.Widget": {
             "description": "Base class for all visual interface elements in MyGUI, providing hierarchy management, positioning, coordinate transformation, skinning, styling, and event handling.",
@@ -971,11 +916,7 @@
                 "setSnap": "Enables or disables snapping to screen or parent container edges when dragging the window.",
                 "setVisibleSmooth": "Shows or hides the window smoothly using fade animation."
             },
-            "properties": {
-                "autoAlpha": "Whether the window automatically reduces opacity when mouse focus is lost.",
-                "movable": "Whether the window can be moved by dragging its title bar.",
-                "snap": "Whether the window snaps to screen or parent boundaries when dragged."
-            }
+            "properties": {}
         },
         "MyGUI.ResourceManager": {
             "description": "Singleton holding every MyGUI resource: skins, layout templates, images and fonts.",

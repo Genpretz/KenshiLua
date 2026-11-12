@@ -86,6 +86,7 @@ class Member:
         self.params = []
         self.arities = []
         self.dropped = []           # (arity, reason)
+        self.params_end = None      # C++ arguments Lua can pass, when a defaulted one ends the call
         self.returned = []          # trailing number slots returned after the result (out_scalars)
         self.metamethod = None      # __add ...
         self.helper = None          # static helper name when dispatched
@@ -130,7 +131,8 @@ class Member:
         return "%s::%s(%s)%s -> %s" % (self.declared_in, self.name, ", ".join(params), const, ret)
 
     def provenance(self):
-        return "// %s  [%s:%d, %s]" % (self.signature(), self.header, self.line, self.link_status)
+        args = ", args %d" % self.params_end if self.params_end is not None else ""
+        return "// %s  [%s:%d, %s%s]" % (self.signature(), self.header, self.line, self.link_status, args)
 
     def skip_line(self):
         ret = self.record.get("return", {}).get("type", "void")
@@ -523,7 +525,7 @@ class Planner:
             return member.skip("variadic")
         if record.get("deprecated"):
             return member.skip("deprecated")
-        if record.get("macro"):
+        if record.get("macro") and record["macro"] not in config.bind_macros:
             return member.skip("macro-generated member (%s)" % record["macro"])
         if is_operator:
             lua = member.lua_name[len("operator_"):]
@@ -554,12 +556,24 @@ class Planner:
             member.ret = TypeRef({"type": "void", "canonical": "void"}, self.env, plan.qualified)
         # Parameters
         used = set()
-        for raw in record.get("params", []):
+        raw_params = record.get("params", [])
+        dropped_from = None
+        for index, raw in enumerate(raw_params):
             ref = TypeRef(raw, self.env, plan.qualified)
             pname = sanitize(raw.get("name", ""), used)
             default = raw.get("default")
             strategy, reason, nullable, out = self.param_strategy(ref, raw, plan, member)
             if reason:
+                # A defaulted argument Lua cannot pass ends the Lua call there, as a C++ call
+                # may stop before it (ListBox::addItem(name), Any data = Any::Null).
+                if default is not None and all(p.get("default") is not None for p in raw_params[index:]):
+                    for later in raw_params[index:]:
+                        for symbol in later.get("default_symbols") or []:
+                            if symbol.get("link") not in ("exported", "inline", "rva"):
+                                return member.skip("default argument needs unexported symbol %s" % symbol.get("name", "?"))
+                    dropped_from = (index, reason)
+                    member.params_end = index
+                    break
                 return member.skip(reason)
             member.params.append(ParamPlan(ref, pname, default, raw.get("default_symbols"), strategy, nullable, out))
         # Number slots Lua receives as extra results must trail every argument Lua passes, and
@@ -598,6 +612,8 @@ class Planner:
                 continue
             arities.append(arity)
         member.arities = arities
+        if dropped_from is not None:
+            member.dropped.append(dropped_from)
         return member
 
     def return_reason(self, ref, plan):
@@ -887,19 +903,29 @@ class Planner:
         for member in group.members:
             for arity in member.arities:
                 by_arity[arity].append(member)
+        # Candidates Lua cannot tell apart at one argument count lose that count only; each
+        # keeps the counts where it is unambiguous (Canvas::createTexture with three numbers).
         for arity, candidates in sorted(by_arity.items()):
             candidates.sort(key=lambda m: self.specificity(m, arity), reverse=True)
+            colliding = collections.OrderedDict()
             for i in range(len(candidates)):
                 for j in range(i + 1, len(candidates)):
                     if not self.distinguishable(candidates[i], candidates[j], arity, plan):
                         a = candidates[i].lua_signature(arity)
                         b = candidates[j].lua_signature(arity)
                         reason = "ambiguous overload: %s vs %s" % (a, b)
-                        for member in group.members:
-                            plan.skipped_members.append(member.skip(reason))
-                        group.ambiguous = reason
-                        group.members = []
-                        return
+                        colliding.setdefault(candidates[i], reason)
+                        colliding.setdefault(candidates[j], reason)
+            for member, reason in colliding.items():
+                member.arities = [a for a in member.arities if a != arity]
+                if member.arities:
+                    member.dropped.append((arity, reason))
+                else:
+                    plan.skipped_members.append(member.skip(reason))
+                    group.ambiguous = reason
+        group.members = [m for m in group.members if m.status != "skipped"]
+        if not group.members:
+            return
         # order members for dispatch: by minimum arity, then specificity
         group.members.sort(key=lambda m: (min(m.arities) if m.arities else 0, -self.specificity(m, len(m.params))))
 
@@ -1185,7 +1211,12 @@ class Renderer:
 
     def push_hook(self, qualified):
         spec = self.config.polymorphic_push.get(qualified)
-        return spec["push"] if spec else None
+        if spec:
+            return spec["push"]
+        for base, spec in self.config.polymorphic_push.items():
+            if spec.get("derived") and self.env.derives_from(qualified, base):
+                return spec["push"]
+        return None
 
     # Argument reading
 
@@ -1943,7 +1974,7 @@ class Renderer:
 
     def render_skip_blocks(self, out):
         plan = self.plan
-        if plan.skipped_members:
+        if plan.skipped_members or any(member.dropped for member in plan.bound_members()):
             out.append("/*")
             out.append("Skipped methods needing manual binding:")
             for member in sorted(plan.skipped_members, key=lambda m: (m.line, m.name)):

@@ -8,36 +8,40 @@ local class = {
     lua_type = "MyGUI.Window",
     short_name = "Window",
     metatable = "KenshiLua.MyGUI.Window",
-    class_table = nil,
+    class_table = "MyGUI.Window",
     custom_indexer = false,
     methods = {
         { name = "destroySmooth", static = false },
         { name = "getActionScale", static = false },
         { name = "getAutoAlpha", static = false },
+        { name = "getCaption", static = false },
         { name = "getCaptionWidget", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getMaxSize", static = false },
         { name = "getMinSize", static = false },
         { name = "getMovable", static = false },
         { name = "getSnap", static = false },
+        { name = "getTypeName", static = false },
         { name = "setAutoAlpha", static = false },
+        { name = "setCaption", static = false },
+        { name = "setCoord", static = false },
         { name = "setMaxSize", static = false },
         { name = "setMinSize", static = false },
         { name = "setMovable", static = false },
+        { name = "setPosition", static = false },
+        { name = "setSize", static = false },
         { name = "setSnap", static = false },
+        { name = "setVisible", static = false },
         { name = "setVisibleSmooth", static = false },
     },
-    properties = {
-        { name = "autoAlpha", readable = true, writable = true },
-        { name = "movable", readable = true, writable = true },
-        { name = "snap", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.TextBox",
             metatable = "KenshiLua.MyGUI.TextBox",
             custom_indexer = false,
-            methods = { "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextSize", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour" },
-            properties = { "fontHeight", "fontName" },
+            methods = { "getCaption", "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextShadow", "getTextShadowColour", "getTextSize", "getTypeName", "setCaption", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour", "setTextShadow", "setTextShadowColour" },
+            properties = {},
         },
         {
             lua_type = "MyGUI.Widget",
@@ -66,24 +70,6 @@ runner.register_menu_suite("bindings/MyGUI/Window/baseline", function(ctx)
     ctx.test("MyGUI.Window.tostring: names the class", function(t)
         baseline.with_instance(t, class, function(inst)
             baseline.expect_tostring(t, inst, class)
-        end)
-    end)
-
-    ctx.test("MyGUI.Window.autoAlpha: boolean or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["autoAlpha"], { kind = "primitive", name = "boolean" }, "MyGUI.Window.autoAlpha")
-        end)
-    end)
-
-    ctx.test("MyGUI.Window.movable: boolean or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["movable"], { kind = "primitive", name = "boolean" }, "MyGUI.Window.movable")
-        end)
-    end)
-
-    ctx.test("MyGUI.Window.snap: boolean or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["snap"], { kind = "primitive", name = "boolean" }, "MyGUI.Window.snap")
         end)
     end)
 end, { exclude_from = { "smoke" } })

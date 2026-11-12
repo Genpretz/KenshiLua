@@ -1315,6 +1315,287 @@ namespace KenshiLua
                 return 1;
             }
 
+            // Invented properties of the widget classes the regeneration replaced. Each read or
+            // write logs one warning per script naming the C++ getter or setter, then calls it.
+            struct WidgetPropertyAlias
+            {
+                const char* metatable;   // the class that declared the property
+                const char* property;
+                const char* getter;
+                const char* setter;      // null when the property was read-only
+            };
+
+            static const WidgetPropertyAlias g_widgetPropertyAliases[] = {
+                { "KenshiLua.MyGUI.TextBox", "fontName", "getFontName", "setFontName" },
+                { "KenshiLua.MyGUI.TextBox", "fontHeight", "getFontHeight", "setFontHeight" },
+                { "KenshiLua.MyGUI.Button", "stateSelected", "getStateSelected", "setStateSelected" },
+                { "KenshiLua.MyGUI.Button", "selected", "getStateSelected", "setStateSelected" },
+                { "KenshiLua.MyGUI.EditBox", "readOnly", "getEditReadOnly", "setEditReadOnly" },
+                { "KenshiLua.MyGUI.EditBox", "multiLine", "getEditMultiLine", "setEditMultiLine" },
+                { "KenshiLua.MyGUI.EditBox", "wordWrap", "getEditWordWrap", "setEditWordWrap" },
+                { "KenshiLua.MyGUI.Window", "movable", "getMovable", "setMovable" },
+                { "KenshiLua.MyGUI.Window", "autoAlpha", "getAutoAlpha", "setAutoAlpha" },
+                { "KenshiLua.MyGUI.Window", "snap", "getSnap", "setSnap" },
+                { "KenshiLua.MyGUI.ProgressBar", "progressPosition", "getProgressPosition", "setProgressPosition" },
+                { "KenshiLua.MyGUI.ProgressBar", "position", "getProgressPosition", "setProgressPosition" },
+                { "KenshiLua.MyGUI.ProgressBar", "progressRange", "getProgressRange", "setProgressRange" },
+                { "KenshiLua.MyGUI.ProgressBar", "range", "getProgressRange", "setProgressRange" },
+                { "KenshiLua.MyGUI.ScrollBar", "scrollPosition", "getScrollPosition", "setScrollPosition" },
+                { "KenshiLua.MyGUI.ScrollBar", "position", "getScrollPosition", "setScrollPosition" },
+                { "KenshiLua.MyGUI.ScrollBar", "scrollRange", "getScrollRange", "setScrollRange" },
+                { "KenshiLua.MyGUI.ScrollBar", "range", "getScrollRange", "setScrollRange" },
+                { "KenshiLua.MyGUI.ListBox", "itemCount", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.ListBox", "count", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.ListBox", "indexSelected", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.ListBox", "selectedIndex", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.ComboBox", "itemCount", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.ComboBox", "count", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.ComboBox", "indexSelected", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.ComboBox", "selectedIndex", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.ComboBox", "comboModeDrop", "getComboModeDrop", "setComboModeDrop" },
+                { "KenshiLua.MyGUI.ComboBox", "modeDrop", "getComboModeDrop", "setComboModeDrop" },
+                { "KenshiLua.MyGUI.MultiListBox", "itemCount", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.MultiListBox", "count", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.MultiListBox", "columnCount", "getColumnCount", 0 },
+                { "KenshiLua.MyGUI.MultiListBox", "indexSelected", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.MultiListBox", "selectedIndex", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.TabControl", "itemCount", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.TabControl", "count", "getItemCount", 0 },
+                { "KenshiLua.MyGUI.TabControl", "indexSelected", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.TabControl", "selectedIndex", "getIndexSelected", "setIndexSelected" },
+                { "KenshiLua.MyGUI.MenuItem", "itemName", "getItemName", "setItemName" },
+                { "KenshiLua.MyGUI.MenuItem", "itemId", "getItemId", "setItemId" },
+                { "KenshiLua.MyGUI.MenuItem", "checked", "getItemChecked", "setItemChecked" }
+            };
+
+            // The generated widget classes whose instances can carry a deprecated property.
+            static const char* const g_generatedWidgets[] = {
+                "Button", "Canvas", "ComboBox", "DDContainer", "EditBox", "ImageBox", "ItemBox", "ListBox", "MenuBar",
+                "MenuControl", "MenuItem", "MultiListBox", "PopupMenu", "ProgressBar", "ScrollBar", "ScrollView",
+                "TabControl", "TabItem", "TextBox", "Window"
+            };
+
+            // Finds the alias for key 2 on the class of the userdata at 1 or any class it derives from.
+            static const WidgetPropertyAlias* findWidgetPropertyAlias(lua_State* L)
+            {
+                if (lua_type(L, 2) != LUA_TSTRING || !lua_getmetatable(L, 1))
+                    return nullptr;
+                const char* key = lua_tostring(L, 2);
+                const WidgetPropertyAlias* found = nullptr;
+                while (!found && lua_istable(L, -1))
+                {
+                    lua_getfield(L, -1, "__name");
+                    const char* name = lua_tostring(L, -1);
+                    for (size_t i = 0; name && i < sizeof(g_widgetPropertyAliases) / sizeof(g_widgetPropertyAliases[0]); ++i)
+                    {
+                        const WidgetPropertyAlias& alias = g_widgetPropertyAliases[i];
+                        if (strcmp(name, alias.metatable) == 0 && strcmp(key, alias.property) == 0)
+                        {
+                            found = &alias;
+                            break;
+                        }
+                    }
+                    lua_pop(L, 1);
+                    // setMetatableParent links a class to its parent through its own metatable's __index.
+                    if (!found && lua_getmetatable(L, -1))
+                    {
+                        lua_getfield(L, -1, "__index");
+                        lua_remove(L, -2);
+                        lua_remove(L, -2);
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+                lua_pop(L, 1);
+                return found;
+            }
+
+            // Calls the method named by `method` on the widget at index 1 with `argc` arguments above it.
+            static int callWidgetMethod(lua_State* L, const char* method, int argc)
+            {
+                lua_pushstring(L, method);
+                lua_gettable(L, 1);
+                lua_insert(L, -(argc + 1));
+                lua_pushvalue(L, 1);
+                lua_insert(L, -(argc + 1));
+                const int base = lua_gettop(L) - argc - 2;
+                lua_call(L, argc + 1, LUA_MULTRET);
+                return lua_gettop(L) - base;
+            }
+
+            static int lua_compat_widgetIndex(lua_State* L)
+            {
+                lua_settop(L, 2);
+                genericPropertyIndex(L);
+                if (!lua_isnil(L, -1))
+                    return 1;
+                lua_pop(L, 1);
+                const WidgetPropertyAlias* alias = findWidgetPropertyAlias(L);
+                if (!alias)
+                {
+                    lua_pushnil(L);
+                    return 1;
+                }
+                const std::string type(alias->metatable + strlen("KenshiLua."));
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated field",
+                    type + "." + alias->property, type + ":" + alias->getter + "()");
+                lua_settop(L, 1);
+                return callWidgetMethod(L, alias->getter, 0);
+            }
+
+            static int lua_compat_widgetNewIndex(lua_State* L)
+            {
+                lua_settop(L, 3);
+                const WidgetPropertyAlias* alias = findWidgetPropertyAlias(L);
+                if (!alias || !alias->setter)
+                    return genericPropertyNewIndex(L);
+                const std::string type(alias->metatable + strlen("KenshiLua."));
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated field",
+                    type + "." + alias->property, type + ":" + alias->setter + "(value)");
+                lua_remove(L, 2);
+                callWidgetMethod(L, alias->setter, 1);
+                return 0;
+            }
+
+            static void warnWidgetAlias(lua_State* L, const char* legacy, const char* canonical)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function", legacy, canonical);
+            }
+
+            static int lua_compat_imageBoxSetImageResource(lua_State* L)
+            {
+                warnWidgetAlias(L, "ImageBox:setImageResource(name)", "ImageBox:setItemResource(name)");
+                MyGUI::ImageBox* box = MyGUIBindings::checkWidget<MyGUI::ImageBox>(L, 1);
+                box->setItemResource(luaL_checkstring(L, 2));
+                return 0;
+            }
+
+            static int lua_compat_menuControlSetPopupMode(lua_State* L)
+            {
+                warnWidgetAlias(L, "MenuControl:setPopupMode(value)", "MenuControl:setPopupAccept(value)");
+                MyGUIBindings::checkWidget<MyGUI::MenuControl>(L, 1)->setPopupAccept(lua_toboolean(L, 2) != 0);
+                return 0;
+            }
+
+            static int lua_compat_menuControlGetPopupMode(lua_State* L)
+            {
+                warnWidgetAlias(L, "MenuControl:getPopupMode()", "MenuControl:getPopupAccept()");
+                lua_pushboolean(L, MyGUIBindings::checkWidget<MyGUI::MenuControl>(L, 1)->getPopupAccept() ? 1 : 0);
+                return 1;
+            }
+
+            // Item data set from Lua cannot be read back: getItemDataAt is a C++ template.
+            static int lua_compat_menuControlSetItemDataAt(lua_State* L)
+            {
+                warnWidgetAlias(L, "MenuControl:setItemDataAt(index, text)", "nothing; Lua cannot read item data back");
+                MyGUI::MenuControl* menu = MyGUIBindings::checkWidget<MyGUI::MenuControl>(L, 1);
+                const size_t index = (size_t)luaL_checkinteger(L, 2);
+                const char* data = luaL_checkstring(L, 3);
+                if (index < menu->getItemCount())
+                    menu->setItemDataAt(index, std::string(data));
+                return 0;
+            }
+
+            static int lua_compat_menuItemSetItemData(lua_State* L)
+            {
+                warnWidgetAlias(L, "MenuItem:setItemData(text)", "nothing; Lua cannot read item data back");
+                MyGUIBindings::checkWidget<MyGUI::MenuItem>(L, 1)->setItemData(std::string(luaL_checkstring(L, 2)));
+                return 0;
+            }
+
+            static int lua_compat_menuItemClearItemData(lua_State* L)
+            {
+                warnWidgetAlias(L, "MenuItem:clearItemData()", "MenuItem:getMenuCtrlParent():clearItemData(item)");
+                MyGUIBindings::checkWidget<MyGUI::MenuItem>(L, 1)->setItemData(MyGUI::Any::Null);
+                return 0;
+            }
+
+            static int lua_compat_menuItemRemoveItemChild(lua_State* L)
+            {
+                warnWidgetAlias(L, "MenuItem:removeItemChild()", "MenuItem:getMenuCtrlParent():removeItemChild(item)");
+                MyGUI::MenuItem* item = MyGUIBindings::checkWidget<MyGUI::MenuItem>(L, 1);
+                if (item->getMenuCtrlParent())
+                    item->getMenuCtrlParent()->removeItemChild(item);
+                return 0;
+            }
+
+            // MyGUI's TabControl always selects a tab: the old call passed ITEM_NONE, which MyGUI
+            // rejects, so it has always failed. It now fails with MyGUI's message as a Lua error.
+            static int lua_compat_tabControlClearIndexSelected(lua_State* L)
+            {
+                warnWidgetAlias(L, "TabControl:clearIndexSelected()", "nothing; a TabControl always has a selected tab");
+                MyGUI::TabControl* tabs = MyGUIBindings::checkWidget<MyGUI::TabControl>(L, 1);
+                std::string error;
+                try
+                {
+                    tabs->setIndexSelected(MyGUI::ITEM_NONE);
+                    return 0;
+                }
+                catch (const MyGUI::Exception& e)
+                {
+                    error = e.what();
+                }
+                return luaL_error(L, "TabControl:clearIndexSelected: %s", error.c_str());
+            }
+
+            // The old setters also took the value's integers (setViewOffset(x, y)) or a table. C++
+            // takes the value: upvalue 1 is the generated method, called when no old form matches.
+            static bool legacyValueArguments(lua_State* L)
+            {
+                return lua_type(L, 2) == LUA_TNUMBER || lua_type(L, 2) == LUA_TTABLE;
+            }
+
+            static int callGeneratedSetter(lua_State* L)
+            {
+                lua_pushvalue(L, lua_upvalueindex(1));
+                lua_insert(L, 1);
+                lua_call(L, lua_gettop(L) - 1, 0);
+                return 0;
+            }
+
+            static int lua_compat_scrollViewSetViewOffset(lua_State* L)
+            {
+                if (!legacyValueArguments(L))
+                    return callGeneratedSetter(L);
+                warnWidgetAlias(L, "ScrollView:setViewOffset(left, top)", "ScrollView:setViewOffset(MyGUI.IntPoint(left, top))");
+                MyGUI::ScrollView* view = MyGUIBindings::checkWidget<MyGUI::ScrollView>(L, 1);
+                if (lua_type(L, 2) == LUA_TTABLE)
+                    view->setViewOffset(MyGUIBindings::readIntPoint(L, 2));
+                else
+                    view->setViewOffset(MyGUI::IntPoint((int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3)));
+                return 0;
+            }
+
+            static int lua_compat_imageBoxSetImageCoord(lua_State* L)
+            {
+                if (!legacyValueArguments(L))
+                    return callGeneratedSetter(L);
+                warnWidgetAlias(L, "ImageBox:setImageCoord(left, top, width, height)",
+                    "ImageBox:setImageCoord(MyGUI.IntCoord(left, top, width, height))");
+                MyGUI::ImageBox* box = MyGUIBindings::checkWidget<MyGUI::ImageBox>(L, 1);
+                if (lua_type(L, 2) == LUA_TTABLE)
+                    box->setImageCoord(MyGUIBindings::readIntCoord(L, 2));
+                else
+                    box->setImageCoord(MyGUI::IntCoord((int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3),
+                        (int)luaL_checkinteger(L, 4), (int)luaL_checkinteger(L, 5)));
+                return 0;
+            }
+
+            static int lua_compat_imageBoxSetImageTile(lua_State* L)
+            {
+                if (!legacyValueArguments(L))
+                    return callGeneratedSetter(L);
+                warnWidgetAlias(L, "ImageBox:setImageTile(width, height)", "ImageBox:setImageTile(MyGUI.IntSize(width, height))");
+                MyGUI::ImageBox* box = MyGUIBindings::checkWidget<MyGUI::ImageBox>(L, 1);
+                if (lua_type(L, 2) == LUA_TTABLE)
+                    box->setImageTile(MyGUIBindings::readIntSize(L, 2));
+                else
+                    box->setImageTile(MyGUI::IntSize((int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3)));
+                return 0;
+            }
+
             static int lua_compat_resetKeyFocus(lua_State* L)
             {
                 if (MyGUI::InputManager::getInstancePtr())
@@ -2251,6 +2532,75 @@ namespace KenshiLua
                         }
                     }
                     lua_pop(L, 1);
+                }
+                lua_pop(L, 1);
+            }
+
+            // Generated widget classes: deprecated properties resolve in __index and __newindex.
+            for (size_t i = 0; i < sizeof(g_generatedWidgets) / sizeof(g_generatedWidgets[0]); ++i)
+            {
+                const std::string metatable = std::string("KenshiLua.MyGUI.") + g_generatedWidgets[i];
+                luaL_getmetatable(L, metatable.c_str());
+                if (lua_istable(L, -1))
+                {
+                    lua_pushcfunction(L, lua_compat_widgetIndex);
+                    lua_setfield(L, -2, "__index");
+                    lua_pushcfunction(L, lua_compat_widgetNewIndex);
+                    lua_setfield(L, -2, "__newindex");
+                }
+                lua_pop(L, 1);
+            }
+
+            static const struct {
+                const char* metatable;
+                const char* name;
+                lua_CFunction fn;
+            } s_widgetAliases[] = {
+                { "KenshiLua.MyGUI.ImageBox", "setImageResource", lua_compat_imageBoxSetImageResource },
+                { "KenshiLua.MyGUI.MenuControl", "setPopupMode", lua_compat_menuControlSetPopupMode },
+                { "KenshiLua.MyGUI.MenuControl", "getPopupMode", lua_compat_menuControlGetPopupMode },
+                { "KenshiLua.MyGUI.MenuControl", "setItemDataAt", lua_compat_menuControlSetItemDataAt },
+                { "KenshiLua.MyGUI.MenuItem", "setItemData", lua_compat_menuItemSetItemData },
+                { "KenshiLua.MyGUI.MenuItem", "clearItemData", lua_compat_menuItemClearItemData },
+                { "KenshiLua.MyGUI.MenuItem", "removeItemChild", lua_compat_menuItemRemoveItemChild },
+                { "KenshiLua.MyGUI.TabControl", "clearIndexSelected", lua_compat_tabControlClearIndexSelected }
+            };
+            for (size_t i = 0; i < sizeof(s_widgetAliases) / sizeof(s_widgetAliases[0]); ++i)
+            {
+                luaL_getmetatable(L, s_widgetAliases[i].metatable);
+                if (lua_istable(L, -1))
+                {
+                    lua_pushcfunction(L, s_widgetAliases[i].fn);
+                    lua_setfield(L, -2, s_widgetAliases[i].name);
+                }
+                lua_pop(L, 1);
+            }
+
+            // Setters that also accept their old integer or table form, wrapping the generated method.
+            static const struct {
+                const char* metatable;
+                const char* name;
+                lua_CFunction fn;
+            } s_widgetValueSetters[] = {
+                { "KenshiLua.MyGUI.ScrollView", "setViewOffset", lua_compat_scrollViewSetViewOffset },
+                { "KenshiLua.MyGUI.ImageBox", "setImageCoord", lua_compat_imageBoxSetImageCoord },
+                { "KenshiLua.MyGUI.ImageBox", "setImageTile", lua_compat_imageBoxSetImageTile }
+            };
+            for (size_t i = 0; i < sizeof(s_widgetValueSetters) / sizeof(s_widgetValueSetters[0]); ++i)
+            {
+                luaL_getmetatable(L, s_widgetValueSetters[i].metatable);
+                if (lua_istable(L, -1))
+                {
+                    lua_getfield(L, -1, s_widgetValueSetters[i].name);
+                    if (lua_tocfunction(L, -1) != s_widgetValueSetters[i].fn)
+                    {
+                        lua_pushcclosure(L, s_widgetValueSetters[i].fn, 1);
+                        lua_setfield(L, -2, s_widgetValueSetters[i].name);
+                    }
+                    else
+                    {
+                        lua_pop(L, 1);
+                    }
                 }
                 lua_pop(L, 1);
             }

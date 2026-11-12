@@ -8,36 +8,54 @@ local class = {
     lua_type = "MyGUI.TabControl",
     short_name = "TabControl",
     metatable = "KenshiLua.MyGUI.TabControl",
-    class_table = nil,
+    class_table = "MyGUI.TabControl",
     custom_indexer = false,
     methods = {
         { name = "addItem", static = false },
-        { name = "clearIndexSelected", static = false },
+        { name = "beginToItem", static = false },
+        { name = "beginToItemAt", static = false },
+        { name = "beginToItemFirst", static = false },
+        { name = "beginToItemLast", static = false },
+        { name = "beginToItemSelected", static = false },
+        { name = "clearItemData", static = false },
+        { name = "clearItemDataAt", static = false },
+        { name = "findItemIndex", static = false },
+        { name = "findItemIndexWith", static = false },
+        { name = "findItemWith", static = false },
         { name = "getButtonAutoWidth", static = false },
         { name = "getButtonDefaultWidth", static = false },
+        { name = "getButtonWidth", static = false },
         { name = "getButtonWidthAt", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getIndexSelected", static = false },
         { name = "getItemAt", static = false },
         { name = "getItemCount", static = false },
+        { name = "getItemIndex", static = false },
+        { name = "getItemName", static = false },
         { name = "getItemNameAt", static = false },
         { name = "getItemSelected", static = false },
         { name = "getSmoothShow", static = false },
+        { name = "getTypeName", static = false },
+        { name = "insertItem", static = false },
         { name = "insertItemAt", static = false },
         { name = "removeAllItems", static = false },
+        { name = "removeItem", static = false },
         { name = "removeItemAt", static = false },
         { name = "setButtonAutoWidth", static = false },
         { name = "setButtonDefaultWidth", static = false },
+        { name = "setButtonWidth", static = false },
         { name = "setButtonWidthAt", static = false },
+        { name = "setCoord", static = false },
         { name = "setIndexSelected", static = false },
+        { name = "setItemName", static = false },
         { name = "setItemNameAt", static = false },
+        { name = "setItemSelected", static = false },
+        { name = "setPosition", static = false },
+        { name = "setSize", static = false },
         { name = "setSmoothShow", static = false },
+        { name = "swapItems", static = false },
     },
-    properties = {
-        { name = "count", readable = true, writable = false },
-        { name = "indexSelected", readable = true, writable = true },
-        { name = "itemCount", readable = true, writable = false },
-        { name = "selectedIndex", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Widget",
@@ -64,22 +82,8 @@ runner.register_menu_suite("bindings/MyGUI/TabControl/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.TabControl.tostring: names the class", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.TabControl.count: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.TabControl.indexSelected: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.TabControl.itemCount: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.TabControl.selectedIndex: number or nil", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

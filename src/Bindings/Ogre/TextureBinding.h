@@ -60,5 +60,6 @@ public:
     static int getTreatLuminanceAsAlpha(lua_State* L);
     static int getNumFaces(lua_State* L);
     static int convertToImage(lua_State* L);
+    static int createShaderAccessPoint(lua_State* L);
 };
 } // namespace KenshiLua

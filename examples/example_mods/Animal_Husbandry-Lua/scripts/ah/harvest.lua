@@ -503,9 +503,10 @@ local function rebuildProducts(entry)
     productsArea:setVisibleHScroll(false)
     productsArea:setVisibleVScroll(true)
     productsArea:setCanvasSize(1, 1)
-    productsArea:setViewOffset(0, 0)
+    productsArea:setViewOffset(MyGUI.IntPoint(0, 0))
 
-    local _, _, canvasWidth, viewHeight = productsArea:getViewCoord()
+    local viewCoord = productsArea:getViewCoord()
+    local canvasWidth, viewHeight = viewCoord.width, viewCoord.height
     if canvasWidth <= 0 or viewHeight <= 0 then
         local _, _, productsWidth, productsHeight = productsArea:getCoord()
         canvasWidth = math.max(productsWidth, 1)
@@ -518,7 +519,7 @@ local function rebuildProducts(entry)
 
     -- A vertical scrollbar narrows the viewport. Match the canvas to that final
     -- width so it cannot create horizontal overflow as a side effect.
-    local _, _, finalWidth = productsArea:getViewCoord()
+    local finalWidth = productsArea:getViewCoord().width
     if finalWidth > 0 and finalWidth ~= canvasWidth then
         canvasWidth = finalWidth
         productsArea:setCanvasSize(canvasWidth, canvasHeight)

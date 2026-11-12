@@ -11,6 +11,7 @@ local class = {
     class_table = nil,
     custom_indexer = false,
     methods = {
+        { name = "createResource", static = false },
         { name = "getByHandle", static = false },
         { name = "getLoadingOrder", static = false },
         { name = "getMemoryBudget", static = false },
@@ -18,6 +19,8 @@ local class = {
         { name = "getResourceByName", static = false },
         { name = "getResourceType", static = false },
         { name = "getVerbose", static = false },
+        { name = "load", static = false },
+        { name = "prepare", static = false },
         { name = "remove", static = false },
         { name = "removeUnreferencedResources", static = false },
         { name = "resourceExists", static = false },

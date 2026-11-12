@@ -50,7 +50,7 @@ static int InventoryLayout_set_window(lua_State* L)
 {
     InventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "InventoryLayout is nil");
-    instance->window = lua_isnoneornil(L, 2) ? nullptr : WindowBinding::getWindow(L, 2);
+    instance->window = lua_isnoneornil(L, 2) ? nullptr : WindowBinding::getInstance(L, 2);
     return 0;
 }
 static int InventoryLayout_set_datapanel(lua_State* L)

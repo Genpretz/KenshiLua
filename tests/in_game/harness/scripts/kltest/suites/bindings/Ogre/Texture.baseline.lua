@@ -14,6 +14,7 @@ local class = {
         { name = "convertToImage", static = false },
         { name = "copyToTexture", static = false },
         { name = "createInternalResources", static = false },
+        { name = "createShaderAccessPoint", static = false },
         { name = "freeInternalResources", static = false },
         { name = "getDepth", static = false },
         { name = "getDesiredFloatBitDepth", static = false },

@@ -26,6 +26,8 @@ public:
     static int getParent(lua_State* L);
     static int getChild(lua_State* L);
     static int cast(lua_State* L);
+    static int isVisible(lua_State* L);
+    static int view(lua_State* L);
     static int hit(lua_State* L);
     static int getName(lua_State* L);
     static int setName(lua_State* L);

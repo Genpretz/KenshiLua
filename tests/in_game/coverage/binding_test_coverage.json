@@ -43,17 +43,20 @@
     },
     {
       "baseline": {
-        "cases": 6,
+        "cases": 4,
         "enums": 0,
-        "inherited": 78,
-        "methods": 5,
-        "properties": 2
+        "inherited": 96,
+        "methods": 9,
+        "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getStateSelected",
+          "setStateSelected"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Button.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.Button",
@@ -65,39 +68,46 @@
       },
       "suite_file": "MyGUI/Button",
       "uncovered_members": [
+        "getClassTypeName",
         "getModeImage",
-        "getStateSelected",
+        "getTypeName",
+        "setImageGroup",
+        "setImageName",
         "setImageResource",
-        "setModeImage",
-        "setStateSelected"
+        "setModeImage"
       ],
       "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 4,
-        "enums": 0,
+        "cases": 5,
+        "enums": 1,
         "inherited": 78,
-        "methods": 17,
+        "methods": 25,
         "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "createTexture",
+          "getClassTypeName"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Canvas.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.Canvas",
       "metatable": "KenshiLua.MyGUI.Canvas",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/Canvas",
       "uncovered_members": [
-        "createTexture",
         "destroyTexture",
+        "getDefaultTextureFormat",
+        "getDefaultTextureUsage",
         "getResizeMode",
         "getTextureFormat",
         "getTextureName",
@@ -107,11 +117,16 @@
         "getTextureSrcHeight",
         "getTextureSrcSize",
         "getTextureSrcWidth",
+        "getTypeName",
+        "isLocked",
         "isTextureCreated",
         "isTextureManaged",
         "isTextureSrcSize",
+        "setCoord",
         "setResizeMode",
+        "setSize",
         "setTextureManaged",
+        "unlock",
         "updateTexture"
       ],
       "untyped_properties": []
@@ -187,50 +202,49 @@
     },
     {
       "baseline": {
-        "cases": 10,
+        "cases": 4,
         "enums": 0,
-        "inherited": 128,
-        "methods": 23,
-        "properties": 6
+        "inherited": 158,
+        "methods": 26,
+        "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "addItem",
+          "getComboModeDrop"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ComboBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ComboBox",
       "metatable": "KenshiLua.MyGUI.ComboBox",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/ComboBox",
       "uncovered_members": [
-        "addItem",
         "beginToItemAt",
         "beginToItemFirst",
         "beginToItemLast",
         "beginToItemSelected",
         "clearIndexSelected",
-        "comboModeDrop",
-        "count",
+        "clearItemDataAt",
         "findItemIndexWith",
-        "getComboModeDrop",
+        "getClassTypeName",
         "getFlowDirection",
         "getIndexSelected",
         "getItemCount",
         "getItemNameAt",
         "getMaxListLength",
         "getSmoothShow",
-        "indexSelected",
+        "getTypeName",
         "insertItemAt",
-        "itemCount",
-        "modeDrop",
         "removeAllItems",
         "removeItemAt",
-        "selectedIndex",
         "setComboModeDrop",
         "setFlowDirection",
         "setIndexSelected",
@@ -245,12 +259,10 @@
         "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 3,
+        "methods": 5,
         "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
         "cases": 0,
         "covered_members": [],
@@ -260,10 +272,15 @@
       "lua_type": "MyGUI.DDContainer",
       "metatable": "KenshiLua.MyGUI.DDContainer",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/DDContainer",
       "uncovered_members": [
+        "getClassTypeName",
         "getNeedDragDrop",
+        "getTypeName",
         "resetDrag",
         "setNeedDragDrop"
       ],
@@ -298,17 +315,20 @@
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 4,
         "enums": 0,
-        "inherited": 91,
-        "methods": 34,
-        "properties": 3
+        "inherited": 96,
+        "methods": 63,
+        "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getEditReadOnly",
+          "setPasswordChar"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/EditBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.EditBox",
@@ -323,37 +343,64 @@
         "addText",
         "deleteTextSelection",
         "eraseText",
+        "getCaption",
+        "getClassTypeName",
         "getEditMultiLine",
         "getEditPassword",
-        "getEditReadOnly",
         "getEditStatic",
         "getEditWordWrap",
+        "getHScrollPosition",
+        "getHScrollRange",
+        "getInvertSelected",
         "getMaxTextLength",
         "getOnlyText",
         "getOverflowToTheLeft",
         "getPasswordChar",
+        "getTabPrinting",
         "getTextCursor",
         "getTextInterval",
         "getTextLength",
+        "getTextRegion",
         "getTextSelection",
         "getTextSelectionEnd",
         "getTextSelectionLength",
         "getTextSelectionStart",
+        "getTextSize",
+        "getTypeName",
+        "getVScrollPosition",
+        "getVScrollRange",
         "insertText",
         "isTextSelection",
+        "isVisibleHScroll",
+        "isVisibleVScroll",
+        "setCaption",
+        "setCoord",
         "setEditMultiLine",
         "setEditPassword",
         "setEditReadOnly",
         "setEditStatic",
         "setEditWordWrap",
+        "setFontHeight",
+        "setFontName",
+        "setHScrollPosition",
+        "setInvertSelected",
         "setMaxTextLength",
         "setOnlyText",
         "setOverflowToTheLeft",
-        "setPasswordChar",
+        "setPosition",
+        "setSize",
+        "setTabPrinting",
+        "setTextAlign",
+        "setTextColour",
         "setTextCursor",
         "setTextIntervalColour",
         "setTextSelection",
-        "setTextSelectionColour"
+        "setTextSelectionColour",
+        "setTextShadow",
+        "setTextShadowColour",
+        "setVScrollPosition",
+        "setVisibleHScroll",
+        "setVisibleVScroll"
       ],
       "untyped_properties": []
     },
@@ -660,7 +707,7 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 4,
+        "methods": 6,
         "properties": 0
       },
       "blockers": [],
@@ -679,10 +726,12 @@
       },
       "suite_file": "MyGUI/ILayer",
       "uncovered_members": [
+        "getClassTypeName",
         "getLayerNodeCount",
         "getName",
         "getPosition",
-        "getSize"
+        "getSize",
+        "getTypeName"
       ],
       "untyped_properties": []
     },
@@ -691,34 +740,55 @@
         "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 11,
+        "methods": 30,
         "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "setImageTile",
+          "setItemResource"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ImageBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ImageBox",
       "metatable": "KenshiLua.MyGUI.ImageBox",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/ImageBox",
       "uncovered_members": [
+        "addItem",
+        "addItemFrame",
+        "addItemFrameDuplicate",
+        "deleteAllItemFrames",
+        "deleteAllItems",
+        "deleteItem",
+        "deleteItemFrame",
+        "getClassTypeName",
         "getImageIndex",
+        "getImageSize",
         "getItemCount",
+        "getItemFrameRate",
         "getItemSelect",
+        "getTypeName",
+        "insertItem",
+        "insertItemFrame",
+        "insertItemFrameDuplicate",
         "resetItemSelect",
         "setImageCoord",
         "setImageIndex",
-        "setImageResource",
+        "setImageInfo",
+        "setImageRect",
         "setImageTexture",
-        "setImageTile",
-        "setItemResource",
+        "setItem",
+        "setItemFrameRate",
+        "setItemGroup",
+        "setItemName",
         "setItemSelect"
       ],
       "untyped_properties": []
@@ -952,30 +1022,38 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 81,
-        "methods": 14,
+        "inherited": 82,
+        "methods": 25,
         "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 1,
+        "covered_members": [
+          "addItem"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ItemBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ItemBox",
       "metatable": "KenshiLua.MyGUI.ItemBox",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/ItemBox",
       "uncovered_members": [
-        "addItem",
         "clearIndexSelected",
+        "clearItemDataAt",
+        "getClassTypeName",
         "getIndexByWidget",
         "getIndexSelected",
         "getItemCount",
+        "getTypeName",
+        "getVerticalAlignment",
+        "getViewOffset",
+        "getViewSize",
         "getWidgetByIndex",
         "getWidgetDrag",
         "insertItemAt",
@@ -984,7 +1062,12 @@
         "removeAllItems",
         "removeItemAt",
         "resetDrag",
-        "setIndexSelected"
+        "setCoord",
+        "setIndexSelected",
+        "setPosition",
+        "setSize",
+        "setVerticalAlignment",
+        "setViewOffset"
       ],
       "untyped_properties": []
     },
@@ -1094,17 +1177,21 @@
     },
     {
       "baseline": {
-        "cases": 8,
+        "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 22,
-        "properties": 4
+        "methods": 29,
+        "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "addItem",
+          "getIndexSelected",
+          "getItemCount"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ListBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ListBox",
@@ -1116,27 +1203,31 @@
       },
       "suite_file": "MyGUI/ListBox",
       "uncovered_members": [
-        "addItem",
         "beginToItemAt",
         "beginToItemFirst",
         "beginToItemLast",
         "beginToItemSelected",
         "clearIndexSelected",
+        "clearItemDataAt",
         "findItemIndexWith",
-        "getIndexSelected",
-        "getItemCount",
+        "getClassTypeName",
         "getItemNameAt",
         "getOptimalHeight",
+        "getTypeName",
         "getWidgetByIndex",
         "insertItemAt",
         "isItemSelectedVisible",
         "isItemVisibleAt",
         "removeAllItems",
         "removeItemAt",
+        "setActivateOnClick",
+        "setCoord",
         "setIndexSelected",
         "setItemNameAt",
+        "setPosition",
         "setScrollPosition",
         "setScrollVisible",
+        "setSize",
         "swapItemsAt"
       ],
       "untyped_properties": []
@@ -1174,12 +1265,12 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 104,
-        "methods": 0,
+        "inherited": 123,
+        "methods": 2,
         "properties": 0
       },
       "blockers": [
-        "no provider"
+        "unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
       ],
       "handwritten": {
         "cases": 0,
@@ -1190,9 +1281,15 @@
       "lua_type": "MyGUI.MenuBar",
       "metatable": "KenshiLua.MyGUI.MenuBar",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "unreachable",
+        "reason": "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
+      },
       "suite_file": "MyGUI/MenuBar",
-      "uncovered_members": [],
+      "uncovered_members": [
+        "getClassTypeName",
+        "getTypeName"
+      ],
       "untyped_properties": []
     },
     {
@@ -1200,11 +1297,11 @@
         "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 26,
+        "methods": 46,
         "properties": 0
       },
       "blockers": [
-        "no provider"
+        "unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
       ],
       "handwritten": {
         "cases": 0,
@@ -1215,48 +1312,71 @@
       "lua_type": "MyGUI.MenuControl",
       "metatable": "KenshiLua.MyGUI.MenuControl",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "unreachable",
+        "reason": "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
+      },
       "suite_file": "MyGUI/MenuControl",
       "uncovered_members": [
         "addItem",
+        "clearItemData",
         "clearItemDataAt",
+        "createItemChild",
         "createItemChildAt",
+        "findItemById",
+        "findItemIndex",
         "findItemIndexWith",
+        "findItemWith",
+        "getClassTypeName",
         "getItemAt",
         "getItemById",
+        "getItemChild",
+        "getItemChildAt",
         "getItemCount",
+        "getItemId",
         "getItemIdAt",
         "getItemIndex",
         "getItemIndexById",
+        "getItemName",
         "getItemNameAt",
+        "getItemType",
         "getItemTypeAt",
+        "getMenuItemParent",
         "getPopupAccept",
-        "getPopupMode",
+        "getTypeName",
         "getVerticalAlignment",
+        "insertItem",
         "insertItemAt",
         "removeAllItems",
+        "removeItem",
         "removeItemAt",
+        "removeItemChild",
+        "removeItemChildAt",
+        "setItemChildVisible",
         "setItemChildVisibleAt",
-        "setItemDataAt",
+        "setItemId",
         "setItemIdAt",
+        "setItemName",
         "setItemNameAt",
+        "setItemType",
         "setItemTypeAt",
         "setPopupAccept",
-        "setPopupMode",
-        "setVerticalAlignment"
+        "setVerticalAlignment",
+        "setVisible",
+        "setVisibleSmooth"
       ],
       "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 4,
         "enums": 0,
-        "inherited": 85,
-        "methods": 15,
-        "properties": 3
+        "inherited": 104,
+        "methods": 19,
+        "properties": 0
       },
       "blockers": [
-        "no provider"
+        "unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
       ],
       "handwritten": {
         "cases": 0,
@@ -1267,24 +1387,28 @@
       "lua_type": "MyGUI.MenuItem",
       "metatable": "KenshiLua.MyGUI.MenuItem",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "unreachable",
+        "reason": "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
+      },
       "suite_file": "MyGUI/MenuItem",
       "uncovered_members": [
-        "checked",
-        "clearItemData",
         "createItemChild",
+        "getClassTypeName",
         "getItemChecked",
         "getItemChild",
         "getItemId",
         "getItemIndex",
         "getItemName",
         "getItemType",
-        "itemId",
-        "itemName",
-        "removeItemChild",
+        "getMenuCtrlParent",
+        "getTypeName",
+        "removeItem",
+        "setCaption",
+        "setFontHeight",
+        "setFontName",
         "setItemChecked",
         "setItemChildVisible",
-        "setItemData",
         "setItemId",
         "setItemName",
         "setItemType"
@@ -1349,54 +1473,62 @@
     },
     {
       "baseline": {
-        "cases": 9,
+        "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 23,
-        "properties": 5
+        "methods": 34,
+        "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "addColumn",
+          "getColumnCount"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/MultiListBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.MultiListBox",
       "metatable": "KenshiLua.MyGUI.MultiListBox",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/MultiListBox",
       "uncovered_members": [
-        "addColumn",
         "addItem",
+        "clearColumnDataAt",
         "clearIndexSelected",
-        "columnCount",
-        "count",
+        "clearItemDataAt",
+        "clearSubItemDataAt",
         "findSubItemWith",
-        "getColumnCount",
+        "getClassTypeName",
         "getColumnNameAt",
         "getColumnWidthAt",
         "getIndexSelected",
         "getItemCount",
         "getItemNameAt",
         "getSubItemNameAt",
-        "indexSelected",
+        "getTypeName",
         "insertColumnAt",
         "insertItemAt",
-        "itemCount",
         "removeAllColumns",
         "removeAllItems",
         "removeColumnAt",
         "removeItemAt",
-        "selectedIndex",
         "setColumnNameAt",
+        "setColumnResizingPolicyAt",
         "setColumnWidthAt",
+        "setCoord",
         "setIndexSelected",
         "setItemNameAt",
+        "setPosition",
+        "setSize",
         "setSubItemNameAt",
+        "sortByColumn",
+        "swapColumnsAt",
         "swapItemsAt"
       ],
       "untyped_properties": []
@@ -1471,12 +1603,12 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 104,
-        "methods": 0,
+        "inherited": 123,
+        "methods": 2,
         "properties": 0
       },
       "blockers": [
-        "no provider"
+        "unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
       ],
       "handwritten": {
         "cases": 0,
@@ -1487,46 +1619,55 @@
       "lua_type": "MyGUI.PopupMenu",
       "metatable": "KenshiLua.MyGUI.PopupMenu",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "unreachable",
+        "reason": "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items"
+      },
       "suite_file": "MyGUI/PopupMenu",
-      "uncovered_members": [],
+      "uncovered_members": [
+        "getClassTypeName",
+        "getTypeName"
+      ],
       "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 8,
+        "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 8,
-        "properties": 4
+        "methods": 13,
+        "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getProgressPosition",
+          "setProgressPosition"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ProgressBar.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ProgressBar",
       "metatable": "KenshiLua.MyGUI.ProgressBar",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/ProgressBar",
       "uncovered_members": [
+        "getClassTypeName",
         "getFlowDirection",
         "getProgressAutoTrack",
-        "getProgressPosition",
         "getProgressRange",
-        "position",
-        "progressPosition",
-        "progressRange",
-        "range",
+        "getTypeName",
+        "setCoord",
         "setFlowDirection",
+        "setPosition",
         "setProgressAutoTrack",
-        "setProgressPosition",
-        "setProgressRange"
+        "setProgressRange",
+        "setSize"
       ],
       "untyped_properties": []
     },
@@ -1631,50 +1772,57 @@
     },
     {
       "baseline": {
-        "cases": 8,
+        "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 21,
-        "properties": 4
+        "methods": 30,
+        "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getScrollPosition",
+          "setScrollPosition"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ScrollBar.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ScrollBar",
       "metatable": "KenshiLua.MyGUI.ScrollBar",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/ScrollBar",
       "uncovered_members": [
+        "getClassTypeName",
         "getLineSize",
         "getMinTrackSize",
         "getMoveToClick",
         "getRepeatEnabled",
+        "getRepeatStepTime",
+        "getRepeatTriggerTime",
         "getScrollPage",
-        "getScrollPosition",
         "getScrollRange",
         "getScrollViewPage",
         "getScrollWheelPage",
         "getTrackSize",
+        "getTypeName",
         "getVerticalAlignment",
-        "position",
-        "range",
-        "scrollPosition",
-        "scrollRange",
+        "setCoord",
         "setMinTrackSize",
         "setMoveToClick",
+        "setPosition",
         "setRepeatEnabled",
+        "setRepeatStepTime",
+        "setRepeatTriggerTime",
         "setScrollPage",
-        "setScrollPosition",
         "setScrollRange",
         "setScrollViewPage",
         "setScrollWheelPage",
+        "setSize",
         "setTrackSize",
         "setVerticalAlignment"
       ],
@@ -1685,33 +1833,40 @@
         "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 11,
+        "methods": 16,
         "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getViewCoord",
+          "setViewOffset"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/ScrollView.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.ScrollView",
       "metatable": "KenshiLua.MyGUI.ScrollView",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/ScrollView",
       "uncovered_members": [
         "getCanvasAlign",
         "getCanvasSize",
-        "getViewCoord",
+        "getClassTypeName",
+        "getTypeName",
         "getViewOffset",
         "isVisibleHScroll",
         "isVisibleVScroll",
         "setCanvasAlign",
         "setCanvasSize",
-        "setViewOffset",
+        "setCoord",
+        "setPosition",
+        "setSize",
         "setVisibleHScroll",
         "setVisibleVScroll"
       ],
@@ -1753,51 +1908,72 @@
     },
     {
       "baseline": {
-        "cases": 8,
+        "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 20,
-        "properties": 4
+        "methods": 43,
+        "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "addItem",
+          "getIndexSelected"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/TabControl.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.TabControl",
       "metatable": "KenshiLua.MyGUI.TabControl",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/TabControl",
       "uncovered_members": [
-        "addItem",
-        "clearIndexSelected",
-        "count",
+        "beginToItem",
+        "beginToItemAt",
+        "beginToItemFirst",
+        "beginToItemLast",
+        "beginToItemSelected",
+        "clearItemData",
+        "clearItemDataAt",
+        "findItemIndex",
+        "findItemIndexWith",
+        "findItemWith",
         "getButtonAutoWidth",
         "getButtonDefaultWidth",
+        "getButtonWidth",
         "getButtonWidthAt",
-        "getIndexSelected",
+        "getClassTypeName",
         "getItemAt",
         "getItemCount",
+        "getItemIndex",
+        "getItemName",
         "getItemNameAt",
         "getItemSelected",
         "getSmoothShow",
-        "indexSelected",
+        "getTypeName",
+        "insertItem",
         "insertItemAt",
-        "itemCount",
         "removeAllItems",
+        "removeItem",
         "removeItemAt",
-        "selectedIndex",
         "setButtonAutoWidth",
         "setButtonDefaultWidth",
+        "setButtonWidth",
         "setButtonWidthAt",
+        "setCoord",
         "setIndexSelected",
+        "setItemName",
         "setItemNameAt",
-        "setSmoothShow"
+        "setItemSelected",
+        "setPosition",
+        "setSize",
+        "setSmoothShow",
+        "swapItems"
       ],
       "untyped_properties": []
     },
@@ -1805,13 +1981,11 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 91,
-        "methods": 1,
+        "inherited": 96,
+        "methods": 5,
         "properties": 0
       },
-      "blockers": [
-        "no provider"
-      ],
+      "blockers": [],
       "handwritten": {
         "cases": 0,
         "covered_members": [],
@@ -1821,26 +1995,37 @@
       "lua_type": "MyGUI.TabItem",
       "metatable": "KenshiLua.MyGUI.TabItem",
       "phase": "menu",
-      "provider": null,
+      "provider": {
+        "kind": "lua",
+        "phase": "menu"
+      },
       "suite_file": "MyGUI/TabItem",
       "uncovered_members": [
-        "setButtonWidth"
+        "getCaption",
+        "getClassTypeName",
+        "getTypeName",
+        "setButtonWidth",
+        "setCaption"
       ],
       "untyped_properties": []
     },
     {
       "baseline": {
-        "cases": 6,
+        "cases": 4,
         "enums": 0,
         "inherited": 78,
-        "methods": 11,
-        "properties": 2
+        "methods": 19,
+        "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "getFontHeight",
+          "getTextSize",
+          "getTypeName"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/TextBox.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.TextBox",
@@ -1852,17 +2037,22 @@
       },
       "suite_file": "MyGUI/TextBox",
       "uncovered_members": [
-        "getFontHeight",
+        "getCaption",
+        "getClassTypeName",
         "getFontName",
         "getTextAlign",
         "getTextColour",
         "getTextRegion",
-        "getTextSize",
+        "getTextShadow",
+        "getTextShadowColour",
+        "setCaption",
         "setCaptionWithReplacing",
         "setFontHeight",
         "setFontName",
         "setTextAlign",
-        "setTextColour"
+        "setTextColour",
+        "setTextShadow",
+        "setTextShadowColour"
       ],
       "untyped_properties": []
     },
@@ -2051,17 +2241,20 @@
     },
     {
       "baseline": {
-        "cases": 7,
+        "cases": 4,
         "enums": 0,
-        "inherited": 91,
-        "methods": 14,
-        "properties": 3
+        "inherited": 96,
+        "methods": 22,
+        "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 2,
+        "covered_members": [
+          "getMinSize",
+          "getMovable"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Window.lua"
       },
       "library": "MyGUI",
       "lua_type": "MyGUI.Window",
@@ -2076,16 +2269,22 @@
         "destroySmooth",
         "getActionScale",
         "getAutoAlpha",
+        "getCaption",
         "getCaptionWidget",
+        "getClassTypeName",
         "getMaxSize",
-        "getMinSize",
-        "getMovable",
         "getSnap",
+        "getTypeName",
         "setAutoAlpha",
+        "setCaption",
+        "setCoord",
         "setMaxSize",
         "setMinSize",
         "setMovable",
+        "setPosition",
+        "setSize",
         "setSnap",
+        "setVisible",
         "setVisibleSmooth"
       ],
       "untyped_properties": []
@@ -3178,14 +3377,15 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 13,
-        "methods": 11,
+        "inherited": 16,
+        "methods": 12,
         "properties": 0
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
+          "create",
           "getByName",
           "resourceExists"
         ],
@@ -3527,8 +3727,8 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 13,
-        "methods": 14,
+        "inherited": 16,
+        "methods": 16,
         "properties": 0
       },
       "blockers": [],
@@ -3547,8 +3747,10 @@
       },
       "suite_file": "Ogre/MeshManager",
       "uncovered_members": [
+        "create",
         "createCurvedIllusionPlane",
         "createCurvedPlane",
+        "createManual",
         "createPlane",
         "getBoundsPaddingFactor",
         "getByName",
@@ -4439,7 +4641,7 @@
         "cases": 3,
         "enums": 0,
         "inherited": 0,
-        "methods": 13,
+        "methods": 16,
         "properties": 0
       },
       "blockers": [],
@@ -4458,6 +4660,7 @@
       },
       "suite_file": "Ogre/ResourceManager",
       "uncovered_members": [
+        "createResource",
         "getByHandle",
         "getLoadingOrder",
         "getMemoryBudget",
@@ -4465,6 +4668,8 @@
         "getResourceByName",
         "getResourceType",
         "getVerbose",
+        "load",
+        "prepare",
         "remove",
         "removeUnreferencedResources",
         "resourceExists",
@@ -4579,7 +4784,7 @@
         "cases": 4,
         "enums": 1,
         "inherited": 0,
-        "methods": 118,
+        "methods": 119,
         "properties": 0
       },
       "blockers": [],
@@ -4610,6 +4815,7 @@
         "createCamera",
         "createInstanceManager",
         "createInstancedEntity",
+        "createMovableObject",
         "createSceneNode",
         "destroyAnimation",
         "destroyAnimationState",
@@ -4994,7 +5200,7 @@
         "cases": 4,
         "enums": 0,
         "inherited": 27,
-        "methods": 41,
+        "methods": 42,
         "properties": 0
       },
       "blockers": [
@@ -5018,6 +5224,7 @@
         "convertToImage",
         "copyToTexture",
         "createInternalResources",
+        "createShaderAccessPoint",
         "freeInternalResources",
         "getDepth",
         "getDesiredFloatBitDepth",
@@ -5063,8 +5270,8 @@
       "baseline": {
         "cases": 4,
         "enums": 0,
-        "inherited": 13,
-        "methods": 17,
+        "inherited": 16,
+        "methods": 19,
         "properties": 0
       },
       "blockers": [],
@@ -5083,6 +5290,8 @@
       },
       "suite_file": "Ogre/TextureManager",
       "uncovered_members": [
+        "create",
+        "createManual",
         "getByName",
         "getDefaultNumMipmaps",
         "getNativeFormat",
@@ -5421,10 +5630,10 @@
   "inventory": "luals/generated/binding_inventory.json",
   "libraries": {
     "MyGUI": {
-      "baseline_cases": 233,
+      "baseline_cases": 194,
       "classes": 54,
-      "covered_members": 88,
-      "handwritten_cases": 55,
+      "covered_members": 103,
+      "handwritten_cases": 84,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5439,17 +5648,17 @@
         "MyGUI.VertexColourType",
         "MyGUI.WidgetStyle"
       ],
-      "members": 675,
-      "no_provider": 27,
-      "uncovered_members": 587,
-      "unreachable": 0,
-      "with_provider": 27
+      "members": 821,
+      "no_provider": 12,
+      "uncovered_members": 718,
+      "unreachable": 4,
+      "with_provider": 38
     },
     "Ogre": {
       "baseline_cases": 264,
       "classes": 68,
-      "covered_members": 79,
-      "handwritten_cases": 52,
+      "covered_members": 80,
+      "handwritten_cases": 53,
       "library_enums": [
         "Ogre.CompareFunction",
         "Ogre.CullingMode",
@@ -5477,9 +5686,9 @@
         "Ogre.TextureType",
         "Ogre.TextureUsage"
       ],
-      "members": 1453,
+      "members": 1463,
       "no_provider": 0,
-      "uncovered_members": 1374,
+      "uncovered_members": 1383,
       "unreachable": 11,
       "with_provider": 57
     }

@@ -138,8 +138,17 @@ def render_register(env, plans, models_dir=MODELS_DIR):
     lines.append('#include "%s"' % library_header(config))
     if config.generate_enums:
         lines.append('#include "%s/%s.h"' % (config.source_dir_relative[len("src/"):], stem))
+    generated = set('%s/%s.h' % (config.source_dir_relative[len("src/"):], plan.binding) for plan in ordered)
     for plan in ordered:
         lines.append('#include "%s/%s.h"' % (config.source_dir_relative[len("src/"):], plan.binding))
+    # A parent still written by hand (MyGUI's Widget) is registered elsewhere but linked here.
+    parent_headers = set()
+    for plan in ordered:
+        parent = env.binding_of(plan.parent) if plan.parent else None
+        if parent and parent[1] not in generated:
+            parent_headers.add(parent[1])
+    for header in sorted(parent_headers):
+        lines.append('#include "%s"' % header)
     lines.append('#include "Lua/BindingHelpers.h"')
     lines.append("")
     lines.append("namespace KenshiLua")

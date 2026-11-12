@@ -19,6 +19,24 @@ MyGUI::ILayer* ILayerBinding::getInstance(lua_State* L, int idx)
 
 // Methods
 
+// MyGUI::ILayer::getTypeName() const -> const std::string &  [MyGUI_ILayer.h:24, inline]
+int ILayerBinding::getTypeName(lua_State* L)
+{
+    MyGUI::ILayer* self = ILayerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const std::string& result = self->getTypeName();
+        lua_pushlstring(L, result.c_str(), result.size());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ILayer::getTypeName: %s", error.c_str());
+}
+
 // MyGUI::ILayer::getName() const -> const std::string &  [MyGUI_ILayer.h:30, inline]
 int ILayerBinding::getName(lua_State* L)
 {
@@ -93,21 +111,34 @@ int ILayerBinding::getSize(lua_State* L)
     return luaL_error(L, "MyGUI::ILayer::getSize: %s", error.c_str());
 }
 
+// Statics and constructors
+
+// MyGUI::ILayer::getClassTypeName() -> const std::string &  [MyGUI_ILayer.h:24, inline]
+int ILayerBinding::getClassTypeName(lua_State* L)
+{
+    std::string error;
+    try
+    {
+        const std::string& result = MyGUI::ILayer::getClassTypeName();
+        lua_pushlstring(L, result.c_str(), result.size());
+        return 1;
+    }
+    catch (const MyGUI::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "MyGUI::ILayer::getClassTypeName: %s", error.c_str());
+}
+
 /*
 Skipped methods needing manual binding:
   line 18: Type * castType(...) - template method
   line 18: const Type * castType(...) - template method
-  line 18: const std::string & getClassTypeName(...) - macro-generated member (MYGUI_RTTI_BASE)
-  line 18: const std::string & getTypeName(...) - macro-generated member (MYGUI_RTTI_BASE)
-  line 18: bool isType(...) - macro-generated member (MYGUI_RTTI_BASE)
+  line 18: bool isType(...) - unsupported arg type (std::type_info)
   line 18: bool isType(...) - template method
-  line 21: const std::string & getClassTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
-  line 21: const std::string & getTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
-  line 21: bool isType(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 21: bool isType(...) - unsupported arg type (std::type_info)
   line 21: bool isType(...) - template method
-  line 24: const std::string & getClassTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
-  line 24: const std::string & getTypeName(...) - macro-generated member (MYGUI_RTTI_DERIVED)
-  line 24: bool isType(...) - macro-generated member (MYGUI_RTTI_DERIVED)
+  line 24: bool isType(...) - unsupported arg type (std::type_info)
   line 24: bool isType(...) - template method
   line 27: void serialization(...) - returns unbound MyGUI type xml::ElementPtr (tier 3)
   line 28: void deserialization(...) - returns unbound MyGUI type xml::ElementPtr (tier 3)
@@ -138,6 +169,7 @@ void ILayerBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "getTypeName", ILayerBinding::getTypeName },
         { "getName", ILayerBinding::getName },
         { "getLayerNodeCount", ILayerBinding::getLayerNodeCount },
         { "getPosition", ILayerBinding::getPosition },
@@ -160,6 +192,10 @@ void ILayerBinding::registerBinding(lua_State* L)
 
     lua_newtable(L);
     lua_setfield(L, -2, "__setters");
+    lua_pop(L, 1);
+
+    pushGlobalTablePath(L, "MyGUI.ILayer");
+    registerStaticMethod(L, "getClassTypeName", ILayerBinding::getClassTypeName);
     lua_pop(L, 1);
 }
 

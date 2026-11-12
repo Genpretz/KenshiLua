@@ -20,8 +20,10 @@ public:
     static int tostring(lua_State* L);
 
     static int getByName(lua_State* L);
+    static int create(lua_State* L);
     static int prepare(lua_State* L);
     static int load(lua_State* L);
+    static int createManual(lua_State* L);
     static int createPlane(lua_State* L);
     static int createCurvedIllusionPlane(lua_State* L);
     static int createCurvedPlane(lua_State* L);

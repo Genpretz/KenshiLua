@@ -51,6 +51,34 @@ int MeshManagerBinding::getByName(lua_State* L)
     return luaL_error(L, "Ogre::MeshManager::getByName: %s", error.c_str());
 }
 
+// Ogre::MeshManager::create(const Ogre::String & name, const Ogre::String & group, bool isManual = false, Ogre::ManualResourceLoader * loader = 0, const Ogre::NameValuePairList * createParams = 0) -> Ogre::MeshPtr  [OgreMeshManager.h:74, exported, args 3]
+int MeshManagerBinding::create(lua_State* L)
+{
+    Ogre::MeshManager* self = MeshManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        if (argc >= 3)
+        {
+            bool isManual = lua_toboolean(L, 4) != 0;
+            Ogre::SharedPtr<Ogre::Mesh> result = self->create(name, group, isManual);
+            pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::SharedPtr<Ogre::Mesh> result = self->create(name, group);
+        pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::MeshManager::create: %s", error.c_str());
+}
+
 // Ogre::MeshManager::prepare(const Ogre::String & filename, const Ogre::String & groupName, Ogre::HardwareBuffer::Usage vertexBufferUsage = HardwareBuffer::HBU_STATIC_WRITE_ONLY, Ogre::HardwareBuffer::Usage indexBufferUsage = HardwareBuffer::HBU_STATIC_WRITE_ONLY, bool vertexBufferShadowed = true, bool indexBufferShadowed = true) -> Ogre::MeshPtr  [OgreMeshManager.h:120, exported]
 int MeshManagerBinding::prepare(lua_State* L)
 {
@@ -147,6 +175,26 @@ int MeshManagerBinding::load(lua_State* L)
         error = e.getFullDescription();
     }
     return luaL_error(L, "Ogre::MeshManager::load: %s", error.c_str());
+}
+
+// Ogre::MeshManager::createManual(const Ogre::String & name, const Ogre::String & groupName, Ogre::ManualResourceLoader * loader = 0) -> Ogre::MeshPtr  [OgreMeshManager.h:165, exported, args 2]
+int MeshManagerBinding::createManual(lua_State* L)
+{
+    Ogre::MeshManager* self = MeshManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::SharedPtr<Ogre::Mesh> result = self->createManual(name, groupName);
+        pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::MeshManager::createManual: %s", error.c_str());
 }
 
 // Ogre::MeshManager::createPlane(const Ogre::String & name, const Ogre::String & groupName, const Ogre::Plane & plane, Ogre::Real width, Ogre::Real height, int xsegments = 1, int ysegments = 1, bool normals = true, unsigned short numTexCoordSets = 1, Ogre::Real uTile = 1.0f, Ogre::Real vTile = 1.0f, const Ogre::Vector3 & upVector = Vector3::UNIT_Y, Ogre::HardwareBuffer::Usage vertexBufferUsage = HardwareBuffer::HBU_STATIC_WRITE_ONLY, Ogre::HardwareBuffer::Usage indexBufferUsage = HardwareBuffer::HBU_STATIC_WRITE_ONLY, bool vertexShadowBuffer = true, bool indexShadowBuffer = true) -> Ogre::MeshPtr  [OgreMeshManager.h:207, exported]
@@ -625,12 +673,12 @@ int MeshManagerBinding::getSingletonPtr(lua_State* L)
 /*
 Skipped methods needing manual binding:
   line 65: void _initialise(...) - internal API (underscore prefix)
-  line 74: Ogre::MeshPtr create(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 90: Ogre::ResourceManager::ResourceCreateOrRetrieveResult createOrRetrieve(...) - unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult)
-  line 165: Ogre::MeshPtr createManual(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 367: Ogre::PatchMeshPtr createBezierPatch(...) - unsupported return type (Ogre::PatchMeshPtr)
   line 428: void setListener(...) - requires a C++ listener implementation
   line 432: Ogre::MeshSerializerListener * getListener(...) - requires a C++ listener implementation
+  line 74: Ogre::MeshPtr create(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
+  line 165: Ogre::MeshPtr createManual(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
 */
 
 // Registration
@@ -650,8 +698,10 @@ void MeshManagerBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "getByName", MeshManagerBinding::getByName },
+        { "create", MeshManagerBinding::create },
         { "prepare", MeshManagerBinding::prepare },
         { "load", MeshManagerBinding::load },
+        { "createManual", MeshManagerBinding::createManual },
         { "createPlane", MeshManagerBinding::createPlane },
         { "createCurvedIllusionPlane", MeshManagerBinding::createCurvedIllusionPlane },
         { "createCurvedPlane", MeshManagerBinding::createCurvedPlane },

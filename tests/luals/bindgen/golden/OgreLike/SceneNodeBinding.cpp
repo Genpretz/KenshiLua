@@ -94,6 +94,12 @@ int SceneNodeBinding::createChild(lua_State* L)
     return luaL_error(L, "Fx::SceneNode::createChild: %s", error.c_str());
 }
 
+/*
+Skipped methods needing manual binding:
+  line 152: Fx::SceneNode * createChild(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
+  line 152: Fx::SceneNode * createChild(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
+*/
+
 // Registration
 
 int SceneNodeBinding::tostring(lua_State* L)

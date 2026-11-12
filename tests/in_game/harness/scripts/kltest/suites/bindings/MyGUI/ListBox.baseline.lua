@@ -8,7 +8,7 @@ local class = {
     lua_type = "MyGUI.ListBox",
     short_name = "ListBox",
     metatable = "KenshiLua.MyGUI.ListBox",
-    class_table = nil,
+    class_table = "MyGUI.ListBox",
     custom_indexer = false,
     methods = {
         { name = "addItem", static = false },
@@ -17,29 +17,31 @@ local class = {
         { name = "beginToItemLast", static = false },
         { name = "beginToItemSelected", static = false },
         { name = "clearIndexSelected", static = false },
+        { name = "clearItemDataAt", static = false },
         { name = "findItemIndexWith", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getIndexSelected", static = false },
         { name = "getItemCount", static = false },
         { name = "getItemNameAt", static = false },
         { name = "getOptimalHeight", static = false },
+        { name = "getTypeName", static = false },
         { name = "getWidgetByIndex", static = false },
         { name = "insertItemAt", static = false },
         { name = "isItemSelectedVisible", static = false },
         { name = "isItemVisibleAt", static = false },
         { name = "removeAllItems", static = false },
         { name = "removeItemAt", static = false },
+        { name = "setActivateOnClick", static = false },
+        { name = "setCoord", static = false },
         { name = "setIndexSelected", static = false },
         { name = "setItemNameAt", static = false },
+        { name = "setPosition", static = false },
         { name = "setScrollPosition", static = false },
         { name = "setScrollVisible", static = false },
+        { name = "setSize", static = false },
         { name = "swapItemsAt", static = false },
     },
-    properties = {
-        { name = "count", readable = true, writable = false },
-        { name = "indexSelected", readable = true, writable = true },
-        { name = "itemCount", readable = true, writable = false },
-        { name = "selectedIndex", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Widget",
@@ -68,30 +70,6 @@ runner.register_menu_suite("bindings/MyGUI/ListBox/baseline", function(ctx)
     ctx.test("MyGUI.ListBox.tostring: names the class", function(t)
         baseline.with_instance(t, class, function(inst)
             baseline.expect_tostring(t, inst, class)
-        end)
-    end)
-
-    ctx.test("MyGUI.ListBox.count: number or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["count"], { kind = "primitive", name = "number" }, "MyGUI.ListBox.count")
-        end)
-    end)
-
-    ctx.test("MyGUI.ListBox.indexSelected: number or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["indexSelected"], { kind = "primitive", name = "number" }, "MyGUI.ListBox.indexSelected")
-        end)
-    end)
-
-    ctx.test("MyGUI.ListBox.itemCount: number or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["itemCount"], { kind = "primitive", name = "number" }, "MyGUI.ListBox.itemCount")
-        end)
-    end)
-
-    ctx.test("MyGUI.ListBox.selectedIndex: number or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["selectedIndex"], { kind = "primitive", name = "number" }, "MyGUI.ListBox.selectedIndex")
         end)
     end)
 end, { exclude_from = { "smoke" } })

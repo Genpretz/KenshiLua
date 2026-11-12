@@ -65,8 +65,6 @@ This document registers all C++ SDK classes and complex types that are currently
 | `const Matrix&` | 5 |
 | `const MyGUI::IBDrawItemInfo&` | 4 |
 | `const MyGUI::ToolTipInfo&` | 1 |
-| `const NameValuePairList&` | 2 |
-| `const NameValuePairList*` | 2 |
 | `const NxQuat&` | 1 |
 | `const ObjectMemoryManagerVec&` | 1 |
 | `const Ogre::AnimationState::BoneBlendMask *` | 1 |
@@ -402,17 +400,48 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### MyGUI
 
-112 skipped method(s): deferred type 25, excluded by design 83, manual binding 2, unsupported type 2.
+266 skipped method(s): cannot bind 1, deferred type 47, excluded by design 190, manual binding 2, unsupported type 26.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
 | MyGUI/AlignBinding.cpp | operator_bor_assign | `MyGUI::Align &` | excluded by design | operator |
+| MyGUI/ButtonBinding.cpp | _getImageBox | `MyGUI::ImageBox *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ButtonBinding.cpp | _setMouseFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ButtonBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ButtonBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/CanvasBinding.cpp | getTexture | `MyGUI::ITexture *` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
+| MyGUI/CanvasBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/CanvasBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/CanvasBinding.cpp | lock | `void *` | unsupported type | raw pointer argument or return |
+| MyGUI/CanvasBinding.cpp | textureInvalidate | `void` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
 | MyGUI/ClipboardManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/ClipboardManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/ColourBinding.cpp | operatorShiftLeft | `std::ostream &` | unsupported type | unsupported return type (std::ostream) |
 | MyGUI/ColourBinding.cpp | operatorShiftRight | `std::istream &` | unsupported type | unsupported return type (std::istream) |
 | MyGUI/ColourBinding.cpp | operator_assign | `MyGUI::Colour &` | excluded by design | operator |
 | MyGUI/ColourBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/ComboBoxBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _resetContainer | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | _setItemSelected | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ComboBoxBinding.cpp | getItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/ComboBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ComboBoxBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ComboBoxBinding.cpp | setItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/DDContainerBinding.cpp | _setContainerItemInfo | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/DDContainerBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/DDContainerBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/EditBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/EditBoxBinding.cpp | isType | `bool` | excluded by design | template method |
 | MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | operator |
 | MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | template method |
 | MyGUI/FloatCoordBinding.cpp | operator_assign | `MyGUI::types::TCoord<float> &` | excluded by design | operator |
@@ -447,26 +476,27 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/ILayerBinding.cpp | createChildItemNode | `MyGUI::ILayerNode *` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
 | MyGUI/ILayerBinding.cpp | deserialization | `void` | deferred type | returns unbound MyGUI type xml::ElementPtr (tier 3) |
 | MyGUI/ILayerBinding.cpp | destroyChildItemNode | `void` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
-| MyGUI/ILayerBinding.cpp | getClassTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_BASE) |
-| MyGUI/ILayerBinding.cpp | getClassTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
-| MyGUI/ILayerBinding.cpp | getClassTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
 | MyGUI/ILayerBinding.cpp | getEnumerator | `MyGUI::EnumeratorILayerNode` | deferred type | returns unbound MyGUI type MyGUI::EnumeratorILayerNode (tier 3) |
 | MyGUI/ILayerBinding.cpp | getLayerItemByPoint | `MyGUI::ILayerItem *` | deferred type | returns unbound MyGUI type MyGUI::ILayerItem (tier 3) |
 | MyGUI/ILayerBinding.cpp | getLayerNodeAt | `MyGUI::ILayerNode *` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
-| MyGUI/ILayerBinding.cpp | getTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_BASE) |
-| MyGUI/ILayerBinding.cpp | getTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
-| MyGUI/ILayerBinding.cpp | getTypeName | `const std::string &` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
-| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | macro-generated member (MYGUI_RTTI_BASE) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
 | MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | template method |
-| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
 | MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | template method |
-| MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | macro-generated member (MYGUI_RTTI_DERIVED) |
+| MyGUI/ILayerBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
 | MyGUI/ILayerBinding.cpp | isType | `bool` | excluded by design | template method |
 | MyGUI/ILayerBinding.cpp | renderToTarget | `void` | deferred type | returns unbound MyGUI type MyGUI::IRenderTarget (tier 3) |
 | MyGUI/ILayerBinding.cpp | resizeView | `void` | excluded by design | the game calls it when the window resizes |
 | MyGUI/ILayerBinding.cpp | serialization | `void` | deferred type | returns unbound MyGUI type xml::ElementPtr (tier 3) |
 | MyGUI/ILayerBinding.cpp | setName | `void` | excluded by design | renames a layer the game finds by name |
 | MyGUI/ILayerBinding.cpp | upChildItemNode | `void` | deferred type | returns unbound MyGUI type MyGUI::ILayerNode (tier 3) |
+| MyGUI/ImageBoxBinding.cpp | getItemResource | `MyGUI::ResourceImageSetPtr` | deferred type | returns unbound MyGUI type MyGUI::ResourceImageSetPtr (tier 3) |
+| MyGUI/ImageBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ImageBoxBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ImageBoxBinding.cpp | setItemFrame | `void` | cannot bind | not exported from MyGUIEngine_x64 |
+| MyGUI/ImageBoxBinding.cpp | setItemResourceInfo | `void` | deferred type | returns unbound MyGUI type MyGUI::ImageIndexInfo (tier 3) |
+| MyGUI/ImageBoxBinding.cpp | setItemResourceInfo | `void` | deferred type | returns unbound MyGUI type MyGUI::ResourceImageSetPtr (tier 3) |
+| MyGUI/ImageBoxBinding.cpp | setItemResourcePtr | `void` | deferred type | returns unbound MyGUI type MyGUI::ResourceImageSetPtr (tier 3) |
 | MyGUI/InputManagerBinding.cpp | _resetMouseFocusWidget | `void` | excluded by design | internal API (underscore prefix) |
 | MyGUI/InputManagerBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
 | MyGUI/InputManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -485,6 +515,11 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | operator |
 | MyGUI/IntSizeBinding.cpp | operator_assign | `MyGUI::types::TSize<int> &` | excluded by design | template method |
 | MyGUI/IntSizeBinding.cpp | operator_ne | `bool` | excluded by design | operator |
+| MyGUI/ItemBoxBinding.cpp | _resetContainer | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ItemBoxBinding.cpp | getItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/ItemBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ItemBoxBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ItemBoxBinding.cpp | setItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
 | MyGUI/LayerManagerBinding.cpp | _unlinkWidget | `void` | excluded by design | internal API (underscore prefix) |
 | MyGUI/LayerManagerBinding.cpp | getEnumerator | `MyGUI::LayerManager::EnumeratorLayer` | manual binding | manual binding (published contract) in LayerManagerBinding.manual.cpp |
 | MyGUI/LayerManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -494,6 +529,90 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/LayoutManagerBinding.cpp | getByName | `MyGUI::ResourceLayout *` | deferred type | returns unbound MyGUI type MyGUI::ResourceLayout (tier 3) |
 | MyGUI/LayoutManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/LayoutManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/ListBoxBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _checkAlign | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _resetContainer | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _sendEventChangeScroll | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _setItemFocus | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | _setItemSelected | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/ListBoxBinding.cpp | getItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/ListBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ListBoxBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ListBoxBinding.cpp | setItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/MenuBarBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/MenuBarBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/MenuControlBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _notifyDeleteItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _notifyDeletePopup | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _notifyUpdateName | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _setItemSelected | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _setItemSelected | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _updateItems | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _updateSizeForEmpty | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | _wrapItemChild | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuControlBinding.cpp | createItemChildT | `Type *` | excluded by design | template method |
+| MyGUI/MenuControlBinding.cpp | createItemChildTAt | `Type *` | excluded by design | template method |
+| MyGUI/MenuControlBinding.cpp | getItemData | `ValueType *` | excluded by design | template method |
+| MyGUI/MenuControlBinding.cpp | getItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/MenuControlBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/MenuControlBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/MenuControlBinding.cpp | setItemData | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/MenuControlBinding.cpp | setItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/MenuItemBinding.cpp | _getContentSize | `MyGUI::IntSize` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuItemBinding.cpp | _getItemContainer | `MyGUI::IItemContainer *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuItemBinding.cpp | _getItemContainer | `MyGUI::IItemContainer *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MenuItemBinding.cpp | createItemChildT | `Type *` | excluded by design | template method |
+| MyGUI/MenuItemBinding.cpp | getItemData | `ValueType *` | excluded by design | template method |
+| MyGUI/MenuItemBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/MenuItemBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/MenuItemBinding.cpp | setItemData | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | _setItemSelected | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/MultiListBoxBinding.cpp | getColumnDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/MultiListBoxBinding.cpp | getColumnIndex | `size_t` | deferred type | returns unbound MyGUI type MyGUI::MultiListItem (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | getColumnName | `const MyGUI::UString &` | deferred type | returns unbound MyGUI type MyGUI::MultiListItem (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | getItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/MultiListBoxBinding.cpp | getSubItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/MultiListBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/MultiListBoxBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/MultiListBoxBinding.cpp | setColumnDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | setColumnName | `void` | deferred type | returns unbound MyGUI type MyGUI::MultiListItem (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | setColumnResizingPolicy | `void` | deferred type | returns unbound MyGUI type MyGUI::MultiListItem (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | setColumnWidth | `void` | deferred type | returns unbound MyGUI type MyGUI::MultiListItem (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | setItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/MultiListBoxBinding.cpp | setSubItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
 | MyGUI/MyGUIResourceManagerBinding.cpp | addResource | `void` | deferred type | returns unbound MyGUI type MyGUI::IResourcePtr (tier 3) |
 | MyGUI/MyGUIResourceManagerBinding.cpp | clear | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/MyGUIResourceManagerBinding.cpp | findByName | `MyGUI::IResource *` | deferred type | returns unbound MyGUI type MyGUI::IResource (tier 3) |
@@ -509,19 +628,52 @@ Below are methods that were skipped during binding generation, one section per b
 | MyGUI/PointerManagerBinding.cpp | getByName | `MyGUI::IPointer *` | deferred type | returns unbound MyGUI type MyGUI::IPointer (tier 3) |
 | MyGUI/PointerManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/PointerManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/PopupMenuBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/PopupMenuBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ProgressBarBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ProgressBarBinding.cpp | isType | `bool` | excluded by design | template method |
 | MyGUI/RenderManagerBinding.cpp | createTexture | `MyGUI::ITexture *` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
 | MyGUI/RenderManagerBinding.cpp | createVertexBuffer | `MyGUI::IVertexBuffer *` | deferred type | returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3) |
 | MyGUI/RenderManagerBinding.cpp | destroyTexture | `void` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
 | MyGUI/RenderManagerBinding.cpp | destroyVertexBuffer | `void` | deferred type | returns unbound MyGUI type MyGUI::IVertexBuffer (tier 3) |
 | MyGUI/RenderManagerBinding.cpp | getTexture | `MyGUI::ITexture *` | deferred type | returns unbound MyGUI type MyGUI::ITexture (tier 3) |
+| MyGUI/ScrollBarBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ScrollBarBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/ScrollViewBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/ScrollViewBinding.cpp | isType | `bool` | excluded by design | template method |
 | MyGUI/SkinManagerBinding.cpp | getByName | `MyGUI::ResourceSkin *` | deferred type | returns unbound MyGUI type MyGUI::ResourceSkin (tier 3) |
 | MyGUI/SkinManagerBinding.cpp | initialise | `void` | excluded by design | owned by the game's startup and shutdown |
 | MyGUI/SkinManagerBinding.cpp | shutdown | `void` | excluded by design | owned by the game's startup and shutdown |
+| MyGUI/TabControlBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _addItem | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _getItemAt | `MyGUI::Widget *` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _getItemCount | `size_t` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _getItemNameAt | `const MyGUI::UString &` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _removeItemAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _setItemNameAt | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | _setItemSelected | `void` | excluded by design | internal API (underscore prefix) |
+| MyGUI/TabControlBinding.cpp | getItemData | `ValueType *` | excluded by design | template method |
+| MyGUI/TabControlBinding.cpp | getItemDataAt | `ValueType *` | excluded by design | template method |
+| MyGUI/TabControlBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/TabControlBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/TabControlBinding.cpp | setItemData | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/TabControlBinding.cpp | setItemDataAt | `void` | deferred type | returns unbound MyGUI type MyGUI::Any (tier 3) |
+| MyGUI/TabItemBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/TabItemBinding.cpp | isType | `bool` | excluded by design | template method |
+| MyGUI/TextBoxBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/TextBoxBinding.cpp | isType | `bool` | excluded by design | template method |
 | MyGUI/TextureUsageBinding.cpp | operator_bor_assign | `MyGUI::TextureUsage &` | excluded by design | operator |
+| MyGUI/WindowBinding.cpp | isType | `bool` | unsupported type | unsupported arg type (std::type_info) |
+| MyGUI/WindowBinding.cpp | isType | `bool` | excluded by design | template method |
 
 ### Ogre
 
-1154 skipped method(s): cannot bind 24, deferred type 474, excluded by design 529, unsupported type 127.
+1143 skipped method(s): cannot bind 25, deferred type 465, excluded by design 529, unsupported type 124.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -817,7 +969,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MaterialManagerBinding.cpp | _notifyAfterIlluminationPassesCreated | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MaterialManagerBinding.cpp | _notifyBeforeIlluminationPassesCleared | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/MaterialManagerBinding.cpp | addListener | `void` | excluded by design | requires a C++ listener implementation |
-| Ogre/MaterialManagerBinding.cpp | create | `Ogre::MaterialPtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/MaterialManagerBinding.cpp | parseScript | `void` | unsupported type | unsupported arg type (DataStreamPtr&) |
 | Ogre/MaterialManagerBinding.cpp | removeListener | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/MaterialPtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |
@@ -883,9 +1034,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/MeshBinding.cpp | softwareVertexMorph | `void` | deferred type | returns unbound Ogre type Ogre::HardwareVertexBufferSharedPtr (tier 3) |
 | Ogre/MeshBinding.cpp | softwareVertexPoseBlend | `void` | unsupported type | unsupported arg type (Real, const map<size_t, Vector3>::type&, const map<size_t, Vector3>::type&, VertexData*) |
 | Ogre/MeshManagerBinding.cpp | _initialise | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/MeshManagerBinding.cpp | create | `Ogre::MeshPtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/MeshManagerBinding.cpp | createBezierPatch | `Ogre::PatchMeshPtr` | unsupported type | unsupported return type (Ogre::PatchMeshPtr) |
-| Ogre/MeshManagerBinding.cpp | createManual | `Ogre::MeshPtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/MeshManagerBinding.cpp | createOrRetrieve | `Ogre::ResourceManager::ResourceCreateOrRetrieveResult` | unsupported type | unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult) |
 | Ogre/MeshManagerBinding.cpp | getListener | `Ogre::MeshSerializerListener *` | excluded by design | requires a C++ listener implementation |
 | Ogre/MeshManagerBinding.cpp | setListener | `void` | excluded by design | requires a C++ listener implementation |
@@ -1237,7 +1386,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ResourceGroupManagerBinding.cpp | addResourceGroupListener | `void` | excluded by design | requires a C++ listener implementation |
 | Ogre/ResourceGroupManagerBinding.cpp | clearResourceGroup | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceGroupManagerBinding.cpp | createResource | `Ogre::DataStreamPtr` | unsupported type | unsupported return type (Ogre::DataStreamPtr) |
-| Ogre/ResourceGroupManagerBinding.cpp | declareResource | `void` | unsupported type | unsupported arg type (const NameValuePairList&) |
+| Ogre/ResourceGroupManagerBinding.cpp | declareResource | `void` | cannot bind | default argument needs unexported symbol std::map::map |
 | Ogre/ResourceGroupManagerBinding.cpp | declareResource | `void` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/ResourceGroupManagerBinding.cpp | destroyResourceGroup | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceGroupManagerBinding.cpp | findResourceFileInfo | `Ogre::FileInfoListPtr` | unsupported type | unsupported return type (Ogre::FileInfoListPtr) |
@@ -1263,7 +1412,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ResourceManagerBinding.cpp | _notifyResourceTouched | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/ResourceManagerBinding.cpp | _notifyResourceUnloaded | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/ResourceManagerBinding.cpp | createOrRetrieve | `Ogre::ResourceManager::ResourceCreateOrRetrieveResult` | unsupported type | unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult) |
-| Ogre/ResourceManagerBinding.cpp | createResource | `Ogre::ResourcePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/ResourceManagerBinding.cpp | destroyAllResourcePools | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceManagerBinding.cpp | destroyResourcePool | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceManagerBinding.cpp | destroyResourcePool | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -1271,10 +1419,8 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/ResourceManagerBinding.cpp | getResourcePool | `Ogre::ResourceManager::ResourcePool *` | deferred type | returns unbound Ogre type Ogre::ResourceManager::ResourcePool (tier 3) |
 | Ogre/ResourceManagerBinding.cpp | getScriptPatterns | `const Ogre::StringVector &` | unsupported type | unsupported return type (Ogre::StringVector) |
 | Ogre/ResourceManagerBinding.cpp | getScriptPatterns | `const Ogre::StringVector &` | unsupported type | unsupported return type (Ogre::StringVector) |
-| Ogre/ResourceManagerBinding.cpp | load | `Ogre::ResourcePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/ResourceManagerBinding.cpp | parseScript | `void` | unsupported type | unsupported arg type (DataStreamPtr&) |
 | Ogre/ResourceManagerBinding.cpp | parseScript | `void` | unsupported type | unsupported arg type (DataStreamPtr&) |
-| Ogre/ResourceManagerBinding.cpp | prepare | `Ogre::ResourcePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/ResourceManagerBinding.cpp | reloadAll | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceManagerBinding.cpp | reloadUnreferencedResources | `void` | excluded by design | owned by the game's startup and shutdown |
 | Ogre/ResourceManagerBinding.cpp | removeAll | `void` | excluded by design | owned by the game's startup and shutdown |
@@ -1385,7 +1531,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SceneManagerBinding.cpp | createBillboardChain | `Ogre::BillboardChain *` | deferred type | returns unbound Ogre type Ogre::BillboardChain (tier 3) |
 | Ogre/SceneManagerBinding.cpp | createBillboardSet | `Ogre::BillboardSet *` | deferred type | returns unbound Ogre type Ogre::BillboardSet (tier 3) |
 | Ogre/SceneManagerBinding.cpp | createIntersectionQuery | `Ogre::IntersectionSceneQuery *` | deferred type | returns unbound Ogre type Ogre::IntersectionSceneQuery (tier 3) |
-| Ogre/SceneManagerBinding.cpp | createMovableObject | `Ogre::MovableObject *` | unsupported type | unsupported arg type (const NameValuePairList*) |
 | Ogre/SceneManagerBinding.cpp | createParticleSystem | `Ogre::ParticleSystem *` | deferred type | returns unbound Ogre type Ogre::ParticleSystem (tier 3) |
 | Ogre/SceneManagerBinding.cpp | createParticleSystem | `Ogre::ParticleSystem *` | deferred type | returns unbound Ogre type Ogre::ParticleSystem (tier 3) |
 | Ogre/SceneManagerBinding.cpp | createPlaneBoundedVolumeQuery | `Ogre::PlaneBoundedVolumeListSceneQuery *` | deferred type | returns unbound Ogre type Ogre::PlaneBoundedVolumeListSceneQuery (tier 3) |
@@ -1508,13 +1653,9 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/SubMeshBinding.cpp | getBoneAssignmentIterator | `Ogre::SubMesh::BoneAssignmentIterator` | unsupported type | Ogre iterator type |
 | Ogre/SubMeshBinding.cpp | getBoneAssignments | `const Ogre::SubMesh::VertexBoneAssignmentList &` | unsupported type | unsupported return type (Ogre::SubMesh::VertexBoneAssignmentList) |
 | Ogre/TextureBinding.cpp | _loadImages | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/TextureBinding.cpp | createShaderAccessPoint | `void` | unsupported type | pointer not confirmed as one value (Ogre::PixelFormat * format) |
 | Ogre/TextureBinding.cpp | getBuffer | `Ogre::HardwarePixelBufferSharedPtr` | deferred type | returns unbound Ogre type Ogre::HardwarePixelBufferSharedPtr (tier 3) |
 | Ogre/TextureBinding.cpp | getCustomAttribute | `void` | unsupported type | raw pointer argument or return |
 | Ogre/TextureBinding.cpp | loadRawData | `void` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort) |
-| Ogre/TextureManagerBinding.cpp | create | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
-| Ogre/TextureManagerBinding.cpp | createManual | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
-| Ogre/TextureManagerBinding.cpp | createManual | `Ogre::TexturePtr` | deferred type | returns unbound Ogre type Ogre::ManualResourceLoader (tier 3) |
 | Ogre/TextureManagerBinding.cpp | createOrRetrieve | `Ogre::ResourceManager::ResourceCreateOrRetrieveResult` | unsupported type | unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult) |
 | Ogre/TextureManagerBinding.cpp | loadRawData | `Ogre::TexturePtr` | unsupported type | unsupported arg type (DataStreamPtr&, ushort, ushort, TextureType, Real) |
 | Ogre/TexturePtrBinding.cpp | SharedPtr | `void` | excluded by design | template method |

@@ -19,9 +19,8 @@ include_prefix = ""
 prelude = []
 exclude = []
 files = ["MyGUI.h"]
-text_patches = [
-    { file = "MyGUI_ItemBox.h", pattern = ",\\s*bool\\s+update\\s*=\\s*true", replacement = "" },
-]
+# The local MyGUI_ItemBox.h declares the bool update arguments the game's MyGUIEngine_x64 exports.
+text_patches = []
 defines = []
 
 [link]
@@ -50,6 +49,8 @@ static_methods = "class_table"
 constructors = "value_types_only"
 deny_patterns = ["_*"]
 exceptions = "MyGUI::Exception"
+# MyGUI's RTTI macros declare public members scripts use: getClassTypeName and getTypeName.
+bind_macros = ["MYGUI_RTTI_DERIVED", "MYGUI_RTTI_BASE"]
 
 [types]
 singletons = ["MyGUI::ClipboardManager", "MyGUI::ResourceManager", "MyGUI::SkinManager", "MyGUI::PointerManager",
@@ -98,7 +99,8 @@ read = "luaL_checkstring(L, {idx})"
 "MyGUI::Colour" = { lua = "Colour" }
 
 [types.polymorphic_push]
-"MyGUI::Widget" = { push = "MyGUIBindings::pushWidget", check = "MyGUIBindings::checkWidget<{type}>", header = "Bindings/MyGUI/MyGuiTypes.h" }
+# Every widget pointer, whatever its declared class, is pushed with its most-derived metatable.
+"MyGUI::Widget" = { push = "MyGUIBindings::pushWidget", check = "MyGUIBindings::checkWidget<{type}>", header = "Bindings/MyGUI/MyGuiTypes.h", derived = true }
 
 [validate]
 required_globals = ["MyGUI"]
@@ -115,83 +117,63 @@ legacy = true
 
 [[classes]]
 name = "MyGUI::Button"
-legacy = true
 
 [[classes]]
 name = "MyGUI::Canvas"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ComboBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::DDContainer"
-legacy = true
 
 [[classes]]
 name = "MyGUI::EditBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ImageBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ItemBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ListBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::MenuBar"
-legacy = true
 
 [[classes]]
 name = "MyGUI::MenuControl"
-legacy = true
 
 [[classes]]
 name = "MyGUI::MenuItem"
-legacy = true
 
 [[classes]]
 name = "MyGUI::MultiListBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::PopupMenu"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ProgressBar"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ScrollBar"
-legacy = true
 
 [[classes]]
 name = "MyGUI::ScrollView"
-legacy = true
 
 [[classes]]
 name = "MyGUI::TabControl"
-legacy = true
 
 [[classes]]
 name = "MyGUI::TabItem"
-legacy = true
 
 [[classes]]
 name = "MyGUI::TextBox"
-legacy = true
 
 [[classes]]
 name = "MyGUI::Window"
-legacy = true
 
 [[classes]]
 name = "MyGUI::Gui"

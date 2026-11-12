@@ -21,6 +21,34 @@ Ogre::ResourceManager* ResourceManagerBinding::getInstance(lua_State* L, int idx
 
 // Methods
 
+// Ogre::ResourceManager::createResource(const Ogre::String & name, const Ogre::String & group, bool isManual = false, Ogre::ManualResourceLoader * loader = 0, const Ogre::NameValuePairList * createParams = 0) -> Ogre::ResourcePtr  [OgreResourceManager.h:146, exported, args 3]
+int ResourceManagerBinding::createResource(lua_State* L)
+{
+    Ogre::ResourceManager* self = ResourceManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        if (argc >= 3)
+        {
+            bool isManual = lua_toboolean(L, 4) != 0;
+            Ogre::SharedPtr<Ogre::Resource> result = self->createResource(name, group, isManual);
+            pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::SharedPtr<Ogre::Resource> result = self->createResource(name, group);
+        pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::ResourceManager::createResource: %s", error.c_str());
+}
+
 // Ogre::ResourceManager::setMemoryBudget(size_t bytes) -> void  [OgreResourceManager.h:176, exported]
 int ResourceManagerBinding::setMemoryBudget(lua_State* L)
 {
@@ -304,6 +332,62 @@ int ResourceManagerBinding::resourceExists(lua_State* L)
     return luaL_error(L, "Ogre::ResourceManager::resourceExists: no matching overload; expected resourceExists(string name) or resourceExists(integer handle)");
 }
 
+// Ogre::ResourceManager::prepare(const Ogre::String & name, const Ogre::String & group, bool isManual = false, Ogre::ManualResourceLoader * loader = 0, const Ogre::NameValuePairList * loadParams = 0, bool backgroundThread = false) -> Ogre::ResourcePtr  [OgreResourceManager.h:395, exported, args 3]
+int ResourceManagerBinding::prepare(lua_State* L)
+{
+    Ogre::ResourceManager* self = ResourceManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        if (argc >= 3)
+        {
+            bool isManual = lua_toboolean(L, 4) != 0;
+            Ogre::SharedPtr<Ogre::Resource> result = self->prepare(name, group, isManual);
+            pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::SharedPtr<Ogre::Resource> result = self->prepare(name, group);
+        pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::ResourceManager::prepare: %s", error.c_str());
+}
+
+// Ogre::ResourceManager::load(const Ogre::String & name, const Ogre::String & group, bool isManual = false, Ogre::ManualResourceLoader * loader = 0, const Ogre::NameValuePairList * loadParams = 0, bool backgroundThread = false) -> Ogre::ResourcePtr  [OgreResourceManager.h:415, exported, args 3]
+int ResourceManagerBinding::load(lua_State* L)
+{
+    Ogre::ResourceManager* self = ResourceManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        if (argc >= 3)
+        {
+            bool isManual = lua_toboolean(L, 4) != 0;
+            Ogre::SharedPtr<Ogre::Resource> result = self->load(name, group, isManual);
+            pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::SharedPtr<Ogre::Resource> result = self->load(name, group);
+        pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::ResourceManager::load: %s", error.c_str());
+}
+
 // Ogre::ResourceManager::getLoadingOrder() const -> Ogre::Real  [OgreResourceManager.h:459, inline]
 int ResourceManagerBinding::getLoadingOrder(lua_State* L)
 {
@@ -380,7 +464,6 @@ int ResourceManagerBinding::getVerbose(lua_State* L)
 Skipped methods needing manual binding:
   line 71: const Ogre::StringVector & getScriptPatterns(...) - unsupported return type (Ogre::StringVector)
   line 78: void parseScript(...) - unsupported arg type (Ogre::DataStreamPtr)
-  line 146: Ogre::ResourcePtr createResource(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 164: Ogre::ResourceManager::ResourceCreateOrRetrieveResult createOrRetrieve(...) - unsupported return type (Ogre::ResourceManager::ResourceCreateOrRetrieveResult)
   line 213: void unloadAll(...) - owned by the game's startup and shutdown
   line 226: void reloadAll(...) - owned by the game's startup and shutdown
@@ -390,8 +473,6 @@ Skipped methods needing manual binding:
   line 368: void _notifyResourceTouched(...) - internal API (underscore prefix)
   line 373: void _notifyResourceLoaded(...) - internal API (underscore prefix)
   line 378: void _notifyResourceUnloaded(...) - internal API (underscore prefix)
-  line 395: Ogre::ResourcePtr prepare(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
-  line 415: Ogre::ResourcePtr load(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 435: const Ogre::StringVector & getScriptPatterns(...) - unsupported return type (Ogre::StringVector)
   line 450: void parseScript(...) - unsupported arg type (Ogre::DataStreamPtr)
   line 489: Ogre::ResourceManager::ResourcePool * getResourcePool(...) - returns unbound Ogre type Ogre::ResourceManager::ResourcePool (tier 3)
@@ -399,6 +480,9 @@ Skipped methods needing manual binding:
   line 493: void destroyResourcePool(...) - owned by the game's startup and shutdown
   line 495: void destroyAllResourcePools(...) - owned by the game's startup and shutdown
   line 567: Ogre::ResourceManager::ResourceMapIterator getResourceIterator(...) - Ogre iterator type
+  line 146: Ogre::ResourcePtr createResource(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
+  line 395: Ogre::ResourcePtr prepare(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
+  line 415: Ogre::ResourcePtr load(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
 */
 
 /*
@@ -422,6 +506,7 @@ void ResourceManagerBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "createResource", ResourceManagerBinding::createResource },
         { "setMemoryBudget", ResourceManagerBinding::setMemoryBudget },
         { "getMemoryBudget", ResourceManagerBinding::getMemoryBudget },
         { "getMemoryUsage", ResourceManagerBinding::getMemoryUsage },
@@ -431,6 +516,8 @@ void ResourceManagerBinding::registerBinding(lua_State* L)
         { "getResourceByName", ResourceManagerBinding::getResourceByName },
         { "getByHandle", ResourceManagerBinding::getByHandle },
         { "resourceExists", ResourceManagerBinding::resourceExists },
+        { "prepare", ResourceManagerBinding::prepare },
+        { "load", ResourceManagerBinding::load },
         { "getLoadingOrder", ResourceManagerBinding::getLoadingOrder },
         { "getResourceType", ResourceManagerBinding::getResourceType },
         { "setVerbose", ResourceManagerBinding::setVerbose },

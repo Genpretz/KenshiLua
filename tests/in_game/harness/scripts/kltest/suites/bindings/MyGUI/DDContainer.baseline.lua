@@ -8,10 +8,12 @@ local class = {
     lua_type = "MyGUI.DDContainer",
     short_name = "DDContainer",
     metatable = "KenshiLua.MyGUI.DDContainer",
-    class_table = nil,
+    class_table = "MyGUI.DDContainer",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
         { name = "getNeedDragDrop", static = false },
+        { name = "getTypeName", static = false },
         { name = "resetDrag", static = false },
         { name = "setNeedDragDrop", static = false },
     },
@@ -42,6 +44,8 @@ runner.register_menu_suite("bindings/MyGUI/DDContainer/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.DDContainer.tostring: names the class", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -1213,7 +1213,11 @@ def inheritance_bodies():
     if not inheritance_body:
         raise ValueError(f"could not find registerInheritance in {REGISTER_BINDINGS_PATH}")
     bodies = [inheritance_body]
-    for config in managed_configs():
+    # Every generated register file links its classes at runtime, including one of a library
+    # still migrating (MyGUI's widgets parent onto the hand-written Widget there).
+    for config in sdk_headers.library_registry(PROJECT_ROOT):
+        if config.mode != "managed" or not config.register_file:
+            continue
         register_path = config.source_dir / config.register_file
         if not register_path.is_file():
             continue

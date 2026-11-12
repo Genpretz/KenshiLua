@@ -14,8 +14,8 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 - **Instance Methods**: Called on instances using colon syntax: `instance:methodName(args)`.
 - **Static Methods** are registered on the class table only: `Ogre.LogManager.getSingleton()`, `Ogre.Matrix4.getScale(m)`.
 - **Constants** (static data members such as `Ogre.Vector3.ZERO`) are read from the class table.
-- **Overloaded Methods**: Each C++ overload the binding dispatches is listed with an overload index (`[1]`, `[2]`); the dispatcher picks the overload from the argument count and types.
-- **Optional arguments** carry a `?` suffix and take the C++ default when omitted. An argument C++ accepts as a null pointer is optional; leave it out or pass `nil`.
+- **Overloaded Methods**: Each C++ overload the binding dispatches is listed with an overload index (`[1]`, `[2]`); the dispatcher picks the overload from the argument count and types. When two overloads take the same Lua values at one argument count, that count raises an error naming the forms and the overloads' other counts still work; **Skipped Members** names the count.
+- **Optional arguments** carry a `?` suffix and take the C++ default when omitted. An argument C++ accepts as a null pointer is optional; leave it out or pass `nil`. A defaulted argument of a type Lua cannot pass ends the call there, as a C++ call may stop before it: `MaterialManager:create(name, group, isManual)` leaves out the loader and parameter list.
 - **Arguments a call fills**: as in C++, pass the object and the call fills it. A table value such as `Ogre.Vector3` has its fields overwritten, and a value such as `Ogre.Radian` is filled directly:
   ```lua
   local angle, axis = Ogre.Radian(), Ogre.Vector3()

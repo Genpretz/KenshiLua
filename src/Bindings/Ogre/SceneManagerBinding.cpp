@@ -21,6 +21,7 @@
 #include "Bindings/Ogre/MeshPtrBinding.h"
 #include "Bindings/Ogre/MovableObjectBinding.h"
 #include "Bindings/Ogre/NodeBinding.h"
+#include "Bindings/Ogre/ObjectMemoryManagerBinding.h"
 #include "Bindings/Ogre/PlaneBinding.h"
 #include "Bindings/Ogre/RenderQueueBinding.h"
 #include "Bindings/Ogre/RenderSystemBinding.h"
@@ -2157,6 +2158,26 @@ int SceneManagerBinding::destroyInstancedEntity(lua_State* L)
     return luaL_error(L, "Ogre::SceneManager::destroyInstancedEntity: %s", error.c_str());
 }
 
+// Ogre::SceneManager::createMovableObject(const Ogre::String & typeName, Ogre::ObjectMemoryManager * objectMemMgr, const Ogre::NameValuePairList * params = 0) -> Ogre::MovableObject *  [OgreSceneManager.h:2884, exported, args 2]
+int SceneManagerBinding::createMovableObject(lua_State* L)
+{
+    Ogre::SceneManager* self = SceneManagerBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        const char* typeName = luaL_checkstring(L, 2);
+        Ogre::ObjectMemoryManager* objectMemMgr = checkObject<Ogre::ObjectMemoryManager>(L, 3, ObjectMemoryManagerBinding::getMetatableName());
+        Ogre::MovableObject* result = self->createMovableObject(typeName, objectMemMgr);
+        OgreBindings::pushMovableObject(L, result);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::SceneManager::createMovableObject: %s", error.c_str());
+}
+
 // Ogre::SceneManager::hasMovableObject(Ogre::MovableObject * m) -> bool  [OgreSceneManager.h:2890, exported]
 int SceneManagerBinding::hasMovableObject(lua_State* L)
 {
@@ -2691,7 +2712,6 @@ Skipped methods needing manual binding:
   line 2787: void destroyStaticGeometry(...) - returns unbound Ogre type Ogre::StaticGeometry (tier 3)
   line 2791: void destroyAllStaticGeometry(...) - owned by the game's startup and shutdown
   line 2834: void destroyAllInstanceManagers(...) - owned by the game's startup and shutdown
-  line 2884: Ogre::MovableObject * createMovableObject(...) - unsupported arg type (Ogre::NameValuePairList)
   line 2904: void destroyAllMovableObjectsByType(...) - owned by the game's startup and shutdown
   line 2906: void destroyAllMovableObjects(...) - owned by the game's startup and shutdown
   line 2913: Ogre::SceneManager::MovableObjectIterator getMovableObjectIterator(...) - Ogre iterator type
@@ -2715,6 +2735,7 @@ Skipped methods needing manual binding:
   line 3192: Ogre::SceneManager::IlluminationRenderStage _getCurrentRenderStage(...) - internal API (underscore prefix)
   line 3219: void executeUserScalableTask(...) - returns unbound Ogre type UniformScalableTask (tier 3)
   line 3230: unsigned long _updateWorkerThread(...) - internal API (underscore prefix)
+  line 2884: Ogre::MovableObject * createMovableObject(...) - unsupported arg type (Ogre::NameValuePairList)
 */
 
 /*
@@ -2835,6 +2856,7 @@ void SceneManagerBinding::registerBinding(lua_State* L)
         { "getNumInstancesPerBatch", SceneManagerBinding::getNumInstancesPerBatch },
         { "createInstancedEntity", SceneManagerBinding::createInstancedEntity },
         { "destroyInstancedEntity", SceneManagerBinding::destroyInstancedEntity },
+        { "createMovableObject", SceneManagerBinding::createMovableObject },
         { "hasMovableObject", SceneManagerBinding::hasMovableObject },
         { "destroyMovableObject", SceneManagerBinding::destroyMovableObject },
         { "injectMovableObject", SceneManagerBinding::injectMovableObject },

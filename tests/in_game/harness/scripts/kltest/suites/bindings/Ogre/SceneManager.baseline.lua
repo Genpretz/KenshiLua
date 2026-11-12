@@ -22,6 +22,7 @@ local class = {
         { name = "createInstancedEntity", static = false },
         { name = "createLight", static = false },
         { name = "createManualObject", static = false },
+        { name = "createMovableObject", static = false },
         { name = "createSceneNode", static = false },
         { name = "destroyAnimation", static = false },
         { name = "destroyAnimationState", static = false },

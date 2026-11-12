@@ -298,6 +298,45 @@ int NodeBinding::cast(lua_State* L)
     return luaL_error(L, "Fx::Node::cast: %s", error.c_str());
 }
 
+// Fx::Node::isVisible(const Fx::Vector3f & point, Fx::Node::TransformSpace * space = 0) const -> bool  [Fx.h:122, inline, args 1]
+int NodeBinding::isVisible(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Vector3f point;
+        checkVector3(L, 2, point);
+        bool result = self->isVisible(point);
+        lua_pushboolean(L, result ? 1 : 0);
+        return 1;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::isVisible: %s", error.c_str());
+}
+
+// Fx::Node::view(const Fx::Vector3f & eye, const Fx::Angle * tilt = 0) const -> void  [Fx.h:123, inline, args 1]
+int NodeBinding::view(lua_State* L)
+{
+    Fx::Node* self = NodeBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        Fx::Vector3f eye;
+        checkVector3(L, 2, eye);
+        self->view(eye);
+        return 0;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Node::view: %s", error.c_str());
+}
+
 // Fx::Node::hit(const Fx::Vector3f & point) const -> std::pair<bool, Fx::Real>  [Fx.h:126, inline]
 int NodeBinding::hit(lua_State* L)
 {
@@ -465,8 +504,6 @@ Skipped methods needing manual binding:
   line 118: bool intersects(...) - out parameter (Fx::Real * distance)
   line 119: void getAxes(...) - out parameter (Fx::Vector3f & axis)
   line 121: void getExtents(...) - out parameter (Fx::Real & left)
-  line 122: bool isVisible(...) - out parameter (Fx::Node::TransformSpace * space)
-  line 123: void view(...) - out parameter (const Fx::Angle * tilt)
   line 124: void getCorners(...) - pointer not confirmed as one value (Fx::Vector3f * corners)
   line 125: bool hit(...) - out parameter (Fx::Real * distance)
   line 130: T * as(...) - template method
@@ -475,6 +512,8 @@ Skipped methods needing manual binding:
   line 133: void hiddenImpl(...) - macro-generated member (FX_DECLARE_IMPL)
   line 134: void _notifyMoved(...) - internal API (underscore prefix)
   line 110: void orient(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
+  line 122: bool isVisible(...) - out parameter (Fx::Node::TransformSpace * space)
+  line 123: void view(...) - out parameter (const Fx::Angle * tilt)
 */
 
 /*
@@ -507,6 +546,8 @@ void NodeBinding::registerBinding(lua_State* L)
         { "getParent", NodeBinding::getParent },
         { "getChild", NodeBinding::getChild },
         { "cast", NodeBinding::cast },
+        { "isVisible", NodeBinding::isVisible },
+        { "view", NodeBinding::view },
         { "hit", NodeBinding::hit },
         { "getName", NodeBinding::getName },
         { "setName", NodeBinding::setName },

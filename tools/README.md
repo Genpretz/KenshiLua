@@ -50,6 +50,11 @@ reference argument the callee only reads; and `after_call = { member = "statemen
 `[types.tables]` entry's `luals_literal` gives the plain Lua tables its reader also accepts, so the
 LuaLS definitions take `{x = 1, y = 2, z = 3}` where an `Ogre.Vector3` is expected; arguments of a
 value type also list the types C++ converts to it implicitly (`Ogre.Radian|Ogre.Degree`).
+A polymorphic push hook with `derived = true` also pushes every class derived from its type (MyGUI
+widgets), and `[rules] bind_macros` names macros whose members bind like any other (MyGUI's RTTI
+macros). A defaulted argument Lua cannot pass ends the Lua call there; the provenance line then ends
+in `, args N`, which the docs and LuaLS tools read. Overloads Lua cannot tell apart lose only the
+argument count where they collide.
 A `<Class>Binding.manual.cpp` companion next
 to a generated file is picked up by `emit --all`, which makes `Register.cpp` call its
 `registerManual_<Class>`.

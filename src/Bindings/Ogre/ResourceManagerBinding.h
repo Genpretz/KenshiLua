@@ -19,6 +19,7 @@ public:
 
     static int tostring(lua_State* L);
 
+    static int createResource(lua_State* L);
     static int setMemoryBudget(lua_State* L);
     static int getMemoryBudget(lua_State* L);
     static int getMemoryUsage(lua_State* L);
@@ -28,6 +29,8 @@ public:
     static int getResourceByName(lua_State* L);
     static int getByHandle(lua_State* L);
     static int resourceExists(lua_State* L);
+    static int prepare(lua_State* L);
+    static int load(lua_State* L);
     static int getLoadingOrder(lua_State* L);
     static int getResourceType(lua_State* L);
     static int setVerbose(lua_State* L);

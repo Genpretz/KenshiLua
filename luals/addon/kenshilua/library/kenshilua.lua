@@ -3038,704 +3038,6 @@ taskPriority = {
 --- Whether the widget is currently visible.
 ---@field visible boolean
 
---- Interactive clickable push-button widget that supports text captions, pressed and selected states, and state-dependent image skins.
----@class MyGUI.Button : MyGUI.Widget
---- Sets whether the button is in the selected or toggled-on state.
----@field setStateSelected fun(self: MyGUI.Button, selected: boolean)
---- Returns true if the button is currently in the selected or toggled-on state.
----@field getStateSelected fun(self: MyGUI.Button): boolean
---- Enables or disables image mode, where the button image changes dynamically based on state.
----@field setModeImage fun(self: MyGUI.Button, enabled: boolean)
---- Returns true if the button has image mode enabled.
----@field getModeImage fun(self: MyGUI.Button): boolean
---- Assigns an image resource name to the button for skinning or icon display.
----@field setImageResource fun(self: MyGUI.Button, resourceName: string)
---- Whether the button is in the selected or toggled-on state.
----@field stateSelected boolean
---- Alias of stateSelected.
----@field selected boolean
-
---- Text display widget for rendering single-line or multi-line formatted text with configurable fonts, alignment, colors, and shadow effects.
----@class MyGUI.TextBox : MyGUI.Widget
---- Returns the coordinate boundaries (left, top, width, height) of the rendered text region in pixels.
----@field getTextRegion fun(self: MyGUI.TextBox): integer, integer, integer, integer
---- Returns the measured dimensions (width, height) of the rendered text in pixels.
----@field getTextSize fun(self: MyGUI.TextBox): integer, integer
---- Sets the font resource name used to render the text.
----@field setFontName fun(self: MyGUI.TextBox, fontName: string)
---- Returns the font resource name used to render the text.
----@field getFontName fun(self: MyGUI.TextBox): string
---- Sets the font height in pixels.
----@field setFontHeight fun(self: MyGUI.TextBox, height: integer)
---- Returns the font height in pixels.
----@field getFontHeight fun(self: MyGUI.TextBox): integer
---- Sets the text alignment within the widget using MyGUI.Align flags.
----@field setTextAlign fun(self: MyGUI.TextBox, align: integer)
---- Returns the text alignment flags (MyGUI.Align) used by the widget.
----@field getTextAlign fun(self: MyGUI.TextBox): integer
---- Sets the foreground text colour.
----@field setTextColour fun(self: MyGUI.TextBox, colour: MyGUI.Colour)
---- Returns the foreground text colour, or nil if not set.
----@field getTextColour fun(self: MyGUI.TextBox): MyGUI.Colour|nil
---- Sets the caption text while replacing newline sequences ('\n') with line breaks and '#{Keyword}' with localized strings.
----@field setCaptionWithReplacing fun(self: MyGUI.TextBox, text: string)
---- Font resource name used to render text in this text box.
----@field fontName string
---- Height of the font in pixels.
----@field fontHeight integer
-
---- Interactive text input control supporting single-line and multi-line editing, password masking, text selection, scrolling, and clipboard operations.
----@class MyGUI.EditBox : MyGUI.TextBox
---- Returns the currently selected substring of text.
----@field getTextSelection fun(self: MyGUI.EditBox): string
---- Sets the start and end character indices of the selected text interval.
----@field setTextSelection fun(self: MyGUI.EditBox, startIndex: integer, endIndex: integer)
---- Deletes the currently selected text.
----@field deleteTextSelection fun(self: MyGUI.EditBox)
---- Returns true if any text is currently selected.
----@field isTextSelection fun(self: MyGUI.EditBox): boolean
---- Returns the zero-based character index of the start of the selection, or -1 if nothing is selected.
----@field getTextSelectionStart fun(self: MyGUI.EditBox): integer
---- Returns the zero-based character index of the end of the selection, or -1 if nothing is selected.
----@field getTextSelectionEnd fun(self: MyGUI.EditBox): integer
---- Returns the character length of the currently selected text.
----@field getTextSelectionLength fun(self: MyGUI.EditBox): integer
---- Returns a substring of characters including formatting tags starting from the specified index for count characters.
----@field getTextInterval fun(self: MyGUI.EditBox, startIndex: integer, count: integer): string
---- Sets the character position of the text caret cursor.
----@field setTextCursor fun(self: MyGUI.EditBox, position: integer)
---- Returns the character position of the text caret cursor.
----@field getTextCursor fun(self: MyGUI.EditBox): integer
---- Returns the total length of the text in characters, excluding formatting tags.
----@field getTextLength fun(self: MyGUI.EditBox): integer
---- Sets whether surplus characters push text off the left side of the edit field rather than being ignored.
----@field setOverflowToTheLeft fun(self: MyGUI.EditBox, enabled: boolean)
---- Returns true if surplus characters push text off the left side of the edit field.
----@field getOverflowToTheLeft fun(self: MyGUI.EditBox): boolean
---- Sets the maximum number of characters permitted in the edit field.
----@field setMaxTextLength fun(self: MyGUI.EditBox, length: integer)
---- Returns the maximum number of characters permitted in the edit field.
----@field getMaxTextLength fun(self: MyGUI.EditBox): integer
---- Enables or disables automatic word wrapping for multi-line text.
----@field setEditWordWrap fun(self: MyGUI.EditBox, enabled: boolean)
---- Returns true if word wrapping is enabled.
----@field getEditWordWrap fun(self: MyGUI.EditBox): boolean
---- Enables or disables read-only mode, which prevents editing while still permitting selection.
----@field setEditReadOnly fun(self: MyGUI.EditBox, readOnly: boolean)
---- Returns true if the edit box is in read-only mode.
----@field getEditReadOnly fun(self: MyGUI.EditBox): boolean
---- Enables or disables multi-line input mode allowing line breaks.
----@field setEditMultiLine fun(self: MyGUI.EditBox, multiLine: boolean)
---- Returns true if multi-line input mode is enabled.
----@field getEditMultiLine fun(self: MyGUI.EditBox): boolean
---- Enables or disables password masking mode.
----@field setEditPassword fun(self: MyGUI.EditBox, password: boolean)
---- Returns true if password masking mode is enabled.
----@field getEditPassword fun(self: MyGUI.EditBox): boolean
---- Enables or disables static text mode, which prevents both editing and selection.
----@field setEditStatic fun(self: MyGUI.EditBox, static: boolean)
---- Returns true if static text mode is enabled.
----@field getEditStatic fun(self: MyGUI.EditBox): boolean
---- Sets the character displayed in password mode. Uses the first byte of a non-empty string.
----@field setPasswordChar fun(self: MyGUI.EditBox, character: string)
---- Returns the character string used to mask text in password mode.
----@field getPasswordChar fun(self: MyGUI.EditBox): string
---- Sets the text content directly without parsing formatting or color tags.
----@field setOnlyText fun(self: MyGUI.EditBox, text: string)
---- Returns the plain text content with formatting and color tags stripped.
----@field getOnlyText fun(self: MyGUI.EditBox): string
---- Appends text to the end of the current content.
----@field addText fun(self: MyGUI.EditBox, text: string)
---- Inserts text at the specified character index, or at the end of the text if omitted.
----@field insertText fun(self: MyGUI.EditBox, text: string, index?: integer)
---- Erases the specified count of characters starting from the given character index.
----@field eraseText fun(self: MyGUI.EditBox, startIndex: integer, count?: integer)
---- Applies a color tint to the specified character interval in the text.
----@field setTextIntervalColour fun(self: MyGUI.EditBox, startIndex: integer, count: integer, colour: MyGUI.Colour)
---- Sets the text color applied to selected text.
----@field setTextSelectionColour fun(self: MyGUI.EditBox, colour: MyGUI.Colour)
---- Whether the edit box is read-only, preventing user editing while permitting selection.
----@field readOnly boolean
---- Whether multi-line text input mode is enabled.
----@field multiLine boolean
---- Whether automatic word wrapping is enabled.
----@field wordWrap boolean
-
---- Drop-down selection widget combining a text display or edit field with a collapsible list of selectable items.
----@class MyGUI.ComboBox : MyGUI.EditBox
---- Appends a new item with the specified label to the end of the drop-down list.
----@field addItem fun(self: MyGUI.ComboBox, name: string)
---- Returns the total number of items in the drop-down list.
----@field getItemCount fun(self: MyGUI.ComboBox): integer
---- Returns the label of the item at the specified zero-based index.
----@field getItemNameAt fun(self: MyGUI.ComboBox, index: integer): string
---- Selects the item at the specified zero-based index. Pass a negative index to clear the selection.
----@field setIndexSelected fun(self: MyGUI.ComboBox, index: integer)
---- Returns the zero-based index of the currently selected item, or -1 if nothing is selected.
----@field getIndexSelected fun(self: MyGUI.ComboBox): integer
---- Clears the current item selection.
----@field clearIndexSelected fun(self: MyGUI.ComboBox)
---- Inserts a new item with the specified label at the given zero-based index.
----@field insertItemAt fun(self: MyGUI.ComboBox, index: integer, name: string)
---- Removes the item at the specified zero-based index.
----@field removeItemAt fun(self: MyGUI.ComboBox, index: integer)
---- Removes all items from the drop-down list.
----@field removeAllItems fun(self: MyGUI.ComboBox)
---- Sets the label of the item at the specified zero-based index.
----@field setItemNameAt fun(self: MyGUI.ComboBox, index: integer, name: string)
---- Searches for an item matching the specified label and returns its zero-based index, or -1 when the item is not found.
----@field findItemIndexWith fun(self: MyGUI.ComboBox, name: string): integer
---- Scrolls the drop-down list so that the item at the specified index is visible.
----@field beginToItemAt fun(self: MyGUI.ComboBox, index: integer)
---- Scrolls the drop-down list to the first item.
----@field beginToItemFirst fun(self: MyGUI.ComboBox)
---- Scrolls the drop-down list to the last item.
----@field beginToItemLast fun(self: MyGUI.ComboBox)
---- Scrolls the drop-down list so that the currently selected item is visible.
----@field beginToItemSelected fun(self: MyGUI.ComboBox)
---- Enables or disables drop-down mode (when enabled, clicking the text field opens the list instead of editing).
----@field setComboModeDrop fun(self: MyGUI.ComboBox, dropMode: boolean)
---- Returns true if the combo box is in drop-down mode.
----@field getComboModeDrop fun(self: MyGUI.ComboBox): boolean
---- Enables or disables smooth fading animation when displaying the drop-down list.
----@field setSmoothShow fun(self: MyGUI.ComboBox, smooth: boolean)
---- Returns true if smooth show animation is enabled for the drop-down list.
----@field getSmoothShow fun(self: MyGUI.ComboBox): boolean
---- Sets the maximum visible height or length of the drop-down list in pixels.
----@field setMaxListLength fun(self: MyGUI.ComboBox, length: integer)
---- Returns the maximum visible height or length of the drop-down list in pixels.
----@field getMaxListLength fun(self: MyGUI.ComboBox): integer
---- Sets the direction in which the drop-down list appears (MyGUI.FlowDirection).
----@field setFlowDirection fun(self: MyGUI.ComboBox, direction: integer)
---- Returns the direction enum value in which the drop-down list appears.
----@field getFlowDirection fun(self: MyGUI.ComboBox): integer
---- Total number of items in the drop-down list. Read-only.
----@field itemCount integer
---- Read-only alias of itemCount.
----@field count integer
---- Zero-based index of the currently selected item, or -1 if nothing is selected.
----@field indexSelected integer
---- Alias of indexSelected.
----@field selectedIndex integer
---- Whether the combo box operates in drop-down list mode.
----@field comboModeDrop boolean
---- Alias of comboModeDrop.
----@field modeDrop boolean
-
---- Movable and resizable top-level window container widget with a title bar, borders, auto-alpha fading, and a client content area.
----@class MyGUI.Window : MyGUI.TextBox
---- Shows or hides the window smoothly using fade animation.
----@field setVisibleSmooth fun(self: MyGUI.Window, smooth: boolean)
---- Fades out and destroys the window widget smoothly.
----@field destroySmooth fun(self: MyGUI.Window)
---- Enables or disables automatic fading to lower opacity when the window loses mouse focus.
----@field setAutoAlpha fun(self: MyGUI.Window, enabled: boolean)
---- Returns true if auto-alpha fading on mouse focus loss is enabled.
----@field getAutoAlpha fun(self: MyGUI.Window): boolean
---- Enables or disables snapping to screen or parent container edges when dragging the window.
----@field setSnap fun(self: MyGUI.Window, enabled: boolean)
---- Returns true if window edge snapping is enabled.
----@field getSnap fun(self: MyGUI.Window): boolean
---- Enables or disables whether the window can be moved by dragging its title bar.
----@field setMovable fun(self: MyGUI.Window, movable: boolean)
---- Returns true if the window can be moved by dragging.
----@field getMovable fun(self: MyGUI.Window): boolean
---- Sets the minimum allowable dimensions (width, height) when resizing the window.
----@field setMinSize fun(self: MyGUI.Window, width: integer|MyGUI.IntSize, height?: integer)
---- Returns the minimum allowable dimensions (width, height) for resizing the window.
----@field getMinSize fun(self: MyGUI.Window): integer, integer
---- Sets the maximum allowable dimensions (width, height) when resizing the window.
----@field setMaxSize fun(self: MyGUI.Window, width: integer|MyGUI.IntSize, height?: integer)
---- Returns the maximum allowable dimensions (width, height) for resizing the window.
----@field getMaxSize fun(self: MyGUI.Window): integer, integer
---- Returns the current directional action scale (IntCoord) applied when moving or resizing the window, or nil if unavailable.
----@field getActionScale fun(self: MyGUI.Window): MyGUI.IntCoord|nil
---- Returns the child widget representing the window title or caption bar, or nil if unavailable.
----@field getCaptionWidget fun(self: MyGUI.Window): MyGUI.Widget|nil
---- Whether the window can be moved by dragging its title bar.
----@field movable boolean
---- Whether the window automatically reduces opacity when mouse focus is lost.
----@field autoAlpha boolean
---- Whether the window snaps to screen or parent boundaries when dragged.
----@field snap boolean
-
---- Scrollable vertical list widget for displaying and selecting items with support for scrolling, item lookup, and custom widgets.
----@class MyGUI.ListBox : MyGUI.Widget
---- Appends a new item with the specified label to the end of the list.
----@field addItem fun(self: MyGUI.ListBox, name: string)
---- Returns the label of the item at the specified zero-based index.
----@field getItemNameAt fun(self: MyGUI.ListBox, index: integer): string
---- Returns the total number of items in the list.
----@field getItemCount fun(self: MyGUI.ListBox): integer
---- Inserts a new item with the specified label at the given zero-based index.
----@field insertItemAt fun(self: MyGUI.ListBox, index: integer, name: string)
---- Removes the item at the specified zero-based index.
----@field removeItemAt fun(self: MyGUI.ListBox, index: integer)
---- Removes all items from the list.
----@field removeAllItems fun(self: MyGUI.ListBox)
---- Swaps the positions of the two items at the specified zero-based indices.
----@field swapItemsAt fun(self: MyGUI.ListBox, firstIndex: integer, secondIndex: integer)
---- Sets the label of the item at the specified zero-based index.
----@field setItemNameAt fun(self: MyGUI.ListBox, index: integer, name: string)
---- Returns the zero-based index of the currently selected item, or -1 when no item is selected.
----@field getIndexSelected fun(self: MyGUI.ListBox): integer
---- Selects the item at the specified zero-based index. Pass a negative index to clear the selection.
----@field setIndexSelected fun(self: MyGUI.ListBox, index: integer)
---- Clears the current item selection.
----@field clearIndexSelected fun(self: MyGUI.ListBox)
---- Searches for an item matching the specified label and returns its zero-based index, or -1 when the item is not found.
----@field findItemIndexWith fun(self: MyGUI.ListBox, name: string): integer
---- Scrolls the list so that the item at the specified index is visible.
----@field beginToItemAt fun(self: MyGUI.ListBox, index: integer)
---- Scrolls the list to display the first item.
----@field beginToItemFirst fun(self: MyGUI.ListBox)
---- Scrolls the list to display the last item.
----@field beginToItemLast fun(self: MyGUI.ListBox)
---- Scrolls the list so that the currently selected item is visible.
----@field beginToItemSelected fun(self: MyGUI.ListBox)
---- Returns true if the item at the specified index is currently visible within the list viewport.
----@field isItemVisibleAt fun(self: MyGUI.ListBox, index: integer, fill?: boolean): boolean
---- Returns true if the currently selected item is visible within the list viewport.
----@field isItemSelectedVisible fun(self: MyGUI.ListBox, fill?: boolean): boolean
---- Shows or hides the vertical scroll bar.
----@field setScrollVisible fun(self: MyGUI.ListBox, visible: boolean)
---- Sets the vertical scroll position of the list.
----@field setScrollPosition fun(self: MyGUI.ListBox, position: integer)
---- Calculates and returns the optimal height in pixels required to display all items without scrolling.
----@field getOptimalHeight fun(self: MyGUI.ListBox): integer
---- Returns the child widget representing the item at the specified index, or nil if not currently rendered.
----@field getWidgetByIndex fun(self: MyGUI.ListBox, index: integer): MyGUI.Widget|nil
---- Total number of items in the list. Read-only.
----@field itemCount integer
---- Read-only alias of itemCount.
----@field count integer
---- Zero-based index of the currently selected item, or -1 if nothing is selected.
----@field indexSelected integer
---- Alias of indexSelected.
----@field selectedIndex integer
-
---- Multi-page container widget that organizes child content pages under clickable tab buttons.
----@class MyGUI.TabControl : MyGUI.Widget
---- Returns total number of tab pages.
----@field getItemCount fun(self: MyGUI.TabControl): integer
---- Inserts a new tab page with caption at the specified index.
----@field insertItemAt fun(self: MyGUI.TabControl, index: integer, name: string): MyGUI.TabItem|nil
---- Appends a new tab page with caption to the tab control.
----@field addItem fun(self: MyGUI.TabControl, name: string): MyGUI.TabItem|nil
---- Removes tab page at the specified index.
----@field removeItemAt fun(self: MyGUI.TabControl, index: integer)
---- Removes all tab pages.
----@field removeAllItems fun(self: MyGUI.TabControl)
---- Returns header caption text of the tab page at index.
----@field getItemNameAt fun(self: MyGUI.TabControl, index: integer): string
---- Sets header caption text of the tab page at index.
----@field setItemNameAt fun(self: MyGUI.TabControl, index: integer, name: string)
---- Returns index of currently active tab page, or -1 when no tab is selected.
----@field getIndexSelected fun(self: MyGUI.TabControl): integer
---- Selects active tab page by index. Pass a negative index to clear the selection.
----@field setIndexSelected fun(self: MyGUI.TabControl, index: integer)
---- Deselects the currently active tab page.
----@field clearIndexSelected fun(self: MyGUI.TabControl)
---- Returns TabItem page widget at index, or nil if invalid.
----@field getItemAt fun(self: MyGUI.TabControl, index: integer): MyGUI.TabItem|nil
---- Returns currently selected TabItem page widget, or nil if none.
----@field getItemSelected fun(self: MyGUI.TabControl): MyGUI.TabItem|nil
---- Sets width in pixels of the tab button at index.
----@field setButtonWidthAt fun(self: MyGUI.TabControl, index: integer, width: integer)
---- Returns width in pixels of the tab button at index.
----@field getButtonWidthAt fun(self: MyGUI.TabControl, index: integer): integer
---- Sets default tab button width in pixels and disables automatic width calculation.
----@field setButtonDefaultWidth fun(self: MyGUI.TabControl, width: integer)
---- Returns default tab button width in pixels.
----@field getButtonDefaultWidth fun(self: MyGUI.TabControl): integer
---- Enables or disables automatic tab button width calculation based on caption text.
----@field setButtonAutoWidth fun(self: MyGUI.TabControl, autoWidth: boolean)
---- Returns whether tab buttons automatically adjust width to fit caption text.
----@field getButtonAutoWidth fun(self: MyGUI.TabControl): boolean
---- Enables or disables smooth fade transition when switching tab pages.
----@field setSmoothShow fun(self: MyGUI.TabControl, smooth: boolean)
---- Returns whether smooth fade transition is enabled when switching tab pages.
----@field getSmoothShow fun(self: MyGUI.TabControl): boolean
---- Read-only tab count.
----@field itemCount integer
---- Read-only alias of itemCount.
----@field count integer
---- Index of currently active tab page, or -1 when none is selected.
----@field indexSelected integer
---- Alias of indexSelected.
----@field selectedIndex integer
-
---- Multi-column tabular list widget supporting column headers, custom column widths, and tabular row and sub-item data.
----@class MyGUI.MultiListBox : MyGUI.Widget
---- Returns the total number of columns in the multi-list box.
----@field getColumnCount fun(self: MyGUI.MultiListBox): integer
---- Inserts a new column at the specified zero-based column index with a header name and optional width in pixels.
----@field insertColumnAt fun(self: MyGUI.MultiListBox, column: integer, name: string, width?: integer)
---- Appends a new column with the specified header name and optional width in pixels to the end of the column list.
----@field addColumn fun(self: MyGUI.MultiListBox, name: string, width?: integer)
---- Removes the column at the specified zero-based column index.
----@field removeColumnAt fun(self: MyGUI.MultiListBox, column: integer)
---- Removes all columns and their associated data from the multi-list box.
----@field removeAllColumns fun(self: MyGUI.MultiListBox)
---- Sets the header label of the column at the specified zero-based index.
----@field setColumnNameAt fun(self: MyGUI.MultiListBox, column: integer, name: string)
---- Sets the width in pixels of the column at the specified zero-based index.
----@field setColumnWidthAt fun(self: MyGUI.MultiListBox, column: integer, width: integer)
---- Returns the header label of the column at the specified zero-based index.
----@field getColumnNameAt fun(self: MyGUI.MultiListBox, column: integer): string
---- Returns the width in pixels of the column at the specified zero-based index.
----@field getColumnWidthAt fun(self: MyGUI.MultiListBox, column: integer): integer
---- Returns the total number of rows in the multi-list box.
----@field getItemCount fun(self: MyGUI.MultiListBox): integer
---- Inserts a new row with the specified primary column text at the given zero-based row index.
----@field insertItemAt fun(self: MyGUI.MultiListBox, index: integer, name: string)
---- Appends a new row with the specified primary column text to the end of the list.
----@field addItem fun(self: MyGUI.MultiListBox, name: string)
---- Removes the row at the specified zero-based row index.
----@field removeItemAt fun(self: MyGUI.MultiListBox, index: integer)
---- Removes all rows and sub-items from the multi-list box.
----@field removeAllItems fun(self: MyGUI.MultiListBox)
---- Swaps the positions of two rows at the specified zero-based indices.
----@field swapItemsAt fun(self: MyGUI.MultiListBox, firstIndex: integer, secondIndex: integer)
---- Sets the primary column text of the row at the specified zero-based row index.
----@field setItemNameAt fun(self: MyGUI.MultiListBox, index: integer, name: string)
---- Returns the primary column text of the row at the specified zero-based row index.
----@field getItemNameAt fun(self: MyGUI.MultiListBox, index: integer): string
---- Returns the zero-based index of the currently selected row, or -1 when no row is selected.
----@field getIndexSelected fun(self: MyGUI.MultiListBox): integer
---- Selects the row at the specified zero-based index. Pass a negative index to clear the selection.
----@field setIndexSelected fun(self: MyGUI.MultiListBox, index: integer)
---- Clears the current row selection.
----@field clearIndexSelected fun(self: MyGUI.MultiListBox)
---- Sets the cell text for the specified column and row indices.
----@field setSubItemNameAt fun(self: MyGUI.MultiListBox, column: integer, row: integer, name: string)
---- Returns the cell text at the specified column and row indices.
----@field getSubItemNameAt fun(self: MyGUI.MultiListBox, column: integer, row: integer): string
---- Searches the specified column for an item matching the given text and returns its zero-based row index, or -1 when the sub-item is not found.
----@field findSubItemWith fun(self: MyGUI.MultiListBox, column: integer, name: string): integer
---- Total number of rows in the multi-list box. Read-only.
----@field itemCount integer
---- Read-only alias of itemCount.
----@field count integer
---- Total number of columns in the multi-list box. Read-only.
----@field columnCount integer
---- Zero-based index of the currently selected row, or -1 if nothing is selected.
----@field indexSelected integer
---- Alias of indexSelected.
----@field selectedIndex integer
-
---- Widget representing a horizontal or vertical scroll bar with track slider and step buttons.
----@class MyGUI.ScrollBar : MyGUI.Widget
---- Sets the scroll range (maximum scroll units).
----@field setScrollRange fun(self: MyGUI.ScrollBar, range: integer)
---- Returns the scroll range.
----@field getScrollRange fun(self: MyGUI.ScrollBar): integer
---- Sets the current scroll position (value from 0 to range - 1).
----@field setScrollPosition fun(self: MyGUI.ScrollBar, position: integer)
---- Returns the current scroll position.
----@field getScrollPosition fun(self: MyGUI.ScrollBar): integer
---- Sets tracker step when scroll buttons are pressed.
----@field setScrollPage fun(self: MyGUI.ScrollBar, page: integer)
---- Returns tracker step when scroll buttons are pressed.
----@field getScrollPage fun(self: MyGUI.ScrollBar): integer
---- Sets tracker step when clicking directly on the scroll track line.
----@field setScrollViewPage fun(self: MyGUI.ScrollBar, page: integer)
---- Returns tracker step when clicking directly on the scroll track line.
----@field getScrollViewPage fun(self: MyGUI.ScrollBar): integer
---- Sets tracker step when mouse wheel is scrolled.
----@field setScrollWheelPage fun(self: MyGUI.ScrollBar, page: integer)
---- Returns tracker step when mouse wheel is scrolled.
----@field getScrollWheelPage fun(self: MyGUI.ScrollBar): integer
---- Sets whether the scroll bar is vertically oriented.
----@field setVerticalAlignment fun(self: MyGUI.ScrollBar, vertical: boolean)
---- Returns whether the scroll bar is vertically oriented.
----@field getVerticalAlignment fun(self: MyGUI.ScrollBar): boolean
---- Sets the slider track size in pixels.
----@field setTrackSize fun(self: MyGUI.ScrollBar, size: integer)
---- Returns the slider track size in pixels.
----@field getTrackSize fun(self: MyGUI.ScrollBar): integer
---- Sets the minimum track size in pixels.
----@field setMinTrackSize fun(self: MyGUI.ScrollBar, size: integer)
---- Returns the minimum track size in pixels.
----@field getMinTrackSize fun(self: MyGUI.ScrollBar): integer
---- Returns the size in pixels of the area where the scroll track moves.
----@field getLineSize fun(self: MyGUI.ScrollBar): integer
---- Enables or disables jumping the tracker directly to cursor position when clicking on the scroll track.
----@field setMoveToClick fun(self: MyGUI.ScrollBar, enabled: boolean)
---- Returns whether the tracker jumps to cursor position when clicking on the scroll track.
----@field getMoveToClick fun(self: MyGUI.ScrollBar): boolean
---- Enables or disables repeating button clicks at set intervals while held down.
----@field setRepeatEnabled fun(self: MyGUI.ScrollBar, enabled: boolean)
---- Returns whether repeating button clicks when held down is enabled.
----@field getRepeatEnabled fun(self: MyGUI.ScrollBar): boolean
---- Current scroll position (from 0 to range - 1).
----@field scrollPosition integer
---- Alias of scrollPosition.
----@field position integer
---- Total scroll range.
----@field scrollRange integer
---- Alias of scrollRange.
----@field range integer
-
---- Container widget that provides a scrollable viewport for content larger than its display area.
----@class MyGUI.ScrollView : MyGUI.Widget
---- Sets whether the horizontal scroll bar is shown when content exceeds viewport width.
----@field setVisibleHScroll fun(self: MyGUI.ScrollView, visible: boolean)
---- Returns whether the horizontal scroll bar visibility mode is enabled.
----@field isVisibleHScroll fun(self: MyGUI.ScrollView): boolean
---- Sets whether the vertical scroll bar is shown when content exceeds viewport height.
----@field setVisibleVScroll fun(self: MyGUI.ScrollView, visible: boolean)
---- Returns whether the vertical scroll bar visibility mode is enabled.
----@field isVisibleVScroll fun(self: MyGUI.ScrollView): boolean
---- Sets alignment of the interior canvas within the scroll view.
----@field setCanvasAlign fun(self: MyGUI.ScrollView, align: integer)
---- Returns alignment of the interior canvas within the scroll view.
----@field getCanvasAlign fun(self: MyGUI.ScrollView): integer
---- Sets width and height dimensions of the scrollable canvas.
----@field setCanvasSize fun(self: MyGUI.ScrollView, width: integer|MyGUI.IntSize, height?: integer)
---- Returns width and height dimensions of the scrollable canvas.
----@field getCanvasSize fun(self: MyGUI.ScrollView): integer, integer
---- Sets view scroll offset position.
----@field setViewOffset fun(self: MyGUI.ScrollView, x: integer|MyGUI.IntPoint, y?: integer)
---- Returns view scroll offset position.
----@field getViewOffset fun(self: MyGUI.ScrollView): integer, integer
---- Returns viewport coordinates (left, top, width, height) relative to the widget.
----@field getViewCoord fun(self: MyGUI.ScrollView): integer, integer, integer, integer
-
---- Visual indicator widget representing the progress of an operation or task.
----@class MyGUI.ProgressBar : MyGUI.Widget
---- Sets maximum progress range value.
----@field setProgressRange fun(self: MyGUI.ProgressBar, range: integer)
---- Returns maximum progress range value.
----@field getProgressRange fun(self: MyGUI.ProgressBar): integer
---- Sets current progress position value.
----@field setProgressPosition fun(self: MyGUI.ProgressBar, position: integer)
---- Returns current progress position value.
----@field getProgressPosition fun(self: MyGUI.ProgressBar): integer
---- Enables or disables smooth animated transition to target progress position.
----@field setProgressAutoTrack fun(self: MyGUI.ProgressBar, enabled: boolean)
---- Returns whether smooth tracking animation is enabled.
----@field getProgressAutoTrack fun(self: MyGUI.ProgressBar): boolean
---- Sets direction of progress fill using MyGUI.FlowDirection.
----@field setFlowDirection fun(self: MyGUI.ProgressBar, direction: integer)
---- Returns direction of progress fill using MyGUI.FlowDirection.
----@field getFlowDirection fun(self: MyGUI.ProgressBar): integer
---- Current progress position value.
----@field progressPosition integer
---- Alias of progressPosition.
----@field position integer
---- Maximum progress range value.
----@field progressRange integer
---- Alias of progressRange.
----@field range integer
-
---- Widget that renders static or animated 2D textures, tiled sprites, or image set resources.
----@class MyGUI.ImageBox : MyGUI.Widget
---- Sets texture file name or resource name to display.
----@field setImageTexture fun(self: MyGUI.ImageBox, texture: string)
---- Sets rectangular texture coordinates (left, top, width, height) from which tiles or subregions are sampled.
----@field setImageCoord fun(self: MyGUI.ImageBox, left: integer|MyGUI.IntCoord, top?: integer, width?: integer, height?: integer)
---- Sets width and height of an individual sprite tile within texture coordinate area.
----@field setImageTile fun(self: MyGUI.ImageBox, width: integer|MyGUI.IntSize, height?: integer)
---- Sets current tile index within tiled texture.
----@field setImageIndex fun(self: MyGUI.ImageBox, index: integer)
---- Returns current tile index.
----@field getImageIndex fun(self: MyGUI.ImageBox): integer
---- Returns total number of image items or sub-frames.
----@field getItemCount fun(self: MyGUI.ImageBox): integer
---- Selects active image item by index.
----@field setItemSelect fun(self: MyGUI.ImageBox, index: integer)
---- Returns index of currently selected image item.
----@field getItemSelect fun(self: MyGUI.ImageBox): integer
---- Clears currently selected image item.
----@field resetItemSelect fun(self: MyGUI.ImageBox)
---- Loads and selects an image resource by name, returning true if found.
----@field setItemResource fun(self: MyGUI.ImageBox, resourceName: string): boolean
---- Alias of setItemResource.
----@field setImageResource fun(self: MyGUI.ImageBox, resourceName: string): boolean
-
---- Container widget that supports drag-and-drop operations for child elements.
----@class MyGUI.DDContainer : MyGUI.Widget
---- Enables or disables drag-and-drop support on the container.
----@field setNeedDragDrop fun(self: MyGUI.DDContainer, needed: boolean)
---- Returns whether drag-and-drop support is enabled on the container.
----@field getNeedDragDrop fun(self: MyGUI.DDContainer): boolean
---- Aborts and resets any ongoing drag-and-drop operation.
----@field resetDrag fun(self: MyGUI.DDContainer)
-
---- Scrollable grid or list widget of customizable items supporting selection and drag-and-drop.
----@class MyGUI.ItemBox : MyGUI.DDContainer
---- Returns total number of items in the box.
----@field getItemCount fun(self: MyGUI.ItemBox): integer
---- Inserts a new item entry at the specified index.
----@field insertItemAt fun(self: MyGUI.ItemBox, index: integer)
---- Appends a new item entry to the end of the box.
----@field addItem fun(self: MyGUI.ItemBox)
---- Removes item entry at the specified index.
----@field removeItemAt fun(self: MyGUI.ItemBox, index: integer)
---- Removes all item entries from the box.
----@field removeAllItems fun(self: MyGUI.ItemBox)
---- Returns index of selected item, or -1 when no item is selected.
----@field getIndexSelected fun(self: MyGUI.ItemBox): integer
---- Selects item at index. Pass a negative index to clear the selection.
----@field setIndexSelected fun(self: MyGUI.ItemBox, index: integer)
---- Deselects the currently selected item.
----@field clearIndexSelected fun(self: MyGUI.ItemBox)
---- Forces a redraw and update of the item at the specified index.
----@field redrawItemAt fun(self: MyGUI.ItemBox, index: integer)
---- Forces a redraw and update of all visible items in the box.
----@field redrawAllItems fun(self: MyGUI.ItemBox)
---- Returns widget representation currently being dragged, or nil if none.
----@field getWidgetDrag fun(self: MyGUI.ItemBox): MyGUI.Widget|nil
---- Returns visible item widget at index, or nil if not visible or invalid.
----@field getWidgetByIndex fun(self: MyGUI.ItemBox, index: integer): MyGUI.Widget|nil
---- Returns item index corresponding to the given item widget, or -1 when the widget is not an item.
----@field getIndexByWidget fun(self: MyGUI.ItemBox, widget: MyGUI.Widget): integer
---- Resets the active item drag-and-drop state.
----@field resetDrag fun(self: MyGUI.ItemBox)
-
---- Widget that renders a dynamic procedural or user-managed texture with configurable resizing modes.
----@class MyGUI.Canvas : MyGUI.Widget
---- With width and height, creates an explicitly sized texture. With zero or one argument, the argument is the resize mode.
----@field createTexture fun(self: MyGUI.Canvas, widthOrMode?: integer, height?: integer, mode?: integer)
---- Destroys the backing texture and frees associated graphics resources.
----@field destroyTexture fun(self: MyGUI.Canvas)
---- Notifies listeners and redraws the canvas backing texture.
----@field updateTexture fun(self: MyGUI.Canvas)
---- Returns true if the backing texture has been created and currently exists.
----@field isTextureCreated fun(self: MyGUI.Canvas): boolean
---- Returns true if the canvas widget manages and owns the lifecycle of the backing texture.
----@field isTextureManaged fun(self: MyGUI.Canvas): boolean
---- Sets whether the canvas widget manages the lifecycle of the backing texture.
----@field setTextureManaged fun(self: MyGUI.Canvas, managed: boolean)
---- Returns the allocated hardware texture width in pixels.
----@field getTextureRealWidth fun(self: MyGUI.Canvas): integer
---- Returns the allocated hardware texture height in pixels.
----@field getTextureRealHeight fun(self: MyGUI.Canvas): integer
---- Returns the allocated hardware texture width and height in pixels.
----@field getTextureRealSize fun(self: MyGUI.Canvas): integer, integer
---- Returns the requested source content width of the texture in pixels.
----@field getTextureSrcWidth fun(self: MyGUI.Canvas): integer
---- Returns the requested source content height of the texture in pixels.
----@field getTextureSrcHeight fun(self: MyGUI.Canvas): integer
---- Returns the requested source content width and height in pixels.
----@field getTextureSrcSize fun(self: MyGUI.Canvas): integer, integer
---- Returns true if the allocated texture dimensions match the requested source dimensions exactly.
----@field isTextureSrcSize fun(self: MyGUI.Canvas): boolean
---- Returns the unique resource name of the canvas backing texture.
----@field getTextureName fun(self: MyGUI.Canvas): string
---- Returns the pixel format identifier of the canvas backing texture.
----@field getTextureFormat fun(self: MyGUI.Canvas): integer
---- Sets the texture resizing mode.
----@field setResizeMode fun(self: MyGUI.Canvas, mode: integer)
---- Returns the texture resizing mode.
----@field getResizeMode fun(self: MyGUI.Canvas): integer
-
---- Base menu widget providing hierarchical menu items, submenus, and selection handling.
----@class MyGUI.MenuControl : MyGUI.Widget
---- Returns total number of items in the menu.
----@field getItemCount fun(self: MyGUI.MenuControl): integer
---- Inserts a new menu item at the specified index.
----@field insertItemAt fun(self: MyGUI.MenuControl, index: integer, name: string, itemType?: integer, id?: string): MyGUI.MenuItem|nil
---- Appends a new menu item to the end of the menu.
----@field addItem fun(self: MyGUI.MenuControl, name: string, itemType?: integer, id?: string): MyGUI.MenuItem|nil
---- Removes the menu item at the specified index.
----@field removeItemAt fun(self: MyGUI.MenuControl, index: integer)
---- Removes all menu items.
----@field removeAllItems fun(self: MyGUI.MenuControl)
---- Returns display text of the menu item at the specified index.
----@field getItemNameAt fun(self: MyGUI.MenuControl, index: integer): string
---- Sets display text of the menu item at the specified index.
----@field setItemNameAt fun(self: MyGUI.MenuControl, index: integer, name: string)
---- Returns unique string identifier of the menu item at the specified index.
----@field getItemIdAt fun(self: MyGUI.MenuControl, index: integer): string
---- Sets unique string identifier of the menu item at the specified index.
----@field setItemIdAt fun(self: MyGUI.MenuControl, index: integer, id: string)
---- Returns MenuItem widget at the specified index, or nil if invalid.
----@field getItemAt fun(self: MyGUI.MenuControl, index: integer): MyGUI.MenuItem|nil
---- Returns MenuItem widget matching the given string identifier, or nil if not found.
----@field getItemById fun(self: MyGUI.MenuControl, id: string): MyGUI.MenuItem|nil
---- Returns index of the menu item, or -1 when the item is not in this menu.
----@field getItemIndex fun(self: MyGUI.MenuControl, item: MyGUI.MenuItem): integer
---- Returns index of the menu item with the given ID, or -1 when the ID is not found.
----@field getItemIndexById fun(self: MyGUI.MenuControl, id: string): integer
---- Returns index of the first menu item with matching text, or -1 when the item is not found.
----@field findItemIndexWith fun(self: MyGUI.MenuControl, name: string): integer
---- Associates arbitrary user string data with the menu item at the specified index.
----@field setItemDataAt fun(self: MyGUI.MenuControl, index: integer, data: string)
---- Clears user data from the menu item at the specified index.
----@field clearItemDataAt fun(self: MyGUI.MenuControl, index: integer)
---- Sets menu item type for the item at the specified index.
----@field setItemTypeAt fun(self: MyGUI.MenuControl, index: integer, itemType: integer)
---- Returns menu item type for the item at the specified index.
----@field getItemTypeAt fun(self: MyGUI.MenuControl, index: integer): integer
---- Shows or hides submenu popup for the item at the specified index.
----@field setItemChildVisibleAt fun(self: MyGUI.MenuControl, index: integer, visible: boolean)
---- Creates and attaches a submenu MenuControl to the item at the specified index.
----@field createItemChildAt fun(self: MyGUI.MenuControl, index: integer): MyGUI.MenuControl|nil
---- Enables or disables accepting clicks on items that have submenus to trigger events and close the menu.
----@field setPopupAccept fun(self: MyGUI.MenuControl, enabled: boolean)
---- Returns whether clicking items with submenus generates accept events and closes the menu.
----@field getPopupAccept fun(self: MyGUI.MenuControl): boolean
---- Alias of setPopupAccept.
----@field setPopupMode fun(self: MyGUI.MenuControl, enabled: boolean)
---- Alias of getPopupAccept.
----@field getPopupMode fun(self: MyGUI.MenuControl): boolean
---- Sets whether menu items are laid out vertically.
----@field setVerticalAlignment fun(self: MyGUI.MenuControl, vertical: boolean)
---- Returns whether menu items are laid out vertically.
----@field getVerticalAlignment fun(self: MyGUI.MenuControl): boolean
-
---- Horizontal top-level menu bar widget displaying a strip of menu headers.
----@class MyGUI.MenuBar : MyGUI.MenuControl
-
---- Floating popup context menu widget displayed on demand.
----@class MyGUI.PopupMenu : MyGUI.MenuControl
-
---- Page sheet widget representing a single tab page within a TabControl.
----@class MyGUI.TabItem : MyGUI.TextBox
---- Sets width in pixels for this tab sheet's corresponding header button.
----@field setButtonWidth fun(self: MyGUI.TabItem, width?: integer)
-
---- Interactive menu item button widget contained within a MenuControl, supporting check states, IDs, and submenus.
----@class MyGUI.MenuItem : MyGUI.Button
---- Sets display text of the menu item.
----@field setItemName fun(self: MyGUI.MenuItem, name: string)
---- Returns display text of the menu item.
----@field getItemName fun(self: MyGUI.MenuItem): string
---- Sets unique string identifier of the menu item.
----@field setItemId fun(self: MyGUI.MenuItem, id: string)
---- Returns unique string identifier of the menu item.
----@field getItemId fun(self: MyGUI.MenuItem): string
---- Sets menu item type using MyGUI.MenuItemType.
----@field setItemType fun(self: MyGUI.MenuItem, itemType: integer)
---- Returns menu item type using MyGUI.MenuItemType.
----@field getItemType fun(self: MyGUI.MenuItem): integer
---- Sets user string data associated with this menu item.
----@field setItemData fun(self: MyGUI.MenuItem, data: string)
---- Clears user data associated with this menu item.
----@field clearItemData fun(self: MyGUI.MenuItem)
---- Returns 0-based index of this item in its parent menu, or -1 when the item is not attached to a menu.
----@field getItemIndex fun(self: MyGUI.MenuItem): integer
---- Creates and attaches a submenu MenuControl for this item, or returns nil on failure.
----@field createItemChild fun(self: MyGUI.MenuItem): MyGUI.MenuControl|nil
---- Removes and destroys child submenu attached to this menu item.
----@field removeItemChild fun(self: MyGUI.MenuItem)
---- Returns child submenu MenuControl attached to this menu item, or nil if none.
----@field getItemChild fun(self: MyGUI.MenuItem): MyGUI.MenuControl|nil
---- Shows or hides child submenu attached to this menu item.
----@field setItemChildVisible fun(self: MyGUI.MenuItem, visible: boolean)
---- Sets checkmark state for checkable menu items.
----@field setItemChecked fun(self: MyGUI.MenuItem, checked: boolean)
---- Returns whether this menu item is currently checked.
----@field getItemChecked fun(self: MyGUI.MenuItem): boolean
---- Display text of the menu item.
----@field itemName string
---- Unique string identifier of the menu item.
----@field itemId string
---- Checkmark state for checkable menu items.
----@field checked boolean
-
 --- Global MyGUI API table providing widget factory functions, layout loading, mouse pointer controls, clipboard utilities, screen dimensions, and access to core submodules.
 ---@class MyGUI.Api
 --- Creates a Button widget with integer pixel coordinates.
@@ -3846,6 +3148,27 @@ taskPriority = {
 ---@field SkinManager MyGUI.SkinManagerStatics
 --- Singleton manager managing UI rendering layers and widget z-ordering.
 ---@field LayerManager MyGUI.LayerManagerStatics
+---@field Button MyGUI.ButtonStatics
+---@field Canvas MyGUI.CanvasStatics
+---@field ComboBox MyGUI.ComboBoxStatics
+---@field DDContainer MyGUI.DDContainerStatics
+---@field EditBox MyGUI.EditBoxStatics
+---@field ILayer MyGUI.ILayerStatics
+---@field ImageBox MyGUI.ImageBoxStatics
+---@field ItemBox MyGUI.ItemBoxStatics
+---@field ListBox MyGUI.ListBoxStatics
+---@field MenuBar MyGUI.MenuBarStatics
+---@field MenuControl MyGUI.MenuControlStatics
+---@field MenuItem MyGUI.MenuItemStatics
+---@field MultiListBox MyGUI.MultiListBoxStatics
+---@field PopupMenu MyGUI.PopupMenuStatics
+---@field ProgressBar MyGUI.ProgressBarStatics
+---@field ScrollBar MyGUI.ScrollBarStatics
+---@field ScrollView MyGUI.ScrollViewStatics
+---@field TabControl MyGUI.TabControlStatics
+---@field TabItem MyGUI.TabItemStatics
+---@field TextBox MyGUI.TextBoxStatics
+---@field Window MyGUI.WindowStatics
 --- Nested enum table `MyGUI.Align`.
 ---@field Align MyGUI.Align
 --- Nested enum table `MyGUI.DDItemState`.
@@ -11354,6 +10677,8 @@ taskPriority = {
 ---@class MyGUI
 --- Nested enum table `MyGUI.Align`.
 ---@field Align MyGUI.Align
+--- Nested enum table `MyGUI.Canvas`.
+---@field Canvas MyGUI.Canvas
 --- Nested enum table `MyGUI.DDItemState`.
 ---@field DDItemState MyGUI.DDItemState
 --- Nested enum table `MyGUI.FlowDirection`.
@@ -14119,6 +13444,23 @@ taskPriority = {
 --- The set (OgreUnorderedSet<GameData>) of building GameData entries eligible to be replaced.
 ---@field toReplace OgreUnorderedSet<GameData>
 
+--- Interactive clickable push-button widget that supports text captions, pressed and selected states, and state-dependent image skins.
+---@class MyGUI.Button : MyGUI.TextBox
+---@field getTypeName fun(self: MyGUI.Button): string
+--- Sets whether the button is in the selected or toggled-on state.
+---@field setStateSelected fun(self: MyGUI.Button, _value: boolean)
+--- Returns true if the button is currently in the selected or toggled-on state.
+---@field getStateSelected fun(self: MyGUI.Button): boolean
+--- Enables or disables image mode, where the button image changes dynamically based on state.
+---@field setModeImage fun(self: MyGUI.Button, _value: boolean)
+--- Returns true if the button has image mode enabled.
+---@field getModeImage fun(self: MyGUI.Button): boolean
+--- Assigns an image resource name to the button for skinning or icon display.
+---@field setImageResource fun(self: MyGUI.Button, _name: string)
+---@field setImageGroup fun(self: MyGUI.Button, _name: string)
+---@field setImageName fun(self: MyGUI.Button, _name: string)
+---@field getClassTypeName fun(): string
+
 --- Engine class `Ogre.Camera`.
 ---@class Ogre.Camera : Ogre.Frustum
 ---@field getSceneManager fun(self: Ogre.Camera): Ogre.SceneManager|nil
@@ -14418,6 +13760,55 @@ taskPriority = {
 ---@field target hand
 --- Scheduled game time (`TimeOfDay`) when the campaign should begin.
 ---@field timeToStart TimeOfDay
+
+--- Widget that renders a dynamic procedural or user-managed texture with configurable resizing modes.
+---@class MyGUI.Canvas : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.Canvas): string
+--- With width and height, creates an explicitly sized texture. With zero or one argument, the argument is the resize mode.
+---@field createTexture (fun(self: MyGUI.Canvas, _resizeMode: MyGUI.Canvas.TextureResizeMode, _usage?: MyGUI.TextureUsage, _format?: MyGUI.PixelFormat))|(fun(self: MyGUI.Canvas, _size: MyGUI.IntSize, _resizeMode: MyGUI.Canvas.TextureResizeMode, _usage?: MyGUI.TextureUsage, _format?: MyGUI.PixelFormat))|(fun(self: MyGUI.Canvas, _width: integer, _height: integer, _resizeMode: MyGUI.Canvas.TextureResizeMode, _usage?: MyGUI.TextureUsage, _format?: MyGUI.PixelFormat))
+--- Destroys the backing texture and frees associated graphics resources.
+---@field destroyTexture fun(self: MyGUI.Canvas)
+--- Notifies listeners and redraws the canvas backing texture.
+---@field updateTexture fun(self: MyGUI.Canvas)
+---@field unlock fun(self: MyGUI.Canvas)
+---@field isLocked fun(self: MyGUI.Canvas): boolean
+--- Returns the allocated hardware texture width in pixels.
+---@field getTextureRealWidth fun(self: MyGUI.Canvas): integer
+--- Returns the allocated hardware texture height in pixels.
+---@field getTextureRealHeight fun(self: MyGUI.Canvas): integer
+--- Returns the allocated hardware texture width and height in pixels.
+---@field getTextureRealSize fun(self: MyGUI.Canvas): MyGUI.IntSize
+--- Returns the requested source content width of the texture in pixels.
+---@field getTextureSrcWidth fun(self: MyGUI.Canvas): integer
+--- Returns the requested source content height of the texture in pixels.
+---@field getTextureSrcHeight fun(self: MyGUI.Canvas): integer
+--- Returns the requested source content width and height in pixels.
+---@field getTextureSrcSize fun(self: MyGUI.Canvas): MyGUI.IntSize
+--- Returns the pixel format identifier of the canvas backing texture.
+---@field getTextureFormat fun(self: MyGUI.Canvas): MyGUI.PixelFormat
+--- Returns the unique resource name of the canvas backing texture.
+---@field getTextureName fun(self: MyGUI.Canvas): string
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.Canvas, _value: MyGUI.IntSize))|(fun(self: MyGUI.Canvas, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.Canvas, _value: MyGUI.IntCoord))|(fun(self: MyGUI.Canvas, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Returns the texture resizing mode.
+---@field getResizeMode fun(self: MyGUI.Canvas): MyGUI.Canvas.TextureResizeMode
+--- Sets the texture resizing mode.
+---@field setResizeMode fun(self: MyGUI.Canvas, _value: MyGUI.Canvas.TextureResizeMode)
+--- Returns true if the allocated texture dimensions match the requested source dimensions exactly.
+---@field isTextureSrcSize fun(self: MyGUI.Canvas): boolean
+--- Returns true if the backing texture has been created and currently exists.
+---@field isTextureCreated fun(self: MyGUI.Canvas): boolean
+--- Returns true if the canvas widget manages and owns the lifecycle of the backing texture.
+---@field isTextureManaged fun(self: MyGUI.Canvas): boolean
+--- Sets whether the canvas widget manages the lifecycle of the backing texture.
+---@field setTextureManaged fun(self: MyGUI.Canvas, _value: boolean)
+---@field getClassTypeName fun(): string
+---@field getDefaultTextureUsage fun(): MyGUI.TextureUsage
+---@field getDefaultTextureFormat fun(): MyGUI.PixelFormat
+--- Nested enum table `MyGUI.Canvas.TextureResizeMode`.
+---@field TextureResizeMode MyGUI.Canvas.TextureResizeMode
 
 --- Character movement and pathfinding controller. Extends AbstractMovementBase with Havok character collision, animation tracking, ground tracing, formations, and combat positioning.
 ---@class CharMovement : AbstractMovementBase
@@ -15413,6 +14804,58 @@ taskPriority = {
 --- True if executable while recovering from stagger.
 ---@field stumbleDodge boolean
 
+--- Drop-down selection widget combining a text display or edit field with a collapsible list of selectable items.
+---@class MyGUI.ComboBox : MyGUI.EditBox
+---@field getTypeName fun(self: MyGUI.ComboBox): string
+--- Returns the total number of items in the drop-down list.
+---@field getItemCount fun(self: MyGUI.ComboBox): integer
+--- Inserts a new item with the specified label at the given zero-based index.
+---@field insertItemAt fun(self: MyGUI.ComboBox, _index: integer, _name: string)
+--- Appends a new item with the specified label to the end of the drop-down list.
+---@field addItem fun(self: MyGUI.ComboBox, _name: string)
+--- Removes the item at the specified zero-based index.
+---@field removeItemAt fun(self: MyGUI.ComboBox, _index: integer)
+--- Removes all items from the drop-down list.
+---@field removeAllItems fun(self: MyGUI.ComboBox)
+--- Searches for an item matching the specified label and returns its zero-based index, or -1 when the item is not found.
+---@field findItemIndexWith fun(self: MyGUI.ComboBox, _name: string): integer
+--- Returns the zero-based index of the currently selected item, or -1 if nothing is selected.
+---@field getIndexSelected fun(self: MyGUI.ComboBox): integer
+--- Selects the item at the specified zero-based index. Pass a negative index to clear the selection.
+---@field setIndexSelected fun(self: MyGUI.ComboBox, _index: integer)
+--- Clears the current item selection.
+---@field clearIndexSelected fun(self: MyGUI.ComboBox)
+---@field clearItemDataAt fun(self: MyGUI.ComboBox, _index: integer)
+--- Sets the label of the item at the specified zero-based index.
+---@field setItemNameAt fun(self: MyGUI.ComboBox, _index: integer, _name: string)
+--- Returns the label of the item at the specified zero-based index.
+---@field getItemNameAt fun(self: MyGUI.ComboBox, _index: integer): string
+--- Scrolls the drop-down list so that the item at the specified index is visible.
+---@field beginToItemAt fun(self: MyGUI.ComboBox, _index: integer)
+--- Scrolls the drop-down list to the first item.
+---@field beginToItemFirst fun(self: MyGUI.ComboBox)
+--- Scrolls the drop-down list to the last item.
+---@field beginToItemLast fun(self: MyGUI.ComboBox)
+--- Scrolls the drop-down list so that the currently selected item is visible.
+---@field beginToItemSelected fun(self: MyGUI.ComboBox)
+--- Enables or disables drop-down mode (when enabled, clicking the text field opens the list instead of editing).
+---@field setComboModeDrop fun(self: MyGUI.ComboBox, _value: boolean)
+--- Returns true if the combo box is in drop-down mode.
+---@field getComboModeDrop fun(self: MyGUI.ComboBox): boolean
+--- Enables or disables smooth fading animation when displaying the drop-down list.
+---@field setSmoothShow fun(self: MyGUI.ComboBox, _value: boolean)
+--- Returns true if smooth show animation is enabled for the drop-down list.
+---@field getSmoothShow fun(self: MyGUI.ComboBox): boolean
+--- Sets the maximum visible height or length of the drop-down list in pixels.
+---@field setMaxListLength fun(self: MyGUI.ComboBox, _value: integer)
+--- Returns the maximum visible height or length of the drop-down list in pixels.
+---@field getMaxListLength fun(self: MyGUI.ComboBox): integer
+--- Sets the direction in which the drop-down list appears (MyGUI.FlowDirection).
+---@field setFlowDirection fun(self: MyGUI.ComboBox, _value: MyGUI.FlowDirection)
+--- Returns the direction enum value in which the drop-down list appears.
+---@field getFlowDirection fun(self: MyGUI.ComboBox): MyGUI.FlowDirection
+---@field getClassTypeName fun(): string
+
 --- Engine class `Ogre.CompositorWorkspace`.
 ---@class Ogre.CompositorWorkspace
 ---@field isValid fun(self: Ogre.CompositorWorkspace): boolean
@@ -15818,6 +15261,17 @@ taskPriority = {
 ---@field createItemEntityCallback_Equipping fun(self: Crossbow, ent?: Ogre.Entity|nil, node?: Ogre.SceneNode|nil)
 --- Ranged weapon runtime attributes.
 ---@field gunClass lightuserdata
+
+--- Container widget that supports drag-and-drop operations for child elements.
+---@class MyGUI.DDContainer : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.DDContainer): string
+--- Enables or disables drag-and-drop support on the container.
+---@field setNeedDragDrop fun(self: MyGUI.DDContainer, _value: boolean)
+--- Returns whether drag-and-drop support is enabled on the container.
+---@field getNeedDragDrop fun(self: MyGUI.DDContainer): boolean
+--- Aborts and resets any ongoing drag-and-drop operation.
+---@field resetDrag fun(self: MyGUI.DDContainer)
+---@field getClassTypeName fun(): string
 
 --- The `Damages` struct is Kenshi's core value-type data structure representing multi-channel physical trauma payloads. It is constructed during combat attacks, passed across animation hit callbacks, mitigated by armour calculations, and applied to character anatomical health systems.
 ---@class Damages
@@ -16443,6 +15897,117 @@ taskPriority = {
 ---@field maxPoint number
 --- Available clearance distance on the right side of the path node.
 ---@field rightClearance number
+
+--- Interactive text input control supporting single-line and multi-line editing, password masking, text selection, scrolling, and clipboard operations.
+---@class MyGUI.EditBox : MyGUI.TextBox
+---@field getTypeName fun(self: MyGUI.EditBox): string
+--- Applies a color tint to the specified character interval in the text.
+---@field setTextIntervalColour fun(self: MyGUI.EditBox, _start: integer, _count: integer, _colour: MyGUI.Colour)
+--- Returns the zero-based character index of the start of the selection, or -1 if nothing is selected.
+---@field getTextSelectionStart fun(self: MyGUI.EditBox): integer
+--- Returns the zero-based character index of the end of the selection, or -1 if nothing is selected.
+---@field getTextSelectionEnd fun(self: MyGUI.EditBox): integer
+--- Returns the character length of the currently selected text.
+---@field getTextSelectionLength fun(self: MyGUI.EditBox): integer
+--- Returns a substring of characters including formatting tags starting from the specified index for count characters.
+---@field getTextInterval fun(self: MyGUI.EditBox, _start: integer, _count: integer): string
+--- Sets the start and end character indices of the selected text interval.
+---@field setTextSelection fun(self: MyGUI.EditBox, _start: integer, _end: integer)
+--- Deletes the currently selected text.
+---@field deleteTextSelection fun(self: MyGUI.EditBox)
+--- Returns the currently selected substring of text.
+---@field getTextSelection fun(self: MyGUI.EditBox): string
+--- Returns true if any text is currently selected.
+---@field isTextSelection fun(self: MyGUI.EditBox): boolean
+--- Sets the text color applied to selected text.
+---@field setTextSelectionColour fun(self: MyGUI.EditBox, _value: MyGUI.Colour)
+--- Sets the character position of the text caret cursor.
+---@field setTextCursor fun(self: MyGUI.EditBox, _index: integer)
+--- Returns the character position of the text caret cursor.
+---@field getTextCursor fun(self: MyGUI.EditBox): integer
+--- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
+---@field setCaption fun(self: MyGUI.EditBox, _value: string)
+--- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
+---@field getCaption fun(self: MyGUI.EditBox): string
+--- Sets the text content directly without parsing formatting or color tags.
+---@field setOnlyText fun(self: MyGUI.EditBox, _value: string)
+--- Returns the plain text content with formatting and color tags stripped.
+---@field getOnlyText fun(self: MyGUI.EditBox): string
+--- Returns the total length of the text in characters, excluding formatting tags.
+---@field getTextLength fun(self: MyGUI.EditBox): integer
+--- Sets whether surplus characters push text off the left side of the edit field rather than being ignored.
+---@field setOverflowToTheLeft fun(self: MyGUI.EditBox, _value: boolean)
+--- Returns true if surplus characters push text off the left side of the edit field.
+---@field getOverflowToTheLeft fun(self: MyGUI.EditBox): boolean
+--- Sets the maximum number of characters permitted in the edit field.
+---@field setMaxTextLength fun(self: MyGUI.EditBox, _value: integer)
+--- Returns the maximum number of characters permitted in the edit field.
+---@field getMaxTextLength fun(self: MyGUI.EditBox): integer
+--- Inserts text at the specified character index, or at the end of the text if omitted.
+---@field insertText fun(self: MyGUI.EditBox, _text: string, _index?: integer)
+--- Appends text to the end of the current content.
+---@field addText fun(self: MyGUI.EditBox, _text: string)
+--- Erases the specified count of characters starting from the given character index.
+---@field eraseText fun(self: MyGUI.EditBox, _start: integer, _count?: integer)
+--- Enables or disables read-only mode, which prevents editing while still permitting selection.
+---@field setEditReadOnly fun(self: MyGUI.EditBox, _value: boolean)
+--- Returns true if the edit box is in read-only mode.
+---@field getEditReadOnly fun(self: MyGUI.EditBox): boolean
+--- Enables or disables password masking mode.
+---@field setEditPassword fun(self: MyGUI.EditBox, _value: boolean)
+--- Returns true if password masking mode is enabled.
+---@field getEditPassword fun(self: MyGUI.EditBox): boolean
+--- Enables or disables multi-line input mode allowing line breaks.
+---@field setEditMultiLine fun(self: MyGUI.EditBox, _value: boolean)
+--- Returns true if multi-line input mode is enabled.
+---@field getEditMultiLine fun(self: MyGUI.EditBox): boolean
+--- Enables or disables static text mode, which prevents both editing and selection.
+---@field setEditStatic fun(self: MyGUI.EditBox, _value: boolean)
+--- Returns true if static text mode is enabled.
+---@field getEditStatic fun(self: MyGUI.EditBox): boolean
+--- Sets the character displayed in password mode. Uses the first byte of a non-empty string.
+---@field setPasswordChar (fun(self: MyGUI.EditBox, _char: string))|(fun(self: MyGUI.EditBox, _value: integer))
+--- Returns the character string used to mask text in password mode.
+---@field getPasswordChar fun(self: MyGUI.EditBox): integer
+--- Enables or disables automatic word wrapping for multi-line text.
+---@field setEditWordWrap fun(self: MyGUI.EditBox, _value: boolean)
+--- Returns true if word wrapping is enabled.
+---@field getEditWordWrap fun(self: MyGUI.EditBox): boolean
+---@field setTabPrinting fun(self: MyGUI.EditBox, _value: boolean)
+---@field getTabPrinting fun(self: MyGUI.EditBox): boolean
+---@field getInvertSelected fun(self: MyGUI.EditBox): boolean
+---@field setInvertSelected fun(self: MyGUI.EditBox, _value: boolean)
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.EditBox, _value: MyGUI.IntPoint))|(fun(self: MyGUI.EditBox, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.EditBox, _value: MyGUI.IntSize))|(fun(self: MyGUI.EditBox, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.EditBox, _value: MyGUI.IntCoord))|(fun(self: MyGUI.EditBox, _left: integer, _top: integer, _width: integer, _height: integer))
+---@field setVisibleVScroll fun(self: MyGUI.EditBox, _value: boolean)
+---@field isVisibleVScroll fun(self: MyGUI.EditBox): boolean
+---@field getVScrollRange fun(self: MyGUI.EditBox): integer
+---@field getVScrollPosition fun(self: MyGUI.EditBox): integer
+---@field setVScrollPosition fun(self: MyGUI.EditBox, _index: integer)
+---@field setVisibleHScroll fun(self: MyGUI.EditBox, _value: boolean)
+---@field isVisibleHScroll fun(self: MyGUI.EditBox): boolean
+---@field getHScrollRange fun(self: MyGUI.EditBox): integer
+---@field getHScrollPosition fun(self: MyGUI.EditBox): integer
+---@field setHScrollPosition fun(self: MyGUI.EditBox, _index: integer)
+--- Inherited API from `MyGUI.TextBox`. Sets the font resource name used to render the text.
+---@field setFontName fun(self: MyGUI.EditBox, _value: string)
+--- Inherited API from `MyGUI.TextBox`. Sets the font height in pixels.
+---@field setFontHeight fun(self: MyGUI.EditBox, _value: integer)
+--- Inherited API from `MyGUI.TextBox`. Sets the text alignment within the widget using MyGUI.Align flags.
+---@field setTextAlign fun(self: MyGUI.EditBox, _value: MyGUI.Align)
+--- Inherited API from `MyGUI.TextBox`. Sets the foreground text colour.
+---@field setTextColour fun(self: MyGUI.EditBox, _value: MyGUI.Colour)
+--- Inherited API from `MyGUI.TextBox`. Returns the coordinate boundaries (left, top, width, height) of the rendered text region in pixels.
+---@field getTextRegion fun(self: MyGUI.EditBox): MyGUI.IntCoord
+--- Inherited API from `MyGUI.TextBox`. Returns the measured dimensions (width, height) of the rendered text in pixels.
+---@field getTextSize fun(self: MyGUI.EditBox): MyGUI.IntSize
+---@field setTextShadowColour fun(self: MyGUI.EditBox, _value: MyGUI.Colour)
+---@field setTextShadow fun(self: MyGUI.EditBox, _value: boolean)
+---@field getClassTypeName fun(): string
 
 --- Represents vegetation and foliage mesh spawn configuration and runtime entity template data in the foliage rendering system.
 ---@class EntData
@@ -17869,6 +17434,7 @@ taskPriority = {
 
 --- A layer widgets are drawn on, borrowed from the LayerManager.
 ---@class MyGUI.ILayer
+---@field getTypeName fun(self: MyGUI.ILayer): string
 --- Returns the layer's name.
 ---@field getName fun(self: MyGUI.ILayer): string
 --- Returns the number of item nodes on the layer.
@@ -17877,6 +17443,7 @@ taskPriority = {
 ---@field getPosition fun(self: MyGUI.ILayer, _left: integer, _top: integer): MyGUI.IntPoint
 --- Returns the layer's size.
 ---@field getSize fun(self: MyGUI.ILayer): MyGUI.IntSize
+---@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.IdString`.
 ---@class Ogre.IdString
@@ -17891,6 +17458,49 @@ taskPriority = {
 
 --- Engine class `Ogre.Image`.
 ---@class Ogre.Image
+
+--- Widget that renders static or animated 2D textures, tiled sprites, or image set resources.
+---@class MyGUI.ImageBox : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.ImageBox): string
+---@field setImageInfo fun(self: MyGUI.ImageBox, _texture: string, _coord: MyGUI.IntCoord, _tile: MyGUI.IntSize)
+--- Sets texture file name or resource name to display.
+---@field setImageTexture fun(self: MyGUI.ImageBox, _value: string)
+---@field setImageRect fun(self: MyGUI.ImageBox, _value: MyGUI.IntRect)
+--- Sets rectangular texture coordinates (left, top, width, height) from which tiles or subregions are sampled.
+---@field setImageCoord fun(self: MyGUI.ImageBox, _value: MyGUI.IntCoord)
+--- Sets width and height of an individual sprite tile within texture coordinate area.
+---@field setImageTile fun(self: MyGUI.ImageBox, _value: MyGUI.IntSize)
+--- Sets current tile index within tiled texture.
+---@field setImageIndex fun(self: MyGUI.ImageBox, _index: integer)
+--- Returns current tile index.
+---@field getImageIndex fun(self: MyGUI.ImageBox): integer
+---@field getImageSize fun(self: MyGUI.ImageBox): MyGUI.IntSize
+--- Returns total number of image items or sub-frames.
+---@field getItemCount fun(self: MyGUI.ImageBox): integer
+--- Selects active image item by index.
+---@field setItemSelect fun(self: MyGUI.ImageBox, _index: integer)
+--- Returns index of currently selected image item.
+---@field getItemSelect fun(self: MyGUI.ImageBox): integer
+--- Clears currently selected image item.
+---@field resetItemSelect fun(self: MyGUI.ImageBox)
+---@field insertItem fun(self: MyGUI.ImageBox, _index: integer, _item: MyGUI.IntCoord)
+---@field addItem fun(self: MyGUI.ImageBox, _item: MyGUI.IntCoord)
+---@field setItem fun(self: MyGUI.ImageBox, _index: integer, _item: MyGUI.IntCoord)
+---@field deleteItem fun(self: MyGUI.ImageBox, _index: integer)
+---@field deleteAllItems fun(self: MyGUI.ImageBox)
+---@field addItemFrame fun(self: MyGUI.ImageBox, _index: integer, _item: MyGUI.IntCoord)
+---@field insertItemFrame fun(self: MyGUI.ImageBox, _index: integer, _indexFrame: integer, _item: MyGUI.IntCoord)
+---@field addItemFrameDuplicate fun(self: MyGUI.ImageBox, _index: integer, _indexSourceFrame: integer)
+---@field insertItemFrameDuplicate fun(self: MyGUI.ImageBox, _index: integer, _indexFrame: integer, _indexSourceFrame: integer)
+---@field deleteItemFrame fun(self: MyGUI.ImageBox, _index: integer, _indexFrame: integer)
+---@field deleteAllItemFrames fun(self: MyGUI.ImageBox, _index: integer)
+---@field setItemFrameRate fun(self: MyGUI.ImageBox, _index: integer, _rate: number)
+---@field getItemFrameRate fun(self: MyGUI.ImageBox, _index: integer): number
+--- Loads and selects an image resource by name, returning true if found.
+---@field setItemResource fun(self: MyGUI.ImageBox, _name: string): boolean
+---@field setItemGroup fun(self: MyGUI.ImageBox, _value: string)
+---@field setItemName fun(self: MyGUI.ImageBox, _value: string)
+---@field getClassTypeName fun(): string
 
 --- Defines strike timing, trajectory direction, target body part, and power for an individual weapon hit within a combat technique animation.
 ---@class ImpactPoint
@@ -18460,6 +18070,51 @@ taskPriority = {
 --- The width in pixels of an inventory grid section.
 ---@field sectionWidth integer
 
+--- Scrollable grid or list widget of customizable items supporting selection and drag-and-drop.
+---@class MyGUI.ItemBox : MyGUI.DDContainer
+---@field getTypeName fun(self: MyGUI.ItemBox): string
+--- Returns total number of items in the box.
+---@field getItemCount fun(self: MyGUI.ItemBox): integer
+--- Inserts a new item entry at the specified index.
+---@field insertItemAt fun(self: MyGUI.ItemBox, _index: integer)
+--- Appends a new item entry to the end of the box.
+---@field addItem fun(self: MyGUI.ItemBox)
+--- Removes item entry at the specified index.
+---@field removeItemAt fun(self: MyGUI.ItemBox, _index: integer, update?: boolean)
+--- Removes all item entries from the box.
+---@field removeAllItems fun(self: MyGUI.ItemBox)
+--- Forces a redraw and update of the item at the specified index.
+---@field redrawItemAt fun(self: MyGUI.ItemBox, _index: integer)
+--- Forces a redraw and update of all visible items in the box.
+---@field redrawAllItems fun(self: MyGUI.ItemBox)
+--- Returns index of selected item, or -1 when no item is selected.
+---@field getIndexSelected fun(self: MyGUI.ItemBox): integer
+--- Selects item at index. Pass a negative index to clear the selection.
+---@field setIndexSelected fun(self: MyGUI.ItemBox, _index: integer)
+--- Deselects the currently selected item.
+---@field clearIndexSelected fun(self: MyGUI.ItemBox)
+---@field clearItemDataAt fun(self: MyGUI.ItemBox, _index: integer)
+---@field setVerticalAlignment fun(self: MyGUI.ItemBox, _value: boolean)
+---@field getVerticalAlignment fun(self: MyGUI.ItemBox): boolean
+--- Returns item index corresponding to the given item widget, or -1 when the widget is not an item.
+---@field getIndexByWidget fun(self: MyGUI.ItemBox, _widget: MyGUI.Widget): integer
+--- Returns widget representation currently being dragged, or nil if none.
+---@field getWidgetDrag fun(self: MyGUI.ItemBox): MyGUI.Widget|nil
+--- Returns visible item widget at index, or nil if not visible or invalid.
+---@field getWidgetByIndex fun(self: MyGUI.ItemBox, _index: integer): MyGUI.Widget|nil
+--- Resets the active item drag-and-drop state.
+---@field resetDrag fun(self: MyGUI.ItemBox)
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.ItemBox, _value: MyGUI.IntPoint))|(fun(self: MyGUI.ItemBox, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.ItemBox, _value: MyGUI.IntSize))|(fun(self: MyGUI.ItemBox, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.ItemBox, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ItemBox, _left: integer, _top: integer, _width: integer, _height: integer))
+---@field setViewOffset fun(self: MyGUI.ItemBox, _value: MyGUI.IntPoint)
+---@field getViewOffset fun(self: MyGUI.ItemBox): MyGUI.IntPoint
+---@field getViewSize fun(self: MyGUI.ItemBox): MyGUI.IntSize
+---@field getClassTypeName fun(): string
+
 --- Metadata descriptor (GameData::ItemData) defining the schema, editor constraints, category, and display behavior of a field within a GameData record.
 ---@class ItemData
 --- Category name under which this field is grouped in the data editor.
@@ -18795,6 +18450,63 @@ taskPriority = {
 ---@field racesExclude StdSet<RaceData>
 --- Set of races (std::set<RaceData*>) permitted to equip the item.
 ---@field racesInclude StdSet<RaceData>
+
+--- Scrollable vertical list widget for displaying and selecting items with support for scrolling, item lookup, and custom widgets.
+---@class MyGUI.ListBox : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.ListBox): string
+--- Returns the total number of items in the list.
+---@field getItemCount fun(self: MyGUI.ListBox): integer
+--- Inserts a new item with the specified label at the given zero-based index.
+---@field insertItemAt fun(self: MyGUI.ListBox, _index: integer, _name: string)
+--- Appends a new item with the specified label to the end of the list.
+---@field addItem fun(self: MyGUI.ListBox, _name: string)
+--- Removes the item at the specified zero-based index.
+---@field removeItemAt fun(self: MyGUI.ListBox, _index: integer)
+--- Removes all items from the list.
+---@field removeAllItems fun(self: MyGUI.ListBox)
+--- Swaps the positions of the two items at the specified zero-based indices.
+---@field swapItemsAt fun(self: MyGUI.ListBox, _index1: integer, _index2: integer)
+--- Searches for an item matching the specified label and returns its zero-based index, or -1 when the item is not found.
+---@field findItemIndexWith fun(self: MyGUI.ListBox, _name: string): integer
+--- Returns the zero-based index of the currently selected item, or -1 when no item is selected.
+---@field getIndexSelected fun(self: MyGUI.ListBox): integer
+--- Selects the item at the specified zero-based index. Pass a negative index to clear the selection.
+---@field setIndexSelected fun(self: MyGUI.ListBox, _index: integer)
+--- Clears the current item selection.
+---@field clearIndexSelected fun(self: MyGUI.ListBox)
+---@field clearItemDataAt fun(self: MyGUI.ListBox, _index: integer)
+--- Sets the label of the item at the specified zero-based index.
+---@field setItemNameAt fun(self: MyGUI.ListBox, _index: integer, _name: string)
+--- Returns the label of the item at the specified zero-based index.
+---@field getItemNameAt fun(self: MyGUI.ListBox, _index: integer): string
+--- Scrolls the list so that the item at the specified index is visible.
+---@field beginToItemAt fun(self: MyGUI.ListBox, _index: integer)
+--- Scrolls the list to display the first item.
+---@field beginToItemFirst fun(self: MyGUI.ListBox)
+--- Scrolls the list to display the last item.
+---@field beginToItemLast fun(self: MyGUI.ListBox)
+--- Scrolls the list so that the currently selected item is visible.
+---@field beginToItemSelected fun(self: MyGUI.ListBox)
+--- Returns true if the item at the specified index is currently visible within the list viewport.
+---@field isItemVisibleAt fun(self: MyGUI.ListBox, _index: integer, _fill?: boolean): boolean
+--- Returns true if the currently selected item is visible within the list viewport.
+---@field isItemSelectedVisible fun(self: MyGUI.ListBox, _fill?: boolean): boolean
+--- Shows or hides the vertical scroll bar.
+---@field setScrollVisible fun(self: MyGUI.ListBox, _visible: boolean)
+--- Sets the vertical scroll position of the list.
+---@field setScrollPosition fun(self: MyGUI.ListBox, _position: integer)
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.ListBox, _value: MyGUI.IntPoint))|(fun(self: MyGUI.ListBox, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.ListBox, _value: MyGUI.IntSize))|(fun(self: MyGUI.ListBox, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.ListBox, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ListBox, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Calculates and returns the optimal height in pixels required to display all items without scrolling.
+---@field getOptimalHeight fun(self: MyGUI.ListBox): integer
+---@field setActivateOnClick fun(self: MyGUI.ListBox, activateOnClick: boolean)
+--- Returns the child widget representing the item at the specified index, or nil if not currently rendered.
+---@field getWidgetByIndex fun(self: MyGUI.ListBox, _index: integer): MyGUI.Widget|nil
+---@field getClassTypeName fun(): string
 
 --- Custom MyGUI scroll bar widget integrated with text labels and index displays for list navigation.
 ---@class ListScrollBar
@@ -19556,6 +19268,7 @@ taskPriority = {
 
 --- Engine class `Ogre.MaterialManager`.
 ---@class Ogre.MaterialManager : Ogre.ResourceManager
+---@field create fun(self: Ogre.MaterialManager, name: string, group: string, isManual?: boolean): Ogre.MaterialPtr
 ---@field getByName fun(self: Ogre.MaterialManager, name: string, groupName?: string): Ogre.MaterialPtr
 ---@field initialise fun(self: Ogre.MaterialManager)
 ---@field setDefaultTextureFiltering (fun(self: Ogre.MaterialManager, fo: Ogre.TextureFilterOptions))|(fun(self: Ogre.MaterialManager, ftype: Ogre.FilterType, opts: Ogre.FilterOptions))|(fun(self: Ogre.MaterialManager, minFilter: Ogre.FilterOptions, magFilter: Ogre.FilterOptions, mipFilter: Ogre.FilterOptions))
@@ -20022,6 +19735,121 @@ taskPriority = {
 --- PartType enum classification (PART_TORSO, PART_LEG, PART_ARM, PART_HEAD, or PART_NULL).
 ---@field whatAmI integer
 
+--- Horizontal top-level menu bar widget displaying a strip of menu headers.
+---@class MyGUI.MenuBar : MyGUI.MenuControl
+---@field getTypeName fun(self: MyGUI.MenuBar): string
+---@field getClassTypeName fun(): string
+
+--- Base menu widget providing hierarchical menu items, submenus, and selection handling.
+---@class MyGUI.MenuControl : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.MenuControl): string
+--- Inherited API from `MyGUI.Widget`. Sets the visibility state of the widget.
+---@field setVisible fun(self: MyGUI.MenuControl, _value: boolean)
+---@field setVisibleSmooth fun(self: MyGUI.MenuControl, _value: boolean)
+--- Returns total number of items in the menu.
+---@field getItemCount fun(self: MyGUI.MenuControl): integer
+--- Inserts a new menu item at the specified index.
+---@field insertItemAt fun(self: MyGUI.MenuControl, _index: integer, _name: string, _type?: MyGUI.MenuItemType, _id?: string): MyGUI.MenuItem|nil
+---@field insertItem fun(self: MyGUI.MenuControl, _to: MyGUI.MenuItem, _name: string, _type?: MyGUI.MenuItemType, _id?: string): MyGUI.MenuItem|nil
+--- Appends a new menu item to the end of the menu.
+---@field addItem fun(self: MyGUI.MenuControl, _name: string, _type?: MyGUI.MenuItemType, _id?: string): MyGUI.MenuItem|nil
+--- Removes the menu item at the specified index.
+---@field removeItemAt fun(self: MyGUI.MenuControl, _index: integer)
+---@field removeItem fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem)
+--- Removes all menu items.
+---@field removeAllItems fun(self: MyGUI.MenuControl)
+--- Returns MenuItem widget at the specified index, or nil if invalid.
+---@field getItemAt fun(self: MyGUI.MenuControl, _index: integer): MyGUI.MenuItem|nil
+--- Returns index of the menu item, or -1 when the item is not in this menu.
+---@field getItemIndex fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): integer
+---@field findItemIndex fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): integer
+---@field findItemWith fun(self: MyGUI.MenuControl, _name: string): MyGUI.MenuItem|nil
+--- Clears user data from the menu item at the specified index.
+---@field clearItemDataAt fun(self: MyGUI.MenuControl, _index: integer)
+---@field clearItemData fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem)
+--- Sets unique string identifier of the menu item at the specified index.
+---@field setItemIdAt fun(self: MyGUI.MenuControl, _index: integer, _id: string)
+---@field setItemId fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem, _id: string)
+--- Returns unique string identifier of the menu item at the specified index.
+---@field getItemIdAt fun(self: MyGUI.MenuControl, _index: integer): string
+---@field getItemId fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): string
+--- Returns MenuItem widget matching the given string identifier, or nil if not found.
+---@field getItemById fun(self: MyGUI.MenuControl, _id: string): MyGUI.MenuItem|nil
+---@field findItemById fun(self: MyGUI.MenuControl, _id: string, _recursive?: boolean): MyGUI.MenuItem|nil
+--- Returns index of the menu item with the given ID, or -1 when the ID is not found.
+---@field getItemIndexById fun(self: MyGUI.MenuControl, _id: string): integer
+--- Sets display text of the menu item at the specified index.
+---@field setItemNameAt fun(self: MyGUI.MenuControl, _index: integer, _name: string)
+---@field setItemName fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem, _name: string)
+--- Returns display text of the menu item at the specified index.
+---@field getItemNameAt fun(self: MyGUI.MenuControl, _index: integer): string
+---@field getItemName fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): string
+--- Returns index of the first menu item with matching text, or -1 when the item is not found.
+---@field findItemIndexWith fun(self: MyGUI.MenuControl, _name: string): integer
+--- Shows or hides submenu popup for the item at the specified index.
+---@field setItemChildVisibleAt fun(self: MyGUI.MenuControl, _index: integer, _visible: boolean)
+---@field setItemChildVisible fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem, _visible: boolean)
+---@field getItemChildAt fun(self: MyGUI.MenuControl, _index: integer): MyGUI.MenuControl|nil
+---@field getItemChild fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): MyGUI.MenuControl|nil
+--- Creates and attaches a submenu MenuControl to the item at the specified index.
+---@field createItemChildAt fun(self: MyGUI.MenuControl, _index: integer): MyGUI.MenuControl|nil
+---@field createItemChild fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): MyGUI.MenuControl|nil
+---@field removeItemChildAt fun(self: MyGUI.MenuControl, _index: integer)
+---@field removeItemChild fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem)
+--- Returns menu item type for the item at the specified index.
+---@field getItemTypeAt fun(self: MyGUI.MenuControl, _index: integer): MyGUI.MenuItemType
+---@field getItemType fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem): MyGUI.MenuItemType
+--- Sets menu item type for the item at the specified index.
+---@field setItemTypeAt fun(self: MyGUI.MenuControl, _index: integer, _type: MyGUI.MenuItemType)
+---@field setItemType fun(self: MyGUI.MenuControl, _item: MyGUI.MenuItem, _type: MyGUI.MenuItemType)
+--- Enables or disables accepting clicks on items that have submenus to trigger events and close the menu.
+---@field setPopupAccept fun(self: MyGUI.MenuControl, _value: boolean)
+--- Returns whether clicking items with submenus generates accept events and closes the menu.
+---@field getPopupAccept fun(self: MyGUI.MenuControl): boolean
+---@field getMenuItemParent fun(self: MyGUI.MenuControl): MyGUI.MenuItem|nil
+--- Sets whether menu items are laid out vertically.
+---@field setVerticalAlignment fun(self: MyGUI.MenuControl, _value: boolean)
+--- Returns whether menu items are laid out vertically.
+---@field getVerticalAlignment fun(self: MyGUI.MenuControl): boolean
+---@field getClassTypeName fun(): string
+
+--- Interactive menu item button widget contained within a MenuControl, supporting check states, IDs, and submenus.
+---@class MyGUI.MenuItem : MyGUI.Button
+---@field getTypeName fun(self: MyGUI.MenuItem): string
+--- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
+---@field setCaption fun(self: MyGUI.MenuItem, _value: string)
+--- Inherited API from `MyGUI.TextBox`. Sets the font resource name used to render the text.
+---@field setFontName fun(self: MyGUI.MenuItem, _value: string)
+--- Inherited API from `MyGUI.TextBox`. Sets the font height in pixels.
+---@field setFontHeight fun(self: MyGUI.MenuItem, _value: integer)
+--- Sets display text of the menu item.
+---@field setItemName fun(self: MyGUI.MenuItem, _value: string)
+--- Returns display text of the menu item.
+---@field getItemName fun(self: MyGUI.MenuItem): string
+---@field removeItem fun(self: MyGUI.MenuItem)
+--- Sets unique string identifier of the menu item.
+---@field setItemId fun(self: MyGUI.MenuItem, _value: string)
+--- Returns unique string identifier of the menu item.
+---@field getItemId fun(self: MyGUI.MenuItem): string
+--- Returns 0-based index of this item in its parent menu, or -1 when the item is not attached to a menu.
+---@field getItemIndex fun(self: MyGUI.MenuItem): integer
+--- Creates and attaches a submenu MenuControl for this item, or returns nil on failure.
+---@field createItemChild fun(self: MyGUI.MenuItem): MyGUI.MenuControl|nil
+--- Sets menu item type using MyGUI.MenuItemType.
+---@field setItemType fun(self: MyGUI.MenuItem, _value: MyGUI.MenuItemType)
+--- Returns menu item type using MyGUI.MenuItemType.
+---@field getItemType fun(self: MyGUI.MenuItem): MyGUI.MenuItemType
+--- Shows or hides child submenu attached to this menu item.
+---@field setItemChildVisible fun(self: MyGUI.MenuItem, _value: boolean)
+---@field getMenuCtrlParent fun(self: MyGUI.MenuItem): MyGUI.MenuControl|nil
+--- Returns child submenu MenuControl attached to this menu item, or nil if none.
+---@field getItemChild fun(self: MyGUI.MenuItem): MyGUI.MenuControl|nil
+--- Returns whether this menu item is currently checked.
+---@field getItemChecked fun(self: MyGUI.MenuItem): boolean
+--- Sets checkmark state for checkable menu items.
+---@field setItemChecked fun(self: MyGUI.MenuItem, _value: boolean)
+---@field getClassTypeName fun(): string
+
 --- Engine class `Ogre.Mesh`.
 ---@class Ogre.Mesh : Ogre.Resource
 ---@field createSubMesh (fun(self: Ogre.Mesh): Ogre.SubMesh|nil)|(fun(self: Ogre.Mesh, name: string): Ogre.SubMesh|nil)
@@ -20080,8 +19908,10 @@ taskPriority = {
 --- Engine class `Ogre.MeshManager`.
 ---@class Ogre.MeshManager : Ogre.ResourceManager
 ---@field getByName fun(self: Ogre.MeshManager, name: string, groupName?: string): Ogre.MeshPtr
+---@field create fun(self: Ogre.MeshManager, name: string, group: string, isManual?: boolean): Ogre.MeshPtr
 ---@field prepare fun(self: Ogre.MeshManager, filename: string, groupName: string, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexBufferShadowed?: boolean, indexBufferShadowed?: boolean): Ogre.MeshPtr
 ---@field load fun(self: Ogre.MeshManager, filename: string, groupName: string, vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexBufferShadowed?: boolean, indexBufferShadowed?: boolean): Ogre.MeshPtr
+---@field createManual fun(self: Ogre.MeshManager, name: string, groupName: string): Ogre.MeshPtr
 ---@field createPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
 ---@field createCurvedIllusionPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, curvature: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation?: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean, ySegmentsToKeep?: integer): Ogre.MeshPtr
 ---@field createCurvedPlane fun(self: Ogre.MeshManager, name: string, groupName: string, plane: Ogre.Plane, width: number, height: number, bow?: number, xsegments?: integer, ysegments?: integer, normals?: boolean, numTexCoordSets?: integer, uTile?: number, vTile?: number, upVector?: Ogre.Vector3|{x: number, y: number, z: number}|number[], vertexBufferUsage?: integer, indexBufferUsage?: integer, vertexShadowBuffer?: boolean, indexShadowBuffer?: boolean): Ogre.MeshPtr
@@ -20190,6 +20020,69 @@ taskPriority = {
 ---@field getDefaultVisibilityFlags fun(): integer
 ---@field mGlobalIndex integer
 ---@field mParentIndex integer
+
+--- Multi-column tabular list widget supporting column headers, custom column widths, and tabular row and sub-item data.
+---@class MyGUI.MultiListBox : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.MultiListBox): string
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.MultiListBox, _value: MyGUI.IntPoint))|(fun(self: MyGUI.MultiListBox, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.MultiListBox, _value: MyGUI.IntSize))|(fun(self: MyGUI.MultiListBox, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.MultiListBox, _value: MyGUI.IntCoord))|(fun(self: MyGUI.MultiListBox, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Returns the total number of columns in the multi-list box.
+---@field getColumnCount fun(self: MyGUI.MultiListBox): integer
+--- Inserts a new column at the specified zero-based column index with a header name and optional width in pixels.
+---@field insertColumnAt fun(self: MyGUI.MultiListBox, _column: integer, _name: string, _width?: integer)
+--- Appends a new column with the specified header name and optional width in pixels to the end of the column list.
+---@field addColumn fun(self: MyGUI.MultiListBox, _name: string, _width?: integer)
+--- Removes the column at the specified zero-based column index.
+---@field removeColumnAt fun(self: MyGUI.MultiListBox, _column: integer)
+--- Removes all columns and their associated data from the multi-list box.
+---@field removeAllColumns fun(self: MyGUI.MultiListBox)
+---@field swapColumnsAt fun(self: MyGUI.MultiListBox, _index1: integer, _index2: integer)
+--- Sets the header label of the column at the specified zero-based index.
+---@field setColumnNameAt fun(self: MyGUI.MultiListBox, _column: integer, _name: string)
+--- Sets the width in pixels of the column at the specified zero-based index.
+---@field setColumnWidthAt fun(self: MyGUI.MultiListBox, _column: integer, _width: integer)
+--- Returns the header label of the column at the specified zero-based index.
+---@field getColumnNameAt fun(self: MyGUI.MultiListBox, _column: integer): string
+--- Returns the width in pixels of the column at the specified zero-based index.
+---@field getColumnWidthAt fun(self: MyGUI.MultiListBox, _column: integer): integer
+---@field sortByColumn fun(self: MyGUI.MultiListBox, _column: integer, _backward?: boolean)
+---@field setColumnResizingPolicyAt fun(self: MyGUI.MultiListBox, _index: integer, _value: MyGUI.ResizingPolicy)
+---@field clearColumnDataAt fun(self: MyGUI.MultiListBox, _index: integer)
+--- Returns the total number of rows in the multi-list box.
+---@field getItemCount fun(self: MyGUI.MultiListBox): integer
+--- Inserts a new row with the specified primary column text at the given zero-based row index.
+---@field insertItemAt fun(self: MyGUI.MultiListBox, _index: integer, _name: string)
+--- Appends a new row with the specified primary column text to the end of the list.
+---@field addItem fun(self: MyGUI.MultiListBox, _name: string)
+--- Removes the row at the specified zero-based row index.
+---@field removeItemAt fun(self: MyGUI.MultiListBox, _index: integer)
+--- Removes all rows and sub-items from the multi-list box.
+---@field removeAllItems fun(self: MyGUI.MultiListBox)
+--- Swaps the positions of two rows at the specified zero-based indices.
+---@field swapItemsAt fun(self: MyGUI.MultiListBox, _index1: integer, _index2: integer)
+--- Sets the primary column text of the row at the specified zero-based row index.
+---@field setItemNameAt fun(self: MyGUI.MultiListBox, _index: integer, _name: string)
+--- Returns the primary column text of the row at the specified zero-based row index.
+---@field getItemNameAt fun(self: MyGUI.MultiListBox, _index: integer): string
+--- Returns the zero-based index of the currently selected row, or -1 when no row is selected.
+---@field getIndexSelected fun(self: MyGUI.MultiListBox): integer
+--- Selects the row at the specified zero-based index. Pass a negative index to clear the selection.
+---@field setIndexSelected fun(self: MyGUI.MultiListBox, _index: integer)
+--- Clears the current row selection.
+---@field clearIndexSelected fun(self: MyGUI.MultiListBox)
+---@field clearItemDataAt fun(self: MyGUI.MultiListBox, _index: integer)
+--- Sets the cell text for the specified column and row indices.
+---@field setSubItemNameAt fun(self: MyGUI.MultiListBox, _column: integer, _index: integer, _name: string)
+--- Returns the cell text at the specified column and row indices.
+---@field getSubItemNameAt fun(self: MyGUI.MultiListBox, _column: integer, _index: integer): string
+--- Searches the specified column for an item matching the given text and returns its zero-based row index, or -1 when the sub-item is not found.
+---@field findSubItemWith fun(self: MyGUI.MultiListBox, _column: integer, _name: string): integer
+---@field clearSubItemDataAt fun(self: MyGUI.MultiListBox, _column: integer, _index: integer)
+---@field getClassTypeName fun(): string
 
 --- Composite MyGUI widget containing multiple linked slider controls grouped under a single title label.
 ---@class MultiSlider : MyGUI.Widget
@@ -21259,6 +21152,11 @@ taskPriority = {
 --- Returns the singleton's class name, `PointerManager`.
 ---@field getClassTypeName fun(): string
 
+--- Floating popup context menu widget displayed on demand.
+---@class MyGUI.PopupMenu : MyGUI.MenuControl
+---@field getTypeName fun(self: MyGUI.PopupMenu): string
+---@field getClassTypeName fun(): string
+
 --- Maintains UI state, status overlays, and update triggers for a character portrait in squad lists.
 ---@class PortraitData
 --- Returns the Character instance associated with this portrait, or nil if unloaded.
@@ -21668,6 +21566,33 @@ taskPriority = {
 ---@field productionState integer
 --- Nested enum table `ProductionBuilding.ProductionState`.
 ---@field ProductionState ProductionBuilding.ProductionState
+
+--- Visual indicator widget representing the progress of an operation or task.
+---@class MyGUI.ProgressBar : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.ProgressBar): string
+--- Sets maximum progress range value.
+---@field setProgressRange fun(self: MyGUI.ProgressBar, _value: integer)
+--- Returns maximum progress range value.
+---@field getProgressRange fun(self: MyGUI.ProgressBar): integer
+--- Sets current progress position value.
+---@field setProgressPosition fun(self: MyGUI.ProgressBar, _value: integer)
+--- Returns current progress position value.
+---@field getProgressPosition fun(self: MyGUI.ProgressBar): integer
+--- Enables or disables smooth animated transition to target progress position.
+---@field setProgressAutoTrack fun(self: MyGUI.ProgressBar, _value: boolean)
+--- Returns whether smooth tracking animation is enabled.
+---@field getProgressAutoTrack fun(self: MyGUI.ProgressBar): boolean
+--- Sets direction of progress fill using MyGUI.FlowDirection.
+---@field setFlowDirection fun(self: MyGUI.ProgressBar, _value: MyGUI.FlowDirection)
+--- Returns direction of progress fill using MyGUI.FlowDirection.
+---@field getFlowDirection fun(self: MyGUI.ProgressBar): MyGUI.FlowDirection
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.ProgressBar, _value: MyGUI.IntPoint))|(fun(self: MyGUI.ProgressBar, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.ProgressBar, _value: MyGUI.IntSize))|(fun(self: MyGUI.ProgressBar, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.ProgressBar, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ProgressBar, _left: integer, _top: integer, _width: integer, _height: integer))
+---@field getClassTypeName fun(): string
 
 --- Floating progress bar widget with an integrated label, used for overhead character actions, crafting, or medical healing.
 ---@class ProgressBarWidget : BaseLayout
@@ -22342,6 +22267,7 @@ taskPriority = {
 
 --- Engine class `Ogre.ResourceManager`.
 ---@class Ogre.ResourceManager
+---@field createResource fun(self: Ogre.ResourceManager, name: string, group: string, isManual?: boolean): Ogre.ResourcePtr
 ---@field setMemoryBudget fun(self: Ogre.ResourceManager, bytes: integer)
 ---@field getMemoryBudget fun(self: Ogre.ResourceManager): integer
 ---@field getMemoryUsage fun(self: Ogre.ResourceManager): integer
@@ -22351,6 +22277,8 @@ taskPriority = {
 ---@field getResourceByName fun(self: Ogre.ResourceManager, name: string, groupName?: string): Ogre.ResourcePtr
 ---@field getByHandle fun(self: Ogre.ResourceManager, handle: integer): Ogre.ResourcePtr
 ---@field resourceExists (fun(self: Ogre.ResourceManager, name: string): boolean)|(fun(self: Ogre.ResourceManager, handle: integer): boolean)
+---@field prepare fun(self: Ogre.ResourceManager, name: string, group: string, isManual?: boolean): Ogre.ResourcePtr
+---@field load fun(self: Ogre.ResourceManager, name: string, group: string, isManual?: boolean): Ogre.ResourcePtr
 ---@field getLoadingOrder fun(self: Ogre.ResourceManager): number
 ---@field getResourceType fun(self: Ogre.ResourceManager): string
 ---@field setVerbose fun(self: Ogre.ResourceManager, v: boolean)
@@ -22793,6 +22721,7 @@ taskPriority = {
 ---@field getNumInstancesPerBatch fun(self: Ogre.SceneManager, meshName: string, groupName: string, materialName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): integer
 ---@field createInstancedEntity fun(self: Ogre.SceneManager, materialName: string, managerName: string): Ogre.InstancedEntity|nil
 ---@field destroyInstancedEntity fun(self: Ogre.SceneManager, instancedEntity: Ogre.InstancedEntity)
+---@field createMovableObject fun(self: Ogre.SceneManager, typeName: string, objectMemMgr: Ogre.ObjectMemoryManager): Ogre.MovableObject|nil
 ---@field hasMovableObject fun(self: Ogre.SceneManager, m: Ogre.MovableObject): boolean
 ---@field destroyMovableObject (fun(self: Ogre.SceneManager, m: Ogre.MovableObject))|(fun(self: Ogre.SceneManager, m: Ogre.MovableObject, typeName: string))
 ---@field injectMovableObject fun(self: Ogre.SceneManager, m: Ogre.MovableObject)
@@ -22902,6 +22831,96 @@ taskPriority = {
 ---@field position table
 --- Whether this screen label is currently visible on screen.
 ---@field visible boolean
+
+--- Widget representing a horizontal or vertical scroll bar with track slider and step buttons.
+---@class MyGUI.ScrollBar : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.ScrollBar): string
+--- Sets whether the scroll bar is vertically oriented.
+---@field setVerticalAlignment fun(self: MyGUI.ScrollBar, _value: boolean)
+--- Returns whether the scroll bar is vertically oriented.
+---@field getVerticalAlignment fun(self: MyGUI.ScrollBar): boolean
+--- Sets the scroll range (maximum scroll units).
+---@field setScrollRange fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns the scroll range.
+---@field getScrollRange fun(self: MyGUI.ScrollBar): integer
+--- Sets the current scroll position (value from 0 to range - 1).
+---@field setScrollPosition fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns the current scroll position.
+---@field getScrollPosition fun(self: MyGUI.ScrollBar): integer
+--- Sets tracker step when scroll buttons are pressed.
+---@field setScrollPage fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns tracker step when scroll buttons are pressed.
+---@field getScrollPage fun(self: MyGUI.ScrollBar): integer
+--- Sets tracker step when clicking directly on the scroll track line.
+---@field setScrollViewPage fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns tracker step when clicking directly on the scroll track line.
+---@field getScrollViewPage fun(self: MyGUI.ScrollBar): integer
+--- Sets tracker step when mouse wheel is scrolled.
+---@field setScrollWheelPage fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns tracker step when mouse wheel is scrolled.
+---@field getScrollWheelPage fun(self: MyGUI.ScrollBar): integer
+--- Returns the size in pixels of the area where the scroll track moves.
+---@field getLineSize fun(self: MyGUI.ScrollBar): integer
+--- Sets the slider track size in pixels.
+---@field setTrackSize fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns the slider track size in pixels.
+---@field getTrackSize fun(self: MyGUI.ScrollBar): integer
+--- Sets the minimum track size in pixels.
+---@field setMinTrackSize fun(self: MyGUI.ScrollBar, _value: integer)
+--- Returns the minimum track size in pixels.
+---@field getMinTrackSize fun(self: MyGUI.ScrollBar): integer
+--- Enables or disables jumping the tracker directly to cursor position when clicking on the scroll track.
+---@field setMoveToClick fun(self: MyGUI.ScrollBar, _value: boolean)
+--- Returns whether the tracker jumps to cursor position when clicking on the scroll track.
+---@field getMoveToClick fun(self: MyGUI.ScrollBar): boolean
+--- Enables or disables repeating button clicks at set intervals while held down.
+---@field setRepeatEnabled fun(self: MyGUI.ScrollBar, enabled: boolean)
+--- Returns whether repeating button clicks when held down is enabled.
+---@field getRepeatEnabled fun(self: MyGUI.ScrollBar): boolean
+---@field setRepeatTriggerTime fun(self: MyGUI.ScrollBar, time: number)
+---@field getRepeatTriggerTime fun(self: MyGUI.ScrollBar, time: number): number
+---@field setRepeatStepTime fun(self: MyGUI.ScrollBar, time: number)
+---@field getRepeatStepTime fun(self: MyGUI.ScrollBar, time: number): number
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.ScrollBar, _value: MyGUI.IntPoint))|(fun(self: MyGUI.ScrollBar, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.ScrollBar, _value: MyGUI.IntSize))|(fun(self: MyGUI.ScrollBar, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.ScrollBar, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ScrollBar, _left: integer, _top: integer, _width: integer, _height: integer))
+---@field getClassTypeName fun(): string
+
+--- Container widget that provides a scrollable viewport for content larger than its display area.
+---@class MyGUI.ScrollView : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.ScrollView): string
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.ScrollView, _value: MyGUI.IntPoint))|(fun(self: MyGUI.ScrollView, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.ScrollView, _value: MyGUI.IntSize))|(fun(self: MyGUI.ScrollView, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.ScrollView, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ScrollView, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Sets whether the vertical scroll bar is shown when content exceeds viewport height.
+---@field setVisibleVScroll fun(self: MyGUI.ScrollView, _value: boolean)
+--- Returns whether the vertical scroll bar visibility mode is enabled.
+---@field isVisibleVScroll fun(self: MyGUI.ScrollView): boolean
+--- Sets whether the horizontal scroll bar is shown when content exceeds viewport width.
+---@field setVisibleHScroll fun(self: MyGUI.ScrollView, _value: boolean)
+--- Returns whether the horizontal scroll bar visibility mode is enabled.
+---@field isVisibleHScroll fun(self: MyGUI.ScrollView): boolean
+--- Sets alignment of the interior canvas within the scroll view.
+---@field setCanvasAlign fun(self: MyGUI.ScrollView, _value: MyGUI.Align)
+--- Returns alignment of the interior canvas within the scroll view.
+---@field getCanvasAlign fun(self: MyGUI.ScrollView): MyGUI.Align
+--- Sets width and height dimensions of the scrollable canvas.
+---@field setCanvasSize (fun(self: MyGUI.ScrollView, _value: MyGUI.IntSize))|(fun(self: MyGUI.ScrollView, _width: integer, _height: integer))
+--- Returns width and height dimensions of the scrollable canvas.
+---@field getCanvasSize fun(self: MyGUI.ScrollView): MyGUI.IntSize
+--- Returns viewport coordinates (left, top, width, height) relative to the widget.
+---@field getViewCoord fun(self: MyGUI.ScrollView): MyGUI.IntCoord
+--- Sets view scroll offset position.
+---@field setViewOffset fun(self: MyGUI.ScrollView, _value: MyGUI.IntPoint)
+--- Returns view scroll offset position.
+---@field getViewOffset fun(self: MyGUI.ScrollView): MyGUI.IntPoint
+---@field getClassTypeName fun(): string
 
 --- One season of a `WeatherRegion`, with the weathers that can occur during it. Owned by the region; `~WeatherRegion` deletes its seasons.
 ---@class Season
@@ -23728,6 +23747,85 @@ taskPriority = {
 --- Persistent hand handle referencing the recipient object.
 ---@field target hand
 
+--- Multi-page container widget that organizes child content pages under clickable tab buttons.
+---@class MyGUI.TabControl : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.TabControl): string
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.TabControl, _value: MyGUI.IntPoint))|(fun(self: MyGUI.TabControl, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.TabControl, _value: MyGUI.IntSize))|(fun(self: MyGUI.TabControl, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.TabControl, _value: MyGUI.IntCoord))|(fun(self: MyGUI.TabControl, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Returns total number of tab pages.
+---@field getItemCount fun(self: MyGUI.TabControl): integer
+--- Inserts a new tab page with caption at the specified index.
+---@field insertItemAt fun(self: MyGUI.TabControl, _index: integer, _name: string): MyGUI.TabItem|nil
+---@field insertItem fun(self: MyGUI.TabControl, _to: MyGUI.TabItem, _name: string): MyGUI.TabItem|nil
+--- Appends a new tab page with caption to the tab control.
+---@field addItem fun(self: MyGUI.TabControl, _name: string): MyGUI.TabItem|nil
+--- Removes tab page at the specified index.
+---@field removeItemAt fun(self: MyGUI.TabControl, _index: integer)
+---@field removeItem fun(self: MyGUI.TabControl, _item: MyGUI.TabItem)
+--- Removes all tab pages.
+---@field removeAllItems fun(self: MyGUI.TabControl)
+--- Returns TabItem page widget at index, or nil if invalid.
+---@field getItemAt fun(self: MyGUI.TabControl, _index: integer): MyGUI.TabItem|nil
+---@field getItemIndex fun(self: MyGUI.TabControl, _item: MyGUI.TabItem): integer
+---@field findItemIndex fun(self: MyGUI.TabControl, _item: MyGUI.TabItem): integer
+---@field findItemIndexWith fun(self: MyGUI.TabControl, _name: string): integer
+---@field findItemWith fun(self: MyGUI.TabControl, _name: string): MyGUI.TabItem|nil
+---@field swapItems fun(self: MyGUI.TabControl, _index1: integer, _index2: integer)
+--- Returns index of currently active tab page, or -1 when no tab is selected.
+---@field getIndexSelected fun(self: MyGUI.TabControl): integer
+--- Returns currently selected TabItem page widget, or nil if none.
+---@field getItemSelected fun(self: MyGUI.TabControl): MyGUI.TabItem|nil
+--- Selects active tab page by index. Pass a negative index to clear the selection.
+---@field setIndexSelected fun(self: MyGUI.TabControl, _index: integer)
+---@field setItemSelected fun(self: MyGUI.TabControl, _item: MyGUI.TabItem)
+---@field clearItemDataAt fun(self: MyGUI.TabControl, _index: integer)
+---@field clearItemData fun(self: MyGUI.TabControl, _item: MyGUI.TabItem)
+--- Sets header caption text of the tab page at index.
+---@field setItemNameAt fun(self: MyGUI.TabControl, _index: integer, _name: string)
+---@field setItemName fun(self: MyGUI.TabControl, _item: MyGUI.TabItem, _name: string)
+--- Returns header caption text of the tab page at index.
+---@field getItemNameAt fun(self: MyGUI.TabControl, _index: integer): string
+---@field getItemName fun(self: MyGUI.TabControl, _item: MyGUI.TabItem): string
+---@field beginToItemAt fun(self: MyGUI.TabControl, _index: integer)
+---@field beginToItem fun(self: MyGUI.TabControl, _item: MyGUI.TabItem)
+---@field beginToItemFirst fun(self: MyGUI.TabControl)
+---@field beginToItemLast fun(self: MyGUI.TabControl)
+---@field beginToItemSelected fun(self: MyGUI.TabControl)
+--- Sets width in pixels of the tab button at index.
+---@field setButtonWidthAt fun(self: MyGUI.TabControl, _index: integer, _width?: integer)
+---@field setButtonWidth fun(self: MyGUI.TabControl, _item: MyGUI.TabItem, _width?: integer)
+--- Returns width in pixels of the tab button at index.
+---@field getButtonWidthAt fun(self: MyGUI.TabControl, _index: integer): integer
+---@field getButtonWidth fun(self: MyGUI.TabControl, _item: MyGUI.TabItem): integer
+--- Sets default tab button width in pixels and disables automatic width calculation.
+---@field setButtonDefaultWidth fun(self: MyGUI.TabControl, _value: integer)
+--- Returns default tab button width in pixels.
+---@field getButtonDefaultWidth fun(self: MyGUI.TabControl): integer
+--- Enables or disables automatic tab button width calculation based on caption text.
+---@field setButtonAutoWidth fun(self: MyGUI.TabControl, _value: boolean)
+--- Returns whether tab buttons automatically adjust width to fit caption text.
+---@field getButtonAutoWidth fun(self: MyGUI.TabControl): boolean
+--- Enables or disables smooth fade transition when switching tab pages.
+---@field setSmoothShow fun(self: MyGUI.TabControl, _value: boolean)
+--- Returns whether smooth fade transition is enabled when switching tab pages.
+---@field getSmoothShow fun(self: MyGUI.TabControl): boolean
+---@field getClassTypeName fun(): string
+
+--- Page sheet widget representing a single tab page within a TabControl.
+---@class MyGUI.TabItem : MyGUI.TextBox
+---@field getTypeName fun(self: MyGUI.TabItem): string
+--- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
+---@field setCaption fun(self: MyGUI.TabItem, _value: string)
+--- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
+---@field getCaption fun(self: MyGUI.TabItem): string
+--- Sets width in pixels for this tab sheet's corresponding header button.
+---@field setButtonWidth fun(self: MyGUI.TabItem, _value?: integer)
+---@field getClassTypeName fun(): string
+
 --- A mission or AI target: a handle, a position, and whether it names a town or a character. Values returned by the engine and by `TargetInfo(...)` are Lua-owned copies; `CampaignInstance._target` is borrowed.
 ---@class TargetInfo
 --- Sets `targetType` from the object `what` refers to.
@@ -24110,6 +24208,41 @@ taskPriority = {
 --- Number of terrain patches currently within the active camera frustum.
 ---@field visible number
 
+--- Text display widget for rendering single-line or multi-line formatted text with configurable fonts, alignment, colors, and shadow effects.
+---@class MyGUI.TextBox : MyGUI.Widget
+---@field getTypeName fun(self: MyGUI.TextBox): string
+--- Returns the coordinate boundaries (left, top, width, height) of the rendered text region in pixels.
+---@field getTextRegion fun(self: MyGUI.TextBox): MyGUI.IntCoord
+--- Returns the measured dimensions (width, height) of the rendered text in pixels.
+---@field getTextSize fun(self: MyGUI.TextBox): MyGUI.IntSize
+--- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
+---@field setCaption fun(self: MyGUI.TextBox, _value: string)
+--- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
+---@field getCaption fun(self: MyGUI.TextBox): string
+--- Sets the font resource name used to render the text.
+---@field setFontName fun(self: MyGUI.TextBox, _value: string)
+--- Returns the font resource name used to render the text.
+---@field getFontName fun(self: MyGUI.TextBox): string
+--- Sets the font height in pixels.
+---@field setFontHeight fun(self: MyGUI.TextBox, _value: integer)
+--- Returns the font height in pixels.
+---@field getFontHeight fun(self: MyGUI.TextBox): integer
+--- Sets the text alignment within the widget using MyGUI.Align flags.
+---@field setTextAlign fun(self: MyGUI.TextBox, _value: MyGUI.Align)
+--- Returns the text alignment flags (MyGUI.Align) used by the widget.
+---@field getTextAlign fun(self: MyGUI.TextBox): MyGUI.Align
+--- Sets the foreground text colour.
+---@field setTextColour fun(self: MyGUI.TextBox, _value: MyGUI.Colour)
+--- Returns the foreground text colour, or nil if not set.
+---@field getTextColour fun(self: MyGUI.TextBox): MyGUI.Colour
+--- Sets the caption text while replacing newline sequences ('\n') with line breaks and '#{Keyword}' with localized strings.
+---@field setCaptionWithReplacing fun(self: MyGUI.TextBox, _value: string)
+---@field setTextShadowColour fun(self: MyGUI.TextBox, _value: MyGUI.Colour)
+---@field getTextShadowColour fun(self: MyGUI.TextBox): MyGUI.Colour
+---@field setTextShadow fun(self: MyGUI.TextBox, _value: boolean)
+---@field getTextShadow fun(self: MyGUI.TextBox): boolean
+---@field getClassTypeName fun(): string
+
 --- Engine class `Ogre.Texture`.
 ---@class Ogre.Texture : Ogre.Resource
 ---@field setTextureType fun(self: Ogre.Texture, ttype: Ogre.TextureType)
@@ -24153,13 +24286,16 @@ taskPriority = {
 ---@field getTreatLuminanceAsAlpha fun(self: Ogre.Texture): boolean
 ---@field getNumFaces fun(self: Ogre.Texture): integer
 ---@field convertToImage fun(self: Ogre.Texture, destImage: Ogre.Image, includeMipMaps?: boolean)
+---@field createShaderAccessPoint fun(self: Ogre.Texture, bindPoint: integer, access?: integer, mipmapLevel?: integer, textureArrayIndex?: integer)
 
 --- Engine class `Ogre.TextureManager`.
 ---@class Ogre.TextureManager : Ogre.ResourceManager
+---@field create fun(self: Ogre.TextureManager, name: string, group: string, isManual?: boolean): Ogre.TexturePtr
 ---@field getByName fun(self: Ogre.TextureManager, name: string, groupName?: string): Ogre.TexturePtr
 ---@field prepare fun(self: Ogre.TextureManager, name: string, group: string, texType?: Ogre.TextureType, numMipmaps?: integer, gamma?: number, isAlpha?: boolean, desiredFormat?: Ogre.PixelFormat, hwGammaCorrection?: boolean): Ogre.TexturePtr
 ---@field load fun(self: Ogre.TextureManager, name: string, group: string, texType?: Ogre.TextureType, numMipmaps?: integer, gamma?: number, isAlpha?: boolean, desiredFormat?: Ogre.PixelFormat, hwGammaCorrection?: boolean): Ogre.TexturePtr
 ---@field loadImage fun(self: Ogre.TextureManager, name: string, group: string, img: Ogre.Image, texType?: Ogre.TextureType, numMipmaps?: integer, gamma?: number, isAlpha?: boolean, desiredFormat?: Ogre.PixelFormat, hwGammaCorrection?: boolean): Ogre.TexturePtr
+---@field createManual (fun(self: Ogre.TextureManager, name: string, group: string, texType: Ogre.TextureType, width: integer, height: integer, numMipmaps: integer, format: Ogre.PixelFormat, usage?: integer): Ogre.TexturePtr)|(fun(self: Ogre.TextureManager, name: string, group: string, texType: Ogre.TextureType, width: integer, height: integer, depth: integer, numMipmaps: integer, format: Ogre.PixelFormat, usage?: integer): Ogre.TexturePtr)
 ---@field setPreferredIntegerBitDepth fun(self: Ogre.TextureManager, bits: integer, reloadTextures?: boolean)
 ---@field getPreferredIntegerBitDepth fun(self: Ogre.TextureManager): integer
 ---@field setPreferredFloatBitDepth fun(self: Ogre.TextureManager, bits: integer, reloadTextures?: boolean)
@@ -25992,6 +26128,51 @@ taskPriority = {
 --- Populates the specified DatapanelGUI category with wind generator power output lines.
 ---@field getGUIPower fun(self: WindGeneratorBuilding, datapanel: DatapanelGUI, category: integer)
 
+--- Movable and resizable top-level window container widget with a title bar, borders, auto-alpha fading, and a client content area.
+---@class MyGUI.Window : MyGUI.TextBox
+---@field getTypeName fun(self: MyGUI.Window): string
+--- Inherited API from `MyGUI.Widget`. Sets the visibility state of the widget.
+---@field setVisible fun(self: MyGUI.Window, _value: boolean)
+--- Shows or hides the window smoothly using fade animation.
+---@field setVisibleSmooth fun(self: MyGUI.Window, _value: boolean)
+--- Fades out and destroys the window widget smoothly.
+---@field destroySmooth fun(self: MyGUI.Window)
+--- Enables or disables automatic fading to lower opacity when the window loses mouse focus.
+---@field setAutoAlpha fun(self: MyGUI.Window, _value: boolean)
+--- Returns true if auto-alpha fading on mouse focus loss is enabled.
+---@field getAutoAlpha fun(self: MyGUI.Window): boolean
+--- Inherited API from `MyGUI.Widget`. Sets the text caption displayed on the widget.
+---@field setCaption fun(self: MyGUI.Window, _value: string)
+--- Inherited API from `MyGUI.Widget`. Returns the text caption displayed on the widget.
+---@field getCaption fun(self: MyGUI.Window): string
+--- Returns the child widget representing the window title or caption bar, or nil if unavailable.
+---@field getCaptionWidget fun(self: MyGUI.Window): MyGUI.TextBox|nil
+--- Sets the minimum allowable dimensions (width, height) when resizing the window.
+---@field setMinSize (fun(self: MyGUI.Window, _value: MyGUI.IntSize))|(fun(self: MyGUI.Window, _width: integer, _height: integer))
+--- Returns the minimum allowable dimensions (width, height) for resizing the window.
+---@field getMinSize fun(self: MyGUI.Window): MyGUI.IntSize
+--- Sets the maximum allowable dimensions (width, height) when resizing the window.
+---@field setMaxSize (fun(self: MyGUI.Window, _value: MyGUI.IntSize))|(fun(self: MyGUI.Window, _width: integer, _height: integer))
+--- Returns the maximum allowable dimensions (width, height) for resizing the window.
+---@field getMaxSize fun(self: MyGUI.Window): MyGUI.IntSize
+--- Inherited API from `MyGUI.Widget`. Sets the widget position (left, top) relative to its parent in pixels.
+---@field setPosition (fun(self: MyGUI.Window, _value: MyGUI.IntPoint))|(fun(self: MyGUI.Window, _left: integer, _top: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget dimensions (width, height) in pixels.
+---@field setSize (fun(self: MyGUI.Window, _value: MyGUI.IntSize))|(fun(self: MyGUI.Window, _width: integer, _height: integer))
+--- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
+---@field setCoord (fun(self: MyGUI.Window, _value: MyGUI.IntCoord))|(fun(self: MyGUI.Window, _left: integer, _top: integer, _width: integer, _height: integer))
+--- Enables or disables snapping to screen or parent container edges when dragging the window.
+---@field setSnap fun(self: MyGUI.Window, _value: boolean)
+--- Returns true if window edge snapping is enabled.
+---@field getSnap fun(self: MyGUI.Window): boolean
+--- Returns the current directional action scale (IntCoord) applied when moving or resizing the window, or nil if unavailable.
+---@field getActionScale fun(self: MyGUI.Window): MyGUI.IntCoord
+--- Enables or disables whether the window can be moved by dragging its title bar.
+---@field setMovable fun(self: MyGUI.Window, _value: boolean)
+--- Returns true if the window can be moved by dragging.
+---@field getMovable fun(self: MyGUI.Window): boolean
+---@field getClassTypeName fun(): string
+
 --- Tri-state boolean value wrapper in Kenshi (YesNoMaybe) representing YES, NO, or MAYBE states with boolean and integer conversions.
 ---@class YesNoMaybeValue
 --- Compares this YesNoMaybeValue against another YesNoMaybeValue, enum constant, or integer for equality.
@@ -26690,6 +26871,18 @@ taskPriority = {
 --- Compares two building material items to determine their sort ordering in the requirements list.
 ---@field compareBuildMaterials fun(b1: GameData, b2: GameData): boolean
 
+--- Static functions registered on the `MyGUI.Button` global table.
+---@class MyGUI.ButtonStatics
+---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `MyGUI.Canvas` global table.
+---@class MyGUI.CanvasStatics
+---@field getClassTypeName fun(): string
+---@field getDefaultTextureUsage fun(): MyGUI.TextureUsage
+---@field getDefaultTextureFormat fun(): MyGUI.PixelFormat
+--- Nested enum table `MyGUI.Canvas.TextureResizeMode`.
+---@field TextureResizeMode MyGUI.Canvas.TextureResizeMode
+
 --- Static functions registered on the `CharacterStatsWindow` global table.
 ---@class CharacterStatsWindowStatics
 --- Static method that initializes the global stat definitions registry.
@@ -26759,6 +26952,10 @@ taskPriority = {
 --- Flushes queued effect requests in `effectsToAdd`, spawning scene nodes and updating particle lifespans in `effectsPool`.
 ---@field updateEffects fun()
 
+--- Static functions registered on the `MyGUI.ComboBox` global table.
+---@class MyGUI.ComboBoxStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `ConstructionState` global table.
 ---@class ConstructionStateStatics
 --- Static method (callable on ConstructionState or an instance) that returns the construction speed multiplier defined in the given building GameData.
@@ -26771,11 +26968,19 @@ taskPriority = {
 --- Retrieves the singleton FCS manufacturer template record representing player-crafted weapon branding and grade thresholds.
 ---@field playerManufacturerData fun(): GameData
 
+--- Static functions registered on the `MyGUI.DDContainer` global table.
+---@class MyGUI.DDContainerStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `Ogre.Degree` global table.
 ---@class Ogre.DegreeStatics
 ---@overload fun(d?: number): Ogre.Degree
 ---@overload fun(r: Ogre.Radian|Ogre.Degree): Ogre.Degree
 ---@overload fun(other: Ogre.Degree|Ogre.Radian): Ogre.Degree
+
+--- Static functions registered on the `MyGUI.EditBox` global table.
+---@class MyGUI.EditBoxStatics
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `MyGUI.FloatCoord` global table.
 ---@class MyGUI.FloatCoordStatics
@@ -26833,6 +27038,10 @@ taskPriority = {
 --- Returns the singleton's class name, `Gui`.
 ---@field getClassTypeName fun(): string
 
+--- Static functions registered on the `MyGUI.ILayer` global table.
+---@class MyGUI.ILayerStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `Ogre.IdString` global table.
 ---@class Ogre.IdStringStatics
 ---@overload fun(): Ogre.IdString
@@ -26840,6 +27049,10 @@ taskPriority = {
 ---@overload fun(string: string): Ogre.IdString
 ---@overload fun(value: integer): Ogre.IdString
 ---@field Seed integer
+
+--- Static functions registered on the `MyGUI.ImageBox` global table.
+---@class MyGUI.ImageBoxStatics
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `MyGUI.InputManager` global table.
 ---@class MyGUI.InputManagerStatics
@@ -26931,6 +27144,10 @@ taskPriority = {
 --- Static method that converts grid cell coordinates (x, y) into pixel coordinates, returning left and top integer values.
 ---@field getItemPosition fun(x: integer, y: integer): integer, integer
 
+--- Static functions registered on the `MyGUI.ItemBox` global table.
+---@class MyGUI.ItemBoxStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `MyGUI.LayerManager` global table.
 ---@class MyGUI.LayerManagerStatics
 --- Returns the singleton; raises an error if it has not been created.
@@ -26947,6 +27164,10 @@ taskPriority = {
 --- Returns the singleton, or nil if it has not been created.
 ---@field getInstancePtr fun(): MyGUI.LayoutManager|nil
 --- Returns the singleton's class name, `LayoutManager`.
+---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `MyGUI.ListBox` global table.
+---@class MyGUI.ListBoxStatics
 ---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `LoadingWindow` global table.
@@ -27074,6 +27295,18 @@ taskPriority = {
 ---@field IDENTITY Ogre.Matrix4
 ---@field CLIPSPACE2DTOIMAGESPACE Ogre.Matrix4
 
+--- Static functions registered on the `MyGUI.MenuBar` global table.
+---@class MyGUI.MenuBarStatics
+---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `MyGUI.MenuControl` global table.
+---@class MyGUI.MenuControlStatics
+---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `MyGUI.MenuItem` global table.
+---@class MyGUI.MenuItemStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `Ogre.MeshManager` global table.
 ---@class Ogre.MeshManagerStatics
 ---@field getSingleton fun(): Ogre.MeshManager
@@ -27090,6 +27323,10 @@ taskPriority = {
 ---@field getDefaultQueryFlags fun(): integer
 ---@field setDefaultVisibilityFlags fun(flags: integer)
 ---@field getDefaultVisibilityFlags fun(): integer
+
+--- Static functions registered on the `MyGUI.MultiListBox` global table.
+---@class MyGUI.MultiListBoxStatics
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `MyGUI.ResourceManager` global table.
 ---@class MyGUI.ResourceManagerStatics
@@ -27169,6 +27406,10 @@ taskPriority = {
 --- Returns the singleton's class name, `PointerManager`.
 ---@field getClassTypeName fun(): string
 
+--- Static functions registered on the `MyGUI.PopupMenu` global table.
+---@class MyGUI.PopupMenuStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `PortraitMainCellView` global table.
 ---@class PortraitMainCellViewStatics
 --- Static function calculating the coordinate and dimension bounding box for portrait cell items.
@@ -27192,6 +27433,10 @@ taskPriority = {
 ---@field PlacementResult PreviewBuilding.PlacementResult
 --- Nested enum table `PreviewBuilding.PreviewBuildingClassType`.
 ---@field PreviewBuildingClassType PreviewBuilding.PreviewBuildingClassType
+
+--- Static functions registered on the `MyGUI.ProgressBar` global table.
+---@class MyGUI.ProgressBarStatics
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `ProspectingWindow` global table.
 ---@class ProspectingWindowStatics
@@ -27310,6 +27555,14 @@ taskPriority = {
 --- Nested enum table `Ogre.SceneManager.PrefabType`.
 ---@field PrefabType Ogre.SceneManager.PrefabType
 
+--- Static functions registered on the `MyGUI.ScrollBar` global table.
+---@class MyGUI.ScrollBarStatics
+---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `MyGUI.ScrollView` global table.
+---@class MyGUI.ScrollViewStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `Ogre.SkeletonPtr` global table.
 ---@class Ogre.SkeletonPtrStatics
 ---@overload fun(): Ogre.SkeletonPtr
@@ -27335,6 +27588,14 @@ taskPriority = {
 --- Static function calculating the bounding coordinate dimensions for squad cell layout.
 ---@field getCellDimension fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord
 
+--- Static functions registered on the `MyGUI.TabControl` global table.
+---@class MyGUI.TabControlStatics
+---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `MyGUI.TabItem` global table.
+---@class MyGUI.TabItemStatics
+---@field getClassTypeName fun(): string
+
 --- Static functions registered on the `TargetInfo` global table.
 ---@class TargetInfoStatics
 ---@overload fun(...: any): TargetInfo
@@ -27350,6 +27611,10 @@ taskPriority = {
 --- Static functions registered on the `TaskRequest` global table.
 ---@class TaskRequestStatics
 ---@overload fun(...: any): TaskRequest
+
+--- Static functions registered on the `MyGUI.TextBox` global table.
+---@class MyGUI.TextBoxStatics
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `Ogre.TextureManager` global table.
 ---@class Ogre.TextureManagerStatics
@@ -27417,6 +27682,10 @@ taskPriority = {
 ---@class WeatherSystemStatics
 --- Returns the `WeatherSystem` singleton.
 ---@field getInstance fun(): WeatherSystem
+
+--- Static functions registered on the `MyGUI.Window` global table.
+---@class MyGUI.WindowStatics
+---@field getClassTypeName fun(): string
 
 --- Static functions registered on the `ZoneManager` global table.
 ---@class ZoneManagerStatics
@@ -27801,6 +28070,16 @@ Blackboard_TaskInfo = {}
 ---@diagnostic disable-next-line: missing-fields
 BuildModeWindow = {}
 
+--- Global table of static functions for `MyGUI.Button`.
+---@type MyGUI.ButtonStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.Button = {}
+
+--- Global table of static functions for `MyGUI.Canvas`.
+---@type MyGUI.CanvasStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.Canvas = {}
+
 --- Global table of static functions for `CharacterStatsWindow`.
 ---@type CharacterStatsWindowStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -27826,6 +28105,11 @@ Ogre.ColourValue = {}
 ---@diagnostic disable-next-line: missing-fields
 CombatClass = {}
 
+--- Global table of static functions for `MyGUI.ComboBox`.
+---@type MyGUI.ComboBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ComboBox = {}
+
 --- Global table of static functions for `ConstructionState`.
 ---@type ConstructionStateStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -27836,10 +28120,20 @@ ConstructionState = {}
 ---@diagnostic disable-next-line: missing-fields
 CraftingBuilding = {}
 
+--- Global table of static functions for `MyGUI.DDContainer`.
+---@type MyGUI.DDContainerStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.DDContainer = {}
+
 --- Global table of static functions for `Ogre.Degree`.
 ---@type Ogre.DegreeStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.Degree = {}
+
+--- Global table of static functions for `MyGUI.EditBox`.
+---@type MyGUI.EditBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.EditBox = {}
 
 --- Global table of static functions for `MyGUI.FloatCoord`.
 ---@type MyGUI.FloatCoordStatics
@@ -27881,10 +28175,20 @@ Ogre.Frustum = {}
 ---@diagnostic disable-next-line: missing-fields
 MyGUI.Gui = {}
 
+--- Global table of static functions for `MyGUI.ILayer`.
+---@type MyGUI.ILayerStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ILayer = {}
+
 --- Global table of static functions for `Ogre.IdString`.
 ---@type Ogre.IdStringStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.IdString = {}
+
+--- Global table of static functions for `MyGUI.ImageBox`.
+---@type MyGUI.ImageBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ImageBox = {}
 
 --- Global table of static functions for `MyGUI.InputManager`.
 ---@type MyGUI.InputManagerStatics
@@ -27931,6 +28235,11 @@ InventoryGUI = {}
 ---@diagnostic disable-next-line: missing-fields
 InventoryIcon = {}
 
+--- Global table of static functions for `MyGUI.ItemBox`.
+---@type MyGUI.ItemBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ItemBox = {}
+
 --- Global table of static functions for `MyGUI.LayerManager`.
 ---@type MyGUI.LayerManagerStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -27940,6 +28249,11 @@ MyGUI.LayerManager = {}
 ---@type MyGUI.LayoutManagerStatics
 ---@diagnostic disable-next-line: missing-fields
 MyGUI.LayoutManager = {}
+
+--- Global table of static functions for `MyGUI.ListBox`.
+---@type MyGUI.ListBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ListBox = {}
 
 --- Global table of static functions for `LoadingWindow`.
 ---@type LoadingWindowStatics
@@ -27996,6 +28310,21 @@ Ogre.Matrix3 = {}
 ---@diagnostic disable-next-line: missing-fields
 Ogre.Matrix4 = {}
 
+--- Global table of static functions for `MyGUI.MenuBar`.
+---@type MyGUI.MenuBarStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.MenuBar = {}
+
+--- Global table of static functions for `MyGUI.MenuControl`.
+---@type MyGUI.MenuControlStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.MenuControl = {}
+
+--- Global table of static functions for `MyGUI.MenuItem`.
+---@type MyGUI.MenuItemStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.MenuItem = {}
+
 --- Global table of static functions for `Ogre.MeshManager`.
 ---@type Ogre.MeshManagerStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -28010,6 +28339,11 @@ Ogre.MeshPtr = {}
 ---@type Ogre.MovableObjectStatics
 ---@diagnostic disable-next-line: missing-fields
 Ogre.MovableObject = {}
+
+--- Global table of static functions for `MyGUI.MultiListBox`.
+---@type MyGUI.MultiListBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.MultiListBox = {}
 
 --- Global table of static functions for `MyGUI.ResourceManager`.
 ---@type MyGUI.ResourceManagerStatics
@@ -28056,6 +28390,11 @@ Ogre.PlaneBoundedVolume = {}
 ---@diagnostic disable-next-line: missing-fields
 MyGUI.PointerManager = {}
 
+--- Global table of static functions for `MyGUI.PopupMenu`.
+---@type MyGUI.PopupMenuStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.PopupMenu = {}
+
 --- Global table of static functions for `PortraitMainCellView`.
 ---@type PortraitMainCellViewStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -28075,6 +28414,11 @@ PortraitSquadCellView = {}
 ---@type PreviewBuildingStatics
 ---@diagnostic disable-next-line: missing-fields
 PreviewBuilding = {}
+
+--- Global table of static functions for `MyGUI.ProgressBar`.
+---@type MyGUI.ProgressBarStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ProgressBar = {}
 
 --- Global table of static functions for `ProspectingWindow`.
 ---@type ProspectingWindowStatics
@@ -28156,6 +28500,16 @@ SaveManager = {}
 ---@diagnostic disable-next-line: missing-fields
 Ogre.SceneManager = {}
 
+--- Global table of static functions for `MyGUI.ScrollBar`.
+---@type MyGUI.ScrollBarStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ScrollBar = {}
+
+--- Global table of static functions for `MyGUI.ScrollView`.
+---@type MyGUI.ScrollViewStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.ScrollView = {}
+
 --- Global table of static functions for `Ogre.SkeletonPtr`.
 ---@type Ogre.SkeletonPtrStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -28176,6 +28530,16 @@ Ogre.Sphere = {}
 ---@diagnostic disable-next-line: missing-fields
 SquadCellView = {}
 
+--- Global table of static functions for `MyGUI.TabControl`.
+---@type MyGUI.TabControlStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.TabControl = {}
+
+--- Global table of static functions for `MyGUI.TabItem`.
+---@type MyGUI.TabItemStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.TabItem = {}
+
 --- Global table of static functions for `TargetInfo`.
 ---@type TargetInfoStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -28195,6 +28559,11 @@ TaskMatch = {}
 ---@type TaskRequestStatics
 ---@diagnostic disable-next-line: missing-fields
 TaskRequest = {}
+
+--- Global table of static functions for `MyGUI.TextBox`.
+---@type MyGUI.TextBoxStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.TextBox = {}
 
 --- Global table of static functions for `Ogre.TextureManager`.
 ---@type Ogre.TextureManagerStatics
@@ -28240,6 +28609,11 @@ Ogre.Viewport = {}
 ---@type WeatherSystemStatics
 ---@diagnostic disable-next-line: missing-fields
 WeatherSystem = {}
+
+--- Global table of static functions for `MyGUI.Window`.
+---@type MyGUI.WindowStatics
+---@diagnostic disable-next-line: missing-fields
+MyGUI.Window = {}
 
 --- Global table of static functions for `ZoneManager`.
 ---@type ZoneManagerStatics
@@ -29347,6 +29721,14 @@ function MyGUI.WidgetStyle.getValue(value) end
 ---@return MyGUI.WidgetStyle
 ---@diagnostic disable-next-line: inject-field
 function MyGUI.WidgetStyle.parse(_value) end
+
+--- Engine enum `MyGUI.Canvas.TextureResizeMode`.
+---@enum MyGUI.Canvas.TextureResizeMode
+MyGUI.Canvas.TextureResizeMode = {
+    TRM_PT_CONST_SIZE = 0,
+    TRM_PT_VIEW_REQUESTED = 1,
+    TRM_PT_VIEW_ALL = 2,
+}
 
 --- PhysX serialization file format type.
 ---@enum NXU.NXU_FileType

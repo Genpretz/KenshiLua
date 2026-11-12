@@ -8,16 +8,19 @@ local class = {
     lua_type = "MyGUI.PopupMenu",
     short_name = "PopupMenu",
     metatable = "KenshiLua.MyGUI.PopupMenu",
-    class_table = nil,
+    class_table = "MyGUI.PopupMenu",
     custom_indexer = false,
-    methods = {},
+    methods = {
+        { name = "getClassTypeName", static = true },
+        { name = "getTypeName", static = false },
+    },
     properties = {},
     chain = {
         {
             lua_type = "MyGUI.MenuControl",
             metatable = "KenshiLua.MyGUI.MenuControl",
             custom_indexer = false,
-            methods = { "addItem", "clearItemDataAt", "createItemChildAt", "findItemIndexWith", "getItemAt", "getItemById", "getItemCount", "getItemIdAt", "getItemIndex", "getItemIndexById", "getItemNameAt", "getItemTypeAt", "getPopupAccept", "getPopupMode", "getVerticalAlignment", "insertItemAt", "removeAllItems", "removeItemAt", "setItemChildVisibleAt", "setItemDataAt", "setItemIdAt", "setItemNameAt", "setItemTypeAt", "setPopupAccept", "setPopupMode", "setVerticalAlignment" },
+            methods = { "addItem", "clearItemData", "clearItemDataAt", "createItemChild", "createItemChildAt", "findItemById", "findItemIndex", "findItemIndexWith", "findItemWith", "getItemAt", "getItemById", "getItemChild", "getItemChildAt", "getItemCount", "getItemId", "getItemIdAt", "getItemIndex", "getItemIndexById", "getItemName", "getItemNameAt", "getItemType", "getItemTypeAt", "getMenuItemParent", "getPopupAccept", "getTypeName", "getVerticalAlignment", "insertItem", "insertItemAt", "removeAllItems", "removeItem", "removeItemAt", "removeItemChild", "removeItemChildAt", "setItemChildVisible", "setItemChildVisibleAt", "setItemId", "setItemIdAt", "setItemName", "setItemNameAt", "setItemType", "setItemTypeAt", "setPopupAccept", "setVerticalAlignment", "setVisible", "setVisibleSmooth" },
             properties = {},
         },
         {
@@ -45,6 +48,6 @@ runner.register_menu_suite("bindings/MyGUI/PopupMenu/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.PopupMenu.tostring: names the class", function(t)
-        t.skip("no provider")
+        t.skip("unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items")
     end)
 end, { exclude_from = { "smoke" } })

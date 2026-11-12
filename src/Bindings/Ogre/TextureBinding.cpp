@@ -769,6 +769,43 @@ int TextureBinding::convertToImage(lua_State* L)
     return luaL_error(L, "Ogre::Texture::convertToImage: %s", error.c_str());
 }
 
+// Ogre::Texture::createShaderAccessPoint(Ogre::uint bindPoint, Ogre::TextureAccess access = TA_READ_WRITE, int mipmapLevel = 0, int textureArrayIndex = 0, Ogre::PixelFormat * format = NULL) -> void  [OgreTexture.h:406, inline, args 4]
+int TextureBinding::createShaderAccessPoint(lua_State* L)
+{
+    Ogre::Texture* self = TextureBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        Ogre::uint bindPoint = (Ogre::uint)luaL_checkinteger(L, 2);
+        if (argc >= 2)
+        {
+            Ogre::TextureAccess access = (Ogre::TextureAccess)luaL_checkinteger(L, 3);
+            if (argc >= 3)
+            {
+                int mipmapLevel = (int)luaL_checkinteger(L, 4);
+                if (argc >= 4)
+                {
+                    int textureArrayIndex = (int)luaL_checkinteger(L, 5);
+                    self->createShaderAccessPoint(bindPoint, access, mipmapLevel, textureArrayIndex);
+                    return 0;
+                }
+                self->createShaderAccessPoint(bindPoint, access, mipmapLevel);
+                return 0;
+            }
+            self->createShaderAccessPoint(bindPoint, access);
+            return 0;
+        }
+        self->createShaderAccessPoint(bindPoint);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::Texture::createShaderAccessPoint: %s", error.c_str());
+}
+
 /*
 Skipped methods needing manual binding:
   line 295: void loadRawData(...) - unsupported arg type (Ogre::DataStreamPtr)
@@ -835,6 +872,7 @@ void TextureBinding::registerBinding(lua_State* L)
         { "getTreatLuminanceAsAlpha", TextureBinding::getTreatLuminanceAsAlpha },
         { "getNumFaces", TextureBinding::getNumFaces },
         { "convertToImage", TextureBinding::convertToImage },
+        { "createShaderAccessPoint", TextureBinding::createShaderAccessPoint },
         { 0, 0 }
     };
 

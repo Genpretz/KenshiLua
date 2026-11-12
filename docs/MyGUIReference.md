@@ -21,6 +21,9 @@ Classes are moving one at a time to bindings generated from MyGUI's C++ headers.
 - **Arrays**: a member that passes an array through a pointer is not bound, because its declaration does not give the array's length; the [Unbound Reference](UnboundReference.md) lists it.
 - **Enum structs** (differs from C++): MyGUI wraps many enums in a struct (`Align`, `MouseButton`, `KeyCode`, `WidgetStyle`, ...). In Lua such a value is the integer of its enum, so `MyGUI.Align.Center` is passed where C++ passes `MyGUI::Align::Center`, a result compares with `==`, and flags combine with `bit.bor`. The struct's member functions sit on its table and take the value first: C++ `align.isLeft()` is `MyGUI.Align.isLeft(align)` in Lua. Its comparison and `|` operators are not bound, because Lua's own operators and `bit` cover them. The [Global Enums](#global-enums) section lists each table's functions.
 - **Widget lists** (differs from C++): a `std::vector` of widgets (`VectorWidgetPtr`) passed or returned by value is a 1-based Lua array, so `LayoutManager:loadLayout` returns an array and `unloadLayout` takes one.
+- **Item data**: MyGUI's `Any` item data has no Lua form. A member whose last arguments are item data with a default is bound without them, as a C++ call may stop before a defaulted argument (`listBox:addItem(name)`); `setItemDataAt` and `getItemDataAt` are not bound.
+- **Overloads Lua cannot tell apart**: when two C++ overloads take the same Lua values at one argument count, that count raises an error naming the forms and the other counts still work. Enums are integers in Lua, so `Canvas:createTexture(width, height, mode)` collides with `createTexture(mode, usage, format)`; pass `MyGUI.IntSize(width, height)` or add the usage.
+- **Widget results**: a widget a call returns has the metatable of its actual class, whatever class C++ declares, so a `MenuControl` result can be a `MyGUI.PopupMenu`.
 
 ```text
 +-----------------------+   MyGUI.create* / loadLayout   +-------------------------------+
@@ -706,22 +709,19 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 ### Button
 **Metatable:** `KenshiLua.MyGUI.Button`  
 **Header:** `src/Bindings/MyGUI/ButtonBinding.h`  
-**Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
-
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `stateSelected` | `boolean` | RW | `btn.stateSelected = true` |
-| `selected` | `boolean` | RW | `btn.selected = true` |
+**Parent Class:** [`MyGUI.TextBox`](#textbox) *(inherits all methods and properties)*
 
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setStateSelected` | `s: boolean` | `void` | `obj:setStateSelected(s)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setStateSelected` | `_value: boolean` | `void` | `obj:setStateSelected(_value)` |
 | `getStateSelected` | `` | `boolean` | `obj:getStateSelected()` |
-| `setModeImage` | `m: boolean` | `void` | `obj:setModeImage(m)` |
+| `setModeImage` | `_value: boolean` | `void` | `obj:setModeImage(_value)` |
 | `getModeImage` | `` | `boolean` | `obj:getModeImage()` |
-| `setImageResource` | `name: string` | `void` | `obj:setImageResource(name)` |
+| `setImageResource` | `_name: string` | `void` | `obj:setImageResource(_name)` |
+| `setImageGroup` | `_name: string` | `void` | `obj:setImageGroup(_name)` |
+| `setImageName` | `_name: string` | `void` | `obj:setImageName(_name)` |
 
 ### Canvas
 **Metatable:** `KenshiLua.MyGUI.Canvas`  
@@ -731,62 +731,66 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `createTexture` | `w: integer, h: integer, mode: integer` | `void` | `obj:createTexture(w, h, mode)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `createTexture` | `_resizeMode: MyGUI.Canvas.TextureResizeMode, _usage?: MyGUI.TextureUsage, _format?: MyGUI.PixelFormat` | `void` | `obj:createTexture(_resizeMode, _usage?, _format?)` |
+| `createTexture` | `_size: MyGUI.IntSize, _resizeMode: MyGUI.Canvas.TextureResizeMode, _usage?: MyGUI.TextureUsage, _format?: MyGUI.PixelFormat` | `void` | `obj:createTexture(_size, _resizeMode, _usage?, _format?)` |
+| `createTexture` | `_width: integer, _height: integer, _resizeMode: MyGUI.Canvas.TextureResizeMode, _usage?: MyGUI.TextureUsage, _format?: MyGUI.PixelFormat` | `void` | `obj:createTexture(_width, _height, _resizeMode, _usage?, _format?)` |
 | `destroyTexture` | `` | `void` | `obj:destroyTexture()` |
 | `updateTexture` | `` | `void` | `obj:updateTexture()` |
-| `isTextureCreated` | `` | `boolean` | `obj:isTextureCreated()` |
-| `isTextureManaged` | `` | `boolean` | `obj:isTextureManaged()` |
-| `setTextureManaged` | `managed: boolean` | `void` | `obj:setTextureManaged(managed)` |
+| `unlock` | `` | `void` | `obj:unlock()` |
+| `isLocked` | `` | `boolean` | `obj:isLocked()` |
 | `getTextureRealWidth` | `` | `integer` | `obj:getTextureRealWidth()` |
 | `getTextureRealHeight` | `` | `integer` | `obj:getTextureRealHeight()` |
-| `getTextureRealSize` | `` | `integer, integer` | `obj:getTextureRealSize()` |
+| `getTextureRealSize` | `` | `MyGUI.IntSize` | `obj:getTextureRealSize()` |
 | `getTextureSrcWidth` | `` | `integer` | `obj:getTextureSrcWidth()` |
 | `getTextureSrcHeight` | `` | `integer` | `obj:getTextureSrcHeight()` |
-| `getTextureSrcSize` | `` | `integer, integer` | `obj:getTextureSrcSize()` |
-| `isTextureSrcSize` | `` | `boolean` | `obj:isTextureSrcSize()` |
+| `getTextureSrcSize` | `` | `MyGUI.IntSize` | `obj:getTextureSrcSize()` |
+| `getTextureFormat` | `` | `MyGUI.PixelFormat` | `obj:getTextureFormat()` |
 | `getTextureName` | `` | `string` | `obj:getTextureName()` |
-| `getTextureFormat` | `` | `integer` | `obj:getTextureFormat()` |
-| `setResizeMode` | `mode: integer` | `void` | `obj:setResizeMode(mode)` |
-| `getResizeMode` | `` | `integer` | `obj:getResizeMode()` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
+| `getResizeMode` | `` | `MyGUI.Canvas.TextureResizeMode` | `obj:getResizeMode()` |
+| `setResizeMode` | `_value: MyGUI.Canvas.TextureResizeMode` | `void` | `obj:setResizeMode(_value)` |
+| `isTextureSrcSize` | `` | `boolean` | `obj:isTextureSrcSize()` |
+| `isTextureCreated` | `` | `boolean` | `obj:isTextureCreated()` |
+| `isTextureManaged` | `` | `boolean` | `obj:isTextureManaged()` |
+| `setTextureManaged` | `_value: boolean` | `void` | `obj:setTextureManaged(_value)` |
 
 ### ComboBox
 **Metatable:** `KenshiLua.MyGUI.ComboBox`  
 **Header:** `src/Bindings/MyGUI/ComboBoxBinding.h`  
 **Parent Class:** [`MyGUI.EditBox`](#editbox) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `itemCount` | `integer` | R | `local count = cb.itemCount` |
-| `indexSelected` | `integer` | RW | `cb.indexSelected = 0` |
-| `comboModeDrop` | `boolean` | RW | `cb.comboModeDrop = true` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `insertItemAt` | `idx: integer, name: string` | `void` | `obj:insertItemAt(idx, name)` |
-| `addItem` | `name: string` | `void` | `obj:addItem(name)` |
-| `removeItemAt` | `idx: integer` | `void` | `obj:removeItemAt(idx)` |
+| `insertItemAt` | `_index: integer, _name: string` | `void` | `obj:insertItemAt(_index, _name)` |
+| `addItem` | `_name: string` | `void` | `obj:addItem(_name)` |
+| `removeItemAt` | `_index: integer` | `void` | `obj:removeItemAt(_index)` |
 | `removeAllItems` | `` | `void` | `obj:removeAllItems()` |
-| `setItemNameAt` | `idx: integer, name: string` | `void` | `obj:setItemNameAt(idx, name)` |
-| `getItemNameAt` | `idx: integer` | `string` | `obj:getItemNameAt(idx)` |
+| `findItemIndexWith` | `_name: string` | `integer` | `obj:findItemIndexWith(_name)` |
 | `getIndexSelected` | `` | `integer` | `obj:getIndexSelected()` |
-| `setIndexSelected` | `idx: integer` | `void` | `obj:setIndexSelected(idx)` |
+| `setIndexSelected` | `_index: integer` | `void` | `obj:setIndexSelected(_index)` |
 | `clearIndexSelected` | `` | `void` | `obj:clearIndexSelected()` |
-| `findItemIndexWith` | `name: string` | `integer` | `obj:findItemIndexWith(name)` |
-| `beginToItemAt` | `idx: integer` | `void` | `obj:beginToItemAt(idx)` |
+| `clearItemDataAt` | `_index: integer` | `void` | `obj:clearItemDataAt(_index)` |
+| `setItemNameAt` | `_index: integer, _name: string` | `void` | `obj:setItemNameAt(_index, _name)` |
+| `getItemNameAt` | `_index: integer` | `string` | `obj:getItemNameAt(_index)` |
+| `beginToItemAt` | `_index: integer` | `void` | `obj:beginToItemAt(_index)` |
 | `beginToItemFirst` | `` | `void` | `obj:beginToItemFirst()` |
 | `beginToItemLast` | `` | `void` | `obj:beginToItemLast()` |
 | `beginToItemSelected` | `` | `void` | `obj:beginToItemSelected()` |
-| `setComboModeDrop` | `drop: boolean` | `void` | `obj:setComboModeDrop(drop)` |
+| `setComboModeDrop` | `_value: boolean` | `void` | `obj:setComboModeDrop(_value)` |
 | `getComboModeDrop` | `` | `boolean` | `obj:getComboModeDrop()` |
-| `setSmoothShow` | `smooth: boolean` | `void` | `obj:setSmoothShow(smooth)` |
+| `setSmoothShow` | `_value: boolean` | `void` | `obj:setSmoothShow(_value)` |
 | `getSmoothShow` | `` | `boolean` | `obj:getSmoothShow()` |
-| `setMaxListLength` | `len: integer` | `void` | `obj:setMaxListLength(len)` |
+| `setMaxListLength` | `_value: integer` | `void` | `obj:setMaxListLength(_value)` |
 | `getMaxListLength` | `` | `integer` | `obj:getMaxListLength()` |
-| `setFlowDirection` | `dir: integer` | `void` | `obj:setFlowDirection(dir)` |
-| `getFlowDirection` | `` | `integer` | `obj:getFlowDirection()` |
+| `setFlowDirection` | `_value: MyGUI.FlowDirection` | `void` | `obj:setFlowDirection(_value)` |
+| `getFlowDirection` | `` | `MyGUI.FlowDirection` | `obj:getFlowDirection()` |
 
 ### DDContainer
 **Metatable:** `KenshiLua.MyGUI.DDContainer`  
@@ -796,7 +800,8 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setNeedDragDrop` | `nd: boolean` | `void` | `obj:setNeedDragDrop(nd)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setNeedDragDrop` | `_value: boolean` | `void` | `obj:setNeedDragDrop(_value)` |
 | `getNeedDragDrop` | `` | `boolean` | `obj:getNeedDragDrop()` |
 | `resetDrag` | `` | `void` | `obj:resetDrag()` |
 
@@ -805,54 +810,75 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 **Header:** `src/Bindings/MyGUI/EditBoxBinding.h`  
 **Parent Class:** [`MyGUI.TextBox`](#textbox) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `overflowToTheLeft` | `boolean` | RW | `eb.overflowToTheLeft = false` |
-| `maxTextLength` | `integer` | RW | `eb.maxTextLength = 128` |
-| `readOnly` | `boolean` | RW | `eb.readOnly = true` |
-| `multiLine` | `boolean` | RW | `eb.multiLine = true` |
-| `password` | `boolean` | RW | `eb.password = false` |
-| `wordWrap` | `boolean` | RW | `eb.wordWrap = true` |
-| `cursorPosition` | `integer` | RW | `eb.cursorPosition = 0` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getTextSelection` | `` | `string` | `obj:getTextSelection()` |
-| `setTextSelection` | `start: integer, end: integer` | `void` | `obj:setTextSelection(start, end)` |
-| `deleteTextSelection` | `` | `void` | `obj:deleteTextSelection()` |
-| `isTextSelection` | `` | `boolean` | `obj:isTextSelection()` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setTextIntervalColour` | `_start: integer, _count: integer, _colour: MyGUI.Colour` | `void` | `obj:setTextIntervalColour(_start, _count, _colour)` |
 | `getTextSelectionStart` | `` | `integer` | `obj:getTextSelectionStart()` |
 | `getTextSelectionEnd` | `` | `integer` | `obj:getTextSelectionEnd()` |
 | `getTextSelectionLength` | `` | `integer` | `obj:getTextSelectionLength()` |
-| `getTextInterval` | `start: integer, count: integer` | `string` | `obj:getTextInterval(start, count)` |
-| `setTextCursor` | `pos: integer` | `void` | `obj:setTextCursor(pos)` |
+| `getTextInterval` | `_start: integer, _count: integer` | `string` | `obj:getTextInterval(_start, _count)` |
+| `setTextSelection` | `_start: integer, _end: integer` | `void` | `obj:setTextSelection(_start, _end)` |
+| `deleteTextSelection` | `` | `void` | `obj:deleteTextSelection()` |
+| `getTextSelection` | `` | `string` | `obj:getTextSelection()` |
+| `isTextSelection` | `` | `boolean` | `obj:isTextSelection()` |
+| `setTextSelectionColour` | `_value: MyGUI.Colour` | `void` | `obj:setTextSelectionColour(_value)` |
+| `setTextCursor` | `_index: integer` | `void` | `obj:setTextCursor(_index)` |
 | `getTextCursor` | `` | `integer` | `obj:getTextCursor()` |
-| `getTextLength` | `` | `integer` | `obj:getTextLength()` |
-| `setOverflowToTheLeft` | `val: boolean` | `void` | `obj:setOverflowToTheLeft(val)` |
-| `getOverflowToTheLeft` | `` | `boolean` | `obj:getOverflowToTheLeft()` |
-| `setMaxTextLength` | `len: integer` | `void` | `obj:setMaxTextLength(len)` |
-| `getMaxTextLength` | `` | `integer` | `obj:getMaxTextLength()` |
-| `setEditWordWrap` | `wrap: boolean` | `void` | `obj:setEditWordWrap(wrap)` |
-| `getEditWordWrap` | `` | `boolean` | `obj:getEditWordWrap()` |
-| `setEditReadOnly` | `ro: boolean` | `void` | `obj:setEditReadOnly(ro)` |
-| `getEditReadOnly` | `` | `boolean` | `obj:getEditReadOnly()` |
-| `setEditMultiLine` | `ml: boolean` | `void` | `obj:setEditMultiLine(ml)` |
-| `getEditMultiLine` | `` | `boolean` | `obj:getEditMultiLine()` |
-| `setEditPassword` | `p: boolean` | `void` | `obj:setEditPassword(p)` |
-| `getEditPassword` | `` | `boolean` | `obj:getEditPassword()` |
-| `setEditStatic` | `s: boolean` | `void` | `obj:setEditStatic(s)` |
-| `getEditStatic` | `` | `boolean` | `obj:getEditStatic()` |
-| `setPasswordChar` | `str: string` | `void` | `obj:setPasswordChar(str)` |
-| `getPasswordChar` | `` | `string` | `obj:getPasswordChar()` |
-| `setOnlyText` | `text: string` | `void` | `obj:setOnlyText(text)` |
+| `setCaption` | `_value: string` | `void` | `obj:setCaption(_value)` |
+| `getCaption` | `` | `string` | `obj:getCaption()` |
+| `setOnlyText` | `_value: string` | `void` | `obj:setOnlyText(_value)` |
 | `getOnlyText` | `` | `string` | `obj:getOnlyText()` |
-| `addText` | `text: string` | `void` | `obj:addText(text)` |
-| `insertText` | `text: string, idx: integer` | `void` | `obj:insertText(text, idx)` |
-| `eraseText` | `start: integer, count: integer` | `void` | `obj:eraseText(start, count)` |
-| `setTextIntervalColour` | `start: integer, count: integer, col: Colour` | `void` | `obj:setTextIntervalColour(start, count, col)` |
-| `setTextSelectionColour` | `col: Colour` | `void` | `obj:setTextSelectionColour(col)` |
+| `getTextLength` | `` | `integer` | `obj:getTextLength()` |
+| `setOverflowToTheLeft` | `_value: boolean` | `void` | `obj:setOverflowToTheLeft(_value)` |
+| `getOverflowToTheLeft` | `` | `boolean` | `obj:getOverflowToTheLeft()` |
+| `setMaxTextLength` | `_value: integer` | `void` | `obj:setMaxTextLength(_value)` |
+| `getMaxTextLength` | `` | `integer` | `obj:getMaxTextLength()` |
+| `insertText` | `_text: string, _index?: integer` | `void` | `obj:insertText(_text, _index?)` |
+| `addText` | `_text: string` | `void` | `obj:addText(_text)` |
+| `eraseText` | `_start: integer, _count?: integer` | `void` | `obj:eraseText(_start, _count?)` |
+| `setEditReadOnly` | `_value: boolean` | `void` | `obj:setEditReadOnly(_value)` |
+| `getEditReadOnly` | `` | `boolean` | `obj:getEditReadOnly()` |
+| `setEditPassword` | `_value: boolean` | `void` | `obj:setEditPassword(_value)` |
+| `getEditPassword` | `` | `boolean` | `obj:getEditPassword()` |
+| `setEditMultiLine` | `_value: boolean` | `void` | `obj:setEditMultiLine(_value)` |
+| `getEditMultiLine` | `` | `boolean` | `obj:getEditMultiLine()` |
+| `setEditStatic` | `_value: boolean` | `void` | `obj:setEditStatic(_value)` |
+| `getEditStatic` | `` | `boolean` | `obj:getEditStatic()` |
+| `setPasswordChar` | `_char: string` | `void` | `obj:setPasswordChar(_char)` |
+| `setPasswordChar` | `_value: integer` | `void` | `obj:setPasswordChar(_value)` |
+| `getPasswordChar` | `` | `integer` | `obj:getPasswordChar()` |
+| `setEditWordWrap` | `_value: boolean` | `void` | `obj:setEditWordWrap(_value)` |
+| `getEditWordWrap` | `` | `boolean` | `obj:getEditWordWrap()` |
+| `setTabPrinting` | `_value: boolean` | `void` | `obj:setTabPrinting(_value)` |
+| `getTabPrinting` | `` | `boolean` | `obj:getTabPrinting()` |
+| `getInvertSelected` | `` | `boolean` | `obj:getInvertSelected()` |
+| `setInvertSelected` | `_value: boolean` | `void` | `obj:setInvertSelected(_value)` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
+| `setVisibleVScroll` | `_value: boolean` | `void` | `obj:setVisibleVScroll(_value)` |
+| `isVisibleVScroll` | `` | `boolean` | `obj:isVisibleVScroll()` |
+| `getVScrollRange` | `` | `integer` | `obj:getVScrollRange()` |
+| `getVScrollPosition` | `` | `integer` | `obj:getVScrollPosition()` |
+| `setVScrollPosition` | `_index: integer` | `void` | `obj:setVScrollPosition(_index)` |
+| `setVisibleHScroll` | `_value: boolean` | `void` | `obj:setVisibleHScroll(_value)` |
+| `isVisibleHScroll` | `` | `boolean` | `obj:isVisibleHScroll()` |
+| `getHScrollRange` | `` | `integer` | `obj:getHScrollRange()` |
+| `getHScrollPosition` | `` | `integer` | `obj:getHScrollPosition()` |
+| `setHScrollPosition` | `_index: integer` | `void` | `obj:setHScrollPosition(_index)` |
+| `setFontName` | `_value: string` | `void` | `obj:setFontName(_value)` |
+| `setFontHeight` | `_value: integer` | `void` | `obj:setFontHeight(_value)` |
+| `setTextAlign` | `_value: MyGUI.Align` | `void` | `obj:setTextAlign(_value)` |
+| `setTextColour` | `_value: MyGUI.Colour` | `void` | `obj:setTextColour(_value)` |
+| `getTextRegion` | `` | `MyGUI.IntCoord` | `obj:getTextRegion()` |
+| `getTextSize` | `` | `MyGUI.IntSize` | `obj:getTextSize()` |
+| `setTextShadowColour` | `_value: MyGUI.Colour` | `void` | `obj:setTextShadowColour(_value)` |
+| `setTextShadow` | `_value: boolean` | `void` | `obj:setTextShadow(_value)` |
 
 ### ImageBox
 **Metatable:** `KenshiLua.MyGUI.ImageBox`  
@@ -862,17 +888,35 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setImageTexture` | `tex: string` | `void` | `obj:setImageTexture(tex)` |
-| `setImageCoord` | `l: integer, t: integer, w: integer, h: integer` | `void` | `obj:setImageCoord(l, t, w, h)` |
-| `setImageTile` | `w: integer, h: integer` | `void` | `obj:setImageTile(w, h)` |
-| `setImageIndex` | `idx: integer` | `void` | `obj:setImageIndex(idx)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setImageInfo` | `_texture: string, _coord: MyGUI.IntCoord, _tile: MyGUI.IntSize` | `void` | `obj:setImageInfo(_texture, _coord, _tile)` |
+| `setImageTexture` | `_value: string` | `void` | `obj:setImageTexture(_value)` |
+| `setImageRect` | `_value: MyGUI.IntRect` | `void` | `obj:setImageRect(_value)` |
+| `setImageCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setImageCoord(_value)` |
+| `setImageTile` | `_value: MyGUI.IntSize` | `void` | `obj:setImageTile(_value)` |
+| `setImageIndex` | `_index: integer` | `void` | `obj:setImageIndex(_index)` |
 | `getImageIndex` | `` | `integer` | `obj:getImageIndex()` |
+| `getImageSize` | `` | `MyGUI.IntSize` | `obj:getImageSize()` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `setItemSelect` | `idx: integer` | `void` | `obj:setItemSelect(idx)` |
+| `setItemSelect` | `_index: integer` | `void` | `obj:setItemSelect(_index)` |
 | `getItemSelect` | `` | `integer` | `obj:getItemSelect()` |
 | `resetItemSelect` | `` | `void` | `obj:resetItemSelect()` |
-| `setItemResource` | `name: string` | `boolean` | `obj:setItemResource(name)` |
-| `setImageResource` | `name: string` | `boolean` | `obj:setImageResource(name)` |
+| `insertItem` | `_index: integer, _item: MyGUI.IntCoord` | `void` | `obj:insertItem(_index, _item)` |
+| `addItem` | `_item: MyGUI.IntCoord` | `void` | `obj:addItem(_item)` |
+| `setItem` | `_index: integer, _item: MyGUI.IntCoord` | `void` | `obj:setItem(_index, _item)` |
+| `deleteItem` | `_index: integer` | `void` | `obj:deleteItem(_index)` |
+| `deleteAllItems` | `` | `void` | `obj:deleteAllItems()` |
+| `addItemFrame` | `_index: integer, _item: MyGUI.IntCoord` | `void` | `obj:addItemFrame(_index, _item)` |
+| `insertItemFrame` | `_index: integer, _indexFrame: integer, _item: MyGUI.IntCoord` | `void` | `obj:insertItemFrame(_index, _indexFrame, _item)` |
+| `addItemFrameDuplicate` | `_index: integer, _indexSourceFrame: integer` | `void` | `obj:addItemFrameDuplicate(_index, _indexSourceFrame)` |
+| `insertItemFrameDuplicate` | `_index: integer, _indexFrame: integer, _indexSourceFrame: integer` | `void` | `obj:insertItemFrameDuplicate(_index, _indexFrame, _indexSourceFrame)` |
+| `deleteItemFrame` | `_index: integer, _indexFrame: integer` | `void` | `obj:deleteItemFrame(_index, _indexFrame)` |
+| `deleteAllItemFrames` | `_index: integer` | `void` | `obj:deleteAllItemFrames(_index)` |
+| `setItemFrameRate` | `_index: integer, _rate: number` | `void` | `obj:setItemFrameRate(_index, _rate)` |
+| `getItemFrameRate` | `_index: integer` | `number` | `obj:getItemFrameRate(_index)` |
+| `setItemResource` | `_name: string` | `boolean` | `obj:setItemResource(_name)` |
+| `setItemGroup` | `_value: string` | `void` | `obj:setItemGroup(_value)` |
+| `setItemName` | `_value: string` | `void` | `obj:setItemName(_value)` |
 
 ### ItemBox
 **Metatable:** `KenshiLua.MyGUI.ItemBox`  
@@ -882,62 +926,83 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `insertItemAt` | `idx: integer` | `void` | `obj:insertItemAt(idx)` |
+| `insertItemAt` | `_index: integer` | `void` | `obj:insertItemAt(_index)` |
 | `addItem` | `` | `void` | `obj:addItem()` |
-| `removeItemAt` | `idx: integer` | `void` | `obj:removeItemAt(idx)` |
+| `removeItemAt` | `_index: integer, update?: boolean` | `void` | `obj:removeItemAt(_index, update?)` |
 | `removeAllItems` | `` | `void` | `obj:removeAllItems()` |
-| `getIndexSelected` | `` | `integer` | `obj:getIndexSelected()` |
-| `setIndexSelected` | `idx: integer` | `void` | `obj:setIndexSelected(idx)` |
-| `clearIndexSelected` | `` | `void` | `obj:clearIndexSelected()` |
-| `redrawItemAt` | `idx: integer` | `void` | `obj:redrawItemAt(idx)` |
+| `redrawItemAt` | `_index: integer` | `void` | `obj:redrawItemAt(_index)` |
 | `redrawAllItems` | `` | `void` | `obj:redrawAllItems()` |
+| `getIndexSelected` | `` | `integer` | `obj:getIndexSelected()` |
+| `setIndexSelected` | `_index: integer` | `void` | `obj:setIndexSelected(_index)` |
+| `clearIndexSelected` | `` | `void` | `obj:clearIndexSelected()` |
+| `clearItemDataAt` | `_index: integer` | `void` | `obj:clearItemDataAt(_index)` |
+| `setVerticalAlignment` | `_value: boolean` | `void` | `obj:setVerticalAlignment(_value)` |
+| `getVerticalAlignment` | `` | `boolean` | `obj:getVerticalAlignment()` |
+| `getIndexByWidget` | `_widget: MyGUI.Widget` | `integer` | `obj:getIndexByWidget(_widget)` |
+| `getWidgetDrag` | `` | `MyGUI.Widget\|nil` | `obj:getWidgetDrag()` |
+| `getWidgetByIndex` | `_index: integer` | `MyGUI.Widget\|nil` | `obj:getWidgetByIndex(_index)` |
 | `resetDrag` | `` | `void` | `obj:resetDrag()` |
-| `getWidgetDrag` | `` | `Widget` | `obj:getWidgetDrag()` |
-| `getWidgetByIndex` | `idx: integer` | `Widget` | `obj:getWidgetByIndex(idx)` |
-| `getIndexByWidget` | `` | `integer` | `obj:getIndexByWidget()` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
+| `setViewOffset` | `_value: MyGUI.IntPoint` | `void` | `obj:setViewOffset(_value)` |
+| `getViewOffset` | `` | `MyGUI.IntPoint` | `obj:getViewOffset()` |
+| `getViewSize` | `` | `MyGUI.IntSize` | `obj:getViewSize()` |
 
 ### ListBox
 **Metatable:** `KenshiLua.MyGUI.ListBox`  
 **Header:** `src/Bindings/MyGUI/ListBoxBinding.h`  
 **Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `itemCount` | `integer` | R | `local count = lb.itemCount` |
-| `indexSelected` | `integer` | RW | `lb.indexSelected = 0` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `insertItemAt` | `idx: integer, name: string` | `void` | `obj:insertItemAt(idx, name)` |
-| `addItem` | `name: string` | `void` | `obj:addItem(name)` |
-| `removeItemAt` | `idx: integer` | `void` | `obj:removeItemAt(idx)` |
+| `insertItemAt` | `_index: integer, _name: string` | `void` | `obj:insertItemAt(_index, _name)` |
+| `addItem` | `_name: string` | `void` | `obj:addItem(_name)` |
+| `removeItemAt` | `_index: integer` | `void` | `obj:removeItemAt(_index)` |
 | `removeAllItems` | `` | `void` | `obj:removeAllItems()` |
-| `swapItemsAt` | `i1: integer, i2: integer` | `void` | `obj:swapItemsAt(i1, i2)` |
-| `setItemNameAt` | `idx: integer, name: string` | `void` | `obj:setItemNameAt(idx, name)` |
-| `getItemNameAt` | `idx: integer` | `string` | `obj:getItemNameAt(idx)` |
+| `swapItemsAt` | `_index1: integer, _index2: integer` | `void` | `obj:swapItemsAt(_index1, _index2)` |
+| `findItemIndexWith` | `_name: string` | `integer` | `obj:findItemIndexWith(_name)` |
 | `getIndexSelected` | `` | `integer` | `obj:getIndexSelected()` |
-| `setIndexSelected` | `idx: integer` | `void` | `obj:setIndexSelected(idx)` |
+| `setIndexSelected` | `_index: integer` | `void` | `obj:setIndexSelected(_index)` |
 | `clearIndexSelected` | `` | `void` | `obj:clearIndexSelected()` |
-| `findItemIndexWith` | `name: string` | `integer` | `obj:findItemIndexWith(name)` |
-| `beginToItemAt` | `idx: integer` | `void` | `obj:beginToItemAt(idx)` |
+| `clearItemDataAt` | `_index: integer` | `void` | `obj:clearItemDataAt(_index)` |
+| `setItemNameAt` | `_index: integer, _name: string` | `void` | `obj:setItemNameAt(_index, _name)` |
+| `getItemNameAt` | `_index: integer` | `string` | `obj:getItemNameAt(_index)` |
+| `beginToItemAt` | `_index: integer` | `void` | `obj:beginToItemAt(_index)` |
 | `beginToItemFirst` | `` | `void` | `obj:beginToItemFirst()` |
 | `beginToItemLast` | `` | `void` | `obj:beginToItemLast()` |
 | `beginToItemSelected` | `` | `void` | `obj:beginToItemSelected()` |
-| `isItemVisibleAt` | `idx: integer, fill: boolean` | `boolean` | `obj:isItemVisibleAt(idx, fill)` |
-| `isItemSelectedVisible` | `fill: boolean` | `boolean` | `obj:isItemSelectedVisible(fill)` |
-| `setScrollVisible` | `visible: boolean` | `void` | `obj:setScrollVisible(visible)` |
-| `setScrollPosition` | `pos: integer` | `void` | `obj:setScrollPosition(pos)` |
+| `isItemVisibleAt` | `_index: integer, _fill?: boolean` | `boolean` | `obj:isItemVisibleAt(_index, _fill?)` |
+| `isItemSelectedVisible` | `_fill?: boolean` | `boolean` | `obj:isItemSelectedVisible(_fill?)` |
+| `setScrollVisible` | `_visible: boolean` | `void` | `obj:setScrollVisible(_visible)` |
+| `setScrollPosition` | `_position: integer` | `void` | `obj:setScrollPosition(_position)` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
 | `getOptimalHeight` | `` | `integer` | `obj:getOptimalHeight()` |
-| `getWidgetByIndex` | `idx: integer` | `Widget` | `obj:getWidgetByIndex(idx)` |
+| `setActivateOnClick` | `activateOnClick: boolean` | `void` | `obj:setActivateOnClick(activateOnClick)` |
+| `getWidgetByIndex` | `_index: integer` | `MyGUI.Widget\|nil` | `obj:getWidgetByIndex(_index)` |
 
 ### MenuBar
 **Metatable:** `KenshiLua.MyGUI.MenuBar`  
 **Header:** `src/Bindings/MyGUI/MenuBarBinding.h`  
 **Parent Class:** [`MyGUI.MenuControl`](#menucontrol) *(inherits all methods and properties)*
+
+#### Specific Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
 
 ### MenuControl
 **Metatable:** `KenshiLua.MyGUI.MenuControl`  
@@ -947,31 +1012,50 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setVisible` | `_value: boolean` | `void` | `obj:setVisible(_value)` |
+| `setVisibleSmooth` | `_value: boolean` | `void` | `obj:setVisibleSmooth(_value)` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `insertItemAt` | `idx: integer, name: string, type: integer, id: string` | `Widget` | `obj:insertItemAt(idx, name, type, id)` |
-| `addItem` | `name: string, type: integer, id: string` | `Widget` | `obj:addItem(name, type, id)` |
-| `removeItemAt` | `idx: integer` | `void` | `obj:removeItemAt(idx)` |
+| `insertItemAt` | `_index: integer, _name: string, _type?: MyGUI.MenuItemType, _id?: string` | `MyGUI.MenuItem\|nil` | `obj:insertItemAt(_index, _name, _type?, _id?)` |
+| `insertItem` | `_to: MyGUI.MenuItem, _name: string, _type?: MyGUI.MenuItemType, _id?: string` | `MyGUI.MenuItem\|nil` | `obj:insertItem(_to, _name, _type?, _id?)` |
+| `addItem` | `_name: string, _type?: MyGUI.MenuItemType, _id?: string` | `MyGUI.MenuItem\|nil` | `obj:addItem(_name, _type?, _id?)` |
+| `removeItemAt` | `_index: integer` | `void` | `obj:removeItemAt(_index)` |
+| `removeItem` | `_item: MyGUI.MenuItem` | `void` | `obj:removeItem(_item)` |
 | `removeAllItems` | `` | `void` | `obj:removeAllItems()` |
-| `getItemNameAt` | `idx: integer` | `string` | `obj:getItemNameAt(idx)` |
-| `setItemNameAt` | `idx: integer, name: string` | `void` | `obj:setItemNameAt(idx, name)` |
-| `getItemIdAt` | `idx: integer` | `string` | `obj:getItemIdAt(idx)` |
-| `setItemIdAt` | `idx: integer, id: string` | `void` | `obj:setItemIdAt(idx, id)` |
-| `getItemAt` | `idx: integer` | `Widget` | `obj:getItemAt(idx)` |
-| `getItemById` | `id: string` | `Widget` | `obj:getItemById(id)` |
-| `getItemIndex` | `` | `integer` | `obj:getItemIndex()` |
-| `getItemIndexById` | `id: string` | `integer` | `obj:getItemIndexById(id)` |
-| `findItemIndexWith` | `name: string` | `integer` | `obj:findItemIndexWith(name)` |
-| `setItemDataAt` | `idx: integer, data: string` | `void` | `obj:setItemDataAt(idx, data)` |
-| `clearItemDataAt` | `idx: integer` | `void` | `obj:clearItemDataAt(idx)` |
-| `setItemTypeAt` | `idx: integer, type: integer` | `void` | `obj:setItemTypeAt(idx, type)` |
-| `getItemTypeAt` | `idx: integer` | `integer` | `obj:getItemTypeAt(idx)` |
-| `setItemChildVisibleAt` | `idx: integer, visible: boolean` | `void` | `obj:setItemChildVisibleAt(idx, visible)` |
-| `createItemChildAt` | `idx: integer` | `Widget` | `obj:createItemChildAt(idx)` |
-| `setPopupAccept` | `mode: boolean` | `void` | `obj:setPopupAccept(mode)` |
+| `getItemAt` | `_index: integer` | `MyGUI.MenuItem\|nil` | `obj:getItemAt(_index)` |
+| `getItemIndex` | `_item: MyGUI.MenuItem` | `integer` | `obj:getItemIndex(_item)` |
+| `findItemIndex` | `_item: MyGUI.MenuItem` | `integer` | `obj:findItemIndex(_item)` |
+| `findItemWith` | `_name: string` | `MyGUI.MenuItem\|nil` | `obj:findItemWith(_name)` |
+| `clearItemDataAt` | `_index: integer` | `void` | `obj:clearItemDataAt(_index)` |
+| `clearItemData` | `_item: MyGUI.MenuItem` | `void` | `obj:clearItemData(_item)` |
+| `setItemIdAt` | `_index: integer, _id: string` | `void` | `obj:setItemIdAt(_index, _id)` |
+| `setItemId` | `_item: MyGUI.MenuItem, _id: string` | `void` | `obj:setItemId(_item, _id)` |
+| `getItemIdAt` | `_index: integer` | `string` | `obj:getItemIdAt(_index)` |
+| `getItemId` | `_item: MyGUI.MenuItem` | `string` | `obj:getItemId(_item)` |
+| `getItemById` | `_id: string` | `MyGUI.MenuItem\|nil` | `obj:getItemById(_id)` |
+| `findItemById` | `_id: string, _recursive?: boolean` | `MyGUI.MenuItem\|nil` | `obj:findItemById(_id, _recursive?)` |
+| `getItemIndexById` | `_id: string` | `integer` | `obj:getItemIndexById(_id)` |
+| `setItemNameAt` | `_index: integer, _name: string` | `void` | `obj:setItemNameAt(_index, _name)` |
+| `setItemName` | `_item: MyGUI.MenuItem, _name: string` | `void` | `obj:setItemName(_item, _name)` |
+| `getItemNameAt` | `_index: integer` | `string` | `obj:getItemNameAt(_index)` |
+| `getItemName` | `_item: MyGUI.MenuItem` | `string` | `obj:getItemName(_item)` |
+| `findItemIndexWith` | `_name: string` | `integer` | `obj:findItemIndexWith(_name)` |
+| `setItemChildVisibleAt` | `_index: integer, _visible: boolean` | `void` | `obj:setItemChildVisibleAt(_index, _visible)` |
+| `setItemChildVisible` | `_item: MyGUI.MenuItem, _visible: boolean` | `void` | `obj:setItemChildVisible(_item, _visible)` |
+| `getItemChildAt` | `_index: integer` | `MyGUI.MenuControl\|nil` | `obj:getItemChildAt(_index)` |
+| `getItemChild` | `_item: MyGUI.MenuItem` | `MyGUI.MenuControl\|nil` | `obj:getItemChild(_item)` |
+| `createItemChildAt` | `_index: integer` | `MyGUI.MenuControl\|nil` | `obj:createItemChildAt(_index)` |
+| `createItemChild` | `_item: MyGUI.MenuItem` | `MyGUI.MenuControl\|nil` | `obj:createItemChild(_item)` |
+| `removeItemChildAt` | `_index: integer` | `void` | `obj:removeItemChildAt(_index)` |
+| `removeItemChild` | `_item: MyGUI.MenuItem` | `void` | `obj:removeItemChild(_item)` |
+| `getItemTypeAt` | `_index: integer` | `MyGUI.MenuItemType` | `obj:getItemTypeAt(_index)` |
+| `getItemType` | `_item: MyGUI.MenuItem` | `MyGUI.MenuItemType` | `obj:getItemType(_item)` |
+| `setItemTypeAt` | `_index: integer, _type: MyGUI.MenuItemType` | `void` | `obj:setItemTypeAt(_index, _type)` |
+| `setItemType` | `_item: MyGUI.MenuItem, _type: MyGUI.MenuItemType` | `void` | `obj:setItemType(_item, _type)` |
+| `setPopupAccept` | `_value: boolean` | `void` | `obj:setPopupAccept(_value)` |
 | `getPopupAccept` | `` | `boolean` | `obj:getPopupAccept()` |
-| `setPopupMode` | `mode: boolean` | `void` | `obj:setPopupMode(mode)` |
-| `getPopupMode` | `` | `boolean` | `obj:getPopupMode()` |
-| `setVerticalAlignment` | `vert: boolean` | `void` | `obj:setVerticalAlignment(vert)` |
+| `getMenuItemParent` | `` | `MyGUI.MenuItem\|nil` | `obj:getMenuItemParent()` |
+| `setVerticalAlignment` | `_value: boolean` | `void` | `obj:setVerticalAlignment(_value)` |
 | `getVerticalAlignment` | `` | `boolean` | `obj:getVerticalAlignment()` |
 
 ### MenuItem
@@ -979,138 +1063,147 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 **Header:** `src/Bindings/MyGUI/MenuItemBinding.h`  
 **Parent Class:** [`MyGUI.Button`](#button) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `itemId` | `string` | RW | `mi.itemId = 'FILE_OPEN'` |
-| `itemType` | `MenuItemType` | RW | `mi.itemType = MyGUI.MenuItemType.Normal` |
-| `itemIndex` | `integer` | R | `local idx = mi.itemIndex` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setItemName` | `name: string` | `void` | `obj:setItemName(name)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setCaption` | `_value: string` | `void` | `obj:setCaption(_value)` |
+| `setFontName` | `_value: string` | `void` | `obj:setFontName(_value)` |
+| `setFontHeight` | `_value: integer` | `void` | `obj:setFontHeight(_value)` |
+| `setItemName` | `_value: string` | `void` | `obj:setItemName(_value)` |
 | `getItemName` | `` | `string` | `obj:getItemName()` |
-| `setItemId` | `id: string` | `void` | `obj:setItemId(id)` |
+| `removeItem` | `` | `void` | `obj:removeItem()` |
+| `setItemId` | `_value: string` | `void` | `obj:setItemId(_value)` |
 | `getItemId` | `` | `string` | `obj:getItemId()` |
-| `setItemType` | `type: integer` | `void` | `obj:setItemType(type)` |
-| `getItemType` | `` | `integer` | `obj:getItemType()` |
-| `setItemData` | `data: string` | `void` | `obj:setItemData(data)` |
-| `clearItemData` | `` | `void` | `obj:clearItemData()` |
 | `getItemIndex` | `` | `integer` | `obj:getItemIndex()` |
-| `createItemChild` | `` | `Widget` | `obj:createItemChild()` |
-| `removeItemChild` | `` | `void` | `obj:removeItemChild()` |
-| `getItemChild` | `` | `Widget` | `obj:getItemChild()` |
-| `setItemChildVisible` | `visible: boolean` | `void` | `obj:setItemChildVisible(visible)` |
-| `setItemChecked` | `chk: boolean` | `void` | `obj:setItemChecked(chk)` |
+| `createItemChild` | `` | `MyGUI.MenuControl\|nil` | `obj:createItemChild()` |
+| `setItemType` | `_value: MyGUI.MenuItemType` | `void` | `obj:setItemType(_value)` |
+| `getItemType` | `` | `MyGUI.MenuItemType` | `obj:getItemType()` |
+| `setItemChildVisible` | `_value: boolean` | `void` | `obj:setItemChildVisible(_value)` |
+| `getMenuCtrlParent` | `` | `MyGUI.MenuControl\|nil` | `obj:getMenuCtrlParent()` |
+| `getItemChild` | `` | `MyGUI.MenuControl\|nil` | `obj:getItemChild()` |
 | `getItemChecked` | `` | `boolean` | `obj:getItemChecked()` |
+| `setItemChecked` | `_value: boolean` | `void` | `obj:setItemChecked(_value)` |
 
 ### MultiListBox
 **Metatable:** `KenshiLua.MyGUI.MultiListBox`  
 **Header:** `src/Bindings/MyGUI/MultiListBoxBinding.h`  
 **Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `columnCount` | `integer` | R | `local cols = mlb.columnCount` |
-| `itemCount` | `integer` | R | `local items = mlb.itemCount` |
-| `indexSelected` | `integer` | RW | `mlb.indexSelected = 0` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
 | `getColumnCount` | `` | `integer` | `obj:getColumnCount()` |
-| `insertColumnAt` | `col: integer, name: string, width: integer` | `void` | `obj:insertColumnAt(col, name, width)` |
-| `addColumn` | `name: string, width: integer` | `void` | `obj:addColumn(name, width)` |
-| `removeColumnAt` | `col: integer` | `void` | `obj:removeColumnAt(col)` |
+| `insertColumnAt` | `_column: integer, _name: string, _width?: integer` | `void` | `obj:insertColumnAt(_column, _name, _width?)` |
+| `addColumn` | `_name: string, _width?: integer` | `void` | `obj:addColumn(_name, _width?)` |
+| `removeColumnAt` | `_column: integer` | `void` | `obj:removeColumnAt(_column)` |
 | `removeAllColumns` | `` | `void` | `obj:removeAllColumns()` |
-| `setColumnNameAt` | `col: integer, name: string` | `void` | `obj:setColumnNameAt(col, name)` |
-| `setColumnWidthAt` | `col: integer, width: integer` | `void` | `obj:setColumnWidthAt(col, width)` |
-| `getColumnNameAt` | `col: integer` | `string` | `obj:getColumnNameAt(col)` |
-| `getColumnWidthAt` | `col: integer` | `integer` | `obj:getColumnWidthAt(col)` |
+| `swapColumnsAt` | `_index1: integer, _index2: integer` | `void` | `obj:swapColumnsAt(_index1, _index2)` |
+| `setColumnNameAt` | `_column: integer, _name: string` | `void` | `obj:setColumnNameAt(_column, _name)` |
+| `setColumnWidthAt` | `_column: integer, _width: integer` | `void` | `obj:setColumnWidthAt(_column, _width)` |
+| `getColumnNameAt` | `_column: integer` | `string` | `obj:getColumnNameAt(_column)` |
+| `getColumnWidthAt` | `_column: integer` | `integer` | `obj:getColumnWidthAt(_column)` |
+| `sortByColumn` | `_column: integer, _backward?: boolean` | `void` | `obj:sortByColumn(_column, _backward?)` |
+| `setColumnResizingPolicyAt` | `_index: integer, _value: MyGUI.ResizingPolicy` | `void` | `obj:setColumnResizingPolicyAt(_index, _value)` |
+| `clearColumnDataAt` | `_index: integer` | `void` | `obj:clearColumnDataAt(_index)` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `insertItemAt` | `idx: integer, name: string` | `void` | `obj:insertItemAt(idx, name)` |
-| `addItem` | `name: string` | `void` | `obj:addItem(name)` |
-| `removeItemAt` | `idx: integer` | `void` | `obj:removeItemAt(idx)` |
+| `insertItemAt` | `_index: integer, _name: string` | `void` | `obj:insertItemAt(_index, _name)` |
+| `addItem` | `_name: string` | `void` | `obj:addItem(_name)` |
+| `removeItemAt` | `_index: integer` | `void` | `obj:removeItemAt(_index)` |
 | `removeAllItems` | `` | `void` | `obj:removeAllItems()` |
-| `swapItemsAt` | `i1: integer, i2: integer` | `void` | `obj:swapItemsAt(i1, i2)` |
-| `setItemNameAt` | `idx: integer, name: string` | `void` | `obj:setItemNameAt(idx, name)` |
-| `getItemNameAt` | `idx: integer` | `string` | `obj:getItemNameAt(idx)` |
+| `swapItemsAt` | `_index1: integer, _index2: integer` | `void` | `obj:swapItemsAt(_index1, _index2)` |
+| `setItemNameAt` | `_index: integer, _name: string` | `void` | `obj:setItemNameAt(_index, _name)` |
+| `getItemNameAt` | `_index: integer` | `string` | `obj:getItemNameAt(_index)` |
 | `getIndexSelected` | `` | `integer` | `obj:getIndexSelected()` |
-| `setIndexSelected` | `idx: integer` | `void` | `obj:setIndexSelected(idx)` |
+| `setIndexSelected` | `_index: integer` | `void` | `obj:setIndexSelected(_index)` |
 | `clearIndexSelected` | `` | `void` | `obj:clearIndexSelected()` |
-| `setSubItemNameAt` | `col: integer, row: integer, name: string` | `void` | `obj:setSubItemNameAt(col, row, name)` |
-| `getSubItemNameAt` | `col: integer, row: integer` | `string` | `obj:getSubItemNameAt(col, row)` |
-| `findSubItemWith` | `col: integer, name: string` | `integer` | `obj:findSubItemWith(col, name)` |
+| `clearItemDataAt` | `_index: integer` | `void` | `obj:clearItemDataAt(_index)` |
+| `setSubItemNameAt` | `_column: integer, _index: integer, _name: string` | `void` | `obj:setSubItemNameAt(_column, _index, _name)` |
+| `getSubItemNameAt` | `_column: integer, _index: integer` | `string` | `obj:getSubItemNameAt(_column, _index)` |
+| `findSubItemWith` | `_column: integer, _name: string` | `integer` | `obj:findSubItemWith(_column, _name)` |
+| `clearSubItemDataAt` | `_column: integer, _index: integer` | `void` | `obj:clearSubItemDataAt(_column, _index)` |
 
 ### PopupMenu
 **Metatable:** `KenshiLua.MyGUI.PopupMenu`  
 **Header:** `src/Bindings/MyGUI/PopupMenuBinding.h`  
 **Parent Class:** [`MyGUI.MenuControl`](#menucontrol) *(inherits all methods and properties)*
 
+#### Specific Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+
 ### ProgressBar
 **Metatable:** `KenshiLua.MyGUI.ProgressBar`  
 **Header:** `src/Bindings/MyGUI/ProgressBarBinding.h`  
 **Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `progressRange` | `integer` | RW | `pb.progressRange = 100` |
-| `progressPosition` | `integer` | RW | `pb.progressPosition = 50` |
-| `progressAutoTrack` | `boolean` | RW | `pb.progressAutoTrack = true` |
-| `flowDirection` | `FlowDirection` | RW | `pb.flowDirection = MyGUI.FlowDirection.LeftToRight` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setProgressRange` | `r: integer` | `void` | `obj:setProgressRange(r)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setProgressRange` | `_value: integer` | `void` | `obj:setProgressRange(_value)` |
 | `getProgressRange` | `` | `integer` | `obj:getProgressRange()` |
-| `setProgressPosition` | `p: integer` | `void` | `obj:setProgressPosition(p)` |
+| `setProgressPosition` | `_value: integer` | `void` | `obj:setProgressPosition(_value)` |
 | `getProgressPosition` | `` | `integer` | `obj:getProgressPosition()` |
-| `setProgressAutoTrack` | `at: boolean` | `void` | `obj:setProgressAutoTrack(at)` |
+| `setProgressAutoTrack` | `_value: boolean` | `void` | `obj:setProgressAutoTrack(_value)` |
 | `getProgressAutoTrack` | `` | `boolean` | `obj:getProgressAutoTrack()` |
-| `setFlowDirection` | `dir: integer` | `void` | `obj:setFlowDirection(dir)` |
-| `getFlowDirection` | `` | `integer` | `obj:getFlowDirection()` |
+| `setFlowDirection` | `_value: MyGUI.FlowDirection` | `void` | `obj:setFlowDirection(_value)` |
+| `getFlowDirection` | `` | `MyGUI.FlowDirection` | `obj:getFlowDirection()` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
 
 ### ScrollBar
 **Metatable:** `KenshiLua.MyGUI.ScrollBar`  
 **Header:** `src/Bindings/MyGUI/ScrollBarBinding.h`  
 **Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `scrollRange` | `integer` | RW | `sb.scrollRange = 100` |
-| `scrollPosition` | `integer` | RW | `sb.scrollPosition = 25` |
-| `scrollPage` | `integer` | RW | `sb.scrollPage = 10` |
-| `viewPage` | `integer` | RW | `sb.viewPage = 20` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setScrollRange` | `range: integer` | `void` | `obj:setScrollRange(range)` |
-| `getScrollRange` | `` | `integer` | `obj:getScrollRange()` |
-| `setScrollPosition` | `pos: integer` | `void` | `obj:setScrollPosition(pos)` |
-| `getScrollPosition` | `` | `integer` | `obj:getScrollPosition()` |
-| `setScrollPage` | `page: integer` | `void` | `obj:setScrollPage(page)` |
-| `getScrollPage` | `` | `integer` | `obj:getScrollPage()` |
-| `setScrollViewPage` | `page: integer` | `void` | `obj:setScrollViewPage(page)` |
-| `getScrollViewPage` | `` | `integer` | `obj:getScrollViewPage()` |
-| `setScrollWheelPage` | `page: integer` | `void` | `obj:setScrollWheelPage(page)` |
-| `getScrollWheelPage` | `` | `integer` | `obj:getScrollWheelPage()` |
-| `setVerticalAlignment` | `vert: boolean` | `void` | `obj:setVerticalAlignment(vert)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setVerticalAlignment` | `_value: boolean` | `void` | `obj:setVerticalAlignment(_value)` |
 | `getVerticalAlignment` | `` | `boolean` | `obj:getVerticalAlignment()` |
-| `setTrackSize` | `sz: integer` | `void` | `obj:setTrackSize(sz)` |
-| `getTrackSize` | `` | `integer` | `obj:getTrackSize()` |
-| `setMinTrackSize` | `sz: integer` | `void` | `obj:setMinTrackSize(sz)` |
-| `getMinTrackSize` | `` | `integer` | `obj:getMinTrackSize()` |
+| `setScrollRange` | `_value: integer` | `void` | `obj:setScrollRange(_value)` |
+| `getScrollRange` | `` | `integer` | `obj:getScrollRange()` |
+| `setScrollPosition` | `_value: integer` | `void` | `obj:setScrollPosition(_value)` |
+| `getScrollPosition` | `` | `integer` | `obj:getScrollPosition()` |
+| `setScrollPage` | `_value: integer` | `void` | `obj:setScrollPage(_value)` |
+| `getScrollPage` | `` | `integer` | `obj:getScrollPage()` |
+| `setScrollViewPage` | `_value: integer` | `void` | `obj:setScrollViewPage(_value)` |
+| `getScrollViewPage` | `` | `integer` | `obj:getScrollViewPage()` |
+| `setScrollWheelPage` | `_value: integer` | `void` | `obj:setScrollWheelPage(_value)` |
+| `getScrollWheelPage` | `` | `integer` | `obj:getScrollWheelPage()` |
 | `getLineSize` | `` | `integer` | `obj:getLineSize()` |
-| `setMoveToClick` | `mtc: boolean` | `void` | `obj:setMoveToClick(mtc)` |
+| `setTrackSize` | `_value: integer` | `void` | `obj:setTrackSize(_value)` |
+| `getTrackSize` | `` | `integer` | `obj:getTrackSize()` |
+| `setMinTrackSize` | `_value: integer` | `void` | `obj:setMinTrackSize(_value)` |
+| `getMinTrackSize` | `` | `integer` | `obj:getMinTrackSize()` |
+| `setMoveToClick` | `_value: boolean` | `void` | `obj:setMoveToClick(_value)` |
 | `getMoveToClick` | `` | `boolean` | `obj:getMoveToClick()` |
-| `setRepeatEnabled` | `en: boolean` | `void` | `obj:setRepeatEnabled(en)` |
+| `setRepeatEnabled` | `enabled: boolean` | `void` | `obj:setRepeatEnabled(enabled)` |
 | `getRepeatEnabled` | `` | `boolean` | `obj:getRepeatEnabled()` |
+| `setRepeatTriggerTime` | `time: number` | `void` | `obj:setRepeatTriggerTime(time)` |
+| `getRepeatTriggerTime` | `time: number` | `number` | `obj:getRepeatTriggerTime(time)` |
+| `setRepeatStepTime` | `time: number` | `void` | `obj:setRepeatStepTime(time)` |
+| `getRepeatStepTime` | `time: number` | `number` | `obj:getRepeatStepTime(time)` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
 
 ### ScrollView
 **Metatable:** `KenshiLua.MyGUI.ScrollView`  
@@ -1120,52 +1213,78 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setVisibleHScroll` | `v: boolean` | `void` | `obj:setVisibleHScroll(v)` |
-| `isVisibleHScroll` | `` | `boolean` | `obj:isVisibleHScroll()` |
-| `setVisibleVScroll` | `v: boolean` | `void` | `obj:setVisibleVScroll(v)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
+| `setVisibleVScroll` | `_value: boolean` | `void` | `obj:setVisibleVScroll(_value)` |
 | `isVisibleVScroll` | `` | `boolean` | `obj:isVisibleVScroll()` |
-| `setCanvasAlign` | `a: integer` | `void` | `obj:setCanvasAlign(a)` |
-| `getCanvasAlign` | `` | `integer` | `obj:getCanvasAlign()` |
-| `setCanvasSize` | `w: integer, h: integer` | `void` | `obj:setCanvasSize(w, h)` |
-| `getCanvasSize` | `` | `integer, integer` | `obj:getCanvasSize()` |
-| `setViewOffset` | `x: integer, y: integer` | `void` | `obj:setViewOffset(x, y)` |
-| `getViewOffset` | `` | `integer, integer` | `obj:getViewOffset()` |
-| `getViewCoord` | `` | `integer, integer, integer, integer` | `obj:getViewCoord()` |
+| `setVisibleHScroll` | `_value: boolean` | `void` | `obj:setVisibleHScroll(_value)` |
+| `isVisibleHScroll` | `` | `boolean` | `obj:isVisibleHScroll()` |
+| `setCanvasAlign` | `_value: MyGUI.Align` | `void` | `obj:setCanvasAlign(_value)` |
+| `getCanvasAlign` | `` | `MyGUI.Align` | `obj:getCanvasAlign()` |
+| `setCanvasSize` | `_value: MyGUI.IntSize` | `void` | `obj:setCanvasSize(_value)` |
+| `setCanvasSize` | `_width: integer, _height: integer` | `void` | `obj:setCanvasSize(_width, _height)` |
+| `getCanvasSize` | `` | `MyGUI.IntSize` | `obj:getCanvasSize()` |
+| `getViewCoord` | `` | `MyGUI.IntCoord` | `obj:getViewCoord()` |
+| `setViewOffset` | `_value: MyGUI.IntPoint` | `void` | `obj:setViewOffset(_value)` |
+| `getViewOffset` | `` | `MyGUI.IntPoint` | `obj:getViewOffset()` |
 
 ### TabControl
 **Metatable:** `KenshiLua.MyGUI.TabControl`  
 **Header:** `src/Bindings/MyGUI/TabControlBinding.h`  
 **Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `itemCount` | `integer` | R | `local count = tc.itemCount` |
-| `indexSelected` | `integer` | RW | `tc.indexSelected = 0` |
-| `buttonAutoWidth` | `boolean` | RW | `tc.buttonAutoWidth = true` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
 | `getItemCount` | `` | `integer` | `obj:getItemCount()` |
-| `insertItemAt` | `idx: integer, name: string` | `Widget` | `obj:insertItemAt(idx, name)` |
-| `addItem` | `name: string` | `Widget` | `obj:addItem(name)` |
-| `removeItemAt` | `idx: integer` | `void` | `obj:removeItemAt(idx)` |
+| `insertItemAt` | `_index: integer, _name: string` | `MyGUI.TabItem\|nil` | `obj:insertItemAt(_index, _name)` |
+| `insertItem` | `_to: MyGUI.TabItem, _name: string` | `MyGUI.TabItem\|nil` | `obj:insertItem(_to, _name)` |
+| `addItem` | `_name: string` | `MyGUI.TabItem\|nil` | `obj:addItem(_name)` |
+| `removeItemAt` | `_index: integer` | `void` | `obj:removeItemAt(_index)` |
+| `removeItem` | `_item: MyGUI.TabItem` | `void` | `obj:removeItem(_item)` |
 | `removeAllItems` | `` | `void` | `obj:removeAllItems()` |
-| `getItemNameAt` | `idx: integer` | `string` | `obj:getItemNameAt(idx)` |
-| `setItemNameAt` | `idx: integer, name: string` | `void` | `obj:setItemNameAt(idx, name)` |
+| `getItemAt` | `_index: integer` | `MyGUI.TabItem\|nil` | `obj:getItemAt(_index)` |
+| `getItemIndex` | `_item: MyGUI.TabItem` | `integer` | `obj:getItemIndex(_item)` |
+| `findItemIndex` | `_item: MyGUI.TabItem` | `integer` | `obj:findItemIndex(_item)` |
+| `findItemIndexWith` | `_name: string` | `integer` | `obj:findItemIndexWith(_name)` |
+| `findItemWith` | `_name: string` | `MyGUI.TabItem\|nil` | `obj:findItemWith(_name)` |
+| `swapItems` | `_index1: integer, _index2: integer` | `void` | `obj:swapItems(_index1, _index2)` |
 | `getIndexSelected` | `` | `integer` | `obj:getIndexSelected()` |
-| `setIndexSelected` | `idx: integer` | `void` | `obj:setIndexSelected(idx)` |
-| `clearIndexSelected` | `` | `void` | `obj:clearIndexSelected()` |
-| `getItemAt` | `idx: integer` | `Widget` | `obj:getItemAt(idx)` |
-| `getItemSelected` | `` | `Widget` | `obj:getItemSelected()` |
-| `setButtonWidthAt` | `idx: integer, w: integer` | `void` | `obj:setButtonWidthAt(idx, w)` |
-| `getButtonWidthAt` | `idx: integer` | `integer` | `obj:getButtonWidthAt(idx)` |
-| `setButtonDefaultWidth` | `w: integer` | `void` | `obj:setButtonDefaultWidth(w)` |
+| `getItemSelected` | `` | `MyGUI.TabItem\|nil` | `obj:getItemSelected()` |
+| `setIndexSelected` | `_index: integer` | `void` | `obj:setIndexSelected(_index)` |
+| `setItemSelected` | `_item: MyGUI.TabItem` | `void` | `obj:setItemSelected(_item)` |
+| `clearItemDataAt` | `_index: integer` | `void` | `obj:clearItemDataAt(_index)` |
+| `clearItemData` | `_item: MyGUI.TabItem` | `void` | `obj:clearItemData(_item)` |
+| `setItemNameAt` | `_index: integer, _name: string` | `void` | `obj:setItemNameAt(_index, _name)` |
+| `setItemName` | `_item: MyGUI.TabItem, _name: string` | `void` | `obj:setItemName(_item, _name)` |
+| `getItemNameAt` | `_index: integer` | `string` | `obj:getItemNameAt(_index)` |
+| `getItemName` | `_item: MyGUI.TabItem` | `string` | `obj:getItemName(_item)` |
+| `beginToItemAt` | `_index: integer` | `void` | `obj:beginToItemAt(_index)` |
+| `beginToItem` | `_item: MyGUI.TabItem` | `void` | `obj:beginToItem(_item)` |
+| `beginToItemFirst` | `` | `void` | `obj:beginToItemFirst()` |
+| `beginToItemLast` | `` | `void` | `obj:beginToItemLast()` |
+| `beginToItemSelected` | `` | `void` | `obj:beginToItemSelected()` |
+| `setButtonWidthAt` | `_index: integer, _width?: integer` | `void` | `obj:setButtonWidthAt(_index, _width?)` |
+| `setButtonWidth` | `_item: MyGUI.TabItem, _width?: integer` | `void` | `obj:setButtonWidth(_item, _width?)` |
+| `getButtonWidthAt` | `_index: integer` | `integer` | `obj:getButtonWidthAt(_index)` |
+| `getButtonWidth` | `_item: MyGUI.TabItem` | `integer` | `obj:getButtonWidth(_item)` |
+| `setButtonDefaultWidth` | `_value: integer` | `void` | `obj:setButtonDefaultWidth(_value)` |
 | `getButtonDefaultWidth` | `` | `integer` | `obj:getButtonDefaultWidth()` |
-| `setButtonAutoWidth` | `autoW: boolean` | `void` | `obj:setButtonAutoWidth(autoW)` |
+| `setButtonAutoWidth` | `_value: boolean` | `void` | `obj:setButtonAutoWidth(_value)` |
 | `getButtonAutoWidth` | `` | `boolean` | `obj:getButtonAutoWidth()` |
-| `setSmoothShow` | `smooth: boolean` | `void` | `obj:setSmoothShow(smooth)` |
+| `setSmoothShow` | `_value: boolean` | `void` | `obj:setSmoothShow(_value)` |
 | `getSmoothShow` | `` | `boolean` | `obj:getSmoothShow()` |
 
 ### TabItem
@@ -1176,66 +1295,72 @@ MyGUI layout helper classes used as base classes by Kenshi interface bindings.
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setButtonWidth` | `w: integer` | `void` | `obj:setButtonWidth(w)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setCaption` | `_value: string` | `void` | `obj:setCaption(_value)` |
+| `getCaption` | `` | `string` | `obj:getCaption()` |
+| `setButtonWidth` | `_value?: integer` | `void` | `obj:setButtonWidth(_value?)` |
 
 ### TextBox
 **Metatable:** `KenshiLua.MyGUI.TextBox`  
 **Header:** `src/Bindings/MyGUI/TextBoxBinding.h`  
 **Parent Class:** [`MyGUI.Widget`](#widget) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `caption` | `string` | RW | `tb.caption = 'Hello World'` |
-| `text` | `string` | RW | `tb.text = 'Hello World'` |
-| `textShadow` | `boolean` | RW | `tb.textShadow = true` |
-| `textShadowColour` | `Colour` | RW | `tb.textShadowColour = MyGUI.Colour(0, 0, 0, 1)` |
-| `textColour` | `Colour` | RW | `tb.textColour = MyGUI.Colour(1, 1, 1, 1)` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `getTextRegion` | `` | `integer, integer, integer, integer` | `obj:getTextRegion()` |
-| `getTextSize` | `` | `integer, integer` | `obj:getTextSize()` |
-| `setFontName` | `font: string` | `void` | `obj:setFontName(font)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `getTextRegion` | `` | `MyGUI.IntCoord` | `obj:getTextRegion()` |
+| `getTextSize` | `` | `MyGUI.IntSize` | `obj:getTextSize()` |
+| `setCaption` | `_value: string` | `void` | `obj:setCaption(_value)` |
+| `getCaption` | `` | `string` | `obj:getCaption()` |
+| `setFontName` | `_value: string` | `void` | `obj:setFontName(_value)` |
 | `getFontName` | `` | `string` | `obj:getFontName()` |
-| `setFontHeight` | `h: integer` | `void` | `obj:setFontHeight(h)` |
+| `setFontHeight` | `_value: integer` | `void` | `obj:setFontHeight(_value)` |
 | `getFontHeight` | `` | `integer` | `obj:getFontHeight()` |
-| `setTextAlign` | `a: integer` | `void` | `obj:setTextAlign(a)` |
-| `getTextAlign` | `` | `integer` | `obj:getTextAlign()` |
-| `setTextColour` | `col: Colour` | `void` | `obj:setTextColour(col)` |
-| `getTextColour` | `` | `Colour` | `obj:getTextColour()` |
-| `setCaptionWithReplacing` | `text: string` | `void` | `obj:setCaptionWithReplacing(text)` |
+| `setTextAlign` | `_value: MyGUI.Align` | `void` | `obj:setTextAlign(_value)` |
+| `getTextAlign` | `` | `MyGUI.Align` | `obj:getTextAlign()` |
+| `setTextColour` | `_value: MyGUI.Colour` | `void` | `obj:setTextColour(_value)` |
+| `getTextColour` | `` | `MyGUI.Colour` | `obj:getTextColour()` |
+| `setCaptionWithReplacing` | `_value: string` | `void` | `obj:setCaptionWithReplacing(_value)` |
+| `setTextShadowColour` | `_value: MyGUI.Colour` | `void` | `obj:setTextShadowColour(_value)` |
+| `getTextShadowColour` | `` | `MyGUI.Colour` | `obj:getTextShadowColour()` |
+| `setTextShadow` | `_value: boolean` | `void` | `obj:setTextShadow(_value)` |
+| `getTextShadow` | `` | `boolean` | `obj:getTextShadow()` |
 
 ### Window
 **Metatable:** `KenshiLua.MyGUI.Window`  
 **Header:** `src/Bindings/MyGUI/WindowBinding.h`  
 **Parent Class:** [`MyGUI.TextBox`](#textbox) *(inherits all methods and properties)*
 
-#### Specific Properties
-| Property | Type | R/W | Example |
-|---|---|---|---|
-| `autoAlpha` | `boolean` | RW | `win.autoAlpha = true` |
-| `minSize` | `IntSize` | RW | `win.minSize = MyGUI.IntSize(100, 100)` |
-| `maxSize` | `IntSize` | RW | `win.maxSize = MyGUI.IntSize(800, 600)` |
-
 #### Specific Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| `setVisibleSmooth` | `smooth: boolean` | `void` | `obj:setVisibleSmooth(smooth)` |
+| `getTypeName` | `` | `string` | `obj:getTypeName()` |
+| `setVisible` | `_value: boolean` | `void` | `obj:setVisible(_value)` |
+| `setVisibleSmooth` | `_value: boolean` | `void` | `obj:setVisibleSmooth(_value)` |
 | `destroySmooth` | `` | `void` | `obj:destroySmooth()` |
-| `setAutoAlpha` | `autoAlpha: boolean` | `void` | `obj:setAutoAlpha(autoAlpha)` |
+| `setAutoAlpha` | `_value: boolean` | `void` | `obj:setAutoAlpha(_value)` |
 | `getAutoAlpha` | `` | `boolean` | `obj:getAutoAlpha()` |
-| `setSnap` | `snap: boolean` | `void` | `obj:setSnap(snap)` |
+| `setCaption` | `_value: string` | `void` | `obj:setCaption(_value)` |
+| `getCaption` | `` | `string` | `obj:getCaption()` |
+| `getCaptionWidget` | `` | `MyGUI.TextBox\|nil` | `obj:getCaptionWidget()` |
+| `setMinSize` | `_value: MyGUI.IntSize` | `void` | `obj:setMinSize(_value)` |
+| `setMinSize` | `_width: integer, _height: integer` | `void` | `obj:setMinSize(_width, _height)` |
+| `getMinSize` | `` | `MyGUI.IntSize` | `obj:getMinSize()` |
+| `setMaxSize` | `_value: MyGUI.IntSize` | `void` | `obj:setMaxSize(_value)` |
+| `setMaxSize` | `_width: integer, _height: integer` | `void` | `obj:setMaxSize(_width, _height)` |
+| `getMaxSize` | `` | `MyGUI.IntSize` | `obj:getMaxSize()` |
+| `setPosition` | `_value: MyGUI.IntPoint` | `void` | `obj:setPosition(_value)` |
+| `setPosition` | `_left: integer, _top: integer` | `void` | `obj:setPosition(_left, _top)` |
+| `setSize` | `_value: MyGUI.IntSize` | `void` | `obj:setSize(_value)` |
+| `setSize` | `_width: integer, _height: integer` | `void` | `obj:setSize(_width, _height)` |
+| `setCoord` | `_value: MyGUI.IntCoord` | `void` | `obj:setCoord(_value)` |
+| `setCoord` | `_left: integer, _top: integer, _width: integer, _height: integer` | `void` | `obj:setCoord(_left, _top, _width, _height)` |
+| `setSnap` | `_value: boolean` | `void` | `obj:setSnap(_value)` |
 | `getSnap` | `` | `boolean` | `obj:getSnap()` |
-| `setMovable` | `m: boolean` | `void` | `obj:setMovable(m)` |
+| `getActionScale` | `` | `MyGUI.IntCoord` | `obj:getActionScale()` |
+| `setMovable` | `_value: boolean` | `void` | `obj:setMovable(_value)` |
 | `getMovable` | `` | `boolean` | `obj:getMovable()` |
-| `setMinSize` | `w: integer, h: integer` | `void` | `obj:setMinSize(w, h)` |
-| `getMinSize` | `` | `integer, integer` | `obj:getMinSize()` |
-| `setMaxSize` | `w: integer, h: integer` | `void` | `obj:setMaxSize(w, h)` |
-| `getMaxSize` | `` | `integer, integer` | `obj:getMaxSize()` |
-| `getActionScale` | `` | `IntCoord` | `obj:getActionScale()` |
-| `getCaptionWidget` | `` | `Widget` | `obj:getCaptionWidget()` |
 
 ## Managers (Singletons)
 
@@ -1500,6 +1625,7 @@ end
 #### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
+| `getTypeName` | `` | `string` | `layer:getTypeName()` |
 | `getName` | `` | `string` | `layer:getName()` |
 | `getLayerNodeCount` | `` | `integer` | `layer:getLayerNodeCount()` |
 | `getPosition` | `_left: integer, _top: integer` | `MyGUI.IntPoint` | `layer:getPosition(_left, _top)` |

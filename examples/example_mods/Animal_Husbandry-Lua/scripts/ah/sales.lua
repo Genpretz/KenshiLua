@@ -368,7 +368,7 @@ local function addRow(st, entry, index, scrollView, rowWidth, rowHeight)
 
     -- A datapanel created outside the visible part of the scroll view never shows its
     -- lines, even after scrolling, so scroll the row into view while filling it.
-    scrollView:setViewOffset(0, -rowTop)
+    scrollView:setViewOffset(MyGUI.IntPoint(0, -rowTop))
     fillPanels(st, entry, prefix, box)
     st.rows[#st.rows + 1] = row
 end
@@ -447,7 +447,7 @@ function S.open(dialogue, filter)
         ---@cast scrollView MyGUI.ScrollView
         scrollView:setVisibleHScroll(false)
         local _, _, _, screenH = root:getCoord()
-        local _, _, viewW = scrollView:getViewCoord()
+        local viewW = scrollView:getViewCoord().width
         local rowWidth = math.max(viewW, 1)
         local rowHeight = math.floor(BOX_REAL_HEIGHT * screenH)
         local entries = candidates(buyer, seller, filter)
@@ -456,7 +456,7 @@ function S.open(dialogue, filter)
         for i = 1, #entries do
             addRow(st, entries[i], i, scrollView, rowWidth, rowHeight)
         end
-        scrollView:setViewOffset(0, 0)
+        scrollView:setViewOffset(MyGUI.IntPoint(0, 0))
         if #entries == 0 then
             find("CaptionTextBox"):setCaption(filter and "No matching animals nearby to sell" or "No animals nearby to sell")
         end

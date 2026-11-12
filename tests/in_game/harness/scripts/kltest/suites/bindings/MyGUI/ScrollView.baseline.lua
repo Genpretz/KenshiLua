@@ -8,17 +8,22 @@ local class = {
     lua_type = "MyGUI.ScrollView",
     short_name = "ScrollView",
     metatable = "KenshiLua.MyGUI.ScrollView",
-    class_table = nil,
+    class_table = "MyGUI.ScrollView",
     custom_indexer = false,
     methods = {
         { name = "getCanvasAlign", static = false },
         { name = "getCanvasSize", static = false },
+        { name = "getClassTypeName", static = true },
+        { name = "getTypeName", static = false },
         { name = "getViewCoord", static = false },
         { name = "getViewOffset", static = false },
         { name = "isVisibleHScroll", static = false },
         { name = "isVisibleVScroll", static = false },
         { name = "setCanvasAlign", static = false },
         { name = "setCanvasSize", static = false },
+        { name = "setCoord", static = false },
+        { name = "setPosition", static = false },
+        { name = "setSize", static = false },
         { name = "setViewOffset", static = false },
         { name = "setVisibleHScroll", static = false },
         { name = "setVisibleVScroll", static = false },
@@ -50,6 +55,8 @@ runner.register_menu_suite("bindings/MyGUI/ScrollView/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.ScrollView.tostring: names the class", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -8,25 +8,30 @@ local class = {
     lua_type = "MyGUI.TextBox",
     short_name = "TextBox",
     metatable = "KenshiLua.MyGUI.TextBox",
-    class_table = nil,
+    class_table = "MyGUI.TextBox",
     custom_indexer = false,
     methods = {
+        { name = "getCaption", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getFontHeight", static = false },
         { name = "getFontName", static = false },
         { name = "getTextAlign", static = false },
         { name = "getTextColour", static = false },
         { name = "getTextRegion", static = false },
+        { name = "getTextShadow", static = false },
+        { name = "getTextShadowColour", static = false },
         { name = "getTextSize", static = false },
+        { name = "getTypeName", static = false },
+        { name = "setCaption", static = false },
         { name = "setCaptionWithReplacing", static = false },
         { name = "setFontHeight", static = false },
         { name = "setFontName", static = false },
         { name = "setTextAlign", static = false },
         { name = "setTextColour", static = false },
+        { name = "setTextShadow", static = false },
+        { name = "setTextShadowColour", static = false },
     },
-    properties = {
-        { name = "fontHeight", readable = true, writable = true },
-        { name = "fontName", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Widget",
@@ -55,18 +60,6 @@ runner.register_menu_suite("bindings/MyGUI/TextBox/baseline", function(ctx)
     ctx.test("MyGUI.TextBox.tostring: names the class", function(t)
         baseline.with_instance(t, class, function(inst)
             baseline.expect_tostring(t, inst, class)
-        end)
-    end)
-
-    ctx.test("MyGUI.TextBox.fontHeight: number or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["fontHeight"], { kind = "primitive", name = "number" }, "MyGUI.TextBox.fontHeight")
-        end)
-    end)
-
-    ctx.test("MyGUI.TextBox.fontName: string or nil", function(t)
-        baseline.with_instance(t, class, function(inst)
-            baseline.expect_lua_type(t, inst["fontName"], { kind = "primitive", name = "string" }, "MyGUI.TextBox.fontName")
         end)
     end)
 end, { exclude_from = { "smoke" } })

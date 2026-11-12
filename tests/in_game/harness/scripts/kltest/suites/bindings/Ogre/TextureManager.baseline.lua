@@ -11,6 +11,8 @@ local class = {
     class_table = "Ogre.TextureManager",
     custom_indexer = false,
     methods = {
+        { name = "create", static = false },
+        { name = "createManual", static = false },
         { name = "getByName", static = false },
         { name = "getDefaultNumMipmaps", static = false },
         { name = "getNativeFormat", static = false },
@@ -35,7 +37,7 @@ local class = {
             lua_type = "Ogre.ResourceManager",
             metatable = "KenshiLua.Ogre.ResourceManager",
             custom_indexer = false,
-            methods = { "getByHandle", "getLoadingOrder", "getMemoryBudget", "getMemoryUsage", "getResourceByName", "getResourceType", "getVerbose", "remove", "removeUnreferencedResources", "resourceExists", "setMemoryBudget", "setVerbose", "unload" },
+            methods = { "createResource", "getByHandle", "getLoadingOrder", "getMemoryBudget", "getMemoryUsage", "getResourceByName", "getResourceType", "getVerbose", "load", "prepare", "remove", "removeUnreferencedResources", "resourceExists", "setMemoryBudget", "setVerbose", "unload" },
             properties = {},
         },
     },

@@ -8,24 +8,24 @@ local class = {
     lua_type = "MyGUI.ProgressBar",
     short_name = "ProgressBar",
     metatable = "KenshiLua.MyGUI.ProgressBar",
-    class_table = nil,
+    class_table = "MyGUI.ProgressBar",
     custom_indexer = false,
     methods = {
+        { name = "getClassTypeName", static = true },
         { name = "getFlowDirection", static = false },
         { name = "getProgressAutoTrack", static = false },
         { name = "getProgressPosition", static = false },
         { name = "getProgressRange", static = false },
+        { name = "getTypeName", static = false },
+        { name = "setCoord", static = false },
         { name = "setFlowDirection", static = false },
+        { name = "setPosition", static = false },
         { name = "setProgressAutoTrack", static = false },
         { name = "setProgressPosition", static = false },
         { name = "setProgressRange", static = false },
+        { name = "setSize", static = false },
     },
-    properties = {
-        { name = "position", readable = true, writable = true },
-        { name = "progressPosition", readable = true, writable = true },
-        { name = "progressRange", readable = true, writable = true },
-        { name = "range", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Widget",
@@ -52,22 +52,8 @@ runner.register_menu_suite("bindings/MyGUI/ProgressBar/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.ProgressBar.tostring: names the class", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ProgressBar.position: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ProgressBar.progressPosition: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ProgressBar.progressRange: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ProgressBar.range: number or nil", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

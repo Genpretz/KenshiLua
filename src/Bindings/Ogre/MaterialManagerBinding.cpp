@@ -22,6 +22,34 @@ Ogre::MaterialManager* MaterialManagerBinding::getInstance(lua_State* L, int idx
 
 // Methods
 
+// Ogre::MaterialManager::create(const Ogre::String & name, const Ogre::String & group, bool isManual = false, Ogre::ManualResourceLoader * loader = 0, const Ogre::NameValuePairList * createParams = 0) -> Ogre::MaterialPtr  [OgreMaterialManager.h:166, exported, args 3]
+int MaterialManagerBinding::create(lua_State* L)
+{
+    Ogre::MaterialManager* self = MaterialManagerBinding::getInstance(L, 1);
+    int argc = lua_gettop(L) - 1;
+    std::string error;
+    try
+    {
+        const char* name = luaL_checkstring(L, 2);
+        const char* group = luaL_checkstring(L, 3);
+        if (argc >= 3)
+        {
+            bool isManual = lua_toboolean(L, 4) != 0;
+            Ogre::SharedPtr<Ogre::Material> result = self->create(name, group, isManual);
+            pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
+            return 1;
+        }
+        Ogre::SharedPtr<Ogre::Material> result = self->create(name, group);
+        pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::MaterialManager::create: %s", error.c_str());
+}
+
 // Ogre::MaterialManager::getByName(const Ogre::String & name, const Ogre::String & groupName = ResourceGroupManager::AUTODETECT_RESOURCE_GROUP_NAME) -> Ogre::MaterialPtr  [OgreMaterialManager.h:172, exported]
 int MaterialManagerBinding::getByName(lua_State* L)
 {
@@ -294,7 +322,6 @@ static int MaterialManager_class_index(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 166: Ogre::MaterialPtr create(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
   line 188: void parseScript(...) - unsupported arg type (Ogre::DataStreamPtr)
   line 257: unsigned short _getSchemeIndex(...) - internal API (underscore prefix)
   line 261: const Ogre::String & _getSchemeName(...) - internal API (underscore prefix)
@@ -304,6 +331,7 @@ Skipped methods needing manual binding:
   line 290: Ogre::Technique * _arbitrateMissingTechniqueForActiveScheme(...) - internal API (underscore prefix)
   line 294: void _notifyAfterIlluminationPassesCreated(...) - internal API (underscore prefix)
   line 297: void _notifyBeforeIlluminationPassesCleared(...) - internal API (underscore prefix)
+  line 166: Ogre::MaterialPtr create(...) - returns unbound Ogre type Ogre::ManualResourceLoader (tier 3)
 */
 
 // Registration
@@ -322,6 +350,7 @@ void MaterialManagerBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "create", MaterialManagerBinding::create },
         { "getByName", MaterialManagerBinding::getByName },
         { "initialise", MaterialManagerBinding::initialise },
         { "setDefaultTextureFiltering", MaterialManagerBinding::setDefaultTextureFiltering },

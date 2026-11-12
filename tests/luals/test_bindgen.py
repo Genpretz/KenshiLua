@@ -20,6 +20,7 @@ import unittest
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools" / "bindings"))
 sys.path.insert(0, str(PROJECT_ROOT / "tests" / "luals" / "bindgen"))
+sys.path.insert(0, str(PROJECT_ROOT / "tools" / "luals"))
 
 import fixture_lib  # noqa: E402
 import check_binding_structure  # noqa: E402
@@ -32,6 +33,7 @@ from bindgen import project as project_module  # noqa: E402
 from bindgen import register as register_module  # noqa: E402
 from bindgen import registry as registry_module  # noqa: E402
 from bindgen import explain as explain_module  # noqa: E402
+import sdk_headers as sdk_headers_module  # noqa: E402
 
 GOLDEN = fixture_lib.GOLDEN
 UPDATE_GOLDEN = os.environ.get("KENSHILUA_UPDATE_GOLDEN") == "1"
@@ -228,6 +230,44 @@ class RegistryAndConfigTests(unittest.TestCase):
         plan = emitter.plan_library(env, ["LayoutManager"])[0]
         reasons = {member.name: member.reason for member in plan.skipped_members}
         self.assertTrue(reasons["unloadLayout"].startswith("out parameter ("))
+
+    def test_widget_leaves_bind_their_cpp_call_forms(self):
+        # A defaulted argument Lua cannot pass ends the call (ListBox::addItem(name), Any data);
+        # ambiguity costs only the colliding argument count (Canvas::createTexture with three
+        # integers); widget subclasses push through pushWidget; the RTTI macro members bind; and
+        # the register file includes a hand-written parent's header (Widget).
+        config = registry_module.discover(PROJECT_ROOT).get("MyGUI")
+        model = model_module.load_model("MyGUI", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        plans = emitter.plan_library(env, ["ListBox", "Canvas", "MenuItem", "TextBox"])
+        files = emitter.render_files(env, plans)
+        lists = files["ListBoxBinding.cpp"]
+        self.assertIn("Any _data = Any::Null) -> void  [MyGUI_ListBox.h:51, exported, args 1]", lists)
+        self.assertIn("self->addItem(_name);", lists)
+        self.assertIn("void addItem(...) - returns unbound MyGUI type MyGUI::Any (tier 3)", lists)
+        canvas = files["CanvasBinding.cpp"]
+        self.assertIn("int CanvasBinding::createTexture(lua_State* L)", canvas)
+        self.assertIn("void createTexture(...) - ambiguous overload: createTexture(TextureResizeMode _resizeMode, "
+                      "TextureUsage _usage, PixelFormat _format) vs createTexture(integer _width, integer _height, "
+                      "TextureResizeMode _resizeMode)", canvas)
+        self.assertIn("if (argc == 4 && lua_type(L, 2) == LUA_TNUMBER", canvas)
+        self.assertNotIn("if (argc == 3 && lua_type(L, 2) == LUA_TNUMBER", canvas)
+        self.assertIn("MyGUIBindings::pushWidget(L, result);", files["MenuItemBinding.cpp"])
+        text = files["TextBoxBinding.cpp"]
+        self.assertIn('{ "getTypeName", TextBoxBinding::getTypeName },', text)
+        self.assertIn('registerStaticMethod(L, "getClassTypeName", TextBoxBinding::getClassTypeName);', text)
+        self.assertIn("bool isType(...) - unsupported arg type (std::type_info)", text)
+        register = register_module.render_register(env, plans)[config.register_file]
+        self.assertIn('#include "Bindings/MyGUI/WidgetBinding.h"', register)
+        self.assertIn("setMetatableParent(L, TextBoxBinding::getMetatableName(), WidgetBinding::getMetatableName());",
+                      register)
+
+    def test_provenance_argument_count_ends_the_lua_signature(self):
+        text = ("// MyGUI::ListBox::addItem(const MyGUI::UString & _name, MyGUI::Any _data = Any::Null) -> void"
+                "  [MyGUI_ListBox.h:51, exported, args 1]\nint ListBoxBinding::addItem(lua_State* L)\n")
+        signature = sdk_headers_module.parse_provenance(text)["methods"]["addItem"][0]
+        self.assertEqual(["_name"], [param["name"] for param in signature["params"]])
+        self.assertEqual("exported", signature["link"])
 
     def test_template_arguments_split_at_the_top_level(self):
         self.assertEqual(["ClipboardManager"], emitter.template_arguments("Singleton<ClipboardManager>"))

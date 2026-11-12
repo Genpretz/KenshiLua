@@ -8,13 +8,17 @@ local class = {
     lua_type = "MyGUI.MultiListBox",
     short_name = "MultiListBox",
     metatable = "KenshiLua.MyGUI.MultiListBox",
-    class_table = nil,
+    class_table = "MyGUI.MultiListBox",
     custom_indexer = false,
     methods = {
         { name = "addColumn", static = false },
         { name = "addItem", static = false },
+        { name = "clearColumnDataAt", static = false },
         { name = "clearIndexSelected", static = false },
+        { name = "clearItemDataAt", static = false },
+        { name = "clearSubItemDataAt", static = false },
         { name = "findSubItemWith", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getColumnCount", static = false },
         { name = "getColumnNameAt", static = false },
         { name = "getColumnWidthAt", static = false },
@@ -22,6 +26,7 @@ local class = {
         { name = "getItemCount", static = false },
         { name = "getItemNameAt", static = false },
         { name = "getSubItemNameAt", static = false },
+        { name = "getTypeName", static = false },
         { name = "insertColumnAt", static = false },
         { name = "insertItemAt", static = false },
         { name = "removeAllColumns", static = false },
@@ -29,19 +34,19 @@ local class = {
         { name = "removeColumnAt", static = false },
         { name = "removeItemAt", static = false },
         { name = "setColumnNameAt", static = false },
+        { name = "setColumnResizingPolicyAt", static = false },
         { name = "setColumnWidthAt", static = false },
+        { name = "setCoord", static = false },
         { name = "setIndexSelected", static = false },
         { name = "setItemNameAt", static = false },
+        { name = "setPosition", static = false },
+        { name = "setSize", static = false },
         { name = "setSubItemNameAt", static = false },
+        { name = "sortByColumn", static = false },
+        { name = "swapColumnsAt", static = false },
         { name = "swapItemsAt", static = false },
     },
-    properties = {
-        { name = "columnCount", readable = true, writable = false },
-        { name = "count", readable = true, writable = false },
-        { name = "indexSelected", readable = true, writable = true },
-        { name = "itemCount", readable = true, writable = false },
-        { name = "selectedIndex", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Widget",
@@ -68,26 +73,8 @@ runner.register_menu_suite("bindings/MyGUI/MultiListBox/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.MultiListBox.tostring: names the class", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MultiListBox.columnCount: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MultiListBox.count: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MultiListBox.indexSelected: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MultiListBox.itemCount: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MultiListBox.selectedIndex: number or nil", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -8,37 +8,44 @@ local class = {
     lua_type = "MyGUI.MenuItem",
     short_name = "MenuItem",
     metatable = "KenshiLua.MyGUI.MenuItem",
-    class_table = nil,
+    class_table = "MyGUI.MenuItem",
     custom_indexer = false,
     methods = {
-        { name = "clearItemData", static = false },
         { name = "createItemChild", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getItemChecked", static = false },
         { name = "getItemChild", static = false },
         { name = "getItemId", static = false },
         { name = "getItemIndex", static = false },
         { name = "getItemName", static = false },
         { name = "getItemType", static = false },
-        { name = "removeItemChild", static = false },
+        { name = "getMenuCtrlParent", static = false },
+        { name = "getTypeName", static = false },
+        { name = "removeItem", static = false },
+        { name = "setCaption", static = false },
+        { name = "setFontHeight", static = false },
+        { name = "setFontName", static = false },
         { name = "setItemChecked", static = false },
         { name = "setItemChildVisible", static = false },
-        { name = "setItemData", static = false },
         { name = "setItemId", static = false },
         { name = "setItemName", static = false },
         { name = "setItemType", static = false },
     },
-    properties = {
-        { name = "checked", readable = true, writable = true },
-        { name = "itemId", readable = true, writable = true },
-        { name = "itemName", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.Button",
             metatable = "KenshiLua.MyGUI.Button",
             custom_indexer = false,
-            methods = { "getModeImage", "getStateSelected", "setImageResource", "setModeImage", "setStateSelected" },
-            properties = { "selected", "stateSelected" },
+            methods = { "getModeImage", "getStateSelected", "getTypeName", "setImageGroup", "setImageName", "setImageResource", "setModeImage", "setStateSelected" },
+            properties = {},
+        },
+        {
+            lua_type = "MyGUI.TextBox",
+            metatable = "KenshiLua.MyGUI.TextBox",
+            custom_indexer = false,
+            methods = { "getCaption", "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextShadow", "getTextShadowColour", "getTextSize", "getTypeName", "setCaption", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour", "setTextShadow", "setTextShadowColour" },
+            properties = {},
         },
         {
             lua_type = "MyGUI.Widget",
@@ -65,18 +72,6 @@ runner.register_menu_suite("bindings/MyGUI/MenuItem/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.MenuItem.tostring: names the class", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MenuItem.checked: boolean or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MenuItem.itemId: string or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.MenuItem.itemName: string or nil", function(t)
-        t.skip("no provider")
+        t.skip("unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items")
     end)
 end, { exclude_from = { "smoke" } })

@@ -8,11 +8,14 @@ local class = {
     lua_type = "MyGUI.Canvas",
     short_name = "Canvas",
     metatable = "KenshiLua.MyGUI.Canvas",
-    class_table = nil,
+    class_table = "MyGUI.Canvas",
     custom_indexer = false,
     methods = {
         { name = "createTexture", static = false },
         { name = "destroyTexture", static = false },
+        { name = "getClassTypeName", static = true },
+        { name = "getDefaultTextureFormat", static = true },
+        { name = "getDefaultTextureUsage", static = true },
         { name = "getResizeMode", static = false },
         { name = "getTextureFormat", static = false },
         { name = "getTextureName", static = false },
@@ -22,11 +25,16 @@ local class = {
         { name = "getTextureSrcHeight", static = false },
         { name = "getTextureSrcSize", static = false },
         { name = "getTextureSrcWidth", static = false },
+        { name = "getTypeName", static = false },
+        { name = "isLocked", static = false },
         { name = "isTextureCreated", static = false },
         { name = "isTextureManaged", static = false },
         { name = "isTextureSrcSize", static = false },
+        { name = "setCoord", static = false },
         { name = "setResizeMode", static = false },
+        { name = "setSize", static = false },
         { name = "setTextureManaged", static = false },
+        { name = "unlock", static = false },
         { name = "updateTexture", static = false },
     },
     properties = {},
@@ -39,7 +47,12 @@ local class = {
             properties = { "alpha", "caption", "enabled", "name", "text", "type", "visible" },
         },
     },
-    enums = {},
+    enums = {
+        {
+            name = "MyGUI.Canvas.TextureResizeMode",
+            constants = { { "TRM_PT_CONST_SIZE", 0 }, { "TRM_PT_VIEW_REQUESTED", 1 }, { "TRM_PT_VIEW_ALL", 2 } },
+        },
+    },
 }
 
 runner.register_menu_suite("bindings/MyGUI/Canvas/baseline", function(ctx)
@@ -55,7 +68,13 @@ runner.register_menu_suite("bindings/MyGUI/Canvas/baseline", function(ctx)
         baseline.expect_inherited(t, class)
     end)
 
+    ctx.test("MyGUI.Canvas.enums: values match the headers", function(t)
+        baseline.expect_enum(t, class)
+    end)
+
     ctx.test("MyGUI.Canvas.tostring: names the class", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

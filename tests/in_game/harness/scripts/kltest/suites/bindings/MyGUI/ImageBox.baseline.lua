@@ -8,18 +8,37 @@ local class = {
     lua_type = "MyGUI.ImageBox",
     short_name = "ImageBox",
     metatable = "KenshiLua.MyGUI.ImageBox",
-    class_table = nil,
+    class_table = "MyGUI.ImageBox",
     custom_indexer = false,
     methods = {
+        { name = "addItem", static = false },
+        { name = "addItemFrame", static = false },
+        { name = "addItemFrameDuplicate", static = false },
+        { name = "deleteAllItemFrames", static = false },
+        { name = "deleteAllItems", static = false },
+        { name = "deleteItem", static = false },
+        { name = "deleteItemFrame", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getImageIndex", static = false },
+        { name = "getImageSize", static = false },
         { name = "getItemCount", static = false },
+        { name = "getItemFrameRate", static = false },
         { name = "getItemSelect", static = false },
+        { name = "getTypeName", static = false },
+        { name = "insertItem", static = false },
+        { name = "insertItemFrame", static = false },
+        { name = "insertItemFrameDuplicate", static = false },
         { name = "resetItemSelect", static = false },
         { name = "setImageCoord", static = false },
         { name = "setImageIndex", static = false },
-        { name = "setImageResource", static = false },
+        { name = "setImageInfo", static = false },
+        { name = "setImageRect", static = false },
         { name = "setImageTexture", static = false },
         { name = "setImageTile", static = false },
+        { name = "setItem", static = false },
+        { name = "setItemFrameRate", static = false },
+        { name = "setItemGroup", static = false },
+        { name = "setItemName", static = false },
         { name = "setItemResource", static = false },
         { name = "setItemSelect", static = false },
     },
@@ -50,6 +69,8 @@ runner.register_menu_suite("bindings/MyGUI/ImageBox/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.ImageBox.tostring: names the class", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

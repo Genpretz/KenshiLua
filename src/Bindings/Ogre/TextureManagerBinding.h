@@ -19,10 +19,12 @@ public:
 
     static int tostring(lua_State* L);
 
+    static int create(lua_State* L);
     static int getByName(lua_State* L);
     static int prepare(lua_State* L);
     static int load(lua_State* L);
     static int loadImage(lua_State* L);
+    static int createManual(lua_State* L);
     static int setPreferredIntegerBitDepth(lua_State* L);
     static int getPreferredIntegerBitDepth(lua_State* L);
     static int setPreferredFloatBitDepth(lua_State* L);

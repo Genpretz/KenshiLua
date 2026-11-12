@@ -27,6 +27,16 @@ M.types = {
             instance:destroy()
         end,
     },
+    ["MyGUI.Canvas"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("Canvas", "Canvas", 0, 0, 64, 64, MyGUI.Align.Default, "Window", "kltest_baseline_canvas")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
     ["MyGUI.ClipboardManager"] = {
         kind = "lua",
         phase = "menu",
@@ -39,6 +49,26 @@ M.types = {
         phase = "menu",
         get = function()
             return MyGUI.Colour(0.25, 0.5, 0.75, 1.0)
+        end,
+    },
+    ["MyGUI.ComboBox"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("ComboBox", "Kenshi_ComboBox", 0, 0, 120, 24, MyGUI.Align.Default, "Window", "kltest_baseline_combobox")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
+    ["MyGUI.DDContainer"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("DDContainer", "PanelEmpty", 0, 0, 64, 64, MyGUI.Align.Default, "Window", "kltest_baseline_ddcontainer")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.EditBox"] = {
@@ -109,6 +139,16 @@ M.types = {
             return manager and manager:getLayer(0) or nil
         end,
     },
+    ["MyGUI.ImageBox"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("ImageBox", "ImageBox", 0, 0, 64, 64, MyGUI.Align.Default, "Window", "kltest_baseline_imagebox")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
     ["MyGUI.InputManager"] = {
         kind = "lua",
         phase = "menu",
@@ -144,6 +184,16 @@ M.types = {
             return MyGUI.IntSize(3, 4)
         end,
     },
+    ["MyGUI.ItemBox"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("ItemBox", "Kenshi_ItemBoxEmpty", 0, 0, 120, 120, MyGUI.Align.Default, "Window", "kltest_baseline_itembox")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
     ["MyGUI.LayerManager"] = {
         kind = "lua",
         phase = "menu",
@@ -168,11 +218,47 @@ M.types = {
             instance:destroy()
         end,
     },
+    ["MyGUI.MenuBar"] = {
+        kind = "unreachable",
+        reason = "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items",
+    },
+    ["MyGUI.MenuControl"] = {
+        kind = "unreachable",
+        reason = "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items",
+    },
+    ["MyGUI.MenuItem"] = {
+        kind = "unreachable",
+        reason = "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items",
+    },
+    ["MyGUI.MultiListBox"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("MultiListBox", "Kenshi_MultiListBox", 0, 0, 200, 120, MyGUI.Align.Default, "Window", "kltest_baseline_multilistbox")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
     ["MyGUI.PointerManager"] = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
             return MyGUI.PointerManager.getInstance()
+        end,
+    },
+    ["MyGUI.PopupMenu"] = {
+        kind = "unreachable",
+        reason = "Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items",
+    },
+    ["MyGUI.ProgressBar"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("ProgressBar", "Kenshi_ProgressBarSkin", 0, 0, 120, 16, MyGUI.Align.Default, "Window", "kltest_baseline_progressbar")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
         end,
     },
     ["MyGUI.RenderManager"] = {
@@ -189,11 +275,53 @@ M.types = {
             return MyGUI.ResourceManager.getInstance()
         end,
     },
+    ["MyGUI.ScrollBar"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("ScrollBar", "Kenshi_ScrollBarH", 0, 0, 120, 16, MyGUI.Align.Default, "Window", "kltest_baseline_scrollbar")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
+    ["MyGUI.ScrollView"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("ScrollView", "Kenshi_ScrollView", 0, 0, 120, 120, MyGUI.Align.Default, "Window", "kltest_baseline_scrollview")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
     ["MyGUI.SkinManager"] = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
             return MyGUI.SkinManager.getInstance()
+        end,
+    },
+    ["MyGUI.TabControl"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            return MyGUI.Gui.getInstance():createWidgetT("TabControl", "Kenshi_TabControl", 0, 0, 200, 120, MyGUI.Align.Default, "Window", "kltest_baseline_tabcontrol")
+        end,
+        cleanup = function(_ctx, _providers, instance)
+            MyGUI.Gui.getInstance():destroyWidget(instance)
+        end,
+    },
+    ["MyGUI.TabItem"] = {
+        kind = "lua",
+        phase = "menu",
+        get = function(_ctx, _providers)
+            local tabs = MyGUI.Gui.getInstance():createWidgetT("TabControl", "Kenshi_TabControl", 0, 0, 200, 120, MyGUI.Align.Default, "Window", "kltest_baseline_tabitem_owner") --[[@as MyGUI.TabControl]]
+            return tabs:addItem("kltest")
+        end,
+        cleanup = function(_ctx, _providers, _instance)
+            local gui = MyGUI.Gui.getInstance()
+            gui:destroyWidget(assert(gui:findWidgetT("kltest_baseline_tabitem_owner", false)))
         end,
     },
     ["MyGUI.TextBox"] = {

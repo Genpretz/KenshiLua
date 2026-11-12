@@ -8,10 +8,14 @@ local class = {
     lua_type = "MyGUI.TabItem",
     short_name = "TabItem",
     metatable = "KenshiLua.MyGUI.TabItem",
-    class_table = nil,
+    class_table = "MyGUI.TabItem",
     custom_indexer = false,
     methods = {
+        { name = "getCaption", static = false },
+        { name = "getClassTypeName", static = true },
+        { name = "getTypeName", static = false },
         { name = "setButtonWidth", static = false },
+        { name = "setCaption", static = false },
     },
     properties = {},
     chain = {
@@ -19,8 +23,8 @@ local class = {
             lua_type = "MyGUI.TextBox",
             metatable = "KenshiLua.MyGUI.TextBox",
             custom_indexer = false,
-            methods = { "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextSize", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour" },
-            properties = { "fontHeight", "fontName" },
+            methods = { "getCaption", "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextShadow", "getTextShadowColour", "getTextSize", "getTypeName", "setCaption", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour", "setTextShadow", "setTextShadowColour" },
+            properties = {},
         },
         {
             lua_type = "MyGUI.Widget",
@@ -47,6 +51,8 @@ runner.register_menu_suite("bindings/MyGUI/TabItem/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.TabItem.tostring: names the class", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

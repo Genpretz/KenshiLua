@@ -8,7 +8,7 @@ local class = {
     lua_type = "MyGUI.ComboBox",
     short_name = "ComboBox",
     metatable = "KenshiLua.MyGUI.ComboBox",
-    class_table = nil,
+    class_table = "MyGUI.ComboBox",
     custom_indexer = false,
     methods = {
         { name = "addItem", static = false },
@@ -17,7 +17,9 @@ local class = {
         { name = "beginToItemLast", static = false },
         { name = "beginToItemSelected", static = false },
         { name = "clearIndexSelected", static = false },
+        { name = "clearItemDataAt", static = false },
         { name = "findItemIndexWith", static = false },
+        { name = "getClassTypeName", static = true },
         { name = "getComboModeDrop", static = false },
         { name = "getFlowDirection", static = false },
         { name = "getIndexSelected", static = false },
@@ -25,6 +27,7 @@ local class = {
         { name = "getItemNameAt", static = false },
         { name = "getMaxListLength", static = false },
         { name = "getSmoothShow", static = false },
+        { name = "getTypeName", static = false },
         { name = "insertItemAt", static = false },
         { name = "removeAllItems", static = false },
         { name = "removeItemAt", static = false },
@@ -35,28 +38,21 @@ local class = {
         { name = "setMaxListLength", static = false },
         { name = "setSmoothShow", static = false },
     },
-    properties = {
-        { name = "comboModeDrop", readable = true, writable = true },
-        { name = "count", readable = true, writable = false },
-        { name = "indexSelected", readable = true, writable = true },
-        { name = "itemCount", readable = true, writable = false },
-        { name = "modeDrop", readable = true, writable = true },
-        { name = "selectedIndex", readable = true, writable = true },
-    },
+    properties = {},
     chain = {
         {
             lua_type = "MyGUI.EditBox",
             metatable = "KenshiLua.MyGUI.EditBox",
             custom_indexer = false,
-            methods = { "addText", "deleteTextSelection", "eraseText", "getEditMultiLine", "getEditPassword", "getEditReadOnly", "getEditStatic", "getEditWordWrap", "getMaxTextLength", "getOnlyText", "getOverflowToTheLeft", "getPasswordChar", "getTextCursor", "getTextInterval", "getTextLength", "getTextSelection", "getTextSelectionEnd", "getTextSelectionLength", "getTextSelectionStart", "insertText", "isTextSelection", "setEditMultiLine", "setEditPassword", "setEditReadOnly", "setEditStatic", "setEditWordWrap", "setMaxTextLength", "setOnlyText", "setOverflowToTheLeft", "setPasswordChar", "setTextCursor", "setTextIntervalColour", "setTextSelection", "setTextSelectionColour" },
-            properties = { "multiLine", "readOnly", "wordWrap" },
+            methods = { "addText", "deleteTextSelection", "eraseText", "getCaption", "getEditMultiLine", "getEditPassword", "getEditReadOnly", "getEditStatic", "getEditWordWrap", "getHScrollPosition", "getHScrollRange", "getInvertSelected", "getMaxTextLength", "getOnlyText", "getOverflowToTheLeft", "getPasswordChar", "getTabPrinting", "getTextCursor", "getTextInterval", "getTextLength", "getTextRegion", "getTextSelection", "getTextSelectionEnd", "getTextSelectionLength", "getTextSelectionStart", "getTextSize", "getTypeName", "getVScrollPosition", "getVScrollRange", "insertText", "isTextSelection", "isVisibleHScroll", "isVisibleVScroll", "setCaption", "setCoord", "setEditMultiLine", "setEditPassword", "setEditReadOnly", "setEditStatic", "setEditWordWrap", "setFontHeight", "setFontName", "setHScrollPosition", "setInvertSelected", "setMaxTextLength", "setOnlyText", "setOverflowToTheLeft", "setPasswordChar", "setPosition", "setSize", "setTabPrinting", "setTextAlign", "setTextColour", "setTextCursor", "setTextIntervalColour", "setTextSelection", "setTextSelectionColour", "setTextShadow", "setTextShadowColour", "setVScrollPosition", "setVisibleHScroll", "setVisibleVScroll" },
+            properties = {},
         },
         {
             lua_type = "MyGUI.TextBox",
             metatable = "KenshiLua.MyGUI.TextBox",
             custom_indexer = false,
-            methods = { "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextSize", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour" },
-            properties = { "fontHeight", "fontName" },
+            methods = { "getCaption", "getFontHeight", "getFontName", "getTextAlign", "getTextColour", "getTextRegion", "getTextShadow", "getTextShadowColour", "getTextSize", "getTypeName", "setCaption", "setCaptionWithReplacing", "setFontHeight", "setFontName", "setTextAlign", "setTextColour", "setTextShadow", "setTextShadowColour" },
+            properties = {},
         },
         {
             lua_type = "MyGUI.Widget",
@@ -83,30 +79,8 @@ runner.register_menu_suite("bindings/MyGUI/ComboBox/baseline", function(ctx)
     end)
 
     ctx.test("MyGUI.ComboBox.tostring: names the class", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ComboBox.comboModeDrop: boolean or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ComboBox.count: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ComboBox.indexSelected: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ComboBox.itemCount: number or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ComboBox.modeDrop: boolean or nil", function(t)
-        t.skip("no provider")
-    end)
-
-    ctx.test("MyGUI.ComboBox.selectedIndex: number or nil", function(t)
-        t.skip("no provider")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

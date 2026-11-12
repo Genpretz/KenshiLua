@@ -21293,19 +21293,13 @@
           "line": 46,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 1,
-              "near_misses": [
-                {
-                  "access": "public",
-                  "export": "?insertItemAt@ItemBox@MyGUI@@QEAAX_KVAny@2@_N@Z"
-                }
-              ],
-              "source": "def"
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?insertItemAt@ItemBox@MyGUI@@QEAAX_KVAny@2@_N@Z"
             },
-            "status": "missing"
+            "status": "exported"
           },
-          "mangled": "?insertItemAt@ItemBox@MyGUI@@QEAAX_KVAny@2@@Z",
+          "mangled": "?insertItemAt@ItemBox@MyGUI@@QEAAX_KVAny@2@_N@Z",
           "name": "insertItemAt",
           "overload_count": 1,
           "overload_index": 0,
@@ -21341,6 +21335,14 @@
               "pointee_canonical": "MyGUI::Any",
               "pointer": 0,
               "type": "MyGUI::Any"
+            },
+            {
+              "canonical": "bool",
+              "default": "true",
+              "name": "update",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
             }
           ],
           "return": {
@@ -21357,19 +21359,13 @@
           "line": 49,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 1,
-              "near_misses": [
-                {
-                  "access": "public",
-                  "export": "?addItem@ItemBox@MyGUI@@QEAAXVAny@2@_N@Z"
-                }
-              ],
-              "source": "def"
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?addItem@ItemBox@MyGUI@@QEAAXVAny@2@_N@Z"
             },
-            "status": "missing"
+            "status": "exported"
           },
-          "mangled": "?addItem@ItemBox@MyGUI@@QEAAXVAny@2@@Z",
+          "mangled": "?addItem@ItemBox@MyGUI@@QEAAXVAny@2@_N@Z",
           "name": "addItem",
           "overload_count": 1,
           "overload_index": 0,
@@ -21398,6 +21394,14 @@
               "pointee_canonical": "MyGUI::Any",
               "pointer": 0,
               "type": "MyGUI::Any"
+            },
+            {
+              "canonical": "bool",
+              "default": "true",
+              "name": "update",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
             }
           ],
           "return": {
@@ -21414,19 +21418,13 @@
           "line": 52,
           "link": {
             "evidence": {
-              "lib_checked": true,
-              "near_miss_count": 1,
-              "near_misses": [
-                {
-                  "access": "public",
-                  "export": "?removeItemAt@ItemBox@MyGUI@@QEAAX_K_N@Z"
-                }
-              ],
-              "source": "def"
+              "in_def": true,
+              "source": "lib",
+              "symbol": "?removeItemAt@ItemBox@MyGUI@@QEAAX_K_N@Z"
             },
-            "status": "missing"
+            "status": "exported"
           },
-          "mangled": "?removeItemAt@ItemBox@MyGUI@@QEAAX_K@Z",
+          "mangled": "?removeItemAt@ItemBox@MyGUI@@QEAAX_K_N@Z",
           "name": "removeItemAt",
           "overload_count": 1,
           "overload_index": 0,
@@ -21438,6 +21436,14 @@
               "pointee_canonical": "unsigned long long",
               "pointer": 0,
               "type": "size_t"
+            },
+            {
+              "canonical": "bool",
+              "default": "true",
+              "name": "update",
+              "pointee_canonical": "bool",
+              "pointer": 0,
+              "type": "bool"
             }
           ],
           "return": {
@@ -72134,7 +72140,7 @@
     "extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib",
     "src/Bindings/MyGUI/binding.toml"
   ],
-  "inputs_sha256": "fdb1722ea770931a94f6e9681367f8a1acc5fb7ac1b74704725efeadd373edbe",
+  "inputs_sha256": "5f843a433ec74b65f7e44212505dfe0b8bed687d4387d80cd1fc568c3dc000c7",
   "library": "MyGUI",
   "parser": {
     "args": [

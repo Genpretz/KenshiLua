@@ -8,8 +8,8 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 54 | 27 | 0 | 27 | 675 | 88 | 587 | 233 | 55 |
-| Ogre | 68 | 57 | 11 | 0 | 1453 | 79 | 1374 | 264 | 52 |
+| MyGUI | 54 | 38 | 4 | 12 | 821 | 103 | 718 | 194 | 84 |
+| Ogre | 68 | 57 | 11 | 0 | 1463 | 80 | 1383 | 264 | 53 |
 
 ## MyGUI
 
@@ -18,14 +18,14 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Class | Phase | Provider | Baseline cases | Hand-written cases | Uncovered members | Blockers |
 | --- | --- | --- | --- | --- | --- | --- |
 | MyGUI.Align | menu | none | 1 | 2 | 12 | no provider |
-| MyGUI.Button | menu | lua | 6 | 0 | 5 | none |
-| MyGUI.Canvas | menu | none | 4 | 0 | 17 | no provider |
+| MyGUI.Button | menu | lua | 4 | 2 | 7 | none |
+| MyGUI.Canvas | menu | lua | 5 | 2 | 23 | none |
 | MyGUI.ClipboardManager | menu | lua | 3 | 3 | 3 | none |
 | MyGUI.Colour | menu | construct | 7 | 4 | 3 | none |
-| MyGUI.ComboBox | menu | none | 10 | 0 | 29 | no provider |
-| MyGUI.DDContainer | menu | none | 4 | 0 | 3 | no provider |
+| MyGUI.ComboBox | menu | lua | 4 | 2 | 24 | none |
+| MyGUI.DDContainer | menu | lua | 4 | 0 | 5 | none |
 | MyGUI.DDItemState | menu | none | 1 | 0 | 1 | no provider |
-| MyGUI.EditBox | menu | lua | 7 | 0 | 34 | none |
+| MyGUI.EditBox | menu | lua | 4 | 2 | 61 | none |
 | MyGUI.EnumeratorLayerSnapshot | menu | lua | 3 | 0 | 2 | none |
 | MyGUI.EnumeratorWidgetPtrSnapshot | menu | steps | 3 | 0 | 2 | none |
 | MyGUI.FloatCoord | menu | construct | 7 | 2 | 15 | none |
@@ -34,43 +34,43 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.FloatSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.FlowDirection | menu | none | 1 | 0 | 5 | no provider |
 | MyGUI.Gui | menu | steps | 3 | 4 | 6 | none |
-| MyGUI.ILayer | menu | lua | 3 | 0 | 4 | none |
-| MyGUI.ImageBox | menu | none | 4 | 0 | 11 | no provider |
+| MyGUI.ILayer | menu | lua | 3 | 0 | 6 | none |
+| MyGUI.ImageBox | menu | lua | 4 | 2 | 28 | none |
 | MyGUI.InputManager | menu | lua | 3 | 3 | 22 | none |
 | MyGUI.IntCoord | menu | construct | 7 | 4 | 14 | none |
 | MyGUI.IntPoint | menu | construct | 5 | 4 | 9 | none |
 | MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
 | MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
-| MyGUI.ItemBox | menu | none | 4 | 0 | 14 | no provider |
+| MyGUI.ItemBox | menu | lua | 4 | 1 | 24 | none |
 | MyGUI.KeyCode | menu | none | 1 | 1 | 0 | no provider |
 | MyGUI.LayerManager | menu | lua | 3 | 2 | 12 | none |
 | MyGUI.LayoutManager | menu | lua | 3 | 2 | 5 | none |
-| MyGUI.ListBox | menu | lua | 8 | 0 | 22 | none |
+| MyGUI.ListBox | menu | lua | 4 | 3 | 26 | none |
 | MyGUI.LogLevel | menu | none | 1 | 0 | 3 | no provider |
-| MyGUI.MenuBar | menu | none | 4 | 0 | 0 | no provider |
-| MyGUI.MenuControl | menu | none | 4 | 0 | 26 | no provider |
-| MyGUI.MenuItem | menu | none | 7 | 0 | 18 | no provider |
+| MyGUI.MenuBar | menu | unreachable | 4 | 0 | 2 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
+| MyGUI.MenuControl | menu | unreachable | 4 | 0 | 46 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
+| MyGUI.MenuItem | menu | unreachable | 4 | 0 | 19 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
 | MyGUI.MenuItemType | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.MouseButton | menu | none | 1 | 0 | 1 | no provider |
-| MyGUI.MultiListBox | menu | none | 9 | 0 | 28 | no provider |
+| MyGUI.MultiListBox | menu | lua | 4 | 2 | 32 | none |
 | MyGUI.PixelFormat | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.PointerManager | menu | lua | 3 | 4 | 7 | none |
-| MyGUI.PopupMenu | menu | none | 4 | 0 | 0 | no provider |
-| MyGUI.ProgressBar | menu | none | 8 | 0 | 12 | no provider |
+| MyGUI.PopupMenu | menu | unreachable | 4 | 0 | 2 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
+| MyGUI.ProgressBar | menu | lua | 4 | 2 | 11 | none |
 | MyGUI.RenderManager | menu | lua | 3 | 3 | 4 | none |
 | MyGUI.ResizingPolicy | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.ResourceManager | menu | lua | 3 | 2 | 6 | none |
-| MyGUI.ScrollBar | menu | none | 8 | 0 | 25 | no provider |
-| MyGUI.ScrollView | menu | none | 4 | 0 | 11 | no provider |
+| MyGUI.ScrollBar | menu | lua | 4 | 2 | 28 | none |
+| MyGUI.ScrollView | menu | lua | 4 | 2 | 14 | none |
 | MyGUI.SkinManager | menu | lua | 3 | 3 | 3 | none |
-| MyGUI.TabControl | menu | none | 8 | 0 | 24 | no provider |
-| MyGUI.TabItem | menu | none | 4 | 0 | 1 | no provider |
-| MyGUI.TextBox | menu | lua | 6 | 0 | 11 | none |
+| MyGUI.TabControl | menu | lua | 4 | 2 | 41 | none |
+| MyGUI.TabItem | menu | lua | 4 | 0 | 5 | none |
+| MyGUI.TextBox | menu | lua | 4 | 3 | 16 | none |
 | MyGUI.TextureUsage | menu | none | 1 | 1 | 1 | no provider |
 | MyGUI.VertexColourType | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.Widget | menu | lua | 10 | 0 | 71 | none |
 | MyGUI.WidgetStyle | menu | none | 1 | 0 | 3 | no provider |
-| MyGUI.Window | menu | lua | 7 | 0 | 14 | none |
+| MyGUI.Window | menu | lua | 4 | 2 | 20 | none |
 
 ## Ogre
 
@@ -100,13 +100,13 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.ManualObject | menu | lua | 4 | 0 | 30 | none |
 | Ogre.ManualObject_ManualObjectSection | menu | unreachable | 3 | 0 | 23 | unreachable: needs a ManualObject with a begun section; covered by hand-written cases |
 | Ogre.Material | game | lua | 4 | 1 | 34 | provider phase game |
-| Ogre.MaterialManager | menu | lua | 4 | 2 | 10 | none |
+| Ogre.MaterialManager | menu | lua | 4 | 3 | 10 | none |
 | Ogre.MaterialPtr | game | lua | 3 | 0 | 6 | provider phase game |
 | Ogre.Math | menu | unreachable | 3 | 5 | 44 | unreachable: static-only class; its members live on the Ogre.Math class table and the hand-written cases call them |
 | Ogre.Matrix3 | menu | construct | 3 | 2 | 31 | none |
 | Ogre.Matrix4 | menu | construct | 3 | 0 | 26 | none |
 | Ogre.Mesh | game | lua | 4 | 0 | 52 | provider phase game |
-| Ogre.MeshManager | menu | lua | 4 | 0 | 14 | none |
+| Ogre.MeshManager | menu | lua | 4 | 0 | 16 | none |
 | Ogre.MeshPtr | game | lua | 3 | 0 | 6 | provider phase game |
 | Ogre.MovableObject | menu | lua | 5 | 0 | 46 | none |
 | Ogre.Node | menu | lua | 6 | 0 | 36 | none |
@@ -127,18 +127,18 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.RenderWindow | menu | steps | 4 | 0 | 19 | none |
 | Ogre.Resource | game | lua | 4 | 0 | 28 | provider phase game |
 | Ogre.ResourceGroupManager | menu | lua | 3 | 0 | 24 | none |
-| Ogre.ResourceManager | menu | lua | 3 | 0 | 13 | none |
+| Ogre.ResourceManager | menu | lua | 3 | 0 | 16 | none |
 | Ogre.ResourcePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Root | menu | steps | 3 | 0 | 40 | none |
-| Ogre.SceneManager | menu | lua | 4 | 3 | 115 | none |
+| Ogre.SceneManager | menu | lua | 4 | 3 | 116 | none |
 | Ogre.SceneNode | menu | lua | 4 | 4 | 17 | none |
 | Ogre.Skeleton | game | steps | 4 | 0 | 19 | provider phase game |
 | Ogre.SkeletonPtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Sphere | menu | construct | 3 | 0 | 6 | none |
 | Ogre.SubEntity | game | lua | 3 | 0 | 28 | provider phase game |
 | Ogre.SubMesh | game | lua | 6 | 0 | 17 | provider phase game, declared type any |
-| Ogre.Texture | menu | unreachable | 4 | 0 | 41 | unreachable: needs TextureManager (tier 2) |
-| Ogre.TextureManager | menu | lua | 4 | 0 | 17 | none |
+| Ogre.Texture | menu | unreachable | 4 | 0 | 42 | unreachable: needs TextureManager (tier 2) |
+| Ogre.TextureManager | menu | lua | 4 | 0 | 19 | none |
 | Ogre.TexturePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.TextureUnitState | menu | unreachable | 3 | 0 | 0 | unreachable: needs Material technique and pass access (tier 3) |
 | Ogre.Timer | menu | lua | 3 | 1 | 4 | none |
