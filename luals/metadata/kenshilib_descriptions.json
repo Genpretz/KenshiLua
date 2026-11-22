@@ -1727,7 +1727,7 @@
                 "FindParentPrefix": "Returns the layout prefix associated with a parent widget.",
                 "_createFakeWidgetT": "Creates a fake widget of the requested runtime type.",
                 "assignWidget": "Finds a named widget in this layout and optionally creates a fake widget when it is missing.",
-                "initialise": "Loads a layout and optionally attaches it to a parent widget.",
+                "initialise": "Loads a layout and optionally attaches it to a parent widget. It rebuilds the layout's engine-owned widgets, so widget references taken from this layout before the call may become invalid.",
                 "snapToParent": "Snaps a child widget to its parent layout."
             },
             "properties": {

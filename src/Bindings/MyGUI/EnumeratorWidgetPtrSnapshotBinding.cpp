@@ -69,6 +69,7 @@ static MyGUIBindings::EnumeratorWidgetPtrSnapshot* getInstance(lua_State* L, int
 }
 
 // Mirrors MyGUI::Enumerator::next: the first call moves onto the first widget.
+// lua: next() -> boolean
 int EnumeratorWidgetPtrSnapshotBinding::next(lua_State* L)
 {
     MyGUIBindings::EnumeratorWidgetPtrSnapshot* e = getInstance(L, 1);
@@ -98,6 +99,7 @@ int EnumeratorWidgetPtrSnapshotBinding::next(lua_State* L)
     return 1;
 }
 
+// lua: current() -> MyGUI.Widget|nil
 int EnumeratorWidgetPtrSnapshotBinding::current(lua_State* L)
 {
     MyGUIBindings::EnumeratorWidgetPtrSnapshot* e = getInstance(L, 1);

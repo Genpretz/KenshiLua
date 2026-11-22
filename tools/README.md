@@ -7,10 +7,9 @@ Run these commands from the repository root with a modern Python 3 installation.
 One generator produces the C++ Lua bindings for every library in one house style
 (see the [Ogre bindings plan](../docs/in_progress/OgreBindingsPlan.md), section 6).
 Each binding tree carries a `src/Bindings/<Library>/binding.toml` that the registry
-(`tools/bindings/bindgen/registry.py`) discovers: Ogre is `managed` (files
-regenerated in place and checked for drift), Kenshi is `scaffold` (files written to
-`tools/generated/` and moved in by hand, as before), MyGUI is `legacy` (registry
-metadata only; its hand-written files are left alone).
+(`tools/bindings/bindgen/registry.py`) discovers: Ogre and MyGUI are `managed` (files
+regenerated in place and checked for drift), and Kenshi is `scaffold` (files written to
+`tools/generated/` and moved in by hand, as before).
 
 | Script | Purpose | Output |
 | --- | --- | --- |
@@ -38,8 +37,8 @@ the wheel's. Member decisions follow `binding.toml`: allowlists, `deny = { name 
 entries, the out-argument rules (`out_params`, `out_scalars`, and `single_value_pointers` for
 pointers confirmed to hold one value), the unknown-pointer rule, table math types, owned value types
 (a template instance such as `"MyGUI::types::TPoint<int>" = { lua = "IntPoint" }` binds that instance),
-`SharedPtr` types and polymorphic push hooks. A `[[classes]]` entry with `legacy = true` stays
-hand-written while its library migrates, and `binding = "<Name>Binding"` renames the C++ class and
+`SharedPtr` types and polymorphic push hooks. A `[[classes]]` entry with `legacy = true` keeps
+that class hand-written while its library migrates (no class uses it today), and `binding = "<Name>Binding"` renames the C++ class and
 files when another library already has `<LuaName>Binding`; `emit` refuses such a clash. A pure
 virtual member is bound without an export, because the call goes through the object's vtable.
 `[types] enum_structs` makes a struct wrapping an enum (`MyGUI::Align`) the integer of that enum,
@@ -57,7 +56,10 @@ in `, args N`, which the docs and LuaLS tools read. Overloads Lua cannot tell ap
 argument count where they collide.
 A `<Class>Binding.manual.cpp` companion next
 to a generated file is picked up by `emit --all`, which makes `Register.cpp` call its
-`registerManual_<Class>`.
+`registerManual_<Class>`. Each member a companion registers needs a
+`// lua: name(arg: type) -> type` comment, from which the inventory, the LuaLS definitions and the
+reference take its signature; a hand-written class inside a managed library (the MyGUI enumerator
+snapshots) is documented the same way.
 
 Kenshi scaffolds keep the earlier conventions: FastArray fields report their required
 container specialization and element metadata in comments for review against
@@ -69,8 +71,7 @@ the [container catalog guide](../src/Lua/Containers/README.md#adding-or-changing
 
 | Script | Purpose | Output |
 | --- | --- | --- |
-| `docs/generate_bindings_reference.py` | Generates the Kenshi bindings reference and one reference per managed library (signatures from provenance lines, properties from `__getters`/`__setters`, constants from the class table, skipped members from the skip blocks). A hand-written overview is read from `tools/docs/preambles/<output name>` when present. | `docs/BindingsReference.md`, `docs/OgreReference.md` |
-| `docs/generate_mygui_reference.py` | Generates the MyGUI Lua bindings reference. | `docs/MyGUIReference.md` |
+| `docs/generate_bindings_reference.py` | Generates the Kenshi bindings reference and one reference per managed library (signatures from provenance lines and `// lua:` comments, properties from `__getters`/`__setters`, constants from the class table, enum-struct functions from their constant table, skipped members from the skip blocks, and an Events section from `src/Bindings/<Library>/events.json`). A hand-written overview is read from `tools/docs/preambles/<output name>` when present. | `docs/BindingsReference.md`, `docs/OgreReference.md`, `docs/MyGUIReference.md` |
 | `docs/generate_enums_reference.py` | Generates the enum reference from `src/Bindings/**/*EnumBinding.cpp`, one top-level section per library. | `docs/EnumsReference.md` |
 | `docs/generate_callbacks_reference.py` | Generates the callbacks reference from callback and hook declarations. | `docs/CallbacksReference.md` |
 | `luals/generate_definitions.py` | Generates the versioned LuaLS definitions from reviewed metadata and runtime registries. | `luals/generated/kenshilua.lua`, `luals/addon/kenshilua/library/kenshilua.lua` |

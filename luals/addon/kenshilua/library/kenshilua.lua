@@ -6063,7 +6063,7 @@ taskPriority = {
 ---@field mLayoutName string
 --- Finds a named widget in this layout and optionally creates a fake widget when it is missing.
 ---@field assignWidget fun(self: BaseLayout, name: string, doThrow?: boolean, createFakeWidgets?: boolean): MyGUI.Widget|nil
---- Loads a layout and optionally attaches it to a parent widget.
+--- Loads a layout and optionally attaches it to a parent widget. It rebuilds the layout's engine-owned widgets, so widget references taken from this layout before the call may become invalid.
 ---@field initialise fun(self: BaseLayout, layoutName: string, parent?: MyGUI.Widget, doThrow?: boolean, createFakeWidgets?: boolean)
 --- Returns the layout prefix associated with a parent widget.
 ---@field FindParentPrefix fun(self: BaseLayout, parent: MyGUI.Widget): string

@@ -1809,5 +1809,36 @@ class BindingsReferenceTests(unittest.TestCase):
                 self.assertEqual(entry["parent_metatable"], parents.get(entry["metatable"]), entry["metatable"])
         self.assertEqual("FitnessSelector<GameData*>", parents["KenshiLua.GameDataScoredList"])
 
+    def test_managed_references_document_every_inventoried_member(self):
+        references = self.reference.build_references()
+        configs = {config.name: config for config in self.reference.managed_configs()}
+        inventory = json.loads(generate_binding_inventory.OUTPUT_PATH.read_text(encoding="utf-8"))
+        for entry in inventory["classes"]:
+            config = configs.get(entry.get("library"))
+            names = {m["name"] for m in entry.get("methods", [])} | {p["name"] for p in entry.get("properties", [])}
+            if config is None or not names:
+                continue
+            document = references[self.reference.reference_output(config)]
+            section = re.search(r"^## " + re.escape(entry["lua_type"]) + r"\n(.*?)(?=^## |\Z)", document, re.S | re.M)
+            self.assertIsNotNone(section, entry["lua_type"])
+            rows = set(re.findall(r"^\| ([A-Za-z_]\w*)(?: \[\d+\])? \|", section.group(1), re.M))
+            self.assertEqual(set(), names - rows, entry["lua_type"])
+
+    def test_mygui_events_match_the_callbacks_and_the_definitions(self):
+        events = json.loads((PROJECT_ROOT / "src" / "Bindings" / "MyGUI" / "events.json").read_text(encoding="utf-8"))
+        names = [event["name"] for event in events["events"]]
+        callbacks = (PROJECT_ROOT / "src" / "Bindings" / "MyGUI" / "MyGuiCallbacks.cpp").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'strcmp\(eventType, "(\w+)"\) == 0', callbacks), names)
+        runtime = json.loads((PROJECT_ROOT / "luals" / "metadata" / "runtime.json").read_text(encoding="utf-8"))
+        alias = next(a for a in runtime["aliases"] if a["name"] == "MyGUI.WidgetEventName")
+        self.assertEqual(re.findall(r'"(\w+)"', alias["definition"]), names)
+
+    def test_hand_registered_members_need_a_lua_contract(self):
+        member = self.reference.contract_members(
+            [("current", False)], {"current": {"args": "", "returns": "MyGUI.Widget|nil"}}, "Example.cpp")[0]
+        self.assertEqual(([], "MyGUI.Widget|nil", "Example.cpp"), (member["args"], member["ret_type"], member["source"]))
+        with self.assertRaisesRegex(ValueError, "next has no '// lua:' contract"):
+            self.reference.contract_members([("next", False)], {}, "Example.cpp")
+
 if __name__ == "__main__":
     unittest.main()

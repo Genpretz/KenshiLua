@@ -29,6 +29,7 @@ static MyGUIBindings::EnumeratorLayerSnapshot* getInstance(lua_State* L, int idx
 }
 
 // Mirrors MyGUI::Enumerator::next: the first call moves onto the first layer.
+// lua: next() -> boolean
 int EnumeratorLayerSnapshotBinding::next(lua_State* L)
 {
     MyGUIBindings::EnumeratorLayerSnapshot* e = getInstance(L, 1);
@@ -58,6 +59,7 @@ int EnumeratorLayerSnapshotBinding::next(lua_State* L)
     return 1;
 }
 
+// lua: current() -> MyGUI.ILayer
 int EnumeratorLayerSnapshotBinding::current(lua_State* L)
 {
     MyGUIBindings::EnumeratorLayerSnapshot* e = getInstance(L, 1);

@@ -4,7 +4,7 @@
 
 ## Overview
 
-KenshiLua exposes **2306** bound enum values across **184** enum tables from **77** SDK header files.
+KenshiLua exposes **2515** bound enum values across **197** enum tables from **88** SDK header files.
 
 ## Lua Usage & Syntax
 
@@ -98,6 +98,18 @@ end
   - [Kenshi.h](#kenshi-kenshih) (`KenshiLib.BinaryVersion.KenshiPlatform`)
   - [combat/RangedCombatClass.h](#kenshi-combatrangedcombatclassh) (`RangedCombatClass.RangedState`)
   - [ZoneSmell.h](#kenshi-zonesmellh) (`SmellType`, `ZoneSmell.SmellMessageType`)
+- [MyGUI](#mygui)
+  - [MyGUI_Align.h](#mygui-mygui_alignh) (`MyGUI.Align`)
+  - [MyGUI_WidgetStyle.h](#mygui-mygui_widgetstyleh) (`MyGUI.WidgetStyle`)
+  - [MyGUI_FlowDirection.h](#mygui-mygui_flowdirectionh) (`MyGUI.FlowDirection`)
+  - [MyGUI_MenuItemType.h](#mygui-mygui_menuitemtypeh) (`MyGUI.MenuItemType`)
+  - [MyGUI_MouseButton.h](#mygui-mygui_mousebuttonh) (`MyGUI.MouseButton`)
+  - [MyGUI_KeyCode.h](#mygui-mygui_keycodeh) (`MyGUI.KeyCode`)
+  - [MyGUI_ResizingPolicy.h](#mygui-mygui_resizingpolicyh) (`MyGUI.ResizingPolicy`)
+  - [MyGUI_DDItemInfo.h](#mygui-mygui_dditeminfoh) (`MyGUI.DDItemState`)
+  - [MyGUI_LogLevel.h](#mygui-mygui_loglevelh) (`MyGUI.LogLevel`)
+  - [MyGUI_RenderFormat.h](#mygui-mygui_renderformath) (`MyGUI.PixelFormat`, `MyGUI.TextureUsage`, `MyGUI.VertexColourType`)
+  - [MyGUI_Canvas.h](#mygui-mygui_canvash) (`MyGUI.Canvas.TextureResizeMode`)
 - [Ogre](#ogre)
   - [OgreAnimation.h](#ogre-ogreanimationh) (`Ogre.Animation.InterpolationMode`, `Ogre.Animation.RotationInterpolationMode`)
   - [OgreAxisAlignedBox.h](#ogre-ogreaxisalignedboxh) (`Ogre.AxisAlignedBox.Extent`, `Ogre.AxisAlignedBox.CornerEnum`)
@@ -2712,6 +2724,308 @@ end
 | `ZoneSmell.SmellMessageType.SMELLMSG_CORPSE` | `1` | `ZoneSmell::SmellMessageType::SMELLMSG_CORPSE` |
 | `ZoneSmell.SmellMessageType.SMELLMSG_BLOOD` | `2` | `ZoneSmell::SmellMessageType::SMELLMSG_BLOOD` |
 | `ZoneSmell.SmellMessageType.SMELLMSG_EGG` | `3` | `ZoneSmell::SmellMessageType::SMELLMSG_EGG` |
+
+---
+
+## MyGUI
+
+11 header file(s), 13 enum table(s).
+
+### MyGUI_Align.h
+
+#### Table: `MyGUI.Align`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.Align.HCenter` | `0` | `MyGUI::Align::HCenter` |
+| `MyGUI.Align.VCenter` | `0` | `MyGUI::Align::VCenter` |
+| `MyGUI.Align.Center` | `0` | `MyGUI::Align::Center` |
+| `MyGUI.Align.Left` | `2` | `MyGUI::Align::Left` |
+| `MyGUI.Align.Right` | `4` | `MyGUI::Align::Right` |
+| `MyGUI.Align.HStretch` | `6` | `MyGUI::Align::HStretch` |
+| `MyGUI.Align.Top` | `8` | `MyGUI::Align::Top` |
+| `MyGUI.Align.Bottom` | `16` | `MyGUI::Align::Bottom` |
+| `MyGUI.Align.VStretch` | `24` | `MyGUI::Align::VStretch` |
+| `MyGUI.Align.Stretch` | `30` | `MyGUI::Align::Stretch` |
+| `MyGUI.Align.Default` | `10` | `MyGUI::Align::Default` |
+
+### MyGUI_WidgetStyle.h
+
+#### Table: `MyGUI.WidgetStyle`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.WidgetStyle.Child` | `0` | `MyGUI::WidgetStyle::Child` |
+| `MyGUI.WidgetStyle.Overlapped` | `2` | `MyGUI::WidgetStyle::Overlapped` |
+| `MyGUI.WidgetStyle.Popup` | `1` | `MyGUI::WidgetStyle::Popup` |
+
+### MyGUI_FlowDirection.h
+
+#### Table: `MyGUI.FlowDirection`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.FlowDirection.LeftToRight` | `0` | `MyGUI::FlowDirection::LeftToRight` |
+| `MyGUI.FlowDirection.RightToLeft` | `1` | `MyGUI::FlowDirection::RightToLeft` |
+| `MyGUI.FlowDirection.TopToBottom` | `2` | `MyGUI::FlowDirection::TopToBottom` |
+| `MyGUI.FlowDirection.BottomToTop` | `3` | `MyGUI::FlowDirection::BottomToTop` |
+
+### MyGUI_MenuItemType.h
+
+#### Table: `MyGUI.MenuItemType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.MenuItemType.Normal` | `0` | `MyGUI::MenuItemType::Normal` |
+| `MyGUI.MenuItemType.Popup` | `1` | `MyGUI::MenuItemType::Popup` |
+| `MyGUI.MenuItemType.Separator` | `2` | `MyGUI::MenuItemType::Separator` |
+
+### MyGUI_MouseButton.h
+
+#### Table: `MyGUI.MouseButton`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.MouseButton.Left` | `0` | `MyGUI::MouseButton::Left` |
+| `MyGUI.MouseButton.Right` | `1` | `MyGUI::MouseButton::Right` |
+| `MyGUI.MouseButton.Middle` | `2` | `MyGUI::MouseButton::Middle` |
+| `MyGUI.MouseButton.Button0` | `0` | `MyGUI::MouseButton::Button0` |
+| `MyGUI.MouseButton.Button1` | `1` | `MyGUI::MouseButton::Button1` |
+| `MyGUI.MouseButton.Button2` | `2` | `MyGUI::MouseButton::Button2` |
+| `MyGUI.MouseButton.Button3` | `3` | `MyGUI::MouseButton::Button3` |
+| `MyGUI.MouseButton.Button4` | `4` | `MyGUI::MouseButton::Button4` |
+| `MyGUI.MouseButton.Button5` | `5` | `MyGUI::MouseButton::Button5` |
+| `MyGUI.MouseButton.Button6` | `6` | `MyGUI::MouseButton::Button6` |
+| `MyGUI.MouseButton.Button7` | `7` | `MyGUI::MouseButton::Button7` |
+| `MyGUI.MouseButton.None` | `-1` | `MyGUI::MouseButton::None` |
+
+### MyGUI_KeyCode.h
+
+#### Table: `MyGUI.KeyCode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.KeyCode.None` | `0` | `MyGUI::KeyCode::None` |
+| `MyGUI.KeyCode.Escape` | `1` | `MyGUI::KeyCode::Escape` |
+| `MyGUI.KeyCode.One` | `2` | `MyGUI::KeyCode::One` |
+| `MyGUI.KeyCode.Two` | `3` | `MyGUI::KeyCode::Two` |
+| `MyGUI.KeyCode.Three` | `4` | `MyGUI::KeyCode::Three` |
+| `MyGUI.KeyCode.Four` | `5` | `MyGUI::KeyCode::Four` |
+| `MyGUI.KeyCode.Five` | `6` | `MyGUI::KeyCode::Five` |
+| `MyGUI.KeyCode.Six` | `7` | `MyGUI::KeyCode::Six` |
+| `MyGUI.KeyCode.Seven` | `8` | `MyGUI::KeyCode::Seven` |
+| `MyGUI.KeyCode.Eight` | `9` | `MyGUI::KeyCode::Eight` |
+| `MyGUI.KeyCode.Nine` | `10` | `MyGUI::KeyCode::Nine` |
+| `MyGUI.KeyCode.Zero` | `11` | `MyGUI::KeyCode::Zero` |
+| `MyGUI.KeyCode.Minus` | `12` | `MyGUI::KeyCode::Minus` |
+| `MyGUI.KeyCode.Equals` | `13` | `MyGUI::KeyCode::Equals` |
+| `MyGUI.KeyCode.Backspace` | `14` | `MyGUI::KeyCode::Backspace` |
+| `MyGUI.KeyCode.Tab` | `15` | `MyGUI::KeyCode::Tab` |
+| `MyGUI.KeyCode.Q` | `16` | `MyGUI::KeyCode::Q` |
+| `MyGUI.KeyCode.W` | `17` | `MyGUI::KeyCode::W` |
+| `MyGUI.KeyCode.E` | `18` | `MyGUI::KeyCode::E` |
+| `MyGUI.KeyCode.R` | `19` | `MyGUI::KeyCode::R` |
+| `MyGUI.KeyCode.T` | `20` | `MyGUI::KeyCode::T` |
+| `MyGUI.KeyCode.Y` | `21` | `MyGUI::KeyCode::Y` |
+| `MyGUI.KeyCode.U` | `22` | `MyGUI::KeyCode::U` |
+| `MyGUI.KeyCode.I` | `23` | `MyGUI::KeyCode::I` |
+| `MyGUI.KeyCode.O` | `24` | `MyGUI::KeyCode::O` |
+| `MyGUI.KeyCode.P` | `25` | `MyGUI::KeyCode::P` |
+| `MyGUI.KeyCode.LeftBracket` | `26` | `MyGUI::KeyCode::LeftBracket` |
+| `MyGUI.KeyCode.RightBracket` | `27` | `MyGUI::KeyCode::RightBracket` |
+| `MyGUI.KeyCode.Return` | `28` | `MyGUI::KeyCode::Return` |
+| `MyGUI.KeyCode.LeftControl` | `29` | `MyGUI::KeyCode::LeftControl` |
+| `MyGUI.KeyCode.A` | `30` | `MyGUI::KeyCode::A` |
+| `MyGUI.KeyCode.S` | `31` | `MyGUI::KeyCode::S` |
+| `MyGUI.KeyCode.D` | `32` | `MyGUI::KeyCode::D` |
+| `MyGUI.KeyCode.F` | `33` | `MyGUI::KeyCode::F` |
+| `MyGUI.KeyCode.G` | `34` | `MyGUI::KeyCode::G` |
+| `MyGUI.KeyCode.H` | `35` | `MyGUI::KeyCode::H` |
+| `MyGUI.KeyCode.J` | `36` | `MyGUI::KeyCode::J` |
+| `MyGUI.KeyCode.K` | `37` | `MyGUI::KeyCode::K` |
+| `MyGUI.KeyCode.L` | `38` | `MyGUI::KeyCode::L` |
+| `MyGUI.KeyCode.Semicolon` | `39` | `MyGUI::KeyCode::Semicolon` |
+| `MyGUI.KeyCode.Apostrophe` | `40` | `MyGUI::KeyCode::Apostrophe` |
+| `MyGUI.KeyCode.Grave` | `41` | `MyGUI::KeyCode::Grave` |
+| `MyGUI.KeyCode.LeftShift` | `42` | `MyGUI::KeyCode::LeftShift` |
+| `MyGUI.KeyCode.Backslash` | `43` | `MyGUI::KeyCode::Backslash` |
+| `MyGUI.KeyCode.Z` | `44` | `MyGUI::KeyCode::Z` |
+| `MyGUI.KeyCode.X` | `45` | `MyGUI::KeyCode::X` |
+| `MyGUI.KeyCode.C` | `46` | `MyGUI::KeyCode::C` |
+| `MyGUI.KeyCode.V` | `47` | `MyGUI::KeyCode::V` |
+| `MyGUI.KeyCode.B` | `48` | `MyGUI::KeyCode::B` |
+| `MyGUI.KeyCode.N` | `49` | `MyGUI::KeyCode::N` |
+| `MyGUI.KeyCode.M` | `50` | `MyGUI::KeyCode::M` |
+| `MyGUI.KeyCode.Comma` | `51` | `MyGUI::KeyCode::Comma` |
+| `MyGUI.KeyCode.Period` | `52` | `MyGUI::KeyCode::Period` |
+| `MyGUI.KeyCode.Slash` | `53` | `MyGUI::KeyCode::Slash` |
+| `MyGUI.KeyCode.RightShift` | `54` | `MyGUI::KeyCode::RightShift` |
+| `MyGUI.KeyCode.Multiply` | `55` | `MyGUI::KeyCode::Multiply` |
+| `MyGUI.KeyCode.LeftAlt` | `56` | `MyGUI::KeyCode::LeftAlt` |
+| `MyGUI.KeyCode.Space` | `57` | `MyGUI::KeyCode::Space` |
+| `MyGUI.KeyCode.Capital` | `58` | `MyGUI::KeyCode::Capital` |
+| `MyGUI.KeyCode.F1` | `59` | `MyGUI::KeyCode::F1` |
+| `MyGUI.KeyCode.F2` | `60` | `MyGUI::KeyCode::F2` |
+| `MyGUI.KeyCode.F3` | `61` | `MyGUI::KeyCode::F3` |
+| `MyGUI.KeyCode.F4` | `62` | `MyGUI::KeyCode::F4` |
+| `MyGUI.KeyCode.F5` | `63` | `MyGUI::KeyCode::F5` |
+| `MyGUI.KeyCode.F6` | `64` | `MyGUI::KeyCode::F6` |
+| `MyGUI.KeyCode.F7` | `65` | `MyGUI::KeyCode::F7` |
+| `MyGUI.KeyCode.F8` | `66` | `MyGUI::KeyCode::F8` |
+| `MyGUI.KeyCode.F9` | `67` | `MyGUI::KeyCode::F9` |
+| `MyGUI.KeyCode.F10` | `68` | `MyGUI::KeyCode::F10` |
+| `MyGUI.KeyCode.NumLock` | `69` | `MyGUI::KeyCode::NumLock` |
+| `MyGUI.KeyCode.ScrollLock` | `70` | `MyGUI::KeyCode::ScrollLock` |
+| `MyGUI.KeyCode.Numpad7` | `71` | `MyGUI::KeyCode::Numpad7` |
+| `MyGUI.KeyCode.Numpad8` | `72` | `MyGUI::KeyCode::Numpad8` |
+| `MyGUI.KeyCode.Numpad9` | `73` | `MyGUI::KeyCode::Numpad9` |
+| `MyGUI.KeyCode.Subtract` | `74` | `MyGUI::KeyCode::Subtract` |
+| `MyGUI.KeyCode.Numpad4` | `75` | `MyGUI::KeyCode::Numpad4` |
+| `MyGUI.KeyCode.Numpad5` | `76` | `MyGUI::KeyCode::Numpad5` |
+| `MyGUI.KeyCode.Numpad6` | `77` | `MyGUI::KeyCode::Numpad6` |
+| `MyGUI.KeyCode.Add` | `78` | `MyGUI::KeyCode::Add` |
+| `MyGUI.KeyCode.Numpad1` | `79` | `MyGUI::KeyCode::Numpad1` |
+| `MyGUI.KeyCode.Numpad2` | `80` | `MyGUI::KeyCode::Numpad2` |
+| `MyGUI.KeyCode.Numpad3` | `81` | `MyGUI::KeyCode::Numpad3` |
+| `MyGUI.KeyCode.Numpad0` | `82` | `MyGUI::KeyCode::Numpad0` |
+| `MyGUI.KeyCode.Decimal` | `83` | `MyGUI::KeyCode::Decimal` |
+| `MyGUI.KeyCode.OEM_102` | `86` | `MyGUI::KeyCode::OEM_102` |
+| `MyGUI.KeyCode.F11` | `87` | `MyGUI::KeyCode::F11` |
+| `MyGUI.KeyCode.F12` | `88` | `MyGUI::KeyCode::F12` |
+| `MyGUI.KeyCode.F13` | `100` | `MyGUI::KeyCode::F13` |
+| `MyGUI.KeyCode.F14` | `101` | `MyGUI::KeyCode::F14` |
+| `MyGUI.KeyCode.F15` | `102` | `MyGUI::KeyCode::F15` |
+| `MyGUI.KeyCode.Kana` | `112` | `MyGUI::KeyCode::Kana` |
+| `MyGUI.KeyCode.ABNT_C1` | `115` | `MyGUI::KeyCode::ABNT_C1` |
+| `MyGUI.KeyCode.Convert` | `121` | `MyGUI::KeyCode::Convert` |
+| `MyGUI.KeyCode.NoConvert` | `123` | `MyGUI::KeyCode::NoConvert` |
+| `MyGUI.KeyCode.Yen` | `125` | `MyGUI::KeyCode::Yen` |
+| `MyGUI.KeyCode.ABNT_C2` | `126` | `MyGUI::KeyCode::ABNT_C2` |
+| `MyGUI.KeyCode.NumpadEquals` | `141` | `MyGUI::KeyCode::NumpadEquals` |
+| `MyGUI.KeyCode.PrevTrack` | `144` | `MyGUI::KeyCode::PrevTrack` |
+| `MyGUI.KeyCode.At` | `145` | `MyGUI::KeyCode::At` |
+| `MyGUI.KeyCode.Colon` | `146` | `MyGUI::KeyCode::Colon` |
+| `MyGUI.KeyCode.Underline` | `147` | `MyGUI::KeyCode::Underline` |
+| `MyGUI.KeyCode.Kanji` | `148` | `MyGUI::KeyCode::Kanji` |
+| `MyGUI.KeyCode.Stop` | `149` | `MyGUI::KeyCode::Stop` |
+| `MyGUI.KeyCode.AX` | `150` | `MyGUI::KeyCode::AX` |
+| `MyGUI.KeyCode.Unlabeled` | `151` | `MyGUI::KeyCode::Unlabeled` |
+| `MyGUI.KeyCode.NextTrack` | `153` | `MyGUI::KeyCode::NextTrack` |
+| `MyGUI.KeyCode.NumpadEnter` | `156` | `MyGUI::KeyCode::NumpadEnter` |
+| `MyGUI.KeyCode.RightControl` | `157` | `MyGUI::KeyCode::RightControl` |
+| `MyGUI.KeyCode.Mute` | `160` | `MyGUI::KeyCode::Mute` |
+| `MyGUI.KeyCode.Calculator` | `161` | `MyGUI::KeyCode::Calculator` |
+| `MyGUI.KeyCode.PlayPause` | `162` | `MyGUI::KeyCode::PlayPause` |
+| `MyGUI.KeyCode.MediaStop` | `164` | `MyGUI::KeyCode::MediaStop` |
+| `MyGUI.KeyCode.VolumeDown` | `174` | `MyGUI::KeyCode::VolumeDown` |
+| `MyGUI.KeyCode.VolumeUp` | `176` | `MyGUI::KeyCode::VolumeUp` |
+| `MyGUI.KeyCode.WebHome` | `178` | `MyGUI::KeyCode::WebHome` |
+| `MyGUI.KeyCode.NumpadComma` | `179` | `MyGUI::KeyCode::NumpadComma` |
+| `MyGUI.KeyCode.Divide` | `181` | `MyGUI::KeyCode::Divide` |
+| `MyGUI.KeyCode.SysRq` | `183` | `MyGUI::KeyCode::SysRq` |
+| `MyGUI.KeyCode.RightAlt` | `184` | `MyGUI::KeyCode::RightAlt` |
+| `MyGUI.KeyCode.Pause` | `197` | `MyGUI::KeyCode::Pause` |
+| `MyGUI.KeyCode.Home` | `199` | `MyGUI::KeyCode::Home` |
+| `MyGUI.KeyCode.ArrowUp` | `200` | `MyGUI::KeyCode::ArrowUp` |
+| `MyGUI.KeyCode.PageUp` | `201` | `MyGUI::KeyCode::PageUp` |
+| `MyGUI.KeyCode.ArrowLeft` | `203` | `MyGUI::KeyCode::ArrowLeft` |
+| `MyGUI.KeyCode.ArrowRight` | `205` | `MyGUI::KeyCode::ArrowRight` |
+| `MyGUI.KeyCode.End` | `207` | `MyGUI::KeyCode::End` |
+| `MyGUI.KeyCode.ArrowDown` | `208` | `MyGUI::KeyCode::ArrowDown` |
+| `MyGUI.KeyCode.PageDown` | `209` | `MyGUI::KeyCode::PageDown` |
+| `MyGUI.KeyCode.Insert` | `210` | `MyGUI::KeyCode::Insert` |
+| `MyGUI.KeyCode.Delete` | `211` | `MyGUI::KeyCode::Delete` |
+| `MyGUI.KeyCode.LeftWindows` | `219` | `MyGUI::KeyCode::LeftWindows` |
+| `MyGUI.KeyCode.RightWindow` | `220` | `MyGUI::KeyCode::RightWindow` |
+| `MyGUI.KeyCode.RightWindows` | `220` | `MyGUI::KeyCode::RightWindows` |
+| `MyGUI.KeyCode.AppMenu` | `221` | `MyGUI::KeyCode::AppMenu` |
+| `MyGUI.KeyCode.Power` | `222` | `MyGUI::KeyCode::Power` |
+| `MyGUI.KeyCode.Sleep` | `223` | `MyGUI::KeyCode::Sleep` |
+| `MyGUI.KeyCode.Wake` | `227` | `MyGUI::KeyCode::Wake` |
+| `MyGUI.KeyCode.WebSearch` | `229` | `MyGUI::KeyCode::WebSearch` |
+| `MyGUI.KeyCode.WebFavorites` | `230` | `MyGUI::KeyCode::WebFavorites` |
+| `MyGUI.KeyCode.WebRefresh` | `231` | `MyGUI::KeyCode::WebRefresh` |
+| `MyGUI.KeyCode.WebStop` | `232` | `MyGUI::KeyCode::WebStop` |
+| `MyGUI.KeyCode.WebForward` | `233` | `MyGUI::KeyCode::WebForward` |
+| `MyGUI.KeyCode.WebBack` | `234` | `MyGUI::KeyCode::WebBack` |
+| `MyGUI.KeyCode.MyComputer` | `235` | `MyGUI::KeyCode::MyComputer` |
+| `MyGUI.KeyCode.Mail` | `236` | `MyGUI::KeyCode::Mail` |
+| `MyGUI.KeyCode.MediaSelect` | `237` | `MyGUI::KeyCode::MediaSelect` |
+
+### MyGUI_ResizingPolicy.h
+
+#### Table: `MyGUI.ResizingPolicy`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.ResizingPolicy.Auto` | `0` | `MyGUI::ResizingPolicy::Auto` |
+| `MyGUI.ResizingPolicy.Fixed` | `1` | `MyGUI::ResizingPolicy::Fixed` |
+| `MyGUI.ResizingPolicy.Fill` | `2` | `MyGUI::ResizingPolicy::Fill` |
+
+### MyGUI_DDItemInfo.h
+
+#### Table: `MyGUI.DDItemState`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.DDItemState.None` | `0` | `MyGUI::DDItemState::None` |
+| `MyGUI.DDItemState.Start` | `1` | `MyGUI::DDItemState::Start` |
+| `MyGUI.DDItemState.End` | `2` | `MyGUI::DDItemState::End` |
+| `MyGUI.DDItemState.Miss` | `3` | `MyGUI::DDItemState::Miss` |
+| `MyGUI.DDItemState.Accept` | `4` | `MyGUI::DDItemState::Accept` |
+| `MyGUI.DDItemState.Refuse` | `5` | `MyGUI::DDItemState::Refuse` |
+
+### MyGUI_LogLevel.h
+
+#### Table: `MyGUI.LogLevel`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.LogLevel.Info` | `0` | `MyGUI::LogLevel::Info` |
+| `MyGUI.LogLevel.Warning` | `1` | `MyGUI::LogLevel::Warning` |
+| `MyGUI.LogLevel.Error` | `2` | `MyGUI::LogLevel::Error` |
+| `MyGUI.LogLevel.Critical` | `3` | `MyGUI::LogLevel::Critical` |
+
+### MyGUI_RenderFormat.h
+
+#### Table: `MyGUI.PixelFormat`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.PixelFormat.Unknow` | `0` | `MyGUI::PixelFormat::Unknow` |
+| `MyGUI.PixelFormat.L8` | `1` | `MyGUI::PixelFormat::L8` |
+| `MyGUI.PixelFormat.L8A8` | `2` | `MyGUI::PixelFormat::L8A8` |
+| `MyGUI.PixelFormat.R8G8B8` | `3` | `MyGUI::PixelFormat::R8G8B8` |
+| `MyGUI.PixelFormat.R8G8B8A8` | `4` | `MyGUI::PixelFormat::R8G8B8A8` |
+
+#### Table: `MyGUI.TextureUsage`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.TextureUsage.Default` | `0` | `MyGUI::TextureUsage::Default` |
+| `MyGUI.TextureUsage.Static` | `1` | `MyGUI::TextureUsage::Static` |
+| `MyGUI.TextureUsage.Dynamic` | `2` | `MyGUI::TextureUsage::Dynamic` |
+| `MyGUI.TextureUsage.Stream` | `4` | `MyGUI::TextureUsage::Stream` |
+| `MyGUI.TextureUsage.Read` | `8` | `MyGUI::TextureUsage::Read` |
+| `MyGUI.TextureUsage.Write` | `16` | `MyGUI::TextureUsage::Write` |
+| `MyGUI.TextureUsage.RenderTarget` | `32` | `MyGUI::TextureUsage::RenderTarget` |
+
+#### Table: `MyGUI.VertexColourType`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.VertexColourType.ColourARGB` | `0` | `MyGUI::VertexColourType::ColourARGB` |
+| `MyGUI.VertexColourType.ColourABGR` | `1` | `MyGUI::VertexColourType::ColourABGR` |
+
+### MyGUI_Canvas.h
+
+#### Table: `MyGUI.Canvas.TextureResizeMode`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `MyGUI.Canvas.TextureResizeMode.TRM_PT_CONST_SIZE` | `0` | `MyGUI::Canvas::TRM_PT_CONST_SIZE` |
+| `MyGUI.Canvas.TextureResizeMode.TRM_PT_VIEW_REQUESTED` | `1` | `MyGUI::Canvas::TRM_PT_VIEW_REQUESTED` |
+| `MyGUI.Canvas.TextureResizeMode.TRM_PT_VIEW_ALL` | `2` | `MyGUI::Canvas::TRM_PT_VIEW_ALL` |
 
 ---
 

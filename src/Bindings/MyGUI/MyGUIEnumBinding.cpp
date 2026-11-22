@@ -7,6 +7,7 @@
 
 namespace KenshiLua
 {
+    // MyGUI_Align.h
     void registerMyGUIAlign(lua_State* L)
     {
         lua_createtable(L, 0, 11);
@@ -27,6 +28,8 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    // MyGUI_WidgetStyle.h
+
     void registerMyGUIWidgetStyle(lua_State* L)
     {
         lua_createtable(L, 0, 3);
@@ -38,6 +41,8 @@ namespace KenshiLua
         setNestedClassTable(L, "MyGUI", "WidgetStyle");
         lua_pop(L, 1);
     }
+
+    // MyGUI_FlowDirection.h
 
     void registerMyGUIFlowDirection(lua_State* L)
     {
@@ -52,6 +57,8 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    // MyGUI_MenuItemType.h
+
     void registerMyGUIMenuItemType(lua_State* L)
     {
         lua_createtable(L, 0, 3);
@@ -63,6 +70,8 @@ namespace KenshiLua
         setNestedClassTable(L, "MyGUI", "MenuItemType");
         lua_pop(L, 1);
     }
+
+    // MyGUI_MouseButton.h
 
     void registerMyGUIMouseButton(lua_State* L)
     {
@@ -84,6 +93,8 @@ namespace KenshiLua
         setNestedClassTable(L, "MyGUI", "MouseButton");
         lua_pop(L, 1);
     }
+
+    // MyGUI_KeyCode.h
 
     void registerMyGUIKeyCode(lua_State* L)
     {
@@ -240,6 +251,8 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    // MyGUI_ResizingPolicy.h
+
     void registerMyGUIResizingPolicy(lua_State* L)
     {
         lua_createtable(L, 0, 3);
@@ -251,6 +264,8 @@ namespace KenshiLua
         setNestedClassTable(L, "MyGUI", "ResizingPolicy");
         lua_pop(L, 1);
     }
+
+    // MyGUI_DDItemInfo.h
 
     void registerMyGUIDDItemState(lua_State* L)
     {
@@ -267,6 +282,8 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    // MyGUI_LogLevel.h
+
     void registerMyGUILogLevel(lua_State* L)
     {
         lua_createtable(L, 0, 4);
@@ -279,6 +296,8 @@ namespace KenshiLua
         setNestedClassTable(L, "MyGUI", "LogLevel");
         lua_pop(L, 1);
     }
+
+    // MyGUI_RenderFormat.h
 
     void registerMyGUIPixelFormat(lua_State* L)
     {
@@ -320,6 +339,8 @@ namespace KenshiLua
         setNestedClassTable(L, "MyGUI", "VertexColourType");
         lua_pop(L, 1);
     }
+
+    // MyGUI_Canvas.h
 
     void registerMyGUICanvasTextureResizeMode(lua_State* L)
     {

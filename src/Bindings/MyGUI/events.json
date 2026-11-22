@@ -1,0 +1,119 @@
+{
+  "description": "Widget events that widget:on attaches (MyGuiCallbacks.cpp). Documented in the MyGUI reference by tools/docs/generate_bindings_reference.py; the names must match MyGuiCallbacks.cpp and the MyGUI.WidgetEventName alias in luals/metadata/runtime.json.",
+  "events": [
+    {
+      "name": "eventMouseButtonClick",
+      "cpp": "MyGUI::Widget::eventMouseButtonClick",
+      "handler": "function(sender: MyGUI.Widget)",
+      "description": "The widget was clicked with the mouse."
+    },
+    {
+      "name": "eventEditTextChange",
+      "cpp": "MyGUI::EditBox::eventEditTextChange",
+      "handler": "function(sender: MyGUI.EditBox)",
+      "description": "The text of an edit box changed."
+    },
+    {
+      "name": "eventWindowButtonPressed",
+      "cpp": "MyGUI::Window::eventWindowButtonPressed",
+      "handler": "function(sender: MyGUI.Window, name: string)",
+      "description": "A window caption button was pressed; name is the button's name, such as \"close\"."
+    },
+    {
+      "name": "eventMouseButtonPressed",
+      "cpp": "MyGUI::Widget::eventMouseButtonPressed",
+      "handler": "function(sender: MyGUI.Widget, left: integer, top: integer, id: MyGUI.MouseButton)",
+      "description": "A mouse button was pressed over the widget."
+    },
+    {
+      "name": "eventMouseButtonReleased",
+      "cpp": "MyGUI::Widget::eventMouseButtonReleased",
+      "handler": "function(sender: MyGUI.Widget, left: integer, top: integer, id: MyGUI.MouseButton)",
+      "description": "A mouse button was released over the widget."
+    },
+    {
+      "name": "eventMouseSetFocus",
+      "cpp": "MyGUI::Widget::eventMouseSetFocus",
+      "handler": "function(sender: MyGUI.Widget, old: MyGUI.Widget|nil)",
+      "description": "The widget gained mouse focus; old is the widget that had it."
+    },
+    {
+      "name": "eventMouseLostFocus",
+      "cpp": "MyGUI::Widget::eventMouseLostFocus",
+      "handler": "function(sender: MyGUI.Widget, new: MyGUI.Widget|nil)",
+      "description": "The widget lost mouse focus; new is the widget that gets it."
+    },
+    {
+      "name": "eventMouseMove",
+      "cpp": "MyGUI::Widget::eventMouseMove",
+      "handler": "function(sender: MyGUI.Widget, left: integer, top: integer)",
+      "description": "The mouse moved over the widget."
+    },
+    {
+      "name": "eventMouseWheel",
+      "cpp": "MyGUI::Widget::eventMouseWheel",
+      "handler": "function(sender: MyGUI.Widget, rel: integer)",
+      "description": "The mouse wheel turned over the widget."
+    },
+    {
+      "name": "eventKeyButtonPressed",
+      "cpp": "MyGUI::Widget::eventKeyButtonPressed",
+      "handler": "function(sender: MyGUI.Widget, key: MyGUI.KeyCode, char: integer)",
+      "description": "A key was pressed while the widget had key focus."
+    },
+    {
+      "name": "eventKeyButtonReleased",
+      "cpp": "MyGUI::Widget::eventKeyButtonReleased",
+      "handler": "function(sender: MyGUI.Widget, key: MyGUI.KeyCode)",
+      "description": "A key was released while the widget had key focus."
+    },
+    {
+      "name": "eventComboAccept",
+      "cpp": "MyGUI::ComboBox::eventComboAccept",
+      "handler": "function(sender: MyGUI.ComboBox, index: integer)",
+      "description": "An item of the combo box was accepted."
+    },
+    {
+      "name": "eventComboChangePosition",
+      "cpp": "MyGUI::ComboBox::eventComboChangePosition",
+      "handler": "function(sender: MyGUI.ComboBox, index: integer)",
+      "description": "The selected item of the combo box changed."
+    },
+    {
+      "name": "eventListSelectAccept",
+      "cpp": "MyGUI::ListBox::eventListSelectAccept",
+      "handler": "function(sender: MyGUI.ListBox, index: integer)",
+      "description": "An item of the list box was accepted by double-click or Enter."
+    },
+    {
+      "name": "eventListChangePosition",
+      "cpp": "MyGUI::ListBox::eventListChangePosition",
+      "handler": "function(sender: MyGUI.ListBox, index: integer)",
+      "description": "The selected item of the list box changed."
+    },
+    {
+      "name": "eventWindowChangeCoord",
+      "cpp": "MyGUI::Window::eventWindowChangeCoord",
+      "handler": "function(sender: MyGUI.Window)",
+      "description": "The window was moved or resized."
+    },
+    {
+      "name": "eventScrollChangePosition",
+      "cpp": "MyGUI::ScrollBar::eventScrollChangePosition",
+      "handler": "function(sender: MyGUI.ScrollBar, position: integer)",
+      "description": "The scroll bar's position changed."
+    },
+    {
+      "name": "eventTabChangeSelect",
+      "cpp": "MyGUI::TabControl::eventTabChangeSelect",
+      "handler": "function(sender: MyGUI.TabControl, index: integer)",
+      "description": "The selected tab changed."
+    },
+    {
+      "name": "eventMenuAccept",
+      "cpp": "MyGUI::MenuControl::eventMenuCtrlAccept",
+      "handler": "function(sender: MyGUI.MenuControl, item: MyGUI.MenuItem)",
+      "description": "A menu item was chosen. The Lua name differs from the C++ delegate eventMenuCtrlAccept."
+    }
+  ]
+}

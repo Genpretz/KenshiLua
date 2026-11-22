@@ -11,8 +11,8 @@
 - **Overloaded Methods**: Methods supporting multiple argument counts or polymorphic parameter types are documented with explicit overload indexes (e.g. `[1]`, `[2]`), indicating each signature's parameter types and return type.
 - **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.
 - **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.
-- **MyGUI User Interface**: For MyGUI widgets, dialogs, layouts, properties, and event callbacks, see the dedicated [MyGUI Reference](MyGUIReference.md).
 - **Ogre Values Returned by Reference**: When C++ returns an Ogre value by reference, such as the box from `Character:getAABB()`, Lua receives a copy taken at the time of the call. Unlike the C++ reference, the copy does not follow later changes; see [Values and Lifetimes](OgreReference.md#values-and-lifetimes) in the Ogre Reference.
+- **MyGUI**: For MyGUI 3.2.3 widgets and GUI managers, see the dedicated [MyGUI Reference](MyGUIReference.md).
 - **Ogre**: For Ogre 2.0.0 (Tindalos) engine objects, math values and resources, see the dedicated [Ogre Reference](OgreReference.md).
 
 ### Inheritance
@@ -24,7 +24,7 @@
 - **Enclosing Class** names the class a nested type is declared in. It is not a parent class.
 
 ## Table of Contents
-- [MyGUI UI Reference](MyGUIReference.md)
+- [MyGUI Reference](MyGUIReference.md)
 - [Ogre Reference](OgreReference.md)
 - [`AABB2D`](#aabb2d)
 - [`AbstractMovementBase`](#abstractmovementbase)
@@ -73,6 +73,7 @@
 - [`BackpackInventoryLayout`](#backpackinventorylayout)
 - [`BackThreadMessagesToMainT`](#backthreadmessagestomaint)
 - [`BadSize`](#badsize)
+- [`BaseLayout`](#baselayout)
 - [`Blackboard`](#blackboard)
   - [`Blackboard::TaskInfo`](#blackboardtaskinfo)
 - [`BlueprintItem`](#blueprintitem)
@@ -1381,7 +1382,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/CharacterAnimal.h`
 **Metatable:** `KenshiLua.AnimalInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -1395,7 +1396,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## AnimationChoices
 **Header:** `extern/KenshiLib/Include/kenshi/Animation/AnimationClass.h`
@@ -2410,7 +2414,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InventoryGUI.h`
 **Metatable:** `KenshiLua.BackpackInventoryLayout`
 
-**Inherits from:** [`GenericFixedInventoryLayout`](#genericfixedinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`GenericFixedInventoryLayout`](#genericfixedinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -2428,7 +2432,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## BackThreadMessagesToMainT
 **Header:** `extern/KenshiLib/Include/kenshi/ZoneManager.h`
@@ -2442,6 +2449,28 @@
 ## BadSize
 **Header:** `extern/KenshiLib/Include/kenshi/util/Array2d.h`
 **Metatable:** `KenshiLua.BadSize`
+
+## BaseLayout
+**Header:** `extern/KenshiLib/Include/mygui/common/baselayout/BaseLayout.h`
+**Metatable:** `KenshiLua.BaseLayout`
+
+**Subclasses:** [`BuildModeWindow`](#buildmodewindow), [`CharacterEditWindow`](#charactereditwindow), [`ContextMenuGUI`](#contextmenugui), [`DialogueSpeechBubble`](#dialoguespeechbubble), [`FactionsScreen::FactionRelationsLine`](#factionsscreenfactionrelationsline), [`FloatingProgressBar::ProgressBarWidget`](#floatingprogressbarprogressbarwidget), [`FogEditor`](#fogeditor), [`InteriorModeButtonWindow`](#interiormodebuttonwindow), [`InventoryIcon`](#inventoryicon), [`InventoryLayout`](#inventorylayout), [`LoadingWindow`](#loadingwindow), [`LoadSaveWindow`](#loadsavewindow), [`ManagementScreen`](#managementscreen), [`MessageBoxManager::Box`](#messageboxmanagerbox), [`NewGameOptionsWindow`](#newgameoptionswindow), [`OpenSaveFileDialog`](#opensavefiledialog), [`ProspectingWindow`](#prospectingwindow), [`ProspectingWindow::ResourceLinePanel`](#prospectingwindowresourcelinepanel), [`TutorialGUI::TutorialGUILine`](#tutorialguitutorialguiline)
+
+### Fields
+| Lua Name | Type | R/W | Example |
+|---|---|---|---|
+| mMainWidget | `MyGUI::Widget` | R | `obj.mMainWidget` |
+| mPrefix | `string` | RW | `obj.mPrefix = <value>` |
+| mLayoutName | `string` | RW | `obj.mLayoutName = <value>` |
+
+### Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| assignWidget | `name: string, doThrow: boolean, createFakeWidgets: boolean` | `MyGUI::Widget` | `obj:assignWidget(name, doThrow, createFakeWidgets)` |
+| initialise | `layoutName: string, parent: MyGUI::Widget, doThrow: boolean, createFakeWidgets: boolean` | `void` | `obj:initialise(layoutName, parent, doThrow, createFakeWidgets)` |
+| FindParentPrefix | `parent: MyGUI::Widget` | `string` | `obj:FindParentPrefix(parent)` |
+| snapToParent | `child: MyGUI::Widget` | `void` | `obj:snapToParent(child)` |
+| _createFakeWidgetT | `typeName: string, parent: MyGUI::Widget` | `MyGUI::Widget` | `obj:_createFakeWidgetT(typeName, parent)` |
 
 ## Blackboard
 **Header:** `extern/KenshiLib/Include/kenshi/AI/Blackboard.h`
@@ -3003,7 +3032,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Building/StorageBuilding.h`
 **Metatable:** `KenshiLua.BuildingContainerInventoryLayout`
 
-**Inherits from:** [`GenericInventoryLayout`](#genericinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`GenericInventoryLayout`](#genericinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -3028,7 +3057,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## BuildingPlacementGroundType
 **Header:** `extern/KenshiLib/Include/kenshi/Building/Building.h`
@@ -3038,7 +3070,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Building/ProductionBuilding.h`
 **Metatable:** `KenshiLua.BuildInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 **Subclasses:** [`CraftingInventoryLayout`](#craftinginventorylayout), [`FurnaceInventoryLayout`](#furnaceinventorylayout), [`ProductionInventoryLayout`](#productioninventorylayout)
 
@@ -3083,13 +3115,16 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## BuildModeWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/BuildModeWindow.h`
 **Metatable:** `KenshiLua.BuildModeWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -3149,7 +3184,10 @@
 | compareBuildMaterials | `` | `boolean` | `BuildModeWindow.compareBuildMaterials()`<br>`obj:compareBuildMaterials()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## BuildModeWindow::BuildingCategory
 **Header:** `extern/KenshiLib/Include/kenshi/gui/BuildModeWindow.h`
@@ -3902,7 +3940,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/CharacterEditWindow.h`
 **Metatable:** `KenshiLua.CharacterEditWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -4010,7 +4048,10 @@
 | updateAnimationIdle | `sender: MyGUI::Slider, value: integer` | `void` | `obj:updateAnimationIdle(sender, value)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## CharacterHuman
 **Header:** `extern/KenshiLib/Include/kenshi/CharacterHuman.h`
@@ -4054,7 +4095,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Character.h`
 **Metatable:** `KenshiLua.CharacterInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -4068,7 +4109,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## CharacterStatsWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/CharacterStatsWindow.h`
@@ -5003,7 +5047,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ContextMenu.h`
 **Metatable:** `KenshiLua.ContextMenuGUI`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -5026,7 +5070,10 @@
 | optionSelected | `sender: MyGUI::Widget, left: integer, top: integer, id: MyGUI::MouseButton` | `void` | `obj:optionSelected(sender, left, top, id)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## Contract_DefendPlayerBase
 **Header:** `extern/KenshiLib/Include/kenshi/AI/Contract.h`
@@ -5292,7 +5339,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Building/CraftingBuilding.h`
 **Metatable:** `KenshiLua.CraftingInventoryLayout`
 
-**Inherits from:** [`BuildInventoryLayout`](#buildinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BuildInventoryLayout`](#buildinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -5322,7 +5369,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## CraftingItem
 **Header:** `extern/KenshiLib/Include/kenshi/Building/CraftingBuilding.h`
@@ -6197,7 +6247,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Dialogue.h`
 **Metatable:** `KenshiLua.DialogueSpeechBubble`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -6221,7 +6271,10 @@
 | getRect | `` | `integer` | `obj:getRect()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## DialogueWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/DialogueWindow.h`
@@ -6695,7 +6748,7 @@
 **Enclosing Class:** [`FactionsScreen`](#factionsscreen)
 **Metatable:** `KenshiLua.FactionRelationsLine`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -6713,7 +6766,10 @@
 | attachToWidget | `widget: MyGUI::Widget` | `void` | `obj:attachToWidget(widget)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## FactionsScreen::FactionRelationsLine::LessSort
 **Header:** `extern/KenshiLib/Include/kenshi/gui/FactionsScreen.h`
@@ -7028,7 +7084,7 @@
 **Enclosing Class:** [`FloatingProgressBar`](#floatingprogressbar)
 **Metatable:** `KenshiLua.ProgressBarWidget`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -7045,7 +7101,10 @@
 | setCaption | `value: string` | `void` | `obj:setCaption(value)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## FlockingTools
 **Header:** `extern/KenshiLib/Include/kenshi/Platoon.h`
@@ -7076,7 +7135,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/FogEditor.h`
 **Metatable:** `KenshiLua.FogEditor`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -7113,7 +7172,10 @@
 | selectFog | `list: MyGUI::ListBox, index: integer` | `void` | `obj:selectFog(list, index)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## FoliageSystem
 **Header:** `extern/KenshiLib/Include/kenshi/FoliageSystem.h`
@@ -7483,7 +7545,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Building/FurnaceBuilding.h`
 **Metatable:** `KenshiLua.FurnaceInventoryLayout`
 
-**Inherits from:** [`BuildInventoryLayout`](#buildinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BuildInventoryLayout`](#buildinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -7502,7 +7564,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## GameData
 **Header:** `extern/KenshiLib/Include/kenshi/GameData.h`
@@ -8160,7 +8225,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InventoryGUI.h`
 **Metatable:** `KenshiLua.GenericFixedInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 **Subclasses:** [`BackpackInventoryLayout`](#backpackinventorylayout)
 
@@ -8176,13 +8241,16 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`, `setupSections`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## GenericInventoryLayout
 **Header:** `extern/KenshiLib/Include/kenshi/Building/UseableStuff.h`
 **Metatable:** `KenshiLua.GenericInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 **Subclasses:** [`BuildingContainerInventoryLayout`](#buildingcontainerinventorylayout), [`ResearchBuildingInventoryLayout`](#researchbuildinginventorylayout)
 
@@ -8203,7 +8271,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`, `setupSections`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## Global
 **Header:** `extern/KenshiLib/Include/kenshi/Globals.h`
@@ -8832,7 +8903,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/LoadSaveWindow.h`
 **Metatable:** `KenshiLua.ImportGameMenu`
 
-**Inherits from:** [`LoadSaveWindow`](#loadsavewindow) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`LoadSaveWindow`](#loadsavewindow) > [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -8852,7 +8923,10 @@
 - Fields: `games`, `infoPanel`, `list`
 - Methods: `addOption`, `close`, `createInfo`, `deleteSelectedSave`, `enableOption`, `getOptions`, `getWidget`, `keyPressed`, `selectGame`, `sortListComparer`, `toggleCheck`, `updateInfo`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## InputHandler
 **Header:** `extern/KenshiLib/Include/kenshi/InputHandler.h`
@@ -8985,7 +9059,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InteriorModeButtonWindow.h`
 **Metatable:** `KenshiLua.InteriorModeButtonWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -9050,7 +9124,10 @@
 | wasTheInteriorLoadedFromASave | `` | `boolean` | `InteriorModeButtonWindow.wasTheInteriorLoadedFromASave()`<br>`obj:wasTheInteriorLoadedFromASave()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## Inventory
 **Header:** `extern/KenshiLib/Include/kenshi/Inventory.h`
@@ -9304,7 +9381,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InventoryGUI.h`
 **Metatable:** `KenshiLua.InventoryIcon`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -9330,7 +9407,10 @@
 | getItemPosition | `` | `integer, integer` | `InventoryIcon.getItemPosition()`<br>`obj:getItemPosition()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## InventoryItemBase
 **Header:** `extern/KenshiLib/Include/kenshi/Inventory.h`
@@ -9423,7 +9503,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InventoryGUI.h`
 **Metatable:** `KenshiLua.InventoryLayout`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 **Subclasses:** [`AnimalInventoryLayout`](#animalinventorylayout), [`BuildInventoryLayout`](#buildinventorylayout), [`CharacterInventoryLayout`](#characterinventorylayout), [`GenericFixedInventoryLayout`](#genericfixedinventorylayout), [`GenericInventoryLayout`](#genericinventorylayout), [`LimbsInventoryLayout`](#limbsinventorylayout), [`TraderInventoryLayout`](#traderinventorylayout)
 
@@ -9453,7 +9533,10 @@
 | notifyCellSizeChanged | `` | `void` | `InventoryLayout.notifyCellSizeChanged()`<br>`obj:notifyCellSizeChanged()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## InventorySection
 **Header:** `extern/KenshiLib/Include/kenshi/Inventory.h`
@@ -10048,7 +10131,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Character.h`
 **Metatable:** `KenshiLua.LimbsInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -10067,7 +10150,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## ListScrollBar
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MyGUI_ListScrollBar.h`
@@ -10093,7 +10179,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/LoadingWindow.h`
 **Metatable:** `KenshiLua.LoadingWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -10122,13 +10208,16 @@
 | getInstance | `` | `LoadingWindow` | `LoadingWindow.getInstance()`<br>`obj:getInstance()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## LoadSaveWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/LoadSaveWindow.h`
 **Metatable:** `KenshiLua.LoadSaveWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 **Subclasses:** [`ImportGameMenu`](#importgamemenu)
 
@@ -10157,7 +10246,10 @@
 | sortListComparer | `sender: MyGUI::MultiListBox, column: integer, arg3: string, arg4: string, less: boolean` | `boolean` | `obj:sortListComparer(sender, column, arg3, arg4, less)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## LocaleInfo
 **Header:** `extern/KenshiLib/Include/kenshi/LocaleInfo.h`
@@ -10415,7 +10507,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ManagementScreen.h`
 **Metatable:** `KenshiLua.ManagementScreen`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -10489,7 +10581,10 @@
 | getSingleton | `` | `ManagementScreen` | `ManagementScreen.getSingleton()`<br>`obj:getSingleton()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## ManagementScreen::TechItemViewData
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ManagementScreen.h`
@@ -10883,7 +10978,7 @@
 **Enclosing Class:** [`MessageBoxManager`](#messageboxmanager)
 **Metatable:** `KenshiLua.Box`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -10897,7 +10992,10 @@
 | buttonClick | `sender: MyGUI::Widget` | `void` | `obj:buttonClick(sender)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## MessageChain
 **Header:** `extern/KenshiLib/Include/kenshi/physicsactual.h`
@@ -11001,7 +11099,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MyGUI_MultiSlider.h`
 **Metatable:** `KenshiLua.MultiSlider`
 
-**Inherits from:** [`MyGUI.Widget`](MyGUIReference.md#widget)
+**Inherits from:** [`MyGUI.Widget`](MyGUIReference.md#myguiwidget)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -11017,7 +11115,7 @@
 | getTypeName | `` | `void` | `obj:getTypeName()` |
 
 ### Inherited Members
-**From [`MyGUI.Widget`](MyGUIReference.md#widget):** its fields and methods are listed in the MyGUI Reference.
+**From [`MyGUI.Widget`](MyGUIReference.md#myguiwidget):** its fields and methods are listed in the MyGUI Reference.
 
 ## MustEndWithSemiColon
 **Header:** `extern/KenshiLib/Include/kenshi/CharMovement.h`
@@ -11269,7 +11367,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/NewGameOptionsWindow.h`
 **Metatable:** `KenshiLua.NewGameOptionsWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -11287,7 +11385,10 @@
 | setOptions | `options: GameplayOptions` | `void` | `obj:setOptions(options)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## NewGameWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/NewGameWindow.h`
@@ -11446,7 +11547,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/OpenSaveFileDialog.h`
 **Metatable:** `KenshiLua.OpenSaveFileDialog`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -11485,7 +11586,10 @@
 | setRecentFolders | `arg1: type` | `void` | `obj:setRecentFolders(arg1)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## OptionsHolder
 **Header:** `extern/KenshiLib/Include/kenshi/OptionsHolder.h`
@@ -12792,7 +12896,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Building/ProductionBuilding.h`
 **Metatable:** `KenshiLua.ProductionInventoryLayout`
 
-**Inherits from:** [`BuildInventoryLayout`](#buildinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BuildInventoryLayout`](#buildinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Inherited Members
 **From [`BuildInventoryLayout`](#buildinventorylayout):**
@@ -12806,13 +12910,16 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## ProspectingWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ProspectingWindow.h`
 **Metatable:** `KenshiLua.ProspectingWindow`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -12851,14 +12958,17 @@
 | getSingleton | `` | `ProspectingWindow` | `ProspectingWindow.getSingleton()`<br>`obj:getSingleton()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## ProspectingWindow::ResourceLinePanel
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ManagementScreen.h`
 **Enclosing Class:** [`ProspectingWindow`](#prospectingwindow)
 **Metatable:** `KenshiLua.ResourceLinePanel`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -12871,7 +12981,10 @@
 | getWidget | `` | `MyGUI::Widget` | `obj:getWidget()` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## ProsperityManager
 **Header:** `extern/KenshiLib/Include/kenshi/FactionUniqueSquadManager.h`
@@ -13287,7 +13400,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/Building/ResearchBuilding.h`
 **Metatable:** `KenshiLua.ResearchBuildingInventoryLayout`
 
-**Inherits from:** [`GenericInventoryLayout`](#genericinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`GenericInventoryLayout`](#genericinventorylayout) > [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -13312,7 +13425,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## ResearchItem
 **Header:** `extern/KenshiLib/Include/kenshi/Research.h`
@@ -14395,7 +14511,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MyGUI_Slider.h`
 **Metatable:** `KenshiLua.Slider`
 
-**Inherits from:** [`MyGUI.Widget`](MyGUIReference.md#widget)
+**Inherits from:** [`MyGUI.Widget`](MyGUIReference.md#myguiwidget)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -14415,7 +14531,7 @@
 | getTypeName | `` | `void` | `obj:getTypeName()` |
 
 ### Inherited Members
-**From [`MyGUI.Widget`](MyGUIReference.md#widget):** its fields and methods are listed in the MyGUI Reference.
+**From [`MyGUI.Widget`](MyGUIReference.md#myguiwidget):** its fields and methods are listed in the MyGUI Reference.
 
 ## SpeedGroup
 **Header:** `extern/KenshiLib/Include/kenshi/CharMovement.h`
@@ -15953,7 +16069,7 @@
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InventoryGUI.h`
 **Metatable:** `KenshiLua.TraderInventoryLayout`
 
-**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`InventoryLayout`](#inventorylayout) > [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -15974,7 +16090,10 @@
 - Methods: `createSectionGUI`, `getDatapanel`, `getWidget`, `getWindow`, `resizeSection`, `resizeSectionWidget`, `setSectionGUIDisabled`, `setupDataPanelInfos`
 - Static methods: `notifyCellSizeChanged`
 
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## TransformWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/TransformWindow.h`
@@ -16175,7 +16294,7 @@
 **Enclosing Class:** [`TutorialGUI`](#tutorialgui)
 **Metatable:** `KenshiLua.TutorialGUILine`
 
-**Inherits from:** [`BaseLayout`](MyGUIReference.md#baselayout)
+**Inherits from:** [`BaseLayout`](#baselayout)
 
 ### Fields
 | Lua Name | Type | R/W | Example |
@@ -16190,7 +16309,10 @@
 | updateHighlight | `time: number` | `boolean` | `obj:updateHighlight(time)` |
 
 ### Inherited Members
-**From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
+**From [`BaseLayout`](#baselayout):**
+
+- Fields: `mLayoutName`, `mMainWidget`, `mPrefix`
+- Methods: `_createFakeWidgetT`, `assignWidget`, `FindParentPrefix`, `initialise`, `snapToParent`
 
 ## TutorialItem
 **Header:** `extern/KenshiLib/Include/kenshi/gui/TutorialGUI.h`

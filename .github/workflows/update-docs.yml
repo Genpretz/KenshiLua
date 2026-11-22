@@ -38,10 +38,9 @@ jobs:
 
       - name: Generate documentation
         # generate_bindings_reference.py writes the Kenshi reference and one reference
-        # per managed library (docs/OgreReference.md).
+        # per managed library (docs/OgreReference.md, docs/MyGUIReference.md).
         run: |
           python tools/docs/generate_bindings_reference.py
-          python tools/docs/generate_mygui_reference.py
           python tools/docs/generate_enums_reference.py
           python tools/docs/generate_callbacks_reference.py
           python tools/audit/generate_unbound_reference.py
