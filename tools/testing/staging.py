@@ -224,6 +224,9 @@ class StagingTransaction:
         provider_plugin_dir = self.install.provider_root / "plugin"
         self._stage_copy(self.dll_under_test, provider_plugin_dir / "KenshiLua.dll")
 
+        # 2b. Stage the lib/ modules of this checkout, which scripts load with require
+        self._stage_tree(self.repo_root / "lib", self.install.provider_root / "lib")
+
         # 3. Stage preload helper DLL and preload.cfg into provider mod and register in RE_Kenshi.json
         preload_target = provider_plugin_dir / "KenshiLuaTestPreload.dll"
         preload_cfg_target = provider_plugin_dir / "preload.cfg"
