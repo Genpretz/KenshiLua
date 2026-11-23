@@ -10,6 +10,7 @@ The MyGUI bindings expose the MyGUI 3.2.3 widgets, values and GUI managers that 
 - **Inheritance**: every widget class inherits the methods of `MyGUI.Widget` (`setPosition`, `getCoord`, `setVisible`, `getParent`, `on`, `off`, ...).
 - **Lifecycle**: widgets a script creates are tracked and destroyed, and its event handlers released, when the script reloads or stops.
 - **Values** (`MyGUI.IntCoord`, `MyGUI.IntPoint`, `MyGUI.Colour`, ...) are copies owned by Lua; construct them through their class table (`MyGUI.IntCoord(0, 0, 100, 20)`). Widgets, layers and managers are borrowed from MyGUI; Lua never destroys them.
+- **Lua helpers**: `require("mygui.ui")` loads optional plain-Lua helpers over these bindings, with options tables, `nil` results and positions counted from 1. See [Lua Helpers](#lua-helpers).
 
 ```text
 +-----------------------+   createWidgetT / loadLayout   +-------------------------------+
@@ -116,6 +117,50 @@ end)
 
 -- Detaching when done
 btn:off(callbackId)
+```
+
+### Lua Helpers
+
+The bindings follow MyGUI's C++, so this reference and MyGUI's own documentation describe them. `lib/mygui/ui.lua` adds helpers in plain Lua on top of them, for scripts that prefer Lua conventions:
+
+- options tables instead of long positional argument lists
+- `nil` instead of an error for "not found" and "not available yet"
+- child positions numbered from 1, with negative positions counting from the end
+- several numbers returned where the bindings return one MyGUI value
+
+The helpers are optional and mix freely with direct MyGUI calls; every widget they return is an ordinary binding object.
+
+| Helper | Does |
+| --- | --- |
+| `ui.create(parent, spec)` | Creates a widget: a child of `parent`, or a root widget on `spec.layer` when `parent` is `nil`. `spec` takes `type`, `skin`, `coord = { left, top, width, height }` in pixels or `real = { ... }` as fractions, and optionally `align`, `name`, `caption`, `properties` (passed to `setProperty`, like a layout file's `Property` entries) and `events` (attached with `widget:on`, keyed by event name). Raises an error when MyGUI does not create the widget. |
+| `ui.destroy(widget)`, `ui.clear(widget)` | Destroys a widget, or every child of a widget. |
+| `ui.child(widget, position)` | The child at a position from 1; `-1` is the last child. `nil` when there is no such child. |
+| `ui.children(widget)` | Iterates over the children: `for i, child in ui.children(widget) do ... end`. |
+| `ui.find(name)` | A widget by its full name, or `nil`. |
+| `ui.position(widget)`, `ui.size(widget)`, `ui.coord(widget)` | `left, top`; `width, height`; `left, top, width, height`, in pixels. |
+| `ui.realCoord(widget)` | The coordinate as fractions of the parent's size, the values `setRealCoord` takes. |
+| `ui.viewSize()` | The screen's `width, height`, or `nil` while MyGUI has no render manager. |
+| `ui.input()`, `ui.releaseKeyFocus()` | The `InputManager` or `nil`; takes keyboard focus away from every widget. |
+| `ui.loadLayout(file, prefix, parent)`, `ui.unloadLayout(layout)` | Loads a layout file and returns `{ root, widgets, find }`, where `find(name)` looks a widget up without the prefix; `nil` when the file has no widgets. `prefix` and `parent` are optional. |
+
+The example under [Widget Events](#widget-events), with the helpers:
+
+```lua
+local ui = require("mygui.ui")
+local win = ui.create(nil, {
+    type = "Window", skin = "Kenshi_WindowCX", layer = "Window",
+    coord = { 100, 100, 300, 200 }, name = "ExampleWindow",
+})
+win:upLayerItem()
+ui.create(win, {
+    type = "Button", skin = "Kenshi_Button1", coord = { 20, 20, 120, 30 },
+    name = "MyButton", caption = "Click Me",
+    events = {
+        eventMouseButtonClick = function(sender)
+            print("Button clicked:", sender:getCaption())
+        end,
+    },
+})
 ```
 
 ### Inheritance
