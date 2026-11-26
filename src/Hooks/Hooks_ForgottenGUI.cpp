@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Hooks_Common.h"
+#include "../Gui/FontRebuildRepair.h"
 #include <kenshi/gui/ForgottenGUI.h>
 
 // ---------------------------------------------------------------------------
@@ -122,6 +123,8 @@ static void (*ForgottenGUI_changeFontSize_orig)() = NULL;
 static void ForgottenGUI_changeFontSize_hook()
 {
     ForgottenGUI_changeFontSize_orig();
+    // The original leaves text in skin child widgets on destroyed font textures.
+    KenshiLua::GuiHelpers::refreshStaleFontTextures();
     CallForgottenGUIChangeFontSizeCallbacks();
 }
 DEFINE_HOOK_INSTALLER(InstallHook_ForgottenGUI_changeFontSize,

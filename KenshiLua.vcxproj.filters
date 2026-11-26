@@ -14,6 +14,7 @@
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\EventSystem.cpp" />
     <ClCompile Include="src\ExtensionApi.cpp" />
+    <ClCompile Include="src\Gui\FontRebuildRepair.cpp" />
     <ClCompile Include="src\Gui\GuiHelpers.cpp" />
     <ClCompile Include="src\Gui\GuiManager.cpp" />
     <ClCompile Include="src\Gui\KenshiLua_Console.cpp" />
@@ -1058,6 +1059,7 @@
     <ClInclude Include="include\KenshiLua.h" />
     <ClInclude Include="src\framework.h" />
     <ClInclude Include="src\Gui\Gui.h" />
+    <ClInclude Include="src\Gui\FontRebuildRepair.h" />
     <ClInclude Include="src\Gui\GuiHelpers.h" />
     <ClInclude Include="src\Gui\GuiManager.h" />
     <ClInclude Include="src\Gui\KenshiLua_Console.h" />

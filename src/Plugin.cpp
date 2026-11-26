@@ -224,6 +224,9 @@ void Plugin::start()
     InstallHookForEvent("GameWorld::charsUpdate");
     InstallHook_GameWorld_resetGame();
 
+    // Always repair the widgets the game's font rebuild leaves on destroyed textures
+    InstallHookForEvent("ForgottenGUI::changeFontSize");
+
     // initialize developer GUI (hidden by default, toggle with 'Ctrl+Shift+L' by default).
     if (GuiManager::get().isInitialized())
     {
