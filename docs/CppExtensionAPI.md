@@ -110,9 +110,9 @@ return the first active-mod match. Resolution rejects traversal outside the
 selected mod root. Absolute paths are accepted only when they identify a file
 inside an active mod directory.
 
-Files under `scripts/init/` are executed on startup unless their filename begins
-with `_`. Files elsewhere under `scripts/` and underscore-prefixed files are
-available for explicit execution without being automatically started.
+Every `.lua` file under `scripts/init/`, including subdirectories, is executed on
+startup. Files elsewhere under `scripts/` are available for explicit execution
+without being automatically started.
 
 ### Native registrations
 

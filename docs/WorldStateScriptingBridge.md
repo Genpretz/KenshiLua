@@ -135,7 +135,7 @@ Use `scripts/` as the standard location for mod Lua files. Automatic discovery a
 ├── examplemod.mod
 └── scripts/
     ├── init/
-    │   └── 00_startup.lua            -- Executed automatically on startup (main menu load)
+    │   └── 00_startup.lua            -- Executed automatically on startup, before the main menu
     └── worldstate/
         ├── bandit_leader_dead.lua    -- Runs on the configured bandit-leader trigger
         ├── faction_allied.lua        -- Runs on the configured alliance-state trigger
@@ -148,7 +148,7 @@ Use `scripts/` as the standard location for mod Lua files. Automatic discovery a
 
 ### Startup Scripts
 
-Scripts under `scripts/init/` run automatically when KenshiLua initializes at the main menu, before a save game is loaded. Use them to register event handlers, create widgets, or define shared state that should remain available for the session.
+Scripts under `scripts/init/` run automatically when KenshiLua starts, while the game is still loading and before the main menu appears. Use them to register event handlers and define shared state that should remain available for the session. Do not create widgets in the body of an init script; see [When to create widgets](MyGUIReference.md#when-to-create-widgets).
 
 ### Triggered Scripts
 
@@ -169,7 +169,7 @@ Each `run lua script` reference uses its first numeric value as its mode:
 - A reference with any other mode value is skipped, and KenshiLua logs an error naming the script and the world state.
 - `scripts/worldstate/` is a folder convention; the `run lua script` reference and its mode determine when the file runs.
 
-Before the same triggered file runs again, KenshiLua unregisters event handlers and destroys MyGUI widgets created by its previous run. Put handlers or widgets that must remain for the whole session in a `scripts/init/` script instead.
+Before the same triggered file runs again, KenshiLua unregisters event handlers and destroys MyGUI widgets created by its previous run. Put handlers or widgets that must remain for the whole session in a `scripts/init/` script instead, creating the widgets as [When to create widgets](MyGUIReference.md#when-to-create-widgets) describes.
 
 ---
 

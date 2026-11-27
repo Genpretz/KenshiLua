@@ -132,7 +132,7 @@ Use `scripts/` as the standard location for mod Lua files. Automatic discovery a
 ├── examplemod.mod
 └── scripts/
     ├── init/
-    │   └── 00_startup.lua        -- Executed automatically on startup (main menu load)
+    │   └── 00_startup.lua        -- Executed automatically on startup, before the main menu
     └── dialogue/
         ├── guard_bribe.lua       -- Dialogue script for guard bribe line
         ├── recruit_custom.lua    -- Dialogue script for custom recruit line
@@ -145,18 +145,18 @@ Use `scripts/` as the standard location for mod Lua files. Automatic discovery a
 
 ### Startup Scripts
 
-Scripts under `scripts/init/` run automatically when KenshiLua initializes at the main menu, before a save game is loaded. Use them to register event handlers, create widgets, or define shared state that should remain available for the session.
+Scripts under `scripts/init/` run automatically when KenshiLua starts, while the game is still loading and before the main menu appears. Use them to register event handlers and define shared state that should remain available for the session. Do not create widgets in the body of an init script; see [When to create widgets](MyGUIReference.md#when-to-create-widgets).
 
 ### Triggered Scripts
 
 Dialogue scripts run after Kenshi processes the linked line's normal actions through `Dialogue::_doActions`.
 
-- Each script runs every time the linked line's actions execute. Attaching a script does not make it run at startup or when a save is loaded.
+- Each script runs every time the linked line's actions execute.
 - Multiple scripts run in reference-list order. Dialogue references do not use the numeric run modes used by world states.
 - Scripts execute only on KenshiLua's Lua owner thread. A worker-thread call is skipped.
 - `scripts/dialogue/` is a folder convention; the `run lua script` reference determines when the file runs.
 
-Before the same triggered file runs again, KenshiLua unregisters event handlers and destroys MyGUI widgets created by its previous run. Put handlers or widgets that must remain for the whole session in a `scripts/init/` script instead.
+Before the same triggered file runs again, KenshiLua unregisters event handlers and destroys MyGUI widgets created by its previous run. Put handlers or widgets that must remain for the whole session in a `scripts/init/` script instead, creating the widgets as [When to create widgets](MyGUIReference.md#when-to-create-widgets) describes.
 
 ---
 
