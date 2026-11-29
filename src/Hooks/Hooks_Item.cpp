@@ -27,3 +27,28 @@ DEFINE_HOOK_INSTALLER(InstallHook_Item_CONSTRUCTOR,
     "Item::_CONSTRUCTOR",
     KenshiLib::GetRealAddress(&Item::_CONSTRUCTOR),
     Item_CONSTRUCTOR_hook, Item_CONSTRUCTOR_orig)
+
+// The overrides in Gear, LockedArmour, RobotLimbItem, ContainerItem, SeveredLimbItem and MapItem
+// all call the Item versions, so these two hooks fire for every item type.
+static GameData* (*Item_NV__serialise_orig)(Item*, GameDataContainer*, itemType) = NULL;
+static GameData* Item_NV__serialise_hook(Item* thisptr, GameDataContainer* container, itemType type)
+{
+    GameData* res = Item_NV__serialise_orig(thisptr, container, type);
+    CallItemSerialiseCallbacks(thisptr, container, static_cast<int>(type), res);
+    return res;
+}
+DEFINE_HOOK_INSTALLER(InstallHook_Item_NV__serialise,
+    "Item::_NV__serialise",
+    KenshiLib::GetRealAddress(&Item::_NV__serialise),
+    Item_NV__serialise_hook, Item_NV__serialise_orig)
+
+static void (*Item_NV__loadFromSerialise_orig)(Item*, GameDataContainer*, GameData*) = NULL;
+static void Item_NV__loadFromSerialise_hook(Item* thisptr, GameDataContainer* container, GameData* state)
+{
+    Item_NV__loadFromSerialise_orig(thisptr, container, state);
+    CallItemLoadFromSerialiseCallbacks(thisptr, container, state);
+}
+DEFINE_HOOK_INSTALLER(InstallHook_Item_NV__loadFromSerialise,
+    "Item::_NV__loadFromSerialise",
+    KenshiLib::GetRealAddress(&Item::_NV__loadFromSerialise),
+    Item_NV__loadFromSerialise_hook, Item_NV__loadFromSerialise_orig)

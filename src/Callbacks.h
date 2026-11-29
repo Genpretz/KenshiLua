@@ -885,6 +885,22 @@ void CallPlatoonLoadFromSerialiseCallbacks(Platoon* platoon, GameSaveState* stat
 // Lua signature:  function(self, saveState)
 void CallTownLoadFromSerialiseCallbacks(Town* town, GameSaveState* state);
 
+// Fired by Item::_NV__serialise hook.
+// Lua event name: "Item::_NV__serialise"
+// Lua signature:  function(self, container, type, state)
+// Fires after the engine writes the item's save record. type is the itemType of that record, not
+// of the item: ITEM for an item saved in the world, INVENTORY_ITEM_STATE for one in an inventory.
+// state is the record the call returns; handlers may add their own keys to it. For Gear the hook
+// runs before Gear adds its own fields. Notification only; all arguments are borrowed.
+void CallItemSerialiseCallbacks(Item* item, GameDataContainer* container, int type, GameData* state);
+
+// Fired by Item::_NV__loadFromSerialise hook.
+// Lua event name: "Item::_NV__loadFromSerialise"
+// Lua signature:  function(self, container, state)
+// Fires after the engine reads the item's save record. For Gear the hook runs before Gear
+// reads its own fields. Notification only; all arguments are borrowed.
+void CallItemLoadFromSerialiseCallbacks(Item* item, GameDataContainer* container, GameData* state);
+
 // Fired by Building::_NV_buyMeCallback hook.
 // Lua event name: "Building::_NV_buyMeCallback"
 // Lua signature:  function(self, result)

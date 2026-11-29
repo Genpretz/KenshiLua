@@ -1510,6 +1510,18 @@ void CallTownLoadFromSerialiseCallbacks(Town* town, GameSaveState* state)
     KenshiLua::EventSystem::get().callHandlers("Town::_NV_loadFromSerialise", &pusher);
 }
 
+void CallItemSerialiseCallbacks(Item* item, GameDataContainer* container, int type, GameData* state)
+{
+    ArgPusher4<Item*, GameDataContainer*, int, GameData*> pusher(item, container, type, state);
+    KenshiLua::EventSystem::get().callHandlers("Item::_NV__serialise", &pusher);
+}
+
+void CallItemLoadFromSerialiseCallbacks(Item* item, GameDataContainer* container, GameData* state)
+{
+    ArgPusher3<Item*, GameDataContainer*, GameData*> pusher(item, container, state);
+    KenshiLua::EventSystem::get().callHandlers("Item::_NV__loadFromSerialise", &pusher);
+}
+
 void CallBuildingBuyMeCallbackCallbacks(Building* building, int result)
 {
     ArgPusher2<Building*, int> pusher(building, result);

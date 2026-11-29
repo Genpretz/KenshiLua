@@ -120,7 +120,7 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 - `workerThread` on an event that does not support it logs a warning, and the handler then works like one registered the usual way.
 - If Lua is busy on the main thread for more than 2 seconds, a waiting worker-thread call gives up and skips its handlers that one time, and a warning is logged.
 
-## Notification Callbacks (721)
+## Notification Callbacks (723)
 
 ### ActivePlatoon (3)
 
@@ -852,10 +852,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | `InventorySectionGUI::setEnabled` | `function(self: InventorySectionGUI, value: boolean)` |
 | `InventorySectionGUI::update` | `function(self: InventorySectionGUI)` |
 
-### Item (1)
+### Item (3)
 
 | Event Name | Lua Signature |
 | :--- | :--- |
+| `Item::_NV__loadFromSerialise` | `function(self: Item, container: GameDataContainer, state: GameData)` |
+| `Item::_NV__serialise` | `function(self: Item, container: GameDataContainer, type: integer, state: GameData)` |
 | `Item::_NV_notifyTheftFrom` | `function(self: Item, victim: RootObject)` |
 
 ### MainBarGUI (46)
@@ -8174,6 +8176,27 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `handle`: `hand`
   - `defaultVal`: `Item`
 - **Returns**: `Item`
+
+#### `Item::_NV__loadFromSerialise`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, container, state)`
+- **Parameters**:
+  - `self`: `Item`
+  - `container`: `GameDataContainer`
+  - `state`: `GameData`
+- **Notes**: Fires after the engine reads the item's save record. For Gear the hook runs before Gear reads its own fields. Notification only; all arguments are borrowed.
+
+#### `Item::_NV__serialise`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, container, type, state)`
+- **Parameters**:
+  - `self`: `Item`
+  - `container`: `GameDataContainer`
+  - `type`: `integer`
+  - `state`: `GameData`
+- **Notes**: Fires after the engine writes the item's save record. type is the itemType of that record, not of the item: ITEM for an item saved in the world, INVENTORY_ITEM_STATE for one in an inventory. state is the record the call returns; handlers may add their own keys to it. For Gear the hook runs before Gear adds its own fields. Notification only; all arguments are borrowed.
 
 #### `Item::_NV_notifyTheftFrom`
 

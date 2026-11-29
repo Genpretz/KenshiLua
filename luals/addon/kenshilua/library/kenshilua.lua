@@ -637,6 +637,8 @@
 ---| "InventorySectionGUI::setEnabled"
 ---| "InventorySectionGUI::update"
 ---| "Item::_CONSTRUCTOR"
+---| "Item::_NV__loadFromSerialise"
+---| "Item::_NV__serialise"
 ---| "Item::_NV_notifyTheftFrom"
 ---| "LightBuilding::_CONSTRUCTOR"
 ---| "LimbsInventoryLayout::_CONSTRUCTOR"

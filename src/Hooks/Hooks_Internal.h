@@ -69,6 +69,8 @@ bool InstallHook_Platoon_TaskIsComplete();
 bool InstallHook_Platoon_iBuyStolenGoods();
 bool InstallHook_Platoon_iBuyIllegalGoods();
 bool InstallHook_Item_NotifyTheftFrom();
+bool InstallHook_Item_NV__serialise();
+bool InstallHook_Item_NV__loadFromSerialise();
 bool InstallHook_Inventory_getSectionOfType();
 bool InstallHook_Inventory_getBestFoodItem();
 bool InstallHook_InventoryItemBase_getValueSingle();

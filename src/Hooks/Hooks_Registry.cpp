@@ -127,6 +127,8 @@ namespace KenshiLua
 
         // Item.h           
         { "Item::_NV_notifyTheftFrom",                                       InstallHook_Item_NotifyTheftFrom },
+        { "Item::_NV__serialise",                                            InstallHook_Item_NV__serialise },
+        { "Item::_NV__loadFromSerialise",                                    InstallHook_Item_NV__loadFromSerialise },
 
         // Inventory.h / InventoryItemBase.h            
         { "Inventory::getSectionOfType",                                     InstallHook_Inventory_getSectionOfType, WorkerDispatch },
