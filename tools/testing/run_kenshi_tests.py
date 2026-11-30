@@ -38,6 +38,8 @@ EXIT_SETUP_ERROR = 2
 EXIT_CRASH_OR_TIMEOUT = 3
 
 STEAM_READY_TIMEOUT_S = 120.0
+STEAM_APP_STOP_PREFLIGHT_TIMEOUT_S = 5.0
+STEAM_APP_STOP_TEARDOWN_TIMEOUT_S = 10.0
 
 DEFAULT_SAVE_FIXTURE_NAME = "kltest_vanilla_1065"
 SAVE_DEPENDENT_SUITES = {
@@ -63,6 +65,18 @@ def suites_need_save(suites: List[str], menu_only: bool) -> bool:
     if menu_only:
         return False
     return any(suite_needs_save(s) for s in suites)
+
+
+def wait_for_steam_app_stopped(timeout_s: float = STEAM_APP_STOP_TEARDOWN_TIMEOUT_S, poll_interval_s: float = 0.25) -> bool:
+    """Wait for Steam's registry 'Running' flag for Kenshi to clear after process exit."""
+    if not steam_reports_app_running():
+        return True
+    deadline = time.monotonic() + max(0.0, timeout_s)
+    while time.monotonic() < deadline:
+        time.sleep(poll_interval_s)
+        if not steam_reports_app_running():
+            return True
+    return not steam_reports_app_running()
 
 
 def _stop_pids(pids: List[int], grace_seconds: float = 5.0) -> None:
@@ -194,7 +208,8 @@ def run_single_platform(
             time.sleep(1.0)
 
     # Steam starts nothing for an app it already counts as running, so the launch would time out.
-    if platform == "steam" and steam_reports_app_running():
+    # Give Steam a brief grace window to clear the Running flag if a previous run just exited.
+    if platform == "steam" and not wait_for_steam_app_stopped(timeout_s=STEAM_APP_STOP_PREFLIGHT_TIMEOUT_S):
         print(
             "[ERROR] Steam reports Kenshi as already running, so it will not start the game. "
             "Close Kenshi or the FCS if either was started through Steam, then rerun.",
@@ -320,6 +335,11 @@ def run_single_platform(
             )
 
         restore_errors = tx.restore()
+
+        # Steam clears its Apps/<id>/Running registry flag asynchronously after the game exits;
+        # wait for it here so back-to-back Steam test runs do not trip the preflight check.
+        if platform == "steam":
+            wait_for_steam_app_stopped(timeout_s=STEAM_APP_STOP_TEARDOWN_TIMEOUT_S)
 
     if restore_errors:
         print(f"[ERROR] Restoration errors for {platform}: {restore_errors}", file=sys.stderr)

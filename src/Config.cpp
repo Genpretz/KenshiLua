@@ -8,8 +8,6 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdlib>
-#include <kenshi/Globals.h>
-#include <kenshi/InputHandler.h>
 
 namespace KenshiLua
 {
@@ -57,15 +55,36 @@ static std::string toLower(std::string str)
     return str;
 }
 
+void Config::resetToDefaults()
+{
+    m_benchmarkEnabled = false;
+    m_debugLoggingEnabled = false;
+    m_logLevel = LogLevel_Log;
+    m_startMinimized = true;
+    m_enableHotReload = false;
+    m_keepSessionLogs = false;
+    m_maxSessionLogs = 20;
+    m_toggleGuiKey = OIS::KC_L;
+    m_toggleGuiCtrl = true;
+    m_toggleGuiShift = true;
+    m_toggleGuiAlt = false;
+    m_configPath.clear();
+}
+
 void Config::load(void* hModule)
 {
     std::string dllPath = getDllDirectory(hModule);
     std::string configPath = dllPath + "\\config.ini";
+    loadFromFile(configPath);
+}
+
+bool Config::loadFromFile(const std::string& configPath)
+{
     m_configPath = configPath;
     std::ifstream file(configPath.c_str());
     if (!file.is_open()) {
         logToFile("Config: config.ini not found, using default values");
-        return;
+        return false;
     }
 
     std::string line;
@@ -123,6 +142,7 @@ void Config::load(void* hModule)
         }
     }
     file.close();
+    return true;
 }
 
 bool Config::isBenchmarkEnabled() const

@@ -13,6 +13,10 @@ namespace KenshiLua
         // Initializes the config by reading config.ini.
         // It takes the DLL module handle to find config.ini relative to the DLL path.
         void load(void* hModule);
+        // Reads configuration values from a specific file path (sets the path used by save()).
+        bool loadFromFile(const std::string& configPath);
+        // Restores all settings to their default values and clears the loaded file path.
+        void resetToDefaults();
 
         bool isBenchmarkEnabled() const;
         bool isDebugLoggingEnabled() const;

@@ -90,6 +90,18 @@ python tools/release/package_mod.py --force
 python tools/release/package_luals_addon.py --force
 ```
 
+## Standalone C++ and runner unit tests
+
+Fast offline unit tests cover both the Python test runner's staging/rollback logic and engine-free C++ core code (`BindingHelpers`, `EventSystem`, `LuaState`, `LuaLock`, `Config`, `KeyCodes`, `PathUtils`):
+
+```powershell
+python -m unittest discover -s tests/tools -p "test_*.py"
+msbuild tests/native/KenshiLuaNativeTests.vcxproj -p:Configuration=Release -p:Platform=x64
+tests\native\bin\KenshiLuaNativeTests.exe
+```
+
+VS Code's **Testing** sidebar discovers all four folders under `tests/` (`luals`, `tools`, `native`, and `in_game`) via `.vscode/settings.json`. Click the play button on a specific folder or suite—in-game tests under `tests/in_game/test_in_game.py` invoke `run_kenshi_tests.py` and launch Kenshi, so avoid running the top-level root when you only want offline unit tests. For filtered in-game runs, use the `In-Game Tests: Run Filtered` task in `.vscode/tasks.json` or set `KENSHILUA_TEST_FILTER`.
+
 ## In-game automated testing
 
 `testing/run_kenshi_tests.py` executes automated, non-interactive in-game integration test suites against supported Kenshi v1.0.65 installations (GOG and Steam).

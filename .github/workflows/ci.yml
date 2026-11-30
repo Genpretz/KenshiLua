@@ -22,3 +22,7 @@ jobs:
       - name: Validate Version Consistency
         run: |
           python tools/release/sync_version.py --check
+
+      - name: Test Runner Tooling
+        run: |
+          python -m unittest discover -s tests/tools -p "test_*.py"
