@@ -11868,6 +11868,7 @@
                 "isAllyOf": "Map (`OgreUnorderedMap<Faction, boolean>`) of factions and whether the player must be allied with them.",
                 "isEnemyOf": "Map (`OgreUnorderedMap<Faction, boolean>`) of factions and whether the player must be hostile to them.",
                 "playerInvolvement": "When enabled, requires recorded player involvement for required non-ALIVE unique-NPC states and for forbidden ALIVE states. This flag is not a general town or faction involvement test.",
+                "statesData": "Static member. The engine's query cache (`OgreUnorderedMap<GameData, WorldEventStateQuery>`) that `getFromData` reads and fills, one query per world state `GameData`. The same borrowed map as `WorldEventStateQuery.statesData`; nil when the running executable is not a supported one.",
                 "towns": "SDK-declared town-state map. The supported engine's `isTrue()` does not evaluate this map.",
                 "uniqueNPCsAre": "Map (`OgreUnorderedMap<GameData, integer>`) of character `GameData` objects to the `WorldStateEnum` integer state they must match.",
                 "uniqueNPCsAreNot": "Map (`OgreUnorderedMap<GameData, integer>`) of character `GameData` objects to the `WorldStateEnum` integer state they must not match."
@@ -11890,7 +11891,9 @@
                 "checkAllStatesInObject": "Evaluates the named world-state reference list. Each reference requires true only when its first integer value is 1; other values require false. An empty list passes, and unresolved queries are skipped.",
                 "getFromData": "Returns the cached query for `d`, loading its NPC and player-faction relation requirements on the first lookup. Later calls reuse the same query."
             },
-            "properties": {}
+            "properties": {
+                "statesData": "The engine's query cache: maps each world state `GameData` to the query `getFromData` built for it. Every query is created through `getFromData`, so each value has exactly one key, and entries stay until the game exits. Borrowed; nil when the running executable is not a supported one."
+            }
         },
         "YesNoMaybeValue": {
             "description": "Tri-state boolean value wrapper in Kenshi (YesNoMaybe) representing YES, NO, or MAYBE states with boolean and integer conversions.",

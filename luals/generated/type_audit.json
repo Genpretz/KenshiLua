@@ -19856,13 +19856,13 @@
     "binding_pushes_raw_pointer": 50,
     "binding_shape_differs": 203,
     "blocking_issues": 0,
-    "container_methods_typed": 1121,
+    "container_methods_typed": 1129,
     "enum_typed_as_integer": 477,
-    "methods": 7494,
+    "methods": 7502,
     "methods_matching_header": 5482,
     "no_header_declaration": 228,
-    "properties": 3716,
-    "properties_matching_header": 3172,
+    "properties": 3717,
+    "properties_matching_header": 3173,
     "unmapped_header_type": 438
   }
 }

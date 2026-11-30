@@ -115,6 +115,16 @@ KENSHILUA_DEFINE_CONTAINER(Containers::OgreUnorderedMap_GameDataPtr_RaceLimiter_
     GameDataBinding::getMetatableName(), LimiterBinding::getMetatableName(), NULL,
     (ContainerFactoryDefinition("ogre_unordered_map", Containers::OgreUnorderedMap_GameDataPtr_RaceLimiter_LimiterBinding::createNew, OgreUnorderedMap_GameDataPtr_RaceLimiter_LimiterBindingFactories)))
 
+static const char* const OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBindingFactories[] = {
+    "ogre_unordered_map<GameData*, WorldEventStateQuery*>",
+};
+KENSHILUA_DEFINE_CONTAINER(Containers::OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding, "ogre_unordered_map<GameData*, WorldEventStateQuery*>",
+    GameDataBinding::getMetatableName(), WorldEventStateQueryBinding::getMetatableName(), NULL,
+    (ContainerFactoryDefinition("ogre_unordered_map", Containers::OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding::createNew, OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBindingFactories)))
+
+static_assert(std::is_same<Containers::OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding::ContainerType,
+    decltype(WorldEventStateQuery::statesData)>::value, "WorldEventStateQuery::statesData container type mismatch");
+
 static const char* const OgreUnorderedMap_GameDataPtr_WorldStateEnumBindingFactories[] = {
     "ogre_unordered_map<GameData*, WorldStateEnum>",
 };
@@ -357,6 +367,7 @@ void LuaBindings::collectOgreUnordered(ContainerBindingList& definitions)
     definitions.push_back(&containerBindingDefinition<Containers::OgreUnorderedMap_FactionPtr_floatBinding::MetadataType>());
     definitions.push_back(&containerBindingDefinition<Containers::HealthStatusMapBinding::MetadataType>());
     definitions.push_back(&containerBindingDefinition<Containers::OgreUnorderedMap_GameDataPtr_RaceLimiter_LimiterBinding::MetadataType>());
+    definitions.push_back(&containerBindingDefinition<Containers::OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding::MetadataType>());
     definitions.push_back(&containerBindingDefinition<Containers::OgreUnorderedMap_GameDataPtr_WorldStateEnumBinding::MetadataType>());
     definitions.push_back(&containerBindingDefinition<Containers::OgreUnorderedMap_GameDataPtr_floatBinding::MetadataType>());
     definitions.push_back(&containerBindingDefinition<Containers::FactionRelationEffectsMapBinding::MetadataType>());

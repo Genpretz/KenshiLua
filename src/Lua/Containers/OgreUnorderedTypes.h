@@ -35,6 +35,7 @@ typedef OgreUnorderedMapBinding<Faction*, bool> OgreUnorderedMap_FactionPtr_bool
 typedef OgreUnorderedMapBinding<Faction*, float> OgreUnorderedMap_FactionPtr_floatBinding;
 typedef OgreUnorderedMapBinding<GameData*, MedicalSystem::HealthPartStatus> HealthStatusMapBinding;
 typedef OgreUnorderedMapBinding<GameData*, RaceLimiter::Limiter> OgreUnorderedMap_GameDataPtr_RaceLimiter_LimiterBinding;
+typedef OgreUnorderedMapBinding<GameData*, WorldEventStateQuery*> OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding;
 typedef OgreUnorderedMapBinding<GameData*, WorldStateEnum> OgreUnorderedMap_GameDataPtr_WorldStateEnumBinding;
 typedef OgreUnorderedMapBinding<GameData*, float> OgreUnorderedMap_GameDataPtr_floatBinding;
 typedef OgreUnorderedMapBinding<GameData*, int> FactionRelationEffectsMapBinding;

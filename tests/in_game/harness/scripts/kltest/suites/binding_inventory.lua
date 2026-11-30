@@ -2900,7 +2900,7 @@ runner.register_menu_suite("binding-inventory", function(ctx)
                 meta = "KenshiLua.WorldEventStateQuery",
                 parent = "",
                 methods = { "checkAllStatesInObject", "getFromData", "isTrue" },
-                getters = { "isAllyOf", "isEnemyOf", "playerInvolvement", "towns", "uniqueNPCsAre", "uniqueNPCsAreNot" },
+                getters = { "isAllyOf", "isEnemyOf", "playerInvolvement", "statesData", "towns", "uniqueNPCsAre", "uniqueNPCsAreNot" },
                 setters = { "isAllyOf", "isEnemyOf", "playerInvolvement", "towns", "uniqueNPCsAre", "uniqueNPCsAreNot" },
                 globals = { "WorldEventStateQuery" },
                 custom_indexer = false,
@@ -6110,6 +6110,16 @@ runner.register_menu_suite("binding-inventory", function(ctx)
                 custom_indexer = false,
             },
             {
+                name = "OgreUnorderedMap<GameData, WorldEventStateQuery>",
+                meta = "ogre_unordered_map<GameData*, WorldEventStateQuery*>",
+                parent = "",
+                methods = { "clear", "contains", "erase", "has", "pairs", "remove", "size", "toTable" },
+                getters = {  },
+                setters = {  },
+                globals = {  },
+                custom_indexer = false,
+            },
+            {
                 name = "OgreUnorderedMap<GameData, integer>",
                 meta = "ogre_unordered_map<GameData*, WorldStateEnum>",
                 parent = "",
@@ -7142,8 +7152,8 @@ runner.register_menu_suite("binding-inventory", function(ctx)
     end)
 
     ctx.test("complete binding inventory audit totals match expected count", function(t)
-        t.assert_equal(total_verified_classes, 671, 'total verified classes')
-        t.assert_equal(total_verified_methods, 8908, 'total verified methods')
-        t.assert_equal(total_verified_properties, 3716, 'total verified properties')
+        t.assert_equal(total_verified_classes, 672, 'total verified classes')
+        t.assert_equal(total_verified_methods, 8916, 'total verified methods')
+        t.assert_equal(total_verified_properties, 3717, 'total verified properties')
     end)
 end)

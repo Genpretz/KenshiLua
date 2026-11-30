@@ -894,6 +894,9 @@ def parse_binding_file(filepath: pathlib.Path):
         register_body = find_function_body(content, cb + "::registerBinding")
         
         fields = []
+        # A getter whose name registerBinding also sets on the class table is a
+        # static data member, readable as ClassName.name or instance.name.
+        class_table_fields = set(re.findall(r'lua_setfield\s*\(\s*L\s*,\s*-2\s*,\s*"(\w+)"\s*\)', register_body))
         # Support the new getter/setter system
         getters = re.findall(r"\bstatic\s+int\s+" + re.escape(class_name) + r"_get_(\w+)\s*\(\s*lua_State\s*\*\s*\w*\s*\)", content)
         for lua_name in getters:
@@ -982,7 +985,8 @@ def parse_binding_file(filepath: pathlib.Path):
 
             push_type = FIELD_TYPE_OVERRIDES.get((class_name, lua_name), push_type)
             rw = "RW" if setter_exists else "R"
-            fields.append({"lua_name": lua_name, "member": member, "type": push_type, "rw": rw, "class": class_name, "header": header})
+            fields.append({"lua_name": lua_name, "member": member, "type": push_type, "rw": rw, "class": class_name, "header": header,
+                           "static": lua_name in class_table_fields})
             
         # Fallback to the old strcmp system if no fields were found
         if not fields:
@@ -1226,6 +1230,7 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
         "### Method Invocations",
         "- **Instance Methods**: Called on userdata instances using colon syntax: `instance:methodName(args)`.",
         "- **Static Methods**: Functions that can be invoked statically via class table `ClassName.methodName(args)` or on an instance `instance:methodName(args)`.",
+        "- **Static Fields**: Static data members, listed under Fields with both forms in the example: read through the class table `ClassName.fieldName` or on an instance `instance.fieldName`.",
         "- **Overloaded Methods**: Methods supporting multiple argument counts or polymorphic parameter types are documented with explicit overload indexes (e.g. `[1]`, `[2]`), indicating each signature's parameter types and return type.",
         "- **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.",
         "- **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.",
@@ -1320,10 +1325,12 @@ def generate_markdown(data_by_class, enums, parents, mygui_metatables):
                 lines.append("| Lua Name | Type | R/W | Example |")
                 lines.append("|---|---|---|---|")
                 for f in fields:
-                    example = f"obj.{f['lua_name']}" if f['rw'] == 'R' else f"obj.{f['lua_name']} = <value>"
+                    example = f"`obj.{f['lua_name']}`" if f['rw'] == 'R' else f"`obj.{f['lua_name']} = <value>`"
+                    if f.get('static'):
+                        example = f"`{display_name}.{f['lua_name']}`<br>{example}"
                     fname = escape_table_cell(f['lua_name'])
                     ftype = escape_table_cell(f['type'])
-                    lines.append(f"| {fname} | `{ftype}` | {f['rw']} | `{example}` |")
+                    lines.append(f"| {fname} | `{ftype}` | {f['rw']} | {example} |")
                 lines.append("")
 
             if methods:

@@ -4757,6 +4757,8 @@ taskPriority = {
 ---@field isAllyOf OgreUnorderedMap<Faction, boolean>
 --- Map (`OgreUnorderedMap<Faction, boolean>`) of factions and whether the player must be hostile to them.
 ---@field isEnemyOf OgreUnorderedMap<Faction, boolean>
+--- Static member. The engine's query cache (`OgreUnorderedMap<GameData, WorldEventStateQuery>`) that `getFromData` reads and fills, one query per world state `GameData`. The same borrowed map as `WorldEventStateQuery.statesData`; nil when the running executable is not a supported one.
+---@field statesData OgreUnorderedMap<GameData, WorldEventStateQuery>|nil
 --- SDK-declared town-state map. The supported engine's `isTrue()` does not evaluate this map.
 ---@field towns OgreUnorderedMap<GameData, integer>
 --- Map (`OgreUnorderedMap<GameData, integer>`) of character `GameData` objects to the `WorldStateEnum` integer state they must match.
@@ -4776,6 +4778,8 @@ taskPriority = {
 ---@field checkAllStatesInObject fun(data: GameData, listName: string): boolean
 --- Returns the cached query for `d`, loading its NPC and player-faction relation requirements on the first lookup. Later calls reuse the same query.
 ---@field getFromData fun(data: GameData): WorldEventStateQuery|nil
+--- The engine's query cache: maps each world state `GameData` to the query `getFromData` built for it. Every query is created through `getFromData`, so each value has exactly one key, and entries stay until the game exits. Borrowed; nil when the running executable is not a supported one.
+---@field statesData OgreUnorderedMap<GameData, WorldEventStateQuery>|nil
 --- Nested enum table `WorldEventStateQuery.WarStateEnum`.
 ---@field WarStateEnum WorldEventStateQuery.WarStateEnum
 
@@ -27169,6 +27173,8 @@ function ogre_unordered_set.new(typeName) end
 ---@overload fun(keyType: "GameData*", valueType: "HealthPartStatus"): OgreUnorderedMap<GameData, MedicalSystem_HealthPartStatus>
 ---@overload fun(typeName: "ogre_unordered_map<GameData*, RaceLimiter::Limiter>"): OgreUnorderedMap<GameData, Limiter>
 ---@overload fun(keyType: "GameData*", valueType: "RaceLimiter::Limiter"): OgreUnorderedMap<GameData, Limiter>
+---@overload fun(typeName: "ogre_unordered_map<GameData*, WorldEventStateQuery*>"): OgreUnorderedMap<GameData, WorldEventStateQuery>
+---@overload fun(keyType: "GameData*", valueType: "WorldEventStateQuery*"): OgreUnorderedMap<GameData, WorldEventStateQuery>
 ---@overload fun(typeName: "ogre_unordered_map<GameData*, WorldStateEnum>"): OgreUnorderedMap<GameData, integer>
 ---@overload fun(keyType: "GameData*", valueType: "WorldStateEnum"): OgreUnorderedMap<GameData, integer>
 ---@overload fun(typeName: "ogre_unordered_map<GameData*, int>"): OgreUnorderedMap<GameData, integer>
@@ -27239,6 +27245,8 @@ ogre_unordered_map = {}
 ---@overload fun(keyType: "GameData*", valueType: "HealthPartStatus"): OgreUnorderedMap<GameData, MedicalSystem_HealthPartStatus>
 ---@overload fun(typeName: "ogre_unordered_map<GameData*, RaceLimiter::Limiter>"): OgreUnorderedMap<GameData, Limiter>
 ---@overload fun(keyType: "GameData*", valueType: "RaceLimiter::Limiter"): OgreUnorderedMap<GameData, Limiter>
+---@overload fun(typeName: "ogre_unordered_map<GameData*, WorldEventStateQuery*>"): OgreUnorderedMap<GameData, WorldEventStateQuery>
+---@overload fun(keyType: "GameData*", valueType: "WorldEventStateQuery*"): OgreUnorderedMap<GameData, WorldEventStateQuery>
 ---@overload fun(typeName: "ogre_unordered_map<GameData*, WorldStateEnum>"): OgreUnorderedMap<GameData, integer>
 ---@overload fun(keyType: "GameData*", valueType: "WorldStateEnum"): OgreUnorderedMap<GameData, integer>
 ---@overload fun(typeName: "ogre_unordered_map<GameData*, int>"): OgreUnorderedMap<GameData, integer>

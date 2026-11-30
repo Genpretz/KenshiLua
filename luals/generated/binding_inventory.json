@@ -146887,6 +146887,11 @@
           "type": "boolean"
         },
         {
+          "access": "readonly",
+          "name": "statesData",
+          "type": "OgreUnorderedMap<GameData, WorldEventStateQuery>"
+        },
+        {
           "access": "readwrite",
           "name": "towns",
           "type": "OgreUnorderedMap<GameData, integer>"
@@ -165079,6 +165084,175 @@
       "template_args": [
         "GameData*",
         "RaceLimiter::Limiter"
+      ]
+    },
+    {
+      "binding": "OgreUnorderedMapBinding<GameData*,WorldEventStateQuery*>",
+      "binding_aliases": [
+        "Containers::OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding",
+        "OgreUnorderedMap_GameDataPtr_WorldEventStateQueryPtrBinding",
+        "StatesDataMapBinding"
+      ],
+      "element_refs": [
+        "binding:GameDataBinding",
+        "binding:WorldEventStateQueryBinding"
+      ],
+      "element_types": {
+        "key": "GameData",
+        "value": "WorldEventStateQuery"
+      },
+      "factories": [
+        {
+          "aliases": [
+            "ogre_unordered_map<GameData*, WorldEventStateQuery*>"
+          ],
+          "family": "ogre_unordered_map",
+          "metatable": "ogre_unordered_map<GameData*, WorldEventStateQuery*>"
+        }
+      ],
+      "global_names": [],
+      "has_constructor": false,
+      "indexer": {
+        "key": "GameData",
+        "type": "WorldEventStateQuery|nil"
+      },
+      "kind": "template_instance",
+      "lua_type": "OgreUnorderedMap<GameData, WorldEventStateQuery>",
+      "metatable": "ogre_unordered_map<GameData*, WorldEventStateQuery*>",
+      "methods": [
+        {
+          "callback": "has",
+          "name": "has",
+          "signature": {
+            "params": [
+              {
+                "name": "key",
+                "optional": false,
+                "type": "GameData"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "has",
+          "name": "contains",
+          "signature": {
+            "params": [
+              {
+                "name": "key",
+                "optional": false,
+                "type": "GameData"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "remove",
+          "name": "remove",
+          "signature": {
+            "params": [
+              {
+                "name": "key",
+                "optional": false,
+                "type": "GameData"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "remove",
+          "name": "erase",
+          "signature": {
+            "params": [
+              {
+                "name": "key",
+                "optional": false,
+                "type": "GameData"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "clear",
+          "name": "clear",
+          "signature": {
+            "params": [],
+            "returns": [],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "toTable",
+          "name": "toTable",
+          "signature": {
+            "params": [],
+            "returns": [
+              "table<GameData, WorldEventStateQuery>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "len",
+          "name": "size",
+          "signature": {
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        },
+        {
+          "callback": "pairs",
+          "name": "pairs",
+          "signature": {
+            "params": [],
+            "returns": [
+              "ContainerIterator<GameData, WorldEventStateQuery>"
+            ],
+            "type_source": "container"
+          },
+          "static": false
+        }
+      ],
+      "owners": [
+        "LuaBindings"
+      ],
+      "parent_binding": null,
+      "parent_metatable": "",
+      "properties": [],
+      "registered_from": [
+        "src/Lua/Containers/RegisterOgreUnordered.cpp"
+      ],
+      "source": "src/Bindings/Kenshi/Util/OgreUnorderedBinding.h",
+      "template": "OgreUnorderedMapBinding",
+      "template_args": [
+        "GameData*",
+        "WorldEventStateQuery*"
       ]
     },
     {

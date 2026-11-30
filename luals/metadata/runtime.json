@@ -3491,6 +3491,10 @@
           "type": "OgreUnorderedMap<Faction, boolean>"
         },
         {
+          "name": "statesData",
+          "type": "OgreUnorderedMap<GameData, WorldEventStateQuery>|nil"
+        },
+        {
           "name": "towns",
           "type": "OgreUnorderedMap<GameData, integer>"
         },
@@ -3514,6 +3518,10 @@
         {
           "name": "getFromData",
           "type": "fun(data: GameData): WorldEventStateQuery|nil"
+        },
+        {
+          "name": "statesData",
+          "type": "OgreUnorderedMap<GameData, WorldEventStateQuery>|nil"
         }
       ],
       "name": "WorldEventStateQueryStatic"

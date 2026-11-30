@@ -7,6 +7,7 @@
 ### Method Invocations
 - **Instance Methods**: Called on userdata instances using colon syntax: `instance:methodName(args)`.
 - **Static Methods**: Functions that can be invoked statically via class table `ClassName.methodName(args)` or on an instance `instance:methodName(args)`.
+- **Static Fields**: Static data members, listed under Fields with both forms in the example: read through the class table `ClassName.fieldName` or on an instance `instance.fieldName`.
 - **Overloaded Methods**: Methods supporting multiple argument counts or polymorphic parameter types are documented with explicit overload indexes (e.g. `[1]`, `[2]`), indicating each signature's parameter types and return type.
 - **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.
 - **Enums**: Enum values are Lua integers. Enum type names identify the constant table documented in the [Enums Reference](EnumsReference.md); types marked as bitmasks may combine multiple enum flags.
@@ -16858,6 +16859,7 @@
 | towns | `ogre_unordered_map<GameData*, WorldStateEnum>::type` | RW | `obj.towns = <value>` |
 | uniqueNPCsAre | `ogre_unordered_map<GameData*, WorldStateEnum>::type` | RW | `obj.uniqueNPCsAre = <value>` |
 | uniqueNPCsAreNot | `ogre_unordered_map<GameData*, WorldStateEnum>::type` | RW | `obj.uniqueNPCsAreNot = <value>` |
+| statesData | `ogre_unordered_map<GameData*, WorldEventStateQuery*>::type` | R | `WorldEventStateQuery.statesData`<br>`obj.statesData` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
