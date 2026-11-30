@@ -54,7 +54,7 @@ for a buildable plugin example.
 
 ## Installation
 
-1. Ensure RE_Kenshi v0.3.3 or later is installed.
+1. Ensure RE_Kenshi v0.3.5 or later is installed. It ships KenshiLib 0.5.0, which KenshiLua is built against.
 2. Download the latest release of KenshiLua and extract the archive, placing the contents in Kenshi's mods directory.
 3. Activate the mod using the game's launcher like you would any other mod.
 
