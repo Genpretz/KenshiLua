@@ -137,34 +137,12 @@ Events.on("InputHandler::keyDownEvent", on_key_down)
 
 1. Clone the KenshiLua repository using the --recursive flag to ensure all dependencies are also cloned:
    `git clone --recursive https://github.com/Genpretz/KenshiLua.git`
-2. Change the KenshiLib headers. KenshiLua pins the `extern/KenshiLib` submodule at `11cd65d`, KenshiLib 0.5.0, the version RE_Kenshi ships. Its headers need the changes below; paths are relative to `extern/KenshiLib/Include/`. To build a KenshiLua version that pins KenshiLib 0.3.0 (`v0.2.0-alpha` through `v0.3.9-alpha`), follow [Building KenshiLua with KenshiLib 0.3.0](docs/legacy/BuildingWithKenshiLib-0.3.0.md) instead.
+2. KenshiLua pins the `extern/KenshiLib` submodule to the `kenshilua` branch of [Genpretz/KenshiLib](https://github.com/Genpretz/KenshiLib/tree/kenshilua). The branch is KenshiLib 0.5.0 (`11cd65d`, the version RE_Kenshi ships) plus the header fixes KenshiLua needs and an import library generated from Kenshi's customized `MyGUIEngine_x64.dll`. [Compare it with 0.5.0](https://github.com/Genpretz/KenshiLib/compare/11cd65d...kenshilua) to see each change and the reason for it. No further header changes are needed. To build a KenshiLua version that pins KenshiLib 0.3.0 (`v0.2.0-alpha` through `v0.3.9-alpha`), follow [Building KenshiLua with KenshiLib 0.3.0](docs/legacy/BuildingWithKenshiLib-0.3.0.md) instead.
+3. Build `extern/KenshiLib/KenshiLib.vcxproj` using its Release x64 configuration. KenshiLua links the resulting `extern/KenshiLib/x64/Release/KenshiLib.lib`.
+4. Build KenshiLua using the Release configuration available in `KenshiLua.vcxproj`. (Debug builds **will not work** as they are not compatible with the release version of Kenshi and KenshiLib and are not functional).
+5. `KenshiLua.vcxproj` includes a post-build event that will copy the built `KenshiLua.dll` along with all the other files and directories required for KenshiLua to run to `$(ProjectDir)bin/KenshiLua/`
 
-   These classes are defined in two headers. Delete the duplicate and include the header that keeps the definition:
-
-   | File | Change |
-   | --- | --- |
-   | `kenshi/Globals.h` | Delete the `namespace FoliageSystem { class EntData; }` block, which conflicts with `class FoliageSystem`, and add `#include "FoliageSystem.h"`. |
-   | `kenshi/SaveInfo.h` | Delete `class GameplayOptions { ... };` and add `#include "GameplayOptions.h"`. |
-   | `kenshi/PlayerInterface.h` | Delete `class ContextMenu { ... };` and add `#include "gui/ContextMenu.h"`. |
-   | `kenshi/Campaign.h` | Delete `class CampaignTriggerData { ... };` and add `#include "Dialogue.h"`. |
-   | `kenshi/PhysicsCollection.h` | Delete `class WeatherRegion { ... };` and add `#include "Weather.h"`. |
-   | `kenshi/ZoneManager.h`, `kenshi/combat/CombatClass.h` | Both define `class ParticlePool`. Move it into a new `kenshi/ParticlePool.h` ([contents](docs/legacy/BuildingWithKenshiLib-0.3.0.md#duplicate-definitions-still-present-in-050)), delete it from both headers, and include the new file: `#include <kenshi/ParticlePool.h>` in `ZoneManager.h` and `#include "../ParticlePool.h"` in `CombatClass.h`. |
-
-   These declarations disagree with the game or with the libraries KenshiLua links against:
-
-   | File | Change | Without it |
-   | --- | --- | --- |
-   | `kenshi/util/hand.h` | Move the `virtual bool operator==(const hand& a) const;` and `bool _NV_operator_equal(const hand& a) const;` lines above `virtual bool operator==(bool a) const;`. | KenshiLua still builds, but comparing two handles calls `hand::operator==(bool)`. MSVC places overloaded virtual functions in reverse declaration order, which swaps the two `operator==` vtable slots relative to the game. |
-   | `kenshi/Havok.h` | Move `enum Mask` out of `hkVector4fComparison` into a new `struct hkVector4ComparisonMask` declared just before it, and add `typedef hkVector4ComparisonMask::Mask Mask;` to `hkVector4fComparison`. | Link errors: KenshiLib exports the class's methods with `hkVector4ComparisonMask::Mask` parameters. |
-   | `mygui/MyGUI_ItemBox.h` | Add a trailing `bool update = true` parameter to `insertItemAt`, `addItem`, and `removeItemAt`. | KenshiLua imports `ItemBox` methods that Kenshi's `MyGUIEngine_x64.dll` does not export and fails to load. |
-   | `mygui/common/baselayout/BaseLayout.h` | Change `class __declspec(dllimport) BaseLayout` to `class BaseLayout`. | Link error: the linker expects `BaseLayout`'s constructor from a DLL. |
-
-3. Replace `extern/KenshiLib/Libraries/mygui/MyGUIEngine_x64.lib` with an import library generated from Kenshi's `MyGUIEngine_x64.dll`, following [Regenerate the MyGUI import library](docs/legacy/BuildingWithKenshiLib-0.3.0.md#3-regenerate-the-mygui-import-library). Kenshi uses a customized MyGUI, and the library in the KenshiLib repository does not match it.
-4. Build `extern/KenshiLib/KenshiLib.vcxproj` using its Release x64 configuration. KenshiLua links the resulting `extern/KenshiLib/x64/Release/KenshiLib.lib`.
-5. Build KenshiLua using the Release configuration available in `KenshiLua.vcxproj`. (Debug builds **will not work** as they are not compatible with the release version of Kenshi and KenshiLib and are not functional).
-6. `KenshiLua.vcxproj` includes a post-build event that will copy the built `KenshiLua.dll` along with all the other files and directories required for KenshiLua to run to `$(ProjectDir)bin/KenshiLua/`
-
-At runtime, KenshiLua uses the `KenshiLib.dll` that RE_Kenshi installs in the game folder, not the one built in step 4. A build loads only if that DLL and Kenshi's `MyGUIEngine_x64.dll` export every symbol KenshiLua imports; compare `dumpbin /imports` of `KenshiLua.dll` with `dumpbin /exports` of each DLL to check.
+At runtime, KenshiLua uses the `KenshiLib.dll` that RE_Kenshi installs in the game folder, not the one built in step 3. A build loads only if that DLL and Kenshi's `MyGUIEngine_x64.dll` export every symbol KenshiLua imports; compare `dumpbin /imports` of `KenshiLua.dll` with `dumpbin /exports` of each DLL to check.
 
 #### Notes on Toolchain Constraints
 * The game and KenshiLib are built against MSVC2010-era assumptions, including C++ ABI layout and runtime library behavior. KenshiLua and all ofther dependencies must match these constraints to ensure stable integration.

@@ -1,10 +1,12 @@
 #pragma once
 
+#include "LayoutBase.h"
+
 namespace KenshiLua
 {
 
 	ATTRIBUTE_CLASS_LAYOUT(KenshiLua_LogViewer, "KenshiLua_LogViewer.layout");
-	class KenshiLua_LogViewer : public wraps::BaseLayout
+	class KenshiLua_LogViewer : public LayoutBase
 	{
 	public:
 		KenshiLua_LogViewer(MyGUI::Widget* _parent = nullptr);

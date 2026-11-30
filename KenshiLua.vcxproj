@@ -1100,6 +1100,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClInclude Include="src\Gui\FontRebuildRepair.h" />
     <ClInclude Include="src\Gui\GuiHelpers.h" />
     <ClInclude Include="src\Gui\GuiManager.h" />
+    <ClInclude Include="src\Gui\LayoutBase.h" />
     <ClInclude Include="src\Gui\KenshiLua_Console.h" />
     <ClInclude Include="src\Gui\KenshiLua_Hub.h" />
     <ClInclude Include="src\Gui\KenshiLua_LogViewer.h" />

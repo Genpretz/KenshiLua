@@ -1,7 +1,7 @@
 #ifndef _KENSHI_LUA__SCRIPT_MANAGER_H_
 #define _KENSHI_LUA__SCRIPT_MANAGER_H_
 
-#include <mygui/common/baselayout/BaseLayout.h>
+#include "LayoutBase.h"
 
 namespace KenshiLua
 {
@@ -20,7 +20,7 @@ namespace KenshiLua
 
 	ATTRIBUTE_CLASS_LAYOUT(KenshiLua_ScriptManager, "KenshiLua_ScriptManager.layout");
 	class KenshiLua_ScriptManager :
-		public wraps::BaseLayout
+		public LayoutBase
 	{
 	public:
 		KenshiLua_ScriptManager(MyGUI::Widget* _parent = nullptr);

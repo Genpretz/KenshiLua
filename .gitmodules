@@ -1,3 +1,4 @@
 [submodule "extern/KenshiLib"]
 	path = extern/KenshiLib
-	url = https://github.com/BFrizzleFoShizzle/KenshiLib.git
+	url = https://github.com/Genpretz/KenshiLib
+	branch = kenshilua

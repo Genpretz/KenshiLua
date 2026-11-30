@@ -1,14 +1,14 @@
 #ifndef _KENSHI_LUA__CONSOLE_H_
 #define _KENSHI_LUA__CONSOLE_H_
 
-#include "mygui/common/baselayout/BaseLayout.h"
+#include "LayoutBase.h"
 
 namespace KenshiLua
 {
 
 	ATTRIBUTE_CLASS_LAYOUT(KenshiLua_Console, "KenshiLua_Console.layout");
 	class KenshiLua_Console :
-		public wraps::BaseLayout
+		public LayoutBase
 	{
 	public:
 		KenshiLua_Console(MyGUI::Widget* _parent = nullptr);

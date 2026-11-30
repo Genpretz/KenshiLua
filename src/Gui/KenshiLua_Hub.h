@@ -1,13 +1,13 @@
 #pragma once
 
-#include "mygui/common/baselayout/BaseLayout.h"
+#include "LayoutBase.h"
 
 namespace KenshiLua
 {
 
 	ATTRIBUTE_CLASS_LAYOUT(KenshiLua_Hub, "KenshiLua_Hub.layout");
 	class KenshiLua_Hub :
-		public wraps::BaseLayout
+		public LayoutBase
 	{
 	public:
 		KenshiLua_Hub(MyGUI::Widget* _parent = nullptr);

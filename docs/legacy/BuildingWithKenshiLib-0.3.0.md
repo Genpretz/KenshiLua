@@ -213,7 +213,6 @@ KenshiLib 0.3.0's `kenshi/util/hand.h` declares `operator==(bool)` before `opera
 
 The last local setup also contained these changes. They are not part of the required set:
 
-- **Removing `__declspec(dllimport)` from `mygui/common/baselayout/BaseLayout.h`:** at 0.3.0 the specifier sits before `class`, where MSVC ignores it with warning C4091. KenshiLib 0.5.0 moves it to where it takes effect, and there it must be removed.
+- **Removing `__declspec(dllimport)` from `mygui/common/baselayout/BaseLayout.h`:** at 0.3.0 the specifier sits before `class`, where MSVC ignores it with warning C4091. KenshiLib 0.5.0 moves it to where it takes effect. Current KenshiLua keeps it: its own windows derive from `KenshiLua::LayoutBase` in `src/Gui/LayoutBase.h` instead of `wraps::BaseLayout`.
 - **Switching forward declarations between `struct` and `class`:** in `kenshi/NavMesh.h` (`EdgePathNode`, `EdgeCache`, `NavInstance`) and `kenshi/util/UtilityT.h` (`NxShape`, `NxMat33`, `NxBox`), the mismatch only produces warning C4099.
 - **A post-build copy step in `KenshiLib.vcxproj`:** it copies outputs into `Libraries/` for convenience.
-- **Other `Include/mygui/` header edits:** these were copied from a newer MyGUI release. Kenshi's MyGUI is customized, and apart from the three `ItemBox` signatures above, none of them were checked against the game's DLL. Do not apply them.

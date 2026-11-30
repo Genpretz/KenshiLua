@@ -1,14 +1,14 @@
 #ifndef _KENSHI_LUA__SCRIPT_EDITOR_H_
 #define _KENSHI_LUA__SCRIPT_EDITOR_H_
 
-#include <mygui/common/baselayout/BaseLayout.h>
+#include "LayoutBase.h"
 
 namespace KenshiLua
 {
 
 	ATTRIBUTE_CLASS_LAYOUT(KenshiLua_ScriptEditor, "KenshiLua_ScriptEditor.layout");
 	class KenshiLua_ScriptEditor :
-		public wraps::BaseLayout
+		public LayoutBase
 	{
 	public:
 		KenshiLua_ScriptEditor(MyGUI::Widget* _parent = nullptr);
