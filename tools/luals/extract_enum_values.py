@@ -2,8 +2,16 @@
 
 Extracts accurate numeric values for enums declared in KenshiLib header files
 and extensions declared in assets/config/fcs.def.
+
+An initializer is evaluated as a constant expression: integer and character
+literals, earlier enumerators, object-like and one-parameter #define macros
+(such as MYGUI_FLAG), and the operators | & ^ << >> + - * ~. An enumerator whose
+value cannot be evaluated is left out, and so are the implicit ones after it, so
+a registered binding that needs it fails resolution instead of receiving a
+guessed value.
 """
 
+import ast
 import pathlib
 import re
 
@@ -12,11 +20,125 @@ INCLUDE_DIR = PROJECT_ROOT / "extern" / "KenshiLib" / "Include"
 FCS_DEF = PROJECT_ROOT / "assets" / "config" / "fcs.def"
 BINDINGS_DIR = PROJECT_ROOT / "src" / "Bindings"
 
+DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)(\([ \t]*(\w+)[ \t]*\))?[ \t]+([^\n]+)$', re.MULTILINE)
+MACRO_CALL = re.compile(r'\b(\w+)\s*\(([^()]*)\)')
+IDENTIFIER = re.compile(r'\b[A-Za-z_]\w*\b')
+QUALIFIED_NAME = re.compile(r'\b\w+(?:::\w+)+\b')
+INTEGER_SUFFIX = re.compile(r'\b(0[xX][0-9a-fA-F]+|\d+)[uUlL]+\b')
+OCTAL_LITERAL = re.compile(r'\b0([0-7]+)\b')
+MAX_MACRO_PASSES = 16
+
+BINARY_OPERATORS = {
+    ast.BitOr: lambda left, right: left | right,
+    ast.BitAnd: lambda left, right: left & right,
+    ast.BitXor: lambda left, right: left ^ right,
+    ast.LShift: lambda left, right: left << right,
+    ast.RShift: lambda left, right: left >> right,
+    ast.Add: lambda left, right: left + right,
+    ast.Sub: lambda left, right: left - right,
+    ast.Mult: lambda left, right: left * right,
+}
+UNARY_OPERATORS = {
+    ast.USub: lambda value: -value,
+    ast.UAdd: lambda value: value,
+    ast.Invert: lambda value: ~value,
+}
+
 
 def strip_comments(text):
     text = re.sub(r'//[^\n]*', '', text)
     text = re.sub(r'/\*.*?\*/', '', text, flags=re.DOTALL)
     return text
+
+
+def collect_macros(texts):
+    """Maps each #define name to (parameter or None, body); the first definition wins."""
+    macros = {}
+    for text in texts:
+        for match in DEFINE.finditer(text):
+            name, _, parameter, body = match.groups()
+            macros.setdefault(name, (parameter, body.strip()))
+    return macros
+
+
+def expand_macros(expression, macros):
+    for _ in range(MAX_MACRO_PASSES):
+        changed = False
+
+        def expand_call(match):
+            nonlocal changed
+            macro = macros.get(match.group(1))
+            if macro is None or macro[0] is None:
+                return match.group(0)
+            changed = True
+            parameter, body = macro
+            return "(" + re.sub(r'\b' + re.escape(parameter) + r'\b', "(" + match.group(2) + ")", body) + ")"
+
+        def expand_name(match):
+            nonlocal changed
+            macro = macros.get(match.group(0))
+            if macro is None or macro[0] is not None:
+                return match.group(0)
+            changed = True
+            return "(" + macro[1] + ")"
+
+        expression = MACRO_CALL.sub(expand_call, expression)
+        expression = IDENTIFIER.sub(expand_name, expression)
+        if not changed:
+            break
+    return expression
+
+
+def evaluate(expression, lookup, macros):
+    """The value of an enumerator initializer, or None when it is not a constant expression
+    this parser can read. lookup(name) returns a known enumerator's value or None."""
+    unresolved = []
+
+    def substitute_qualified(match):
+        value = lookup(match.group(0))
+        if value is None:
+            unresolved.append(match.group(0))
+            return match.group(0)
+        return "(" + str(value) + ")"
+
+    text = expand_macros(expression, macros)
+    text = QUALIFIED_NAME.sub(substitute_qualified, text)
+    if unresolved:
+        return None
+    text = INTEGER_SUFFIX.sub(r'\1', text)
+    text = OCTAL_LITERAL.sub(r'0o\1', text)
+    try:
+        tree = ast.parse(text.strip(), mode="eval")
+    except SyntaxError:
+        return None
+
+    def walk(node):
+        if isinstance(node, ast.Expression):
+            return walk(node.body)
+        if isinstance(node, ast.Constant):
+            if isinstance(node.value, bool):
+                return None
+            if isinstance(node.value, int):
+                return node.value
+            if isinstance(node.value, str) and len(node.value) == 1:
+                return ord(node.value)
+            return None
+        if isinstance(node, ast.Name):
+            return lookup(node.id)
+        if isinstance(node, ast.BinOp) and type(node.op) in BINARY_OPERATORS:
+            left, right = walk(node.left), walk(node.right)
+            if left is None or right is None:
+                return None
+            return BINARY_OPERATORS[type(node.op)](left, right)
+        if isinstance(node, ast.UnaryOp) and type(node.op) in UNARY_OPERATORS:
+            value = walk(node.operand)
+            return None if value is None else UNARY_OPERATORS[type(node.op)](value)
+        return None
+
+    try:
+        return walk(tree)
+    except (ValueError, OverflowError):
+        return None
 
 
 def enum_owner_paths(content):
@@ -59,9 +181,11 @@ def parse_header_enums(include_dir=INCLUDE_DIR):
 
     enum_values = {}  # key -> int or (scope, key) -> int
 
-    for header in headers:
-        content = header.read_text(encoding="utf-8", errors="ignore")
-        content = strip_comments(content)
+    # Macros may be defined in a different header from the enum that uses them.
+    contents = [strip_comments(header.read_text(encoding="utf-8", errors="ignore")) for header in headers]
+    macros = collect_macros(contents)
+
+    for content in contents:
         owner_paths = enum_owner_paths(content)
 
         # Tokenize by class/struct/enum to track current class scope
@@ -86,7 +210,16 @@ def parse_header_enums(include_dir=INCLUDE_DIR):
                     parent_class = cname
                     break
 
+            # None after an initializer that cannot be evaluated: that enumerator and the
+            # implicit ones after it have no known value.
             current_val = 0
+            local_values = {}
+
+            def lookup(name):
+                if name in local_values:
+                    return local_values[name]
+                return enum_values.get(name)
+
             items = body.split(',')
             for item in items:
                 item = item.strip()
@@ -95,20 +228,15 @@ def parse_header_enums(include_dir=INCLUDE_DIR):
                 if '=' in item:
                     parts = item.split('=', 1)
                     key = parts[0].strip()
-                    val_str = parts[1].strip()
-                    try:
-                        val_str_clean = re.sub(r'[uUlL]', '', val_str).strip()
-                        if val_str_clean in enum_values:
-                            current_val = enum_values[val_str_clean]
-                        else:
-                            current_val = int(val_str_clean, 0)
-                    except Exception:
-                        pass
+                    current_val = evaluate(parts[1].strip(), lookup, macros)
                 else:
                     key = item.strip()
 
                 key = key.split()[0] if key else ""
+                if current_val is None:
+                    continue
                 if key and re.match(r'^\w+$', key):
+                    local_values[key] = current_val
                     # Complete paths disambiguate library enums such as
                     # OIS::Type from identically named enums in other headers.
                     owner = owner_paths.get(pos, '')

@@ -289,6 +289,52 @@ class EnumExtractionTests(unittest.TestCase):
         self.assertEqual(21, values["OIS::AfterClass::Value"])
         self.assertNotIn("OIS::Keyboard::AfterClass::Value", values)
 
+    def test_initializer_expressions_and_macros_are_evaluated(self):
+        # The enum header sorts before the macro header, as MyGUI_Align.h does before MyGUI_Macros.h.
+        enums = '''
+            namespace Lib {
+                struct Align {
+                    enum Enum {
+                        HCenter = LIB_FLAG_NONE,
+                        Left = LIB_FLAG(1),
+                        Right = LIB_FLAG(2),
+                        HStretch = Left | Right,
+                        Top = LIB_FLAG(3),
+                        Default = Left | Top
+                    };
+                };
+                enum Mixed { Letter = 'A', Shifted = (1u << 4) + 1, Inverted = ~0, Copy = Align::Top, Next };
+                enum Unknown { Known = 3, Cast = static_cast<int>(4), AfterCast, Later = 9 };
+            }
+        '''
+        macros = '''
+            #define LIB_FLAG_NONE  0
+            #define LIB_FLAG(num)  (1<<(num))
+        '''
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            (root / "A_Align.h").write_text(enums, encoding="utf-8")
+            (root / "B_Macros.h").write_text(macros, encoding="utf-8")
+            values = extract_enum_values.parse_header_enums(root)
+        self.assertEqual({"HCenter": 0, "Left": 2, "Right": 4, "HStretch": 6, "Top": 8, "Default": 10},
+                         {name: values["Lib::Align::" + name]
+                          for name in ("HCenter", "Left", "Right", "HStretch", "Top", "Default")})
+        self.assertEqual(65, values["Lib::Mixed::Letter"])
+        self.assertEqual(17, values["Lib::Mixed::Shifted"])
+        self.assertEqual(-1, values["Lib::Mixed::Inverted"])
+        self.assertEqual(8, values["Lib::Mixed::Copy"])
+        self.assertEqual(9, values["Lib::Mixed::Next"])
+        self.assertEqual(3, values["Lib::Unknown::Known"])
+        self.assertNotIn("Lib::Unknown::Cast", values)
+        self.assertNotIn("Lib::Unknown::AfterCast", values)
+        self.assertEqual(9, values["Lib::Unknown::Later"])
+
+    def test_mygui_align_uses_flag_values(self):
+        _, nested = generate_definitions.parse_enums()
+        self.assertEqual({"HCenter": 0, "VCenter": 0, "Center": 0, "Left": 2, "Right": 4, "HStretch": 6,
+                          "Top": 8, "Bottom": 16, "VStretch": 24, "Stretch": 30, "Default": 10},
+                         nested["MyGUI"]["Align"])
+
     def test_ois_enums_preserve_sdk_names_and_scan_codes(self):
         _, nested = generate_definitions.parse_enums()
         ois = {parent + "." + name: values

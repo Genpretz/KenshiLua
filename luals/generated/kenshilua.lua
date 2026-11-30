@@ -26191,15 +26191,15 @@ MessageForB.StandingOrder = {
 ---@enum MyGUI.Align
 MyGUI.Align = {
     HCenter = 0,
-    VCenter = 1,
-    Center = 2,
-    Left = 3,
+    VCenter = 0,
+    Center = 0,
+    Left = 2,
     Right = 4,
-    HStretch = 5,
-    Top = 6,
-    Bottom = 7,
-    VStretch = 8,
-    Stretch = 9,
+    HStretch = 6,
+    Top = 8,
+    Bottom = 16,
+    VStretch = 24,
+    Stretch = 30,
     Default = 10,
 }
 
