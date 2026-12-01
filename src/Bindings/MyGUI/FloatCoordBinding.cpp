@@ -469,7 +469,7 @@ int FloatCoordBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::types::TCoord<float> result = MyGUI::types::TCoord<float>::parse(_value);
         pushValue<MyGUI::types::TCoord<float> >(L, result, FloatCoordBinding::getMetatableName());
         return 1;

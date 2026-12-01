@@ -395,7 +395,7 @@ int ResourceBinding::changeGroupOwnership(lua_State* L)
     std::string error;
     try
     {
-        const char* newGroup = luaL_checkstring(L, 2);
+        Ogre::String newGroup = luaL_checkstring(L, 2);
         self->changeGroupOwnership(newGroup);
         return 0;
     }
@@ -485,8 +485,8 @@ int ResourceBinding::setParameter(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* value = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String value = luaL_checkstring(L, 3);
         bool result = self->setParameter(name, value);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -505,7 +505,7 @@ int ResourceBinding::getParameter(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::String result = self->getParameter(name);
         lua_pushlstring(L, result.c_str(), result.size());
         return 1;

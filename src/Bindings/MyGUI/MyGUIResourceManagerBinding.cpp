@@ -24,7 +24,7 @@ int MyGUIResourceManagerBinding::load(lua_State* L)
     std::string error;
     try
     {
-        const char* _file = luaL_checkstring(L, 2);
+        std::string _file = luaL_checkstring(L, 2);
         bool result = self->load(_file);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -43,7 +43,7 @@ int MyGUIResourceManagerBinding::isExist(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         bool result = self->isExist(_name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -62,7 +62,7 @@ int MyGUIResourceManagerBinding::removeByName(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         bool result = self->removeByName(_name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;

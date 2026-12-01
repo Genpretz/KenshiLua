@@ -715,7 +715,7 @@ static int OldNode_createChild_1(lua_State* L, Ogre::OldNode* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::Vector3 translate;
@@ -800,7 +800,7 @@ static int OldNode_getChild_0(lua_State* L, Ogre::OldNode* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::OldNode* result = self->getChild(name);
         pushObject<Ogre::OldNode>(L, result, OldNodeBinding::getMetatableName());
         return 1;
@@ -867,7 +867,7 @@ static int OldNode_removeChild_1(lua_State* L, Ogre::OldNode* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::OldNode* result = self->removeChild(name);
         pushObject<Ogre::OldNode>(L, result, OldNodeBinding::getMetatableName());
         return 1;

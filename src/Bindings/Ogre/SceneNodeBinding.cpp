@@ -87,7 +87,7 @@ static int SceneNode_getAttachedObject_0(lua_State* L, Ogre::SceneNode* self, in
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::MovableObject* result = self->getAttachedObject(name);
         OgreBindings::pushMovableObject(L, result);
         return 1;

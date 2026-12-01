@@ -52,7 +52,7 @@ static int Entity_getSubEntity_0(lua_State* L, Ogre::Entity* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::SubEntity* result = self->getSubEntity(name);
         pushObject<Ogre::SubEntity>(L, result, SubEntityBinding::getMetatableName());
         return 1;
@@ -137,10 +137,10 @@ int EntityBinding::setMaterialName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             self->setMaterialName(name, groupName);
             return 0;
         }

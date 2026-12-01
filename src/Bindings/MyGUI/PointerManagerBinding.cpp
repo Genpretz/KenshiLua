@@ -60,7 +60,7 @@ int PointerManagerBinding::setPointer(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         self->setPointer(_name);
         return 0;
     }
@@ -113,7 +113,7 @@ int PointerManagerBinding::setDefaultPointer(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setDefaultPointer(_value);
         return 0;
     }
@@ -149,7 +149,7 @@ int PointerManagerBinding::setLayerName(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setLayerName(_value);
         return 0;
     }

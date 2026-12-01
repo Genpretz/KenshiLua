@@ -59,7 +59,7 @@ int WidgetStyleBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::WidgetStyle result = MyGUI::WidgetStyle::parse(_value);
         lua_pushinteger(L, (lua_Integer)(result).getValue());
         return 1;

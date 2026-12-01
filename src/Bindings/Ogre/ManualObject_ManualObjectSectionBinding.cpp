@@ -68,10 +68,10 @@ int ManualObject_ManualObjectSectionBinding::setMaterialName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             self->setMaterialName(name, groupName);
             return 0;
         }

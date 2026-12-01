@@ -315,7 +315,7 @@ int ViewportBinding::setMaterialScheme(lua_State* L)
     std::string error;
     try
     {
-        const char* schemeName = luaL_checkstring(L, 2);
+        Ogre::String schemeName = luaL_checkstring(L, 2);
         self->setMaterialScheme(schemeName);
         return 0;
     }
@@ -466,7 +466,7 @@ int ViewportBinding::setRenderQueueInvocationSequenceName(lua_State* L)
     std::string error;
     try
     {
-        const char* sequenceName = luaL_checkstring(L, 2);
+        Ogre::String sequenceName = luaL_checkstring(L, 2);
         self->setRenderQueueInvocationSequenceName(sequenceName);
         return 0;
     }

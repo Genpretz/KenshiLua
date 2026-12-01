@@ -46,7 +46,7 @@ int ImageBoxBinding::setImageInfo(lua_State* L)
     std::string error;
     try
     {
-        const char* _texture = luaL_checkstring(L, 2);
+        std::string _texture = luaL_checkstring(L, 2);
         MyGUI::types::TCoord<int> _coord = *checkObject<MyGUI::types::TCoord<int> >(L, 3, IntCoordBinding::getMetatableName());
         MyGUI::types::TSize<int> _tile = *checkObject<MyGUI::types::TSize<int> >(L, 4, IntSizeBinding::getMetatableName());
         self->setImageInfo(_texture, _coord, _tile);
@@ -66,7 +66,7 @@ int ImageBoxBinding::setImageTexture(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setImageTexture(_value);
         return 0;
     }
@@ -507,7 +507,7 @@ int ImageBoxBinding::setItemResource(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         bool result = self->setItemResource(_name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -526,7 +526,7 @@ int ImageBoxBinding::setItemGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setItemGroup(_value);
         return 0;
     }
@@ -544,7 +544,7 @@ int ImageBoxBinding::setItemName(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setItemName(_value);
         return 0;
     }

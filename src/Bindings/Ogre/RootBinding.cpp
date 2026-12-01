@@ -34,7 +34,7 @@ int RootBinding::getRenderSystemByName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::RenderSystem* result = self->getRenderSystemByName(name);
         pushObject<Ogre::RenderSystem>(L, result, RenderSystemBinding::getMetatableName());
         return 1;
@@ -124,12 +124,12 @@ static int Root_createSceneManager_0(lua_State* L, Ogre::Root* self, int argc)
     std::string error;
     try
     {
-        const char* typeName = luaL_checkstring(L, 2);
+        Ogre::String typeName = luaL_checkstring(L, 2);
         size_t numWorkerThreads = (size_t)luaL_checkinteger(L, 3);
         Ogre::InstancingThreadedCullingMethod threadedCullingMethod = (Ogre::InstancingThreadedCullingMethod)luaL_checkinteger(L, 4);
         if (argc >= 4)
         {
-            const char* instanceName = luaL_checkstring(L, 5);
+            Ogre::String instanceName = luaL_checkstring(L, 5);
             Ogre::SceneManager* result = self->createSceneManager(typeName, numWorkerThreads, threadedCullingMethod, instanceName);
             pushObject<Ogre::SceneManager>(L, result, SceneManagerBinding::getMetatableName());
             return 1;
@@ -156,7 +156,7 @@ static int Root_createSceneManager_1(lua_State* L, Ogre::Root* self, int argc)
         Ogre::InstancingThreadedCullingMethod threadedCullingMethod = (Ogre::InstancingThreadedCullingMethod)luaL_checkinteger(L, 4);
         if (argc >= 4)
         {
-            const char* instanceName = luaL_checkstring(L, 5);
+            Ogre::String instanceName = luaL_checkstring(L, 5);
             Ogre::SceneManager* result = self->createSceneManager(typeMask, numWorkerThreads, threadedCullingMethod, instanceName);
             pushObject<Ogre::SceneManager>(L, result, SceneManagerBinding::getMetatableName());
             return 1;
@@ -209,7 +209,7 @@ int RootBinding::getSceneManager(lua_State* L)
     std::string error;
     try
     {
-        const char* instanceName = luaL_checkstring(L, 2);
+        Ogre::String instanceName = luaL_checkstring(L, 2);
         Ogre::SceneManager* result = self->getSceneManager(instanceName);
         pushObject<Ogre::SceneManager>(L, result, SceneManagerBinding::getMetatableName());
         return 1;
@@ -228,7 +228,7 @@ int RootBinding::hasSceneManager(lua_State* L)
     std::string error;
     try
     {
-        const char* instanceName = luaL_checkstring(L, 2);
+        Ogre::String instanceName = luaL_checkstring(L, 2);
         bool result = self->hasSceneManager(instanceName);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -345,11 +345,11 @@ int RootBinding::addResourceLocation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* locType = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String locType = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
-            const char* groupName = luaL_checkstring(L, 4);
+            Ogre::String groupName = luaL_checkstring(L, 4);
             if (argc >= 4)
             {
                 bool recursive = lua_toboolean(L, 5) != 0;
@@ -377,10 +377,10 @@ int RootBinding::removeResourceLocation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             self->removeResourceLocation(name, groupName);
             return 0;
         }
@@ -459,7 +459,7 @@ static int Root_detachRenderTarget_1(lua_State* L, Ogre::Root* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::RenderTarget* result = self->detachRenderTarget(name);
         pushObject<Ogre::RenderTarget>(L, result, RenderTargetBinding::getMetatableName());
         return 1;
@@ -506,7 +506,7 @@ static int Root_destroyRenderTarget_1(lua_State* L, Ogre::Root* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroyRenderTarget(name);
         return 0;
     }
@@ -534,7 +534,7 @@ int RootBinding::getRenderTarget(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::RenderTarget* result = self->getRenderTarget(name);
         pushObject<Ogre::RenderTarget>(L, result, RenderTargetBinding::getMetatableName());
         return 1;
@@ -589,7 +589,7 @@ int RootBinding::destroyRenderQueueInvocationSequence(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroyRenderQueueInvocationSequence(name);
         return 0;
     }
@@ -677,7 +677,7 @@ int RootBinding::hasMovableObjectFactory(lua_State* L)
     std::string error;
     try
     {
-        const char* typeName = luaL_checkstring(L, 2);
+        Ogre::String typeName = luaL_checkstring(L, 2);
         bool result = self->hasMovableObjectFactory(typeName);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;

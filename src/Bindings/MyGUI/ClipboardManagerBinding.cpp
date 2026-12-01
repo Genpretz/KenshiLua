@@ -24,8 +24,8 @@ int ClipboardManagerBinding::setClipboardData(lua_State* L)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
-        const char* _data = luaL_checkstring(L, 3);
+        std::string _type = luaL_checkstring(L, 2);
+        std::string _data = luaL_checkstring(L, 3);
         self->setClipboardData(_type, _data);
         return 0;
     }
@@ -43,7 +43,7 @@ int ClipboardManagerBinding::clearClipboardData(lua_State* L)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
+        std::string _type = luaL_checkstring(L, 2);
         self->clearClipboardData(_type);
         return 0;
     }
@@ -61,7 +61,7 @@ int ClipboardManagerBinding::getClipboardData(lua_State* L)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
+        std::string _type = luaL_checkstring(L, 2);
         std::string result = self->getClipboardData(_type);
         lua_pushlstring(L, result.c_str(), result.size());
         return 1;

@@ -48,7 +48,7 @@ static int Skeleton_createBone_1(lua_State* L, Ogre::Skeleton* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::OldBone* result = self->createBone(name);
         pushObject<Ogre::OldBone>(L, result, OldBoneBinding::getMetatableName());
         return 1;
@@ -86,7 +86,7 @@ static int Skeleton_createBone_3(lua_State* L, Ogre::Skeleton* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         unsigned short handle = (unsigned short)luaL_checkinteger(L, 3);
         Ogre::OldBone* result = self->createBone(name, handle);
         pushObject<Ogre::OldBone>(L, result, OldBoneBinding::getMetatableName());
@@ -154,7 +154,7 @@ static int Skeleton_getBone_0(lua_State* L, Ogre::Skeleton* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::OldBone* result = self->getBone(name);
         pushObject<Ogre::OldBone>(L, result, OldBoneBinding::getMetatableName());
         return 1;
@@ -202,7 +202,7 @@ int SkeletonBinding::hasBone(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->hasBone(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -280,7 +280,7 @@ static int Skeleton_getAnimation_0(lua_State* L, Ogre::Skeleton* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Animation* result = self->getAnimation(name);
         pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
         return 1;
@@ -389,7 +389,7 @@ int SkeletonBinding::addLinkedSkeletonAnimationSource(lua_State* L)
     std::string error;
     try
     {
-        const char* skelName = luaL_checkstring(L, 2);
+        Ogre::String skelName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::Real scale = (Ogre::Real)luaL_checknumber(L, 3);
@@ -466,7 +466,7 @@ int SkeletonBinding::createAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Real length = (Ogre::Real)luaL_checknumber(L, 3);
         Ogre::Animation* result = self->createAnimation(name, length);
         pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
@@ -486,7 +486,7 @@ int SkeletonBinding::hasAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->hasAnimation(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -505,7 +505,7 @@ int SkeletonBinding::removeAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->removeAnimation(name);
         return 0;
     }

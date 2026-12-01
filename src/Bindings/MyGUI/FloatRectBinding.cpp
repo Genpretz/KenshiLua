@@ -382,7 +382,7 @@ int FloatRectBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::types::TRect<float> result = MyGUI::types::TRect<float>::parse(_value);
         pushValue<MyGUI::types::TRect<float> >(L, result, FloatRectBinding::getMetatableName());
         return 1;

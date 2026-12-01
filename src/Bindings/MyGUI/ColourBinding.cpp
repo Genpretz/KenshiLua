@@ -172,7 +172,7 @@ int ColourBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::Colour result = MyGUI::Colour::parse(_value);
         pushValue<MyGUI::Colour>(L, result, ColourBinding::getMetatableName());
         return 1;
@@ -228,7 +228,7 @@ static int Colour_Colour_2(lua_State* L, int argc)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         MyGUI::Colour constructed = MyGUI::Colour(_value);
         pushValue<MyGUI::Colour>(L, constructed, ColourBinding::getMetatableName());
         return 1;

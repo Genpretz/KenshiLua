@@ -26,7 +26,7 @@ int LayerManagerBinding::attachToLayerNode(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         MyGUI::Widget* _item = MyGUIBindings::checkWidget<MyGUI::Widget>(L, 3);
         self->attachToLayerNode(_name, _item);
         return 0;
@@ -81,7 +81,7 @@ int LayerManagerBinding::isExist(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         bool result = self->isExist(_name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -100,8 +100,8 @@ int LayerManagerBinding::createLayerAt(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
-        const char* _type = luaL_checkstring(L, 3);
+        std::string _name = luaL_checkstring(L, 2);
+        std::string _type = luaL_checkstring(L, 3);
         size_t _index = (size_t)luaL_checkinteger(L, 4);
         MyGUI::ILayer* result = self->createLayerAt(_name, _type, _index);
         pushObject<MyGUI::ILayer>(L, result, ILayerBinding::getMetatableName());
@@ -122,7 +122,7 @@ int LayerManagerBinding::getByName(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool _throw = lua_toboolean(L, 3) != 0;

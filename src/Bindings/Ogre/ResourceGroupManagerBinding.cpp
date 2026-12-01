@@ -29,7 +29,7 @@ int ResourceGroupManagerBinding::createResourceGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool inGlobalPool = lua_toboolean(L, 3) != 0;
@@ -53,7 +53,7 @@ int ResourceGroupManagerBinding::initialiseResourceGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->initialiseResourceGroup(name);
         return 0;
     }
@@ -89,7 +89,7 @@ int ResourceGroupManagerBinding::prepareResourceGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool prepareMainResources = lua_toboolean(L, 3) != 0;
@@ -120,7 +120,7 @@ int ResourceGroupManagerBinding::loadResourceGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool loadMainResources = lua_toboolean(L, 3) != 0;
@@ -150,7 +150,7 @@ int ResourceGroupManagerBinding::isResourceGroupInitialised(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->isResourceGroupInitialised(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -169,7 +169,7 @@ int ResourceGroupManagerBinding::isResourceGroupLoaded(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->isResourceGroupLoaded(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -188,7 +188,7 @@ int ResourceGroupManagerBinding::resourceGroupExists(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->resourceGroupExists(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -208,11 +208,11 @@ int ResourceGroupManagerBinding::addResourceLocation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* locType = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String locType = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
-            const char* resGroup = luaL_checkstring(L, 4);
+            Ogre::String resGroup = luaL_checkstring(L, 4);
             if (argc >= 4)
             {
                 bool recursive = lua_toboolean(L, 5) != 0;
@@ -246,10 +246,10 @@ int ResourceGroupManagerBinding::resourceLocationExists(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* resGroup = luaL_checkstring(L, 3);
+            Ogre::String resGroup = luaL_checkstring(L, 3);
             bool result = self->resourceLocationExists(name, resGroup);
             lua_pushboolean(L, result ? 1 : 0);
             return 1;
@@ -272,8 +272,8 @@ int ResourceGroupManagerBinding::undeclareResource(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         self->undeclareResource(name, groupName);
         return 0;
     }
@@ -291,8 +291,8 @@ int ResourceGroupManagerBinding::resourceExists(lua_State* L)
     std::string error;
     try
     {
-        const char* group = luaL_checkstring(L, 2);
-        const char* filename = luaL_checkstring(L, 3);
+        Ogre::String group = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 3);
         bool result = self->resourceExists(group, filename);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -311,7 +311,7 @@ int ResourceGroupManagerBinding::resourceExistsInAnyGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         bool result = self->resourceExistsInAnyGroup(filename);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -330,7 +330,7 @@ int ResourceGroupManagerBinding::findGroupContainingResource(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         const Ogre::String& result = self->findGroupContainingResource(filename);
         lua_pushlstring(L, result.c_str(), result.size());
         return 1;
@@ -349,8 +349,8 @@ int ResourceGroupManagerBinding::resourceModifiedTime(lua_State* L)
     std::string error;
     try
     {
-        const char* group = luaL_checkstring(L, 2);
-        const char* filename = luaL_checkstring(L, 3);
+        Ogre::String group = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 3);
         time_t result = self->resourceModifiedTime(group, filename);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;
@@ -370,13 +370,13 @@ int ResourceGroupManagerBinding::deleteResource(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             if (argc >= 3)
             {
-                const char* locationPattern = luaL_checkstring(L, 4);
+                Ogre::String locationPattern = luaL_checkstring(L, 4);
                 self->deleteResource(filename, groupName, locationPattern);
                 return 0;
             }
@@ -401,13 +401,13 @@ int ResourceGroupManagerBinding::deleteMatchingResources(lua_State* L)
     std::string error;
     try
     {
-        const char* filePattern = luaL_checkstring(L, 2);
+        Ogre::String filePattern = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             if (argc >= 3)
             {
-                const char* locationPattern = luaL_checkstring(L, 4);
+                Ogre::String locationPattern = luaL_checkstring(L, 4);
                 self->deleteMatchingResources(filePattern, groupName, locationPattern);
                 return 0;
             }
@@ -431,7 +431,7 @@ int ResourceGroupManagerBinding::setWorldResourceGroupName(lua_State* L)
     std::string error;
     try
     {
-        const char* groupName = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 2);
         self->setWorldResourceGroupName(groupName);
         return 0;
     }
@@ -467,8 +467,8 @@ int ResourceGroupManagerBinding::linkWorldGeometryToResourceGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* group = luaL_checkstring(L, 2);
-        const char* worldGeometry = luaL_checkstring(L, 3);
+        Ogre::String group = luaL_checkstring(L, 2);
+        Ogre::String worldGeometry = luaL_checkstring(L, 3);
         Ogre::SceneManager* sceneManager = checkObject<Ogre::SceneManager>(L, 4, SceneManagerBinding::getMetatableName());
         self->linkWorldGeometryToResourceGroup(group, worldGeometry, sceneManager);
         return 0;
@@ -487,7 +487,7 @@ int ResourceGroupManagerBinding::unlinkWorldGeometryFromResourceGroup(lua_State*
     std::string error;
     try
     {
-        const char* group = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 2);
         self->unlinkWorldGeometryFromResourceGroup(group);
         return 0;
     }
@@ -505,7 +505,7 @@ int ResourceGroupManagerBinding::isResourceGroupInGlobalPool(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->isResourceGroupInGlobalPool(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;

@@ -438,7 +438,7 @@ int RenderTargetBinding::writeContentsToFile(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         self->writeContentsToFile(filename);
         return 0;
     }
@@ -456,8 +456,8 @@ int RenderTargetBinding::writeContentsToTimestampedFile(lua_State* L)
     std::string error;
     try
     {
-        const char* filenamePrefix = luaL_checkstring(L, 2);
-        const char* filenameSuffix = luaL_checkstring(L, 3);
+        Ogre::String filenamePrefix = luaL_checkstring(L, 2);
+        Ogre::String filenameSuffix = luaL_checkstring(L, 3);
         Ogre::String result = self->writeContentsToTimestampedFile(filenamePrefix, filenameSuffix);
         lua_pushlstring(L, result.c_str(), result.size());
         return 1;
@@ -639,7 +639,7 @@ int RenderTargetBinding::setFSAA(lua_State* L)
     try
     {
         Ogre::uint fsaa = (Ogre::uint)luaL_checkinteger(L, 2);
-        const char* fsaaHint = luaL_checkstring(L, 3);
+        Ogre::String fsaaHint = luaL_checkstring(L, 3);
         self->setFSAA(fsaa, fsaaHint);
         return 0;
     }

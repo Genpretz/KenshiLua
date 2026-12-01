@@ -30,8 +30,8 @@ int MaterialManagerBinding::create(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool isManual = lua_toboolean(L, 4) != 0;
@@ -58,10 +58,10 @@ int MaterialManagerBinding::getByName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             Ogre::SharedPtr<Ogre::Material> result = self->getByName(name, groupName);
             pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
             return 1;
@@ -260,7 +260,7 @@ int MaterialManagerBinding::setActiveScheme(lua_State* L)
     std::string error;
     try
     {
-        const char* schemeName = luaL_checkstring(L, 2);
+        Ogre::String schemeName = luaL_checkstring(L, 2);
         self->setActiveScheme(schemeName);
         return 0;
     }

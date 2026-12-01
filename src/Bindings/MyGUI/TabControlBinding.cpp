@@ -209,7 +209,7 @@ int TabControlBinding::insertItemAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         MyGUI::TabItem* result = self->insertItemAt(_index, _name);
         MyGUIBindings::pushWidget(L, result);
         return 1;
@@ -229,7 +229,7 @@ int TabControlBinding::insertItem(lua_State* L)
     try
     {
         MyGUI::TabItem* _to = MyGUIBindings::checkWidget<MyGUI::TabItem>(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         MyGUI::TabItem* result = self->insertItem(_to, _name);
         MyGUIBindings::pushWidget(L, result);
         return 1;
@@ -248,7 +248,7 @@ int TabControlBinding::addItem(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         MyGUI::TabItem* result = self->addItem(_name);
         MyGUIBindings::pushWidget(L, result);
         return 1;
@@ -377,7 +377,7 @@ int TabControlBinding::findItemIndexWith(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         size_t result = self->findItemIndexWith(_name);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;
@@ -396,7 +396,7 @@ int TabControlBinding::findItemWith(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         MyGUI::TabItem* result = self->findItemWith(_name);
         MyGUIBindings::pushWidget(L, result);
         return 1;
@@ -543,7 +543,7 @@ int TabControlBinding::setItemNameAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setItemNameAt(_index, _name);
         return 0;
     }
@@ -562,7 +562,7 @@ int TabControlBinding::setItemName(lua_State* L)
     try
     {
         MyGUI::TabItem* _item = MyGUIBindings::checkWidget<MyGUI::TabItem>(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setItemName(_item, _name);
         return 0;
     }

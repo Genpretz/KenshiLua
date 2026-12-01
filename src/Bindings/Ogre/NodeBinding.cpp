@@ -65,7 +65,7 @@ int NodeBinding::setName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->setName(name);
         return 0;
     }

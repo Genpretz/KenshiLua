@@ -44,7 +44,7 @@ int MenuItemBinding::setCaption(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        MyGUI::UString _value = luaL_checkstring(L, 2);
         self->setCaption(_value);
         return 0;
     }
@@ -62,7 +62,7 @@ int MenuItemBinding::setFontName(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setFontName(_value);
         return 0;
     }
@@ -98,7 +98,7 @@ int MenuItemBinding::setItemName(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        MyGUI::UString _value = luaL_checkstring(L, 2);
         self->setItemName(_value);
         return 0;
     }
@@ -151,7 +151,7 @@ int MenuItemBinding::setItemId(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setItemId(_value);
         return 0;
     }

@@ -115,7 +115,7 @@ int ButtonBinding::setImageResource(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         self->setImageResource(_name);
         return 0;
     }
@@ -133,7 +133,7 @@ int ButtonBinding::setImageGroup(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         self->setImageGroup(_name);
         return 0;
     }
@@ -151,7 +151,7 @@ int ButtonBinding::setImageName(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         self->setImageName(_name);
         return 0;
     }

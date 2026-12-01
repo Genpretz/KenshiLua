@@ -84,13 +84,13 @@ int ManualObjectBinding::begin(lua_State* L)
     std::string error;
     try
     {
-        const char* materialName = luaL_checkstring(L, 2);
+        Ogre::String materialName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::RenderOperation::OperationType opType = (Ogre::RenderOperation::OperationType)luaL_checkinteger(L, 3);
             if (argc >= 3)
             {
-                const char* groupName = luaL_checkstring(L, 4);
+                Ogre::String groupName = luaL_checkstring(L, 4);
                 self->begin(materialName, opType, groupName);
                 return 0;
             }
@@ -635,10 +635,10 @@ int ManualObjectBinding::setMaterialName(lua_State* L)
     try
     {
         size_t subIndex = (size_t)luaL_checkinteger(L, 2);
-        const char* name = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
-            const char* group = luaL_checkstring(L, 4);
+            Ogre::String group = luaL_checkstring(L, 4);
             self->setMaterialName(subIndex, name, group);
             return 0;
         }
@@ -660,10 +660,10 @@ int ManualObjectBinding::convertToMesh(lua_State* L)
     std::string error;
     try
     {
-        const char* meshName = luaL_checkstring(L, 2);
+        Ogre::String meshName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             Ogre::SharedPtr<Ogre::Mesh> result = self->convertToMesh(meshName, groupName);
             pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
             return 1;

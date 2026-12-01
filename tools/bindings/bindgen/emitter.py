@@ -1237,7 +1237,10 @@ class Renderer:
             lines.append("%s %s = (%s)luaL_checknumber(L, %d);" % (local, name, local, idx))
         elif strategy == "string":
             spec = self.config.strings.get(ref.detail) or next(iter(self.config.strings.values()))
-            lines.append("const char* %s = %s;" % (name, spec["read"].format(idx=idx)))
+            # A string class parameter gets a local of that class, so overload resolution sees the
+            # declared type: a const char* would prefer a bool overload over std::string.
+            declared = "const char*" if ref.detail == "const char*" else local
+            lines.append("%s %s = %s;" % (declared, name, spec["read"].format(idx=idx)))
         elif strategy == "table":
             spec = self.config.tables[ref.detail]
             lines.append("%s %s;" % (cpp03(ref.detail), name))

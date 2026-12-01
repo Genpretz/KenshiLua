@@ -29,8 +29,8 @@ int ResourceManagerBinding::createResource(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool isManual = lua_toboolean(L, 4) != 0;
@@ -110,7 +110,7 @@ static int ResourceManager_unload_0(lua_State* L, Ogre::ResourceManager* self, i
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->unload(name);
         return 0;
     }
@@ -174,7 +174,7 @@ static int ResourceManager_remove_1(lua_State* L, Ogre::ResourceManager* self, i
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->remove(name);
         return 0;
     }
@@ -246,10 +246,10 @@ int ResourceManagerBinding::getResourceByName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             Ogre::SharedPtr<Ogre::Resource> result = self->getResourceByName(name, groupName);
             pushValue<Ogre::SharedPtr<Ogre::Resource> >(L, result, ResourcePtrBinding::getMetatableName());
             return 1;
@@ -291,7 +291,7 @@ static int ResourceManager_resourceExists_0(lua_State* L, Ogre::ResourceManager*
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->resourceExists(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -340,8 +340,8 @@ int ResourceManagerBinding::prepare(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool isManual = lua_toboolean(L, 4) != 0;
@@ -368,8 +368,8 @@ int ResourceManagerBinding::load(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool isManual = lua_toboolean(L, 4) != 0;

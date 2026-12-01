@@ -244,7 +244,7 @@ int FloatPointBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::types::TPoint<float> result = MyGUI::types::TPoint<float>::parse(_value);
         pushValue<MyGUI::types::TPoint<float> >(L, result, FloatPointBinding::getMetatableName());
         return 1;

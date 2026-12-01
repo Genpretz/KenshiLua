@@ -209,7 +209,7 @@ int MultiListBoxBinding::insertColumnAt(lua_State* L)
     try
     {
         size_t _column = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             int _width = (int)luaL_checkinteger(L, 4);
@@ -234,7 +234,7 @@ int MultiListBoxBinding::addColumn(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             int _width = (int)luaL_checkinteger(L, 3);
@@ -313,7 +313,7 @@ int MultiListBoxBinding::setColumnNameAt(lua_State* L)
     try
     {
         size_t _column = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setColumnNameAt(_column, _name);
         return 0;
     }
@@ -469,7 +469,7 @@ int MultiListBoxBinding::insertItemAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->insertItemAt(_index, _name);
         return 0;
     }
@@ -487,7 +487,7 @@ int MultiListBoxBinding::addItem(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         self->addItem(_name);
         return 0;
     }
@@ -560,7 +560,7 @@ int MultiListBoxBinding::setItemNameAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setItemNameAt(_index, _name);
         return 0;
     }
@@ -670,7 +670,7 @@ int MultiListBoxBinding::setSubItemNameAt(lua_State* L)
     {
         size_t _column = (size_t)luaL_checkinteger(L, 2);
         size_t _index = (size_t)luaL_checkinteger(L, 3);
-        const char* _name = luaL_checkstring(L, 4);
+        MyGUI::UString _name = luaL_checkstring(L, 4);
         self->setSubItemNameAt(_column, _index, _name);
         return 0;
     }
@@ -709,7 +709,7 @@ int MultiListBoxBinding::findSubItemWith(lua_State* L)
     try
     {
         size_t _column = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         size_t result = self->findSubItemWith(_column, _name);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;

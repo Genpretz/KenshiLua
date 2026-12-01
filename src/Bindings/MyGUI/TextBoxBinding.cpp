@@ -82,7 +82,7 @@ int TextBoxBinding::setCaption(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        MyGUI::UString _value = luaL_checkstring(L, 2);
         self->setCaption(_value);
         return 0;
     }
@@ -118,7 +118,7 @@ int TextBoxBinding::setFontName(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setFontName(_value);
         return 0;
     }
@@ -262,7 +262,7 @@ int TextBoxBinding::setCaptionWithReplacing(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setCaptionWithReplacing(_value);
         return 0;
     }

@@ -208,7 +208,7 @@ static int Material_getNumLodLevels_0(lua_State* L, Ogre::Material* self, int ar
     std::string error;
     try
     {
-        const char* schemeName = luaL_checkstring(L, 2);
+        Ogre::String schemeName = luaL_checkstring(L, 2);
         unsigned short result = self->getNumLodLevels(schemeName);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;
@@ -257,13 +257,13 @@ int MaterialBinding::clone(lua_State* L)
     std::string error;
     try
     {
-        const char* newName = luaL_checkstring(L, 2);
+        Ogre::String newName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool changeGroup = lua_toboolean(L, 3) != 0;
             if (argc >= 3)
             {
-                const char* newGroup = luaL_checkstring(L, 4);
+                Ogre::String newGroup = luaL_checkstring(L, 4);
                 Ogre::SharedPtr<Ogre::Material> result = self->clone(newName, changeGroup, newGroup);
                 pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
                 return 1;

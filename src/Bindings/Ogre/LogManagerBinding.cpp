@@ -29,7 +29,7 @@ int LogManagerBinding::createLog(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool defaultLog = lua_toboolean(L, 3) != 0;
@@ -69,7 +69,7 @@ int LogManagerBinding::getLog(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Log* result = self->getLog(name);
         pushObject<Ogre::Log>(L, result, LogBinding::getMetatableName());
         return 1;
@@ -124,7 +124,7 @@ static int LogManager_destroyLog_1(lua_State* L, Ogre::LogManager* self, int arg
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroyLog(name);
         return 0;
     }
@@ -170,7 +170,7 @@ static int LogManager_logMessage_0(lua_State* L, Ogre::LogManager* self, int arg
     std::string error;
     try
     {
-        const char* message = luaL_checkstring(L, 2);
+        Ogre::String message = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::LogMessageLevel lml = (Ogre::LogMessageLevel)luaL_checkinteger(L, 3);
@@ -200,7 +200,7 @@ static int LogManager_logMessage_1(lua_State* L, Ogre::LogManager* self, int arg
     try
     {
         Ogre::LogMessageLevel lml = (Ogre::LogMessageLevel)luaL_checkinteger(L, 2);
-        const char* message = luaL_checkstring(L, 3);
+        Ogre::String message = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool maskDebug = lua_toboolean(L, 4) != 0;

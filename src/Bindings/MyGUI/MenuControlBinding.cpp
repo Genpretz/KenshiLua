@@ -100,13 +100,13 @@ int MenuControlBinding::insertItemAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             MyGUI::MenuItemType _type = MyGUI::MenuItemType((MyGUI::MenuItemType::Enum)luaL_checkinteger(L, 4));
             if (argc >= 4)
             {
-                const char* _id = luaL_checkstring(L, 5);
+                std::string _id = luaL_checkstring(L, 5);
                 MyGUI::MenuItem* result = self->insertItemAt(_index, _name, _type, _id);
                 MyGUIBindings::pushWidget(L, result);
                 return 1;
@@ -135,13 +135,13 @@ int MenuControlBinding::insertItem(lua_State* L)
     try
     {
         MyGUI::MenuItem* _to = MyGUIBindings::checkWidget<MyGUI::MenuItem>(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             MyGUI::MenuItemType _type = MyGUI::MenuItemType((MyGUI::MenuItemType::Enum)luaL_checkinteger(L, 4));
             if (argc >= 4)
             {
-                const char* _id = luaL_checkstring(L, 5);
+                std::string _id = luaL_checkstring(L, 5);
                 MyGUI::MenuItem* result = self->insertItem(_to, _name, _type, _id);
                 MyGUIBindings::pushWidget(L, result);
                 return 1;
@@ -169,13 +169,13 @@ int MenuControlBinding::addItem(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             MyGUI::MenuItemType _type = MyGUI::MenuItemType((MyGUI::MenuItemType::Enum)luaL_checkinteger(L, 3));
             if (argc >= 3)
             {
-                const char* _id = luaL_checkstring(L, 4);
+                std::string _id = luaL_checkstring(L, 4);
                 MyGUI::MenuItem* result = self->addItem(_name, _type, _id);
                 MyGUIBindings::pushWidget(L, result);
                 return 1;
@@ -312,7 +312,7 @@ int MenuControlBinding::findItemWith(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         MyGUI::MenuItem* result = self->findItemWith(_name);
         MyGUIBindings::pushWidget(L, result);
         return 1;
@@ -368,7 +368,7 @@ int MenuControlBinding::setItemIdAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _id = luaL_checkstring(L, 3);
+        std::string _id = luaL_checkstring(L, 3);
         self->setItemIdAt(_index, _id);
         return 0;
     }
@@ -387,7 +387,7 @@ int MenuControlBinding::setItemId(lua_State* L)
     try
     {
         MyGUI::MenuItem* _item = MyGUIBindings::checkWidget<MyGUI::MenuItem>(L, 2);
-        const char* _id = luaL_checkstring(L, 3);
+        std::string _id = luaL_checkstring(L, 3);
         self->setItemId(_item, _id);
         return 0;
     }
@@ -443,7 +443,7 @@ int MenuControlBinding::getItemById(lua_State* L)
     std::string error;
     try
     {
-        const char* _id = luaL_checkstring(L, 2);
+        std::string _id = luaL_checkstring(L, 2);
         MyGUI::MenuItem* result = self->getItemById(_id);
         MyGUIBindings::pushWidget(L, result);
         return 1;
@@ -463,7 +463,7 @@ int MenuControlBinding::findItemById(lua_State* L)
     std::string error;
     try
     {
-        const char* _id = luaL_checkstring(L, 2);
+        std::string _id = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool _recursive = lua_toboolean(L, 3) != 0;
@@ -489,7 +489,7 @@ int MenuControlBinding::getItemIndexById(lua_State* L)
     std::string error;
     try
     {
-        const char* _id = luaL_checkstring(L, 2);
+        std::string _id = luaL_checkstring(L, 2);
         size_t result = self->getItemIndexById(_id);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;
@@ -509,7 +509,7 @@ int MenuControlBinding::setItemNameAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setItemNameAt(_index, _name);
         return 0;
     }
@@ -528,7 +528,7 @@ int MenuControlBinding::setItemName(lua_State* L)
     try
     {
         MyGUI::MenuItem* _item = MyGUIBindings::checkWidget<MyGUI::MenuItem>(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setItemName(_item, _name);
         return 0;
     }
@@ -584,7 +584,7 @@ int MenuControlBinding::findItemIndexWith(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         size_t result = self->findItemIndexWith(_name);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;

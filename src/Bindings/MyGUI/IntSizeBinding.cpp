@@ -244,7 +244,7 @@ int IntSizeBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::types::TSize<int> result = MyGUI::types::TSize<int>::parse(_value);
         pushValue<MyGUI::types::TSize<int> >(L, result, IntSizeBinding::getMetatableName());
         return 1;

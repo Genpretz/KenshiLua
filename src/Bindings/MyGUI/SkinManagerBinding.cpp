@@ -24,7 +24,7 @@ int SkinManagerBinding::isExist(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         bool result = self->isExist(_name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -61,7 +61,7 @@ int SkinManagerBinding::setDefaultSkin(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setDefaultSkin(_value);
         return 0;
     }

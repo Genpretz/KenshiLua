@@ -32,10 +32,10 @@ int MeshManagerBinding::getByName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             Ogre::SharedPtr<Ogre::Mesh> result = self->getByName(name, groupName);
             pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
             return 1;
@@ -59,8 +59,8 @@ int MeshManagerBinding::create(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool isManual = lua_toboolean(L, 4) != 0;
@@ -87,8 +87,8 @@ int MeshManagerBinding::prepare(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String filename = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             Ogre::HardwareBuffer::Usage vertexBufferUsage = (Ogre::HardwareBuffer::Usage)luaL_checkinteger(L, 4);
@@ -136,8 +136,8 @@ int MeshManagerBinding::load(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String filename = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             Ogre::HardwareBuffer::Usage vertexBufferUsage = (Ogre::HardwareBuffer::Usage)luaL_checkinteger(L, 4);
@@ -184,8 +184,8 @@ int MeshManagerBinding::createManual(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         Ogre::SharedPtr<Ogre::Mesh> result = self->createManual(name, groupName);
         pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
         return 1;
@@ -205,8 +205,8 @@ int MeshManagerBinding::createPlane(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         Ogre::Plane plane = *checkObject<Ogre::Plane>(L, 4, PlaneBinding::getMetatableName());
         Ogre::Real width = (Ogre::Real)luaL_checknumber(L, 5);
         Ogre::Real height = (Ogre::Real)luaL_checknumber(L, 6);
@@ -307,8 +307,8 @@ int MeshManagerBinding::createCurvedIllusionPlane(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         Ogre::Plane plane = *checkObject<Ogre::Plane>(L, 4, PlaneBinding::getMetatableName());
         Ogre::Real width = (Ogre::Real)luaL_checknumber(L, 5);
         Ogre::Real height = (Ogre::Real)luaL_checknumber(L, 6);
@@ -425,8 +425,8 @@ int MeshManagerBinding::createCurvedPlane(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
         Ogre::Plane plane = *checkObject<Ogre::Plane>(L, 4, PlaneBinding::getMetatableName());
         Ogre::Real width = (Ogre::Real)luaL_checknumber(L, 5);
         Ogre::Real height = (Ogre::Real)luaL_checknumber(L, 6);

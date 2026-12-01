@@ -26,14 +26,14 @@ static int Gui_createWidgetT_0(lua_State* L, MyGUI::Gui* self, int argc)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
-        const char* _skin = luaL_checkstring(L, 3);
+        std::string _type = luaL_checkstring(L, 2);
+        std::string _skin = luaL_checkstring(L, 3);
         MyGUI::types::TCoord<int> _coord = *checkObject<MyGUI::types::TCoord<int> >(L, 4, IntCoordBinding::getMetatableName());
         MyGUI::Align _align = MyGUI::Align((MyGUI::Align::Enum)luaL_checkinteger(L, 5));
-        const char* _layer = luaL_checkstring(L, 6);
+        std::string _layer = luaL_checkstring(L, 6);
         if (argc >= 6)
         {
-            const char* _name = luaL_checkstring(L, 7);
+            std::string _name = luaL_checkstring(L, 7);
             MyGUI::Widget* result = self->createWidgetT(_type, _skin, _coord, _align, _layer, _name);
             MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);
             MyGUIBindings::pushWidget(L, result);
@@ -57,17 +57,17 @@ static int Gui_createWidgetT_1(lua_State* L, MyGUI::Gui* self, int argc)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
-        const char* _skin = luaL_checkstring(L, 3);
+        std::string _type = luaL_checkstring(L, 2);
+        std::string _skin = luaL_checkstring(L, 3);
         int _left = (int)luaL_checkinteger(L, 4);
         int _top = (int)luaL_checkinteger(L, 5);
         int _width = (int)luaL_checkinteger(L, 6);
         int _height = (int)luaL_checkinteger(L, 7);
         MyGUI::Align _align = MyGUI::Align((MyGUI::Align::Enum)luaL_checkinteger(L, 8));
-        const char* _layer = luaL_checkstring(L, 9);
+        std::string _layer = luaL_checkstring(L, 9);
         if (argc >= 9)
         {
-            const char* _name = luaL_checkstring(L, 10);
+            std::string _name = luaL_checkstring(L, 10);
             MyGUI::Widget* result = self->createWidgetT(_type, _skin, _left, _top, _width, _height, _align, _layer, _name);
             MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);
             MyGUIBindings::pushWidget(L, result);
@@ -103,14 +103,14 @@ static int Gui_createWidgetRealT_0(lua_State* L, MyGUI::Gui* self, int argc)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
-        const char* _skin = luaL_checkstring(L, 3);
+        std::string _type = luaL_checkstring(L, 2);
+        std::string _skin = luaL_checkstring(L, 3);
         MyGUI::types::TCoord<float> _coord = *checkObject<MyGUI::types::TCoord<float> >(L, 4, FloatCoordBinding::getMetatableName());
         MyGUI::Align _align = MyGUI::Align((MyGUI::Align::Enum)luaL_checkinteger(L, 5));
-        const char* _layer = luaL_checkstring(L, 6);
+        std::string _layer = luaL_checkstring(L, 6);
         if (argc >= 6)
         {
-            const char* _name = luaL_checkstring(L, 7);
+            std::string _name = luaL_checkstring(L, 7);
             MyGUI::Widget* result = self->createWidgetRealT(_type, _skin, _coord, _align, _layer, _name);
             MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);
             MyGUIBindings::pushWidget(L, result);
@@ -134,17 +134,17 @@ static int Gui_createWidgetRealT_1(lua_State* L, MyGUI::Gui* self, int argc)
     std::string error;
     try
     {
-        const char* _type = luaL_checkstring(L, 2);
-        const char* _skin = luaL_checkstring(L, 3);
+        std::string _type = luaL_checkstring(L, 2);
+        std::string _skin = luaL_checkstring(L, 3);
         float _left = (float)luaL_checknumber(L, 4);
         float _top = (float)luaL_checknumber(L, 5);
         float _width = (float)luaL_checknumber(L, 6);
         float _height = (float)luaL_checknumber(L, 7);
         MyGUI::Align _align = MyGUI::Align((MyGUI::Align::Enum)luaL_checkinteger(L, 8));
-        const char* _layer = luaL_checkstring(L, 9);
+        std::string _layer = luaL_checkstring(L, 9);
         if (argc >= 9)
         {
-            const char* _name = luaL_checkstring(L, 10);
+            std::string _name = luaL_checkstring(L, 10);
             MyGUI::Widget* result = self->createWidgetRealT(_type, _skin, _left, _top, _width, _height, _align, _layer, _name);
             MyGUIBindings::trackCreatedWidget(L, result, _type, _skin);
             MyGUIBindings::pushWidget(L, result);
@@ -224,7 +224,7 @@ static int Gui_findWidgetT_0(lua_State* L, MyGUI::Gui* self, int argc)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool _throw = lua_toboolean(L, 3) != 0;
@@ -249,8 +249,8 @@ static int Gui_findWidgetT_1(lua_State* L, MyGUI::Gui* self, int argc)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
-        const char* _prefix = luaL_checkstring(L, 3);
+        std::string _name = luaL_checkstring(L, 2);
+        std::string _prefix = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool _throw = lua_toboolean(L, 4) != 0;

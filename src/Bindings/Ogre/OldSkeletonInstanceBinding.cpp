@@ -67,7 +67,7 @@ int OldSkeletonInstanceBinding::addLinkedSkeletonAnimationSource(lua_State* L)
     std::string error;
     try
     {
-        const char* skelName = luaL_checkstring(L, 2);
+        Ogre::String skelName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::Real scale = (Ogre::Real)luaL_checknumber(L, 3);

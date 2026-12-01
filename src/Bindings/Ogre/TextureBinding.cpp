@@ -193,7 +193,7 @@ int TextureBinding::setFSAA(lua_State* L)
     try
     {
         Ogre::uint fsaa = (Ogre::uint)luaL_checkinteger(L, 2);
-        const char* fsaaHint = luaL_checkstring(L, 3);
+        Ogre::String fsaaHint = luaL_checkstring(L, 3);
         bool explicitResolve = lua_toboolean(L, 4) != 0;
         self->setFSAA(fsaa, fsaaHint, explicitResolve);
         return 0;

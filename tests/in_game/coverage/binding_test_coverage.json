@@ -674,7 +674,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 5,
+        "cases": 6,
         "covered_members": [
           "createWidgetT",
           "destroyWidget",
@@ -5648,7 +5648,7 @@
       "baseline_cases": 187,
       "classes": 54,
       "covered_members": 111,
-      "handwritten_cases": 105,
+      "handwritten_cases": 106,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",

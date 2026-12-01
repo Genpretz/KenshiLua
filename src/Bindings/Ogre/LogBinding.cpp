@@ -100,7 +100,7 @@ int LogBinding::logMessage(lua_State* L)
     std::string error;
     try
     {
-        const char* message = luaL_checkstring(L, 2);
+        Ogre::String message = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::LogMessageLevel lml = (Ogre::LogMessageLevel)luaL_checkinteger(L, 3);

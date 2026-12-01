@@ -382,7 +382,7 @@ int IntRectBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::types::TRect<int> result = MyGUI::types::TRect<int>::parse(_value);
         pushValue<MyGUI::types::TRect<int> >(L, result, IntRectBinding::getMetatableName());
         return 1;

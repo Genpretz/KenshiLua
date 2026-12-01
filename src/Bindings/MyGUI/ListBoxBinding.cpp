@@ -65,7 +65,7 @@ int ListBoxBinding::insertItemAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->insertItemAt(_index, _name);
         return 0;
     }
@@ -83,7 +83,7 @@ int ListBoxBinding::addItem(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         self->addItem(_name);
         return 0;
     }
@@ -155,7 +155,7 @@ int ListBoxBinding::findItemIndexWith(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        MyGUI::UString _name = luaL_checkstring(L, 2);
         size_t result = self->findItemIndexWith(_name);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;
@@ -246,7 +246,7 @@ int ListBoxBinding::setItemNameAt(lua_State* L)
     try
     {
         size_t _index = (size_t)luaL_checkinteger(L, 2);
-        const char* _name = luaL_checkstring(L, 3);
+        MyGUI::UString _name = luaL_checkstring(L, 3);
         self->setItemNameAt(_index, _name);
         return 0;
     }

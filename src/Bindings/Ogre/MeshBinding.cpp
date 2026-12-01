@@ -52,7 +52,7 @@ static int Mesh_createSubMesh_1(lua_State* L, Ogre::Mesh* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::SubMesh* result = self->createSubMesh(name);
         pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
         return 1;
@@ -81,7 +81,7 @@ int MeshBinding::nameSubMesh(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::ushort index = (Ogre::ushort)luaL_checkinteger(L, 3);
         self->nameSubMesh(name, index);
         return 0;
@@ -100,7 +100,7 @@ int MeshBinding::unnameSubMesh(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->unnameSubMesh(name);
         return 0;
     }
@@ -136,7 +136,7 @@ static int Mesh_getSubMesh_0(lua_State* L, Ogre::Mesh* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::SubMesh* result = self->getSubMesh(name);
         pushObject<Ogre::SubMesh>(L, result, SubMeshBinding::getMetatableName());
         return 1;
@@ -184,7 +184,7 @@ static int Mesh_destroySubMesh_0(lua_State* L, Ogre::Mesh* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroySubMesh(name);
         return 0;
     }
@@ -231,10 +231,10 @@ int MeshBinding::clone(lua_State* L)
     std::string error;
     try
     {
-        const char* newName = luaL_checkstring(L, 2);
+        Ogre::String newName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* newGroup = luaL_checkstring(L, 3);
+            Ogre::String newGroup = luaL_checkstring(L, 3);
             Ogre::SharedPtr<Ogre::Mesh> result = self->clone(newName, newGroup);
             pushValue<Ogre::SharedPtr<Ogre::Mesh> >(L, result, MeshPtrBinding::getMetatableName());
             return 1;
@@ -311,7 +311,7 @@ int MeshBinding::setSkeletonName(lua_State* L)
     std::string error;
     try
     {
-        const char* skelName = luaL_checkstring(L, 2);
+        Ogre::String skelName = luaL_checkstring(L, 2);
         self->setSkeletonName(skelName);
         return 0;
     }
@@ -418,7 +418,7 @@ int MeshBinding::setLodStrategyName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->setLodStrategyName(name);
         return 0;
     }
@@ -491,7 +491,7 @@ int MeshBinding::updateManualLodLevel(lua_State* L)
     try
     {
         Ogre::ushort index = (Ogre::ushort)luaL_checkinteger(L, 2);
-        const char* meshName = luaL_checkstring(L, 3);
+        Ogre::String meshName = luaL_checkstring(L, 3);
         self->updateManualLodLevel(index, meshName);
         return 0;
     }
@@ -921,7 +921,7 @@ static int Mesh_getAnimation_0(lua_State* L, Ogre::Mesh* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Animation* result = self->getAnimation(name);
         pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
         return 1;
@@ -1007,7 +1007,7 @@ int MeshBinding::createPose(lua_State* L)
         Ogre::ushort target = (Ogre::ushort)luaL_checkinteger(L, 2);
         if (argc >= 2)
         {
-            const char* name = luaL_checkstring(L, 3);
+            Ogre::String name = luaL_checkstring(L, 3);
             Ogre::Pose* result = self->createPose(target, name);
             pushObject<Ogre::Pose>(L, result, PoseBinding::getMetatableName());
             return 1;
@@ -1048,7 +1048,7 @@ static int Mesh_getPose_0(lua_State* L, Ogre::Mesh* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Pose* result = self->getPose(name);
         pushObject<Ogre::Pose>(L, result, PoseBinding::getMetatableName());
         return 1;
@@ -1096,7 +1096,7 @@ static int Mesh_removePose_0(lua_State* L, Ogre::Mesh* self, int argc)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->removePose(name);
         return 0;
     }
@@ -1159,7 +1159,7 @@ int MeshBinding::createAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Real length = (Ogre::Real)luaL_checknumber(L, 3);
         Ogre::Animation* result = self->createAnimation(name, length);
         pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
@@ -1179,7 +1179,7 @@ int MeshBinding::hasAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->hasAnimation(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -1198,7 +1198,7 @@ int MeshBinding::removeAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->removeAnimation(name);
         return 0;
     }

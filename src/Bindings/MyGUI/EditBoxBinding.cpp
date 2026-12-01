@@ -267,7 +267,7 @@ int EditBoxBinding::setCaption(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        MyGUI::UString _value = luaL_checkstring(L, 2);
         self->setCaption(_value);
         return 0;
     }
@@ -303,7 +303,7 @@ int EditBoxBinding::setOnlyText(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        MyGUI::UString _value = luaL_checkstring(L, 2);
         self->setOnlyText(_value);
         return 0;
     }
@@ -430,7 +430,7 @@ int EditBoxBinding::insertText(lua_State* L)
     std::string error;
     try
     {
-        const char* _text = luaL_checkstring(L, 2);
+        MyGUI::UString _text = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             size_t _index = (size_t)luaL_checkinteger(L, 3);
@@ -454,7 +454,7 @@ int EditBoxBinding::addText(lua_State* L)
     std::string error;
     try
     {
-        const char* _text = luaL_checkstring(L, 2);
+        MyGUI::UString _text = luaL_checkstring(L, 2);
         self->addText(_text);
         return 0;
     }
@@ -641,7 +641,7 @@ static int EditBox_setPasswordChar_0(lua_State* L, MyGUI::EditBox* self, int arg
     std::string error;
     try
     {
-        const char* _char = luaL_checkstring(L, 2);
+        MyGUI::UString _char = luaL_checkstring(L, 2);
         self->setPasswordChar(_char);
         return 0;
     }
@@ -1136,7 +1136,7 @@ int EditBoxBinding::setFontName(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        std::string _value = luaL_checkstring(L, 2);
         self->setFontName(_value);
         return 0;
     }

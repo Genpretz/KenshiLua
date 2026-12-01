@@ -244,7 +244,7 @@ int FloatSizeBinding::parse(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 1);
+        std::string _value = luaL_checkstring(L, 1);
         MyGUI::types::TSize<float> result = MyGUI::types::TSize<float>::parse(_value);
         pushValue<MyGUI::types::TSize<float> >(L, result, FloatSizeBinding::getMetatableName());
         return 1;

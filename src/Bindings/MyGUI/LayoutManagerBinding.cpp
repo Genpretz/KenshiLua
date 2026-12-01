@@ -26,10 +26,10 @@ int LayoutManagerBinding::loadLayout(lua_State* L)
     std::string error;
     try
     {
-        const char* _file = luaL_checkstring(L, 2);
+        std::string _file = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* _prefix = luaL_checkstring(L, 3);
+            std::string _prefix = luaL_checkstring(L, 3);
             if (argc >= 3)
             {
                 MyGUI::Widget* _parent = lua_isnoneornil(L, 4) ? nullptr : MyGUIBindings::checkWidget<MyGUI::Widget>(L, 4);
@@ -103,7 +103,7 @@ int LayoutManagerBinding::isExist(lua_State* L)
     std::string error;
     try
     {
-        const char* _name = luaL_checkstring(L, 2);
+        std::string _name = luaL_checkstring(L, 2);
         bool result = self->isExist(_name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;

@@ -79,10 +79,10 @@ int SubMeshBinding::setMaterialName(lua_State* L)
     std::string error;
     try
     {
-        const char* matName = luaL_checkstring(L, 2);
+        Ogre::String matName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             self->setMaterialName(matName, groupName);
             return 0;
         }
@@ -156,8 +156,8 @@ int SubMeshBinding::addTextureAlias(lua_State* L)
     std::string error;
     try
     {
-        const char* aliasName = luaL_checkstring(L, 2);
-        const char* textureName = luaL_checkstring(L, 3);
+        Ogre::String aliasName = luaL_checkstring(L, 2);
+        Ogre::String textureName = luaL_checkstring(L, 3);
         self->addTextureAlias(aliasName, textureName);
         return 0;
     }
@@ -175,7 +175,7 @@ int SubMeshBinding::removeTextureAlias(lua_State* L)
     std::string error;
     try
     {
-        const char* aliasName = luaL_checkstring(L, 2);
+        Ogre::String aliasName = luaL_checkstring(L, 2);
         self->removeTextureAlias(aliasName);
         return 0;
     }
@@ -355,7 +355,7 @@ int SubMeshBinding::clone(lua_State* L)
     std::string error;
     try
     {
-        const char* newName = luaL_checkstring(L, 2);
+        Ogre::String newName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             Ogre::Mesh* parentMesh = lua_isnoneornil(L, 3) ? nullptr : checkObject<Ogre::Mesh>(L, 3, MeshBinding::getMetatableName());

@@ -102,7 +102,7 @@ int SceneManagerBinding::createCamera(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
             bool notShadowCaster = lua_toboolean(L, 3) != 0;
@@ -370,10 +370,10 @@ static int SceneManager_createEntity_0(lua_State* L, Ogre::SceneManager* self, i
     std::string error;
     try
     {
-        const char* meshName = luaL_checkstring(L, 2);
+        Ogre::String meshName = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             if (argc >= 3)
             {
                 Ogre::SceneMemoryMgrTypes sceneType = (Ogre::SceneMemoryMgrTypes)luaL_checkinteger(L, 4);
@@ -585,7 +585,7 @@ int SceneManagerBinding::prepareWorldGeometry(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         self->prepareWorldGeometry(filename);
         return 0;
     }
@@ -603,7 +603,7 @@ int SceneManagerBinding::setWorldGeometry(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         self->setWorldGeometry(filename);
         return 0;
     }
@@ -621,7 +621,7 @@ int SceneManagerBinding::estimateWorldGeometry(lua_State* L)
     std::string error;
     try
     {
-        const char* filename = luaL_checkstring(L, 2);
+        Ogre::String filename = luaL_checkstring(L, 2);
         size_t result = self->estimateWorldGeometry(filename);
         lua_pushinteger(L, (lua_Integer)result);
         return 1;
@@ -640,7 +640,7 @@ int SceneManagerBinding::hasOption(lua_State* L)
     std::string error;
     try
     {
-        const char* strKey = luaL_checkstring(L, 2);
+        Ogre::String strKey = luaL_checkstring(L, 2);
         bool result = self->hasOption(strKey);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -771,7 +771,7 @@ int SceneManagerBinding::setSkyPlane(lua_State* L)
     {
         bool enable = lua_toboolean(L, 2) != 0;
         Ogre::Plane plane = *checkObject<Ogre::Plane>(L, 3, PlaneBinding::getMetatableName());
-        const char* materialName = luaL_checkstring(L, 4);
+        Ogre::String materialName = luaL_checkstring(L, 4);
         if (argc >= 4)
         {
             Ogre::Real scale = (Ogre::Real)luaL_checknumber(L, 5);
@@ -792,7 +792,7 @@ int SceneManagerBinding::setSkyPlane(lua_State* L)
                                 int ysegments = (int)luaL_checkinteger(L, 10);
                                 if (argc >= 10)
                                 {
-                                    const char* groupName = luaL_checkstring(L, 11);
+                                    Ogre::String groupName = luaL_checkstring(L, 11);
                                     self->setSkyPlane(enable, plane, materialName, scale, tiling, drawFirst, bow, xsegments, ysegments, groupName);
                                     return 0;
                                 }
@@ -887,7 +887,7 @@ int SceneManagerBinding::setSkyBox(lua_State* L)
     try
     {
         bool enable = lua_toboolean(L, 2) != 0;
-        const char* materialName = luaL_checkstring(L, 3);
+        Ogre::String materialName = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             Ogre::Real distance = (Ogre::Real)luaL_checknumber(L, 4);
@@ -900,7 +900,7 @@ int SceneManagerBinding::setSkyBox(lua_State* L)
                     checkQuaternion(L, 6, orientation);
                     if (argc >= 6)
                     {
-                        const char* groupName = luaL_checkstring(L, 7);
+                        Ogre::String groupName = luaL_checkstring(L, 7);
                         self->setSkyBox(enable, materialName, distance, drawFirst, orientation, groupName);
                         return 0;
                     }
@@ -986,7 +986,7 @@ int SceneManagerBinding::setSkyDome(lua_State* L)
     try
     {
         bool enable = lua_toboolean(L, 2) != 0;
-        const char* materialName = luaL_checkstring(L, 3);
+        Ogre::String materialName = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             Ogre::Real curvature = (Ogre::Real)luaL_checknumber(L, 4);
@@ -1014,7 +1014,7 @@ int SceneManagerBinding::setSkyDome(lua_State* L)
                                         int ysegments_keep = (int)luaL_checkinteger(L, 11);
                                         if (argc >= 11)
                                         {
-                                            const char* groupName = luaL_checkstring(L, 12);
+                                            Ogre::String groupName = luaL_checkstring(L, 12);
                                             self->setSkyDome(enable, materialName, curvature, tiling, distance, drawFirst, orientation, xsegments, ysegments, ysegments_keep, groupName);
                                             return 0;
                                         }
@@ -1288,7 +1288,7 @@ int SceneManagerBinding::createAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Real length = (Ogre::Real)luaL_checknumber(L, 3);
         Ogre::Animation* result = self->createAnimation(name, length);
         pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
@@ -1308,7 +1308,7 @@ int SceneManagerBinding::getAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         Ogre::Animation* result = self->getAnimation(name);
         pushObject<Ogre::Animation>(L, result, AnimationBinding::getMetatableName());
         return 1;
@@ -1327,7 +1327,7 @@ int SceneManagerBinding::hasAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->hasAnimation(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -1346,7 +1346,7 @@ int SceneManagerBinding::destroyAnimation(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroyAnimation(name);
         return 0;
     }
@@ -1364,7 +1364,7 @@ int SceneManagerBinding::createAnimationState(lua_State* L)
     std::string error;
     try
     {
-        const char* animName = luaL_checkstring(L, 2);
+        Ogre::String animName = luaL_checkstring(L, 2);
         Ogre::AnimationState* result = self->createAnimationState(animName);
         pushObject<Ogre::AnimationState>(L, result, AnimationStateBinding::getMetatableName());
         return 1;
@@ -1383,7 +1383,7 @@ int SceneManagerBinding::getAnimationState(lua_State* L)
     std::string error;
     try
     {
-        const char* animName = luaL_checkstring(L, 2);
+        Ogre::String animName = luaL_checkstring(L, 2);
         Ogre::AnimationState* result = self->getAnimationState(animName);
         pushObject<Ogre::AnimationState>(L, result, AnimationStateBinding::getMetatableName());
         return 1;
@@ -1402,7 +1402,7 @@ int SceneManagerBinding::hasAnimationState(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->hasAnimationState(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -1421,7 +1421,7 @@ int SceneManagerBinding::destroyAnimationState(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroyAnimationState(name);
         return 0;
     }
@@ -1836,7 +1836,7 @@ int SceneManagerBinding::setShadowTextureCasterMaterial(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->setShadowTextureCasterMaterial(name);
         return 0;
     }
@@ -1926,7 +1926,7 @@ int SceneManagerBinding::hasStaticGeometry(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         bool result = self->hasStaticGeometry(name);
         lua_pushboolean(L, result ? 1 : 0);
         return 1;
@@ -1945,7 +1945,7 @@ int SceneManagerBinding::destroyStaticGeometry(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         self->destroyStaticGeometry(name);
         return 0;
     }
@@ -1964,9 +1964,9 @@ int SceneManagerBinding::createInstanceManager(lua_State* L)
     std::string error;
     try
     {
-        const char* customName = luaL_checkstring(L, 2);
-        const char* meshName = luaL_checkstring(L, 3);
-        const char* groupName = luaL_checkstring(L, 4);
+        Ogre::String customName = luaL_checkstring(L, 2);
+        Ogre::String meshName = luaL_checkstring(L, 3);
+        Ogre::String groupName = luaL_checkstring(L, 4);
         Ogre::InstanceManager::InstancingTechnique technique = (Ogre::InstanceManager::InstancingTechnique)luaL_checkinteger(L, 5);
         size_t numInstancesPerBatch = (size_t)luaL_checkinteger(L, 6);
         if (argc >= 6)
@@ -2090,9 +2090,9 @@ int SceneManagerBinding::getNumInstancesPerBatch(lua_State* L)
     std::string error;
     try
     {
-        const char* meshName = luaL_checkstring(L, 2);
-        const char* groupName = luaL_checkstring(L, 3);
-        const char* materialName = luaL_checkstring(L, 4);
+        Ogre::String meshName = luaL_checkstring(L, 2);
+        Ogre::String groupName = luaL_checkstring(L, 3);
+        Ogre::String materialName = luaL_checkstring(L, 4);
         Ogre::InstanceManager::InstancingTechnique technique = (Ogre::InstanceManager::InstancingTechnique)luaL_checkinteger(L, 5);
         size_t numInstancesPerBatch = (size_t)luaL_checkinteger(L, 6);
         if (argc >= 6)
@@ -2127,8 +2127,8 @@ int SceneManagerBinding::createInstancedEntity(lua_State* L)
     std::string error;
     try
     {
-        const char* materialName = luaL_checkstring(L, 2);
-        const char* managerName = luaL_checkstring(L, 3);
+        Ogre::String materialName = luaL_checkstring(L, 2);
+        Ogre::String managerName = luaL_checkstring(L, 3);
         Ogre::InstancedEntity* result = self->createInstancedEntity(materialName, managerName);
         pushObject<Ogre::InstancedEntity>(L, result, InstancedEntityBinding::getMetatableName());
         return 1;
@@ -2165,7 +2165,7 @@ int SceneManagerBinding::createMovableObject(lua_State* L)
     std::string error;
     try
     {
-        const char* typeName = luaL_checkstring(L, 2);
+        Ogre::String typeName = luaL_checkstring(L, 2);
         Ogre::ObjectMemoryManager* objectMemMgr = checkObject<Ogre::ObjectMemoryManager>(L, 3, ObjectMemoryManagerBinding::getMetatableName());
         Ogre::MovableObject* result = self->createMovableObject(typeName, objectMemMgr);
         OgreBindings::pushMovableObject(L, result);
@@ -2223,7 +2223,7 @@ static int SceneManager_destroyMovableObject_1(lua_State* L, Ogre::SceneManager*
     try
     {
         Ogre::MovableObject* m = checkObject<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName());
-        const char* typeName = luaL_checkstring(L, 3);
+        Ogre::String typeName = luaL_checkstring(L, 3);
         self->destroyMovableObject(m, typeName);
         return 0;
     }
@@ -2287,7 +2287,7 @@ int SceneManagerBinding::extractAllMovableObjectsByType(lua_State* L)
     std::string error;
     try
     {
-        const char* typeName = luaL_checkstring(L, 2);
+        Ogre::String typeName = luaL_checkstring(L, 2);
         self->extractAllMovableObjectsByType(typeName);
         return 0;
     }

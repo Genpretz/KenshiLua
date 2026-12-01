@@ -135,7 +135,7 @@ int WindowBinding::setCaption(lua_State* L)
     std::string error;
     try
     {
-        const char* _value = luaL_checkstring(L, 2);
+        MyGUI::UString _value = luaL_checkstring(L, 2);
         self->setCaption(_value);
         return 0;
     }

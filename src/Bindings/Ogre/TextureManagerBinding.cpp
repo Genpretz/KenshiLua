@@ -31,8 +31,8 @@ int TextureManagerBinding::create(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             bool isManual = lua_toboolean(L, 4) != 0;
@@ -59,10 +59,10 @@ int TextureManagerBinding::getByName(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
+        Ogre::String name = luaL_checkstring(L, 2);
         if (argc >= 2)
         {
-            const char* groupName = luaL_checkstring(L, 3);
+            Ogre::String groupName = luaL_checkstring(L, 3);
             Ogre::SharedPtr<Ogre::Texture> result = self->getByName(name, groupName);
             pushValue<Ogre::SharedPtr<Ogre::Texture> >(L, result, TexturePtrBinding::getMetatableName());
             return 1;
@@ -86,8 +86,8 @@ int TextureManagerBinding::prepare(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             Ogre::TextureType texType = (Ogre::TextureType)luaL_checkinteger(L, 4);
@@ -149,8 +149,8 @@ int TextureManagerBinding::load(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         if (argc >= 3)
         {
             Ogre::TextureType texType = (Ogre::TextureType)luaL_checkinteger(L, 4);
@@ -212,8 +212,8 @@ int TextureManagerBinding::loadImage(lua_State* L)
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         Ogre::Image* img = checkObject<Ogre::Image>(L, 4, ImageBinding::getMetatableName());
         if (argc >= 4)
         {
@@ -275,8 +275,8 @@ static int TextureManager_createManual_0(lua_State* L, Ogre::TextureManager* sel
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         Ogre::TextureType texType = (Ogre::TextureType)luaL_checkinteger(L, 4);
         Ogre::uint width = (Ogre::uint)luaL_checkinteger(L, 5);
         Ogre::uint height = (Ogre::uint)luaL_checkinteger(L, 6);
@@ -300,8 +300,8 @@ static int TextureManager_createManual_1(lua_State* L, Ogre::TextureManager* sel
     std::string error;
     try
     {
-        const char* name = luaL_checkstring(L, 2);
-        const char* group = luaL_checkstring(L, 3);
+        Ogre::String name = luaL_checkstring(L, 2);
+        Ogre::String group = luaL_checkstring(L, 3);
         Ogre::TextureType texType = (Ogre::TextureType)luaL_checkinteger(L, 4);
         Ogre::uint width = (Ogre::uint)luaL_checkinteger(L, 5);
         Ogre::uint height = (Ogre::uint)luaL_checkinteger(L, 6);
