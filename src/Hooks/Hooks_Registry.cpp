@@ -1049,6 +1049,18 @@ namespace KenshiLua
         { "ManagementScreen::addMessage",                                         InstallHook_ManagementScreen_addMessage },
         { "TitleScreen::loadGame",                                                InstallHook_TitleScreen_loadGame },
 
+        // Inventory layouts' _NV_setupSections (Hooks_InventoryLayouts.cpp)
+        { "AnimalInventoryLayout::_NV_setupSections",                            InstallHook_AnimalInventoryLayout_NV_setupSections },
+        { "BackpackInventoryLayout::_NV_setupSections",                          InstallHook_BackpackInventoryLayout_NV_setupSections },
+        { "BuildingContainerInventoryLayout::_NV_setupSections",                 InstallHook_BuildingContainerInventoryLayout_NV_setupSections },
+        { "BuildInventoryLayout::_NV_setupSections",                             InstallHook_BuildInventoryLayout_NV_setupSections },
+        { "CharacterInventoryLayout::_NV_setupSections",                         InstallHook_CharacterInventoryLayout_NV_setupSections },
+        { "CraftingInventoryLayout::_NV_setupSections",                          InstallHook_CraftingInventoryLayout_NV_setupSections },
+        { "FurnaceInventoryLayout::_NV_setupSections",                           InstallHook_FurnaceInventoryLayout_NV_setupSections },
+        { "LimbsInventoryLayout::_NV_setupSections",                             InstallHook_LimbsInventoryLayout_NV_setupSections },
+        { "ResearchBuildingInventoryLayout::_NV_setupSections",                  InstallHook_ResearchBuildingInventoryLayout_NV_setupSections },
+        { "TraderInventoryLayout::_NV_setupSections",                            InstallHook_TraderInventoryLayout_NV_setupSections },
+
         // NewGameOptionsWindow.h
         { "NewGameOptionsWindow::_CONSTRUCTOR",                                InstallHook_NewGameOptionsWindow_CONSTRUCTOR },
         { "NewGameOptionsWindow::_DESTRUCTOR",                                 InstallHook_NewGameOptionsWindow_DESTRUCTOR },

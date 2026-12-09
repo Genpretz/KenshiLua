@@ -20,5 +20,6 @@ public:
 
     static int setCapacity(lua_State* L);
     static int setupSections(lua_State* L);
+    static int _NV_setupSections(lua_State* L);
 };
 }

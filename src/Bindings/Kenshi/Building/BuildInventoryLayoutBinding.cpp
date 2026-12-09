@@ -11,6 +11,7 @@
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include <MyGUI.h>
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -317,8 +318,6 @@ int BuildInventoryLayoutBinding::setupSections(lua_State* L)
 
 int BuildInventoryLayoutBinding::_NV_setupSections(lua_State* L)
 {
-    // KenshiLib.lib contains only BuildInventoryLayout_setupSections_PLACEHOLDER.
-    // Preserve the published Lua alias by dispatching through the virtual method.
     BuildInventoryLayout* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "BuildInventoryLayout is nil");
 
@@ -332,7 +331,7 @@ int BuildInventoryLayoutBinding::_NV_setupSections(lua_State* L)
     Inventory* inventory = testObject<Inventory>(L, 4, InventoryBinding::getMetatableName());
     if (!inventory) inventory = (Inventory*)lua_touserdata(L, 4);
 
-    instance->setupSections(inventoryGUI, *sections, inventory);
+    PlaceholderFunction<void (*)(BuildInventoryLayout*, InventoryGUI*, SectionsMap&, Inventory*)>(&BuildInventoryLayout_setupSections_PLACEHOLDER)(instance, inventoryGUI, *sections, inventory);
     return 0;
 }
 

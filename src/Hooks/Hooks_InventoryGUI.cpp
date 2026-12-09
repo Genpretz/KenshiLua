@@ -14,8 +14,6 @@
 //     overloaded; overloads are not hooked
 //   InventoryGUI::FenceCallbackData::_CONSTRUCTOR
 //     declaration has no importable _CONSTRUCTOR export
-//   BackpackInventoryLayout::_NV_setupSections
-//     KenshiLib exposes only a placeholder export, not the declared member
 // ---------------------------------------------------------------------------
 
 static InventoryIcon* (*InventoryIcon_CONSTRUCTOR_orig)(InventoryIcon*, Item*, const MyGUI::types::TPoint<int>&, MyGUI::Widget*) = NULL;

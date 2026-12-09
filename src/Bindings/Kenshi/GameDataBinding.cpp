@@ -11,6 +11,7 @@
 #include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Kenshi/Util/OgreVectorBinding.h"
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -503,25 +504,45 @@ int GameDataBinding::addDeletedInstance(lua_State* L)
     return 0;
 }
 
+// Overloads: storeHandleList(ogre_unordered_set<hand> handle, string _name) and
+// storeHandleList(lektor<hand> handle, string _name).
 int GameDataBinding::storeHandleList(lua_State* L)
 {
-    // Only the lektor<hand> overload is exported. The ogre_unordered_set<hand>
-    // overload has only GameData_storeHandleList_PLACEHOLDER in KenshiLib.lib.
+    typedef OgreUnorderedSetBinding<hand> HandSetBinding;
+    typedef LektorValueBinding<hand> HandListBinding;
     GameData* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GameData is nil");
 
-    lektor<hand>* handle = LektorValueBinding<hand>::getInstance(L, 2);
-    if (!handle) return luaL_error(L, "Argument 2 to storeHandleList must be lektor<hand>");
+    HandSetBinding::SetType* handleSet = testObject<HandSetBinding::SetType>(L, 2, HandSetBinding::getMetatableName());
+    lektor<hand>* handleList = handleSet ? NULL : testObject<lektor<hand> >(L, 2, HandListBinding::getMetatableName());
+    if (!handleSet && !handleList) return luaL_argerror(L, 2, "ogre_unordered_set<hand> or lektor<hand> expected");
     const std::string name = luaL_checkstring(L, 3);
-    instance->storeHandleList(*handle, name);
+    if (handleSet)
+        PlaceholderFunction<void (*)(GameData*, const HandSetBinding::SetType&, const std::string&)>(&GameData_storeHandleList_PLACEHOLDER)(instance, *handleSet, name);
+    else
+        instance->storeHandleList(*handleList, name);
     return 0;
 }
 
-/*
-KenshiLib export note:
-  line 99: the ogre_unordered_set<hand> getHandleList(...) overload is unavailable (KenshiLib.lib contains only GameData_getHandleList_PLACEHOLDER)
-  line 100: the lektor<hand> getHandleList(...) overload is exported but is not currently bound
-*/
+// Overloads: getHandleList(ogre_unordered_set<hand> out, string _name) and
+// getHandleList(lektor<hand> out, string _name).
+int GameDataBinding::getHandleList(lua_State* L)
+{
+    typedef OgreUnorderedSetBinding<hand> HandSetBinding;
+    typedef LektorValueBinding<hand> HandListBinding;
+    GameData* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "GameData is nil");
+
+    HandSetBinding::SetType* outSet = testObject<HandSetBinding::SetType>(L, 2, HandSetBinding::getMetatableName());
+    lektor<hand>* outList = outSet ? NULL : testObject<lektor<hand> >(L, 2, HandListBinding::getMetatableName());
+    if (!outSet && !outList) return luaL_argerror(L, 2, "ogre_unordered_set<hand> or lektor<hand> expected");
+    const std::string name = luaL_checkstring(L, 3);
+    if (outSet)
+        PlaceholderFunction<void (*)(GameData*, HandSetBinding::SetType&, const std::string&)>(&GameData_getHandleList_PLACEHOLDER)(instance, *outSet, name);
+    else
+        instance->getHandleList(*outList, name);
+    return 0;
+}
 
 int GameDataBinding::storeHandle(lua_State* L)
 {
@@ -817,6 +838,7 @@ void GameDataBinding::registerBinding(lua_State* L)
         { "loadFromFile", GameDataBinding::loadFromFile },
         { "saveToFile", GameDataBinding::saveToFile },
         { "storeHandleList", GameDataBinding::storeHandleList },
+        { "getHandleList", GameDataBinding::getHandleList },
         { "storeHandle", GameDataBinding::storeHandle },
         { "getHandle", GameDataBinding::getHandle },
         { "updateFrom", GameDataBinding::updateFrom },

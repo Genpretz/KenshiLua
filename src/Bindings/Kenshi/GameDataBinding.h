@@ -25,6 +25,7 @@ public:
     static int loadFromFile(lua_State* L);
     static int saveToFile(lua_State* L);
     static int storeHandleList(lua_State* L);
+    static int getHandleList(lua_State* L);
     static int storeHandle(lua_State* L);
     static int getHandle(lua_State* L);
     static int updateFrom(lua_State* L);

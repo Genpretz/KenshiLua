@@ -36,5 +36,6 @@ public:
     static int notifyListChangePosition(lua_State* L);
     static int notifyListSelectAccept(lua_State* L);
     static int closeWindow(lua_State* L);
+    static int setRecentFolders(lua_State* L);
 };
 }

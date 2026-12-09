@@ -9,6 +9,7 @@
 #include "Bindings/MyGUI/MyGUIBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include <MyGUI.h>
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -65,10 +66,24 @@ int ResearchBuildingInventoryLayoutBinding::setupSections(lua_State* L)
     return 0;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 15: void _NV_setupSections(...) - direct/non-virtual call unavailable (KenshiLib.lib contains only ResearchBuildingInventoryLayout_setupSections_PLACEHOLDER)
-*/
+int ResearchBuildingInventoryLayoutBinding::_NV_setupSections(lua_State* L)
+{
+    ResearchBuildingInventoryLayout* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "ResearchBuildingInventoryLayout is nil");
+
+    InventoryGUI* inventoryGUI = testObject<InventoryGUI>(L, 2, InventoryGUIBinding::getMetatableName());
+    if (!inventoryGUI) inventoryGUI = (InventoryGUI*)lua_touserdata(L, 2);
+
+    SectionsMap* sections = testObject<SectionsMap>(L, 3, "std::map<std::string, InventorySectionGUI*>");
+    if (!sections) sections = (SectionsMap*)lua_touserdata(L, 3);
+    if (!sections) return luaL_error(L, "Argument 3 to _NV_setupSections must be a valid std::map<std::string, InventorySectionGUI*> or lightuserdata");
+
+    Inventory* inventory = testObject<Inventory>(L, 4, InventoryBinding::getMetatableName());
+    if (!inventory) inventory = (Inventory*)lua_touserdata(L, 4);
+
+    PlaceholderFunction<void (*)(ResearchBuildingInventoryLayout*, InventoryGUI*, SectionsMap&, Inventory*)>(&ResearchBuildingInventoryLayout_setupSections_PLACEHOLDER)(instance, inventoryGUI, *sections, inventory);
+    return 0;
+}
 
 int ResearchBuildingInventoryLayoutBinding::gc(lua_State* L)
 {
@@ -93,6 +108,7 @@ void ResearchBuildingInventoryLayoutBinding::registerBinding(lua_State* L)
     static const luaL_Reg methods[] = {
         { "getResearchButton", ResearchBuildingInventoryLayoutBinding::getResearchButton },
         { "setupSections", ResearchBuildingInventoryLayoutBinding::setupSections },
+        { "_NV_setupSections", ResearchBuildingInventoryLayoutBinding::_NV_setupSections },
         { 0, 0 }
     };
 

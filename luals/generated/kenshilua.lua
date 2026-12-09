@@ -24,10 +24,12 @@
 ---| "ActivePlatoon::_NV_addActiveObject"
 ---| "ActivePlatoon::_NV_removeObject"
 ---| "ActivePlatoon::setSquadLeader"
+---| "AnimalInventoryLayout::_NV_setupSections"
 ---| "AppearanceManager::_CONSTRUCTOR"
 ---| "Armour::_CONSTRUCTOR"
 ---| "BackpackInventoryLayout::_CONSTRUCTOR"
 ---| "BackpackInventoryLayout::_DESTRUCTOR"
+---| "BackpackInventoryLayout::_NV_setupSections"
 ---| "Bounty::_CONSTRUCTOR"
 ---| "BountyManager::_CONSTRUCTOR"
 ---| "BountyManager::assignBountyForCrimes"
@@ -37,6 +39,7 @@
 ---| "BountyManager::notifyStartPrisonSentence"
 ---| "BountyManager::setCrime"
 ---| "BountyManager::unfairAddToBounty"
+---| "BuildInventoryLayout::_NV_setupSections"
 ---| "BuildModeWindow::confirm"
 ---| "Building::_CONSTRUCTOR"
 ---| "Building::_NV_addConstructionProgress"
@@ -62,6 +65,7 @@
 ---| "Building::destroyDoors"
 ---| "Building::setFloorVisibility"
 ---| "Building::setResidentSquad"
+---| "BuildingContainerInventoryLayout::_NV_setupSections"
 ---| "CampaignInstance::_NV_addToCampaign"
 ---| "CampaignInstance::_NV_lossEvent"
 ---| "CampaignInstance::_NV_removeFromCampaign"
@@ -144,6 +148,7 @@
 ---| "CharacterAnimal::_NV_setupInventorySections"
 ---| "CharacterAnimal::_NV_sheatheWeapon"
 ---| "CharacterHuman::_CONSTRUCTOR"
+---| "CharacterInventoryLayout::_NV_setupSections"
 ---| "CharacterStatsWindow::BuildStats"
 ---| "CharacterStatsWindow::Stat::_DESTRUCTOR"
 ---| "CharacterStatsWindow::Stat::operator="
@@ -184,6 +189,7 @@
 ---| "CraftingBuilding::addFinishedCraftItem"
 ---| "CraftingBuilding::destroyProductionItem"
 ---| "CraftingBuilding::notifyCraftFailiure"
+---| "CraftingInventoryLayout::_NV_setupSections"
 ---| "Crossbow::_CONSTRUCTOR"
 ---| "Damages::_CONSTRUCTOR"
 ---| "DataPanelLine::_DESTRUCTOR"
@@ -496,6 +502,7 @@
 ---| "ForgottenGUI::widgetHasMouse"
 ---| "FurnaceBuilding::_CONSTRUCTOR"
 ---| "FurnaceBuilding::_NV_operate"
+---| "FurnaceInventoryLayout::_NV_setupSections"
 ---| "GUIWindow::_NV_autoChangeSelectedObject"
 ---| "GUIWindow::_NV_getHeight"
 ---| "GUIWindow::_NV_getHeightReal"
@@ -642,6 +649,7 @@
 ---| "Item::_NV_notifyTheftFrom"
 ---| "LightBuilding::_CONSTRUCTOR"
 ---| "LimbsInventoryLayout::_CONSTRUCTOR"
+---| "LimbsInventoryLayout::_NV_setupSections"
 ---| "LockedArmour::_CONSTRUCTOR"
 ---| "MainBarGUI::_CONSTRUCTOR"
 ---| "MainBarGUI::_DESTRUCTOR"
@@ -897,6 +905,7 @@
 ---| "Research::stopResearch"
 ---| "ResearchBuilding::_CONSTRUCTOR"
 ---| "ResearchBuilding::_NV_operate"
+---| "ResearchBuildingInventoryLayout::_NV_setupSections"
 ---| "RobotLimbs::_CONSTRUCTOR"
 ---| "RootObject::_CONSTRUCTOR"
 ---| "RootObjectBase::_CONSTRUCTOR"
@@ -930,6 +939,7 @@
 ---| "Town::_CONSTRUCTOR"
 ---| "Town::_NV_loadFromSerialise"
 ---| "TownBase::_CONSTRUCTOR"
+---| "TraderInventoryLayout::_NV_setupSections"
 ---| "TurretBuilding::_CONSTRUCTOR"
 ---| "TurretBuilding::_NV_operate"
 ---| "TurretBuilding::aimAt"
@@ -7846,7 +7856,8 @@ taskPriority = {
 --- Serializes record attributes, references, and instances to disk file.
 ---@field saveToFile fun(self: GameData, path: string): boolean
 --- Serializes a set of runtime entity handles into record string lists.
----@field storeHandleList fun(self: GameData, arg1: Lektor<hand>, arg2: string)
+---@field storeHandleList fun(self: GameData, arg1: Lektor<hand>|OgreUnorderedSet<hand>, arg2: string)
+---@field getHandleList fun(self: GameData, arg1: Lektor<hand>|OgreUnorderedSet<hand>, arg2: string)
 --- Serializes a runtime `hand` entity handle into record attributes by storing its instance ID and target pointer.
 ---@field storeHandle fun(self: GameData, handle: hand, _name: string, redirect?: boolean)
 --- Deserializes a runtime `hand` entity handle from stored record attributes.
@@ -8277,6 +8288,7 @@ taskPriority = {
 ---@field notifyMouseWheel fun(self: TraderInventoryLayout, widget: MyGUI.Widget|nil, relative: integer)
 --- Read-only. The backing MyGUI ScrollView.
 ---@field scrollBackpack MyGUI.ScrollView|nil
+---@field resize fun(self: TraderInventoryLayout, arg1: StdMap<string, InventorySectionGUI>, arg2: Inventory)
 
 --- Subclass of BuildInventoryLayout specialized for smelting furnaces and item incinerators, configuring input disposal sections.
 ---@class FurnaceInventoryLayout : BuildInventoryLayout
@@ -8620,11 +8632,13 @@ taskPriority = {
 ---@field rot table
 --- Map of itemType state categories to their serialized GameData state blocks.
 ---@field states OgreUnorderedMap<integer, GameData>
+---@field getAllStates fun(self: GameSaveState): OgreUnorderedMap<integer, GameData>
 
 --- Represents a placed object or building instance in the world save or mod data, storing reference ID, world position, and orientation.
 ---@class ObjectInstance
 --- Copies transform and instance properties from another ObjectInstance into this instance.
 ---@field operator_assign fun(self: ObjectInstance, arg1: ObjectInstance): ObjectInstance
+---@field updateInstancedObjectAttachedDatas fun(self: ObjectInstance, arg1: OgreUnorderedMap<integer, GameData>)
 --- Mod index that originally created this object instance.
 ---@field created integer
 --- Mod index that last modified this object instance.
@@ -13347,6 +13361,7 @@ taskPriority = {
 ---@field processIdleAnims fun(self: AnimationClass, list: Lektor<AnimationData>, requirements: AnimationRequirement, frameTIME: number)
 --- Blends breathing, fidgets, and weapon swaying for combat ready stances.
 ---@field processCombatIdleAnims fun(self: AnimationClass, list: Lektor<AnimationData>, requirements: AnimationRequirement, frameTIME: number, weightLimit: number)
+---@field processActionAnims fun(self: AnimationClass, arg1: BoostUnorderedMap<string, AnimationData>, arg2: AnimationRequirement): boolean
 --- Cached character stance, movement speed, weapon held, and injury state flags.
 ---@field animationRequirements AnimationRequirement
 --- Character cosmetic appearance, skeletal proportions, and body morph target controller.
@@ -19627,6 +19642,7 @@ taskPriority = {
 ---@field notifyListSelectAccept fun(self: OpenSaveFileDialog, _sender?: MyGUI.ListBox, _index: integer)
 --- Closes the file dialog window.
 ---@field closeWindow fun(self: OpenSaveFileDialog, _sender?: MyGUI.Window, _name: string)
+---@field setRecentFolders fun(self: OpenSaveFileDialog, arg1: string[])
 --- Path string of the folder currently navigated by the dialog.
 ---@field currentFolder string
 --- The MyGUI ComboBox widget allowing directory selection and path navigation.

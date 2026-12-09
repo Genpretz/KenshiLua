@@ -1133,7 +1133,7 @@ Skipped methods needing manual binding:
 
   line 240: Ogre::SharedPtr<Ogre::Material> getTerrainMaterial_DX11(...) - static method
 
-  line 241: std::string getBiomeTextureArrayData(...) - unavailable (KenshiLib.lib contains only ZoneMap_getBiomeTextureArrayData_PLACEHOLDER)
+  line 241: std::string getBiomeTextureArrayData(...) - static method
 
   line 242: Ogre::SharedPtr<Ogre::Texture> createTextureArray(...) - static method
 

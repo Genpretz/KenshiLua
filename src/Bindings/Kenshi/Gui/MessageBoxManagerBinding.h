@@ -20,7 +20,7 @@ public:
 
     static int hideMessageBox(lua_State* L);
     static int hasModalMessage(lua_State* L);
-    // Unavailable: KenshiLib.lib contains only MessageBoxManager_createMessageBox_PLACEHOLDER.
+    // Unbound: the MyGUI::delegates::IDelegate1<int>* callback needs a Lua-owned delegate that outlives the call.
     // static int createMessageBox(lua_State* L);
     static int removeMessageBox(lua_State* L);
 };

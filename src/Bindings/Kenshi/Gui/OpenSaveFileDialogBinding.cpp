@@ -9,6 +9,7 @@
 #include "Bindings/MyGUI/ComboBoxBinding.h"
 #include "Bindings/MyGUI/ListBoxBinding.h"
 #include "Bindings/MyGUI/WindowBinding.h"
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -318,10 +319,25 @@ int OpenSaveFileDialogBinding::closeWindow(lua_State* L)
     return 0;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 24: void setRecentFolders(...) - unavailable (KenshiLib.lib contains only OpenSaveFileDialog_setRecentFolders_PLACEHOLDER)
-*/
+int OpenSaveFileDialogBinding::setRecentFolders(lua_State* L)
+{
+    OpenSaveFileDialog* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "OpenSaveFileDialog is nil");
+
+    luaL_checktype(L, 2, LUA_TTABLE);
+    Ogre::vector<std::string>::type listFolders;
+    int len = (int)lua_objlen(L, 2);
+    for (int i = 1; i <= len; ++i)
+    {
+        lua_rawgeti(L, 2, i);
+        if (!lua_isstring(L, -1))
+            return luaL_error(L, "Argument 2 to setRecentFolders must be a table of strings (element %d is %s)", i, luaL_typename(L, -1));
+        listFolders.push_back(lua_tostring(L, -1));
+        lua_pop(L, 1);
+    }
+    PlaceholderFunction<void (*)(OpenSaveFileDialog*, const Ogre::vector<std::string>::type&)>(&OpenSaveFileDialog_setRecentFolders_PLACEHOLDER)(instance, listFolders);
+    return 0;
+}
 
 int OpenSaveFileDialogBinding::gc(lua_State* L)
 {
@@ -362,6 +378,7 @@ void OpenSaveFileDialogBinding::registerBinding(lua_State* L)
         { "notifyListChangePosition", OpenSaveFileDialogBinding::notifyListChangePosition },
         { "notifyListSelectAccept", OpenSaveFileDialogBinding::notifyListSelectAccept },
         { "closeWindow", OpenSaveFileDialogBinding::closeWindow },
+        { "setRecentFolders", OpenSaveFileDialogBinding::setRecentFolders },
         { 0, 0 }
     };
 

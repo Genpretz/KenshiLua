@@ -14550,6 +14550,31 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "AnimalInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
         }
       ],
       "parent_binding": "InventoryLayoutBinding",
@@ -18238,6 +18263,28 @@
             ],
             "returns": [],
             "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "AnimationClassBinding::processActionAnims",
+          "name": "processActionAnims",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "BoostUnorderedMap<string, AnimationData>"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "AnimationRequirement"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ]
           },
           "static": false
         }
@@ -23247,6 +23294,31 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "BackpackInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
         }
       ],
       "parent_binding": "GenericFixedInventoryLayoutBinding",
@@ -25928,23 +26000,22 @@
           "signature": {
             "params": [
               {
-                "name": "inventoryGUI",
+                "name": "arg1",
                 "optional": false,
                 "type": "InventoryGUI|lightuserdata"
               },
               {
-                "name": "sections",
+                "name": "arg2",
                 "optional": false,
                 "type": "SectionsMap|lightuserdata"
               },
               {
-                "name": "inventory",
+                "name": "arg3",
                 "optional": false,
                 "type": "Inventory|lightuserdata"
               }
             ],
-            "returns": [],
-            "type_source": "header"
+            "returns": []
           },
           "static": false
         },
@@ -30480,6 +30551,31 @@
             ],
             "returns": [],
             "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "BuildingContainerInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI|lightuserdata"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "SectionsMap|lightuserdata"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory|lightuserdata"
+              }
+            ],
+            "returns": []
           },
           "static": false
         }
@@ -46363,6 +46459,31 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "CharacterInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
         }
       ],
       "parent_binding": "InventoryLayoutBinding",
@@ -52983,23 +53104,22 @@
           "signature": {
             "params": [
               {
-                "name": "inventoryGUI",
+                "name": "arg1",
                 "optional": false,
                 "type": "InventoryGUI|lightuserdata"
               },
               {
-                "name": "sections",
+                "name": "arg2",
                 "optional": false,
                 "type": "SectionsMap|lightuserdata"
               },
               {
-                "name": "inventory",
+                "name": "arg3",
                 "optional": false,
                 "type": "Inventory|lightuserdata"
               }
             ],
-            "returns": [],
-            "type_source": "header"
+            "returns": []
           },
           "static": false
         },
@@ -71940,6 +72060,31 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "FurnaceInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
         }
       ],
       "parent_binding": "BuildInventoryLayoutBinding",
@@ -72417,7 +72562,27 @@
               {
                 "name": "arg1",
                 "optional": false,
-                "type": "Lektor<hand>"
+                "type": "Lektor<hand>|OgreUnorderedSet<hand>"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "GameDataBinding::getHandleList",
+          "name": "getHandleList",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "Lektor<hand>|OgreUnorderedSet<hand>"
               },
               {
                 "name": "arg2",
@@ -74396,6 +74561,17 @@
             "params": [],
             "returns": [
               "InstanceID"
+            ]
+          },
+          "static": false
+        },
+        {
+          "callback": "GameSaveStateBinding::getAllStates",
+          "name": "getAllStates",
+          "signature": {
+            "params": [],
+            "returns": [
+              "OgreUnorderedMap<integer, GameData>"
             ]
           },
           "static": false
@@ -91058,6 +91234,31 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "LimbsInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
         }
       ],
       "parent_binding": "InventoryLayoutBinding",
@@ -102212,6 +102413,21 @@
             ]
           },
           "static": false
+        },
+        {
+          "callback": "ObjectInstanceBinding::updateInstancedObjectAttachedDatas",
+          "name": "updateInstancedObjectAttachedDatas",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "OgreUnorderedMap<integer, GameData>"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
         }
       ],
       "parent_binding": null,
@@ -102546,6 +102762,21 @@
             ],
             "returns": [],
             "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "OpenSaveFileDialogBinding::setRecentFolders",
+          "name": "setRecentFolders",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "string[]"
+              }
+            ],
+            "returns": []
           },
           "static": false
         }
@@ -115508,6 +115739,31 @@
             ],
             "returns": [],
             "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "ResearchBuildingInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI|lightuserdata"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "SectionsMap|lightuserdata"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory|lightuserdata"
+              }
+            ],
+            "returns": []
           },
           "static": false
         }
@@ -137597,6 +137853,51 @@
             ],
             "returns": [],
             "type_source": "header"
+          },
+          "static": false
+        },
+        {
+          "callback": "TraderInventoryLayoutBinding::_NV_setupSections",
+          "name": "_NV_setupSections",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "InventoryGUI"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg3",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
+          },
+          "static": false
+        },
+        {
+          "callback": "TraderInventoryLayoutBinding::resize",
+          "name": "resize",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "StdMap<string, InventorySectionGUI>"
+              },
+              {
+                "name": "arg2",
+                "optional": false,
+                "type": "Inventory"
+              }
+            ],
+            "returns": []
           },
           "static": false
         },
@@ -159713,6 +160014,7 @@
       "binding": "LektorValueBinding<hand>",
       "binding_aliases": [
         "Containers::LektorValue_handBinding",
+        "HandListBinding",
         "LektorValue_handBinding"
       ],
       "element_refs": [
@@ -170235,6 +170537,7 @@
       "binding_aliases": [
         "Containers::ForgottenInventoryWindowsPermanentSetBinding",
         "ForgottenInventoryWindowsPermanentSetBinding",
+        "HandSetBinding",
         "SquadsListSetBinding"
       ],
       "element_refs": [

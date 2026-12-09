@@ -7,6 +7,7 @@
 #include "Bindings/Kenshi/Gui/InventoryGUIBinding.h"
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -37,10 +38,21 @@ int BackpackInventoryLayoutBinding::setupSections(lua_State* L)
     return 0;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 17: void _NV_setupSections(...) - direct/non-virtual call unavailable (KenshiLib.lib contains only BackpackInventoryLayout_setupSections_PLACEHOLDER)
-*/
+int BackpackInventoryLayoutBinding::_NV_setupSections(lua_State* L)
+{
+    BackpackInventoryLayout* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "BackpackInventoryLayout is nil");
+
+    InventoryGUI* gui = checkObject<InventoryGUI>(L, 2, InventoryGUIBinding::getMetatableName());
+    if (!gui) return luaL_error(L, "Argument 2 to _NV_setupSections must be InventoryGUI");
+    auto* sections = InventorySectionsMapBinding::getInstance(L, 3);
+    if (!sections) return luaL_error(L, "Argument 3 to _NV_setupSections must be std::map<std::string, InventorySectionGUI*>");
+    Inventory* inv = checkObject<Inventory>(L, 4, InventoryBinding::getMetatableName());
+    if (!inv) return luaL_error(L, "Argument 4 to _NV_setupSections must be Inventory");
+
+    PlaceholderFunction<void (*)(BackpackInventoryLayout*, InventoryGUI*, InventorySectionsMapBinding::MapType&, Inventory*)>(&BackpackInventoryLayout_setupSections_PLACEHOLDER)(instance, gui, *sections, inv);
+    return 0;
+}
 
 int BackpackInventoryLayoutBinding::gc(lua_State* L)
 {
@@ -64,6 +76,7 @@ void BackpackInventoryLayoutBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "setupSections", BackpackInventoryLayoutBinding::setupSections },
+        { "_NV_setupSections", BackpackInventoryLayoutBinding::_NV_setupSections },
         { 0, 0 }
     };
 

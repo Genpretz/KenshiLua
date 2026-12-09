@@ -9,6 +9,7 @@
 #include "Bindings/Kenshi/Gui/InventorySectionGUIBinding.h"
 #include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include "Bindings/MyGUI/MyGUIBinding.h" 
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -45,12 +46,35 @@ int TraderInventoryLayoutBinding::setupSections(lua_State* L)
     return 0;
 }
 
+int TraderInventoryLayoutBinding::_NV_setupSections(lua_State* L)
+{
+    TraderInventoryLayout* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TraderInventoryLayout is nil");
 
-/*
-Skipped methods needing manual binding:
-  line 13: void _NV_setupSections(...) - direct/non-virtual call unavailable (KenshiLib.lib contains only TraderInventoryLayout_setupSections_PLACEHOLDER)
-  line 14: void resize(...) - unavailable (KenshiLib.lib contains only TraderInventoryLayout_resize_PLACEHOLDER)
-*/
+    InventoryGUI* gui = checkObject<InventoryGUI>(L, 2, InventoryGUIBinding::getMetatableName());
+    if (!gui) return luaL_error(L, "Argument 2 to _NV_setupSections must be InventoryGUI");
+    auto* sections = InventorySectionsMapBinding::getInstance(L, 3);
+    if (!sections) return luaL_error(L, "Argument 3 to _NV_setupSections must be std::map<std::string, InventorySectionGUI*>");
+    Inventory* inv = checkObject<Inventory>(L, 4, InventoryBinding::getMetatableName());
+    if (!inv) return luaL_error(L, "Argument 4 to _NV_setupSections must be Inventory");
+
+    PlaceholderFunction<void (*)(TraderInventoryLayout*, InventoryGUI*, InventorySectionsMapBinding::MapType&, Inventory*)>(&TraderInventoryLayout_setupSections_PLACEHOLDER)(instance, gui, *sections, inv);
+    return 0;
+}
+
+int TraderInventoryLayoutBinding::resize(lua_State* L)
+{
+    TraderInventoryLayout* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "TraderInventoryLayout is nil");
+
+    auto* sections = InventorySectionsMapBinding::getInstance(L, 2);
+    if (!sections) return luaL_error(L, "Argument 2 to resize must be std::map<std::string, InventorySectionGUI*>");
+    Inventory* inv = checkObject<Inventory>(L, 3, InventoryBinding::getMetatableName());
+    if (!inv) return luaL_error(L, "Argument 3 to resize must be Inventory");
+
+    PlaceholderFunction<void (*)(TraderInventoryLayout*, InventorySectionsMapBinding::MapType&, Inventory*)>(&TraderInventoryLayout_resize_PLACEHOLDER)(instance, *sections, inv);
+    return 0;
+}
 
 int TraderInventoryLayoutBinding::notifyMouseWheel(lua_State* L)
 {
@@ -91,6 +115,8 @@ void TraderInventoryLayoutBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "setupSections", TraderInventoryLayoutBinding::setupSections },
+        { "_NV_setupSections", TraderInventoryLayoutBinding::_NV_setupSections },
+        { "resize", TraderInventoryLayoutBinding::resize },
         { "notifyMouseWheel", TraderInventoryLayoutBinding::notifyMouseWheel },
         { 0, 0 }
     };

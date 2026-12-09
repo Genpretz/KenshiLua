@@ -8,6 +8,7 @@
 #include <kenshi/GameSaveState.h>
 #include "Bindings/Kenshi/GameSaveStateBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -271,17 +272,14 @@ int GameSaveStateBinding::getInstanceID(lua_State* L)
     return pushValue<InstanceID>(L, result, InstanceIDBinding::getMetatableName());
 }
 
-// Unavailable: KenshiLib.lib contains only GameSaveState_getAllStates_PLACEHOLDER.
-/*
 int GameSaveStateBinding::getAllStates(lua_State* L)
 {
     GameSaveState* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "GameSaveState is nil");
 
-    const ogre_unordered_map<itemType, GameData*>::type& result = instance->getAllStates();
-    return pushObject<StatesMapBinding::MapType>(L, const_cast<ogre_unordered_map<itemType, GameData*>::type*>(&result), StatesMapBinding::getMetatableName());
+    const StatesMapBinding::MapType& result = PlaceholderFunction<const StatesMapBinding::MapType& (*)(const GameSaveState*)>(&GameSaveState_getAllStates_PLACEHOLDER)(instance);
+    return pushObject<StatesMapBinding::MapType>(L, const_cast<StatesMapBinding::MapType*>(&result), StatesMapBinding::getMetatableName());
 }
-*/
 
 int GameSaveStateBinding::operator_bool(lua_State* L)
 {
@@ -327,8 +325,7 @@ void GameSaveStateBinding::registerBinding(lua_State* L)
         { "createFromSerialisedInstanceData", GameSaveStateBinding::createFromSerialisedInstanceData },
         { "addState", GameSaveStateBinding::addState },
         { "getInstanceID", GameSaveStateBinding::getInstanceID },
-        // Unavailable: KenshiLib.lib contains only GameSaveState_getAllStates_PLACEHOLDER.
-        // { "getAllStates", GameSaveStateBinding::getAllStates },
+        { "getAllStates", GameSaveStateBinding::getAllStates },
         { "operator_bool", GameSaveStateBinding::operator_bool },
         { 0, 0 }
     };

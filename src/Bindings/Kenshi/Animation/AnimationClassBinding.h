@@ -151,5 +151,6 @@ public:
     static int processMoveAnims(lua_State* L);
     static int processIdleAnims(lua_State* L);
     static int processCombatIdleAnims(lua_State* L);
+    static int processActionAnims(lua_State* L);
 };
 }

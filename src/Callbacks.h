@@ -142,6 +142,14 @@ class MedicalDatapanel;
 class InventoryIcon;
 class InventorySectionGUI;
 class BackpackInventoryLayout;
+class AnimalInventoryLayout;
+class BuildingContainerInventoryLayout;
+class BuildInventoryLayout;
+class CharacterInventoryLayout;
+class CraftingInventoryLayout;
+class FurnaceInventoryLayout;
+class ResearchBuildingInventoryLayout;
+class TraderInventoryLayout;
 class ContainerItem;
 class iVector2;
 namespace wraps { class BaseLayout; }
@@ -1489,6 +1497,70 @@ void CallCraftingBuildingDestroyProductionItemCallbacks(CraftingBuilding* thispt
 // Lua event name: "CraftingBuilding::_removeCraft"
 // Lua signature:  function(self, index)
 void CallCraftingBuildingRemoveCraftCallbacks(CraftingBuilding* thisptr, int index);
+
+// -----------------------------------------------------------
+// Callbacks for the inventory layouts' _NV_setupSections hooks
+// -----------------------------------------------------------
+
+// Fired by AnimalInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "AnimalInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallAnimalInventoryLayoutSetupSectionsCallbacks(AnimalInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by BackpackInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "BackpackInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallBackpackInventoryLayoutSetupSectionsCallbacks(BackpackInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by BuildingContainerInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "BuildingContainerInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallBuildingContainerInventoryLayoutSetupSectionsCallbacks(BuildingContainerInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by BuildInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "BuildInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallBuildInventoryLayoutSetupSectionsCallbacks(BuildInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by CharacterInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "CharacterInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallCharacterInventoryLayoutSetupSectionsCallbacks(CharacterInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by CraftingInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "CraftingInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallCraftingInventoryLayoutSetupSectionsCallbacks(CraftingInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by FurnaceInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "FurnaceInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallFurnaceInventoryLayoutSetupSectionsCallbacks(FurnaceInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by LimbsInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "LimbsInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallLimbsInventoryLayoutSetupSectionsCallbacks(LimbsInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by ResearchBuildingInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "ResearchBuildingInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallResearchBuildingInventoryLayoutSetupSectionsCallbacks(ResearchBuildingInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
+
+// Fired by TraderInventoryLayout::_NV_setupSections hook.
+// Runs after the layout has added its sections and before InventoryGUI wires their input events.
+// Lua event name: "TraderInventoryLayout::_NV_setupSections"
+// Lua signature:  function(self, inventoryGUI, sections, inventory)
+void CallTraderInventoryLayoutSetupSectionsCallbacks(TraderInventoryLayout* thisptr, InventoryGUI* inventoryGUI, std::map<std::string, InventorySectionGUI*, std::less<std::string >, Ogre::STLAllocator<std::pair<std::string const, InventorySectionGUI*>, Ogre::GeneralAllocPolicy > >& sections, Inventory* inventory);
 
 // -----------------------------------------------------------
 // Callbacks for hooks in Building/FurnaceBuilding.h

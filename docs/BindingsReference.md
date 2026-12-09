@@ -1556,6 +1556,7 @@
 | processMoveAnims | `anims: lektor<AnimationData*>, req: AnimationRequirement, isUpperBody: boolean, weightHack: number` | `void` | `obj:processMoveAnims(anims, req, isUpperBody, weightHack)` |
 | processIdleAnims | `anims: lektor<AnimationData*>, req: AnimationRequirement, frameTIME: number` | `void` | `obj:processIdleAnims(anims, req, frameTIME)` |
 | processCombatIdleAnims | `anims: lektor<AnimationData*>, req: AnimationRequirement, frameTIME: number, weightLimit: number` | `void` | `obj:processCombatIdleAnims(anims, req, frameTIME, weightLimit)` |
+| processActionAnims | `list: AnimStringMap, req: AnimationRequirement` | `boolean` | `obj:processActionAnims(list, req)` |
 
 ### Inherited Members
 **From [`AnimationClassBase`](#animationclassbase):**
@@ -1580,7 +1581,7 @@
 **From [`AnimationClass`](#animationclass):**
 
 - Fields: `animationRequirements`, `appearance`, `bootHeight`, `defaultIdleAnimation`, `disableRagdollKinematics`, `feetHeight`, `me`, `myAnimList`, `ragdollAnimation`, `ragdollParts`, `strafeBlendFilter`, `totalActionWeight`
-- Methods: `activateVisuals`, `animationSelection`, `animationSelectionCombatMode`, `beingCarriedUpdate`, `breathing`, `calculateFeetHeight`, `calculatePositionWithWaterHeight`, `chooseAnims`, `chooseRandomAnim`, `chooseStumbleAnim`, `currentlyStumbling`, `deactivateVisuals`, `debugGetAllAnimations`, `endCombatAnimation`, `endSlaveAnim`, `endStumble`, `estimateAnimationTime`, `getAnimationData`, `getAnimationDataByOgreName`, `getAnimationDatasList`, `getAppearanceData`, `getAudioObject`, `getBoneScale`, `getCharacter`, `getCurrentlyStumbleAnim`, `getEvents`, `getFloatingAnim`, `getFootHeight`, `getHeight`, `getIdleAnimation`, `getIsActivated`, `getLookDirection`, `getMaximumSpeed`, `getPosition`, `getStandingUpAnim`, `getWeatherStrength`, `getWeatherType`, `hasAction`, `hasRagdollPart`, `isBeingCarried`, `isCurrentlyIncapableOfWaypointMovemode`, `isHuman`, `isLinearAnimationDone`, `isLinearAnimationDone_byName`, `isPhysical`, `isRagdoll`, `isRagdollAnimated`, `isSlaveAnimating`, `isSlaveAttachToBoneMode`, `isTotallyRagdoll`, `isTurning`, `isTurningFar`, `lookAt`, `notifyRagdollNeedsAnUpdate`, `notifyRelocatedAnimLoop`, `overlaidAnimationSelection`, `playAction`, `playSlaveAnim`, `postRagdollCreationCallbackMT`, `processCombatIdleAnims`, `processIdleAnims`, `processMoveAnims`, `processTurnAnim`, `ragdollAnimateTo`, `ragdollModeUT`, `ragdollTheWeapons`, `randomiseAnimationPosition`, `rangedCombatModeUpdate`, `resetBody`, `restartAction`, `rotateEntityAroundBone`, `rotationUpdate`, `runAnimation`, `runAnimation_manualTiming`, `runCombatAnimation`, `runSlaveAnim`, `runStrafe`, `scoreAnim`, `serialiseAppearance`, `setAnimationMoveSpeed`, `setAppearanceData`, `setBootHeight`, `setCarryMode`, `setCombatMode`, `setCombatModeLegsIdle`, `setCombatModeUpperIdle`, `setDesiredPainOverlayAnimOverride`, `setEquipmentInHand`, `setLegDamage`, `setMaximumSpeed`, `setPosition`, `setSlaveHandle`, `setStance`, `setStanceAnimation`, `setStealthMode`, `setStrafeSpeed`, `setWeatherType`, `slaveAttachToBoneMode`, `startAnimation`, `startCombatAnimation`, `startStumble`, `stopAction`, `stopAnimation`, `threadSafeRagdollUpdateUT`, `update`, `updateAnimationCharacterEditor`, `updateAnimationTransforms`, `updateThreaded`
+- Methods: `activateVisuals`, `animationSelection`, `animationSelectionCombatMode`, `beingCarriedUpdate`, `breathing`, `calculateFeetHeight`, `calculatePositionWithWaterHeight`, `chooseAnims`, `chooseRandomAnim`, `chooseStumbleAnim`, `currentlyStumbling`, `deactivateVisuals`, `debugGetAllAnimations`, `endCombatAnimation`, `endSlaveAnim`, `endStumble`, `estimateAnimationTime`, `getAnimationData`, `getAnimationDataByOgreName`, `getAnimationDatasList`, `getAppearanceData`, `getAudioObject`, `getBoneScale`, `getCharacter`, `getCurrentlyStumbleAnim`, `getEvents`, `getFloatingAnim`, `getFootHeight`, `getHeight`, `getIdleAnimation`, `getIsActivated`, `getLookDirection`, `getMaximumSpeed`, `getPosition`, `getStandingUpAnim`, `getWeatherStrength`, `getWeatherType`, `hasAction`, `hasRagdollPart`, `isBeingCarried`, `isCurrentlyIncapableOfWaypointMovemode`, `isHuman`, `isLinearAnimationDone`, `isLinearAnimationDone_byName`, `isPhysical`, `isRagdoll`, `isRagdollAnimated`, `isSlaveAnimating`, `isSlaveAttachToBoneMode`, `isTotallyRagdoll`, `isTurning`, `isTurningFar`, `lookAt`, `notifyRagdollNeedsAnUpdate`, `notifyRelocatedAnimLoop`, `overlaidAnimationSelection`, `playAction`, `playSlaveAnim`, `postRagdollCreationCallbackMT`, `processActionAnims`, `processCombatIdleAnims`, `processIdleAnims`, `processMoveAnims`, `processTurnAnim`, `ragdollAnimateTo`, `ragdollModeUT`, `ragdollTheWeapons`, `randomiseAnimationPosition`, `rangedCombatModeUpdate`, `resetBody`, `restartAction`, `rotateEntityAroundBone`, `rotationUpdate`, `runAnimation`, `runAnimation_manualTiming`, `runCombatAnimation`, `runSlaveAnim`, `runStrafe`, `scoreAnim`, `serialiseAppearance`, `setAnimationMoveSpeed`, `setAppearanceData`, `setBootHeight`, `setCarryMode`, `setCombatMode`, `setCombatModeLegsIdle`, `setCombatModeUpperIdle`, `setDesiredPainOverlayAnimOverride`, `setEquipmentInHand`, `setLegDamage`, `setMaximumSpeed`, `setPosition`, `setSlaveHandle`, `setStance`, `setStanceAnimation`, `setStealthMode`, `setStrafeSpeed`, `setWeatherType`, `slaveAttachToBoneMode`, `startAnimation`, `startCombatAnimation`, `startStumble`, `stopAction`, `stopAnimation`, `threadSafeRagdollUpdateUT`, `update`, `updateAnimationCharacterEditor`, `updateAnimationTransforms`, `updateThreaded`
 
 **From [`AnimationClassBase`](#animationclassbase):**
 
@@ -1737,7 +1738,7 @@
 **From [`AnimationClass`](#animationclass):**
 
 - Fields: `animationRequirements`, `appearance`, `bootHeight`, `defaultIdleAnimation`, `disableRagdollKinematics`, `feetHeight`, `me`, `myAnimList`, `ragdollAnimation`, `ragdollParts`, `strafeBlendFilter`, `totalActionWeight`
-- Methods: `activateVisuals`, `animationSelection`, `animationSelectionCombatMode`, `beingCarriedUpdate`, `breathing`, `calculateFeetHeight`, `calculatePositionWithWaterHeight`, `chooseAnims`, `chooseRandomAnim`, `chooseStumbleAnim`, `currentlyStumbling`, `deactivateVisuals`, `debugGetAllAnimations`, `endCombatAnimation`, `endSlaveAnim`, `endStumble`, `estimateAnimationTime`, `getAnimationData`, `getAnimationDataByOgreName`, `getAnimationDatasList`, `getAppearanceData`, `getAudioObject`, `getBoneScale`, `getCharacter`, `getCurrentlyStumbleAnim`, `getEvents`, `getFloatingAnim`, `getFootHeight`, `getHeight`, `getIdleAnimation`, `getIsActivated`, `getLookDirection`, `getMaximumSpeed`, `getPosition`, `getStandingUpAnim`, `getWeatherStrength`, `getWeatherType`, `hasAction`, `hasRagdollPart`, `isBeingCarried`, `isCurrentlyIncapableOfWaypointMovemode`, `isHuman`, `isLinearAnimationDone`, `isLinearAnimationDone_byName`, `isPhysical`, `isRagdoll`, `isRagdollAnimated`, `isSlaveAnimating`, `isSlaveAttachToBoneMode`, `isTotallyRagdoll`, `isTurning`, `isTurningFar`, `lookAt`, `notifyRagdollNeedsAnUpdate`, `notifyRelocatedAnimLoop`, `overlaidAnimationSelection`, `playAction`, `playSlaveAnim`, `postRagdollCreationCallbackMT`, `processCombatIdleAnims`, `processIdleAnims`, `processMoveAnims`, `processTurnAnim`, `ragdollAnimateTo`, `ragdollModeUT`, `ragdollTheWeapons`, `randomiseAnimationPosition`, `rangedCombatModeUpdate`, `resetBody`, `restartAction`, `rotateEntityAroundBone`, `rotationUpdate`, `runAnimation`, `runAnimation_manualTiming`, `runCombatAnimation`, `runSlaveAnim`, `runStrafe`, `scoreAnim`, `serialiseAppearance`, `setAnimationMoveSpeed`, `setAppearanceData`, `setBootHeight`, `setCarryMode`, `setCombatMode`, `setCombatModeLegsIdle`, `setCombatModeUpperIdle`, `setDesiredPainOverlayAnimOverride`, `setEquipmentInHand`, `setLegDamage`, `setMaximumSpeed`, `setPosition`, `setSlaveHandle`, `setStance`, `setStanceAnimation`, `setStealthMode`, `setStrafeSpeed`, `setWeatherType`, `slaveAttachToBoneMode`, `startAnimation`, `startCombatAnimation`, `startStumble`, `stopAction`, `stopAnimation`, `threadSafeRagdollUpdateUT`, `update`, `updateAnimationCharacterEditor`, `updateAnimationTransforms`, `updateThreaded`
+- Methods: `activateVisuals`, `animationSelection`, `animationSelectionCombatMode`, `beingCarriedUpdate`, `breathing`, `calculateFeetHeight`, `calculatePositionWithWaterHeight`, `chooseAnims`, `chooseRandomAnim`, `chooseStumbleAnim`, `currentlyStumbling`, `deactivateVisuals`, `debugGetAllAnimations`, `endCombatAnimation`, `endSlaveAnim`, `endStumble`, `estimateAnimationTime`, `getAnimationData`, `getAnimationDataByOgreName`, `getAnimationDatasList`, `getAppearanceData`, `getAudioObject`, `getBoneScale`, `getCharacter`, `getCurrentlyStumbleAnim`, `getEvents`, `getFloatingAnim`, `getFootHeight`, `getHeight`, `getIdleAnimation`, `getIsActivated`, `getLookDirection`, `getMaximumSpeed`, `getPosition`, `getStandingUpAnim`, `getWeatherStrength`, `getWeatherType`, `hasAction`, `hasRagdollPart`, `isBeingCarried`, `isCurrentlyIncapableOfWaypointMovemode`, `isHuman`, `isLinearAnimationDone`, `isLinearAnimationDone_byName`, `isPhysical`, `isRagdoll`, `isRagdollAnimated`, `isSlaveAnimating`, `isSlaveAttachToBoneMode`, `isTotallyRagdoll`, `isTurning`, `isTurningFar`, `lookAt`, `notifyRagdollNeedsAnUpdate`, `notifyRelocatedAnimLoop`, `overlaidAnimationSelection`, `playAction`, `playSlaveAnim`, `postRagdollCreationCallbackMT`, `processActionAnims`, `processCombatIdleAnims`, `processIdleAnims`, `processMoveAnims`, `processTurnAnim`, `ragdollAnimateTo`, `ragdollModeUT`, `ragdollTheWeapons`, `randomiseAnimationPosition`, `rangedCombatModeUpdate`, `resetBody`, `restartAction`, `rotateEntityAroundBone`, `rotationUpdate`, `runAnimation`, `runAnimation_manualTiming`, `runCombatAnimation`, `runSlaveAnim`, `runStrafe`, `scoreAnim`, `serialiseAppearance`, `setAnimationMoveSpeed`, `setAppearanceData`, `setBootHeight`, `setCarryMode`, `setCombatMode`, `setCombatModeLegsIdle`, `setCombatModeUpperIdle`, `setDesiredPainOverlayAnimOverride`, `setEquipmentInHand`, `setLegDamage`, `setMaximumSpeed`, `setPosition`, `setSlaveHandle`, `setStance`, `setStanceAnimation`, `setStealthMode`, `setStrafeSpeed`, `setWeatherType`, `slaveAttachToBoneMode`, `startAnimation`, `startCombatAnimation`, `startStumble`, `stopAction`, `stopAnimation`, `threadSafeRagdollUpdateUT`, `update`, `updateAnimationCharacterEditor`, `updateAnimationTransforms`, `updateThreaded`
 
 **From [`AnimationClassBase`](#animationclassbase):**
 
@@ -7525,6 +7526,8 @@
 | saveToFile | `path: string` | `boolean` | `obj:saveToFile(path)` |
 | storeHandleList [1] | `handle: ogre_unordered_set<hand>::type, _name: string` | `void` | `obj:storeHandleList(handle, _name)` |
 | storeHandleList [2] | `handle: lektor<hand>, _name: string` | `void` | `obj:storeHandleList(handle, _name)` |
+| getHandleList [1] | `out: ogre_unordered_set<hand>::type, _name: string` | `void` | `obj:getHandleList(out, _name)` |
+| getHandleList [2] | `out: lektor<hand>, _name: string` | `void` | `obj:getHandleList(out, _name)` |
 | storeHandle | `h: hand, name: string, redirect: boolean` | `void` | `obj:storeHandle(h, name, redirect)` |
 | getHandle | `name: string` | `hand` | `obj:getHandle(name)` |
 | updateFrom | `from: GameData, mod: boolean` | `boolean` | `obj:updateFrom(from, mod)` |
@@ -7596,6 +7599,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | operator_assign | `other: GameData::ObjectInstance` | `GameData::ObjectInstance` | `obj:operator_assign(other)` |
+| updateInstancedObjectAttachedDatas | `states: StatesMapBinding::MapType` | `void` | `obj:updateInstancedObjectAttachedDatas(states)` |
 
 ## GameDataContainer
 **Header:** `extern/KenshiLib/Include/kenshi/GameData.h`
@@ -7656,7 +7660,7 @@
 **From [`GameData`](#gamedata):**
 
 - Fields: `activeValues`, `bdata`, `createdIndex`, `currentID`, `fdata`, `filesdata`, `id`, `idata`, `isFromActiveFile`, `isStandalone`, `name`, `quatdata`, `readOnly`, `sdata`, `sourceContainer`, `stringID`, `type`, `validity`, `vecdata`
-- Methods: `_getReferenceList_nonConst`, `add`, `addDeletedInstance`, `addFileName`, `addString`, `addToList`, `clearEverything`, `clearInstances`, `clearList`, `deleteInstancedObject`, `destroy`, `findInList`, `getAllFromList`, `getColorVec`, `getFromList`, `getFromList_random`, `getFromListAsData`, `getGameDataReferenceObject`, `getHandle`, `getListSize`, `getNewID`, `getReferenceList`, `getReferenceListIfExists`, `getSourceContainer`, `getValueFromList`, `initialise`, `isRefActive`, `isValid`, `isValueActive`, `listExists`, `listExistsAndNotEmpty`, `loadFromFile`, `removeFromList`, `saveToFile`, `storeHandle`, `storeHandleList`, `updateFrom`
+- Methods: `_getReferenceList_nonConst`, `add`, `addDeletedInstance`, `addFileName`, `addString`, `addToList`, `clearEverything`, `clearInstances`, `clearList`, `deleteInstancedObject`, `destroy`, `findInList`, `getAllFromList`, `getColorVec`, `getFromList`, `getFromList_random`, `getFromListAsData`, `getGameDataReferenceObject`, `getHandle`, `getHandleList`, `getListSize`, `getNewID`, `getReferenceList`, `getReferenceListIfExists`, `getSourceContainer`, `getValueFromList`, `initialise`, `isRefActive`, `isValid`, `isValueActive`, `listExists`, `listExistsAndNotEmpty`, `loadFromFile`, `removeFromList`, `saveToFile`, `storeHandle`, `storeHandleList`, `updateFrom`
 
 ## GameDataEditorWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/GameDataEditorWindow.h`
@@ -7830,6 +7834,7 @@
 | createFromSerialisedInstanceData | `container: GameDataContainer, inst: GameData::ObjectInstance, id: string` | `void` | `obj:createFromSerialisedInstanceData(container, inst, id)` |
 | addState | `state: GameData` | `void` | `obj:addState(state)` |
 | getInstanceID | `` | `InstanceID` | `obj:getInstanceID()` |
+| getAllStates | `` | `StatesMapBinding::MapType` | `obj:getAllStates()` |
 | operator_bool | `` | `boolean` | `obj:operator_bool()` |
 
 ## GameWorld
@@ -11457,6 +11462,7 @@
 | notifyListChangePosition | `sender: MyGUI::ListBox, index: integer` | `void` | `obj:notifyListChangePosition(sender, index)` |
 | notifyListSelectAccept | `sender: MyGUI::ListBox, index: integer` | `void` | `obj:notifyListSelectAccept(sender, index)` |
 | closeWindow | `sender: MyGUI::Window, name: string` | `void` | `obj:closeWindow(sender, name)` |
+| setRecentFolders | `arg1: type` | `void` | `obj:setRecentFolders(arg1)` |
 
 ### Inherited Members
 **From [`BaseLayout`](MyGUIReference.md#baselayout):** its fields and methods are listed in the MyGUI Reference.
@@ -15903,6 +15909,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | setupSections | `gui: InventoryGUI, sections: userdata, inv: Inventory` | `void` | `obj:setupSections(gui, sections, inv)` |
+| resize | `sections: userdata, inv: Inventory` | `void` | `obj:resize(sections, inv)` |
 | notifyMouseWheel | `widget: MyGUI::Widget, rel: integer` | `void` | `obj:notifyMouseWheel(widget, rel)` |
 
 ### Inherited Members

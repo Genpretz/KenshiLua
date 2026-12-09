@@ -45,6 +45,7 @@
     <ClCompile Include="src\Hooks\Hooks_ForgottenGUI.cpp" />
     <ClCompile Include="src\Hooks\Hooks_GUIWindow.cpp" />
     <ClCompile Include="src\Hooks\Hooks_InventoryGUI.cpp" />
+    <ClCompile Include="src\Hooks\Hooks_InventoryLayouts.cpp" />
     <ClCompile Include="src\Hooks\Hooks_MainBarGUI.cpp" />
     <ClCompile Include="src\Hooks\Hooks_FactionsScreen.cpp" />
     <ClCompile Include="src\Hooks\Hooks_DialogueWindow.cpp" />
@@ -1085,6 +1086,7 @@
     <ClInclude Include="src\ScriptLoader.h" />
     <ClInclude Include="src\Util\KeyCodes.h" />
     <ClInclude Include="src\Util\PathUtils.h" />
+    <ClInclude Include="src\Util\KenshiLibPlaceholders.h" />
     <ClInclude Include="src\Version.h" />
     <ClInclude Include="src\FileWatcher.h" />
     <ClInclude Include="src\Compatibility\TypeShims.h" />

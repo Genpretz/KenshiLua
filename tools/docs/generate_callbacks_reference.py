@@ -40,6 +40,24 @@ TYPE_MAP = {
     'void *': 'lightuserdata',
 }
 
+def split_template_args(args_str):
+    args = []
+    current = []
+    depth = 0
+    for char in args_str:
+        if char == '<':
+            depth += 1
+        elif char == '>':
+            depth -= 1
+        if char == ',' and depth == 0:
+            args.append(''.join(current).strip())
+            current = []
+        else:
+            current.append(char)
+    if current:
+        args.append(''.join(current).strip())
+    return args
+
 def clean_cpp_type(raw_type):
     t = raw_type.strip()
     t = re.sub(r'=\s*[^,)]+', '', t).strip()
@@ -53,6 +71,12 @@ def clean_cpp_type(raw_type):
     if m_lek:
         inner = clean_cpp_type(m_lek.group(1))
         return f"lektor<{inner}>"
+
+    m_map = re.match(r'std::map\s*<(.*)>\s*&?$', t_clean)
+    if m_map:
+        args = split_template_args(m_map.group(1))
+        if len(args) >= 2:
+            return f"StdMap<{clean_cpp_type(args[0])}, {clean_cpp_type(args[1])}>"
         
     base = t_clean.replace('*', '').replace('&', '').strip()
     

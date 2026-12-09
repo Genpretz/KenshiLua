@@ -18,7 +18,7 @@ static TextureArrayLoadData* getInstance(lua_State* L, int idx)
 
 /*
 Skipped constructors needing manual binding:
-  line 122: TextureArrayLoadData(...) - unavailable (KenshiLib.lib contains only ResourceLoader_TextureArrayLoadData_TextureArrayLoadData_PLACEHOLDER)
+  line 122: TextureArrayLoadData(...) - no owned wrapper for a Lua-created TextureArrayLoadData
 */
 
 int TextureArrayLoadDataBinding::loadImage(lua_State* L)

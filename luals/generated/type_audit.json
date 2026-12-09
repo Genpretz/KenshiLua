@@ -2756,6 +2756,23 @@
     },
     {
       "category": "unmapped_header_type",
+      "class": "AnimationClass",
+      "expected": "fun(?boost::unordered::unordered_map<std::string,AnimationData*,boost::hash<std::string>,std::equal_to<std::string>,Ogre::STLAllocator<std::pair<std::string ,AnimationData*>,Ogre::GeneralAllocPolicy>>*, AnimationRequirement): boolean",
+      "header": "bool processActionAnims(boost::unordered::unordered_map<std::string, AnimationData*, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, AnimationData*>, Ogre::GeneralAllocPolicy > >* list, AnimationRequirement& requirements)",
+      "issues": [
+        {
+          "actual": "BoostUnorderedMap<string, AnimationData>",
+          "category": "unmapped_header_type",
+          "expected": "?boost::unordered::unordered_map<std::string,AnimationData*,boost::hash<std::string>,std::equal_to<std::string>,Ogre::STLAllocator<std::pair<std::string ,AnimationData*>,Ogre::GeneralAllocPolicy>>*",
+          "position": "param 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: AnimationClass, arg1: BoostUnorderedMap<string, AnimationData>, arg2: AnimationRequirement): boolean",
+      "member": "processActionAnims"
+    },
+    {
+      "category": "unmapped_header_type",
       "class": "AnimationClassBase",
       "expected": "?boost::unordered::unordered_map<std::string,Ogre::Vector3,boost::hash<std::string>,std::equal_to<std::string>,Ogre::STLAllocator<std::pair<std::string ,Ogre::Vector3>,Ogre::GeneralAllocPolicy>>",
       "header": "boost::unordered::unordered_map<std::string,Ogre::Vector3,boost::hash<std::string>,std::equal_to<std::string>,Ogre::STLAllocator<std::pair<std::string const,Ogre::Vector3>,Ogre::GeneralAllocPolicy>>",
@@ -8833,6 +8850,23 @@
       "member": "getState"
     },
     {
+      "category": "unmapped_header_type",
+      "class": "GameSaveState",
+      "expected": "fun(): ?ogre_unordered_map<itemType,GameData*>::type",
+      "header": "const ogre_unordered_map<itemType, GameData*>::type& getAllStates() const",
+      "issues": [
+        {
+          "actual": "OgreUnorderedMap<integer, GameData>",
+          "category": "unmapped_header_type",
+          "expected": "?ogre_unordered_map<itemType,GameData*>::type",
+          "position": "return 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: GameSaveState): OgreUnorderedMap<integer, GameData>",
+      "member": "getAllStates"
+    },
+    {
       "category": "no_header_declaration",
       "class": "GameSaveState",
       "cpp": "GameSaveState::operator_bool",
@@ -13891,6 +13925,40 @@
       "kind": "method",
       "lua": "fun(self: NxVec3, other: NxVec3): NxVec3",
       "member": "operator_xor"
+    },
+    {
+      "category": "unmapped_header_type",
+      "class": "ObjectInstance",
+      "expected": "fun(?ogre_unordered_map<itemType,GameData*>::type)",
+      "header": "void updateInstancedObjectAttachedDatas(const ogre_unordered_map<itemType, GameData*>::type& states)",
+      "issues": [
+        {
+          "actual": "OgreUnorderedMap<integer, GameData>",
+          "category": "unmapped_header_type",
+          "expected": "?ogre_unordered_map<itemType,GameData*>::type",
+          "position": "param 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: ObjectInstance, arg1: OgreUnorderedMap<integer, GameData>)",
+      "member": "updateInstancedObjectAttachedDatas"
+    },
+    {
+      "category": "unmapped_header_type",
+      "class": "OpenSaveFileDialog",
+      "expected": "fun(?Ogre::vector<std::string>::type)",
+      "header": "void setRecentFolders(const Ogre::vector<std::string>::type& _listFolders)",
+      "issues": [
+        {
+          "actual": "string[]",
+          "category": "unmapped_header_type",
+          "expected": "?Ogre::vector<std::string>::type",
+          "position": "param 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: OpenSaveFileDialog, arg1: string[])",
+      "member": "setRecentFolders"
     },
     {
       "category": "unmapped_header_type",
@@ -19858,11 +19926,11 @@
     "blocking_issues": 0,
     "container_methods_typed": 1129,
     "enum_typed_as_integer": 477,
-    "methods": 7502,
-    "methods_matching_header": 5482,
+    "methods": 7508,
+    "methods_matching_header": 5484,
     "no_header_declaration": 228,
     "properties": 3717,
     "properties_matching_header": 3173,
-    "unmapped_header_type": 438
+    "unmapped_header_type": 442
   }
 }

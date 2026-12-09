@@ -33,7 +33,7 @@ int MessageBoxManagerBinding::hasModalMessage(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 30: MyGUI::Window* createMessageBox(...) - unavailable (KenshiLib.lib contains only MessageBoxManager_createMessageBox_PLACEHOLDER)
+  line 30: MyGUI::Window* createMessageBox(...) - unsupported arg type (MyGUI::delegates::IDelegate1<int>* callback needs a Lua-owned delegate that outlives the call)
 */
 #if 0
 int MessageBoxManagerBinding::createMessageBox(lua_State* L)

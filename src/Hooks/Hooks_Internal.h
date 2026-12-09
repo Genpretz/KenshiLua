@@ -771,6 +771,18 @@ bool InstallHook_FactionsScreen_updateInfo();
 bool InstallHook_FactionsScreen_setFocus();
 bool InstallHook_FactionsScreen_loseFocus();
 
+// Inventory layouts' _NV_setupSections (Hooks_InventoryLayouts.cpp)
+bool InstallHook_AnimalInventoryLayout_NV_setupSections();
+bool InstallHook_BackpackInventoryLayout_NV_setupSections();
+bool InstallHook_BuildingContainerInventoryLayout_NV_setupSections();
+bool InstallHook_BuildInventoryLayout_NV_setupSections();
+bool InstallHook_CharacterInventoryLayout_NV_setupSections();
+bool InstallHook_CraftingInventoryLayout_NV_setupSections();
+bool InstallHook_FurnaceInventoryLayout_NV_setupSections();
+bool InstallHook_LimbsInventoryLayout_NV_setupSections();
+bool InstallHook_ResearchBuildingInventoryLayout_NV_setupSections();
+bool InstallHook_TraderInventoryLayout_NV_setupSections();
+
 // NewGameOptionsWindow.h
 bool InstallHook_NewGameOptionsWindow_CONSTRUCTOR();
 bool InstallHook_NewGameOptionsWindow_DESTRUCTOR();

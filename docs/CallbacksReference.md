@@ -120,7 +120,7 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 - `workerThread` on an event that does not support it logs a warning, and the handler then works like one registered the usual way.
 - If Lua is busy on the main thread for more than 2 seconds, a waiting worker-thread call gives up and skips its handlers that one time, and a warning is logged.
 
-## Notification Callbacks (723)
+## Notification Callbacks (733)
 
 ### ActivePlatoon (3)
 
@@ -130,12 +130,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | `ActivePlatoon::_NV_removeObject` | `function(self: ActivePlatoon, character: RootObject)` |
 | `ActivePlatoon::setSquadLeader` | `function(self: ActivePlatoon, leader: Character)` |
 
-### BackpackInventoryLayout (2)
+### AnimalInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `AnimalInventoryLayout::_NV_setupSections` | `function(self: AnimalInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
+
+### BackpackInventoryLayout (3)
 
 | Event Name | Lua Signature |
 | :--- | :--- |
 | `BackpackInventoryLayout::_CONSTRUCTOR` | `function(self: BackpackInventoryLayout, standAlone: boolean)` |
 | `BackpackInventoryLayout::_DESTRUCTOR` | `function(self: BackpackInventoryLayout)` |
+| `BackpackInventoryLayout::_NV_setupSections` | `function(self: BackpackInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
 
 ### BountyManager (7)
 
@@ -171,6 +178,18 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | `Building::destroyDoors` | `function(self: Building)` |
 | `Building::setFloorVisibility` | `function(self: Building, floor: integer, isVisible: boolean)` |
 | `Building::setResidentSquad` | `function(self: Building, platoon: Platoon)` |
+
+### BuildingContainerInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `BuildingContainerInventoryLayout::_NV_setupSections` | `function(self: BuildingContainerInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
+
+### BuildInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `BuildInventoryLayout::_NV_setupSections` | `function(self: BuildInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
 
 ### BuildModeWindow (1)
 
@@ -239,6 +258,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | `CharacterAnimal::_NV_setupAudio` | `function(self: CharacterAnimal)` |
 | `CharacterAnimal::_NV_setupInventorySections` | `function(self: CharacterAnimal, state: GameSaveState, success: boolean)` |
 | `CharacterAnimal::_NV_sheatheWeapon` | `function(self: CharacterAnimal)` |
+
+### CharacterInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `CharacterInventoryLayout::_NV_setupSections` | `function(self: CharacterInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
 
 ### CharacterStatsWindow (15)
 
@@ -322,6 +347,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | `CraftingBuilding::addFinishedCraftItem` | `function(self: CraftingBuilding, item: Item)` |
 | `CraftingBuilding::destroyProductionItem` | `function(self: CraftingBuilding)` |
 | `CraftingBuilding::notifyCraftFailiure` | `function(self: CraftingBuilding)` |
+
+### CraftingInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `CraftingInventoryLayout::_NV_setupSections` | `function(self: CraftingInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
 
 ### DatapanelGUI (49)
 
@@ -702,6 +733,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | :--- | :--- |
 | `FurnaceBuilding::_NV_operate` | `function(self: FurnaceBuilding, worker: Character, amount: number)` |
 
+### FurnaceInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `FurnaceInventoryLayout::_NV_setupSections` | `function(self: FurnaceInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
+
 ### GameWorld (7)
 
 | Event Name | Lua Signature |
@@ -859,6 +896,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | `Item::_NV__loadFromSerialise` | `function(self: Item, container: GameDataContainer, state: GameData)` |
 | `Item::_NV__serialise` | `function(self: Item, container: GameDataContainer, type: integer, state: GameData)` |
 | `Item::_NV_notifyTheftFrom` | `function(self: Item, victim: RootObject)` |
+
+### LimbsInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `LimbsInventoryLayout::_NV_setupSections` | `function(self: LimbsInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
 
 ### MainBarGUI (46)
 
@@ -1200,6 +1243,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | :--- | :--- |
 | `ResearchBuilding::_NV_operate` | `function(self: ResearchBuilding, worker: Character, amount: number)` |
 
+### ResearchBuildingInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `ResearchBuildingInventoryLayout::_NV_setupSections` | `function(self: ResearchBuildingInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
+
 ### RootObjectFactory (1)
 
 | Event Name | Lua Signature |
@@ -1242,6 +1291,12 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 | Event Name | Lua Signature |
 | :--- | :--- |
 | `Town::_NV_loadFromSerialise` | `function(self: Town, saveState: GameSaveState)` |
+
+### TraderInventoryLayout (1)
+
+| Event Name | Lua Signature |
+| :--- | :--- |
+| `TraderInventoryLayout::_NV_setupSections` | `function(self: TraderInventoryLayout, inventoryGUI: InventoryGUI, sections: StdMap<string, InventorySectionGUI>, inventory: Inventory)` |
 
 ### TurretBuilding (2)
 
@@ -2022,6 +2077,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `self`: `ActivePlatoon`
   - `leader`: `Character`
 
+### AnimalInventoryLayout
+
+#### `AnimalInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `AnimalInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
+
 ### AppearanceManager
 
 #### `AppearanceManager::_CONSTRUCTOR`
@@ -2065,6 +2133,17 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 - **Lua Signature**: `function(self)`
 - **Parameters**:
   - `self`: `BackpackInventoryLayout`
+
+#### `BackpackInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `BackpackInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
 
 ### Bounty
 
@@ -2369,6 +2448,32 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 - **Parameters**:
   - `self`: `Building`
   - `platoon`: `Platoon`
+
+### BuildingContainerInventoryLayout
+
+#### `BuildingContainerInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `BuildingContainerInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
+
+### BuildInventoryLayout
+
+#### `BuildInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `BuildInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
 
 ### BuildModeWindow
 
@@ -2989,6 +3094,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `defaultVal`: `CharacterHuman`
 - **Returns**: `CharacterHuman`
 
+### CharacterInventoryLayout
+
+#### `CharacterInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `CharacterInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
+
 ### CharacterStatsWindow
 
 #### `CharacterStatsWindow::_CONSTRUCTOR`
@@ -3584,6 +3702,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
 - **Lua Signature**: `function(self)`
 - **Parameters**:
   - `self`: `CraftingBuilding`
+
+### CraftingInventoryLayout
+
+#### `CraftingInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `CraftingInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
 
 ### Crossbow
 
@@ -6831,6 +6962,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `worker`: `Character`
   - `amount`: `number`
 
+### FurnaceInventoryLayout
+
+#### `FurnaceInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `FurnaceInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
+
 ### GameData
 
 #### `GameData::_CONSTRUCTOR`
@@ -8236,6 +8380,17 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `character`: `Character`
   - `defaultVal`: `LimbsInventoryLayout`
 - **Returns**: `LimbsInventoryLayout`
+
+#### `LimbsInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `LimbsInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
 
 ### LockedArmour
 
@@ -10465,6 +10620,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `worker`: `Character`
   - `amount`: `number`
 
+### ResearchBuildingInventoryLayout
+
+#### `ResearchBuildingInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `ResearchBuildingInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
+
 ### RobotLimbs
 
 #### `RobotLimbs::_CONSTRUCTOR`
@@ -10808,6 +10976,19 @@ Keep a worker-thread handler fast. The game waits for it to finish, and some of 
   - `defaultVal`: `TownBase`
 - **Returns**: `TownBase`
 - **Worker threads**: supported. Handlers registered with `{ workerThread = true }` also run when Kenshi calls this function on a game worker thread; see [Threading](#threading).
+
+### TraderInventoryLayout
+
+#### `TraderInventoryLayout::_NV_setupSections`
+
+- **Category**: Notification / Observer
+- **Lua Signature**: `function(self, inventoryGUI, sections, inventory)`
+- **Parameters**:
+  - `self`: `TraderInventoryLayout`
+  - `inventoryGUI`: `InventoryGUI`
+  - `sections`: `StdMap<string, InventorySectionGUI>`
+  - `inventory`: `Inventory`
+- **Notes**: Runs after the layout has added its sections and before InventoryGUI wires their input events.
 
 ### TurretBuilding
 

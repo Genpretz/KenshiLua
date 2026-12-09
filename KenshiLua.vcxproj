@@ -1125,6 +1125,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClInclude Include="src\Util\FileDialogs.h" />
     <ClInclude Include="src\Util\KeyCodes.h" />
     <ClInclude Include="src\Util\PathUtils.h" />
+    <ClInclude Include="src\Util\KenshiLibPlaceholders.h" />
     <ClInclude Include="src\Version.h" />
     <ClInclude Include="src\Bindings\Kenshi\AkSoundPositionBinding.h" />
     <ClInclude Include="src\Bindings\Kenshi\AkVectorBinding.h" />
@@ -1689,6 +1690,7 @@ python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir).
     <ClCompile Include="src\Hooks\Hooks_ForgottenGUI.cpp" />
     <ClCompile Include="src\Hooks\Hooks_GUIWindow.cpp" />
     <ClCompile Include="src\Hooks\Hooks_InventoryGUI.cpp" />
+    <ClCompile Include="src\Hooks\Hooks_InventoryLayouts.cpp" />
     <ClCompile Include="src\Hooks\Hooks_MainBarGUI.cpp" />
     <ClCompile Include="src\Hooks\Hooks_FactionsScreen.cpp" />
     <ClCompile Include="src\Hooks\Hooks_DialogueWindow.cpp" />

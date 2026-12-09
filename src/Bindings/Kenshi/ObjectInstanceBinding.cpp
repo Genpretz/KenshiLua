@@ -2,6 +2,8 @@
 #include "kenshi\GameData.h"
 #include "ObjectInstanceBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Bindings/Kenshi/Util/OgreUnorderedBinding.h"
+#include "Util/KenshiLibPlaceholders.h"
 
 namespace KenshiLua
 {
@@ -108,10 +110,17 @@ int ObjectInstanceBinding::operator_assign(lua_State* L)
     return 1;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 150: void updateInstancedObjectAttachedDatas(...) - unavailable (KenshiLib.lib contains only GameData_ObjectInstance_updateInstancedObjectAttachedDatas_PLACEHOLDER)
-*/
+int ObjectInstanceBinding::updateInstancedObjectAttachedDatas(lua_State* L)
+{
+    typedef OgreUnorderedMapBinding<itemType, GameData*> StatesMapBinding;
+    ObjectInstance* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "ObjectInstance is nil");
+
+    StatesMapBinding::MapType* states = checkObject<StatesMapBinding::MapType>(L, 2, StatesMapBinding::getMetatableName());
+    if (!states) return luaL_error(L, "Argument 2 to updateInstancedObjectAttachedDatas must be ogre_unordered_map<itemType, GameData*>");
+    PlaceholderFunction<void (*)(ObjectInstance*, const StatesMapBinding::MapType&)>(&GameData_ObjectInstance_updateInstancedObjectAttachedDatas_PLACEHOLDER)(instance, *states);
+    return 0;
+}
 
 /*
 Skipped properties needing manual binding:
@@ -140,6 +149,7 @@ void ObjectInstanceBinding::registerBinding(lua_State* L)
 
     static const luaL_Reg methods[] = {
         { "operator_assign", ObjectInstanceBinding::operator_assign },
+        { "updateInstancedObjectAttachedDatas", ObjectInstanceBinding::updateInstancedObjectAttachedDatas },
         { 0, 0 }
     };
 

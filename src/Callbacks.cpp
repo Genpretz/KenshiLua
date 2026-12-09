@@ -12,6 +12,14 @@
 #include "Bindings/Kenshi/BountyManagerBinding.h"
 #include "Bindings/Kenshi/Building/BuildingBinding.h"
 #include "Bindings/Kenshi/Building/CraftingBuildingBinding.h"
+#include "Bindings/Kenshi/Building/CraftingInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/AnimalInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/Building/BuildingContainerInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/Building/BuildInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/CharacterInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/Building/FurnaceInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/Building/ResearchBuildingInventoryLayoutBinding.h"
+#include "Bindings/Kenshi/Gui/TraderInventoryLayoutBinding.h"
 #include "Bindings/Kenshi/Building/DoorStuffBinding.h"
 #include "Bindings/Kenshi/Building/FarmBuildingBinding.h"
 #include "Bindings/Kenshi/Building/FurnaceBuildingBinding.h"
@@ -143,6 +151,7 @@
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Kenshi/Util/iVector2Binding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
+#include "Bindings/Kenshi/Util/StdMapBinding.h"
 #include "Bindings/Kenshi/Util/rendHitBinding.h"
 #include "Bindings/Kenshi/WeaponBinding.h"
 #include "Bindings/Kenshi/WorldEventStateQueryBinding.h"
@@ -227,6 +236,8 @@
 
 namespace KenshiLua
 {
+    typedef StdMapBinding<std::string, InventorySectionGUI*> InventorySectionsMapBinding;
+
     // Shorthand metatable helpers
     static inline const char* ActivePlatoonMetatable()                              { return ActivePlatoonBinding::getMetatableName(); }
     static inline const char* AppearanceManagerMetatable()                          { return AppearanceManagerBinding::getMetatableName(); }
@@ -249,6 +260,14 @@ namespace KenshiLua
     static inline const char* CombatMovementControllerMetatable()                   { return CombatMovementControllerBinding::getMetatableName(); }
     static inline const char* CombatTechniqueDataMetatable()                        { return CombatTechniqueDataBinding::getMetatableName(); }
     static inline const char* CraftingBuildingMetatable()                           { return CraftingBuildingBinding::getMetatableName(); }
+    static inline const char* CraftingInventoryLayoutMetatable()                    { return CraftingInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* AnimalInventoryLayoutMetatable()         { return AnimalInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* BuildingContainerInventoryLayoutMetatable() { return BuildingContainerInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* BuildInventoryLayoutMetatable()          { return BuildInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* CharacterInventoryLayoutMetatable()      { return CharacterInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* FurnaceInventoryLayoutMetatable()        { return FurnaceInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* ResearchBuildingInventoryLayoutMetatable() { return ResearchBuildingInventoryLayoutBinding::getMetatableName(); }
+    static inline const char* TraderInventoryLayoutMetatable()         { return TraderInventoryLayoutBinding::getMetatableName(); }
     static inline const char* CrossbowMetatable()                                   { return CrossbowBinding::getMetatableName(); }
     static inline const char* DamagesMetatable()                                    { return DamagesBinding::getMetatableName(); }
     static inline const char* DataObjectContainerMetatable()                        { return DataObjectContainerBinding::getMetatableName(); }
@@ -413,6 +432,14 @@ namespace KenshiLua
     static inline void pushArg(lua_State* L, const rendHit& val)                    { pushObject<rendHit>(L, const_cast<rendHit*>(&val), RendHitMetatable()); }
     static inline void pushArg(lua_State* L, const UseableStuff* val)               { pushObject<UseableStuff>(L, const_cast<UseableStuff*>(val), UseableStuffMetatable()); }
     static inline void pushArg(lua_State* L, CraftingBuilding* val)                 { pushObject<CraftingBuilding>(L, val, CraftingBuildingMetatable()); }
+    static inline void pushArg(lua_State* L, CraftingInventoryLayout* val)          { pushObject<CraftingInventoryLayout>(L, val, CraftingInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, AnimalInventoryLayout* val) { pushObject<AnimalInventoryLayout>(L, val, AnimalInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, BuildingContainerInventoryLayout* val) { pushObject<BuildingContainerInventoryLayout>(L, val, BuildingContainerInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, BuildInventoryLayout* val) { pushObject<BuildInventoryLayout>(L, val, BuildInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, CharacterInventoryLayout* val) { pushObject<CharacterInventoryLayout>(L, val, CharacterInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, FurnaceInventoryLayout* val) { pushObject<FurnaceInventoryLayout>(L, val, FurnaceInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, ResearchBuildingInventoryLayout* val) { pushObject<ResearchBuildingInventoryLayout>(L, val, ResearchBuildingInventoryLayoutMetatable()); }
+    static inline void pushArg(lua_State* L, TraderInventoryLayout* val) { pushObject<TraderInventoryLayout>(L, val, TraderInventoryLayoutMetatable()); }
     static inline void pushArg(lua_State* L, Crossbow* val)                         { pushObject<Crossbow>(L, val, CrossbowMetatable()); }
     static inline void pushArg(lua_State* L, Damages* val)                          { pushObject<Damages>(L, val, DamagesMetatable()); }
     static inline void pushArg(lua_State* L, DataObjectContainer* val)              { pushObject<DataObjectContainer>(L, val, DataObjectContainerMetatable()); }
@@ -451,6 +478,7 @@ namespace KenshiLua
     static inline void pushArg(lua_State* L, InventoryIcon* val)                    { pushObject<InventoryIcon>(L, val, InventoryIconMetatable()); }
     static inline void pushArg(lua_State* L, InventorySection* val)                 { pushObject<InventorySection>(L, val, InventorySectionMetatable()); }
     static inline void pushArg(lua_State* L, InventorySectionGUI* val)              { pushObject<InventorySectionGUI>(L, val, InventorySectionGUIMetatable()); }
+    static inline void pushArg(lua_State* L, InventorySectionsMapBinding::MapType& val) { pushObject<InventorySectionsMapBinding::MapType>(L, &val, InventorySectionsMapBinding::getMetatableName()); }
     static inline void pushArg(lua_State* L, InventoryGUI::InventoryTradeData* val) { pushObject<InventoryGUI::InventoryTradeData>(L, val, InventoryTradeDataMetatable()); }
     static inline void pushArg(lua_State* L, InventoryGUI::TradeResult* val)        { pushObject<InventoryGUI::TradeResult>(L, val, InventoryTradeResultMetatable()); }
     static inline void pushArg(lua_State* L, const InventoryGUI::TradeResult& val)  { pushValue<InventoryGUI::TradeResult>(L, val, InventoryTradeResultMetatable()); }
@@ -2289,6 +2317,66 @@ void CallCraftingBuildingRemoveCraftCallbacks(CraftingBuilding* thisptr, int ind
 {
     ArgPusher2<CraftingBuilding*, int> pusher(thisptr, index);
     KenshiLua::EventSystem::get().callHandlers("CraftingBuilding::_removeCraft", &pusher);
+}
+
+void CallAnimalInventoryLayoutSetupSectionsCallbacks(AnimalInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<AnimalInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("AnimalInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallBackpackInventoryLayoutSetupSectionsCallbacks(BackpackInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<BackpackInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("BackpackInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallBuildingContainerInventoryLayoutSetupSectionsCallbacks(BuildingContainerInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<BuildingContainerInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("BuildingContainerInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallBuildInventoryLayoutSetupSectionsCallbacks(BuildInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<BuildInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("BuildInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallCharacterInventoryLayoutSetupSectionsCallbacks(CharacterInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<CharacterInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("CharacterInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallCraftingInventoryLayoutSetupSectionsCallbacks(CraftingInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<CraftingInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("CraftingInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallFurnaceInventoryLayoutSetupSectionsCallbacks(FurnaceInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<FurnaceInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("FurnaceInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallLimbsInventoryLayoutSetupSectionsCallbacks(LimbsInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<LimbsInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("LimbsInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallResearchBuildingInventoryLayoutSetupSectionsCallbacks(ResearchBuildingInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<ResearchBuildingInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("ResearchBuildingInventoryLayout::_NV_setupSections", &pusher);
+}
+
+void CallTraderInventoryLayoutSetupSectionsCallbacks(TraderInventoryLayout* thisptr, InventoryGUI* inventoryGUI, KenshiLua::InventorySectionsMapBinding::MapType& sections, Inventory* inventory)
+{
+    ArgPusher4<TraderInventoryLayout*, InventoryGUI*, KenshiLua::InventorySectionsMapBinding::MapType&, Inventory*> pusher(thisptr, inventoryGUI, sections, inventory);
+    KenshiLua::EventSystem::get().callHandlers("TraderInventoryLayout::_NV_setupSections", &pusher);
 }
 
 void CallFurnaceBuildingOperateCallbacks(FurnaceBuilding* thisptr, Character* worker, float amount)

@@ -10,6 +10,8 @@
 #include "AnimationChoicesBinding.h"
 #include "AnimationRequirementBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h" 
+#include "Lua/Containers/CommonTypes.h"
+#include "Util/KenshiLibPlaceholders.h"
 #include "Bindings/Kenshi/Appearance/AppearanceBaseBinding.h"
 #include "Bindings/Kenshi/CharacterBinding.h"
 #include "Bindings/Kenshi/Combat/CombatTechniqueDataBinding.h"
@@ -1578,7 +1580,6 @@ Skipped methods needing manual binding:
   line 469: bool setupRagdoll(Scythe::SkeletonData*) - unbound pointer argument
   line 521: void setDesiredPainOverlayAnims(std::set<StringValuePair, ...>) - StringValuePair is unbound
   line 522: void _NV_setDesiredPainOverlayAnims(std::set<StringValuePair, ...>) - StringValuePair is unbound
-  line 570: bool processActionAnims(...) - unavailable (KenshiLib.lib contains only AnimationClass_processActionAnims_PLACEHOLDER)
 */
 
 /*
@@ -1681,6 +1682,20 @@ int AnimationClassBinding::processCombatIdleAnims(lua_State* L)
     float weightLimit = (float)luaL_checknumber(L, 5);
     instance->processCombatIdleAnims(anims, *req, frameTIME, weightLimit);
     return 0;
+}
+
+int AnimationClassBinding::processActionAnims(lua_State* L)
+{
+    typedef Containers::AnimStringMapBinding::MapType AnimStringMap;
+    AnimationClass* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "AnimationClass is nil");
+    AnimStringMap* list = checkObject<AnimStringMap>(L, 2, Containers::AnimStringMapBinding::getMetatableName());
+    if (!list) return luaL_error(L, "Argument 2 to processActionAnims must be boost_unordered_map<std::string, AnimationData*>");
+    AnimationRequirement* req = checkObject<AnimationRequirement>(L, 3, AnimationRequirementBinding::getMetatableName());
+    if (!req) return luaL_error(L, "Argument 3 to processActionAnims must be AnimationRequirement");
+    bool res = PlaceholderFunction<bool (*)(AnimationClass*, AnimStringMap*, AnimationRequirement&)>(&AnimationClass_processActionAnims_PLACEHOLDER)(instance, list, *req);
+    lua_pushboolean(L, res ? 1 : 0);
+    return 1;
 }
 
 static int AnimationClass_get_animationRequirements(lua_State* L)
@@ -1861,6 +1876,7 @@ void AnimationClassBinding::registerBinding(lua_State* L)
         { "processMoveAnims", AnimationClassBinding::processMoveAnims },
         { "processIdleAnims", AnimationClassBinding::processIdleAnims },
         { "processCombatIdleAnims", AnimationClassBinding::processCombatIdleAnims },
+        { "processActionAnims", AnimationClassBinding::processActionAnims },
         { 0, 0 }
     };
 
