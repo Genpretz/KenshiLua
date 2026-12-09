@@ -14,14 +14,22 @@
 
 #include "Lua/BindingHelpers.h"
 
+// Must match the game's own hash for hand (GOG RVA 0xD2F60), or a boost unordered container keyed by
+// hand that the game filled cannot be searched from KenshiLua, and entries KenshiLua adds land in
+// buckets the game never searches.
 std::size_t hash_value(const hand& h)
 {
     std::size_t seed = 0;
-    boost::hash_combine(seed, (int)h.type);
+    if (h.type == NULL_ITEM)
+    {
+        boost::hash_combine(seed, (int)h.type);
+        return seed;
+    }
     boost::hash_combine(seed, h.container);
-    boost::hash_combine(seed, h.containerSerial);
     boost::hash_combine(seed, h.index);
     boost::hash_combine(seed, h.serial);
+    boost::hash_combine(seed, h.containerSerial);
+    boost::hash_combine(seed, (int)h.type);
     return seed;
 }
 
