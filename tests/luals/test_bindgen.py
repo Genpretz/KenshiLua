@@ -1,8 +1,9 @@
 """Tests for the libclang-based binding generator (tools/bindings/bindgen).
 
-Parser fixture tests need libclang and are skipped with a reason when it is
-missing; every other test reads the committed golden models under
-tests/luals/bindgen/golden and runs without it. Set KENSHILUA_UPDATE_GOLDEN=1 to
+Parser fixture tests need libclang and the MSVC 2010 headers the parser reads,
+and are skipped with a reason when either is missing, as on the Linux CI runner;
+every other test reads the committed golden models under
+tests/luals/bindgen/golden and runs without them. Set KENSHILUA_UPDATE_GOLDEN=1 to
 rewrite the golden models and emitter outputs from the current tooling.
 """
 
@@ -44,6 +45,10 @@ try:
     HAVE_LIBCLANG = True
 except ImportError:
     HAVE_LIBCLANG = False
+
+from bindgen.parser import DEFAULT_VC10_INCLUDE  # noqa: E402
+
+HAVE_VC10_HEADERS = pathlib.Path(os.environ.get("KENSHILUA_VC10_INCLUDE", DEFAULT_VC10_INCLUDE)).is_dir()
 
 # The unbound reference generator's own skip-line regex, read from its source so
 # the emitted grammar is validated against the consumer, not a copy.
@@ -563,6 +568,7 @@ class ModelTests(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_LIBCLANG, "libclang is not installed (pip install -r tools/bindings/requirements.txt)")
+@unittest.skipUnless(HAVE_VC10_HEADERS, "the MSVC 2010 headers are not installed (set KENSHILUA_VC10_INCLUDE)")
 class ParserFixtureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
