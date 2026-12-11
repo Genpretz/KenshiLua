@@ -1,6 +1,6 @@
 # What Changes for Existing Mods
 
-This change log covers the release after 0.3.13-alpha: what it changes for a mod written for 0.3.13-alpha or earlier, and what to do about it. The release changes three areas:
+This change log covers 0.4.0-alpha: what it changes for a mod written for 0.3.14-alpha or earlier, and what to do about it. The release changes three areas:
 
 - **MyGUI**, the in-game interface library. Its bindings now follow MyGUI's own C++ functions.
 - **Ogre objects**, the game's 3D scene: scene nodes, entities, the camera, materials and so on. Kenshi functions now return them as real objects with functions, instead of opaque handles.
@@ -66,6 +66,8 @@ KenshiLua now has bindings for 68 Ogre classes, which follow Ogre's C++ so Ogre'
 The [Ogre change log](OgreBindings.md) lists every member, case and old form.
 
 ## Kenshi functions
+
+The `RootObjectFactory` and `CharStats` renames came in 0.3.14-alpha, so a mod already updated for 0.3.14-alpha has nothing to change for them. The `Building` changes are new in 0.4.0-alpha.
 
 - **`RootObjectFactory.chooseClothingItemFromList`** is now `RootObjectFactory._chooseClothingItemFromList`, KenshiLib's name for it, which the factory itself already had. The old name still works until 1.0 and logs a warning that names the replacement.
 - **Eleven `CharStats` functions** had names that KenshiLib does not have. Three were KenshiLib functions without their leading underscore, and eight were extra getters for a value KenshiLib already offers. Each replacement returns the same value as the old name. The old names still work until 1.0 and log a warning that names the replacement.

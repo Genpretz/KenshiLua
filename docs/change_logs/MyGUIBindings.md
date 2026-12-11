@@ -1,6 +1,6 @@
 # MyGUI Bindings: What Changed
 
-This change log covers the release after 0.3.13-alpha. The current API is documented in the [MyGUI Reference](../MyGUIReference.md).
+This change log covers 0.4.0-alpha. The current API is documented in the [MyGUI Reference](../MyGUIReference.md).
 
 ## Summary
 
