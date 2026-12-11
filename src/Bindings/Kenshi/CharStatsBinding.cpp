@@ -3031,14 +3031,6 @@ int CharStatsBinding::formatWholeStatStringWithBonuses(lua_State* L)
     }
 }
 
-int CharStatsBinding::getAthletics(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->_athletics);
-    return 1;
-}
-
 int CharStatsBinding::getAthleticsTooltip(lua_State* L)
 {
     CharStats* instance = getInstance(L, 1);
@@ -3091,22 +3083,6 @@ static int CharStats_set_blocks(lua_State* L)
     return 0;
 }
 
-int CharStatsBinding::getDexterity(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->dexterityActual());
-    return 1;
-}
-
-int CharStatsBinding::getDexterityBase(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->dexterityBase());
-    return 1;
-}
-
 int CharStatsBinding::getMeleeAttackRef(lua_State* L)
 {
     CharStats* instance = getInstance(L, 1);
@@ -3123,14 +3099,6 @@ int CharStatsBinding::getPainAnim(lua_State* L)
     GameData* anatomyHit = checkObject<GameData>(L, 2, GameDataBinding::getMetatableName());
     const std::string& result = instance->getPainAnim(anatomyHit);
     lua_pushlstring(L, result.c_str(), result.size());
-    return 1;
-}
-
-int CharStatsBinding::getPerception(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->perception);
     return 1;
 }
 
@@ -3175,38 +3143,6 @@ int CharStatsBinding::getStealthTooltip(lua_State* L)
     if (!dats) return luaL_error(L, "Expected lektor<StringPair>");
     instance->getStealthTooltip(dats);
     return 0;
-}
-
-int CharStatsBinding::getStrength(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->strengthActual());
-    return 1;
-}
-
-int CharStatsBinding::getStrengthBase(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->strengthBase());
-    return 1;
-}
-
-int CharStatsBinding::getThieving(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->thieving);
-    return 1;
-}
-
-int CharStatsBinding::getToughness(lua_State* L)
-{
-    CharStats* instance = getInstance(L, 1);
-    if (!instance) return luaL_error(L, "CharStats is nil");
-    lua_pushnumber(L, instance->toughness());
-    return 1;
 }
 
 int CharStatsBinding::printExertionHungerMultTooltip(lua_State* L)
@@ -3390,14 +3326,6 @@ void CharStatsBinding::registerBinding(lua_State* L)
         { "_NV__recalculateStats", CharStatsBinding::_NV__recalculateStats },
         { "setEquippedWeaponSkill", CharStatsBinding::setEquippedWeaponSkill },
         { "_NV_setEquippedWeaponSkill", CharStatsBinding::_NV_setEquippedWeaponSkill },
-        { "getStrength", CharStatsBinding::getStrength },
-        { "getStrengthRaw", CharStatsBinding::getStrengthBase },
-        { "getDexterity", CharStatsBinding::getDexterity },
-        { "getDexterityRaw", CharStatsBinding::getDexterityBase },
-        { "getToughness", CharStatsBinding::getToughness },
-        { "getPerception", CharStatsBinding::getPerception },
-        { "getAthletics", CharStatsBinding::getAthletics },
-        { "getThieving", CharStatsBinding::getThieving },
         { "printStealthStats", CharStatsBinding::printStealthStats },
         { "printRunSpeedStatMax", CharStatsBinding::printRunSpeedStatMax },
         { "formatWholeStatStringWithBonuses", CharStatsBinding::formatWholeStatStringWithBonuses },
@@ -3406,13 +3334,13 @@ void CharStatsBinding::registerBinding(lua_State* L)
         { "getMeleeAttackRef", CharStatsBinding::getMeleeAttackRef },
         { "getPainAnim", CharStatsBinding::getPainAnim },
         { "xpMelee", CharStatsBinding::xpMelee },
-        { "convertWeaponWeightToBluntMultiplier", CharStatsBinding::_convertWeaponWeightToBluntMultiplier },
-        { "convertBluntMultiplierToWeaponWeight", CharStatsBinding::_convertBluntMultiplierToWeaponWeight },
+        { "_convertWeaponWeightToBluntMultiplier", CharStatsBinding::_convertWeaponWeightToBluntMultiplier },
+        { "_convertBluntMultiplierToWeaponWeight", CharStatsBinding::_convertBluntMultiplierToWeaponWeight },
         { "setupCombatTechniques", CharStatsBinding::setupCombatTechniques },
         { "getStealthTooltip", CharStatsBinding::getStealthTooltip },
         { "getAthleticsTooltip", CharStatsBinding::getAthleticsTooltip },
         { "getStatPenaltiesForGUI", CharStatsBinding::getStatPenaltiesForGUI },
-        { "chooseAttacks", CharStatsBinding::_chooseAttacks },
+        { "_chooseAttacks", CharStatsBinding::_chooseAttacks },
         { "printExertionHungerMultTooltip", CharStatsBinding::printExertionHungerMultTooltip },
         { "xpTraining", CharStatsBinding::xpTraining },
         { 0, 0 }
@@ -3664,10 +3592,8 @@ LIGHTUSERDATA DEPENDENCIES:
     // Register global class table for static methods and members
     pushGlobalTable(L, "CharStats");
     registerStaticMethod(L, "getStatName", CharStatsBinding::getStatName);
-    registerStaticMethod(L, "convertWeaponWeightToBluntMultiplier", CharStatsBinding::_convertWeaponWeightToBluntMultiplier);
-    //registerStaticMethod(L, "_convertWeaponWeightToBluntMultiplier", CharStatsBinding::_convertWeaponWeightToBluntMultiplier);
-    registerStaticMethod(L, "convertBluntMultiplierToWeaponWeight", CharStatsBinding::_convertBluntMultiplierToWeaponWeight);
-    //registerStaticMethod(L, "_convertBluntMultiplierToWeaponWeight", CharStatsBinding::_convertBluntMultiplierToWeaponWeight);
+    registerStaticMethod(L, "_convertWeaponWeightToBluntMultiplier", CharStatsBinding::_convertWeaponWeightToBluntMultiplier);
+    registerStaticMethod(L, "_convertBluntMultiplierToWeaponWeight", CharStatsBinding::_convertBluntMultiplierToWeaponWeight);
     registerStaticMethod(L, "setupCombatTechniques", CharStatsBinding::setupCombatTechniques);
     //registerStaticMethod(L, "getAttacks", CharStatsBinding::getAttacks);
     //registerStaticMethod(L, "getBlocks", CharStatsBinding::getBlocks);

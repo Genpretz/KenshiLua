@@ -24,9 +24,9 @@ end
 local playerStats = playerChar:getStats()
 local npcStats = npc:getStats()
 
-local playerThieving = math.floor(playerStats and playerStats:getThieving() or 0)
-local playerDexterity = math.floor(playerStats and playerStats:getDexterity() or 0)
-local npcPerception = math.floor(npcStats and npcStats:getPerception() or 0)
+local playerThieving = math.floor(playerStats and playerStats.thieving or 0)
+local playerDexterity = math.floor(playerStats and playerStats:dexterityActual() or 0)
+local npcPerception = math.floor(npcStats and npcStats.perception or 0)
 
 local playerCapability = (playerThieving + playerDexterity) / 2
 local cheatChance = math.floor(50 + (playerCapability - npcPerception) + 0.5)

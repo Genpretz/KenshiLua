@@ -33,6 +33,14 @@ namespace KenshiLua
         // Events.off and emit a one-time advisory warning per script naming the replacement.
         void InstallEventCompatibility(lua_State* L);
 
+        // Installs old Kenshi binding names that differ from the SDK: the class table's
+        // chooseClothingItemFromList, now RootObjectFactory._chooseClothingItemFromList, and eleven
+        // CharStats names such as getStrength (now strengthActual), getPerception (now the field
+        // perception) and convertWeaponWeightToBluntMultiplier (now _convertWeaponWeightToBluntMultiplier).
+        // Each forwards to the SDK-named binding with a one-time advisory warning per script and
+        // stays until KenshiLua 1.0.
+        void InstallKenshiAliases(lua_State* L);
+
         // Initializes all compatibility subsystems on a newly created Lua state.
         void Initialize(lua_State* L);
 

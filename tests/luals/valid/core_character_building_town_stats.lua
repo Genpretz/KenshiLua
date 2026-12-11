@@ -4,8 +4,10 @@ if character then
     local _animal = character:isAnimal()
     local stats = character:getStats()
     if stats then
-        local _strength = stats:getStrength()
-        local _dexterity = stats:getDexterity()
+        local _strength = stats:strengthActual()
+        local _dexterity = stats:dexterityActual()
+        local _perception = stats.perception
+        local _blunt = CharStats._convertWeaponWeightToBluntMultiplier(10)
     end
 end
 

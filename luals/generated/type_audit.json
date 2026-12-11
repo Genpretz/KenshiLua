@@ -5034,30 +5034,6 @@
       "member": "currentWeaponHand"
     },
     {
-      "category": "no_header_declaration",
-      "class": "CharStats",
-      "cpp": "CharStats::getPerception",
-      "kind": "method",
-      "lua": "fun(self: CharStats): number",
-      "member": "getPerception"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "CharStats",
-      "cpp": "CharStats::getAthletics",
-      "kind": "method",
-      "lua": "fun(self: CharStats): number",
-      "member": "getAthletics"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "CharStats",
-      "cpp": "CharStats::getThieving",
-      "kind": "method",
-      "lua": "fun(self: CharStats): number",
-      "member": "getThieving"
-    },
-    {
       "category": "enum_typed_as_integer",
       "class": "CharStats",
       "expected": "fun(StatsEnumerated): number",
@@ -5109,22 +5085,6 @@
       "member": "xpMelee"
     },
     {
-      "category": "no_header_declaration",
-      "class": "CharStats",
-      "cpp": "CharStats::convertWeaponWeightToBluntMultiplier",
-      "kind": "method",
-      "lua": "fun(arg1: number): number",
-      "member": "convertWeaponWeightToBluntMultiplier"
-    },
-    {
-      "category": "no_header_declaration",
-      "class": "CharStats",
-      "cpp": "CharStats::convertBluntMultiplierToWeaponWeight",
-      "kind": "method",
-      "lua": "fun(arg1: number): number",
-      "member": "convertBluntMultiplierToWeaponWeight"
-    },
-    {
       "category": "enum_typed_as_integer",
       "class": "CharStats",
       "expected": "fun(string, StatsEnumerated, Lektor<StringPair>): boolean",
@@ -5156,7 +5116,7 @@
       ],
       "kind": "method",
       "lua": "fun(self: CharStats, possibleAttacks: CombatTechniqueDataFitnessSelector, range: number, weaponReach: number, lastAttack?: CombatTechniqueData, opponentIsStationary?: boolean, skipMedicals?: boolean, _weaponType: integer, _weaponSkill: number)",
-      "member": "chooseAttacks"
+      "member": "_chooseAttacks"
     },
     {
       "category": "enum_typed_as_integer",
@@ -16323,7 +16283,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(self: RootObjectFactory, dataList: GameData, listName: string, slot: integer, race: RaceData): GameData",
+      "lua": "fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData",
       "member": "_chooseClothingItemFromList"
     },
     {
@@ -19926,9 +19886,9 @@
     "blocking_issues": 0,
     "container_methods_typed": 1129,
     "enum_typed_as_integer": 477,
-    "methods": 7508,
-    "methods_matching_header": 5484,
-    "no_header_declaration": 228,
+    "methods": 7500,
+    "methods_matching_header": 5481,
+    "no_header_declaration": 223,
     "properties": 3717,
     "properties_matching_header": 3173,
     "unmapped_header_type": 442

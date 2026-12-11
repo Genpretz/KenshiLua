@@ -6113,7 +6113,7 @@ taskPriority = {
 --- Static method (callable on the class table or an instance) that populates a lektor<GameData*> with clothing items chosen from a named list on dataList for the given RaceData.
 ---@field chooseMyClothing fun(gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes: boolean)
 --- Static helper (callable on the class table or an instance) that selects and returns a single clothing GameData for a specific AttachSlot and RaceData.
----@field _chooseClothingItemFromList fun(self: RootObjectFactory, dataList: GameData, listName: string, slot: integer, race: RaceData): GameData
+---@field _chooseClothingItemFromList fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData
 --- Queue (std::deque<CreatelistItem*>) of pending object creation requests awaiting processing.
 ---@field todoList StdDeque<CreatelistItem>
 
@@ -11288,12 +11288,6 @@ taskPriority = {
 
 --- Character skills, attributes, experience, and racial modifiers, with stat queries and recalculation helpers.
 ---@class CharStats
---- Returns the character's thieving skill value.
----@field getThieving fun(self: CharStats): number
---- Returns the character's effective dexterity stat (dexterityActual()), including injuries and modifiers.
----@field getDexterity fun(self: CharStats): number
---- Returns the character's perception stat value.
----@field getPerception fun(self: CharStats): number
 --- Returns protection percentage against a specified environmental hazard (e.g. acid rain, dust storm, gas, burning).
 ---@field getWeatherProtection fun(self: CharStats, w: integer): number
 --- Calculates martial arts attack and dodge penalties imposed when fighting while heavily overburdened.
@@ -11504,16 +11498,6 @@ taskPriority = {
 ---@field _recalculateStats fun(self: CharStats)
 --- Virtual setter assigning a new proficiency level to the currently active weapon category.
 ---@field setEquippedWeaponSkill fun(self: CharStats, v: number)
---- Returns the character's effective strength stat (strengthActual()), including injuries and modifiers.
----@field getStrength fun(self: CharStats): number
---- Returns the character's base unmodified strength stat (strengthBase()).
----@field getStrengthRaw fun(self: CharStats): number
---- Returns the character's base unmodified dexterity stat (dexterityBase()).
----@field getDexterityRaw fun(self: CharStats): number
---- Returns the character's effective toughness stat (toughness()).
----@field getToughness fun(self: CharStats): number
---- Returns the character's base athletics skill value (_athletics).
----@field getAthletics fun(self: CharStats): number
 --- Generates formatted text summary of stealth capability and ambient visibility factors.
 ---@field printStealthStats fun(self: CharStats): string
 --- Generates formatted string displaying top run speed in mph.
@@ -11531,9 +11515,9 @@ taskPriority = {
 --- Dispatches melee combat XP to weapon skill, attack, defence, and strength/dexterity upon hit, block, or miss.
 ---@field xpMelee fun(self: CharStats, what: integer, target: Character, damage: Damages)
 --- Converts a weapon weight in kilograms into its corresponding blunt damage multiplier.
----@field convertWeaponWeightToBluntMultiplier fun(arg1: number): number
+---@field _convertWeaponWeightToBluntMultiplier fun(weaponWeight: number): number
 --- Converts a weapon blunt damage multiplier into its corresponding combat weight in kilograms.
----@field convertBluntMultiplierToWeaponWeight fun(arg1: number): number
+---@field _convertBluntMultiplierToWeaponWeight fun(blunt: number): number
 --- Static initialization function loading and configuring global technique datasets (`attacks` and `blocks`).
 ---@field setupCombatTechniques fun()
 --- Populates tooltip breakdown entries (`StringPair` list) detailing light levels, armor stealth penalties, and visibility factors.
@@ -11543,7 +11527,7 @@ taskPriority = {
 --- Extracts itemized list of all active penalties (injuries, hunger, equipment, encumbrance) affecting a stat.
 ---@field getStatPenaltiesForGUI fun(self: CharStats, statName: string, stat: integer, dats: Lektor<StringPair>): boolean
 --- Populates possibleAttacks (FitnessSelector<CombatTechniqueData*>) with valid combat techniques for the given range, weapon reach, weapon category, and skill.
----@field chooseAttacks fun(self: CharStats, possibleAttacks: CombatTechniqueDataFitnessSelector, range: number, weaponReach: number, lastAttack?: CombatTechniqueData, opponentIsStationary?: boolean, skipMedicals?: boolean, _weaponType: integer, _weaponSkill: number)
+---@field _chooseAttacks fun(self: CharStats, possibleAttacks: CombatTechniqueDataFitnessSelector, range: number, weaponReach: number, lastAttack?: CombatTechniqueData, opponentIsStationary?: boolean, skipMedicals?: boolean, _weaponType: integer, _weaponSkill: number)
 --- Populates tooltip list describing calorie expenditure and hunger acceleration from heavy labor and combat.
 ---@field printExertionHungerMultTooltip fun(self: CharStats, dats: Lektor<StringPair>)
 --- Awards diminishing-returns training XP up to a designated skill cap when using practice dummies or training equipment.
@@ -25037,6 +25021,8 @@ taskPriority = {
 ---@class RootObjectFactoryStatics
 --- Static method (callable on the class table or an instance) that populates a lektor<GameData*> with clothing items chosen from a named list on dataList for the given RaceData.
 ---@field chooseMyClothing fun(gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes: boolean)
+--- Static helper (callable on the class table or an instance) that selects and returns a single clothing GameData for a specific AttachSlot and RaceData.
+---@field _chooseClothingItemFromList fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData
 
 --- Static functions registered on the `SaveFileSystem` global table.
 ---@class SaveFileSystemStatics

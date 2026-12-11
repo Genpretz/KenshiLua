@@ -4538,14 +4538,6 @@
 | _calculateBlockChance | `versus: number` | `number` | `obj:_calculateBlockChance(versus)` |
 | _recalculateStats | `` | `void` | `obj:_recalculateStats()` |
 | setEquippedWeaponSkill | `v: number` | `void` | `obj:setEquippedWeaponSkill(v)` |
-| getStrength | `` | `number` | `obj:getStrength()` |
-| getStrengthRaw | `` | `number` | `obj:getStrengthRaw()` |
-| getDexterity | `` | `number` | `obj:getDexterity()` |
-| getDexterityRaw | `` | `number` | `obj:getDexterityRaw()` |
-| getToughness | `` | `number` | `obj:getToughness()` |
-| getPerception | `` | `number` | `obj:getPerception()` |
-| getAthletics | `` | `number` | `obj:getAthletics()` |
-| getThieving | `` | `number` | `obj:getThieving()` |
 | printStealthStats | `` | `void` | `obj:printStealthStats()` |
 | printRunSpeedStatMax | `` | `void` | `obj:printRunSpeedStatMax()` |
 | formatWholeStatStringWithBonuses [1] | `base: integer, current: integer` | `string` | `obj:formatWholeStatStringWithBonuses(base, current)` |
@@ -4557,8 +4549,8 @@
 | getStealthTooltip | `dats: lektor<StringPair>` | `void` | `obj:getStealthTooltip(dats)` |
 | getAthleticsTooltip | `dats: lektor<StringPair>` | `void` | `obj:getAthleticsTooltip(dats)` |
 | getStatPenaltiesForGUI | `statName: string, stat: StatsEnumerated, dats: lektor<StringPair>` | `boolean` | `obj:getStatPenaltiesForGUI(statName, stat, dats)` |
-| chooseAttacks [1] | `lastAttack: CombatTechniqueData` | `void` | `obj:chooseAttacks(lastAttack)` |
-| chooseAttacks [2] | `range: number, weaponReach: number, lastAttack: CombatTechniqueData, opponentIsStationary: boolean, skipMedicals: boolean, _weaponType: WeaponCategory, _weaponSkill: number` | `void` | `obj:chooseAttacks(range, weaponReach, lastAttack, opponentIsStationary, skipMedicals, _weaponType, _weaponSkill)` |
+| _chooseAttacks [1] | `lastAttack: CombatTechniqueData` | `void` | `obj:_chooseAttacks(lastAttack)` |
+| _chooseAttacks [2] | `range: number, weaponReach: number, lastAttack: CombatTechniqueData, opponentIsStationary: boolean, skipMedicals: boolean, _weaponType: WeaponCategory, _weaponSkill: number` | `void` | `obj:_chooseAttacks(range, weaponReach, lastAttack, opponentIsStationary, skipMedicals, _weaponType, _weaponSkill)` |
 | printExertionHungerMultTooltip | `dats: lektor<StringPair>` | `void` | `obj:printExertionHungerMultTooltip(dats)` |
 | xpTraining | `time: number, mult: number, statVal: number, upperLimit: number, whatStatIsIt: StatsEnumerated` | `number` | `obj:xpTraining(time, mult, statVal, upperLimit, whatStatIsIt)` |
 
@@ -4566,8 +4558,8 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | getStatName | `what: StatsEnumerated` | `void` | `CharStats.getStatName(what)`<br>`obj:getStatName(what)` |
-| convertWeaponWeightToBluntMultiplier | `` | `number` | `CharStats.convertWeaponWeightToBluntMultiplier()`<br>`obj:convertWeaponWeightToBluntMultiplier()` |
-| convertBluntMultiplierToWeaponWeight | `` | `number` | `CharStats.convertBluntMultiplierToWeaponWeight()`<br>`obj:convertBluntMultiplierToWeaponWeight()` |
+| _convertWeaponWeightToBluntMultiplier | `` | `number` | `CharStats._convertWeaponWeightToBluntMultiplier()`<br>`obj:_convertWeaponWeightToBluntMultiplier()` |
+| _convertBluntMultiplierToWeaponWeight | `` | `number` | `CharStats._convertBluntMultiplierToWeaponWeight()`<br>`obj:_convertBluntMultiplierToWeaponWeight()` |
 | setupCombatTechniques | `` | `void` | `CharStats.setupCombatTechniques()`<br>`obj:setupCombatTechniques()` |
 
 ## CircleStateAI

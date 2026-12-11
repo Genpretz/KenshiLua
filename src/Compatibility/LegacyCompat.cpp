@@ -3,6 +3,8 @@
 #include "Logger.h"
 #include "EventSystem.h"
 #include "Lua/BindingHelpers.h"
+#include "Bindings/Kenshi/RootObjectFactoryBinding.h"
+#include "Bindings/Kenshi/CharStatsBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/LayoutManagerBinding.h"
 #include <MyGUI.h>
@@ -1748,11 +1750,123 @@ namespace KenshiLua
             lua_pop(L, 1);
         }
 
+        namespace
+        {
+            static int lua_compat_chooseClothingItemFromList(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[KenshiLua]", "deprecated function",
+                    "RootObjectFactory.chooseClothingItemFromList", "RootObjectFactory._chooseClothingItemFromList");
+                return RootObjectFactoryBinding::_chooseClothingItemFromList(L);
+            }
+
+            // Upvalues: the binding the old name now forwards to, the old form and its replacement.
+            static int lua_compat_renamedMember(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[KenshiLua]", "deprecated function",
+                    lua_tostring(L, lua_upvalueindex(2)), lua_tostring(L, lua_upvalueindex(3)));
+                return lua_tocfunction(L, lua_upvalueindex(1))(L);
+            }
+
+            // CharStats methods that were bound under names the SDK does not have. Each forwards to
+            // the SDK-named method, or to the getter of the field it read.
+            static const struct {
+                const char* legacy;
+                lua_CFunction method;
+                const char* field;
+                bool onClassTable;
+                const char* legacySyntax;
+                const char* canonicalSyntax;
+            } s_charStatsAliases[] = {
+                { "getStrength", CharStatsBinding::strengthActual, 0, false, "CharStats:getStrength()", "CharStats:strengthActual()" },
+                { "getStrengthRaw", CharStatsBinding::strengthBase, 0, false, "CharStats:getStrengthRaw()", "CharStats:strengthBase()" },
+                { "getDexterity", CharStatsBinding::dexterityActual, 0, false, "CharStats:getDexterity()", "CharStats:dexterityActual()" },
+                { "getDexterityRaw", CharStatsBinding::dexterityBase, 0, false, "CharStats:getDexterityRaw()", "CharStats:dexterityBase()" },
+                { "getToughness", CharStatsBinding::toughness, 0, false, "CharStats:getToughness()", "CharStats:toughness()" },
+                { "getPerception", 0, "perception", false, "CharStats:getPerception()", "CharStats.perception" },
+                { "getAthletics", 0, "_athletics", false, "CharStats:getAthletics()", "CharStats._athletics" },
+                { "getThieving", 0, "thieving", false, "CharStats:getThieving()", "CharStats.thieving" },
+                { "chooseAttacks", CharStatsBinding::_chooseAttacks, 0, false, "CharStats:chooseAttacks", "CharStats:_chooseAttacks" },
+                { "convertWeaponWeightToBluntMultiplier", CharStatsBinding::_convertWeaponWeightToBluntMultiplier, 0, true,
+                  "CharStats.convertWeaponWeightToBluntMultiplier", "CharStats._convertWeaponWeightToBluntMultiplier" },
+                { "convertBluntMultiplierToWeaponWeight", CharStatsBinding::_convertBluntMultiplierToWeaponWeight, 0, true,
+                  "CharStats.convertBluntMultiplierToWeaponWeight", "CharStats._convertBluntMultiplierToWeaponWeight" }
+            };
+
+            // Pushes a renamed-member closure for s_charStatsAliases[i]; the CharStats metatable is
+            // at the top of the stack. Returns false when the field's getter is not registered.
+            static bool pushCharStatsAlias(lua_State* L, size_t i)
+            {
+                if (s_charStatsAliases[i].method)
+                {
+                    lua_pushcfunction(L, s_charStatsAliases[i].method);
+                }
+                else
+                {
+                    lua_getfield(L, -1, "__getters");
+                    if (!lua_istable(L, -1))
+                    {
+                        lua_pop(L, 1);
+                        return false;
+                    }
+                    lua_getfield(L, -1, s_charStatsAliases[i].field);
+                    lua_remove(L, -2);
+                    if (!lua_iscfunction(L, -1))
+                    {
+                        lua_pop(L, 1);
+                        return false;
+                    }
+                }
+                lua_pushstring(L, s_charStatsAliases[i].legacySyntax);
+                lua_pushstring(L, s_charStatsAliases[i].canonicalSyntax);
+                lua_pushcclosure(L, lua_compat_renamedMember, 3);
+                return true;
+            }
+        }
+
+        void InstallKenshiAliases(lua_State* L)
+        {
+            if (!L) return;
+
+            lua_getglobal(L, "RootObjectFactory");
+            if (lua_istable(L, -1))
+            {
+                lua_pushcfunction(L, lua_compat_chooseClothingItemFromList);
+                lua_setfield(L, -2, "chooseClothingItemFromList");
+            }
+            lua_pop(L, 1);
+
+            luaL_getmetatable(L, CharStatsBinding::getMetatableName());
+            lua_getglobal(L, "CharStats");
+            if (lua_istable(L, -2))
+            {
+                for (size_t i = 0; i < sizeof(s_charStatsAliases) / sizeof(s_charStatsAliases[0]); ++i)
+                {
+                    lua_pushvalue(L, -2);
+                    if (!pushCharStatsAlias(L, i))
+                    {
+                        lua_pop(L, 1);
+                        logToFileWarn(std::string("LegacyCompat: KenshiLua.CharStats has no getter for ") +
+                            s_charStatsAliases[i].field);
+                        continue;
+                    }
+                    lua_remove(L, -2);
+                    if (s_charStatsAliases[i].onClassTable && lua_istable(L, -2))
+                    {
+                        lua_pushvalue(L, -1);
+                        lua_setfield(L, -3, s_charStatsAliases[i].legacy);
+                    }
+                    lua_setfield(L, -3, s_charStatsAliases[i].legacy);
+                }
+            }
+            lua_pop(L, 2);
+        }
+
         void Initialize(lua_State* L)
         {
             InstallEnumCompatibility(L);
             InstallMyGUICompatibility(L);
             InstallEventCompatibility(L);
+            InstallKenshiAliases(L);
         }
 
         void ResetWarnings(lua_State* L)

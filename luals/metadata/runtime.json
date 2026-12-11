@@ -6634,20 +6634,7 @@
       "parent": "RootObject"
     },
     {
-      "fields": [
-        {
-          "name": "getThieving",
-          "type": "fun(self: CharStats): number"
-        },
-        {
-          "name": "getDexterity",
-          "type": "fun(self: CharStats): number"
-        },
-        {
-          "name": "getPerception",
-          "type": "fun(self: CharStats): number"
-        }
-      ],
+      "fields": [],
       "inventory_fields": "CharStats",
       "name": "CharStats"
     },

@@ -36689,94 +36689,6 @@
           "static": false
         },
         {
-          "callback": "CharStatsBinding::getStrength",
-          "name": "getStrength",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getStrengthBase",
-          "name": "getStrengthRaw",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getDexterity",
-          "name": "getDexterity",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getDexterityBase",
-          "name": "getDexterityRaw",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getToughness",
-          "name": "getToughness",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getPerception",
-          "name": "getPerception",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getAthletics",
-          "name": "getAthletics",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
-          "callback": "CharStatsBinding::getThieving",
-          "name": "getThieving",
-          "signature": {
-            "params": [],
-            "returns": [
-              "number"
-            ]
-          },
-          "static": false
-        },
-        {
           "callback": "CharStatsBinding::printStealthStats",
           "name": "printStealthStats",
           "signature": {
@@ -36914,35 +36826,37 @@
         },
         {
           "callback": "CharStatsBinding::_convertWeaponWeightToBluntMultiplier",
-          "name": "convertWeaponWeightToBluntMultiplier",
+          "name": "_convertWeaponWeightToBluntMultiplier",
           "signature": {
             "params": [
               {
-                "name": "arg1",
+                "name": "weaponWeight",
                 "optional": false,
                 "type": "number"
               }
             ],
             "returns": [
               "number"
-            ]
+            ],
+            "type_source": "header"
           },
           "static": true
         },
         {
           "callback": "CharStatsBinding::_convertBluntMultiplierToWeaponWeight",
-          "name": "convertBluntMultiplierToWeaponWeight",
+          "name": "_convertBluntMultiplierToWeaponWeight",
           "signature": {
             "params": [
               {
-                "name": "arg1",
+                "name": "blunt",
                 "optional": false,
                 "type": "number"
               }
             ],
             "returns": [
               "number"
-            ]
+            ],
+            "type_source": "header"
           },
           "static": true
         },
@@ -37017,7 +36931,7 @@
         },
         {
           "callback": "CharStatsBinding::_chooseAttacks",
-          "name": "chooseAttacks",
+          "name": "_chooseAttacks",
           "signature": {
             "params": [
               {
@@ -119763,7 +119677,7 @@
             ],
             "type_source": "header"
           },
-          "static": false
+          "static": true
         }
       ],
       "parent_binding": null,

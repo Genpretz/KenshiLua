@@ -39,6 +39,13 @@ static RootObjectFactory* getInstance(lua_State* L, int idx)
     return checkObject<RootObjectFactory>(L, idx, RootObjectFactoryBinding::getMetatableName());
 }
 
+// Static methods are registered on the metatable and on the RootObjectFactory class table, so the
+// first argument is a RootObjectFactory receiver only when called through an instance.
+static int staticArgumentBase(lua_State* L)
+{
+    return testObject<RootObjectFactory>(L, 1, RootObjectFactoryBinding::getMetatableName()) ? 2 : 1;
+}
+
 // --- Getters for RootObjectFactory ---
 
 static int RootObjectFactory_get_todoList(lua_State* L)
@@ -348,20 +355,7 @@ int RootObjectFactoryBinding::getValsFromDataInList(lua_State* L)
 
 int RootObjectFactoryBinding::_chooseClothingItemFromList(lua_State* L)
 {
-    int offset = 1;
-    if (lua_isuserdata(L, 1))
-    {
-        luaL_getmetatable(L, RootObjectFactoryBinding::getMetatableName());
-        if (lua_istable(L, -1))
-        {
-            if (lua_getmetatable(L, 1))
-            {
-                if (lua_rawequal(L, -1, -2)) offset = 2;
-                lua_pop(L, 1);
-            }
-        }
-        lua_pop(L, 1);
-    }
+    int offset = staticArgumentBase(L);
 
     GameData* dataList = checkObject<GameData>(L, offset, GameDataBinding::getMetatableName());
     const char* listName = luaL_checkstring(L, offset + 1);
@@ -374,20 +368,7 @@ int RootObjectFactoryBinding::_chooseClothingItemFromList(lua_State* L)
 
 int RootObjectFactoryBinding::chooseMyClothing(lua_State* L)
 {
-    int offset = 1;
-    if (lua_isuserdata(L, 1))
-    {
-        luaL_getmetatable(L, RootObjectFactoryBinding::getMetatableName());
-        if (lua_istable(L, -1))
-        {
-            if (lua_getmetatable(L, 1))
-            {
-                if (lua_rawequal(L, -1, -2)) offset = 2;
-                lua_pop(L, 1);
-            }
-        }
-        lua_pop(L, 1);
-    }
+    int offset = staticArgumentBase(L);
 
     lektor<GameData*>* gear = checkObject<lektor<GameData*>>(L, offset, LektorPtrBinding<GameData*>::metaName);
     GameData* dataList = checkObject<GameData>(L, offset + 1, GameDataBinding::getMetatableName());
@@ -477,8 +458,7 @@ void RootObjectFactoryBinding::registerBinding(lua_State* L)
 
     // Register class table for static methods
     pushGlobalTable(L, "RootObjectFactory");
-    //registerStaticMethod(L, "_chooseClothingItemFromList", RootObjectFactoryBinding::_chooseClothingItemFromList);
-    registerStaticMethod(L, "chooseClothingItemFromList", RootObjectFactoryBinding::_chooseClothingItemFromList);
+    registerStaticMethod(L, "_chooseClothingItemFromList", RootObjectFactoryBinding::_chooseClothingItemFromList);
     registerStaticMethod(L, "chooseMyClothing", RootObjectFactoryBinding::chooseMyClothing);
     lua_setglobal(L, "RootObjectFactory");
 }
