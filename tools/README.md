@@ -80,15 +80,18 @@ python tools/release/sync_version.py --update
 
 Use `python tools/release/sync_version.py --help` for input/output overrides.
 
-The Release post-build step runs two packaging scripts that write the zips for a GitHub release to `bin/release/`, with the version taken from `src/Version.h`. Each creates its zip once per version: the first Release build after a version bump writes it, and later builds keep it. Pass `--force` to rebuild a zip after further changes to the same version.
+The Release post-build step writes the GitHub release archives to `bin/release/` using the version in `src/Version.h`. The first Release build after a version bump creates the archives, and later builds keep them.
 
-- `release/package_mod.py` writes `KenshiLua v<version>.zip` from `bin/KenshiLua/` and `bin/README.md` (copied from `assets/package/README.md` by the build). It leaves out the linker outputs next to the DLL (`KenshiLua.pdb`, `.lib`, `.exp`) and any files in `logs/`. On every run, including runs that keep an existing zip, it first checks that `bin/KenshiLua/plugin/KenshiLua.dll` reports the version in `src/Version.h`. If the DLL reports another version, the script writes no zip and prints an error, which fails the build; rebuild the DLL and build again.
+- `release/package_mod.py` writes `KenshiLua v<version>.zip` from `bin/KenshiLua/` and `bin/README.md` (copied from `assets/package/README.md` by the build). The mod archive excludes linker outputs and log files. The script checks the staged DLL version on every run.
+- The same script writes `KenshiLua-Debug-v<version>.zip` with `KenshiLua.dll` and `KenshiLua.pdb` at its root. Before writing either archive, it checks that the DLL and PDB have the same linker GUID and age. Both archives contain the same DLL bytes. If a mod archive already exists, the script keeps it and any accompanying debug archive. Use `--force` to rebuild the pair together.
 - `release/package_luals_addon.py` writes `KenshiLua-LuaLS-Addon-v<version>.zip`. It never packages definitions generated for another version; it warns instead, without failing the build.
 
 ```powershell
 python tools/release/package_mod.py --force
 python tools/release/package_luals_addon.py --force
 ```
+
+Attach the debug archive alongside the mod archive from the same packaging run. For crash dump analysis, extract the debug archive and point Visual Studio or WinDbg at that folder for the binaries and symbols. Check out the matching release tag if the debugger needs source files.
 
 ## Standalone C++ and runner unit tests
 
