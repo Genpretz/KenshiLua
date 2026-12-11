@@ -1186,7 +1186,7 @@ int GameWorldBinding::destroy(lua_State* L)
     }
     else if (lua_type(L, 2) == LUA_TLIGHTUSERDATA)
     {
-        // Deprecated lightuserdata form of the MovableObject overload, kept for one release.
+        // Deprecated lightuserdata form of the MovableObject overload, kept until KenshiLua 1.0.
         instance->destroy(readOgreObjectCompat<Ogre::MovableObject>(L, 2, MovableObjectBinding::getMetatableName(), "GameWorld:destroy"));
         return 0;
     }

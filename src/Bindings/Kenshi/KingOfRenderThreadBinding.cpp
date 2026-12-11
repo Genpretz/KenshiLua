@@ -218,17 +218,17 @@ int KingOfRenderThreadBinding::addTerrainBloodSplat(lua_State* L)
     float z = (float)luaL_checknumber(L, 3);
     float rad = (float)luaL_checknumber(L, 4);
     // Ogre.Radian or Ogre.Degree. A plain number was the published form before the Ogre bindings
-    // existed; it is still read as radians for one release, with a warning, then removed.
+    // existed; it is still read as radians, with a warning, until KenshiLua 1.0.
     Ogre::Radian angle;
     if (!RadianBinding::read(L, 5, angle))
     {
-        if (lua_type(L, 5) != LUA_TNUMBER) return luaL_argerror(L, 5, "Ogre.Radian or Ogre.Degree expected");
+        if (!lua_isnumber(L, 5)) return luaL_argerror(L, 5, "Ogre.Radian or Ogre.Degree expected");
         static bool warned = false;
         if (!warned)
         {
             warned = true;
-            logToFileWarn("KingOfRenderThread:addTerrainBloodSplat: a plain number angle is deprecated and will be"
-                " removed in the next release; pass Ogre.Radian or Ogre.Degree");
+            logToFileWarn("KingOfRenderThread:addTerrainBloodSplat: a plain number angle is deprecated and"
+                " KenshiLua 1.0 removes it; pass Ogre.Radian or Ogre.Degree");
         }
         angle = Ogre::Radian((float)lua_tonumber(L, 5));
     }

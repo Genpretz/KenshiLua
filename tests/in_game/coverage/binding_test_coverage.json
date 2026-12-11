@@ -175,7 +175,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 4,
+        "cases": 5,
         "covered_members": [
           "alpha",
           "parse",
@@ -803,11 +803,12 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 4,
+        "cases": 5,
         "covered_members": [
           "getMousePosition",
           "injectMouseMove",
           "injectMousePress",
+          "isShiftPressed",
           "setKeyFocusWidget"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/InputManager.lua"
@@ -838,7 +839,6 @@
         "isFocusKey",
         "isFocusMouse",
         "isModalAny",
-        "isShiftPressed",
         "removeWidgetModal",
         "resetKeyFocusWidget",
         "resetMouseCaptureWidget",
@@ -902,11 +902,12 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 4,
+        "cases": 5,
         "covered_members": [
           "left",
           "operator_add",
           "parse",
+          "set",
           "top"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/IntPoint.lua"
@@ -928,7 +929,6 @@
         "operator_sub",
         "operator_sub_assign",
         "print",
-        "set",
         "swap"
       ],
       "untyped_properties": []
@@ -1882,7 +1882,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 3,
+        "cases": 4,
         "covered_members": [
           "getDefaultSkin",
           "isExist",
@@ -4950,10 +4950,11 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 4,
+        "cases": 5,
         "covered_members": [
           "createChildSceneNode",
           "getParentSceneNode",
+          "numChildren",
           "setScale",
           "yaw"
         ],
@@ -5646,8 +5647,8 @@
     "MyGUI": {
       "baseline_cases": 187,
       "classes": 54,
-      "covered_members": 109,
-      "handwritten_cases": 101,
+      "covered_members": 111,
+      "handwritten_cases": 105,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5664,7 +5665,7 @@
       ],
       "members": 827,
       "no_provider": 12,
-      "uncovered_members": 718,
+      "uncovered_members": 716,
       "unreachable": 4,
       "with_provider": 38
     },
@@ -5672,7 +5673,7 @@
       "baseline_cases": 264,
       "classes": 68,
       "covered_members": 80,
-      "handwritten_cases": 53,
+      "handwritten_cases": 54,
       "library_enums": [
         "Ogre.CompareFunction",
         "Ogre.CullingMode",

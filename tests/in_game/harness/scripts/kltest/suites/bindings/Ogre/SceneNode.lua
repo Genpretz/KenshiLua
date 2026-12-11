@@ -1,4 +1,5 @@
 local runner = require("kltest.runner")
+local ffi = require("ffi")
 
 -- The cases run in game, where a nil engine object fails the case, so LuaLS's nil checks on
 -- each engine call are left to the runner (as in harness_self_test.lua).
@@ -15,6 +16,16 @@ local function root_node()
 end
 
 runner.register_menu_suite("bindings/Ogre/SceneNode/cases", function(ctx)
+    ctx.test("Ogre.SceneNode.numChildren: ffi.cast(\"void**\", node)[0] is the address Ogre's own functions take", function(t)
+        -- The Ogre change log tells mods that hand a node to LuaJIT's FFI to read its address this way.
+        local root = root_node()
+        pcall(ffi.cdef, "void* GetModuleHandleA(const char*); void* GetProcAddress(void*, const char*);")
+        local address = ffi.C.GetProcAddress(ffi.C.GetModuleHandleA("OgreMain_x64.dll"), "?numChildren@Node@Ogre@@QEBA_KXZ")
+        t.assert_true(address ~= nil, "OgreMain exports Node::numChildren")
+        local numChildren = ffi.cast("size_t(*)(void*)", address)
+        t.assert_equal(tonumber(numChildren(ffi.cast("void**", root)[0])), root:numChildren(), "FFI and the binding agree")
+    end)
+
     ctx.test("Ogre.SceneNode.createChildSceneNode: child, position round trip and destruction", function(t)
         local root = root_node()
         t.assert_not_nil(root, "root scene node")

@@ -5,6 +5,7 @@
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Ogre/AabbBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -121,7 +122,7 @@ static int Task_set_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMeshGenerator::Task is nil");
-    inst->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    inst->bounds = *readOgreValueCompat<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName(), "NavMeshGenerator.Task.bounds");
     return 0;
 }
 

@@ -8,6 +8,7 @@
 #include "Bindings/Ogre/MeshPtrBinding.h"
 #include "Bindings/Ogre/ResourcePtrBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -147,7 +148,7 @@ int FarmBatchBinding::meshLoaded(lua_State* L)
     FarmBuilding::FarmBatch* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FarmBatch is nil");
 
-    Ogre::SharedPtr<Ogre::Resource>* res = checkObject<Ogre::SharedPtr<Ogre::Resource> >(L, 2, ResourcePtrBinding::getMetatableName());
+    Ogre::SharedPtr<Ogre::Resource>* res = readOgreValueCompat<Ogre::SharedPtr<Ogre::Resource> >(L, 2, ResourcePtrBinding::getMetatableName(), "FarmBatch:meshLoaded");
     void* entityData = lua_touserdata(L, 3);
     instance->meshLoaded(*res, entityData);
     return 0;

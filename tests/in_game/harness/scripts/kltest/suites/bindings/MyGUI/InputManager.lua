@@ -53,4 +53,12 @@ runner.register_menu_suite("bindings/MyGUI/InputManager/cases", function(ctx)
         t.assert_nil(input:getKeyFocusWidget(), "no key focus")
         ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
     end)
+
+    ctx.test("MyGUI.InputManager.isShiftPressed: the old calls without a receiver still work", function(t)
+        ---@diagnostic disable: missing-parameter, param-type-mismatch -- the deprecated dot form
+        local input = MyGUI.InputManager.getInstance()
+        t.assert_equal(input.isShiftPressed(), input:isShiftPressed(), "a dot call on the instance")
+        t.assert_true(input.getMousePosition() == input:getMousePosition(), "a dot call returning a value")
+        ---@diagnostic enable: missing-parameter, param-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

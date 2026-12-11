@@ -44,4 +44,11 @@ runner.register_menu_suite("bindings/MyGUI/IntPoint/cases", function(ctx)
         t.assert_equal(p.top, 9, "y writes top")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
+
+    ctx.test("MyGUI.IntPoint.set: the old instance new still works", function(t)
+        ---@diagnostic disable: undefined-field -- the deprecated instance form
+        local p = MyGUI.IntPoint(1, 2)
+        t.assert_true(p.new(3, 4) == MyGUI.IntPoint(3, 4), "point.new(left, top)")
+        ---@diagnostic enable: undefined-field
+    end)
 end, { exclude_from = { "smoke" } })

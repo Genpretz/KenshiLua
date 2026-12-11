@@ -11,6 +11,7 @@ local function camera()
 end
 
 runner.register_menu_suite("bindings/Ogre/Camera/cases", function(ctx)
+
     ctx.test("Ogre.Camera.getCameraToViewportRay: fills the Ray passed in, matching the returning overload", function(t)
         local cam = camera()
         local filled = Ogre.Ray()

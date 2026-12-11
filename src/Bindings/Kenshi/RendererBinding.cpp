@@ -193,7 +193,7 @@ int RendererBinding::destroy(lua_State* L)
     Renderer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "Renderer is nil");
     // Renderer::destroy(SceneNode*, bool) or Renderer::destroy(Light*): dispatched on the argument's
-    // type. Lightuserdata keeps the old argument-count rule for one release.
+    // type. Lightuserdata keeps the old argument-count rule until KenshiLua 1.0.
     if (lua_type(L, 2) == LUA_TLIGHTUSERDATA)
     {
         if (lua_gettop(L) >= 3 || lua_isboolean(L, 3))

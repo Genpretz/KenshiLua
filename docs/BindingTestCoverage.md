@@ -8,8 +8,8 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 54 | 38 | 4 | 12 | 827 | 109 | 718 | 187 | 101 |
-| Ogre | 68 | 57 | 11 | 0 | 1463 | 80 | 1383 | 264 | 53 |
+| MyGUI | 54 | 38 | 4 | 12 | 827 | 111 | 716 | 187 | 105 |
+| Ogre | 68 | 57 | 11 | 0 | 1463 | 80 | 1383 | 264 | 54 |
 
 ## MyGUI
 
@@ -21,7 +21,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.Button | menu | lua | 4 | 2 | 7 | none |
 | MyGUI.Canvas | menu | lua | 5 | 3 | 23 | none |
 | MyGUI.ClipboardManager | menu | lua | 3 | 3 | 3 | none |
-| MyGUI.Colour | menu | construct | 7 | 4 | 3 | none |
+| MyGUI.Colour | menu | construct | 7 | 5 | 3 | none |
 | MyGUI.ComboBox | menu | lua | 4 | 2 | 24 | none |
 | MyGUI.DDContainer | menu | lua | 4 | 0 | 5 | none |
 | MyGUI.DDItemState | menu | none | 1 | 0 | 1 | no provider |
@@ -36,9 +36,9 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.Gui | menu | steps | 3 | 5 | 5 | none |
 | MyGUI.ILayer | menu | lua | 3 | 0 | 6 | none |
 | MyGUI.ImageBox | menu | lua | 4 | 3 | 27 | none |
-| MyGUI.InputManager | menu | lua | 3 | 4 | 21 | none |
+| MyGUI.InputManager | menu | lua | 3 | 5 | 20 | none |
 | MyGUI.IntCoord | menu | construct | 7 | 4 | 14 | none |
-| MyGUI.IntPoint | menu | construct | 5 | 4 | 9 | none |
+| MyGUI.IntPoint | menu | construct | 5 | 5 | 8 | none |
 | MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
 | MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.ItemBox | menu | lua | 4 | 1 | 24 | none |
@@ -62,7 +62,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.ResourceManager | menu | lua | 3 | 2 | 6 | none |
 | MyGUI.ScrollBar | menu | lua | 4 | 2 | 28 | none |
 | MyGUI.ScrollView | menu | lua | 4 | 2 | 14 | none |
-| MyGUI.SkinManager | menu | lua | 3 | 3 | 3 | none |
+| MyGUI.SkinManager | menu | lua | 3 | 4 | 3 | none |
 | MyGUI.TabControl | menu | lua | 4 | 2 | 41 | none |
 | MyGUI.TabItem | menu | lua | 4 | 0 | 5 | none |
 | MyGUI.TextBox | menu | lua | 4 | 4 | 15 | none |
@@ -131,7 +131,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.ResourcePtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Root | menu | steps | 3 | 0 | 40 | none |
 | Ogre.SceneManager | menu | lua | 4 | 3 | 116 | none |
-| Ogre.SceneNode | menu | lua | 4 | 4 | 17 | none |
+| Ogre.SceneNode | menu | lua | 4 | 5 | 17 | none |
 | Ogre.Skeleton | game | steps | 4 | 0 | 19 | provider phase game |
 | Ogre.SkeletonPtr | menu | construct | 3 | 0 | 6 | none |
 | Ogre.Sphere | menu | construct | 3 | 0 | 6 | none |

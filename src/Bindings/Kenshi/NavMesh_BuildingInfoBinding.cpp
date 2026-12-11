@@ -4,6 +4,7 @@
 
 #include "Bindings/Kenshi/Util/HandBinding.h"
 #include "Bindings/Ogre/AabbBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -67,7 +68,7 @@ static int BuildingInfo_set_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMesh::BuildingInfo is nil");
-    inst->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    inst->bounds = *readOgreValueCompat<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName(), "NavMesh.BuildingInfo.bounds");
     return 0;
 }
 

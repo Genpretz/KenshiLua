@@ -33,4 +33,12 @@ runner.register_menu_suite("bindings/MyGUI/SkinManager/cases", function(ctx)
         t.assert_equal(tostring(skins:getInstance()), tostring(skins), "getInstance on the instance")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
+
+    ctx.test("MyGUI.SkinManager.getDefaultSkin: the old calls without a receiver still work", function(t)
+        ---@diagnostic disable: missing-parameter, param-type-mismatch -- the deprecated dot form
+        local skins = MyGUI.SkinManager.getInstance()
+        t.assert_equal(skins.getDefaultSkin(), skins:getDefaultSkin(), "getDefaultSkin")
+        t.assert_true(skins.isExist(skins:getDefaultSkin()), "isExist")
+        ---@diagnostic enable: missing-parameter, param-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

@@ -781,9 +781,17 @@ namespace KenshiLua
             // Global MyGUI Polyfills
             // ========================================================================
 
-            // One-release aliases left by the MyGUI regeneration (OgreBindingsPlan.md section 5): the
+            // Aliases left by the MyGUI regeneration (OgreBindingsPlan.md section 5): the
             // generated bindings follow MyGUI's C++ API, so each invented name logs one warning per
-            // script naming the C++ form, then keeps its old behaviour. Remove after the warning release.
+            // script naming the C++ form, then keeps its old behaviour. Remove in KenshiLua 1.0.
+            // A helper on the MyGUI table. lib/mygui/ui.lua has it under the same name with the same
+            // arguments, so the warning names that first and MyGUI's own form second.
+            static void warnGlobalHelper(lua_State* L, const std::string& call, const std::string& cppForm)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function", "MyGUI." + call,
+                    "ui." + call + " after local ui = require(\"mygui.ui\"), or " + cppForm);
+            }
+
             static int clipboardSetText(lua_State* L, int idx)
             {
                 const char* text = luaL_checkstring(L, idx);
@@ -822,15 +830,14 @@ namespace KenshiLua
 
             static int lua_compat_setClipboardText(lua_State* L)
             {
-                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
-                    "MyGUI.setClipboardText(text)", "MyGUI.ClipboardManager.getInstance():setClipboardData(\"Text\", text)");
+                warnGlobalHelper(L, "setClipboardText(text)",
+                    "MyGUI.ClipboardManager.getInstance():setClipboardData(\"Text\", text)");
                 return clipboardSetText(L, 1);
             }
 
             static int lua_compat_getClipboardText(lua_State* L)
             {
-                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
-                    "MyGUI.getClipboardText()", "MyGUI.ClipboardManager.getInstance():getClipboardData(\"Text\")");
+                warnGlobalHelper(L, "getClipboardText()", "MyGUI.ClipboardManager.getInstance():getClipboardData(\"Text\")");
                 return clipboardGetText(L);
             }
 
@@ -848,7 +855,7 @@ namespace KenshiLua
 
             static int lua_compat_setPointer(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.setPointer(name)", "MyGUI.PointerManager.getInstance():setPointer(name)");
+                warnGlobalHelper(L, "setPointer(name)", "MyGUI.PointerManager.getInstance():setPointer(name)");
                 const char* name = luaL_checkstring(L, argumentAfterReceiver(L));
                 if (MyGUI::PointerManager::getInstancePtr())
                     MyGUI::PointerManager::getInstance().setPointer(name);
@@ -863,7 +870,7 @@ namespace KenshiLua
 
             static int lua_compat_clearPointer(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.clearPointer()", "MyGUI.PointerManager.getInstance():resetToDefaultPointer()");
+                warnGlobalHelper(L, "clearPointer()", "MyGUI.PointerManager.getInstance():resetToDefaultPointer()");
                 resetPointer();
                 return 0;
             }
@@ -891,7 +898,7 @@ namespace KenshiLua
 
             static int lua_compat_getViewSize(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.getViewSize()", "MyGUI.RenderManager.getInstance():getViewSize()");
+                warnGlobalHelper(L, "getViewSize()", "MyGUI.RenderManager.getInstance():getViewSize()");
                 const MyGUI::IntSize size = viewSize();
                 lua_pushinteger(L, size.width);
                 lua_pushinteger(L, size.height);
@@ -900,14 +907,14 @@ namespace KenshiLua
 
             static int lua_compat_getViewWidth(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.getViewWidth()", "MyGUI.RenderManager.getInstance():getViewSize().width");
+                warnGlobalHelper(L, "getViewWidth()", "MyGUI.RenderManager.getInstance():getViewSize().width");
                 lua_pushinteger(L, viewSize().width);
                 return 1;
             }
 
             static int lua_compat_getViewHeight(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.getViewHeight()", "MyGUI.RenderManager.getInstance():getViewSize().height");
+                warnGlobalHelper(L, "getViewHeight()", "MyGUI.RenderManager.getInstance():getViewSize().height");
                 lua_pushinteger(L, viewSize().height);
                 return 1;
             }
@@ -929,7 +936,7 @@ namespace KenshiLua
             // The old helper also found layout templates, which is ResourceManager::isExist.
             static int lua_compat_isSkinExist(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.isSkinExist(name)", "MyGUI.ResourceManager.getInstance():isExist(name)");
+                warnGlobalHelper(L, "isSkinExist(name)", "MyGUI.ResourceManager.getInstance():isExist(name)");
                 const char* name = luaL_checkstring(L, argumentAfterReceiver(L));
                 bool exists = MyGUI::SkinManager::getInstancePtr() && MyGUI::SkinManager::getInstance().isExist(name);
                 if (!exists && MyGUI::ResourceManager::getInstancePtr())
@@ -940,7 +947,7 @@ namespace KenshiLua
 
             static int lua_compat_getDefaultSkin(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.getDefaultSkin()", "MyGUI.SkinManager.getInstance():getDefaultSkin()");
+                warnGlobalHelper(L, "getDefaultSkin()", "MyGUI.SkinManager.getInstance():getDefaultSkin()");
                 if (MyGUI::SkinManager::getInstancePtr())
                 {
                     const std::string& skin = MyGUI::SkinManager::getInstance().getDefaultSkin();
@@ -955,7 +962,7 @@ namespace KenshiLua
 
             static int lua_compat_setDefaultSkin(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.setDefaultSkin(name)", "MyGUI.SkinManager.getInstance():setDefaultSkin(name)");
+                warnGlobalHelper(L, "setDefaultSkin(name)", "MyGUI.SkinManager.getInstance():setDefaultSkin(name)");
                 const char* skin = luaL_checkstring(L, argumentAfterReceiver(L));
                 if (MyGUI::SkinManager::getInstancePtr())
                     MyGUI::SkinManager::getInstance().setDefaultSkin(skin);
@@ -964,7 +971,7 @@ namespace KenshiLua
 
             static int lua_compat_getMousePosition(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.getMousePosition()", "MyGUI.InputManager.getInstance():getMousePosition()");
+                warnGlobalHelper(L, "getMousePosition()", "MyGUI.InputManager.getInstance():getMousePosition()");
                 MyGUI::IntPoint position;
                 if (MyGUI::InputManager::getInstancePtr())
                     position = MyGUI::InputManager::getInstance().getMousePosition();
@@ -1035,7 +1042,7 @@ namespace KenshiLua
                 if (lua_isuserdata(L, 1))
                     warnManagerAlias(L, "Gui:createWidget(type, skin, ...)", "Gui:createWidgetT(type, skin, coord, align, layer, name)");
                 else
-                    warnManagerAlias(L, "MyGUI.createWidget(type, skin, ...)",
+                    warnGlobalHelper(L, "createWidget(type, skin, ...)",
                         "MyGUI.Gui.getInstance():createWidgetT(type, skin, coord, align, layer, name)");
                 return legacyCreateWidget(L, false);
             }
@@ -1045,7 +1052,7 @@ namespace KenshiLua
                 if (lua_isuserdata(L, 1))
                     warnManagerAlias(L, "Gui:createWidgetReal(type, skin, ...)", "Gui:createWidgetRealT(type, skin, coord, align, layer, name)");
                 else
-                    warnManagerAlias(L, "MyGUI.createWidgetReal(type, skin, ...)",
+                    warnGlobalHelper(L, "createWidgetReal(type, skin, ...)",
                         "MyGUI.Gui.getInstance():createWidgetRealT(type, skin, coord, align, layer, name)");
                 return legacyCreateWidget(L, true);
             }
@@ -1055,7 +1062,7 @@ namespace KenshiLua
                 if (lua_isuserdata(L, 1))
                     warnManagerAlias(L, "Gui:findWidget(name)", "Gui:findWidgetT(name, false)");
                 else
-                    warnManagerAlias(L, "MyGUI.findWidget(name)", "MyGUI.Gui.getInstance():findWidgetT(name, false)");
+                    warnGlobalHelper(L, "findWidget(name)", "MyGUI.Gui.getInstance():findWidgetT(name, false)");
                 const char* name = luaL_checkstring(L, lua_isuserdata(L, 1) ? 2 : 1);
                 MyGUI::Widget* widget = MyGUI::Gui::getInstancePtr()
                     ? MyGUI::Gui::getInstance().findWidget<MyGUI::Widget>(name, false) : nullptr;
@@ -1083,14 +1090,14 @@ namespace KenshiLua
 
             static int lua_compat_destroyWidget(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.destroyWidget(widget)", "MyGUI.Gui.getInstance():destroyWidget(widget)");
+                warnGlobalHelper(L, "destroyWidget(widget)", "MyGUI.Gui.getInstance():destroyWidget(widget)");
                 destroyLegacyWidget(MyGUIBindings::toWidget(L, calledOnInstance(L) ? 2 : 1));
                 return 0;
             }
 
             static int lua_compat_destroyWidgets(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.destroyWidgets(widgets)", "MyGUI.Gui.getInstance():destroyWidgets(widgets)");
+                warnGlobalHelper(L, "destroyWidgets(widgets)", "MyGUI.Gui.getInstance():destroyWidgets(widgets)");
                 const int idx = (lua_isuserdata(L, 1) && !lua_istable(L, 1)) ? 2 : 1;
                 if (!lua_istable(L, idx))
                     return 0;
@@ -1112,24 +1119,30 @@ namespace KenshiLua
 
             static int lua_compat_hidePointer(lua_State* L)
             {
-                warnManagerAlias(L, lua_isuserdata(L, 1) ? "Gui:hidePointer()" : "MyGUI.hidePointer()",
-                    "MyGUI.PointerManager.getInstance():setVisible(false)");
+                if (lua_isuserdata(L, 1))
+                    warnManagerAlias(L, "Gui:hidePointer()", "MyGUI.PointerManager.getInstance():setVisible(false)");
+                else
+                    warnGlobalHelper(L, "hidePointer()", "MyGUI.PointerManager.getInstance():setVisible(false)");
                 setPointerVisible(false);
                 return 0;
             }
 
             static int lua_compat_showPointer(lua_State* L)
             {
-                warnManagerAlias(L, lua_isuserdata(L, 1) ? "Gui:showPointer()" : "MyGUI.showPointer()",
-                    "MyGUI.PointerManager.getInstance():setVisible(true)");
+                if (lua_isuserdata(L, 1))
+                    warnManagerAlias(L, "Gui:showPointer()", "MyGUI.PointerManager.getInstance():setVisible(true)");
+                else
+                    warnGlobalHelper(L, "showPointer()", "MyGUI.PointerManager.getInstance():setVisible(true)");
                 setPointerVisible(true);
                 return 0;
             }
 
             static int lua_compat_isPointerVisible(lua_State* L)
             {
-                warnManagerAlias(L, lua_isuserdata(L, 1) ? "Gui:isPointerVisible()" : "MyGUI.isPointerVisible()",
-                    "MyGUI.PointerManager.getInstance():isVisible()");
+                if (lua_isuserdata(L, 1))
+                    warnManagerAlias(L, "Gui:isPointerVisible()", "MyGUI.PointerManager.getInstance():isVisible()");
+                else
+                    warnGlobalHelper(L, "isPointerVisible()", "MyGUI.PointerManager.getInstance():isVisible()");
                 lua_pushboolean(L, MyGUI::PointerManager::getInstancePtr() && MyGUI::PointerManager::getInstance().isVisible());
                 return 1;
             }
@@ -1155,14 +1168,14 @@ namespace KenshiLua
 
             static int lua_compat_loadLayout(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.loadLayout(file, prefix, parent)",
+                warnGlobalHelper(L, "loadLayout(file, prefix, parent)",
                     "MyGUI.LayoutManager.getInstance():loadLayout(file, prefix, parent)");
                 return legacyLoadLayout(L, lua_isuserdata(L, 1) ? 2 : 1);
             }
 
             static int lua_compat_unloadLayout(lua_State* L)
             {
-                warnManagerAlias(L, "MyGUI.unloadLayout(widgets)", "MyGUI.LayoutManager.getInstance():unloadLayout(widgets)");
+                warnGlobalHelper(L, "unloadLayout(widgets)", "MyGUI.LayoutManager.getInstance():unloadLayout(widgets)");
                 const int idx = (lua_isuserdata(L, 1) && !lua_istable(L, 1)) ? 2 : 1;
                 if (!lua_istable(L, idx) || !MyGUI::LayoutManager::getInstancePtr())
                     return 0;
@@ -1315,6 +1328,56 @@ namespace KenshiLua
                     lua_pushnumber(L, values[i]);
                 lua_call(L, alias.argc, 1);
                 return 1;
+            }
+
+            // The hand-written value types also had new (and parse on Colour) on their instances, which
+            // worked as dot calls: point.new(left, top), colour.parse(text).
+            static int lua_compat_valueInstanceParse(lua_State* L)
+            {
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    "colour.parse(text)", "MyGUI.Colour.parse(text)");
+                lua_getglobal(L, "MyGUI");
+                lua_getfield(L, -1, "Colour");
+                lua_getfield(L, -1, "parse");
+                lua_pushvalue(L, 1);
+                lua_call(L, 1, 1);
+                return 1;
+            }
+
+            // Manager methods the hand-written bindings also took without the receiver, as dot calls on
+            // the instance (input.injectKeyPress(key)). Upvalue 1 is the method, 2 the manager's name, 3
+            // the method's name.
+            static int lua_compat_managerReceiver(lua_State* L)
+            {
+                const std::string manager = lua_tostring(L, lua_upvalueindex(2));
+                const std::string metatable = "KenshiLua.MyGUI." + manager;
+                if (lua_type(L, 1) == LUA_TUSERDATA && lua_getmetatable(L, 1))
+                {
+                    lua_getfield(L, -1, "__name");
+                    const bool receiver = lua_isstring(L, -1) && metatable == lua_tostring(L, -1);
+                    lua_pop(L, 2);
+                    if (receiver)
+                    {
+                        lua_pushvalue(L, lua_upvalueindex(1));
+                        lua_insert(L, 1);
+                        lua_call(L, lua_gettop(L) - 1, LUA_MULTRET);
+                        return lua_gettop(L);
+                    }
+                }
+                const std::string method = lua_tostring(L, lua_upvalueindex(3));
+                warnLegacyUseOnce(L, "KenshiLua.LegacyApiWarnings", "[MyGUI]", "deprecated function",
+                    manager + "." + method + "(...)", manager + ":" + method + "(...)");
+                lua_getglobal(L, "MyGUI");
+                lua_getfield(L, -1, manager.c_str());
+                lua_getfield(L, -1, "getInstance");
+                lua_call(L, 0, 1);
+                lua_replace(L, -3);
+                lua_pop(L, 1);
+                lua_insert(L, 1);
+                lua_pushvalue(L, lua_upvalueindex(1));
+                lua_insert(L, 1);
+                lua_call(L, lua_gettop(L) - 1, LUA_MULTRET);
+                return lua_gettop(L);
             }
 
             // Invented properties of the widget classes the regeneration replaced. Each read or
@@ -2047,10 +2110,10 @@ namespace KenshiLua
                 const int flags = (int)lua_tointeger(L, lua_upvalueindex(3));
                 const bool real = (flags & LegacyFactory_Real) != 0;
                 const char* method = real ? "createWidgetRealT" : "createWidgetT";
-                const std::string legacy = "MyGUI.create" + type + (real ? "Real" : "") + "(...)";
+                const std::string call = "create" + type + (real ? "Real" : "") + "(...)";
                 const std::string canonical = std::string("MyGUI.Gui.getInstance():") + method + "(\"" + type +
                     "\", skin, coord, align, layer, name) or parent:" + method + "(\"" + type + "\", skin, coord, align, name)";
-                warnWidgetAlias(L, legacy.c_str(), canonical.c_str());
+                warnGlobalHelper(L, call, canonical);
 
                 int startIdx = 1;
                 const char* caption = nullptr;
@@ -2092,8 +2155,8 @@ namespace KenshiLua
             // Upvalue 1 is the old global's name.
             static int lua_compat_globalUpLayerItem(lua_State* L)
             {
-                const std::string legacy = std::string("MyGUI.") + lua_tostring(L, lua_upvalueindex(1)) + "(widget)";
-                warnWidgetAlias(L, legacy.c_str(), "MyGUI.LayerManager.getInstance():upLayerItem(widget)");
+                warnGlobalHelper(L, std::string(lua_tostring(L, lua_upvalueindex(1))) + "(widget)",
+                    "MyGUI.LayerManager.getInstance():upLayerItem(widget)");
                 MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
                 if (MyGUI::LayerManager::getInstancePtr())
                     MyGUI::LayerManager::getInstance().upLayerItem(widget);
@@ -2102,6 +2165,7 @@ namespace KenshiLua
 
             static int lua_compat_resetKeyFocus(lua_State* L)
             {
+                warnGlobalHelper(L, "resetKeyFocus()", "MyGUI.InputManager.getInstance():resetKeyFocusWidget()");
                 if (MyGUI::InputManager::getInstancePtr())
                 {
                     if (MyGUI::InputManager::getInstance().getKeyFocusWidget())
@@ -2114,6 +2178,7 @@ namespace KenshiLua
 
             static int lua_compat_setPointerVisible(lua_State* L)
             {
+                warnGlobalHelper(L, "setPointerVisible(visible)", "MyGUI.PointerManager.getInstance():setVisible(visible)");
                 bool visible = lua_isboolean(L, 1) ? (lua_toboolean(L, 1) != 0) : true;
                 if (MyGUI::PointerManager::getInstancePtr())
                 {
@@ -2124,6 +2189,7 @@ namespace KenshiLua
 
             static int lua_compat_isResourceExist(lua_State* L)
             {
+                warnGlobalHelper(L, "isResourceExist(name)", "MyGUI.SkinManager.getInstance():isExist(name)");
                 const char* name = luaL_optstring(L, 1, "");
                 bool exists = false;
                 if (MyGUI::SkinManager::getInstancePtr() && name && name[0])
@@ -2136,6 +2202,8 @@ namespace KenshiLua
 
             static int lua_compat_loadResource(lua_State* L)
             {
+                warnGlobalHelper(L, "loadResource(file, prefix, parent)",
+                    "MyGUI.LayoutManager.getInstance():loadLayout(file, prefix, parent)");
                 if (!MyGUI::LayoutManager::getInstancePtr() || !lua_isstring(L, 1))
                 {
                     lua_pushnil(L);
@@ -2421,81 +2489,6 @@ namespace KenshiLua
                 {
                     lua_pop(L, 1);
                 }
-                return 0;
-            }
-
-            static int lua_compat_attachToWidget(lua_State* L)
-            {
-                MyGUI::Widget* self = WidgetBinding::getInstance(L, 1);
-                MyGUI::Widget* parent = WidgetBinding::getInstance(L, 2);
-                if (self && parent)
-                {
-                    MyGUI::IntPoint pp = parent->getPosition();
-                    MyGUI::IntPoint sp = self->getPosition();
-                    self->setPosition(sp.left + pp.left, sp.top + pp.top);
-                    return 0;
-                }
-
-                if ((lua_istable(L, 1) || lua_isuserdata(L, 1)) && (lua_istable(L, 2) || lua_isuserdata(L, 2)))
-                {
-                    lua_getfield(L, 2, "getPosition");
-                    if (lua_isfunction(L, -1))
-                    {
-                        lua_pushvalue(L, 2);
-                        if (lua_pcall(L, 1, 2, 0) == 0)
-                        {
-                            int px = (int)luaL_optinteger(L, -2, 0);
-                            int py = (int)luaL_optinteger(L, -1, 0);
-                            lua_pop(L, 2);
-
-                            lua_getfield(L, 1, "getPosition");
-                            if (lua_isfunction(L, -1))
-                            {
-                                lua_pushvalue(L, 1);
-                                if (lua_pcall(L, 1, 2, 0) == 0)
-                                {
-                                    int sx = (int)luaL_optinteger(L, -2, 0);
-                                    int sy = (int)luaL_optinteger(L, -1, 0);
-                                    lua_pop(L, 2);
-
-                                    lua_getfield(L, 1, "setPosition");
-                                    if (lua_isfunction(L, -1))
-                                    {
-                                        lua_pushvalue(L, 1);
-                                        lua_pushinteger(L, sx + px);
-                                        lua_pushinteger(L, sy + py);
-                                        lua_pcall(L, 3, 0, 0);
-                                    }
-                                    else
-                                    {
-                                        lua_pop(L, 1);
-                                    }
-                                }
-                                else
-                                {
-                                    lua_pop(L, 1);
-                                }
-                            }
-                            else
-                            {
-                                lua_pop(L, 1);
-                            }
-                        }
-                        else
-                        {
-                            lua_pop(L, 1);
-                        }
-                    }
-                    else
-                    {
-                        lua_pop(L, 1);
-                    }
-                }
-                return 0;
-            }
-
-            static int lua_compat_detachFromWidget(lua_State* L)
-            {
                 return 0;
             }
 
@@ -3087,7 +3080,21 @@ namespace KenshiLua
                             lua_pushvalue(L, -1);
                             lua_pushinteger(L, (lua_Integer)i);
                             lua_pushcclosure(L, lua_compat_valueNew, 2);
-                            lua_setfield(L, -2, "new");
+                            lua_pushvalue(L, -1);
+                            lua_setfield(L, -3, "new");
+                            // The instances had new too, and Colour instances parse.
+                            luaL_getmetatable(L, metatable.c_str());
+                            if (lua_istable(L, -1))
+                            {
+                                lua_pushvalue(L, -2);
+                                lua_setfield(L, -2, "new");
+                                if (strcmp(g_valueConstructorAliases[i].name, "Colour") == 0)
+                                {
+                                    lua_pushcfunction(L, lua_compat_valueInstanceParse);
+                                    lua_setfield(L, -2, "parse");
+                                }
+                            }
+                            lua_pop(L, 2);
                         }
                     }
                     lua_pop(L, 1);
@@ -3343,9 +3350,7 @@ namespace KenshiLua
                 { "setCoordReal",     lua_compat_setPositionReal },
                 { "getImageSize",     lua_compat_getImageSize },
                 { "setImageInfo",     lua_compat_setImageInfo },
-                { "setImageRect",     lua_compat_setImageRect },
-                { "attachToWidget",   lua_compat_attachToWidget },
-                { "detachFromWidget", lua_compat_detachFromWidget }
+                { "setImageRect",     lua_compat_setImageRect }
             };
 
             const size_t numMetatables = sizeof(s_widgetMetatables) / sizeof(s_widgetMetatables[0]);
@@ -3609,10 +3614,64 @@ namespace KenshiLua
             lua_pop(L, 2);
         }
 
+        void InstallMyGUIReceiverAliases(lua_State* L)
+        {
+            if (!L) return;
+
+            // The manager methods of the hand-written bindings that also took no receiver. Installed
+            // last, outside every other wrapper of these methods, which expect the receiver first.
+            static const struct {
+                const char* manager;
+                const char* methods;
+            } s_receiverless[] = {
+                { "InputManager", "injectMouseMove injectMousePress injectMouseRelease injectKeyPress injectKeyRelease "
+                  "isControlPressed isShiftPressed isFocusMouse isFocusKey isCaptureMouse setKeyFocusWidget resetKeyFocusWidget "
+                  "getMouseFocusWidget getKeyFocusWidget getMousePosition addWidgetModal removeWidgetModal isModalAny "
+                  "resetMouseCaptureWidget" },
+                { "ClipboardManager", "setClipboardData clearClipboardData getClipboardData" },
+                { "PointerManager", "setPointer setVisible isVisible getDefaultPointer setDefaultPointer getLayerName setLayerName" },
+                { "SkinManager", "isExist getDefaultSkin setDefaultSkin" },
+                { "LayoutManager", "loadLayout unloadLayout" },
+                { "LayerManager", "attachToLayerNode detachFromLayer upLayerItem isExist getEnumerator getByName getLayerCount "
+                  "getLayer getWidgetFromPoint getCategoryName" }
+            };
+            for (size_t i = 0; i < sizeof(s_receiverless) / sizeof(s_receiverless[0]); ++i)
+            {
+                const std::string metatable = std::string("KenshiLua.MyGUI.") + s_receiverless[i].manager;
+                luaL_getmetatable(L, metatable.c_str());
+                if (lua_istable(L, -1))
+                {
+                    const char* name = s_receiverless[i].methods;
+                    while (*name)
+                    {
+                        const char* end = strchr(name, ' ');
+                        const std::string method = end ? std::string(name, end - name) : std::string(name);
+                        lua_pushstring(L, method.c_str());
+                        lua_rawget(L, -2);
+                        if (lua_isfunction(L, -1))
+                        {
+                            lua_pushstring(L, s_receiverless[i].manager);
+                            lua_pushstring(L, method.c_str());
+                            lua_pushcclosure(L, lua_compat_managerReceiver, 3);
+                            lua_setfield(L, -2, method.c_str());
+                        }
+                        else
+                        {
+                            lua_pop(L, 1);
+                            logToFileWarn("LegacyCompat: " + metatable + " has no " + method);
+                        }
+                        name = end ? end + 1 : name + strlen(name);
+                    }
+                }
+                lua_pop(L, 1);
+            }
+        }
+
         void Initialize(lua_State* L)
         {
             InstallEnumCompatibility(L);
             InstallMyGUICompatibility(L);
+            InstallMyGUIReceiverAliases(L);
             InstallEventCompatibility(L);
             InstallKenshiAliases(L);
         }

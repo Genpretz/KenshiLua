@@ -1082,6 +1082,8 @@ def infer_setter_value_types(body):
          lambda m: "ref:binding:" + m.group(1)),
         (r"\breadOgreObjectCompat\s*<[^;]*?>\s*\(\s*L\s*,\s*2\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
          lambda m: "ref:binding:" + m.group(1) + "|nil"),
+        (r"\breadOgreValueCompat\s*<[^;]*?>\s*\(\s*L\s*,\s*2\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
+         lambda m: "ref:binding:" + m.group(1)),
         (r"\b([A-Za-z_]\w*Binding)::read\s*\(\s*L\s*,\s*2\s*,", lambda m: value_reader_types(m.group(1))),
         (r"luaL_(?:opt)?checkinteger\s*\(\s*L\s*,\s*2", lambda m: "integer"),
         (r"luaL_(?:opt)?checknumber\s*\(\s*L\s*,\s*2", lambda m: "number"),
@@ -1184,6 +1186,9 @@ STACK_READ_PATTERNS = (
     # lightuserdata form (src/Compatibility/OgreLightuserdataCompat.h).
     (r"\breadOgreObjectCompat\s*<\s*([^>]+?)\s*>\s*\(\s*L\s*,\s*(\d+)\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
      lambda m: "ref:binding:" + m.group(3) + "|nil"),
+    # An Ogre value the call copies, or the deprecated lightuserdata that pointed at one.
+    (r"\breadOgreValueCompat\s*<\s*([^>]+?)\s*>\s*\(\s*L\s*,\s*(\d+)\s*,\s*([A-Za-z_]\w*Binding)::getMetatableName",
+     lambda m: "ref:binding:" + m.group(3)),
     # A generated value type's read helper accepts its own userdata and the
     # forms its converting constructors take (see index_value_readers).
     (r"\b([A-Za-z_]\w*Binding)::read\s*\(\s*L\s*,\s*(\d+)\s*,", lambda m: value_reader_types(m.group(1))),

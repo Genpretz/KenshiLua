@@ -6,6 +6,7 @@
 #include "Bindings/Kenshi/Util/LektorBinding.h"
 #include "Bindings/Ogre/AabbBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 
 namespace KenshiLua
 {
@@ -103,7 +104,7 @@ static int NavMeshMessage_set_bounds(lua_State* L)
 {
     auto* inst = getInstance(L, 1);
     if (!inst) return luaL_error(L, "NavMesh::NavMeshMessage is nil");
-    inst->bounds = *checkObject<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName());
+    inst->bounds = *readOgreValueCompat<Ogre::Aabb>(L, 2, AabbBinding::getMetatableName(), "NavMesh.NavMeshMessage.bounds");
     return 0;
 }
 

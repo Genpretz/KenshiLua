@@ -30,6 +30,7 @@
 #include "Bindings/MyGUI/ColourBinding.h"
 #include "Bindings/MyGUI/EnumeratorWidgetPtrSnapshotBinding.h"
 #include "Lua/BindingHelpers.h"
+#include "Lua/CallerScript.h"
 #include <algorithm>
 
 namespace KenshiLua
@@ -71,21 +72,13 @@ void ensureWidgetUnlinkerRegistered()
     g_widgetUnlinkerRegistered = true;
 }
 
+// The script that owns a new root widget, which destroyWidgetsBySource matches when that
+// script reloads. The immediate caller can be a compatibility wrapper or one of KenshiLua's
+// lib modules, so the owner is the nearest script outside them.
 static std::string getCallerSource(lua_State* L)
 {
     if (!L) return "";
-    lua_Debug ar;
-    if (lua_getstack(L, 1, &ar))
-    {
-        if (lua_getinfo(L, "S", &ar))
-        {
-            if (ar.source)
-            {
-                return ar.source;
-            }
-        }
-    }
-    return "";
+    return callerScriptSource(L);
 }
 
 void trackLuaCreatedWidget(lua_State* L, MyGUI::Widget* widget, MyGUI::Widget* parent)

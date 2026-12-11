@@ -25,9 +25,13 @@ namespace KenshiLua
 
         // Installs MyGUI backward compatibility:
         // - Global MyGUI convenience helpers (resetKeyFocus, setPointerVisible, isResourceExist, loadResource, createWidget adapter)
-        // - Widget relative sizing/positioning methods (setPositionReal, setCoordReal, getImageSize, setImageInfo, setImageRect, attachToWidget, detachFromWidget)
+        // - Widget relative sizing/positioning methods (setPositionReal, setCoordReal, getImageSize, setImageInfo, setImageRect)
         // - Monolithic widget property fallbacks on KenshiLua.MyGUI.Widget (setFontName, setEditReadOnly, setMinSize, setImageTexture, etc.)
         void InstallMyGUICompatibility(lua_State* L);
+
+        // Lets the manager methods the hand-written bindings took without a receiver (input.injectKeyPress(key))
+        // be called that way again, with a warning.
+        void InstallMyGUIReceiverAliases(lua_State* L);
 
         // Installs the deprecated KenshiLua.on / KenshiLua.off, which forward to Events.on /
         // Events.off and emit a one-time advisory warning per script naming the replacement.

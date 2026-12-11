@@ -177,6 +177,12 @@ Filter test cases by name:
 python tools/testing/run_kenshi_tests.py --platform gog --filter "cross-mod"
 ```
 
+Run the cases for one of KenshiLua's own Lua modules. These suites are named `lib/<module path>`, live in `tests/in_game/harness/scripts/kltest/suites/lib_<module>.lua` and need no save:
+
+```powershell
+python tools/testing/run_kenshi_tests.py --platform gog --suite lib/mygui/ui
+```
+
 Preview staging actions without modifying any game files:
 
 ```powershell

@@ -42,4 +42,11 @@ runner.register_menu_suite("bindings/MyGUI/Colour/cases", function(ctx)
         t.assert_near(c.alpha, 0.25, 1e-6, "a writes alpha")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
+
+    ctx.test("MyGUI.Colour.parse: the old instance parse still works", function(t)
+        ---@diagnostic disable: undefined-field -- the deprecated instance form
+        local c = MyGUI.Colour(0, 0, 0, 1)
+        t.assert_true(c.parse("#FF0000") == MyGUI.Colour(1, 0, 0, 1), "colour.parse(text)")
+        ---@diagnostic enable: undefined-field
+    end)
 end, { exclude_from = { "smoke" } })

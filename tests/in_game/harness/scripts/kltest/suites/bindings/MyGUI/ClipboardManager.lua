@@ -34,7 +34,7 @@ runner.register_menu_suite("bindings/MyGUI/ClipboardManager/cases", function(ctx
             MyGUI.setClipboardText(original)
             t.assert_equal(manager:getClipboardData("Text"), original, "setText writes the Text type")
         end
-        t.assert_equal(type(manager.setText), "function", "setText stays for one release")
+        t.assert_equal(type(manager.setText), "function", "setText stays until 1.0")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
 end, { exclude_from = { "smoke" } })

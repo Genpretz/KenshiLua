@@ -268,7 +268,7 @@ def extract_args_from_body(body: str, instance_type=None):
 
     # Pattern B: typed object checks assigned to a local variable.
     for m in re.finditer(
-        r"\b([\w_]+)\s*=\s*[^;]*?\b(?:checkObject|testObject|checkWidget)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
+        r"\b([\w_]+)\s*=\s*[^;]*?\b(?:checkObject|testObject|checkWidget|readOgreValueCompat)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
         body,
     ):
         var = m.group(1)
@@ -323,7 +323,7 @@ def extract_args_from_body(body: str, instance_type=None):
 
     # Pattern G: unassigned helper calls still establish an argument position.
     for m in re.finditer(
-        r"\b(?:checkObject|testObject|checkWidget)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
+        r"\b(?:checkObject|testObject|checkWidget|readOgreValueCompat)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
         body,
     ):
         idx = int(m.group(2))

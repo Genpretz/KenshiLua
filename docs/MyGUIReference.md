@@ -10,7 +10,7 @@ The MyGUI bindings expose the MyGUI 3.2.3 widgets, values and GUI managers that 
 - **Inheritance**: every widget class inherits the methods of `MyGUI.Widget` (`setPosition`, `getCoord`, `setVisible`, `getParent`, `on`, `off`, ...).
 - **Lifecycle**: widgets a script creates are tracked and destroyed, and its event handlers released, when the script reloads or stops.
 - **Values** (`MyGUI.IntCoord`, `MyGUI.IntPoint`, `MyGUI.Colour`, ...) are copies owned by Lua; construct them through their class table (`MyGUI.IntCoord(0, 0, 100, 20)`). Widgets, layers and managers are borrowed from MyGUI; Lua never destroys them.
-- **Lua helpers**: `require("mygui.ui")` loads optional plain-Lua helpers over these bindings, with options tables, `nil` results and positions counted from 1. See [Lua Helpers](#lua-helpers).
+- **Lua helpers**: `require("mygui.ui")` loads optional plain-Lua helpers over these bindings, such as `ui.createButton(caption, skin, left, top, width, height, parent)` and `ui.findWidget(name)`: shorter calls with defaults, `nil` results and positions counted from 1. See [Lua Helpers](#lua-helpers).
 
 ```text
 +-----------------------+   createWidgetT / loadLayout   +-------------------------------+
@@ -121,29 +121,82 @@ btn:off(callbackId)
 
 ### Lua Helpers
 
-The bindings follow MyGUI's C++, so this reference and MyGUI's own documentation describe them. `lib/mygui/ui.lua` adds helpers in plain Lua on top of them, for scripts that prefer Lua conventions:
+The bindings follow MyGUI's C++, so this reference and MyGUI's own documentation describe them. `lib/mygui/ui.lua` adds helpers in plain Lua on top of them, for scripts that prefer shorter calls:
 
-- options tables instead of long positional argument lists
-- `nil` instead of an error for "not found" and "not available yet"
+- short calls with defaults in place of MyGUI's full argument lists
+- `nil` or an empty result instead of an error for "not found" and "not available yet"
 - child positions numbered from 1, with negative positions counting from the end
 - several numbers returned where the bindings return one MyGUI value
 
-The helpers are optional and mix freely with direct MyGUI calls; every widget they return is an ordinary binding object.
+The helpers are optional and mix freely with direct MyGUI calls; every widget they return is an ordinary binding object. A widget a helper creates belongs to the script that called the helper, and is destroyed when that script reloads or stops.
+
+#### Creating widgets
 
 | Helper | Does |
 | --- | --- |
-| `ui.create(parent, spec)` | Creates a widget: a child of `parent`, or a root widget on `spec.layer` when `parent` is `nil`. `spec` takes `type`, `skin`, `coord = { left, top, width, height }` in pixels or `real = { ... }` as fractions, and optionally `align`, `name`, `caption`, `properties` (passed to `setProperty`, like a layout file's `Property` entries) and `events` (attached with `widget:on`, keyed by event name). Raises an error when MyGUI does not create the widget. |
-| `ui.destroy(widget)`, `ui.clear(widget)` | Destroys a widget, or every child of a widget. |
+| `ui.createButton(...)`, `ui.createWindow(...)` and the other typed helpers | Creates a widget of that type from the arguments below. Each has a `Real` form, such as `ui.createButtonReal(...)`, whose coordinates are fractions (`0.0` to `1.0`) of the parent or the screen. Returns `nil` when MyGUI does not create the widget. |
+| `ui.createWidget(type, ...)`, `ui.createWidgetReal(type, ...)` | The same for any widget type, named first. `ui.createWidget` always reads pixels and `ui.createWidgetReal` always fractions; the skin is `"Default"` when left out. One call differs from the typed helpers: `ui.createWidget(type, skin, left, top, width, height, name, layer)` aligns its root widget to the centre, not to the left and top. |
+| `ui.create(parent, spec)` | Creates a widget from a table of options: a child of `parent`, or a root widget on `spec.layer` when `parent` is `nil`. `spec` takes `type`, `skin`, `coord = { left, top, width, height }` in pixels or `real = { ... }` as fractions, and optionally `align`, `name`, `caption`, `properties` (passed to `setProperty`, like a layout file's `Property` entries) and `events` (attached with `widget:on`, keyed by event name). Raises an error when MyGUI does not create the widget. |
+
+The typed helpers and the skin each uses when the skin is left out:
+
+| Helpers | Default skin |
+| --- | --- |
+| `createButton`, `createTextBox`, `createEditBox`, `createListBox`, `createComboBox`, `createTabControl`, `createMultiListBox`, `createScrollView`, `createProgressBar`, `createImageBox`, `createItemBox`, `createDDContainer`, `createCanvas`, `createMenuBar`, `createPopupMenu` | The type's name, such as `"Button"` |
+| `createWindow` | `"WindowCS"` |
+| `createScrollBar` | `"ScrollBarH"` |
+
+Kenshi's own skins have other names, such as `Kenshi_Button1` and `Kenshi_WindowCX`, so pass the skin.
+
+A typed helper reads its arguments in this order; `ui.createWidget` and `ui.createWidgetReal` read the same ones after the type, without the caption:
+
+```lua
+ui.createButton([caption,] [skin,] left, top, width, height [, more])
+ui.createButton([caption,] [skin,] coord [, more])
+```
+
+- **caption**: taken by `createButton`, `createWindow`, `createTextBox` and `createEditBox`, and read when the first two arguments are both strings.
+- **skin**: a string. Without it, the first argument is `left` or `coord`.
+- **left, top, width, height**: numbers. Four numbers that are all at most 1 are read as fractions of the parent or the screen, as the `Real` forms read them. Left out, the widget is a tenth of the width and a twentieth of the height of its parent or the screen.
+- **coord**: a `MyGUI.IntCoord`, or a table with `left`, `top`, `width` and `height`.
+- **more** is one of `align`, `align, parent`, `align, layer`, `align, layer, name`, `parent`, `parent, name`, `name`, `name, parent` and `name, layer`. `align` is a `MyGUI.Align` value and `MyGUI.Align.Default` when left out; `parent` is a widget, without which the widget is a root widget on `layer`; `layer` is a layer name and `"Window"` when left out.
+
+#### Other helpers
+
+| Helper | Does |
+| --- | --- |
+| `ui.findWidget(name)`, `ui.findWidgetT(name)` | A widget by its full name, or `nil`. |
+| `ui.destroyWidget(widget)`, `ui.destroyWidgets(widgets)` | Destroys a widget and its children, or every widget in an array. Both ignore `nil` and values that are not widgets. |
+| `ui.clear(widget)` | Destroys every child of a widget. |
 | `ui.child(widget, position)` | The child at a position from 1; `-1` is the last child. `nil` when there is no such child. |
 | `ui.children(widget)` | Iterates over the children: `for i, child in ui.children(widget) do ... end`. |
-| `ui.find(name)` | A widget by its full name, or `nil`. |
+| `ui.upLayerItem(widget)`, `ui.bringToFront(widget)` | Brings a widget to the front of its layer; for a child widget, the top-level widget it belongs to. |
 | `ui.position(widget)`, `ui.size(widget)`, `ui.coord(widget)` | `left, top`; `width, height`; `left, top, width, height`, in pixels. |
 | `ui.realCoord(widget)` | The coordinate as fractions of the parent's size, the values `setRealCoord` takes. |
-| `ui.viewSize()` | The screen's `width, height`, or `nil` while MyGUI has no render manager. |
-| `ui.input()`, `ui.releaseKeyFocus()` | The `InputManager` or `nil`; takes keyboard focus away from every widget. |
-| `ui.loadLayout(file, prefix, parent)`, `ui.unloadLayout(layout)` | Loads a layout file and returns `{ root, widgets, find }`, where `find(name)` looks a widget up without the prefix; `nil` when the file has no widgets. `prefix` and `parent` are optional. |
+| `ui.getViewSize()`, `ui.getViewWidth()`, `ui.getViewHeight()` | The screen's `width, height`, its width or its height; `0` while MyGUI has no render manager. |
+| `ui.getMousePosition()` | The mouse position as `left, top`. |
+| `ui.input()`, `ui.resetKeyFocus()` | The `InputManager` or `nil`; takes keyboard focus away from the widget that has it. |
+| `ui.setPointer(name)`, `ui.clearPointer()` | Sets the mouse pointer by name, or the default pointer again. |
+| `ui.showPointer()`, `ui.hidePointer()`, `ui.setPointerVisible(visible)`, `ui.isPointerVisible()` | Shows or hides the mouse pointer, or tells whether it shows. |
+| `ui.setClipboardText(text)`, `ui.getClipboardText()` | Writes or reads the clipboard's text. |
+| `ui.isSkinExist(name)`, `ui.isResourceExist(name)` | Whether a skin or layout template has this name; `isResourceExist` looks at skins only. |
+| `ui.getDefaultSkin()`, `ui.setDefaultSkin(name)` | The skin MyGUI gives a widget whose skin does not exist. |
+| `ui.loadLayout(file, prefix, parent)` | Loads a layout file and returns its top-level widgets as an array, empty when the file has no widgets. The array also answers `layout.root`, its first widget, and `layout.find(name)`, which looks a widget up by its name without the prefix. `prefix` and `parent` are optional. `ui.loadResource` does the same and returns `nil` when `file` is not a string. |
+| `ui.unloadLayout(widgets)` | Destroys the widgets of a loaded layout, or of any array of widgets. |
 
 The example under [Widget Events](#widget-events), with the helpers:
+
+```lua
+local ui = require("mygui.ui")
+local win = ui.createWindow("Kenshi_WindowCX", 100, 100, 300, 200, "ExampleWindow")
+ui.upLayerItem(win)
+local btn = ui.createButton("Click Me", "Kenshi_Button1", 20, 20, 120, 30, win, "MyButton")
+btn:on("eventMouseButtonClick", function(sender)
+    print("Button clicked:", sender:getCaption())
+end)
+```
+
+The same with tables of options:
 
 ```lua
 local ui = require("mygui.ui")
@@ -151,7 +204,7 @@ local win = ui.create(nil, {
     type = "Window", skin = "Kenshi_WindowCX", layer = "Window",
     coord = { 100, 100, 300, 200 }, name = "ExampleWindow",
 })
-win:upLayerItem()
+ui.upLayerItem(win)
 ui.create(win, {
     type = "Button", skin = "Kenshi_Button1", coord = { 20, 20, 120, 30 },
     name = "MyButton", caption = "Click Me",
