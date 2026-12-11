@@ -57,7 +57,11 @@ def parse_enum_bindings():
     """Sections per header, in library then file order; each section carries its library."""
     header_values = parse_header_enums()
     sections = []
-    for path in sorted(BINDINGS_DIR.rglob("*EnumBinding.cpp")):
+    # Compare path parts in lower case, as Windows paths sort, so Linux gives the
+    # same order (Ogre before OIS).
+    paths = sorted(BINDINGS_DIR.rglob("*EnumBinding.cpp"),
+                   key=lambda path: [part.lower() for part in path.relative_to(BINDINGS_DIR).parts])
+    for path in paths:
         library = library_of(path)
         for section in parse_enum_binding_file(path, header_values):
             section["library"] = library
