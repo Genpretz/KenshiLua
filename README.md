@@ -28,6 +28,7 @@ A large amount of KenshiLib has been exposed for use from Lua. KenshiLua is buil
 * [CallbacksReference.md](docs/CallbacksReference.md) - View for a list of event callbacks available from Lua.
 * [ContainersReference.md](docs/ContainersReference.md) - View for container methods, operators, and memory rules.
 * [MyGUIReference.md](docs/MyGUIReference.md) - View for a list of MyGUI methods and properties available from Lua.
+* [OgreReference.md](docs/OgreReference.md) - View for a list of Ogre classes, methods and properties available from Lua.
 * [InGameGUI.md](docs/InGameGUI.md) - Guide for using the in-game GUI, script manager, editor, console, and log viewer.
 * [DialogueScriptingBridge.md](docs/DialogueScriptingBridge.md) - Guide for executing Lua scripts from dialogue lines using FCS Extended.
 * [WorldStateScriptingBridge.md](docs/WorldStateScriptingBridge.md) - Guide for executing Lua scripts when FCS world states change.
