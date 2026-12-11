@@ -29,8 +29,9 @@ python tools/bindings/generate.py explain --library Ogre --class SceneNode [--me
 python tools/bindings/check_binding_structure.py [--library ...]
 ```
 
-`parse` runs on developer machines only and records the SHA-256 of its inputs; `emit`,
-`check` and `explain` refuse a stale model. The parser needs the VS2010 and Windows SDK
+`parse` runs on developer machines only and records the SHA-256 of its inputs, read with
+CRLF as LF so a Linux checkout gives the same hash; `emit`, `check` and `explain` refuse a
+stale model. The parser needs the VS2010 and Windows SDK
 7.1 headers (`KENSHILUA_VC10_INCLUDE`, `KENSHILUA_SDK71_INCLUDE`) and `BOOST_ROOT`, so it
 sees the STL the build uses; `KENSHILUA_LIBCLANG` points at a `libclang.dll` other than
 the wheel's. Member decisions follow `binding.toml`: allowlists, `deny = { name = "reason" }`

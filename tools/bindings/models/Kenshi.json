@@ -42653,7 +42653,7 @@
     "extern/KenshiLib/Libraries/KenshiLib.lib",
     "src/Bindings/Kenshi/binding.toml"
   ],
-  "inputs_sha256": "ff33cfd1988d22316ece274e1d6e596f63dbfc8997769ea3e692a04e8575174e",
+  "inputs_sha256": "a671a9cbe3e99035c30af2d78969b7e57b1a1dff1cbe4d66c5f4603556b1aad5",
   "library": "Kenshi",
   "parser": {
     "args": [

@@ -532,6 +532,16 @@ class ModelTests(unittest.TestCase):
         with self.assertRaisesRegex(BindgenError, "stale"):
             model_module.require_fresh(model, root)
 
+    def test_hash_inputs_reads_crlf_as_lf(self):
+        root = pathlib.Path(tempfile.mkdtemp(prefix="bindgen_model_"))
+        self.addCleanup(shutil.rmtree, root, True)
+        (root / "h.h").write_bytes(b"int a;\nint b;\n")
+        lf = model_module.hash_inputs(root, ["h.h"])
+        (root / "h.h").write_bytes(b"int a;\r\nint b;\r\n")
+        self.assertEqual(lf, model_module.hash_inputs(root, ["h.h"]))
+        (root / "h.h").write_bytes(b"int a;\r\nint c;\r\n")
+        self.assertNotEqual(lf, model_module.hash_inputs(root, ["h.h"]))
+
     def test_load_model_reports_missing_and_wrong_library(self):
         root = pathlib.Path(tempfile.mkdtemp(prefix="bindgen_model_"))
         self.addCleanup(shutil.rmtree, root, True)

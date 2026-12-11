@@ -144786,7 +144786,7 @@
     "extern/KenshiLib/Libraries/ogre/OgreMain_x64.lib",
     "src/Bindings/Ogre/binding.toml"
   ],
-  "inputs_sha256": "5c8bdf418c948df385ff05968256aff98a438d340a58e4b98232937c0ad68a66",
+  "inputs_sha256": "652beaf142a243639c681409619c512a2c5a9ae6485189e269b3f80d606717f8",
   "library": "Ogre",
   "parser": {
     "args": [

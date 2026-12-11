@@ -30,7 +30,11 @@ def dumps(model):
 
 
 def hash_inputs(project_root, relative_paths, extra_texts=()):
-    """SHA-256 over (relative path, file bytes) pairs in sorted order plus extra texts."""
+    """SHA-256 over (relative path, file bytes) pairs in sorted order plus extra texts.
+
+    CRLF is read as LF, so a Windows checkout and a Linux checkout of the same
+    commit give the same hash.
+    """
     digest = hashlib.sha256()
     for relative in sorted(set(relative_paths)):
         path = pathlib.Path(project_root) / relative
@@ -38,7 +42,7 @@ def hash_inputs(project_root, relative_paths, extra_texts=()):
             raise ModelError("model input is missing: %s" % relative)
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(path.read_bytes())
+        digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
         digest.update(b"\0")
     for text in extra_texts:
         digest.update(text.encode("utf-8"))
