@@ -47,7 +47,7 @@ static int MeshDataLookup_set_uvs(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 47: void init(...) - unsupported arg type
+  line 31: void init(...) - initialisation step; only the MeshDataLookup constructor calls it. Lua gets existing lookups from KingOfRenderThread:getMeshData, and a second call leaks the vertex and UV arrays (Renderer::getMeshInformation allocates new ones) and appends duplicate bone assignments
 */
 
 /*

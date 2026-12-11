@@ -1574,7 +1574,7 @@ int AnimationClassBinding::isHuman(lua_State* L)
 /*
 Skipped methods needing manual binding:
   line 413: bool create(...) - initialisation only; Lua cannot construct an AnimationClass, and AnimationClassBase::create appends new layers on a live instance
-  line 436: void setBodyEntity(Ogre::Entity*) - unbound pointer argument
+  line 436: void setBodyEntity(Ogre::Entity*) - body setup step; only Appearance (buildBody, createBody, reload, deactivate) and deactivateVisuals call it. It clears every animation layer, kills the ragdoll and dereferences the new entity's skeleton and parent scene node without checks, while Appearance keeps its own body entity; deactivateVisuals covers the null case
   line 466: RagdollClass* getRagdoll(...) - unbound pointer
   line 467: RagdollClass* _NV_getRagdoll(...) - unbound pointer
   line 469: bool setupRagdoll(Scythe::SkeletonData*) - unbound pointer argument

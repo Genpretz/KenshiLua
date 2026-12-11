@@ -72,7 +72,6 @@ This document registers all C++ SDK classes and complex types that are currently
 | `const Ogre::Degree&` | 1 |
 | `const Ogre::FrameEvent&` | 1 |
 | `const Ogre::Matrix4&` | 1 |
-| `const Ogre::Ray&` | 1 |
 | `const Ogre::SharedPtr<Ogre::Material>&` | 2 |
 | `const Ogre::SharedPtr<Ogre::Mesh>&` | 1 |
 | `const Ogre::SharedPtr<Ogre::Texture>&` | 1 |
@@ -131,7 +130,7 @@ Below are methods that were skipped during binding generation:
 | Kenshi/Animation/AnimationClassBinding.cpp | _NV_setDesiredPainOverlayAnims | `void` | StringValuePair is unbound |
 | Kenshi/Animation/AnimationClassBinding.cpp | create | `bool` | initialisation only; Lua cannot construct an AnimationClass, and AnimationClassBase::create appends new layers on a live instance |
 | Kenshi/Animation/AnimationClassBinding.cpp | getRagdoll | `RagdollClass*` | unbound pointer |
-| Kenshi/Animation/AnimationClassBinding.cpp | setBodyEntity | `void` | unbound pointer argument |
+| Kenshi/Animation/AnimationClassBinding.cpp | setBodyEntity | `void` | body setup step; only Appearance (buildBody, createBody, reload, deactivate) and deactivateVisuals call it. It clears every animation layer, kills the ragdoll and dereferences the new entity's skeleton and parent scene node without checks, while Appearance keeps its own body entity; deactivateVisuals covers the null case |
 | Kenshi/Animation/AnimationClassBinding.cpp | setDesiredPainOverlayAnims | `void` | StringValuePair is unbound |
 | Kenshi/Animation/AnimationClassBinding.cpp | setupRagdoll | `bool` | unbound pointer argument |
 | Kenshi/Appearance/AppearanceBaseBinding.cpp | _NV_setupCharacterEntityTexture | `void` | unsupported arg type (Ogre::Entity*, const boost::unordered::unordered_map<std::string, std::string, boost::hash<std::string >, std::equal_to<std::string >, Ogre::STLAllocator<std::pair<std::string const, std::string >, Ogre::GeneralAllocPolicy > >&, Ogre::ColourValue*) |
@@ -231,7 +230,7 @@ Below are methods that were skipped during binding generation:
 | Kenshi/Gui/ForgottenGUIBinding.cpp | messageBox | `MyGUI::Window*` | unsupported arg type (MyGUI::delegates::IDelegate1<int>*) |
 | Kenshi/Gui/ForgottenGUIBinding.cpp | setup | `void` | unsupported arg type (Ogre::Root*, Ogre::RenderWindow*) |
 | Kenshi/Gui/LevelEditorBinding.cpp | hitBuildingMesh | `std::pair<bool, float>` | static method |
-| Kenshi/Gui/LevelEditorBinding.cpp | hitFurnitureOrItemGroup | `RootObject*` | unsupported arg type (const Ogre::Ray&) |
+| Kenshi/Gui/LevelEditorBinding.cpp | hitFurnitureOrItemGroup | `RootObject*` | editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes |
 | Kenshi/Gui/LevelEditorBinding.cpp | hitOgreMesh | `std::pair<bool, float>` | static method |
 | Kenshi/Gui/LevelEditorBinding.cpp | paintFoliageEraser | `bool` | unsupported arg type (RealWorldEditableImage*, const FoliageEraser*) |
 | Kenshi/Gui/LevelEditorBinding.cpp | paintRoads | `bool` | unsupported arg type (RealWorldEditableImage*, const lektor<Road*>&) |
@@ -309,7 +308,7 @@ Below are methods that were skipped during binding generation:
 | Kenshi/Havok/hkVector4fComparisonBinding.cpp | convert | `const hkVector4fComparison` | static method |
 | Kenshi/InputHandlerBinding.cpp | addKey | `void` | non-string reference arg (const std::string&, bool&) |
 | Kenshi/ItemBinding.cpp | createItemEntityCallback | `void` | unsupported arg type (Ogre::SharedPtr<Ogre::Resource>) |
-| Kenshi/MeshDataLookupBinding.cpp | init | `void` | unsupported arg type |
+| Kenshi/MeshDataLookupBinding.cpp | init | `void` | initialisation step; only the MeshDataLookup constructor calls it. Lua gets existing lookups from KingOfRenderThread:getMeshData, and a second call leaks the vertex and UV arrays (Renderer::getMeshInformation allocates new ones) and appends duplicate bone assignments |
 | Kenshi/NavMeshBinding.cpp | cancelMessage | `void` | unsupported arg type (HavokCharacterMessage*) |
 | Kenshi/NavMeshBinding.cpp | changeDoorState | `void` | unsupported arg type (const Ogre::Aabb&) |
 | Kenshi/NavMeshBinding.cpp | createEdgePath | `int` | unsupported arg type (hkArray<unsigned int, hkContainerHeapAllocator>&, hkArray<EdgePathNode, hkContainerHeapAllocator>&) |

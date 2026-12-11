@@ -842,7 +842,7 @@ int LevelEditorBinding::activeModChanged(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 34: RootObject* hitFurnitureOrItemGroup(...) - unsupported arg type
+  line 34: RootObject* hitFurnitureOrItemGroup(...) - editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes
   line 35: std::pair<bool, float> hitOgreMesh(...) - static method
   line 36: std::pair<bool, float> hitBuildingMesh(...) - static method
   line 204: bool paintRoads(...) - unsupported arg type
