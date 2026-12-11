@@ -140,6 +140,7 @@ xcopy /Y /S /I "$(ProjectDir)licenses\*" "$(OutDir)..\licenses\"
 xcopy /Y /S /I "$(ProjectDir)lib\*" "$(OutDir)..\lib\"
 copy /Y "$(ProjectDir)assets\package\README.md" "$(OutDir)..\..\"
 python "$(ProjectDir)tools\release\package_mod.py" --bin-dir "$(OutDir)..\.."
+if errorlevel 1 exit /b 1
 python "$(ProjectDir)tools\release\package_luals_addon.py" --bin-dir "$(OutDir)..\.."</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
