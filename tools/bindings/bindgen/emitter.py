@@ -23,6 +23,11 @@ class EmitError(BindgenError):
     pass
 
 
+# Names a before_call or after_call statement uses for the generated body's own locals; an
+# argument the header gives one of these names is reached by its generated name instead.
+STATEMENT_LOCALS = {"L", "self", "result", "argc", "error"}
+STRING_LITERAL = re.compile(r'"(?:\\.|[^"\\])*"')
+
 RESERVED_NAMES = {"L", "self", "argc", "result", "error", "idx", "ud", "int", "float", "double", "char", "bool",
                   "short", "long", "unsigned", "signed", "void", "class", "struct", "new", "delete", "this",
                   "default", "template", "typename", "operator", "register", "static", "const", "return",
@@ -61,9 +66,12 @@ BANNER_SCAFFOLD = "// GENERATED SCAFFOLD. Regenerate with: {command}"
 
 
 class ParamPlan:
-    def __init__(self, ref, name, default, default_symbols, strategy, nullable=False, out=False):
+    def __init__(self, ref, name, default, default_symbols, strategy, nullable=False, out=False, header_name=None):
         self.ref = ref
         self.name = name
+        # The name the SDK header gives the argument; name differs when it is a C++ keyword or a
+        # name the generated body uses itself (idx becomes idx_).
+        self.header_name = header_name or name
         self.default = default
         self.default_symbols = default_symbols or []
         self.strategy = strategy
@@ -578,7 +586,8 @@ class Planner:
                     member.params_end = index
                     break
                 return member.skip(reason)
-            member.params.append(ParamPlan(ref, pname, default, raw.get("default_symbols"), strategy, nullable, out))
+            member.params.append(ParamPlan(ref, pname, default, raw.get("default_symbols"), strategy, nullable, out,
+                                           raw.get("name") or pname))
         # Number slots Lua receives as extra results must trail every argument Lua passes, and
         # those arguments must all be required, so the C++ call always has every argument.
         returned = [p for p in member.params if p.out]
@@ -1525,7 +1534,32 @@ class Renderer:
             lines.append("}")
         self._call_at_arity(member, arity, base_index, lines)
 
+    def member_statement(self, member, statement):
+        """A before_call or after_call statement with each header argument name replaced by the
+        name of its generated local, outside string literals."""
+        statement = statement.strip()
+        renames = [(p.header_name, p.name) for p in member.params + member.returned
+                   if p.header_name != p.name and p.header_name not in STATEMENT_LOCALS]
+        if not renames:
+            return statement
+        pieces, last = [], 0
+        for literal in STRING_LITERAL.finditer(statement):
+            pieces.append((statement[last:literal.start()], True))
+            pieces.append((literal.group(0), False))
+            last = literal.end()
+        pieces.append((statement[last:], True))
+        out = []
+        for piece, is_code in pieces:
+            if is_code:
+                for header, local in renames:
+                    piece = re.sub(r"(?<![\w.>:])%s\b" % re.escape(header), local, piece)
+            out.append(piece)
+        return "".join(out)
+
     def _call_at_arity(self, member, arity, base_index, lines):
+        statement = self.plan.rule.before_call.get(member.name)
+        if statement:
+            lines.append(self.member_statement(member, statement))
         returned = member.returned if arity == len(member.params) else []
         for param in returned:
             local = cpp03(value_spelling(param.ref.spelling).replace("*", "").strip())
@@ -1564,7 +1598,7 @@ class Renderer:
     def after_call_lines(self, member, lines):
         statement = self.plan.rule.after_call.get(member.name)
         if statement:
-            lines.append(statement.strip())
+            lines.append(self.member_statement(member, statement))
 
     def member_label(self, member):
         return "%s::%s" % (member.declared_in if self.plan.kind != "shared_ptr" else self.plan.wrapped, member.name)

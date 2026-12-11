@@ -18,5 +18,21 @@ public:
     static Ogre::InstanceManager* getInstance(lua_State* L, int idx);
 
     static int tostring(lua_State* L);
+
+    static int getName(lua_State* L);
+    static int getSceneManager(lua_State* L);
+    static int setInstancesPerBatch(lua_State* L);
+    static int setMaxLookupTableInstances(lua_State* L);
+    static int setNumCustomParams(lua_State* L);
+    static int getNumCustomParams(lua_State* L);
+    static int getInstancingTechnique(lua_State* L);
+    static int getMaxOrBestNumInstancesPerBatch(lua_State* L);
+    static int createInstancedEntity(lua_State* L);
+    static int cleanupEmptyBatches(lua_State* L);
+    static int defragmentBatches(lua_State* L);
+    static int setSetting(lua_State* L);
+    static int getSetting(lua_State* L);
+    static int hasSettings(lua_State* L);
+    static int setBatchesAsStatic(lua_State* L);
 };
 } // namespace KenshiLua

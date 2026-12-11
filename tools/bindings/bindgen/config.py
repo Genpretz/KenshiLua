@@ -82,22 +82,31 @@ def _unknown_keys(table, allowed, where):
         raise ConfigError("%s: unknown key(s) %s" % (where, ", ".join(extra)))
 
 
+def _statements(entry, key, where):
+    """A [[classes]] table of member name to one C++ statement (before_call, after_call)."""
+    statements = _expect(entry, key, dict, where, default={})
+    for member, statement in statements.items():
+        if not isinstance(statement, str) or not statement.strip().endswith(";"):
+            raise ConfigError("%s: %s entry '%s' must be a C++ statement ending in ';'" % (where, key, member))
+    return dict(statements)
+
+
 class ClassRule:
     """One [[classes]] entry."""
 
     def __init__(self, entry, where):
-        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy", "binding", "after_call"), where)
+        _unknown_keys(entry, ("name", "allow", "deny", "overloads", "kind", "legacy", "binding", "before_call", "after_call"), where)
         self.name = _expect(entry, "name", str, where, required=True)
         # The C++ binding class and file stem when <LuaName>Binding is taken by another library
         # (MyGUI::ResourceManager beside Ogre's ResourceManagerBinding).
         self.binding = _expect(entry, "binding", str, where, default="")
+        # A C++ statement run after a member's arguments are read, before its call: it can use
+        # `self` and the arguments by their header names, and may return luaL_error to refuse a
+        # value the engine would use unchecked (an array index).
+        self.before_call = _statements(entry, "before_call", where)
         # A C++ statement run after a member's call, before its result is pushed: it can use the
         # result as `result` and the arguments by their header names (MyGUI widget tracking).
-        after_call = _expect(entry, "after_call", dict, where, default={})
-        for key, statement in after_call.items():
-            if not isinstance(statement, str) or not statement.strip().endswith(";"):
-                raise ConfigError("%s: after_call entry '%s' must be a C++ statement ending in ';'" % (where, key))
-        self.after_call = dict(after_call)
+        self.after_call = _statements(entry, "after_call", where)
         if self.binding and not re.match(r"^[A-Za-z_]\w*Binding$", self.binding):
             raise ConfigError("%s: binding '%s' must be an identifier ending in Binding" % (where, self.binding))
         # A class still bound by hand while its library migrates to generated bindings: parsed so

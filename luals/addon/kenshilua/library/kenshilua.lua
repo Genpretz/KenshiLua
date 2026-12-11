@@ -17368,9 +17368,30 @@ taskPriority = {
 
 --- Engine class `Ogre.InstanceManager`.
 ---@class Ogre.InstanceManager
+---@field getName fun(self: Ogre.InstanceManager): Ogre.IdString
+---@field getSceneManager fun(self: Ogre.InstanceManager): Ogre.SceneManager|nil
+---@field setInstancesPerBatch fun(self: Ogre.InstanceManager, instancesPerBatch: integer)
+---@field setMaxLookupTableInstances fun(self: Ogre.InstanceManager, maxLookupTableInstances: integer)
+---@field setNumCustomParams fun(self: Ogre.InstanceManager, numCustomParams: integer)
+---@field getNumCustomParams fun(self: Ogre.InstanceManager): integer
+---@field getInstancingTechnique fun(self: Ogre.InstanceManager): Ogre.InstanceManager.InstancingTechnique
+---@field getMaxOrBestNumInstancesPerBatch fun(self: Ogre.InstanceManager, materialName: string, suggestedSize: integer, flags: integer): integer
+---@field createInstancedEntity fun(self: Ogre.InstanceManager, materialName: string, sceneType?: Ogre.SceneMemoryMgrTypes): Ogre.InstancedEntity|nil
+---@field cleanupEmptyBatches fun(self: Ogre.InstanceManager)
+---@field defragmentBatches fun(self: Ogre.InstanceManager, optimizeCulling: boolean)
+---@field setSetting fun(self: Ogre.InstanceManager, id: Ogre.InstanceManager.BatchSettingId, enabled: boolean, materialName?: Ogre.IdString|string|integer)
+---@field getSetting fun(self: Ogre.InstanceManager, id: Ogre.InstanceManager.BatchSettingId, materialName: Ogre.IdString|string|integer): boolean
+---@field hasSettings fun(self: Ogre.InstanceManager, materialName: Ogre.IdString|string|integer): boolean
+---@field setBatchesAsStatic fun(self: Ogre.InstanceManager, bStatic: boolean)
+--- Nested enum table `Ogre.InstanceManager.BatchSettingId`.
+---@field BatchSettingId Ogre.InstanceManager.BatchSettingId
+--- Nested enum table `Ogre.InstanceManager.InstancingTechnique`.
+---@field InstancingTechnique Ogre.InstanceManager.InstancingTechnique
 
 --- Engine class `Ogre.InstancedEntity`.
 ---@class Ogre.InstancedEntity : Ogre.MovableObject
+---@field setCustomParam fun(self: Ogre.InstancedEntity, idx: integer, newParam: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[])
+---@field getCustomParam fun(self: Ogre.InstancedEntity, idx: integer): Ogre.Vector4
 
 --- A position and size in integer pixels (MyGUI `types::TCoord`). Construct with `MyGUI.IntCoord(left, top, width, height)` or from a point and a size.
 ---@class MyGUI.IntCoord
@@ -22477,11 +22498,11 @@ taskPriority = {
 ---@field isLateMaterialResolving fun(self: Ogre.SceneManager): boolean
 ---@field hasStaticGeometry fun(self: Ogre.SceneManager, name: string): boolean
 ---@field destroyStaticGeometry fun(self: Ogre.SceneManager, name: string)
----@field createInstanceManager fun(self: Ogre.SceneManager, customName: string, meshName: string, groupName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): Ogre.InstanceManager|nil
+---@field createInstanceManager fun(self: Ogre.SceneManager, customName: string, meshName: string, groupName: string, technique: Ogre.InstanceManager.InstancingTechnique, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): Ogre.InstanceManager|nil
 ---@field getInstanceManager fun(self: Ogre.SceneManager, name: Ogre.IdString|string|integer): Ogre.InstanceManager|nil
 ---@field hasInstanceManager fun(self: Ogre.SceneManager, managerName: Ogre.IdString|string|integer): boolean
 ---@field destroyInstanceManager (fun(self: Ogre.SceneManager, instanceManager: Ogre.InstanceManager))|(fun(self: Ogre.SceneManager, name: Ogre.IdString|string|integer))
----@field getNumInstancesPerBatch fun(self: Ogre.SceneManager, meshName: string, groupName: string, materialName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): integer
+---@field getNumInstancesPerBatch fun(self: Ogre.SceneManager, meshName: string, groupName: string, materialName: string, technique: Ogre.InstanceManager.InstancingTechnique, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer): integer
 ---@field createInstancedEntity fun(self: Ogre.SceneManager, materialName: string, managerName: string): Ogre.InstancedEntity|nil
 ---@field destroyInstancedEntity fun(self: Ogre.SceneManager, instancedEntity: Ogre.InstancedEntity)
 ---@field createMovableObject fun(self: Ogre.SceneManager, typeName: string, objectMemMgr: Ogre.ObjectMemoryManager): Ogre.MovableObject|nil
@@ -27662,6 +27683,10 @@ taskPriority = {
 ---@field FrameBufferType Ogre.FrameBufferType
 --- Nested enum table `Ogre.FrustumPlane`.
 ---@field FrustumPlane Ogre.FrustumPlane
+--- Nested enum table `Ogre.InstanceManager`.
+---@field InstanceManager Ogre.InstanceManager
+--- Nested enum table `Ogre.InstanceManagerFlags`.
+---@field InstanceManagerFlags Ogre.InstanceManagerFlags
 --- Nested enum table `Ogre.Light`.
 ---@field Light Ogre.Light
 --- Nested enum table `Ogre.LogMessageLevel`.
@@ -28764,6 +28789,11 @@ OIS.Interface = {}
 ---@type OIS.Keyboard
 ---@diagnostic disable-next-line: missing-fields
 OIS.Keyboard = {}
+
+--- Namespace table enclosing nested `Ogre.InstanceManager` enums.
+---@type Ogre.InstanceManager
+---@diagnostic disable-next-line: missing-fields
+Ogre.InstanceManager = {}
 
 --- Namespace table enclosing nested `Ogre.Light` enums.
 ---@type Ogre.Light
@@ -30023,6 +30053,18 @@ Ogre.FrustumPlane = {
     FRUSTUM_PLANE_BOTTOM = 5,
 }
 
+--- Engine enum `Ogre.InstanceManagerFlags`.
+---@enum Ogre.InstanceManagerFlags
+Ogre.InstanceManagerFlags = {
+    IM_USE16BIT = 1,
+    IM_VTFBESTFIT = 2,
+    IM_VTFBONEMATRIXLOOKUP = 4,
+    IM_USEBONEDUALQUATERNIONS = 8,
+    IM_USEONEWEIGHT = 16,
+    IM_FORCEONEWEIGHT = 32,
+    IM_USEALL = 19,
+}
+
 --- Engine enum `Ogre.LogMessageLevel`.
 ---@enum Ogre.LogMessageLevel
 Ogre.LogMessageLevel = {
@@ -30328,6 +30370,24 @@ Ogre.AxisAlignedBox.Extent = {
     EXTENT_NULL = 0,
     EXTENT_FINITE = 1,
     EXTENT_INFINITE = 2,
+}
+
+--- Engine enum `Ogre.InstanceManager.BatchSettingId`.
+---@enum Ogre.InstanceManager.BatchSettingId
+Ogre.InstanceManager.BatchSettingId = {
+    CAST_SHADOWS = 0,
+    SHOW_BOUNDINGBOX = 1,
+    NUM_SETTINGS = 2,
+}
+
+--- Engine enum `Ogre.InstanceManager.InstancingTechnique`.
+---@enum Ogre.InstanceManager.InstancingTechnique
+Ogre.InstanceManager.InstancingTechnique = {
+    ShaderBased = 0,
+    TextureVTF = 1,
+    HWInstancingBasic = 2,
+    HWInstancingVTF = 3,
+    InstancingTechniquesCount = 4,
 }
 
 --- Engine enum `Ogre.Light.LightTypes`.

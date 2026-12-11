@@ -9,6 +9,7 @@
 #include <ogre/OgreBlendMode.h>
 #include <ogre/OgreCommon.h>
 #include <ogre/OgreFrustum.h>
+#include <ogre/OgreInstanceManager.h>
 #include <ogre/OgreLight.h>
 #include <ogre/OgreLog.h>
 #include <ogre/OgreNode.h>
@@ -257,6 +258,22 @@ namespace KenshiLua
         lua_pop(L, 1);
     }
 
+    void registerOgreInstanceManagerFlags(lua_State* L)
+    {
+        lua_createtable(L, 0, 7);
+
+        setEnum(L, "IM_USE16BIT", Ogre::IM_USE16BIT);
+        setEnum(L, "IM_VTFBESTFIT", Ogre::IM_VTFBESTFIT);
+        setEnum(L, "IM_VTFBONEMATRIXLOOKUP", Ogre::IM_VTFBONEMATRIXLOOKUP);
+        setEnum(L, "IM_USEBONEDUALQUATERNIONS", Ogre::IM_USEBONEDUALQUATERNIONS);
+        setEnum(L, "IM_USEONEWEIGHT", Ogre::IM_USEONEWEIGHT);
+        setEnum(L, "IM_FORCEONEWEIGHT", Ogre::IM_FORCEONEWEIGHT);
+        setEnum(L, "IM_USEALL", Ogre::IM_USEALL);
+
+        setNestedClassTable(L, "Ogre", "InstanceManagerFlags");
+        lua_pop(L, 1);
+    }
+
     void registerOgreSceneMemoryMgrTypes(lua_State* L)
     {
         lua_createtable(L, 0, 3);
@@ -310,6 +327,34 @@ namespace KenshiLua
         setEnum(L, "FRUSTUM_PLANE_BOTTOM", Ogre::FRUSTUM_PLANE_BOTTOM);
 
         setNestedClassTable(L, "Ogre", "FrustumPlane");
+        lua_pop(L, 1);
+    }
+
+    // OgreInstanceManager.h
+
+    void registerOgreInstanceManagerInstancingTechnique(lua_State* L)
+    {
+        lua_createtable(L, 0, 5);
+
+        setEnum(L, "ShaderBased", Ogre::InstanceManager::ShaderBased);
+        setEnum(L, "TextureVTF", Ogre::InstanceManager::TextureVTF);
+        setEnum(L, "HWInstancingBasic", Ogre::InstanceManager::HWInstancingBasic);
+        setEnum(L, "HWInstancingVTF", Ogre::InstanceManager::HWInstancingVTF);
+        setEnum(L, "InstancingTechniquesCount", Ogre::InstanceManager::InstancingTechniquesCount);
+
+        setNestedClassTable(L, "Ogre.InstanceManager", "InstancingTechnique");
+        lua_pop(L, 1);
+    }
+
+    void registerOgreInstanceManagerBatchSettingId(lua_State* L)
+    {
+        lua_createtable(L, 0, 3);
+
+        setEnum(L, "CAST_SHADOWS", Ogre::InstanceManager::CAST_SHADOWS);
+        setEnum(L, "SHOW_BOUNDINGBOX", Ogre::InstanceManager::SHOW_BOUNDINGBOX);
+        setEnum(L, "NUM_SETTINGS", Ogre::InstanceManager::NUM_SETTINGS);
+
+        setNestedClassTable(L, "Ogre.InstanceManager", "BatchSettingId");
         lua_pop(L, 1);
     }
 
@@ -698,10 +743,13 @@ namespace KenshiLua
         registerOgreManualCullingMode(L);
         registerOgrePolygonMode(L);
         registerOgreFrameBufferType(L);
+        registerOgreInstanceManagerFlags(L);
         registerOgreSceneMemoryMgrTypes(L);
         registerOgreOrientationMode(L);
         registerOgreProjectionType(L);
         registerOgreFrustumPlane(L);
+        registerOgreInstanceManagerInstancingTechnique(L);
+        registerOgreInstanceManagerBatchSettingId(L);
         registerOgreLightLightTypes(L);
         registerOgreLoggingLevel(L);
         registerOgreLogMessageLevel(L);

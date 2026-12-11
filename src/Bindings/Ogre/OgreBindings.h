@@ -1,12 +1,14 @@
 #pragma once
 // Hand-written support for the generated Ogre bindings in this directory: the registration entry
 // point defined by the generated Register.cpp, the downcast registries used when an engine pointer
-// is pushed through a base type, and the hook Register.cpp calls after every generated class.
+// is pushed through a base type, the index checks binding.toml's before_call entries run, and the
+// hook Register.cpp calls after every generated class.
 
 struct lua_State;
 
 namespace Ogre
 {
+    class InstancedEntity;
     class MovableObject;
     class Node;
     class Resource;
@@ -33,5 +35,14 @@ namespace OgreBindings
     // must already be registered and must wrap a class whose first base is the pushed base type.
     void registerMovableType(const char* typeName, const char* metatableName);
     void registerResourceType(const char* resourceType, const char* metatableName);
+
+    // Index checks for members whose index the game's OgreMain uses without a range check; each
+    // raises a Lua error naming member instead of letting the call read or write past the array.
+    // InstanceManager::setSetting and getSetting index BatchSettings::setting[NUM_SETTINGS] by id.
+    void checkBatchSettingId(lua_State* L, int id, const char* member);
+    // InstancedEntity::setCustomParam and getCustomParam index the batch's custom params at
+    // instanceId * getNumCustomParams() + idx; the batch holds getNumCustomParams() values for each
+    // of its instances, so idx must be below the count of the InstanceManager that built the batch.
+    void checkCustomParamIndex(lua_State* L, Ogre::InstancedEntity* entity, unsigned char idx, const char* member);
 }
 } // namespace KenshiLua

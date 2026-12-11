@@ -45,7 +45,9 @@ virtual member is bound without an export, because the call goes through the obj
 with its member functions on the constant table; `[types.lua_arrays]` makes a `std::vector` passed
 or returned by value a Lua array; `[rules] read_only_references` lists members whose non-const
 reference argument the callee only reads; and `after_call = { member = "statement;" }` on a
-`[[classes]]` entry runs a statement after that member's call (MyGUI widget tracking). A
+`[[classes]]` entry runs a statement after that member's call (MyGUI widget tracking), and
+`before_call` runs one after the arguments are read, before the call (the Ogre index checks that
+raise an error for an index the engine would use unchecked). A
 `[types.tables]` entry's `luals_literal` gives the plain Lua tables its reader also accepts, so the
 LuaLS definitions take `{x = 1, y = 2, z = 3}` where an `Ogre.Vector3` is expected; arguments of a
 value type also list the types C++ converts to it implicitly (`Ogre.Radian|Ogre.Degree`).

@@ -753,7 +753,7 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### Ogre
 
-1143 skipped method(s): cannot bind 25, deferred type 465, excluded by design 529, unsupported type 124.
+1127 skipped method(s): cannot bind 26, deferred type 446, excluded by design 529, unsupported type 126.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -945,23 +945,9 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/InstanceManagerBinding.cpp | _updateAnimations | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/InstanceManagerBinding.cpp | _updateDirtyBatches | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/InstanceManagerBinding.cpp | _updateDirtyBatchesThread | `void` | excluded by design | internal API (underscore prefix) |
-| Ogre/InstanceManagerBinding.cpp | cleanupEmptyBatches | `void` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | createInstancedEntity | `Ogre::InstancedEntity *` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | defragmentBatches | `void` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getInstanceBatchIterator | `Ogre::InstanceManager::InstanceBatchIterator` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getInstanceBatchMapIterator | `Ogre::InstanceManager::InstanceBatchMapIterator` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getInstancingTechnique | `Ogre::InstanceManager::InstancingTechnique` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getMaxOrBestNumInstancesPerBatch | `size_t` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getName | `const Ogre::IdString` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getNumCustomParams | `unsigned char` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getSceneManager | `Ogre::SceneManager *` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | getSetting | `bool` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | hasSettings | `bool` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | setBatchesAsStatic | `void` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | setInstancesPerBatch | `void` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | setMaxLookupTableInstances | `void` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | setNumCustomParams | `void` | deferred type | not in allow list |
-| Ogre/InstanceManagerBinding.cpp | setSetting | `void` | deferred type | not in allow list |
+| Ogre/InstanceManagerBinding.cpp | getInstanceBatchIterator | `Ogre::InstanceManager::InstanceBatchIterator` | unsupported type | Ogre iterator type |
+| Ogre/InstanceManagerBinding.cpp | getInstanceBatchMapIterator | `Ogre::InstanceManager::InstanceBatchMapIterator` | unsupported type | Ogre iterator type |
+| Ogre/InstanceManagerBinding.cpp | setRenderQueueGroup | `void` | cannot bind | not exported from OgreMain_x64 |
 | Ogre/InstancedEntityBinding.cpp | _getOwner | `Ogre::InstanceBatch *` | excluded by design | internal API (underscore prefix) |
 | Ogre/InstancedEntityBinding.cpp | _notifyAttached | `void` | excluded by design | internal API (underscore prefix) |
 | Ogre/InstancedEntityBinding.cpp | _notifyStaticDirty | `void` | excluded by design | internal API (underscore prefix) |
@@ -970,14 +956,12 @@ Below are methods that were skipped during binding generation, one section per b
 | Ogre/InstancedEntityBinding.cpp | getAllAnimationStates | `Ogre::AnimationStateSet *` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | getAnimationState | `Ogre::AnimationState *` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | getBoundingBox | `const Ogre::AxisAlignedBox &` | deferred type | not in allow list |
-| Ogre/InstancedEntityBinding.cpp | getCustomParam | `const Ogre::Vector4 &` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | getMovableType | `const Ogre::String &` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | getSkeleton | `Ogre::OldSkeletonInstance *` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | getSquaredViewDepth | `Ogre::Real` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | hasSkeleton | `bool` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | isInScene | `bool` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | isInUse | `bool` | deferred type | not in allow list |
-| Ogre/InstancedEntityBinding.cpp | setCustomParam | `void` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | setTransformLookupNumber | `void` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | shareTransformWith | `bool` | deferred type | not in allow list |
 | Ogre/InstancedEntityBinding.cpp | stopSharingTransform | `void` | deferred type | not in allow list |

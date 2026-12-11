@@ -4,7 +4,7 @@
 
 ## Overview
 
-KenshiLua exposes **2515** bound enum values across **197** enum tables from **88** SDK header files.
+KenshiLua exposes **2530** bound enum values across **200** enum tables from **89** SDK header files.
 
 ## Lua Usage & Syntax
 
@@ -114,8 +114,9 @@ end
   - [OgreAnimation.h](#ogre-ogreanimationh) (`Ogre.Animation.InterpolationMode`, `Ogre.Animation.RotationInterpolationMode`)
   - [OgreAxisAlignedBox.h](#ogre-ogreaxisalignedboxh) (`Ogre.AxisAlignedBox.Extent`, `Ogre.AxisAlignedBox.CornerEnum`)
   - [OgreBlendMode.h](#ogre-ogreblendmodeh) (`Ogre.SceneBlendType`, `Ogre.SceneBlendFactor`, `Ogre.SceneBlendOperation`)
-  - [OgreCommon.h](#ogre-ogrecommonh) (`Ogre.CompareFunction`, `Ogre.TextureFilterOptions`, `Ogre.FilterType`, `Ogre.FilterOptions`, `Ogre.ShadeOptions`, `Ogre.FogMode`, `Ogre.CullingMode`, `Ogre.ManualCullingMode`, `Ogre.PolygonMode`, `Ogre.FrameBufferType`, `Ogre.SceneMemoryMgrTypes`)
+  - [OgreCommon.h](#ogre-ogrecommonh) (`Ogre.CompareFunction`, `Ogre.TextureFilterOptions`, `Ogre.FilterType`, `Ogre.FilterOptions`, `Ogre.ShadeOptions`, `Ogre.FogMode`, `Ogre.CullingMode`, `Ogre.ManualCullingMode`, `Ogre.PolygonMode`, `Ogre.FrameBufferType`, `Ogre.InstanceManagerFlags`, `Ogre.SceneMemoryMgrTypes`)
   - [OgreFrustum.h](#ogre-ogrefrustumh) (`Ogre.OrientationMode`, `Ogre.ProjectionType`, `Ogre.FrustumPlane`)
+  - [OgreInstanceManager.h](#ogre-ogreinstancemanagerh) (`Ogre.InstanceManager.InstancingTechnique`, `Ogre.InstanceManager.BatchSettingId`)
   - [OgreLight.h](#ogre-ogrelighth) (`Ogre.Light.LightTypes`)
   - [OgreLog.h](#ogre-ogrelogh) (`Ogre.LoggingLevel`, `Ogre.LogMessageLevel`)
   - [OgreNode.h](#ogre-ogrenodeh) (`Ogre.Node.TransformSpace`)
@@ -3031,7 +3032,7 @@ end
 
 ## Ogre
 
-16 header file(s), 36 enum table(s).
+17 header file(s), 39 enum table(s).
 
 ### OgreAnimation.h
 
@@ -3199,6 +3200,18 @@ end
 | `Ogre.FrameBufferType.FBT_DEPTH` | `2` | `Ogre::FBT_DEPTH` |
 | `Ogre.FrameBufferType.FBT_STENCIL` | `4` | `Ogre::FBT_STENCIL` |
 
+#### Table: `Ogre.InstanceManagerFlags`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.InstanceManagerFlags.IM_USE16BIT` | `1` | `Ogre::IM_USE16BIT` |
+| `Ogre.InstanceManagerFlags.IM_VTFBESTFIT` | `2` | `Ogre::IM_VTFBESTFIT` |
+| `Ogre.InstanceManagerFlags.IM_VTFBONEMATRIXLOOKUP` | `4` | `Ogre::IM_VTFBONEMATRIXLOOKUP` |
+| `Ogre.InstanceManagerFlags.IM_USEBONEDUALQUATERNIONS` | `8` | `Ogre::IM_USEBONEDUALQUATERNIONS` |
+| `Ogre.InstanceManagerFlags.IM_USEONEWEIGHT` | `16` | `Ogre::IM_USEONEWEIGHT` |
+| `Ogre.InstanceManagerFlags.IM_FORCEONEWEIGHT` | `32` | `Ogre::IM_FORCEONEWEIGHT` |
+| `Ogre.InstanceManagerFlags.IM_USEALL` | `19` | `Ogre::IM_USEALL` |
+
 #### Table: `Ogre.SceneMemoryMgrTypes`
 
 | Lua Syntax | Integer Value | C++ Enumerator |
@@ -3238,6 +3251,26 @@ end
 | `Ogre.FrustumPlane.FRUSTUM_PLANE_RIGHT` | `3` | `Ogre::FRUSTUM_PLANE_RIGHT` |
 | `Ogre.FrustumPlane.FRUSTUM_PLANE_TOP` | `4` | `Ogre::FRUSTUM_PLANE_TOP` |
 | `Ogre.FrustumPlane.FRUSTUM_PLANE_BOTTOM` | `5` | `Ogre::FRUSTUM_PLANE_BOTTOM` |
+
+### OgreInstanceManager.h
+
+#### Table: `Ogre.InstanceManager.InstancingTechnique`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.InstanceManager.InstancingTechnique.ShaderBased` | `0` | `Ogre::InstanceManager::ShaderBased` |
+| `Ogre.InstanceManager.InstancingTechnique.TextureVTF` | `1` | `Ogre::InstanceManager::TextureVTF` |
+| `Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic` | `2` | `Ogre::InstanceManager::HWInstancingBasic` |
+| `Ogre.InstanceManager.InstancingTechnique.HWInstancingVTF` | `3` | `Ogre::InstanceManager::HWInstancingVTF` |
+| `Ogre.InstanceManager.InstancingTechnique.InstancingTechniquesCount` | `4` | `Ogre::InstanceManager::InstancingTechniquesCount` |
+
+#### Table: `Ogre.InstanceManager.BatchSettingId`
+
+| Lua Syntax | Integer Value | C++ Enumerator |
+| :--- | :--- | :--- |
+| `Ogre.InstanceManager.BatchSettingId.CAST_SHADOWS` | `0` | `Ogre::InstanceManager::CAST_SHADOWS` |
+| `Ogre.InstanceManager.BatchSettingId.SHOW_BOUNDINGBOX` | `1` | `Ogre::InstanceManager::SHOW_BOUNDINGBOX` |
+| `Ogre.InstanceManager.BatchSettingId.NUM_SETTINGS` | `2` | `Ogre::InstanceManager::NUM_SETTINGS` |
 
 ### OgreLight.h
 

@@ -10,10 +10,41 @@ local class = {
     metatable = "KenshiLua.Ogre.InstanceManager",
     class_table = nil,
     custom_indexer = false,
-    methods = {},
+    methods = {
+        { name = "cleanupEmptyBatches", static = false },
+        { name = "createInstancedEntity", static = false },
+        { name = "defragmentBatches", static = false },
+        { name = "getInstancingTechnique", static = false },
+        { name = "getMaxOrBestNumInstancesPerBatch", static = false },
+        { name = "getName", static = false },
+        { name = "getNumCustomParams", static = false },
+        { name = "getSceneManager", static = false },
+        { name = "getSetting", static = false },
+        { name = "hasSettings", static = false },
+        { name = "setBatchesAsStatic", static = false },
+        { name = "setInstancesPerBatch", static = false },
+        { name = "setMaxLookupTableInstances", static = false },
+        { name = "setNumCustomParams", static = false },
+        { name = "setSetting", static = false },
+    },
     properties = {},
     chain = {},
-    enums = {},
+    enums = {
+        {
+            name = "Ogre.InstanceManager.BatchSettingId",
+            constants = { { "CAST_SHADOWS", 0 }, { "SHOW_BOUNDINGBOX", 1 }, { "NUM_SETTINGS", 2 } },
+        },
+        {
+            name = "Ogre.InstanceManager.InstancingTechnique",
+            constants = {
+                { "ShaderBased", 0 },
+                { "TextureVTF", 1 },
+                { "HWInstancingBasic", 2 },
+                { "HWInstancingVTF", 3 },
+                { "InstancingTechniquesCount", 4 },
+            },
+        },
+    },
 }
 
 runner.register_menu_suite("bindings/Ogre/InstanceManager/baseline", function(ctx)
@@ -25,7 +56,13 @@ runner.register_menu_suite("bindings/Ogre/InstanceManager/baseline", function(ct
         baseline.expect_methods(t, class)
     end)
 
+    ctx.test("Ogre.InstanceManager.enums: values match the headers", function(t)
+        baseline.expect_enum(t, class)
+    end)
+
     ctx.test("Ogre.InstanceManager.tostring: names the class", function(t)
-        t.skip("unreachable: the game creates no instance managers the harness can find")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

@@ -9,7 +9,7 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | MyGUI | 54 | 38 | 4 | 12 | 827 | 127 | 700 | 187 | 122 |
-| Ogre | 68 | 57 | 11 | 0 | 1463 | 81 | 1382 | 264 | 55 |
+| Ogre | 68 | 59 | 9 | 0 | 1480 | 90 | 1390 | 265 | 65 |
 
 ## MyGUI
 
@@ -74,7 +74,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 
 ## Ogre
 
-Enum tables not nested under a bound class (checked by no per-class baseline): `Ogre.CompareFunction`, `Ogre.CullingMode`, `Ogre.FilterOptions`, `Ogre.FilterType`, `Ogre.FogMode`, `Ogre.FrameBufferType`, `Ogre.FrustumPlane`, `Ogre.LogMessageLevel`, `Ogre.LoggingLevel`, `Ogre.ManualCullingMode`, `Ogre.OrientationMode`, `Ogre.PixelFormat`, `Ogre.PolygonMode`, `Ogre.ProjectionType`, `Ogre.RenderOperation.OperationType`, `Ogre.RenderQueueGroupID`, `Ogre.SceneBlendFactor`, `Ogre.SceneBlendOperation`, `Ogre.SceneBlendType`, `Ogre.SceneMemoryMgrTypes`, `Ogre.ShadeOptions`, `Ogre.TextureFilterOptions`, `Ogre.TextureMipmap`, `Ogre.TextureType`, `Ogre.TextureUsage`.
+Enum tables not nested under a bound class (checked by no per-class baseline): `Ogre.CompareFunction`, `Ogre.CullingMode`, `Ogre.FilterOptions`, `Ogre.FilterType`, `Ogre.FogMode`, `Ogre.FrameBufferType`, `Ogre.FrustumPlane`, `Ogre.InstanceManagerFlags`, `Ogre.LogMessageLevel`, `Ogre.LoggingLevel`, `Ogre.ManualCullingMode`, `Ogre.OrientationMode`, `Ogre.PixelFormat`, `Ogre.PolygonMode`, `Ogre.ProjectionType`, `Ogre.RenderOperation.OperationType`, `Ogre.RenderQueueGroupID`, `Ogre.SceneBlendFactor`, `Ogre.SceneBlendOperation`, `Ogre.SceneBlendType`, `Ogre.SceneMemoryMgrTypes`, `Ogre.ShadeOptions`, `Ogre.TextureFilterOptions`, `Ogre.TextureMipmap`, `Ogre.TextureType`, `Ogre.TextureUsage`.
 
 | Class | Phase | Provider | Baseline cases | Hand-written cases | Uncovered members | Blockers |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -91,8 +91,8 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.Frustum | menu | lua | 4 | 0 | 67 | none |
 | Ogre.IdString | menu | construct | 4 | 0 | 6 | none |
 | Ogre.Image | menu | unreachable | 3 | 0 | 0 | unreachable: needs an image load (tier 3) |
-| Ogre.InstanceManager | menu | unreachable | 3 | 0 | 0 | unreachable: the game creates no instance managers the harness can find |
-| Ogre.InstancedEntity | menu | unreachable | 4 | 0 | 0 | unreachable: needs an InstanceManager |
+| Ogre.InstanceManager | menu | lua | 4 | 7 | 8 | none |
+| Ogre.InstancedEntity | menu | lua | 4 | 3 | 0 | none |
 | Ogre.Light | menu | lua | 6 | 0 | 40 | none |
 | Ogre.LodStrategy | menu | unreachable | 3 | 0 | 0 | unreachable: needs LodStrategyManager (tier 3) |
 | Ogre.Log | menu | lua | 3 | 0 | 9 | none |

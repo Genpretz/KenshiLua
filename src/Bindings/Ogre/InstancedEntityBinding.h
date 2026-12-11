@@ -18,5 +18,8 @@ public:
     static Ogre::InstancedEntity* getInstance(lua_State* L, int idx);
 
     static int tostring(lua_State* L);
+
+    static int setCustomParam(lua_State* L);
+    static int getCustomParam(lua_State* L);
 };
 } // namespace KenshiLua

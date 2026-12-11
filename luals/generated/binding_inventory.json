@@ -99821,7 +99821,505 @@
       "library": "Ogre",
       "lua_type": "Ogre.InstanceManager",
       "metatable": "KenshiLua.Ogre.InstanceManager",
-      "methods": [],
+      "methods": [
+        {
+          "callback": "InstanceManagerBinding::getName",
+          "cpp": [
+            "Ogre::InstanceManager::getName() const"
+          ],
+          "name": "getName",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "Ogre.IdString"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "Ogre.IdString"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::getSceneManager",
+          "cpp": [
+            "Ogre::InstanceManager::getSceneManager() const"
+          ],
+          "name": "getSceneManager",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "Ogre.SceneManager|nil"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "Ogre.SceneManager|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::setInstancesPerBatch",
+          "cpp": [
+            "Ogre::InstanceManager::setInstancesPerBatch(size_t)"
+          ],
+          "name": "setInstancesPerBatch",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "instancesPerBatch",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "instancesPerBatch",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::setMaxLookupTableInstances",
+          "cpp": [
+            "Ogre::InstanceManager::setMaxLookupTableInstances(size_t)"
+          ],
+          "name": "setMaxLookupTableInstances",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "maxLookupTableInstances",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "maxLookupTableInstances",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::setNumCustomParams",
+          "cpp": [
+            "Ogre::InstanceManager::setNumCustomParams(unsigned char)"
+          ],
+          "name": "setNumCustomParams",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "numCustomParams",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "numCustomParams",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::getNumCustomParams",
+          "cpp": [
+            "Ogre::InstanceManager::getNumCustomParams() const"
+          ],
+          "name": "getNumCustomParams",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::getInstancingTechnique",
+          "cpp": [
+            "Ogre::InstanceManager::getInstancingTechnique() const"
+          ],
+          "name": "getInstancingTechnique",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": [
+                  "Ogre.InstanceManager.InstancingTechnique"
+                ]
+              }
+            ],
+            "params": [],
+            "returns": [
+              "Ogre.InstanceManager.InstancingTechnique"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::getMaxOrBestNumInstancesPerBatch",
+          "cpp": [
+            "Ogre::InstanceManager::getMaxOrBestNumInstancesPerBatch(const Ogre::String&, size_t, Ogre::uint16)"
+          ],
+          "name": "getMaxOrBestNumInstancesPerBatch",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "materialName",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "suggestedSize",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "flags",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": [
+                  "integer"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "materialName",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "suggestedSize",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "flags",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [
+              "integer"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::createInstancedEntity",
+          "cpp": [
+            "Ogre::InstanceManager::createInstancedEntity(const Ogre::String&, Ogre::SceneMemoryMgrTypes)"
+          ],
+          "name": "createInstancedEntity",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "materialName",
+                    "optional": false,
+                    "type": "string"
+                  },
+                  {
+                    "name": "sceneType",
+                    "optional": true,
+                    "type": "Ogre.SceneMemoryMgrTypes"
+                  }
+                ],
+                "returns": [
+                  "Ogre.InstancedEntity|nil"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "materialName",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "name": "sceneType",
+                "optional": true,
+                "type": "Ogre.SceneMemoryMgrTypes"
+              }
+            ],
+            "returns": [
+              "Ogre.InstancedEntity|nil"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::cleanupEmptyBatches",
+          "cpp": [
+            "Ogre::InstanceManager::cleanupEmptyBatches()"
+          ],
+          "name": "cleanupEmptyBatches",
+          "signature": {
+            "overloads": [
+              {
+                "params": [],
+                "returns": []
+              }
+            ],
+            "params": [],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::defragmentBatches",
+          "cpp": [
+            "Ogre::InstanceManager::defragmentBatches(bool)"
+          ],
+          "name": "defragmentBatches",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "optimizeCulling",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "optimizeCulling",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::setSetting",
+          "cpp": [
+            "Ogre::InstanceManager::setSetting(Ogre::InstanceManager::BatchSettingId, bool, Ogre::IdString)"
+          ],
+          "name": "setSetting",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "id",
+                    "optional": false,
+                    "type": "Ogre.InstanceManager.BatchSettingId"
+                  },
+                  {
+                    "name": "enabled",
+                    "optional": false,
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "materialName",
+                    "optional": true,
+                    "type": "Ogre.IdString|string|integer"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "id",
+                "optional": false,
+                "type": "Ogre.InstanceManager.BatchSettingId"
+              },
+              {
+                "name": "enabled",
+                "optional": false,
+                "type": "boolean"
+              },
+              {
+                "name": "materialName",
+                "optional": true,
+                "type": "Ogre.IdString|string|integer"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::getSetting",
+          "cpp": [
+            "Ogre::InstanceManager::getSetting(Ogre::InstanceManager::BatchSettingId, Ogre::IdString) const"
+          ],
+          "name": "getSetting",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "id",
+                    "optional": false,
+                    "type": "Ogre.InstanceManager.BatchSettingId"
+                  },
+                  {
+                    "name": "materialName",
+                    "optional": false,
+                    "type": "Ogre.IdString|string|integer"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "id",
+                "optional": false,
+                "type": "Ogre.InstanceManager.BatchSettingId"
+              },
+              {
+                "name": "materialName",
+                "optional": false,
+                "type": "Ogre.IdString|string|integer"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::hasSettings",
+          "cpp": [
+            "Ogre::InstanceManager::hasSettings(Ogre::IdString) const"
+          ],
+          "name": "hasSettings",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "materialName",
+                    "optional": false,
+                    "type": "Ogre.IdString|string|integer"
+                  }
+                ],
+                "returns": [
+                  "boolean"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "materialName",
+                "optional": false,
+                "type": "Ogre.IdString|string|integer"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstanceManagerBinding::setBatchesAsStatic",
+          "cpp": [
+            "Ogre::InstanceManager::setBatchesAsStatic(bool)"
+          ],
+          "name": "setBatchesAsStatic",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "bStatic",
+                    "optional": false,
+                    "type": "boolean"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "bStatic",
+                "optional": false,
+                "type": "boolean"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
       "parent_binding": null,
       "parent_metatable": "",
       "properties": [],
@@ -99841,7 +100339,84 @@
       "library": "Ogre",
       "lua_type": "Ogre.InstancedEntity",
       "metatable": "KenshiLua.Ogre.InstancedEntity",
-      "methods": [],
+      "methods": [
+        {
+          "callback": "InstancedEntityBinding::setCustomParam",
+          "cpp": [
+            "Ogre::InstancedEntity::setCustomParam(unsigned char, const Ogre::Vector4&)"
+          ],
+          "name": "setCustomParam",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "idx",
+                    "optional": false,
+                    "type": "integer"
+                  },
+                  {
+                    "name": "newParam",
+                    "optional": false,
+                    "type": "Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]"
+                  }
+                ],
+                "returns": []
+              }
+            ],
+            "params": [
+              {
+                "name": "idx",
+                "optional": false,
+                "type": "integer"
+              },
+              {
+                "name": "newParam",
+                "optional": false,
+                "type": "Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]"
+              }
+            ],
+            "returns": [],
+            "type_source": "provenance"
+          },
+          "static": false
+        },
+        {
+          "callback": "InstancedEntityBinding::getCustomParam",
+          "cpp": [
+            "Ogre::InstancedEntity::getCustomParam(unsigned char)"
+          ],
+          "name": "getCustomParam",
+          "signature": {
+            "overloads": [
+              {
+                "params": [
+                  {
+                    "name": "idx",
+                    "optional": false,
+                    "type": "integer"
+                  }
+                ],
+                "returns": [
+                  "Ogre.Vector4"
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "idx",
+                "optional": false,
+                "type": "integer"
+              }
+            ],
+            "returns": [
+              "Ogre.Vector4"
+            ],
+            "type_source": "provenance"
+          },
+          "static": false
+        }
+      ],
       "parent_binding": "MovableObjectBinding",
       "parent_metatable": "KenshiLua.Ogre.MovableObject",
       "properties": [],
@@ -176552,7 +177127,7 @@
                   {
                     "name": "technique",
                     "optional": false,
-                    "type": "integer"
+                    "type": "Ogre.InstanceManager.InstancingTechnique"
                   },
                   {
                     "name": "numInstancesPerBatch",
@@ -176594,7 +177169,7 @@
               {
                 "name": "technique",
                 "optional": false,
-                "type": "integer"
+                "type": "Ogre.InstanceManager.InstancingTechnique"
               },
               {
                 "name": "numInstancesPerBatch",
@@ -176759,7 +177334,7 @@
                   {
                     "name": "technique",
                     "optional": false,
-                    "type": "integer"
+                    "type": "Ogre.InstanceManager.InstancingTechnique"
                   },
                   {
                     "name": "numInstancesPerBatch",
@@ -176801,7 +177376,7 @@
               {
                 "name": "technique",
                 "optional": false,
-                "type": "integer"
+                "type": "Ogre.InstanceManager.InstancingTechnique"
               },
               {
                 "name": "numInstancesPerBatch",

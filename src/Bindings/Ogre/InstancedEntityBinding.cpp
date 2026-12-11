@@ -19,6 +19,49 @@ Ogre::InstancedEntity* InstancedEntityBinding::getInstance(lua_State* L, int idx
     return checkObject<Ogre::InstancedEntity>(L, idx, InstancedEntityBinding::getMetatableName());
 }
 
+// Methods
+
+// Ogre::InstancedEntity::setCustomParam(unsigned char idx, const Ogre::Vector4 & newParam) -> void  [OgreInstancedEntity.h:296, exported]
+int InstancedEntityBinding::setCustomParam(lua_State* L)
+{
+    Ogre::InstancedEntity* self = InstancedEntityBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        unsigned char idx_ = (unsigned char)luaL_checkinteger(L, 2);
+        Ogre::Vector4 newParam;
+        checkVector4(L, 3, newParam);
+        OgreBindings::checkCustomParamIndex(L, self, idx_, "Ogre::InstancedEntity::setCustomParam");
+        self->setCustomParam(idx_, newParam);
+        return 0;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::InstancedEntity::setCustomParam: %s", error.c_str());
+}
+
+// Ogre::InstancedEntity::getCustomParam(unsigned char idx) -> const Ogre::Vector4 &  [OgreInstancedEntity.h:297, exported]
+int InstancedEntityBinding::getCustomParam(lua_State* L)
+{
+    Ogre::InstancedEntity* self = InstancedEntityBinding::getInstance(L, 1);
+    std::string error;
+    try
+    {
+        unsigned char idx_ = (unsigned char)luaL_checkinteger(L, 2);
+        OgreBindings::checkCustomParamIndex(L, self, idx_, "Ogre::InstancedEntity::getCustomParam");
+        const Ogre::Vector4& result = self->getCustomParam(idx_);
+        pushVector4(L, result);
+        return 1;
+    }
+    catch (const Ogre::Exception& e)
+    {
+        error = e.getFullDescription();
+    }
+    return luaL_error(L, "Ogre::InstancedEntity::getCustomParam: %s", error.c_str());
+}
+
 /*
 Skipped methods needing manual binding:
   line 212: bool shareTransformWith(...) - not in allow list
@@ -39,8 +82,6 @@ Skipped methods needing manual binding:
   line 272: void setTransformLookupNumber(...) - not in allow list
   line 275: bool isInUse(...) - not in allow list
   line 278: bool isInScene(...) - not in allow list
-  line 296: void setCustomParam(...) - not in allow list
-  line 297: const Ogre::Vector4 & getCustomParam(...) - not in allow list
 */
 
 // Registration
@@ -59,6 +100,8 @@ void InstancedEntityBinding::registerBinding(lua_State* L)
     };
 
     static const luaL_Reg methods[] = {
+        { "setCustomParam", InstancedEntityBinding::setCustomParam },
+        { "getCustomParam", InstancedEntityBinding::getCustomParam },
         { 0, 0 }
     };
 

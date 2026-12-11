@@ -315,6 +315,30 @@ class RegistryAndConfigTests(unittest.TestCase):
     def test_after_call_entries_are_statements(self):
         with self.assertRaisesRegex(BindgenError, "ending in ';'"):
             config_module.ClassRule({"name": "X::Y", "after_call": {"make": "track(result)"}}, "t")
+        with self.assertRaisesRegex(BindgenError, "before_call entry 'make' must be a C\\+\\+ statement"):
+            config_module.ClassRule({"name": "X::Y", "before_call": {"make": "check(L)"}}, "t")
+
+    def test_before_call_follows_the_arguments_and_names_them_as_the_header_does(self):
+        # The index checks run after the arguments are read and before the call, at every
+        # argument count; the header's idx is the generated local idx_ outside string literals.
+        config = registry_module.discover(PROJECT_ROOT).get("Ogre")
+        model = model_module.load_model("Ogre", PROJECT_ROOT / "tools" / "bindings" / "models")
+        env = emitter.build_environment(config, model, PROJECT_ROOT)
+        files = emitter.render_files(env, emitter.plan_library(env, ["InstanceManager", "InstancedEntity"]))
+        entity = files["InstancedEntityBinding.cpp"]
+        read = entity.index("unsigned char idx_ = (unsigned char)luaL_checkinteger(L, 2);")
+        check = entity.index('OgreBindings::checkCustomParamIndex(L, self, idx_, "Ogre::InstancedEntity::getCustomParam");')
+        self.assertLess(read, check)
+        self.assertLess(check, entity.index("self->getCustomParam(idx_);"))
+        manager = files["InstanceManagerBinding.cpp"]
+        guard = 'OgreBindings::checkBatchSettingId(L, (int)id, "Ogre::InstanceManager::setSetting");'
+        self.assertEqual(2, manager.count(guard))
+        self.assertLess(manager.index(guard), manager.index("self->setSetting(id, enabled, materialName);"))
+        self.assertLess(manager.rindex(guard), manager.index("self->setSetting(id, enabled);"))
+        config.class_rules["Ogre::InstancedEntity"].before_call["getCustomParam"] = \
+            'check(L, self->idx, idx, "idx \\"idx\\"");'
+        files = emitter.render_files(env, emitter.plan_library(env, ["InstancedEntity"]))
+        self.assertIn('check(L, self->idx, idx_, "idx \\"idx\\"");', files["InstancedEntityBinding.cpp"])
 
     def test_class_binding_override_must_end_in_binding(self):
         with self.assertRaisesRegex(BindgenError, "ending in Binding"):

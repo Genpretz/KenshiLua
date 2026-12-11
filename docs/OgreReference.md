@@ -13,6 +13,7 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 - **Engine objects** (`Ogre.SceneNode`, `Ogre.Entity`, `Ogre.Camera`, managers, ...) are borrowed from the engine, including those Kenshi members return, such as `Building.rootNode`, `Item:getEntity()` and `Renderer:getCamera()`. Lua never destroys them; a reference kept after the engine destroys the object is dangling.
 - **Values returned by reference** (differs from C++): when C++ returns a value by reference, such as the `const Ogre::Vector3&` from `SceneNode:getPosition()` or the `const Ogre::Aabb&` from Kenshi's `Character:getAABB()`, Lua receives a copy taken at the time of the call. In C++ the reference follows later changes to the original; in Lua, call the method again to read the current value. Assignment operators are the exception: `v:operator_add_assign(w)` and the other `_assign` operators change the value they are called on and return that same value, as C++ returns `*this`.
 - **Errors**: an `Ogre::Exception` thrown by a call is raised as a Lua error carrying the exception's full description.
+- **Index checks** (differs from C++): where the game's Ogre indexes an array with an argument and never checks it, the binding raises a Lua error naming the member for an index outside the array, instead of reading or writing past it. These are the `id` of `InstanceManager:setSetting` and `getSetting`, which must be `CAST_SHADOWS` or `SHOW_BOUNDINGBOX`, and the `idx` of `InstancedEntity:setCustomParam` and `getCustomParam`, which must be below the count set with `InstanceManager:setNumCustomParams`.
 
 ### Method Invocations
 - **Instance Methods**: Called on instances using colon syntax: `instance:methodName(args)`.
@@ -968,6 +969,12 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 
 **Inherits from:** [`Ogre.MovableObject`](#ogremovableobject)
 
+### Methods
+| Lua Name | Arguments | Return Type | Source | Example |
+|---|---|---|---|---|
+| setCustomParam | `idx: integer, newParam: Ogre.Vector4` | `void` | `OgreInstancedEntity.h:296` | `obj:setCustomParam(idx, newParam)` |
+| getCustomParam | `idx: integer` | `Ogre.Vector4` | `OgreInstancedEntity.h:297` | `obj:getCustomParam(idx)` |
+
 ### Inherited Members
 **From [`Ogre.MovableObject`](#ogremovableobject):**
 
@@ -996,40 +1003,43 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | 272 | `void setTransformLookupNumber(...)` | not in allow list |
 | 275 | `bool isInUse(...)` | not in allow list |
 | 278 | `bool isInScene(...)` | not in allow list |
-| 296 | `void setCustomParam(...)` | not in allow list |
-| 297 | `const Ogre::Vector4 & getCustomParam(...)` | not in allow list |
 
 ## Ogre.InstanceManager
 **Header:** `extern/KenshiLib/Include/ogre/OgreInstanceManager.h`
 **C++ Type:** `Ogre::InstanceManager`
 **Metatable:** `KenshiLua.Ogre.InstanceManager`
 
+### Methods
+| Lua Name | Arguments | Return Type | Source | Example |
+|---|---|---|---|---|
+| getName | `` | `Ogre.IdString` | `OgreInstanceManager.h:174` | `obj:getName()` |
+| getSceneManager | `` | `Ogre.SceneManager\|nil` | `OgreInstanceManager.h:176` | `obj:getSceneManager()` |
+| setInstancesPerBatch | `instancesPerBatch: integer` | `void` | `OgreInstanceManager.h:183` | `obj:setInstancesPerBatch(instancesPerBatch)` |
+| setMaxLookupTableInstances | `maxLookupTableInstances: integer` | `void` | `OgreInstanceManager.h:193` | `obj:setMaxLookupTableInstances(maxLookupTableInstances)` |
+| setNumCustomParams | `numCustomParams: integer` | `void` | `OgreInstanceManager.h:213` | `obj:setNumCustomParams(numCustomParams)` |
+| getNumCustomParams | `` | `integer` | `OgreInstanceManager.h:215` | `obj:getNumCustomParams()` |
+| getInstancingTechnique | `` | `Ogre.InstanceManager.InstancingTechnique` | `OgreInstanceManager.h:219` | `obj:getInstancingTechnique()` |
+| getMaxOrBestNumInstancesPerBatch | `materialName: string, suggestedSize: integer, flags: integer` | `integer` | `OgreInstanceManager.h:233` | `obj:getMaxOrBestNumInstancesPerBatch(materialName, suggestedSize, flags)` |
+| createInstancedEntity | `materialName: string, sceneType?: Ogre.SceneMemoryMgrTypes` | `Ogre.InstancedEntity\|nil` | `OgreInstanceManager.h:237` | `obj:createInstancedEntity(materialName, sceneType)` |
+| cleanupEmptyBatches | `` | `void` | `OgreInstanceManager.h:246` | `obj:cleanupEmptyBatches()` |
+| defragmentBatches | `optimizeCulling: boolean` | `void` | `OgreInstanceManager.h:271` | `obj:defragmentBatches(optimizeCulling)` |
+| setSetting | `id: Ogre.InstanceManager.BatchSettingId, enabled: boolean, materialName?: Ogre.IdString\|string\|integer` | `void` | `OgreInstanceManager.h:288` | `obj:setSetting(id, enabled, materialName)` |
+| getSetting | `id: Ogre.InstanceManager.BatchSettingId, materialName: Ogre.IdString\|string\|integer` | `boolean` | `OgreInstanceManager.h:291` | `obj:getSetting(id, materialName)` |
+| hasSettings | `materialName: Ogre.IdString\|string\|integer` | `boolean` | `OgreInstanceManager.h:296` | `obj:hasSettings(materialName)` |
+| setBatchesAsStatic | `bStatic: boolean` | `void` | `OgreInstanceManager.h:300` | `obj:setBatchesAsStatic(bStatic)` |
+
 ### Skipped Members
 | Header Line | Declaration | Reason |
 |---|---|---|
-| 166 | `const Ogre::IdString getName(...)` | not in allow list |
-| 168 | `Ogre::SceneManager * getSceneManager(...)` | not in allow list |
-| 175 | `void setInstancesPerBatch(...)` | not in allow list |
-| 185 | `void setMaxLookupTableInstances(...)` | not in allow list |
-| 205 | `void setNumCustomParams(...)` | not in allow list |
-| 207 | `unsigned char getNumCustomParams(...)` | not in allow list |
-| 211 | `Ogre::InstanceManager::InstancingTechnique getInstancingTechnique(...)` | not in allow list |
-| 225 | `size_t getMaxOrBestNumInstancesPerBatch(...)` | not in allow list |
-| 229 | `Ogre::InstancedEntity * createInstancedEntity(...)` | not in allow list |
-| 238 | `void cleanupEmptyBatches(...)` | not in allow list |
-| 263 | `void defragmentBatches(...)` | not in allow list |
-| 280 | `void setSetting(...)` | not in allow list |
-| 283 | `bool getSetting(...)` | not in allow list |
-| 288 | `bool hasSettings(...)` | not in allow list |
-| 292 | `void setBatchesAsStatic(...)` | not in allow list |
-| 299 | `void _addToDynamicBatchList(...)` | internal API (underscore prefix) |
-| 306 | `void _removeFromDynamicBatchList(...)` | internal API (underscore prefix) |
-| 311 | `void _addDirtyStaticBatch(...)` | internal API (underscore prefix) |
-| 315 | `void _updateAnimations(...)` | internal API (underscore prefix) |
-| 319 | `void _updateDirtyBatchesThread(...)` | internal API (underscore prefix) |
-| 322 | `void _updateDirtyBatches(...)` | internal API (underscore prefix) |
-| 328 | `Ogre::InstanceManager::InstanceBatchMapIterator getInstanceBatchMapIterator(...)` | not in allow list |
-| 337 | `Ogre::InstanceManager::InstanceBatchIterator getInstanceBatchIterator(...)` | not in allow list |
+| 309 | `void setRenderQueueGroup(...)` | not exported from OgreMain_x64 |
+| 316 | `void _addToDynamicBatchList(...)` | internal API (underscore prefix) |
+| 323 | `void _removeFromDynamicBatchList(...)` | internal API (underscore prefix) |
+| 328 | `void _addDirtyStaticBatch(...)` | internal API (underscore prefix) |
+| 332 | `void _updateAnimations(...)` | internal API (underscore prefix) |
+| 336 | `void _updateDirtyBatchesThread(...)` | internal API (underscore prefix) |
+| 339 | `void _updateDirtyBatches(...)` | internal API (underscore prefix) |
+| 345 | `Ogre::InstanceManager::InstanceBatchMapIterator getInstanceBatchMapIterator(...)` | Ogre iterator type |
+| 354 | `Ogre::InstanceManager::InstanceBatchIterator getInstanceBatchIterator(...)` | Ogre iterator type |
 
 ## Ogre.Light
 **Header:** `extern/KenshiLib/Include/ogre/OgreLight.h`
@@ -3322,12 +3332,12 @@ The Ogre bindings expose the Ogre 2.0.0 (Tindalos) engine objects, math values a
 | isLateMaterialResolving | `` | `boolean` | `OgreSceneManager.h:2758` | `obj:isLateMaterialResolving()` |
 | hasStaticGeometry | `name: string` | `boolean` | `OgreSceneManager.h:2785` | `obj:hasStaticGeometry(name)` |
 | destroyStaticGeometry | `name: string` | `void` | `OgreSceneManager.h:2789` | `obj:destroyStaticGeometry(name)` |
-| createInstanceManager | `customName: string, meshName: string, groupName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer` | `Ogre.InstanceManager\|nil` | `OgreSceneManager.h:2811` | `obj:createInstanceManager(customName, meshName, groupName, technique, numInstancesPerBatch, flags, subMeshIdx)` |
+| createInstanceManager | `customName: string, meshName: string, groupName: string, technique: Ogre.InstanceManager.InstancingTechnique, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer` | `Ogre.InstanceManager\|nil` | `OgreSceneManager.h:2811` | `obj:createInstanceManager(customName, meshName, groupName, technique, numInstancesPerBatch, flags, subMeshIdx)` |
 | getInstanceManager | `name: Ogre.IdString\|string\|integer` | `Ogre.InstanceManager\|nil` | `OgreSceneManager.h:2820` | `obj:getInstanceManager(name)` |
 | hasInstanceManager | `managerName: Ogre.IdString\|string\|integer` | `boolean` | `OgreSceneManager.h:2823` | `obj:hasInstanceManager(managerName)` |
 | destroyInstanceManager [1] | `instanceManager: Ogre.InstanceManager` | `void` | `OgreSceneManager.h:2832` | `obj:destroyInstanceManager(instanceManager)` |
 | destroyInstanceManager [2] | `name: Ogre.IdString\|string\|integer` | `void` | `OgreSceneManager.h:2831` | `obj:destroyInstanceManager(name)` |
-| getNumInstancesPerBatch | `meshName: string, groupName: string, materialName: string, technique: integer, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer` | `integer` | `OgreSceneManager.h:2848` | `obj:getNumInstancesPerBatch(meshName, groupName, materialName, technique, numInstancesPerBatch, flags, subMeshIdx)` |
+| getNumInstancesPerBatch | `meshName: string, groupName: string, materialName: string, technique: Ogre.InstanceManager.InstancingTechnique, numInstancesPerBatch: integer, flags?: integer, subMeshIdx?: integer` | `integer` | `OgreSceneManager.h:2848` | `obj:getNumInstancesPerBatch(meshName, groupName, materialName, technique, numInstancesPerBatch, flags, subMeshIdx)` |
 | createInstancedEntity | `materialName: string, managerName: string` | `Ogre.InstancedEntity\|nil` | `OgreSceneManager.h:2865` | `obj:createInstancedEntity(materialName, managerName)` |
 | destroyInstancedEntity | `instancedEntity: Ogre.InstancedEntity` | `void` | `OgreSceneManager.h:2872` | `obj:destroyInstancedEntity(instancedEntity)` |
 | createMovableObject | `typeName: string, objectMemMgr: Ogre.ObjectMemoryManager` | `Ogre.MovableObject\|nil` | `OgreSceneManager.h:2884` | `obj:createMovableObject(typeName, objectMemMgr)` |

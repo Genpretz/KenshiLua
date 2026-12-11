@@ -172,6 +172,9 @@ include = [
     "Ogre::RenderTarget::StatFlags",
     "Ogre::RenderTarget::FrameBuffer",
     "Ogre::SceneMemoryMgrTypes",
+    "Ogre::InstanceManager::InstancingTechnique",
+    "Ogre::InstanceManager::BatchSettingId",
+    "Ogre::InstanceManagerFlags",
     "Ogre::RenderQueueGroupID",
     "Ogre::TextureType",
     "Ogre::TextureUsage",
@@ -412,14 +415,6 @@ name = "Ogre::LodStrategy"
 allow = []
 
 [[classes]]
-name = "Ogre::InstanceManager"
-allow = []
-
-[[classes]]
-name = "Ogre::InstancedEntity"
-allow = []
-
-[[classes]]
 name = "Ogre::Pose"
 allow = []
 
@@ -435,6 +430,27 @@ allow = []
 name = "Ogre::CompositorWorkspace"
 allow = ["isValid", "getEnabled", "setEnabled", "getDefinitionName", "getSceneManager", "getDefaultCamera",
          "getFinalTarget", "findCamera"]
+
+# Full surface once the local header declared the render queue group the game's InstanceManager
+# carries (mRenderQueueGroup, OgreInstanceManager.h); its inline getters read the DLL's offsets.
+# setSetting and getSetting index BatchSettings::setting[id] with no range check, so the binding
+# raises an error for an id outside BatchSettingId instead (OgreBindings::checkBatchSettingId).
+[[classes]]
+name = "Ogre::InstanceManager"
+[classes.before_call]
+setSetting = 'OgreBindings::checkBatchSettingId(L, (int)id, "Ogre::InstanceManager::setSetting");'
+getSetting = 'OgreBindings::checkBatchSettingId(L, (int)id, "Ogre::InstanceManager::getSetting");'
+
+# The custom params only; the rest of the class waits on isInUse, which reads a byte the game's
+# OgreMain never writes (OgreBindingsPlan.md 4.8). Both members index the batch's custom params at
+# instanceId * count + idx with no range check, so the binding raises an error for an idx at or
+# above the manager's count instead (OgreBindings::checkCustomParamIndex).
+[[classes]]
+name = "Ogre::InstancedEntity"
+allow = ["getCustomParam", "setCustomParam"]
+[classes.before_call]
+getCustomParam = 'OgreBindings::checkCustomParamIndex(L, self, idx, "Ogre::InstancedEntity::getCustomParam");'
+setCustomParam = 'OgreBindings::checkCustomParamIndex(L, self, idx, "Ogre::InstancedEntity::setCustomParam");'
 
 # Tier 2 (section 4.1): resource managers as singletons, sub-meshes, the timer, frame statistics,
 # plane-bounded volumes and the Math statics. FloatRect (a TRect<float> instantiation) waits for a

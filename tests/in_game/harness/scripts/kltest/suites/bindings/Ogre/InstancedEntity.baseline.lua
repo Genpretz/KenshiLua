@@ -10,7 +10,10 @@ local class = {
     metatable = "KenshiLua.Ogre.InstancedEntity",
     class_table = nil,
     custom_indexer = false,
-    methods = {},
+    methods = {
+        { name = "getCustomParam", static = false },
+        { name = "setCustomParam", static = false },
+    },
     properties = {},
     chain = {
         {
@@ -38,6 +41,8 @@ runner.register_menu_suite("bindings/Ogre/InstancedEntity/baseline", function(ct
     end)
 
     ctx.test("Ogre.InstancedEntity.tostring: names the class", function(t)
-        t.skip("unreachable: needs an InstanceManager")
+        baseline.with_instance(t, class, function(inst)
+            baseline.expect_tostring(t, inst, class)
+        end)
     end)
 end, { exclude_from = { "smoke" } })

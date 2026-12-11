@@ -83,8 +83,14 @@
     "Ogre.AnimationState": { "phase": "game", "lua": "local character = getPlayerInterface().playerCharacters[1] local skeleton = character:getAppearance():getSkeleton() if skeleton:getNumAnimations() == 0 then return nil end return character.animation:getAnimationState(skeleton:getAnimation(0):getName())" },
     "Ogre.Texture": { "unreachable": "needs TextureManager (tier 2)" },
     "Ogre.TextureUnitState": { "unreachable": "needs Material technique and pass access (tier 3)" },
-    "Ogre.InstanceManager": { "unreachable": "the game creates no instance managers the harness can find" },
-    "Ogre.InstancedEntity": { "unreachable": "needs an InstanceManager" },
+    "Ogre.InstanceManager": {
+      "lua": "local sm = getKingOfRenderThread().render:getSceneManager() if not Ogre.MeshManager.getSingletonPtr():resourceExists('kltest_instancing') then local mo = sm:createManualObject() mo:begin('BaseWhiteNoLighting', Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST) mo:position(0, 0, 0) mo:position(1, 0, 0) mo:position(0, 1, 0) mo:triangle(0, 1, 2) mo['end'](mo) mo:convertToMesh('kltest_instancing', 'General') sm:destroyManualObject(mo) end return sm:createInstanceManager('kltest_provider_manager', 'kltest_instancing', 'General', Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic, 4)",
+      "cleanup": "getKingOfRenderThread().render:getSceneManager():destroyInstanceManager(instance)"
+    },
+    "Ogre.InstancedEntity": {
+      "lua": "local sm = getKingOfRenderThread().render:getSceneManager() if not Ogre.MeshManager.getSingletonPtr():resourceExists('kltest_instancing') then local mo = sm:createManualObject() mo:begin('BaseWhiteNoLighting', Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST) mo:position(0, 0, 0) mo:position(1, 0, 0) mo:position(0, 1, 0) mo:triangle(0, 1, 2) mo['end'](mo) mo:convertToMesh('kltest_instancing', 'General') sm:destroyManualObject(mo) end local manager = sm:createInstanceManager('kltest_provider_entity_manager', 'kltest_instancing', 'General', Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic, 4) return manager:createInstancedEntity('BaseWhiteNoLighting')",
+      "cleanup": "getKingOfRenderThread().render:getSceneManager():destroyInstanceManager('kltest_provider_entity_manager')"
+    },
     "Ogre.Pose": { "unreachable": "needs a Mesh with poses" },
     "Ogre.Image": { "unreachable": "needs an image load (tier 3)" },
     "Ogre.ObjectMemoryManager": { "unreachable": "internal to SceneManager; no bound accessor returns it yet" },

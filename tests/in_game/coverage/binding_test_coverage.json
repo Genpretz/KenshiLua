@@ -2992,30 +2992,45 @@
     },
     {
       "baseline": {
-        "cases": 3,
-        "enums": 0,
+        "cases": 4,
+        "enums": 2,
         "inherited": 0,
-        "methods": 0,
+        "methods": 15,
         "properties": 0
       },
-      "blockers": [
-        "unreachable: the game creates no instance managers the harness can find"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 7,
+        "covered_members": [
+          "createInstancedEntity",
+          "getInstancingTechnique",
+          "getName",
+          "getNumCustomParams",
+          "getSceneManager",
+          "getSetting",
+          "setSetting"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/InstanceManager.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.InstanceManager",
       "metatable": "KenshiLua.Ogre.InstanceManager",
       "phase": "menu",
       "provider": {
-        "kind": "unreachable",
-        "reason": "the game creates no instance managers the harness can find"
+        "kind": "lua",
+        "phase": "menu"
       },
       "suite_file": "Ogre/InstanceManager",
-      "uncovered_members": [],
+      "uncovered_members": [
+        "cleanupEmptyBatches",
+        "defragmentBatches",
+        "getMaxOrBestNumInstancesPerBatch",
+        "hasSettings",
+        "setBatchesAsStatic",
+        "setInstancesPerBatch",
+        "setMaxLookupTableInstances",
+        "setNumCustomParams"
+      ],
       "untyped_properties": []
     },
     {
@@ -3023,24 +3038,25 @@
         "cases": 4,
         "enums": 0,
         "inherited": 44,
-        "methods": 0,
+        "methods": 2,
         "properties": 0
       },
-      "blockers": [
-        "unreachable: needs an InstanceManager"
-      ],
+      "blockers": [],
       "handwritten": {
-        "cases": 0,
-        "covered_members": [],
-        "file": null
+        "cases": 3,
+        "covered_members": [
+          "getCustomParam",
+          "setCustomParam"
+        ],
+        "file": "tests/in_game/harness/scripts/kltest/suites/bindings/Ogre/InstancedEntity.lua"
       },
       "library": "Ogre",
       "lua_type": "Ogre.InstancedEntity",
       "metatable": "KenshiLua.Ogre.InstancedEntity",
       "phase": "menu",
       "provider": {
-        "kind": "unreachable",
-        "reason": "needs an InstanceManager"
+        "kind": "lua",
+        "phase": "menu"
       },
       "suite_file": "Ogre/InstancedEntity",
       "uncovered_members": [],
@@ -5670,10 +5686,10 @@
       "with_provider": 38
     },
     "Ogre": {
-      "baseline_cases": 264,
+      "baseline_cases": 265,
       "classes": 68,
-      "covered_members": 81,
-      "handwritten_cases": 55,
+      "covered_members": 90,
+      "handwritten_cases": 65,
       "library_enums": [
         "Ogre.CompareFunction",
         "Ogre.CullingMode",
@@ -5682,6 +5698,7 @@
         "Ogre.FogMode",
         "Ogre.FrameBufferType",
         "Ogre.FrustumPlane",
+        "Ogre.InstanceManagerFlags",
         "Ogre.LogMessageLevel",
         "Ogre.LoggingLevel",
         "Ogre.ManualCullingMode",
@@ -5701,11 +5718,11 @@
         "Ogre.TextureType",
         "Ogre.TextureUsage"
       ],
-      "members": 1463,
+      "members": 1480,
       "no_provider": 0,
-      "uncovered_members": 1382,
-      "unreachable": 11,
-      "with_provider": 57
+      "uncovered_members": 1390,
+      "unreachable": 9,
+      "with_provider": 59
     }
   },
   "schema_version": 1

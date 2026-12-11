@@ -17,6 +17,10 @@
 #include "Lua/BindingHelpers.h"
 #include "Logger.h"
 
+#include <ogre/OgreIteratorWrappers.h>
+#include <ogre/OgreInstanceBatch.h>
+#include <ogre/OgreInstancedEntity.h>
+#include <ogre/OgreInstanceManager.h>
 #include <ogre/OgreMovableObject.h>
 #include <ogre/OgreNode.h>
 #include <ogre/OgreSceneNode.h>
@@ -81,6 +85,18 @@ namespace
         }
         return fallback;
     }
+
+    // InstanceBatch::mCreator is protected and has no accessor. Naming it through a derived class
+    // gives a pointer to the member of InstanceBatch, which applies to any batch; the class is
+    // never instantiated.
+    struct InstanceBatchCreator : Ogre::InstanceBatch
+    {
+        static Ogre::InstanceManager* of(Ogre::InstanceBatch* batch)
+        {
+            Ogre::InstanceManager* Ogre::InstanceBatch::* creator = &InstanceBatchCreator::mCreator;
+            return batch->*creator;
+        }
+    };
 }
 
 namespace OgreBindings
@@ -137,6 +153,29 @@ namespace OgreBindings
     {
         seedRegistries();
         resourceTypes()[resourceType] = metatableName;
+    }
+
+    void checkBatchSettingId(lua_State* L, int id, const char* member)
+    {
+        if (id < 0 || id >= (int)Ogre::InstanceManager::NUM_SETTINGS)
+        {
+            luaL_error(L, "%s: id %d is not a setting; expected CAST_SHADOWS (%d) or SHOW_BOUNDINGBOX (%d)",
+                member, id, (int)Ogre::InstanceManager::CAST_SHADOWS, (int)Ogre::InstanceManager::SHOW_BOUNDINGBOX);
+        }
+    }
+
+    void checkCustomParamIndex(lua_State* L, Ogre::InstancedEntity* entity, unsigned char idx, const char* member)
+    {
+        Ogre::InstanceBatch* batch = entity->_getOwner();
+        Ogre::InstanceManager* manager = batch ? InstanceBatchCreator::of(batch) : 0;
+        if (!manager)
+            luaL_error(L, "%s: the entity has no InstanceBatch or InstanceManager", member);
+        unsigned char count = manager->getNumCustomParams();
+        if (idx >= count)
+        {
+            luaL_error(L, "%s: idx %d is out of range; the entity's InstanceManager has %d custom params "
+                "(InstanceManager::setNumCustomParams)", member, (int)idx, (int)count);
+        }
     }
 }
 
