@@ -34,7 +34,8 @@ elseif probe.mode == "widgets" then
 
     local name = "KLTestDialogueBridgeWidget" .. tostring(probe.runs)
     probe.widget_names[#probe.widget_names + 1] = name
-    local widget = MyGUI.createWindow("WindowCS", -10000, -10000, 1, 1, name, "Window")
+    local widget = MyGUI.Gui.getInstance():createWidgetT("Window", "WindowCS", -10000, -10000, 1, 1,
+        MyGUI.Align.Default, "Window", name)
     if widget == nil then
         error("could not create dialogue bridge test widget")
     end

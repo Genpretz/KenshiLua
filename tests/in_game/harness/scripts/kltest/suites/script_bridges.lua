@@ -102,9 +102,9 @@ local function clear_probe_widgets()
     local probe = _G.KLTestDialogueBridgeProbe
     if type(probe) == "table" and type(probe.widget_names) == "table" then
         for i = 1, #probe.widget_names do
-            local widget = MyGUI.findWidget(probe.widget_names[i])
+            local widget = MyGUI.Gui.getInstance():findWidgetT(probe.widget_names[i], false)
             if widget ~= nil then
-                MyGUI.destroyWidget(widget)
+                MyGUI.Gui.getInstance():destroyWidget(widget)
             end
         end
     end
@@ -193,9 +193,9 @@ runner.register_game_suite("script-bridges", function(ctx)
         local probe = _G.KLTestDialogueBridgeProbe
         t.assert_equal(probe.runs, 2, "script execution count")
         t.assert_equal(#probe.widget_names, 2, "created widget count")
-        t.assert_nil(MyGUI.findWidget(probe.widget_names[1]),
+        t.assert_nil(MyGUI.Gui.getInstance():findWidgetT(probe.widget_names[1], false),
             "first widget after the second run")
-        t.assert_not_nil(MyGUI.findWidget(probe.widget_names[2]),
+        t.assert_not_nil(MyGUI.Gui.getInstance():findWidgetT(probe.widget_names[2], false),
             "second widget after the second run")
     end)
 
