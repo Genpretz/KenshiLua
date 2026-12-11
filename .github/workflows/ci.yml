@@ -23,6 +23,19 @@ jobs:
         run: |
           python tools/release/sync_version.py --check
 
+  test-tools:
+    name: Test Runner Tooling
+    # The in-game test runner drives Kenshi through Windows APIs.
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
       - name: Test Runner Tooling
         run: |
           python -m unittest discover -s tests/tools -p "test_*.py"
