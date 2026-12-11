@@ -125,7 +125,7 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            local sm = getKingOfRenderThread().render:getSceneManager() if not Ogre.MeshManager.getSingletonPtr():resourceExists('kltest_instancing') then local mo = sm:createManualObject() mo:begin('BaseWhiteNoLighting', Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST) mo:position(0, 0, 0) mo:position(1, 0, 0) mo:position(0, 1, 0) mo:triangle(0, 1, 2) mo['end'](mo) mo:convertToMesh('kltest_instancing', 'General') sm:destroyManualObject(mo) end return sm:createInstanceManager('kltest_provider_manager', 'kltest_instancing', 'General', Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic, 4)
+            local sm = getKingOfRenderThread().render:getSceneManager() if not Ogre.MeshManager.getSingletonPtr():resourceExists('kltest_instancing') then local mo = assert(sm:createManualObject()) mo:begin('BaseWhiteNoLighting', Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST) mo:position(0, 0, 0) mo:position(1, 0, 0) mo:position(0, 1, 0) mo:triangle(0, 1, 2) mo['end'](mo) mo:convertToMesh('kltest_instancing', 'General') sm:destroyManualObject(mo) end return sm:createInstanceManager('kltest_provider_manager', 'kltest_instancing', 'General', Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic, 4)
         end,
         cleanup = function(_ctx, _providers, instance)
             getKingOfRenderThread().render:getSceneManager():destroyInstanceManager(instance)
@@ -135,7 +135,7 @@ M.types = {
         kind = "lua",
         phase = "menu",
         get = function(_ctx, _providers)
-            local sm = getKingOfRenderThread().render:getSceneManager() if not Ogre.MeshManager.getSingletonPtr():resourceExists('kltest_instancing') then local mo = sm:createManualObject() mo:begin('BaseWhiteNoLighting', Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST) mo:position(0, 0, 0) mo:position(1, 0, 0) mo:position(0, 1, 0) mo:triangle(0, 1, 2) mo['end'](mo) mo:convertToMesh('kltest_instancing', 'General') sm:destroyManualObject(mo) end local manager = sm:createInstanceManager('kltest_provider_entity_manager', 'kltest_instancing', 'General', Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic, 4) return manager:createInstancedEntity('BaseWhiteNoLighting')
+            local sm = getKingOfRenderThread().render:getSceneManager() if not Ogre.MeshManager.getSingletonPtr():resourceExists('kltest_instancing') then local mo = assert(sm:createManualObject()) mo:begin('BaseWhiteNoLighting', Ogre.RenderOperation.OperationType.OT_TRIANGLE_LIST) mo:position(0, 0, 0) mo:position(1, 0, 0) mo:position(0, 1, 0) mo:triangle(0, 1, 2) mo['end'](mo) mo:convertToMesh('kltest_instancing', 'General') sm:destroyManualObject(mo) end local manager = sm:createInstanceManager('kltest_provider_entity_manager', 'kltest_instancing', 'General', Ogre.InstanceManager.InstancingTechnique.HWInstancingBasic, 4) return manager:createInstancedEntity('BaseWhiteNoLighting')
         end,
         cleanup = function(_ctx, _providers, _instance)
             getKingOfRenderThread().render:getSceneManager():destroyInstanceManager('kltest_provider_entity_manager')
