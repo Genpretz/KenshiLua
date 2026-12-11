@@ -8597,7 +8597,7 @@
       "class": "BinaryVersion",
       "cpp": "KenshiLib::BinaryVersion::new",
       "kind": "method",
-      "lua": "fun(arg1: integer, arg2: string): BinaryVersion",
+      "lua": "(fun(self: BinaryVersion, arg1: integer, arg2: string): BinaryVersion)|(fun(arg1: integer, arg2: string): BinaryVersion)",
       "member": "new"
     },
     {
@@ -9299,6 +9299,57 @@
       "kind": "method",
       "lua": "fun(self: Building, container: GameDataContainer, refList: GameData, offsetPosToSubtract: lightuserdata): GameSaveState",
       "member": "serialise"
+    },
+    {
+      "category": "binding_converts",
+      "class": "Building",
+      "expected": "fun(GameData, boolean, boolean, boolean, Ogre.Vector3): Ogre.MaterialPtr",
+      "header": "Ogre::SharedPtr<Ogre::Material> getBuildingPartMaterial(GameData* data, bool coloured, bool instanced, bool inside, const Ogre::Vector3& pos)",
+      "issues": [
+        {
+          "actual": "table",
+          "category": "binding_converts",
+          "expected": "Ogre.Vector3",
+          "position": "param 5"
+        }
+      ],
+      "kind": "method",
+      "lua": "(fun(self: Building, data: GameData, coloured?: boolean, instanced?: boolean, inside?: boolean, pos: table): Ogre.MaterialPtr)|(fun(data: GameData, coloured?: boolean, instanced?: boolean, inside?: boolean, pos: table): Ogre.MaterialPtr)",
+      "member": "getBuildingPartMaterial"
+    },
+    {
+      "category": "binding_converts",
+      "class": "Building",
+      "expected": "fun(Ogre.Entity, GameData, boolean, boolean, Ogre.Vector3)",
+      "header": "void setBuildingPartMaterial(Ogre::Entity* entity, GameData* data, bool instanced, bool inside, const Ogre::Vector3& pos)",
+      "issues": [
+        {
+          "actual": "table",
+          "category": "binding_converts",
+          "expected": "Ogre.Vector3",
+          "position": "param 5"
+        }
+      ],
+      "kind": "method",
+      "lua": "(fun(self: Building, entity?: Ogre.Entity|nil, data: GameData, instanced?: boolean, inside?: boolean, pos: table))|(fun(entity?: Ogre.Entity|nil, data: GameData, instanced?: boolean, inside?: boolean, pos: table))",
+      "member": "setBuildingPartMaterial"
+    },
+    {
+      "category": "binding_pushes_raw_pointer",
+      "class": "Building",
+      "expected": "fun(OgreVector<GameDataReference>, Lektor<GameData>)",
+      "header": "void selectParts(const Ogre::vector<GameDataReference>::type* partList, lektor<GameData*>& parts)",
+      "issues": [
+        {
+          "actual": "lightuserdata",
+          "category": "binding_pushes_raw_pointer",
+          "expected": "OgreVector<GameDataReference>",
+          "position": "param 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(partList: lightuserdata, parts: Lektor<GameData>)",
+      "member": "selectParts"
     },
     {
       "category": "enum_typed_as_integer",
@@ -10501,7 +10552,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(what: integer): string",
+      "lua": "(fun(self: CharStats, what: integer): string)|(fun(what: integer): string)",
       "member": "getStatName"
     },
     {
@@ -11888,7 +11939,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(type: integer, id: string, name: string, active?: boolean, description: string)",
+      "lua": "(fun(self: CharacterStatsWindow, type: integer, id: string, name: string, active?: boolean, description: string))|(fun(type: integer, id: string, name: string, active?: boolean, description: string))",
       "member": "addStat"
     },
     {
@@ -11911,7 +11962,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(type: integer): nil|{ active: boolean, description: string, id: string, name: string, type: integer }",
+      "lua": "(fun(self: CharacterStatsWindow, type: integer): nil|{ active: boolean, description: string, id: string, name: string, type: integer })|(fun(type: integer): nil|{ active: boolean, description: string, id: string, name: string, type: integer })",
       "member": "getStat"
     },
     {
@@ -11928,7 +11979,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(id: string): nil|{ active: boolean, description: string, id: string, name: string, type: integer }",
+      "lua": "(fun(self: CharacterStatsWindow, id: string): nil|{ active: boolean, description: string, id: string, name: string, type: integer })|(fun(id: string): nil|{ active: boolean, description: string, id: string, name: string, type: integer })",
       "member": "getStatById"
     },
     {
@@ -12137,7 +12188,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(attacker: Character, victim: Character, damage: Damages, hitType: integer): GameData",
+      "lua": "(fun(self: CombatClass, attacker: Character, victim: Character, damage: Damages, hitType: integer): GameData)|(fun(attacker: Character, victim: Character, damage: Damages, hitType: integer): GameData)",
       "member": "getCombatEffect"
     },
     {
@@ -12154,7 +12205,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(effectData: GameData, character: hand, boneName: string, position: table, rotation: Ogre.Quaternion)",
+      "lua": "(fun(self: CombatClass, effectData: GameData, character: hand, boneName: string, position: table, rotation: Ogre.Quaternion))|(fun(effectData: GameData, character: hand, boneName: string, position: table, rotation: Ogre.Quaternion))",
       "member": "addEffect"
     },
     {
@@ -12171,7 +12222,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(shift: table)",
+      "lua": "(fun(self: CombatClass, shift: table))|(fun(shift: table))",
       "member": "shiftEffects"
     },
     {
@@ -16013,7 +16064,7 @@
       "class": "HavokCharacter",
       "cpp": "HavokCharacter::operator_new",
       "kind": "method",
-      "lua": "fun(arg1?: integer): lightuserdata",
+      "lua": "(fun(self: HavokCharacter, arg1?: integer): lightuserdata)|(fun(arg1?: integer): lightuserdata)",
       "member": "operator_new"
     },
     {
@@ -16021,7 +16072,7 @@
       "class": "HavokCharacter",
       "cpp": "HavokCharacter::operator_delete",
       "kind": "method",
-      "lua": "fun(arg1: HavokCharacter|lightuserdata, arg2: HavokCharacter)",
+      "lua": "(fun(self: HavokCharacter, arg1: HavokCharacter|lightuserdata, arg2: HavokCharacter))|(fun(arg1: HavokCharacter|lightuserdata, arg2: HavokCharacter))",
       "member": "operator_delete"
     },
     {
@@ -16390,7 +16441,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(interior: lightuserdata): boolean",
+      "lua": "(fun(self: InteriorModeButtonWindow, interior: lightuserdata): boolean)|(fun(interior: lightuserdata): boolean)",
       "member": "wasTheInteriorLoadedFromASave"
     },
     {
@@ -16705,7 +16756,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(itemData: GameData): integer, integer",
+      "lua": "(fun(self: InventoryIcon, itemData: GameData): integer, integer)|(fun(itemData: GameData): integer, integer)",
       "member": "getItemSize"
     },
     {
@@ -16722,7 +16773,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(x: integer, y: integer): integer, integer",
+      "lua": "(fun(self: InventoryIcon, x: integer, y: integer): integer, integer)|(fun(x: integer, y: integer): integer, integer)",
       "member": "getItemPosition"
     },
     {
@@ -17894,7 +17945,7 @@
       "class": "MessageForB",
       "cpp": "MessageForB::new",
       "kind": "method",
-      "lua": "fun(arg1: integer, arg2: integer): MessageForB",
+      "lua": "(fun(self: MessageForB, arg1: integer, arg2: integer): MessageForB)|(fun(arg1: integer, arg2: integer): MessageForB)",
       "member": "new"
     },
     {
@@ -18167,7 +18218,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(zone: ZoneMap, source: integer, write?: boolean): string",
+      "lua": "(fun(self: NavMesh, zone: ZoneMap, source: integer, write?: boolean): string)|(fun(zone: ZoneMap, source: integer, write?: boolean): string)",
       "member": "getFilename"
     },
     {
@@ -19384,7 +19435,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(actor: lightuserdata, group: integer)",
+      "lua": "(fun(self: PhysicsActual, actor: lightuserdata, group: integer))|(fun(actor: lightuserdata, group: integer))",
       "member": "setActorCollisionGroup"
     },
     {
@@ -19401,7 +19452,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(actor: lightuserdata): integer",
+      "lua": "(fun(self: PhysicsActual, actor: lightuserdata): integer)|(fun(actor: lightuserdata): integer)",
       "member": "getActorCollisionGroup"
     },
     {
@@ -19418,7 +19469,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(actor: lightuserdata, material: integer)",
+      "lua": "(fun(self: PhysicsActual, actor: lightuserdata, material: integer))|(fun(actor: lightuserdata, material: integer))",
       "member": "setActorMaterial"
     },
     {
@@ -20421,7 +20472,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(result: integer): string",
+      "lua": "(fun(self: PreviewBuilding, result: integer): string)|(fun(result: integer): string)",
       "member": "getPlacementResultMaterialName"
     },
     {
@@ -21652,7 +21703,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData",
+      "lua": "(fun(self: RootObjectFactory, dataList: GameData, listName: string, slot: integer, race: RaceData): GameData)|(fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData)",
       "member": "_chooseClothingItemFromList"
     },
     {
@@ -27015,7 +27066,7 @@
         }
       ],
       "kind": "method",
-      "lua": "fun(vectorConstant: integer): hkVector4f",
+      "lua": "(fun(self: hkVector4f, vectorConstant: integer): hkVector4f)|(fun(vectorConstant: integer): hkVector4f)",
       "member": "getConstant"
     },
     {
@@ -27231,16 +27282,16 @@
   },
   "schema_version": 2,
   "summary": {
-    "binding_converts": 762,
-    "binding_pushes_raw_pointer": 59,
+    "binding_converts": 764,
+    "binding_pushes_raw_pointer": 60,
     "binding_shape_differs": 159,
     "blocking_issues": 0,
     "constants": 62,
     "constants_matching_class_index": 62,
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 477,
-    "methods": 9394,
-    "methods_matching_header": 4714,
+    "methods": 9399,
+    "methods_matching_header": 4716,
     "methods_matching_provenance": 2240,
     "no_header_declaration": 86,
     "properties": 3697,

@@ -12955,6 +12955,7 @@
         },
         {
           "callback": "AabbBinding::newFromExtents",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Aabb::newFromExtents(const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
@@ -15357,6 +15358,7 @@
         },
         {
           "callback": "AlignBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Align::parse(const std::string&)"
           ],
@@ -16311,6 +16313,7 @@
         },
         {
           "callback": "AnimationBinding::setDefaultInterpolationMode",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Animation::setDefaultInterpolationMode(Ogre::Animation::InterpolationMode)"
           ],
@@ -16342,6 +16345,7 @@
         },
         {
           "callback": "AnimationBinding::getDefaultInterpolationMode",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Animation::getDefaultInterpolationMode()"
           ],
@@ -16365,6 +16369,7 @@
         },
         {
           "callback": "AnimationBinding::setDefaultRotationInterpolationMode",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Animation::setDefaultRotationInterpolationMode(Ogre::Animation::RotationInterpolationMode)"
           ],
@@ -16396,6 +16401,7 @@
         },
         {
           "callback": "AnimationBinding::getDefaultRotationInterpolationMode",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Animation::getDefaultRotationInterpolationMode()"
           ],
@@ -22216,6 +22222,19 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "AnimsListsManagerBinding::getSingleton",
+          "class_table_only": true,
+          "name": "getSingleton",
+          "signature": {
+            "params": [],
+            "returns": [
+              "AnimsListsManager",
+              "nil"
+            ]
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
@@ -27532,6 +27551,7 @@
           "callback": "BinaryVersionBinding::create",
           "name": "new",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -30361,6 +30381,7 @@
           "callback": "BuildModeWindowBinding::compareBuildMaterials",
           "name": "compareBuildMaterials",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "b1",
@@ -34009,11 +34030,12 @@
           "callback": "BuildingBinding::getEntityMaterialName",
           "name": "getEntityMaterialName",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "obj",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               }
             ],
             "returns": [
@@ -34140,6 +34162,7 @@
           "callback": "BuildingBinding::getBuildingPartMaterial",
           "name": "getBuildingPartMaterial",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "data",
@@ -34148,23 +34171,23 @@
               },
               {
                 "name": "coloured",
-                "optional": false,
+                "optional": true,
                 "type": "boolean"
               },
               {
                 "name": "instanced",
-                "optional": false,
+                "optional": true,
                 "type": "boolean"
               },
               {
                 "name": "inside",
-                "optional": false,
+                "optional": true,
                 "type": "boolean"
               },
               {
                 "name": "pos",
                 "optional": false,
-                "type": "Ogre.Vector3"
+                "type": "table"
               }
             ],
             "returns": [
@@ -34178,11 +34201,12 @@
           "callback": "BuildingBinding::setBuildingPartMaterial",
           "name": "setBuildingPartMaterial",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "entity",
-                "optional": false,
-                "type": "Ogre.Entity"
+                "optional": true,
+                "type": "Ogre.Entity|nil"
               },
               {
                 "name": "data",
@@ -34191,18 +34215,18 @@
               },
               {
                 "name": "instanced",
-                "optional": false,
+                "optional": true,
                 "type": "boolean"
               },
               {
                 "name": "inside",
-                "optional": false,
+                "optional": true,
                 "type": "boolean"
               },
               {
                 "name": "pos",
                 "optional": false,
-                "type": "Ogre.Vector3"
+                "type": "table"
               }
             ],
             "returns": [],
@@ -34378,11 +34402,12 @@
           "callback": "BuildingBinding::findPhysicalEntityInCollection",
           "name": "findPhysicalEntityInCollection",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "obj",
-                "optional": false,
-                "type": "Ogre.MovableObject"
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
               },
               {
                 "name": "list",
@@ -34393,6 +34418,54 @@
             "returns": [
               "PhysicalEntity"
             ],
+            "type_source": "header"
+          },
+          "static": true
+        },
+        {
+          "callback": "BuildingBinding::buildingContainsEntity",
+          "class_table_only": true,
+          "name": "buildingContainsEntity",
+          "signature": {
+            "accepts_receiver": true,
+            "params": [
+              {
+                "name": "obj",
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
+              },
+              {
+                "name": "list",
+                "optional": false,
+                "type": "PhysicsCollection"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "header"
+          },
+          "static": true
+        },
+        {
+          "callback": "BuildingBinding::selectParts",
+          "class_table_only": true,
+          "name": "selectParts",
+          "signature": {
+            "accepts_receiver": true,
+            "params": [
+              {
+                "name": "partList",
+                "optional": false,
+                "type": "lightuserdata"
+              },
+              {
+                "name": "parts",
+                "optional": false,
+                "type": "Lektor<GameData>"
+              }
+            ],
+            "returns": [],
             "type_source": "header"
           },
           "static": true
@@ -35209,6 +35282,7 @@
         },
         {
           "callback": "ButtonBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Button::getClassTypeName()"
           ],
@@ -40134,6 +40208,7 @@
         },
         {
           "callback": "CanvasBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Canvas::getClassTypeName()"
           ],
@@ -40157,6 +40232,7 @@
         },
         {
           "callback": "CanvasBinding::getDefaultTextureUsage",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Canvas::getDefaultTextureUsage()"
           ],
@@ -40180,6 +40256,7 @@
         },
         {
           "callback": "CanvasBinding::getDefaultTextureFormat",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Canvas::getDefaultTextureFormat()"
           ],
@@ -43776,6 +43853,7 @@
           "callback": "CharStatsBinding::getStatName",
           "name": "getStatName",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "what",
@@ -43849,6 +43927,7 @@
           "callback": "CharStatsBinding::_convertWeaponWeightToBluntMultiplier",
           "name": "_convertWeaponWeightToBluntMultiplier",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "weaponWeight",
@@ -43867,6 +43946,7 @@
           "callback": "CharStatsBinding::_convertBluntMultiplierToWeaponWeight",
           "name": "_convertBluntMultiplierToWeaponWeight",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "blunt",
@@ -53695,6 +53775,7 @@
           "callback": "CharacterStatsWindowBinding::addStat",
           "name": "addStat",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "type",
@@ -53731,6 +53812,7 @@
           "callback": "CharacterStatsWindowBinding::getStat",
           "name": "getStat",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "type",
@@ -53750,6 +53832,7 @@
           "callback": "CharacterStatsWindowBinding::getStatById",
           "name": "getStatById",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "id",
@@ -54318,6 +54401,7 @@
         },
         {
           "callback": "ClipboardManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -54341,6 +54425,7 @@
         },
         {
           "callback": "ClipboardManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -54364,6 +54449,7 @@
         },
         {
           "callback": "ClipboardManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -54625,6 +54711,7 @@
         },
         {
           "callback": "ColourBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Colour::parse(const std::string&)"
           ],
@@ -56682,6 +56769,7 @@
           "callback": "CombatClassBinding::getCombatEffect",
           "name": "getCombatEffect",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "attacker",
@@ -56715,6 +56803,7 @@
           "callback": "CombatClassBinding::addEffect",
           "name": "addEffect",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "effectData",
@@ -56751,6 +56840,7 @@
           "callback": "CombatClassBinding::shiftEffects",
           "name": "shiftEffects",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "shift",
@@ -58672,6 +58762,7 @@
         },
         {
           "callback": "ComboBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ComboBox::getClassTypeName()"
           ],
@@ -58947,6 +59038,7 @@
           "callback": "ConstructionStateBinding::getBuildingSpeedMultiplier",
           "name": "getBuildingSpeedMultiplier",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "data",
@@ -58965,6 +59057,7 @@
           "callback": "ConstructionStateBinding::getBuildingTimeInHours",
           "name": "getBuildingTimeInHours",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "data",
@@ -62428,6 +62521,7 @@
         },
         {
           "callback": "DDContainerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::DDContainer::getClassTypeName()"
           ],
@@ -72966,6 +73060,7 @@
         },
         {
           "callback": "EditBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::EditBox::getClassTypeName()"
           ],
@@ -79981,6 +80076,7 @@
         },
         {
           "callback": "FloatCoordBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TCoord::parse(const std::string&)"
           ],
@@ -80402,6 +80498,7 @@
         },
         {
           "callback": "FloatPointBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TPoint::parse(const std::string&)"
           ],
@@ -80968,6 +81065,7 @@
         },
         {
           "callback": "FloatRectBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TRect::parse(const std::string&)"
           ],
@@ -81389,6 +81487,7 @@
         },
         {
           "callback": "FloatSizeBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TSize::parse(const std::string&)"
           ],
@@ -81911,6 +82010,7 @@
         },
         {
           "callback": "FlowDirectionBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::FlowDirection::parse(const std::string&)"
           ],
@@ -94469,6 +94569,7 @@
         },
         {
           "callback": "GuiBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -94492,6 +94593,7 @@
         },
         {
           "callback": "GuiBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -94515,6 +94617,7 @@
         },
         {
           "callback": "GuiBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -96403,6 +96506,7 @@
           "callback": "HavokCharacterBinding::operator_new",
           "name": "operator_new",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -96420,6 +96524,7 @@
           "callback": "HavokCharacterBinding::operator_delete",
           "name": "operator_delete",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -96679,6 +96784,7 @@
         },
         {
           "callback": "ILayerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ILayer::getClassTypeName()"
           ],
@@ -97953,6 +98059,7 @@
         },
         {
           "callback": "ImageBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ImageBox::getClassTypeName()"
           ],
@@ -99534,6 +99641,7 @@
         },
         {
           "callback": "InputManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -99557,6 +99665,7 @@
         },
         {
           "callback": "InputManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -99580,6 +99689,7 @@
         },
         {
           "callback": "InputManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -100996,6 +101106,7 @@
         },
         {
           "callback": "IntCoordBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TCoord::parse(const std::string&)"
           ],
@@ -101417,6 +101528,7 @@
         },
         {
           "callback": "IntPointBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TPoint::parse(const std::string&)"
           ],
@@ -101983,6 +102095,7 @@
         },
         {
           "callback": "IntRectBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TRect::parse(const std::string&)"
           ],
@@ -102404,6 +102517,7 @@
         },
         {
           "callback": "IntSizeBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::types::TSize::parse(const std::string&)"
           ],
@@ -102656,6 +102770,7 @@
           "callback": "InteriorModeButtonWindowBinding::wasTheInteriorLoadedFromASave",
           "name": "wasTheInteriorLoadedFromASave",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "interior",
@@ -105281,6 +105396,7 @@
           "callback": "InventoryGUIBinding::setTradingTown",
           "name": "setTradingTown",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "town",
@@ -105361,6 +105477,7 @@
           "callback": "InventoryGUIBinding::canDropMouseItemWithoutPaying",
           "name": "canDropMouseItemWithoutPaying",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "cameFrom",
@@ -105379,6 +105496,7 @@
           "callback": "InventoryGUIBinding::removeTradePartner",
           "name": "removeTradePartner",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "_tradewith",
@@ -105395,6 +105513,7 @@
           "callback": "InventoryGUIBinding::addTradePartner",
           "name": "addTradePartner",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "_tradewith",
@@ -105431,6 +105550,7 @@
           "callback": "InventoryGUIBinding::lockedItemCheck",
           "name": "lockedItemCheck",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "item",
@@ -105482,6 +105602,7 @@
           "callback": "InventoryGUIBinding::makeIconForItem",
           "name": "makeIconForItem",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "item",
@@ -105944,6 +106065,7 @@
           "callback": "InventoryIconBinding::createIconImage",
           "name": "createIconImage",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "item",
@@ -105964,6 +106086,7 @@
           "callback": "InventoryIconBinding::getItemSize",
           "name": "getItemSize",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "itemData",
@@ -105984,6 +106107,7 @@
           "callback": "InventoryIconBinding::getItemPosition",
           "name": "getItemPosition",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "x",
@@ -110539,6 +110663,7 @@
         },
         {
           "callback": "ItemBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ItemBox::getClassTypeName()"
           ],
@@ -111439,6 +111564,7 @@
         },
         {
           "callback": "LayerManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -111462,6 +111588,7 @@
         },
         {
           "callback": "LayerManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -111485,6 +111612,7 @@
         },
         {
           "callback": "LayerManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -111688,6 +111816,7 @@
         },
         {
           "callback": "LayoutManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -111711,6 +111840,7 @@
         },
         {
           "callback": "LayoutManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -111734,6 +111864,7 @@
         },
         {
           "callback": "LayoutManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -115274,6 +115405,7 @@
         },
         {
           "callback": "ListBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ListBox::getClassTypeName()"
           ],
@@ -116042,6 +116174,37 @@
             ]
           },
           "static": false
+        },
+        {
+          "callback": "LocaleManagerBinding::getInstanceMethod",
+          "class_table_only": true,
+          "name": "getInstance",
+          "signature": {
+            "params": [],
+            "returns": [
+              "LocaleManager",
+              "nil"
+            ]
+          },
+          "static": true
+        },
+        {
+          "callback": "LocaleManagerBinding::isEastAsian",
+          "class_table_only": true,
+          "name": "isEastAsian",
+          "signature": {
+            "params": [
+              {
+                "name": "arg1",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ]
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
@@ -116661,6 +116824,7 @@
         },
         {
           "callback": "LogLevelBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::LogLevel::parse(const std::string&)"
           ],
@@ -117022,6 +117186,7 @@
         },
         {
           "callback": "LogManagerBinding::getSingleton",
+          "class_table_only": true,
           "cpp": [
             "Ogre::LogManager::getSingleton()"
           ],
@@ -117045,6 +117210,7 @@
         },
         {
           "callback": "LogManagerBinding::getSingletonPtr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::LogManager::getSingletonPtr()"
           ],
@@ -118565,6 +118731,7 @@
           "callback": "ManagementScreenBinding::printResearch",
           "name": "printResearch",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "panel",
@@ -121732,6 +121899,7 @@
           "callback": "MapScreenBinding::getMarkerColor",
           "name": "getMarkerColor",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "who",
@@ -123645,6 +123813,7 @@
         },
         {
           "callback": "MaterialManagerBinding::getSingleton",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MaterialManager::getSingleton()"
           ],
@@ -123668,6 +123837,7 @@
         },
         {
           "callback": "MaterialManagerBinding::getSingletonPtr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MaterialManager::getSingletonPtr()"
           ],
@@ -123931,6 +124101,7 @@
       "methods": [
         {
           "callback": "MathBinding::IAbs",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::IAbs(int)"
           ],
@@ -123966,6 +124137,7 @@
         },
         {
           "callback": "MathBinding::ICeil",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::ICeil(float)"
           ],
@@ -124001,6 +124173,7 @@
         },
         {
           "callback": "MathBinding::IFloor",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::IFloor(float)"
           ],
@@ -124036,6 +124209,7 @@
         },
         {
           "callback": "MathBinding::ISign",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::ISign(int)"
           ],
@@ -124071,6 +124245,7 @@
         },
         {
           "callback": "MathBinding::Abs",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Abs(const Ogre::Degree&)",
             "Ogre::Math::Abs(const Ogre::Radian&)",
@@ -124134,6 +124309,7 @@
         },
         {
           "callback": "MathBinding::ACos",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::ACos(Ogre::Real)"
           ],
@@ -124169,6 +124345,7 @@
         },
         {
           "callback": "MathBinding::ASin",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::ASin(Ogre::Real)"
           ],
@@ -124204,6 +124381,7 @@
         },
         {
           "callback": "MathBinding::ATan",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::ATan(Ogre::Real)"
           ],
@@ -124239,6 +124417,7 @@
         },
         {
           "callback": "MathBinding::ATan2",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::ATan2(Ogre::Real, Ogre::Real)"
           ],
@@ -124284,6 +124463,7 @@
         },
         {
           "callback": "MathBinding::Ceil",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Ceil(Ogre::Real)"
           ],
@@ -124319,6 +124499,7 @@
         },
         {
           "callback": "MathBinding::isNaN",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::isNaN(Ogre::Real)"
           ],
@@ -124354,6 +124535,7 @@
         },
         {
           "callback": "MathBinding::Cos",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Cos(const Ogre::Radian&, bool)",
             "Ogre::Math::Cos(Ogre::Real, bool)"
@@ -124417,6 +124599,7 @@
         },
         {
           "callback": "MathBinding::Exp",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Exp(Ogre::Real)"
           ],
@@ -124452,6 +124635,7 @@
         },
         {
           "callback": "MathBinding::Floor",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Floor(Ogre::Real)"
           ],
@@ -124487,6 +124671,7 @@
         },
         {
           "callback": "MathBinding::Log",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Log(Ogre::Real)"
           ],
@@ -124522,6 +124707,7 @@
         },
         {
           "callback": "MathBinding::Log2",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Log2(Ogre::Real)"
           ],
@@ -124557,6 +124743,7 @@
         },
         {
           "callback": "MathBinding::LogN",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::LogN(Ogre::Real, Ogre::Real)"
           ],
@@ -124602,6 +124789,7 @@
         },
         {
           "callback": "MathBinding::Pow",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Pow(Ogre::Real, Ogre::Real)"
           ],
@@ -124647,6 +124835,7 @@
         },
         {
           "callback": "MathBinding::Sign",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Sign(const Ogre::Radian&)",
             "Ogre::Math::Sign(const Ogre::Degree&)",
@@ -124710,6 +124899,7 @@
         },
         {
           "callback": "MathBinding::saturate",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::saturate(float)"
           ],
@@ -124745,6 +124935,7 @@
         },
         {
           "callback": "MathBinding::Sin",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Sin(const Ogre::Radian&, bool)",
             "Ogre::Math::Sin(Ogre::Real, bool)"
@@ -124808,6 +124999,7 @@
         },
         {
           "callback": "MathBinding::Sqr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Sqr(Ogre::Real)"
           ],
@@ -124843,6 +125035,7 @@
         },
         {
           "callback": "MathBinding::Sqrt",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Sqrt(const Ogre::Radian&)",
             "Ogre::Math::Sqrt(const Ogre::Degree&)",
@@ -124906,6 +125099,7 @@
         },
         {
           "callback": "MathBinding::InvSqrt",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::InvSqrt(Ogre::Real)"
           ],
@@ -124941,6 +125135,7 @@
         },
         {
           "callback": "MathBinding::UnitRandom",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::UnitRandom()"
           ],
@@ -124964,6 +125159,7 @@
         },
         {
           "callback": "MathBinding::RangeRandom",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::RangeRandom(Ogre::Real, Ogre::Real)"
           ],
@@ -125009,6 +125205,7 @@
         },
         {
           "callback": "MathBinding::SymmetricRandom",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::SymmetricRandom()"
           ],
@@ -125032,6 +125229,7 @@
         },
         {
           "callback": "MathBinding::Tan",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::Tan(const Ogre::Radian&, bool)",
             "Ogre::Math::Tan(Ogre::Real, bool)"
@@ -125095,6 +125293,7 @@
         },
         {
           "callback": "MathBinding::DegreesToRadians",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::DegreesToRadians(Ogre::Real)"
           ],
@@ -125130,6 +125329,7 @@
         },
         {
           "callback": "MathBinding::RadiansToDegrees",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::RadiansToDegrees(Ogre::Real)"
           ],
@@ -125165,6 +125365,7 @@
         },
         {
           "callback": "MathBinding::setAngleUnit",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::setAngleUnit(Ogre::Math::AngleUnit)"
           ],
@@ -125196,6 +125397,7 @@
         },
         {
           "callback": "MathBinding::getAngleUnit",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::getAngleUnit()"
           ],
@@ -125219,6 +125421,7 @@
         },
         {
           "callback": "MathBinding::AngleUnitsToRadians",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::AngleUnitsToRadians(Ogre::Real)"
           ],
@@ -125254,6 +125457,7 @@
         },
         {
           "callback": "MathBinding::RadiansToAngleUnits",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::RadiansToAngleUnits(Ogre::Real)"
           ],
@@ -125289,6 +125493,7 @@
         },
         {
           "callback": "MathBinding::AngleUnitsToDegrees",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::AngleUnitsToDegrees(Ogre::Real)"
           ],
@@ -125324,6 +125529,7 @@
         },
         {
           "callback": "MathBinding::DegreesToAngleUnits",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::DegreesToAngleUnits(Ogre::Real)"
           ],
@@ -125359,6 +125565,7 @@
         },
         {
           "callback": "MathBinding::pointInTri2D",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::pointInTri2D(const Ogre::Vector2&, const Ogre::Vector2&, const Ogre::Vector2&, const Ogre::Vector2&)"
           ],
@@ -125424,6 +125631,7 @@
         },
         {
           "callback": "MathBinding::pointInTri3D",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::pointInTri3D(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
@@ -125499,6 +125707,7 @@
         },
         {
           "callback": "MathBinding::intersects",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::Sphere&, bool)",
             "Ogre::Math::intersects(const Ogre::Ray&, const Ogre::Plane&)",
@@ -125746,6 +125955,7 @@
         },
         {
           "callback": "MathBinding::RealEqual",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::RealEqual(Ogre::Real, Ogre::Real, Ogre::Real)"
           ],
@@ -125801,6 +126011,7 @@
         },
         {
           "callback": "MathBinding::calculateTangentSpaceVector",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::calculateTangentSpaceVector(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&, Ogre::Real, Ogre::Real, Ogre::Real, Ogre::Real, Ogre::Real, Ogre::Real)"
           ],
@@ -125916,6 +126127,7 @@
         },
         {
           "callback": "MathBinding::buildReflectionMatrix",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::buildReflectionMatrix(const Ogre::Plane&)"
           ],
@@ -125951,6 +126163,7 @@
         },
         {
           "callback": "MathBinding::calculateFaceNormal",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::calculateFaceNormal(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
@@ -126006,6 +126219,7 @@
         },
         {
           "callback": "MathBinding::calculateBasicFaceNormal",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::calculateBasicFaceNormal(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
@@ -126061,6 +126275,7 @@
         },
         {
           "callback": "MathBinding::calculateFaceNormalWithoutNormalize",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::calculateFaceNormalWithoutNormalize(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
@@ -126116,6 +126331,7 @@
         },
         {
           "callback": "MathBinding::calculateBasicFaceNormalWithoutNormalize",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::calculateBasicFaceNormalWithoutNormalize(const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Vector3&)"
           ],
@@ -126171,6 +126387,7 @@
         },
         {
           "callback": "MathBinding::gaussianDistribution",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::gaussianDistribution(Ogre::Real, Ogre::Real, Ogre::Real)"
           ],
@@ -126226,6 +126443,7 @@
         },
         {
           "callback": "MathBinding::makeViewMatrix",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::makeViewMatrix(const Ogre::Vector3&, const Ogre::Quaternion&, const Ogre::Matrix4*)"
           ],
@@ -126281,6 +126499,7 @@
         },
         {
           "callback": "MathBinding::boundingRadiusFromAABB",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Math::boundingRadiusFromAABB(const Ogre::AxisAlignedBox&)"
           ],
@@ -127821,6 +128040,7 @@
         },
         {
           "callback": "Matrix3Binding::TensorProduct",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Matrix3::TensorProduct(const Ogre::Vector3&, const Ogre::Vector3&, Ogre::Matrix3&)"
           ],
@@ -128910,6 +129130,7 @@
         },
         {
           "callback": "Matrix4Binding::getScale",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Matrix4::getScale(const Ogre::Vector3&)",
             "Ogre::Matrix4::getScale(Ogre::Real, Ogre::Real, Ogre::Real)"
@@ -130705,6 +130926,7 @@
         },
         {
           "callback": "MenuBarBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::MenuBar::getClassTypeName()"
           ],
@@ -132348,6 +132570,7 @@
         },
         {
           "callback": "MenuControlBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::MenuControl::getClassTypeName()"
           ],
@@ -132868,6 +133091,7 @@
         },
         {
           "callback": "MenuItemBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::MenuItem::getClassTypeName()"
           ],
@@ -132960,6 +133184,7 @@
         },
         {
           "callback": "MenuItemTypeBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::MenuItemType::parse(const std::string&)"
           ],
@@ -135771,6 +135996,7 @@
         },
         {
           "callback": "MeshManagerBinding::getSingleton",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MeshManager::getSingleton()"
           ],
@@ -135794,6 +136020,7 @@
         },
         {
           "callback": "MeshManagerBinding::getSingletonPtr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MeshManager::getSingletonPtr()"
           ],
@@ -136007,6 +136234,7 @@
           "callback": "MessageBoxManagerBinding::hideMessageBox",
           "name": "hideMessageBox",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "enter",
@@ -136036,6 +136264,7 @@
           "callback": "MessageBoxManagerBinding::removeMessageBox",
           "name": "removeMessageBox",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "box",
@@ -136078,6 +136307,7 @@
           "callback": "MessageForBBinding::create",
           "name": "new",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -137570,6 +137800,7 @@
         },
         {
           "callback": "MovableObjectBinding::setDefaultQueryFlags",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MovableObject::setDefaultQueryFlags(Ogre::uint32)"
           ],
@@ -137601,6 +137832,7 @@
         },
         {
           "callback": "MovableObjectBinding::getDefaultQueryFlags",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MovableObject::getDefaultQueryFlags()"
           ],
@@ -137624,6 +137856,7 @@
         },
         {
           "callback": "MovableObjectBinding::setDefaultVisibilityFlags",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MovableObject::setDefaultVisibilityFlags(Ogre::uint32)"
           ],
@@ -137655,6 +137888,7 @@
         },
         {
           "callback": "MovableObjectBinding::getDefaultVisibilityFlags",
+          "class_table_only": true,
           "cpp": [
             "Ogre::MovableObject::getDefaultVisibilityFlags()"
           ],
@@ -138934,6 +139168,7 @@
         },
         {
           "callback": "MultiListBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::MultiListBox::getClassTypeName()"
           ],
@@ -139226,6 +139461,7 @@
         },
         {
           "callback": "MyGUIResourceManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -139249,6 +139485,7 @@
         },
         {
           "callback": "MyGUIResourceManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -139272,6 +139509,7 @@
         },
         {
           "callback": "MyGUIResourceManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -139757,6 +139995,7 @@
           "callback": "NavMeshBinding::getUID",
           "name": "getUID",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -139774,6 +140013,7 @@
           "callback": "NavMeshBinding::hashBuilding",
           "name": "hashBuilding",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "b",
@@ -139792,6 +140032,7 @@
           "callback": "NavMeshBinding::hashInterior",
           "name": "hashInterior",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "b",
@@ -139810,6 +140051,7 @@
           "callback": "NavMeshBinding::hashZone",
           "name": "hashZone",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "z",
@@ -139828,6 +140070,7 @@
           "callback": "NavMeshBinding::getFilename",
           "name": "getFilename",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "zone",
@@ -145996,6 +146239,7 @@
         },
         {
           "callback": "OldNodeBinding::queueNeedUpdate",
+          "class_table_only": true,
           "cpp": [
             "Ogre::OldNode::queueNeedUpdate(Ogre::OldNode*)"
           ],
@@ -146027,6 +146271,7 @@
         },
         {
           "callback": "OldNodeBinding::processQueuedUpdates",
+          "class_table_only": true,
           "cpp": [
             "Ogre::OldNode::processQueuedUpdates()"
           ],
@@ -147426,6 +147671,7 @@
           "callback": "OrderCellViewBinding::getCellDimension",
           "name": "getCellDimension",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "_sender",
@@ -149726,6 +149972,7 @@
           "callback": "PhysicsActualBinding::setActorCollisionGroup",
           "name": "setActorCollisionGroup",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "actor",
@@ -149747,6 +149994,7 @@
           "callback": "PhysicsActualBinding::getActorCollisionGroup",
           "name": "getActorCollisionGroup",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "actor",
@@ -149765,6 +150013,7 @@
           "callback": "PhysicsActualBinding::setActorMaterial",
           "name": "setActorMaterial",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "actor",
@@ -153913,6 +154162,7 @@
         },
         {
           "callback": "PointerManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -153936,6 +154186,7 @@
         },
         {
           "callback": "PointerManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -153959,6 +154210,7 @@
         },
         {
           "callback": "PointerManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -154028,6 +154280,7 @@
         },
         {
           "callback": "PopupMenuBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::PopupMenu::getClassTypeName()"
           ],
@@ -154309,6 +154562,7 @@
           "callback": "PortraitMainCellViewBinding::getCellDimension",
           "name": "getCellDimension",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "_sender",
@@ -154779,6 +155033,7 @@
           "callback": "PortraitSquadCellViewBinding::getCellDimension",
           "name": "getCellDimension",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "_sender",
@@ -155912,6 +156167,7 @@
           "callback": "PreviewBuildingBinding::getPlacementResultMaterialName",
           "name": "getPlacementResultMaterialName",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "result",
@@ -157800,6 +158056,7 @@
         },
         {
           "callback": "ProgressBarBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ProgressBar::getClassTypeName()"
           ],
@@ -159417,6 +159674,7 @@
         },
         {
           "callback": "QuaternionBinding::Slerp",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Quaternion::Slerp(Ogre::Real, const Ogre::Quaternion&, const Ogre::Quaternion&, bool)"
           ],
@@ -159482,6 +159740,7 @@
         },
         {
           "callback": "QuaternionBinding::SlerpExtraSpins",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Quaternion::SlerpExtraSpins(Ogre::Real, const Ogre::Quaternion&, const Ogre::Quaternion&, int)"
           ],
@@ -159547,6 +159806,7 @@
         },
         {
           "callback": "QuaternionBinding::Intermediate",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Quaternion::Intermediate(const Ogre::Quaternion&, const Ogre::Quaternion&, const Ogre::Quaternion&, Ogre::Quaternion&, Ogre::Quaternion&)"
           ],
@@ -159618,6 +159878,7 @@
         },
         {
           "callback": "QuaternionBinding::Squad",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Quaternion::Squad(Ogre::Real, const Ogre::Quaternion&, const Ogre::Quaternion&, const Ogre::Quaternion&, const Ogre::Quaternion&, bool)"
           ],
@@ -159703,6 +159964,7 @@
         },
         {
           "callback": "QuaternionBinding::nlerp",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Quaternion::nlerp(Ogre::Real, const Ogre::Quaternion&, const Ogre::Quaternion&, bool)"
           ],
@@ -161673,6 +161935,7 @@
         },
         {
           "callback": "RenderManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -161696,6 +161959,7 @@
         },
         {
           "callback": "RenderManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -161719,6 +161983,7 @@
         },
         {
           "callback": "RenderManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -164945,6 +165210,7 @@
         },
         {
           "callback": "ResizingPolicyBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ResizingPolicy::parse(const std::string&)"
           ],
@@ -165678,6 +165944,7 @@
         },
         {
           "callback": "ResourceBinding::cleanupDictionary",
+          "class_table_only": true,
           "cpp": [
             "Ogre::StringInterface::cleanupDictionary()"
           ],
@@ -166634,6 +166901,7 @@
         },
         {
           "callback": "ResourceGroupManagerBinding::getSingleton",
+          "class_table_only": true,
           "cpp": [
             "Ogre::ResourceGroupManager::getSingleton()"
           ],
@@ -166657,6 +166925,7 @@
         },
         {
           "callback": "ResourceGroupManagerBinding::getSingletonPtr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::ResourceGroupManager::getSingletonPtr()"
           ],
@@ -169520,6 +169789,7 @@
         },
         {
           "callback": "RootBinding::getSingleton",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Root::getSingleton()"
           ],
@@ -169543,6 +169813,7 @@
         },
         {
           "callback": "RootBinding::getSingletonPtr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Root::getSingletonPtr()"
           ],
@@ -172706,6 +172977,7 @@
           "callback": "RootObjectFactoryBinding::chooseMyClothing",
           "name": "chooseMyClothing",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "gear",
@@ -172729,7 +173001,7 @@
               },
               {
                 "name": "noShoes",
-                "optional": false,
+                "optional": true,
                 "type": "boolean"
               }
             ],
@@ -172742,6 +173014,7 @@
           "callback": "RootObjectFactoryBinding::_chooseClothingItemFromList",
           "name": "_chooseClothingItemFromList",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "dataList",
@@ -180256,6 +180529,7 @@
         },
         {
           "callback": "ScrollBarBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ScrollBar::getClassTypeName()"
           ],
@@ -180815,6 +181089,7 @@
         },
         {
           "callback": "ScrollViewBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::ScrollView::getClassTypeName()"
           ],
@@ -184515,6 +184790,7 @@
         },
         {
           "callback": "SkinManagerBinding::static_getInstance",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstance()"
           ],
@@ -184538,6 +184814,7 @@
         },
         {
           "callback": "SkinManagerBinding::getInstancePtr",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getInstancePtr()"
           ],
@@ -184561,6 +184838,7 @@
         },
         {
           "callback": "SkinManagerBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Singleton::getClassTypeName()"
           ],
@@ -185391,6 +185669,7 @@
           "callback": "SquadCellViewBinding::getCellDimension",
           "name": "getCellDimension",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "_sender",
@@ -190098,6 +190377,7 @@
         },
         {
           "callback": "TabControlBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::TabControl::getClassTypeName()"
           ],
@@ -190252,6 +190532,7 @@
         },
         {
           "callback": "TabItemBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::TabItem::getClassTypeName()"
           ],
@@ -192983,6 +193264,7 @@
         },
         {
           "callback": "TextBoxBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::TextBox::getClassTypeName()"
           ],
@@ -195417,6 +195699,7 @@
         },
         {
           "callback": "TextureManagerBinding::getSingleton",
+          "class_table_only": true,
           "cpp": [
             "Ogre::TextureManager::getSingleton()"
           ],
@@ -195440,6 +195723,7 @@
         },
         {
           "callback": "TextureManagerBinding::getSingletonPtr",
+          "class_table_only": true,
           "cpp": [
             "Ogre::TextureManager::getSingletonPtr()"
           ],
@@ -203773,6 +204057,7 @@
           "callback": "TradeResultBinding::ShowMessage",
           "name": "ShowMessage",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "value",
@@ -213420,6 +213705,7 @@
         },
         {
           "callback": "ViewportBinding::setDefaultOrientationMode",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Viewport::setDefaultOrientationMode(Ogre::OrientationMode)"
           ],
@@ -213451,6 +213737,7 @@
         },
         {
           "callback": "ViewportBinding::getDefaultOrientationMode",
+          "class_table_only": true,
           "cpp": [
             "Ogre::Viewport::getDefaultOrientationMode()"
           ],
@@ -218409,6 +218696,7 @@
         },
         {
           "callback": "WidgetBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Widget::getClassTypeName()"
           ],
@@ -218581,6 +218869,7 @@
         },
         {
           "callback": "WidgetStyleBinding::parse",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::WidgetStyle::parse(const std::string&)"
           ],
@@ -219500,6 +219789,7 @@
         },
         {
           "callback": "WindowBinding::getClassTypeName",
+          "class_table_only": true,
           "cpp": [
             "MyGUI::Window::getClassTypeName()"
           ],
@@ -219557,6 +219847,7 @@
           "callback": "WorldEventStateQueryBinding::checkAllStatesInObject",
           "name": "checkAllStatesInObject",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "what",
@@ -219580,6 +219871,7 @@
           "callback": "WorldEventStateQueryBinding::getFromData",
           "name": "getFromData",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "d",
@@ -223617,6 +223909,7 @@
           "callback": "hkVector4fBinding::getConstant",
           "name": "getConstant",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "vectorConstant",
@@ -224442,6 +224735,7 @@
           "callback": "hkVector4fBinding::operator_new",
           "name": "operator_new",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -224459,6 +224753,7 @@
           "callback": "hkVector4fBinding::operator_delete",
           "name": "operator_delete",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "arg1",
@@ -224607,6 +224902,7 @@
           "callback": "hkVector4fComparisonBinding::getMaskForComponent",
           "name": "getMaskForComponent",
           "signature": {
+            "accepts_receiver": true,
             "params": [
               {
                 "name": "i",

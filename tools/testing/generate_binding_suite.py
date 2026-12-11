@@ -119,7 +119,9 @@ def generate_lua_code():
     categories = {}
     for c in classes:
         cat = categorize_class(c)
-        methods = sorted(m["name"] for m in c.get("methods", []))
+        methods = sorted(m["name"] for m in c.get("methods", []) if not m.get("class_table_only"))
+        # Statics registered only on the class table are checked there, not on the metatable.
+        statics = sorted(m["name"] for m in c.get("methods", []) if m.get("class_table_only"))
         getters = []
         setters = []
         for p in c.get("properties", []):
@@ -136,6 +138,7 @@ def generate_lua_code():
             "meta": c["metatable"],
             "parent": c.get("parent_metatable", ""),
             "methods": methods,
+            "statics": statics,
             "getters": getters,
             "setters": setters,
             "globals": sorted(c.get("global_names", [])),
@@ -231,6 +234,15 @@ def generate_lua_code():
     lines.append('            t.assert_not_nil(resolve_global(g), entry.name .. " global table missing: " .. g)')
     lines.append("        end")
     lines.append("")
+    lines.append("        local statics = entry.statics or {}")
+    lines.append("        local class_table = #statics > 0 and resolve_global(entry.globals[1]) or nil")
+    lines.append("        for i = 1, #statics do")
+    lines.append("            local m = statics[i]")
+    lines.append("            local fn = class_table and class_table[m]")
+    lines.append('            t.assert_equal(type(fn), "function", entry.name .. "." .. m .. " static missing on the class table")')
+    lines.append("            total_verified_methods = total_verified_methods + 1")
+    lines.append("        end")
+    lines.append("")
     lines.append("        total_verified_classes = total_verified_classes + 1")
     lines.append("    end")
     lines.append("")
@@ -302,6 +314,8 @@ def generate_lua_code():
             lines.append(f"                meta = {lua_escape_str(c['meta'])},")
             lines.append(f"                parent = {parent_lit},")
             lines.append(f"                methods = {{ {m_list} }},")
+            if c["statics"]:
+                lines.append(f"                statics = {{ {', '.join(lua_escape_str(m) for m in c['statics'])} }},")
             lines.append(f"                getters = {{ {g_list} }},")
             lines.append(f"                setters = {{ {s_list} }},")
             lines.append(f"                globals = {{ {gl_list} }},")

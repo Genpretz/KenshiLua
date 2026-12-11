@@ -680,10 +680,12 @@ def parse_methods(body):
 
 
 def class_table_statics(methods, body):
-    """Add the class-table-only statics of a managed binding (``static_methods = "class_table"``).
+    """Add the statics a binding registers only on its class table.
 
-    The emitter registers them with ``registerStaticMethod`` on the class table and
-    leaves them out of ``methods[]``, so ``parse_methods`` alone would miss them.
+    ``registerStaticMethod`` puts them on the global class table and ``methods[]``
+    leaves them out, so ``parse_methods`` alone would miss them, and instances
+    cannot reach them: ``class_table_only`` keeps them off the instance type.
+    Managed bindings emit these for ``static_methods = "class_table"``.
     """
     names = {method["name"] for method in methods}
     for name, callback in re.findall(
@@ -691,7 +693,7 @@ def class_table_statics(methods, body):
     ):
         if name not in names:
             names.add(name)
-            methods.append({"name": name, "callback": callback, "static": True})
+            methods.append({"name": name, "callback": callback, "static": True, "class_table_only": True})
     return methods
 
 
@@ -769,7 +771,7 @@ def find_registered_callback_body(text, callback, binding):
             )
         match = pattern.search(text)
         if match:
-            return find_function_body(text, match.group(0))
+            return sdk_headers.inline_index_helpers(find_function_body(text, match.group(0)), text)
     return ""
 
 
@@ -1194,7 +1196,22 @@ STACK_READ_PATTERNS = (
     (r"\b([A-Za-z_]\w*Binding)::read\s*\(\s*L\s*,\s*(\d+)\s*,", lambda m: value_reader_types(m.group(1))),
 )
 COMPAT_READ = re.compile(r"\breadOgreObjectCompat\s*<[^;]*?>\s*\(\s*L\s*,\s*(\d+)\s*,")
+COMPAT_READ_ASSIGNED = re.compile(r"\b([A-Za-z_]\w*)\s*=\s*readOgreObjectCompat\s*<[^;]*?>\s*\(\s*L\s*,\s*(\d+)\s*,")
 ERROR_RETURN = re.compile(r"\breturn\s+luaL_(?:error|argerror|typerror)\b")
+
+
+def compat_optional_slots(body):
+    """Slots read with readOgreObjectCompat, which returns null for nil, that the callback accepts as nil.
+
+    A callback that rejects the null result (``if (!obj) return luaL_argerror(...)``)
+    requires the argument.
+    """
+    slots = {int(index) for index in COMPAT_READ.findall(body)}
+    for name, index in COMPAT_READ_ASSIGNED.findall(body):
+        rejected = r"\bif\s*\(\s*!\s*" + re.escape(name) + r"\s*\)\s*return\s+luaL_(?:error|argerror|typerror)\b"
+        if re.search(rejected, body):
+            slots.discard(int(index))
+    return slots
 
 
 def stack_reads(text):
@@ -1292,6 +1309,8 @@ def infer_method_signature(method, implementation, binding):
         return None
     static = method.get("static", False)
     no_self = not static and is_static_style(body, binding)
+    # A static that tests slot 1 for a receiver also works as obj:m(...).
+    accepts_receiver = static and sdk_headers.has_dual_index(body)
     body = sdk_headers.normalize_dual_index(body, static or no_self)
     first_index = 1 if static or no_self else 2
 
@@ -1329,13 +1348,16 @@ def infer_method_signature(method, implementation, binding):
 
     dispatch_optional = dispatch_optional_slots(body, first_index)
     # readOgreObjectCompat returns null for a nil or absent slot.
-    compat_optional = {int(index) for index in COMPAT_READ.findall(body)}
+    compat_optional = compat_optional_slots(body)
+    compat_required = {int(index) for index in COMPAT_READ.findall(body)} - compat_optional
     params = []
     for index in range(first_index, max_index + 1):
         values = args.get(index, {"any"})
         # Several readers on one slot are type dispatch (testObject<Item>
         # then lua_isstring): the slot accepts their union.
         value_type = "any" if "any" in values else "|".join(sorted(values))
+        if index in compat_required:
+            value_type = "|".join(part for part in value_type.split("|") if part != "nil")
         optional = (
             index in dispatch_optional
             or index in compat_optional
@@ -1354,6 +1376,8 @@ def infer_method_signature(method, implementation, binding):
     signature = {"params": params}
     if no_self:
         signature["no_self"] = True
+    if accepts_receiver:
+        signature["accepts_receiver"] = True
     return_types, return_bindings, return_metatables, return_values, returns_void = infer_return_contract(body)
     if return_types or returns_void:
         signature["returns"] = return_types
@@ -2003,10 +2027,9 @@ def build_inventory():
         lua_type = lua_type_from_metatable(metatable, binding)
         if kind == "global_table" and len(global_names) == 1:
             lua_type = global_names[0]
-        methods = parse_methods(body)
+        methods = class_table_statics(parse_methods(body), body)
         provenance = None
         if generated:
-            class_table_statics(methods, body)
             provenance = sdk_headers.parse_provenance(implementation["text"], binding[:-len("Binding")])
         else:
             for method in methods:

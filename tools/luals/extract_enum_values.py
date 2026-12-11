@@ -12,7 +12,7 @@ guessed value.
 
 Managed binding libraries (binding.toml ``mode = "managed"``) take their values
 from the committed binding model instead, where libclang already evaluated every
-enumerator; the header evaluation stays for Kenshi and MyGUI.
+enumerator; the header evaluation covers the others, such as Kenshi.
 """
 
 import ast
@@ -26,6 +26,30 @@ INCLUDE_DIR = PROJECT_ROOT / "extern" / "KenshiLib" / "Include"
 FCS_DEF = PROJECT_ROOT / "assets" / "config" / "fcs.def"
 BINDINGS_DIR = PROJECT_ROOT / "src" / "Bindings"
 MODELS_DIR = PROJECT_ROOT / "tools" / "bindings" / "models"
+
+DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)(\([ \t]*(\w+)[ \t]*\))?[ \t]+([^\n]+)$', re.MULTILINE)
+MACRO_CALL = re.compile(r'\b(\w+)\s*\(([^()]*)\)')
+IDENTIFIER = re.compile(r'\b[A-Za-z_]\w*\b')
+QUALIFIED_NAME = re.compile(r'\b\w+(?:::\w+)+\b')
+INTEGER_SUFFIX = re.compile(r'\b(0[xX][0-9a-fA-F]+|\d+)[uUlL]+\b')
+OCTAL_LITERAL = re.compile(r'\b0([0-7]+)\b')
+MAX_MACRO_PASSES = 16
+
+BINARY_OPERATORS = {
+    ast.BitOr: lambda left, right: left | right,
+    ast.BitAnd: lambda left, right: left & right,
+    ast.BitXor: lambda left, right: left ^ right,
+    ast.LShift: lambda left, right: left << right,
+    ast.RShift: lambda left, right: left >> right,
+    ast.Add: lambda left, right: left + right,
+    ast.Sub: lambda left, right: left - right,
+    ast.Mult: lambda left, right: left * right,
+}
+UNARY_OPERATORS = {
+    ast.USub: lambda value: -value,
+    ast.UAdd: lambda value: value,
+    ast.Invert: lambda value: ~value,
+}
 
 
 def model_enum_values(project_root=PROJECT_ROOT, models_dir=MODELS_DIR):
@@ -68,30 +92,6 @@ def model_enum_values(project_root=PROJECT_ROOT, models_dir=MODELS_DIR):
                     fallback.setdefault(short_scope + "::" + name, number)
                     fallback.setdefault(short_scope + "::" + enum["name"] + "::" + name, number)
     return authoritative, fallback
-
-DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)(\([ \t]*(\w+)[ \t]*\))?[ \t]+([^\n]+)$', re.MULTILINE)
-MACRO_CALL = re.compile(r'\b(\w+)\s*\(([^()]*)\)')
-IDENTIFIER = re.compile(r'\b[A-Za-z_]\w*\b')
-QUALIFIED_NAME = re.compile(r'\b\w+(?:::\w+)+\b')
-INTEGER_SUFFIX = re.compile(r'\b(0[xX][0-9a-fA-F]+|\d+)[uUlL]+\b')
-OCTAL_LITERAL = re.compile(r'\b0([0-7]+)\b')
-MAX_MACRO_PASSES = 16
-
-BINARY_OPERATORS = {
-    ast.BitOr: lambda left, right: left | right,
-    ast.BitAnd: lambda left, right: left & right,
-    ast.BitXor: lambda left, right: left ^ right,
-    ast.LShift: lambda left, right: left << right,
-    ast.RShift: lambda left, right: left >> right,
-    ast.Add: lambda left, right: left + right,
-    ast.Sub: lambda left, right: left - right,
-    ast.Mult: lambda left, right: left * right,
-}
-UNARY_OPERATORS = {
-    ast.USub: lambda value: -value,
-    ast.UAdd: lambda value: value,
-    ast.Invert: lambda value: ~value,
-}
 
 
 def strip_comments(text):

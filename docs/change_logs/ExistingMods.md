@@ -100,6 +100,8 @@ label:setCaption("Hello")
 
 These warnings come from the editor only and do not affect how the mod runs.
 
+Class tables such as `Building` and `Ogre.LogManager` now show only the functions on them, such as `Building.getEntityMaterialName`. An object no longer shows functions that exist only on its class table, such as `Ogre.LogManager.getSingleton`, because calling them through the object never worked.
+
 ## Checking a mod
 
 1. Update the calls whose result changed under the same name. The log cannot point these out, so search the mod for them:

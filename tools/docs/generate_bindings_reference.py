@@ -5,7 +5,9 @@
 The Kenshi reference (`docs/BindingsReference.md`) scans the hand-written
 sources under `src/Bindings/Kenshi` for field and method bindings, extracts
 the C++ class names, header locations, read/write flags, and creates usage
-examples. A managed library (a `src/Bindings/<Library>/binding.toml` with
+examples. Arguments and results its body matching misses come from the
+committed binding inventory (`luals/generated/binding_inventory.json`), the
+source of the LuaLS signatures, so regenerate the inventory first. A managed library (a `src/Bindings/<Library>/binding.toml` with
 `mode = "managed"`, such as Ogre and MyGUI) is documented from its generated
 sources instead: the SDK header from the file banner, signatures from the
 provenance lines, properties from the `__getters`/`__setters` registration,
@@ -34,13 +36,14 @@ import sys
 
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools" / "luals"))
-from kenshilib_headers import local_lua_argument_readers
+from sdk_headers import local_lua_argument_readers
 from generate_binding_inventory import infer_return_contract
 
 BINDINGS_DIR = PROJECT_ROOT / "src" / "Bindings"
 HEADERS_DIR = PROJECT_ROOT / "extern" / "KenshiLib" / "Include" / "kenshi"
 REGISTER_BINDINGS_PATH = PROJECT_ROOT / "src" / "Lua" / "RegisterBindings.cpp"
 MODELS_DIR = PROJECT_ROOT / "tools" / "bindings" / "models"
+INVENTORY_PATH = PROJECT_ROOT / "luals" / "generated" / "binding_inventory.json"
 PREAMBLES_DIR = PROJECT_ROOT / "tools" / "docs" / "preambles"
 DOCS_DIR = PROJECT_ROOT / "docs"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
@@ -229,10 +232,16 @@ def find_function_body(content, marker):
 
 def extract_args_from_body(body: str, instance_type=None):
     """Extract argument names and types from a C++ function body by analyzing stack index checks.
-    Returns list of dicts: [{'name': 'var', 'type': 'type', 'index': idx}]
+    Returns list of dicts: [{'name': 'var', 'type': 'type'}] in stack order.
     """
+    indexed = extract_indexed_args(body, instance_type)
+    return [indexed[index] for index in sorted(indexed)]
+
+
+def extract_indexed_args(body: str, instance_type=None):
+    """The arguments extract_args_from_body finds, keyed by literal stack index (2 and up)."""
     if not body:
-        return []
+        return {}
     indices = {}
 
     def record(idx, name, arg_type, priority):
@@ -268,7 +277,7 @@ def extract_args_from_body(body: str, instance_type=None):
 
     # Pattern B: typed object checks assigned to a local variable.
     for m in re.finditer(
-        r"\b([\w_]+)\s*=\s*[^;]*?\b(?:checkObject|testObject|checkWidget|readOgreValueCompat)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
+        r"\b([\w_]+)\s*=\s*[^;]*?\b(?:checkObject|testObject|checkWidget|readOgreValueCompat|readOgreObjectCompat)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
         body,
     ):
         var = m.group(1)
@@ -323,7 +332,7 @@ def extract_args_from_body(body: str, instance_type=None):
 
     # Pattern G: unassigned helper calls still establish an argument position.
     for m in re.finditer(
-        r"\b(?:checkObject|testObject|checkWidget|readOgreValueCompat)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
+        r"\b(?:checkObject|testObject|checkWidget|readOgreValueCompat|readOgreObjectCompat)\s*<\s*([\w:*&,\s<>]+)\s*>\s*\(\s*L\s*,\s*(\d+)",
         body,
     ):
         idx = int(m.group(2))
@@ -344,14 +353,7 @@ def extract_args_from_body(body: str, instance_type=None):
         for m in re.finditer(r"\b(\w+)\s*=\s*getInstance\s*\(\s*L\s*,\s*(\d+)\s*\)", body):
             record(int(m.group(2)), m.group(1), instance_type, 1)
 
-    sorted_args = []
-    for idx in sorted(indices.keys()):
-        sorted_args.append({
-            "name": indices[idx]["name"],
-            "type": indices[idx]["type"],
-        })
-        
-    return sorted_args
+    return {idx: {"name": value["name"], "type": value["type"]} for idx, value in indices.items()}
 
 def widget_type(decl_type: str) -> str:
     """Name the MyGUI type in a C++ declaration, such as 'MyGUI::ScrollView' for
@@ -613,6 +615,77 @@ def extract_header_methods_for_class(header_rel: str, target_class: str):
             methods[method_name] = []
         methods[method_name].append({'args': args, 'ret_type': clean_ret})
     return methods
+
+_inventory_signatures = None
+
+
+def inventory_signature(metatable, lua_name):
+    """The committed binding inventory's signature for a method, which the LuaLS definitions also use."""
+    global _inventory_signatures
+    if _inventory_signatures is None:
+        _inventory_signatures = {}
+        if INVENTORY_PATH.exists():
+            inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+            for entry in inventory.get("classes", []):
+                for method in entry.get("methods", []):
+                    if method.get("signature"):
+                        _inventory_signatures.setdefault((entry["metatable"], method["name"]), method["signature"])
+    return _inventory_signatures.get((metatable, lua_name))
+
+
+OGRE_TABLE_TYPES = ("Vector2", "Vector3", "Vector4", "Quaternion", "ColourValue")
+
+
+def reference_type(lua_type: str) -> str:
+    """An inventory type in this reference's spelling: Ogre.Ray|nil becomes Ogre::Ray, Ogre.Vector3 Vector3."""
+    parts = [part for part in lua_type.split("|") if part != "nil"] or ["nil"]
+    spelled = []
+    for part in parts:
+        match = re.match(r"^(Ogre|MyGUI)\.(\w+)$", part)
+        if match and match.group(1) == "Ogre" and match.group(2) in OGRE_TABLE_TYPES:
+            part = match.group(2)
+        elif match:
+            part = match.group(1) + "::" + match.group(2)
+        spelled.append(part)
+    return "|".join(spelled)
+
+
+def merge_inventory_signature(signature, indexed_args, args, ret_type, is_static, header_overloads=()):
+    """Fill the arguments and result that body matching missed from the binding inventory.
+
+    Body matching sees only literal stack slots and the readers it knows, so it misses
+    arguments of statics that choose their first slot at runtime, readers such as container
+    getInstance templates, and results built by helpers. The arguments it did find keep their
+    spelling here (Vector3, enum names); the rest come from the inventory, with the SDK
+    declaration naming a slot the inventory only knows as a table.
+    """
+    if not signature or len(signature.get("overloads") or []) > 1:
+        return args, ret_type
+    params = signature.get("params", [])
+    if len(params) > len(args):
+        first = 1 if is_static or signature.get("no_self") else 2
+        header_args = header_overloads[0]["args"] if len(header_overloads) == 1 else []
+        if len(header_args) != len(params):
+            header_args = []
+        merged = []
+        for position, param in enumerate(params):
+            if first + position in indexed_args:
+                merged.append(dict(indexed_args[first + position]))
+                continue
+            arg_type = reference_type(param["type"])
+            if arg_type in ("table", "any") and header_args:
+                arg_type = header_args[position]["type"]
+            merged.append({"name": param["name"], "type": arg_type})
+        args = merged
+    returns = signature.get("returns") or []
+    values = signature.get("return_values") or []
+    if values and ret_type == "void":
+        ret_type = ", ".join(reference_type(value) for value in values)
+    elif returns and (ret_type == "void" or any(item.startswith("{") for item in returns)):
+        # A record ({ first: boolean, ... }) reads to body matching as its field pushes.
+        ret_type = "|".join(reference_type(item) for item in returns)
+    return args, ret_type
+
 
 def apply_header_enum_types(args, ret_type, header_overloads):
     """Use an unambiguous SDK signature to label integer-backed Lua enums."""
@@ -1047,72 +1120,82 @@ def parse_binding_file(filepath: pathlib.Path):
         # Extract header methods for class to detect overloads
         header_methods = extract_header_methods_for_class(header, class_name)
         
+        registered = []
         methods_section = re.search(r"static const luaL_Reg methods\[\]\s*=\s*\{(.*?)\};", register_body, re.DOTALL)
         if methods_section:
-            content_block = methods_section.group(1)
-            clean_lines = []
-            for line in content_block.splitlines():
+            for line in methods_section.group(1).splitlines():
                 line = re.sub(r"//.*", "", line).strip()
-                if line and line != "{NULL, NULL}":
-                    clean_lines.append(line)
-            for line in clean_lines:
                 m = re.match(r"\{\s*\"([^\"]+)\"\s*,\s*([\w:]+)\s*\}", line.rstrip(','))
                 if m:
-                    lua_name, func = m.group(1), m.group(2)
-                    if "_NV_" in lua_name or "_NV_" in func:
-                        continue
-                    method_name = func.split('::')[-1]
-                    
-                    body = find_function_body(content, func)
-                    if not body:
-                        body = find_function_body(content, cb + "::" + method_name)
-                    if not body:
-                        body = find_function_body(content, method_name)
-                    
-                    is_static = lua_name in static_method_names
-                    
-                    # Try to extract overload signatures from header first, then body
-                    hdr_ovs = header_methods.get(lua_name, [])
-                    body_ovs = extract_overloads_from_body(body)
-                    
-                    # Deduplicate header overloads (e.g. virtual vs non-virtual)
-                    unique_hdr_ovs = []
-                    seen_hdr = []
-                    for ov in hdr_ovs:
-                        key = tuple((a['name'], a['type']) for a in ov['args']) + (ov['ret_type'],)
-                        if key not in seen_hdr:
-                            seen_hdr.append(key)
-                            unique_hdr_ovs.append(ov)
-                    
-                    if len(unique_hdr_ovs) > 1:
-                        overloads = unique_hdr_ovs
-                    elif len(body_ovs) > 1:
-                        overloads = body_ovs
-                    else:
-                        overloads = []
-                    
-                    is_operator = lua_name.startswith("operator_")
-                    instance_type = None
-                    if is_operator and get_m and not is_static:
-                        instance_type = chk_type if display_name == class_name else display_name
-                    args = extract_args_from_body(body)
-                    if not args and is_operator:
-                        readers = local_lua_argument_readers(content, body)
-                        args = extract_args_from_body(
-                            "\n".join((body, *readers)), instance_type
-                        )
-                    ret_type = extract_return_type_from_body(body, instance_type)
-                    args, ret_type = apply_header_enum_types(args, ret_type, unique_hdr_ovs)
-                    methods.append({
-                        "lua_name": lua_name,
-                        "c_method": method_name,
-                        "class": class_name,
-                        "header": header,
-                        "args": args,
-                        "ret_type": ret_type,
-                        "is_static": is_static,
-                        "overloads": overloads
-                    })
+                    registered.append((m.group(1), m.group(2), False))
+        # Statics registered only on the class table, which instances cannot reach.
+        listed = {lua_name for lua_name, _, _ in registered}
+        for lua_name, func in re.findall(r'registerStaticMethod\s*\(\s*L\s*,\s*"([^"]+)"\s*,\s*([\w:]+)', strip_cpp_comments(register_body)):
+            if lua_name not in listed:
+                listed.add(lua_name)
+                registered.append((lua_name, func, True))
+        for lua_name, func, class_table_only in registered:
+            if "_NV_" in lua_name or "_NV_" in func:
+                continue
+            method_name = func.split('::')[-1]
+
+            body = find_function_body(content, func)
+            if not body:
+                body = find_function_body(content, cb + "::" + method_name)
+            if not body:
+                body = find_function_body(content, method_name)
+
+            is_static = lua_name in static_method_names
+
+            # Try to extract overload signatures from header first, then body
+            hdr_ovs = header_methods.get(lua_name, [])
+            body_ovs = extract_overloads_from_body(body)
+
+            # Deduplicate header overloads (e.g. virtual vs non-virtual)
+            unique_hdr_ovs = []
+            seen_hdr = []
+            for ov in hdr_ovs:
+                key = tuple((a['name'], a['type']) for a in ov['args']) + (ov['ret_type'],)
+                if key not in seen_hdr:
+                    seen_hdr.append(key)
+                    unique_hdr_ovs.append(ov)
+
+            if len(unique_hdr_ovs) > 1:
+                overloads = unique_hdr_ovs
+            elif len(body_ovs) > 1:
+                overloads = body_ovs
+            else:
+                overloads = []
+
+            is_operator = lua_name.startswith("operator_")
+            instance_type = None
+            if is_operator and get_m and not is_static:
+                instance_type = chk_type if display_name == class_name else display_name
+            args = extract_args_from_body(body)
+            if not args and is_operator:
+                readers = local_lua_argument_readers(content, body)
+                args = extract_args_from_body(
+                    "\n".join((body, *readers)), instance_type
+                )
+            ret_type = extract_return_type_from_body(body, instance_type)
+            signature = inventory_signature(metatable, lua_name)
+            if not is_operator and len(overloads) <= 1:
+                args, ret_type = merge_inventory_signature(
+                    signature, extract_indexed_args(body), args, ret_type, is_static, unique_hdr_ovs
+                )
+            args, ret_type = apply_header_enum_types(args, ret_type, unique_hdr_ovs)
+            methods.append({
+                "lua_name": lua_name,
+                "c_method": method_name,
+                "class": class_name,
+                "header": header,
+                "args": args,
+                "ret_type": ret_type,
+                "is_static": is_static,
+                "accepts_receiver": bool(signature and signature.get("accepts_receiver")),
+                "class_table_only": class_table_only,
+                "overloads": overloads
+            })
         classes.append((class_name, fields, methods, header, display_name, enclosing_class, metatable, has_constructor))
     return classes
 
@@ -1302,7 +1385,7 @@ def generate_markdown(data_by_class, enums, parents, documented, other_reference
         "",
         "### Method Invocations",
         "- **Instance Methods**: Called on userdata instances using colon syntax: `instance:methodName(args)`.",
-        "- **Static Methods**: Functions that can be invoked statically via class table `ClassName.methodName(args)` or on an instance `instance:methodName(args)`.",
+        "- **Static Methods**: Functions called on the class table, `ClassName.methodName(args)`, or through an instance: `instance:methodName(args)` when the function accepts the instance as a receiver, `instance.methodName(args)` otherwise. A static whose example shows only the class table form is registered on the class table alone.",
         "- **Static Fields**: Static data members, listed under Fields with both forms in the example: read through the class table `ClassName.fieldName` or on an instance `instance.fieldName`.",
         "- **Overloaded Methods**: Methods supporting multiple argument counts or polymorphic parameter types are documented with explicit overload indexes (e.g. `[1]`, `[2]`), indicating each signature's parameter types and return type.",
         "- **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.",
@@ -1443,12 +1526,17 @@ def generate_markdown(data_by_class, enums, parents, documented, other_reference
                     lines.append("|---|---|---|---|")
                     for m in static_methods:
                         overloads = m.get('overloads', [])
+                        # Only a static that tests slot 1 for a receiver takes obj:m(...); one
+                        # registered only on the class table cannot be reached from an instance.
+                        forms = [display_name + "."]
+                        if not m.get('class_table_only'):
+                            forms.append("obj:" if m.get('accepts_receiver') else "obj.")
                         if len(overloads) > 1:
                             for idx, ov in enumerate(overloads, 1):
                                 name_display = f"{m['lua_name']} [{idx}]"
                                 args_str = ", ".join([f"{a['name']}: {a['type']}" for a in ov['args']])
                                 example_args = ", ".join([a['name'] for a in ov['args']])
-                                example = f"`{display_name}.{m['lua_name']}({example_args})`<br>`obj:{m['lua_name']}({example_args})`"
+                                example = "<br>".join(f"`{form}{m['lua_name']}({example_args})`" for form in forms)
                                 mname = escape_table_cell(name_display)
                                 margs = escape_table_cell(args_str)
                                 mret = escape_table_cell(ov['ret_type'])
@@ -1456,7 +1544,7 @@ def generate_markdown(data_by_class, enums, parents, documented, other_reference
                         else:
                             args_str = ", ".join([f"{a['name']}: {a['type']}" for a in m['args']])
                             example_args = ", ".join([a['name'] for a in m['args']])
-                            example = f"`{display_name}.{m['lua_name']}({example_args})`<br>`obj:{m['lua_name']}({example_args})`"
+                            example = "<br>".join(f"`{form}{m['lua_name']}({example_args})`" for form in forms)
                             mname = escape_table_cell(m['lua_name'])
                             margs = escape_table_cell(args_str)
                             mret = escape_table_cell(m['ret_type'])

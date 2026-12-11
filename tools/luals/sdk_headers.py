@@ -315,7 +315,7 @@ def load_binding_sources():
         text = strip_cpp_comments(path.read_text(encoding="utf-8", errors="ignore"))
         for match in CALLBACK_DEF.finditer(text):
             name = match.group(1)
-            body = find_function_body(text[match.start():], match.group(0))
+            body = inline_index_helpers(find_function_body(text[match.start():], match.group(0)), text)
             callbacks.setdefault(name, body)
             short = name.rsplit("::", 1)[-1]
             callbacks.setdefault("*" + short, body)
@@ -650,6 +650,11 @@ DUAL_INDEX_IF = re.compile(
 )
 
 
+def has_dual_index(body):
+    """True when a callback chooses its first argument slot by testing slot 1 for a receiver."""
+    return bool(DUAL_INDEX.search(body) or DUAL_INDEX_IF.search(body))
+
+
 def normalize_dual_index(body, static):
     """Resolve dual-call index locals to literal stack indexes.
 
@@ -680,6 +685,28 @@ def normalize_dual_index(body, static):
             r"\(\s*L\s*,\s*([^(),;]*\b" + re.escape(name) + r"\b[^(),;]*)([,)])", fold, body
         )
     return body
+
+
+INDEX_HELPER_CALL = re.compile(r"\b(int\s+[A-Za-z_]\w*\s*=\s*)([A-Za-z_]\w*)\s*\(\s*L\s*\)\s*;")
+
+
+def inline_index_helpers(body, source):
+    """Expand ``int idx = staticArgumentBase(L);`` into the helper's own expression.
+
+    A file-local helper such as ``static int staticArgumentBase(lua_State* L)
+    { return testObject<Building>(L, 1, ...) ? 2 : 1; }`` chooses the first
+    argument slot of a static callable with or without a receiver. Inlining it
+    gives normalize_dual_index the ``? 2 : 1`` form it resolves.
+    """
+    def expand(match):
+        helper = re.search(
+            r"\bstatic\s+int\s+" + re.escape(match.group(2))
+            + r"\s*\(\s*lua_State\s*\*\s*\w+\s*\)\s*\{\s*return\s+([^;{}]*\?\s*\d+\s*:\s*\d+)\s*;\s*\}",
+            source,
+        )
+        return match.group(1) + helper.group(1) + ";" if helper else match.group(0)
+
+    return INDEX_HELPER_CALL.sub(expand, body)
 
 
 def container_key_variants(base):

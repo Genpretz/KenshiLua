@@ -73,7 +73,7 @@ the [container catalog guide](../src/Lua/Containers/README.md#adding-or-changing
 
 | Script | Purpose | Output |
 | --- | --- | --- |
-| `docs/generate_bindings_reference.py` | Generates the Kenshi bindings reference and one reference per managed library (signatures from provenance lines and `// lua:` comments, properties from `__getters`/`__setters`, constants from the class table, enum-struct functions from their constant table, skipped members from the skip blocks, and an Events section from `src/Bindings/<Library>/events.json`). A hand-written overview is read from `tools/docs/preambles/<output name>` when present. | `docs/BindingsReference.md`, `docs/OgreReference.md`, `docs/MyGUIReference.md` |
+| `docs/generate_bindings_reference.py` | Generates the Kenshi bindings reference and one reference per managed library (signatures from provenance lines and `// lua:` comments, properties from `__getters`/`__setters`, constants from the class table, enum-struct functions from their constant table, skipped members from the skip blocks, and an Events section from `src/Bindings/<Library>/events.json`). Kenshi arguments and results that its body matching misses come from the committed binding inventory, so run `luals/generate_binding_inventory.py` first. A hand-written overview is read from `tools/docs/preambles/<output name>` when present. | `docs/BindingsReference.md`, `docs/OgreReference.md`, `docs/MyGUIReference.md` |
 | `docs/generate_enums_reference.py` | Generates the enum reference from `src/Bindings/**/*EnumBinding.cpp`, one top-level section per library. | `docs/EnumsReference.md` |
 | `docs/generate_callbacks_reference.py` | Generates the callbacks reference from callback and hook declarations. | `docs/CallbacksReference.md` |
 | `luals/generate_definitions.py` | Generates the versioned LuaLS definitions from reviewed metadata and runtime registries. | `luals/generated/kenshilua.lua`, `luals/addon/kenshilua/library/kenshilua.lua` |
@@ -85,6 +85,7 @@ the [container catalog guide](../src/Lua/Containers/README.md#adding-or-changing
 Each documentation and audit script can be run directly, for example:
 
 ```powershell
+python tools/luals/generate_binding_inventory.py
 python tools/docs/generate_bindings_reference.py
 python tools/docs/generate_enums_reference.py
 python tools/luals/generate_definitions.py --check

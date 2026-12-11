@@ -3418,9 +3418,9 @@ taskPriority = {
 --- Map (`OgreUnorderedMap<GameData, integer>`) of character `GameData` objects to the `WorldStateEnum` integer state they must not match.
 ---@field uniqueNPCsAreNot OgreUnorderedMap<GameData, integer>
 --- Evaluates queries referenced by `what`'s `listname`. A reference's first integer value of 1 requires true; other values require false. Returns true for an empty list; references that do not resolve to a query are skipped.
----@field checkAllStatesInObject fun(what: GameData, listname: string): boolean
+---@field checkAllStatesInObject (fun(self: WorldEventStateQuery, what: GameData, listname: string): boolean)|(fun(what: GameData, listname: string): boolean)
 --- Returns the cached query for `d`, creating it from the `NPC is`, `NPC is NOT`, `player ally`, and `player enemy` reference lists on the first lookup. Later calls reuse the same query rather than reloading changed data.
----@field getFromData fun(d: GameData): WorldEventStateQuery
+---@field getFromData (fun(self: WorldEventStateQuery, d: GameData): WorldEventStateQuery)|(fun(d: GameData): WorldEventStateQuery)
 --- Nested enum table `WorldEventStateQuery.WarStateEnum`.
 ---@field WarStateEnum WorldEventStateQuery.WarStateEnum
 
@@ -4757,9 +4757,9 @@ taskPriority = {
 --- Creates and returns an unloaded Platoon from a squad template GameData at the specified position, town, building, and biome group.
 ---@field createRandomUnloadedSquad fun(self: RootObjectFactory, faction: Faction, position: table, homeTown?: TownBase, maxnum: integer, home?: Building, squad: GameData, owner?: RootObjectContainer, maparea: lightuserdata, permanentsquad?: boolean, AItarget: hand, targetTown?: TownBase, squadType: integer): Platoon
 --- Static method (callable on the class table or an instance) that populates a lektor<GameData*> with clothing items chosen from a named list on dataList for the given RaceData.
----@field chooseMyClothing fun(gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes: boolean)
+---@field chooseMyClothing (fun(self: RootObjectFactory, gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes?: boolean))|(fun(gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes?: boolean))
 --- Static helper (callable on the class table or an instance) that selects and returns a single clothing GameData for a specific AttachSlot and RaceData.
----@field _chooseClothingItemFromList fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData
+---@field _chooseClothingItemFromList (fun(self: RootObjectFactory, dataList: GameData, listName: string, slot: integer, race: RaceData): GameData)|(fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData)
 --- Queue (std::deque<CreatelistItem*>) of pending object creation requests awaiting processing.
 ---@field todoList StdDeque<CreatelistItem>
 
@@ -5864,7 +5864,7 @@ taskPriority = {
 ---@field normalize3 fun(self: hkVector4f)
 --- Static function returning an hkVector4f with all components set to zero.
 ---@field getZero fun(): hkVector4f
----@field getConstant fun(vectorConstant: integer): hkVector4f
+---@field getConstant (fun(self: hkVector4f, vectorConstant: integer): hkVector4f)|(fun(vectorConstant: integer): hkVector4f)
 --- Sets the four components (x, y, z, w) of this vector from four numeric arguments.
 ---@field set fun(self: hkVector4f, arg1: number, arg2: number, arg3: number, arg4: number)
 --- Sets this vector to the component-wise sum of vector arg1 and vector arg2.
@@ -7678,7 +7678,7 @@ taskPriority = {
 --- Integer payload interpreted by the selected command; defaults to zero in `MessageForB.new()`.
 ---@field messageInt integer
 --- Constructs and returns a new MessageForB value with optional MessageType and integer payload.
----@field new fun(arg1: integer, arg2: integer): MessageForB
+---@field new (fun(self: MessageForB, arg1: integer, arg2: integer): MessageForB)|(fun(arg1: integer, arg2: integer): MessageForB)
 --- Nested enum table `MessageForB.MessageType`.
 ---@field MessageType MessageForB.MessageType
 --- Nested enum table `MessageForB.StandingOrder`.
@@ -7944,11 +7944,11 @@ taskPriority = {
 --- Singleton manager for creating, displaying, and queuing modal and non-modal in-game message boxes.
 ---@class MessageBoxManager
 --- Static method that closes and hides an active message box window.
----@field hideMessageBox fun(enter?: boolean): boolean
+---@field hideMessageBox (fun(self: MessageBoxManager, enter?: boolean): boolean)|(fun(enter?: boolean): boolean)
 --- Static method that returns true if a modal message dialog is currently blocking input.
 ---@field hasModalMessage fun(): boolean
 --- Static method that dismisses a message box with the specified button response code.
----@field removeMessageBox fun(box: Box, button: integer)
+---@field removeMessageBox (fun(self: MessageBoxManager, box: Box, button: integer))|(fun(box: Box, button: integer))
 
 --- Static manager methods for in-game modal message boxes.
 ---@class MessageBoxManagerStatic
@@ -8051,7 +8051,7 @@ taskPriority = {
 --- The TradeResult enum value indicating the success or failure cause of the trade.
 ---@field value integer
 --- Static method that displays the message for the given TradeResult enum value.
----@field ShowMessage fun(value: integer)
+---@field ShowMessage (fun(self: TradeResult, value: integer))|(fun(value: integer))
 
 --- Static display methods for TradeResult transaction outcomes.
 ---@class TradeResultStatic
@@ -9605,21 +9605,21 @@ taskPriority = {
 --- Returns interior layout template identifier string.
 ---@field getLayoutInstanceID fun(self: Building): string
 --- Static utility extracting the active material name string from an Ogre movable object.
----@field getEntityMaterialName fun(obj: Ogre.MovableObject): string
+---@field getEntityMaterialName (fun(self: Building, obj?: Ogre.MovableObject|nil): string)|(fun(obj?: Ogre.MovableObject|nil): string)
 ---@field restoreMaterialToPhysical fun(self: Building, physical: PhysicsCollection, inside?: boolean)
 ---@field setPartVisible fun(self: Building, part: PhysicalEntity, on?: boolean)
 --- Returns the building's axis-aligned bounding box. Without an argument, C++ returns a reference and Lua receives a copy taken at the time of the call, which does not follow later changes. With `scale`, C++ returns a new box, as Lua does.
 ---@field getAABB fun(self: Building, arg1?: number): Ogre.Aabb
 ---@field setAABB fun(self: Building, aabb: Ogre.Aabb)
----@field getBuildingPartMaterial fun(data: GameData, coloured: boolean, instanced: boolean, inside: boolean, pos: Ogre.Vector3): Ogre.MaterialPtr
----@field setBuildingPartMaterial fun(entity: Ogre.Entity, data: GameData, instanced: boolean, inside: boolean, pos: Ogre.Vector3)
+---@field getBuildingPartMaterial (fun(self: Building, data: GameData, coloured?: boolean, instanced?: boolean, inside?: boolean, pos: table): Ogre.MaterialPtr)|(fun(data: GameData, coloured?: boolean, instanced?: boolean, inside?: boolean, pos: table): Ogre.MaterialPtr)
+---@field setBuildingPartMaterial (fun(self: Building, entity?: Ogre.Entity|nil, data: GameData, instanced?: boolean, inside?: boolean, pos: table))|(fun(entity?: Ogre.Entity|nil, data: GameData, instanced?: boolean, inside?: boolean, pos: table))
 ---@field updateWorldAABB fun(self: Building, entity?: Ogre.MovableObject|nil)
 ---@field getPartMaterial fun(self: Building, matData: GameData, ent?: Ogre.Entity|nil, instanced?: boolean, inside?: boolean): Ogre.MaterialPtr
 ---@field loadPartEntity fun(self: Building, to: PhysicsCollection, part: GameData, parentNode?: Ogre.SceneNode|nil, renderQueueGroup: integer, flags: integer, fromParent?: GameData): PhysicalEntity
 ---@field loadEntity fun(self: Building, partData: GameData, parentNode?: Ogre.SceneNode|nil, renderQueueGroup: integer): Ogre.MovableObject
 ---@field loadInstances fun(self: Building, part: GameData, parent: PhysicalEntity, node?: Ogre.SceneNode|nil)
 ---@field findPhysicalEntity fun(self: Building, obj?: Ogre.MovableObject|nil): PhysicalEntity
----@field findPhysicalEntityInCollection fun(obj: Ogre.MovableObject, list: PhysicsCollection): PhysicalEntity
+---@field findPhysicalEntityInCollection (fun(self: Building, obj?: Ogre.MovableObject|nil, list: PhysicsCollection): PhysicalEntity)|(fun(obj?: Ogre.MovableObject|nil, list: PhysicsCollection): PhysicalEntity)
 ---@field AABB Ogre.Aabb
 --- Active construction progression, material delivery state, and dismantle tracking.
 ---@field _buildState ConstructionState
@@ -10172,7 +10172,7 @@ taskPriority = {
 --- Returns a direct float reference to a stat's storage field given its `StatsEnumerated` identifier.
 ---@field getStatRef fun(self: CharStats, what: integer): number
 --- Static utility returning human-readable string name for an enumerated stat ID.
----@field getStatName fun(what: integer): string
+---@field getStatName (fun(self: CharStats, what: integer): string)|(fun(what: integer): string)
 --- Returns the numeric value of `unarmed` when `currentWeaponType` is `SKILL_UNARMED`, otherwise `__meleeAttack`. Lua receives a number, not a writable reference.
 ---@field getMeleeAttackRef fun(self: CharStats): number
 --- Retrieves appropriate pain animation state string corresponding to an anatomical body part hit.
@@ -10180,9 +10180,9 @@ taskPriority = {
 --- Dispatches melee combat XP to weapon skill, attack, defence, and strength/dexterity upon hit, block, or miss.
 ---@field xpMelee fun(self: CharStats, what: integer, target: Character, damage: Damages)
 --- Converts a weapon weight in kilograms into its corresponding blunt damage multiplier.
----@field _convertWeaponWeightToBluntMultiplier fun(weaponWeight: number): number
+---@field _convertWeaponWeightToBluntMultiplier (fun(self: CharStats, weaponWeight: number): number)|(fun(weaponWeight: number): number)
 --- Converts a weapon blunt damage multiplier into its corresponding combat weight in kilograms.
----@field _convertBluntMultiplierToWeaponWeight fun(blunt: number): number
+---@field _convertBluntMultiplierToWeaponWeight (fun(self: CharStats, blunt: number): number)|(fun(blunt: number): number)
 --- Static initialization function loading and configuring global technique datasets (`attacks` and `blocks`).
 ---@field setupCombatTechniques fun()
 --- Populates tooltip breakdown entries (`StringPair` list) detailing light levels, armor stealth penalties, and visibility factors.
@@ -11474,7 +11474,6 @@ taskPriority = {
 ---@field distance fun(self: Ogre.Aabb, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): number
 ---@field getRadius fun(self: Ogre.Aabb): number
 ---@field getRadiusOrigin fun(self: Ogre.Aabb): number
----@field newFromExtents fun(min: Ogre.Vector3|{x: number, y: number, z: number}|number[], max: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Aabb
 ---@field mCenter Ogre.Vector3
 ---@field mHalfSize Ogre.Vector3
 
@@ -11645,10 +11644,6 @@ taskPriority = {
 ---@field optimise fun(self: Ogre.Animation, discardIdentityNodeTracks?: boolean)
 ---@field getUseBaseKeyFrame fun(self: Ogre.Animation): boolean
 ---@field getBaseKeyFrameTime fun(self: Ogre.Animation): number
----@field setDefaultInterpolationMode fun(im: Ogre.Animation.InterpolationMode)
----@field getDefaultInterpolationMode fun(): Ogre.Animation.InterpolationMode
----@field setDefaultRotationInterpolationMode fun(im: Ogre.Animation.RotationInterpolationMode)
----@field getDefaultRotationInterpolationMode fun(): Ogre.Animation.RotationInterpolationMode
 --- Nested enum table `Ogre.Animation.InterpolationMode`.
 ---@field InterpolationMode Ogre.Animation.InterpolationMode
 --- Nested enum table `Ogre.Animation.RotationInterpolationMode`.
@@ -12832,7 +12827,7 @@ taskPriority = {
 --- Static or instance method that returns the current running Kenshi binary version.
 ---@field getKenshiVersion fun(): BinaryVersion
 --- Constructs a new BinaryVersion instance from a platform integer and a version string.
----@field new fun(arg1: integer, arg2: string): BinaryVersion
+---@field new (fun(self: BinaryVersion, arg1: integer, arg2: string): BinaryVersion)|(fun(arg1: integer, arg2: string): BinaryVersion)
 --- The expected executable filename corresponding to this binary version.
 ---@field binaryName string
 --- The platform enumeration value (GOG, STEAM, or UNKNOWN).
@@ -13129,7 +13124,7 @@ taskPriority = {
 --- Selects a specific building variant index within the active building group.
 ---@field changeCurrentIndex fun(self: BuildModeWindow, index: integer)
 --- Compares two building material items to determine their sort ordering in the requirements list.
----@field compareBuildMaterials fun(b1: GameData, b2: GameData): boolean
+---@field compareBuildMaterials (fun(self: BuildModeWindow, b1: GameData, b2: GameData): boolean)|(fun(b1: GameData, b2: GameData): boolean)
 --- Handles selection of a building category from the category list box, populating matching building groups.
 ---@field categorySelected fun(self: BuildModeWindow, _sender: MyGUI.ListBox, _index: integer)
 --- Handles selection of a building entry from the buildings list box, updating the active preview.
@@ -13225,7 +13220,6 @@ taskPriority = {
 ---@field setImageResource fun(self: MyGUI.Button, _name: string)
 ---@field setImageGroup fun(self: MyGUI.Button, _name: string)
 ---@field setImageName fun(self: MyGUI.Button, _name: string)
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.Camera`.
 ---@class Ogre.Camera : Ogre.Frustum
@@ -13570,9 +13564,6 @@ taskPriority = {
 ---@field isTextureManaged fun(self: MyGUI.Canvas): boolean
 --- Sets whether the canvas widget manages the lifecycle of the backing texture.
 ---@field setTextureManaged fun(self: MyGUI.Canvas, _value: boolean)
----@field getClassTypeName fun(): string
----@field getDefaultTextureUsage fun(): MyGUI.TextureUsage
----@field getDefaultTextureFormat fun(): MyGUI.PixelFormat
 --- Nested enum table `MyGUI.Canvas.TextureResizeMode`.
 ---@field TextureResizeMode MyGUI.Canvas.TextureResizeMode
 
@@ -14016,11 +14007,11 @@ taskPriority = {
 --- Static method that initializes the global stat definitions registry.
 ---@field BuildStats fun()
 --- Static method that registers a new stat definition with type, id, name, description, and active status.
----@field addStat fun(type: integer, id: string, name: string, active?: boolean, description: string)
+---@field addStat (fun(self: CharacterStatsWindow, type: integer, id: string, name: string, active?: boolean, description: string))|(fun(type: integer, id: string, name: string, active?: boolean, description: string))
 --- Static method that retrieves a stat definition table by numeric index.
----@field getStat fun(type: integer): nil|{ active: boolean, description: string, id: string, name: string, type: integer }
+---@field getStat (fun(self: CharacterStatsWindow, type: integer): nil|{ active: boolean, description: string, id: string, name: string, type: integer })|(fun(type: integer): nil|{ active: boolean, description: string, id: string, name: string, type: integer })
 --- Static method that retrieves a stat definition table by string identifier.
----@field getStatById fun(id: string): nil|{ active: boolean, description: string, id: string, name: string, type: integer }
+---@field getStatById (fun(self: CharacterStatsWindow, id: string): nil|{ active: boolean, description: string, id: string, name: string, type: integer })|(fun(id: string): nil|{ active: boolean, description: string, id: string, name: string, type: integer })
 ---@field closeWindow fun(self: CharacterStatsWindow, _sender: MyGUI.Window, _name: string)
 ---@field statMouseOver fun(self: CharacterStatsWindow, _sender: MyGUI.Widget, arg2: integer, arg3: integer)
 --- The DatapanelGUI widget displaying core character attributes.
@@ -14093,12 +14084,6 @@ taskPriority = {
 ---@field clearClipboardData fun(self: MyGUI.ClipboardManager, _type: string)
 --- Retrieves clipboard data string for the specified data type identifier.
 ---@field getClipboardData fun(self: MyGUI.ClipboardManager, _type: string): string
---- Returns the singleton MyGUI.ClipboardManager instance; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.ClipboardManager
---- Returns the singleton MyGUI.ClipboardManager instance, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.ClipboardManager|nil
---- Returns the singleton's class name, `ClipboardManager`.
----@field getClassTypeName fun(): string
 
 --- An RGBA colour with channels from 0 to 1 (MyGUI `Colour`). Construct with `MyGUI.Colour(red, green, blue, alpha)`, alpha defaulting to 1, or from a string as `parse` reads it.
 ---@class MyGUI.Colour
@@ -14110,8 +14095,6 @@ taskPriority = {
 ---@field clear fun(self: MyGUI.Colour)
 --- Returns the channels as a space-separated string.
 ---@field print fun(self: MyGUI.Colour): string
---- Returns the colour read from `#RRGGBB` or from `red green blue [alpha]`, or `MyGUI.Colour.Zero` when it does not parse.
----@field parse fun(_value: string): MyGUI.Colour
 --- Opacity, 0 transparent to 1 opaque.
 ---@field alpha number
 --- Blue channel, 0 to 1.
@@ -14287,11 +14270,11 @@ taskPriority = {
 --- Destroys and reclaims global static particle memory pools allocated for combat impact visual effects.
 ---@field destroy fun()
 --- Queries game data container for visual particle effect blueprint matching the material collision type (blood for flesh, sparks for sword/metal).
----@field getCombatEffect fun(attacker: Character, victim: Character, damage: Damages, hitType: integer): GameData
+---@field getCombatEffect (fun(self: CombatClass, attacker: Character, victim: Character, damage: Damages, hitType: integer): GameData)|(fun(attacker: Character, victim: Character, damage: Damages, hitType: integer): GameData)
 --- Queues a combat particle visual effect to be attached to a specific character bone or spawned at a world position.
----@field addEffect fun(effectData: GameData, character: hand, boneName: string, position: table, rotation: Ogre.Quaternion)
+---@field addEffect (fun(self: CombatClass, effectData: GameData, character: hand, boneName: string, position: table, rotation: Ogre.Quaternion))|(fun(effectData: GameData, character: hand, boneName: string, position: table, rotation: Ogre.Quaternion))
 --- Shifts all active combat particle systems in world space when floating origin rebasing occurs.
----@field shiftEffects fun(shift: table)
+---@field shiftEffects (fun(self: CombatClass, shift: table))|(fun(shift: table))
 --- Flushes queued effect requests in `effectsToAdd`, spawning scene nodes and updating particle lifespans in `effectsPool`.
 ---@field updateEffects fun()
 --- Maximum spatial separation beyond which incoming attacks cannot be blocked.
@@ -14620,7 +14603,6 @@ taskPriority = {
 ---@field setFlowDirection fun(self: MyGUI.ComboBox, _value: MyGUI.FlowDirection)
 --- Returns the direction enum value in which the drop-down list appears.
 ---@field getFlowDirection fun(self: MyGUI.ComboBox): MyGUI.FlowDirection
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.CompositorWorkspace`.
 ---@class Ogre.CompositorWorkspace
@@ -14639,9 +14621,9 @@ taskPriority = {
 --- Returns true if no construction materials have been added to the building yet.
 ---@field materialsEmpty fun(self: ConstructionState): boolean
 --- Static method (callable on ConstructionState or an instance) that returns the construction speed multiplier defined in the given building GameData.
----@field getBuildingSpeedMultiplier fun(data: GameData): number
+---@field getBuildingSpeedMultiplier (fun(self: ConstructionState, data: GameData): number)|(fun(data: GameData): number)
 --- Static method (callable on ConstructionState or an instance) that returns the base construction time in hours for the given building GameData.
----@field getBuildingTimeInHours fun(data: GameData): number
+---@field getBuildingTimeInHours (fun(self: ConstructionState, data: GameData): number)|(fun(data: GameData): number)
 --- Returns true if construction progress has passed the pathfinding obstruction threshold.
 ---@field isOverThreshold fun(self: ConstructionState): boolean
 --- Returns the normalized construction or health bar progress (0.0 to 1.0) for GUI display.
@@ -15037,7 +15019,6 @@ taskPriority = {
 ---@field getNeedDragDrop fun(self: MyGUI.DDContainer): boolean
 --- Aborts and resets any ongoing drag-and-drop operation.
 ---@field resetDrag fun(self: MyGUI.DDContainer)
----@field getClassTypeName fun(): string
 
 --- The `Damages` struct is Kenshi's core value-type data structure representing multi-channel physical trauma payloads. It is constructed during combat attacks, passed across animation hit callbacks, mitigated by armour calculations, and applied to character anatomical health systems.
 ---@class Damages
@@ -15771,7 +15752,6 @@ taskPriority = {
 ---@field getTextSize fun(self: MyGUI.EditBox): MyGUI.IntSize
 ---@field setTextShadowColour fun(self: MyGUI.EditBox, _value: MyGUI.Colour)
 ---@field setTextShadow fun(self: MyGUI.EditBox, _value: boolean)
----@field getClassTypeName fun(): string
 
 --- Represents vegetation and foliage mesh spawn configuration and runtime entity template data in the foliage rendering system.
 ---@class EntData
@@ -16317,8 +16297,6 @@ taskPriority = {
 ---@field inside fun(self: MyGUI.FloatCoord, _value: MyGUI.FloatPoint): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.FloatCoord): string
---- Returns the coord read from a string of four numbers, or a zero coord when it does not parse.
----@field parse fun(_value: string): MyGUI.FloatCoord
 --- Height.
 ---@field height number
 --- Horizontal position of the top-left corner.
@@ -16352,8 +16330,6 @@ taskPriority = {
 ---@field empty fun(self: MyGUI.FloatPoint): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.FloatPoint): string
---- Returns the point read from a string of two numbers, or a zero point when it does not parse.
----@field parse fun(_value: string): MyGUI.FloatPoint
 --- Horizontal coordinate.
 ---@field left number
 --- Vertical coordinate.
@@ -16391,8 +16367,6 @@ taskPriority = {
 ---@field intersect fun(self: MyGUI.FloatRect, _value: MyGUI.FloatRect): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.FloatRect): string
---- Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.
----@field parse fun(_value: string): MyGUI.FloatRect
 --- Bottom edge.
 ---@field bottom number
 --- Left edge.
@@ -16426,8 +16400,6 @@ taskPriority = {
 ---@field empty fun(self: MyGUI.FloatSize): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.FloatSize): string
---- Returns the size read from a string of two numbers, or a zero size when it does not parse.
----@field parse fun(_value: string): MyGUI.FloatSize
 --- Height.
 ---@field height number
 --- Width.
@@ -16949,12 +16921,6 @@ taskPriority = {
 ---@field findWidgetT (fun(self: MyGUI.Gui, _name: string, _throw?: boolean): MyGUI.Widget|nil)|(fun(self: MyGUI.Gui, _name: string, _prefix: string, _throw?: boolean): MyGUI.Widget|nil)
 --- Destroys a root widget and its children.
 ---@field destroyChildWidget fun(self: MyGUI.Gui, _widget: MyGUI.Widget)
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.Gui
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.Gui|nil
---- Returns the singleton's class name, `Gui`.
----@field getClassTypeName fun(): string
 --- Returns an enumerator over the root widgets: call next() then current().
 ---@field getEnumerator fun(self: MyGUI.Gui): MyGUI.EnumeratorWidgetPtrSnapshot
 
@@ -17156,9 +17122,9 @@ taskPriority = {
 --- Calculates projected future agent position and steering orientation along the active path corridor over a specified distance horizon.
 ---@field calculateFuturePosition fun(self: HavokCharacter, distance: number): table
 --- Allocates raw memory for a HavokCharacter instance using the class allocator.
----@field operator_new fun(arg1?: integer): lightuserdata
+---@field operator_new (fun(self: HavokCharacter, arg1?: integer): lightuserdata)|(fun(arg1?: integer): lightuserdata)
 --- Frees memory allocated for a HavokCharacter instance using the class deallocator.
----@field operator_delete fun(arg1: HavokCharacter|lightuserdata, arg2: HavokCharacter)
+---@field operator_delete (fun(self: HavokCharacter, arg1: HavokCharacter|lightuserdata, arg2: HavokCharacter))|(fun(arg1: HavokCharacter|lightuserdata, arg2: HavokCharacter))
 --- Kinematic linear acceleration rate in m/s^2.
 ---@field acceleration number
 --- High-level agent movement state (IDLE, GOAL_REACHED, FOLLOWING_PATH, MANUAL).
@@ -17207,7 +17173,6 @@ taskPriority = {
 ---@field getPosition fun(self: MyGUI.ILayer, _left: integer, _top: integer): MyGUI.IntPoint
 --- Returns the layer's size.
 ---@field getSize fun(self: MyGUI.ILayer): MyGUI.IntSize
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.IdString`.
 ---@class Ogre.IdString
@@ -17264,7 +17229,6 @@ taskPriority = {
 ---@field setItemResource fun(self: MyGUI.ImageBox, _name: string): boolean
 ---@field setItemGroup fun(self: MyGUI.ImageBox, _value: string)
 ---@field setItemName fun(self: MyGUI.ImageBox, _value: string)
----@field getClassTypeName fun(): string
 
 --- Defines strike timing, trajectory direction, target body part, and power for an individual weapon hit within a combat technique animation.
 ---@class ImpactPoint
@@ -17359,12 +17323,6 @@ taskPriority = {
 ---@field resetMouseCaptureWidget fun(self: MyGUI.InputManager)
 --- Drops every input reference to the widget (focus, capture, modal).
 ---@field unlinkWidget fun(self: MyGUI.InputManager, _widget: MyGUI.Widget)
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.InputManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.InputManager|nil
---- Returns the singleton's class name, `InputManager`.
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.InstanceManager`.
 ---@class Ogre.InstanceManager
@@ -17431,8 +17389,6 @@ taskPriority = {
 ---@field inside fun(self: MyGUI.IntCoord, _value: MyGUI.IntPoint): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.IntCoord): string
---- Returns the coord read from a string of four numbers, or a zero coord when it does not parse.
----@field parse fun(_value: string): MyGUI.IntCoord
 --- Height.
 ---@field height integer
 --- Horizontal position of the top-left corner.
@@ -17466,8 +17422,6 @@ taskPriority = {
 ---@field empty fun(self: MyGUI.IntPoint): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.IntPoint): string
---- Returns the point read from a string of two numbers, or a zero point when it does not parse.
----@field parse fun(_value: string): MyGUI.IntPoint
 --- Horizontal coordinate.
 ---@field left integer
 --- Vertical coordinate.
@@ -17505,8 +17459,6 @@ taskPriority = {
 ---@field intersect fun(self: MyGUI.IntRect, _value: MyGUI.IntRect): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.IntRect): string
---- Returns the rectangle read from a string of four numbers, or a zero rectangle when it does not parse.
----@field parse fun(_value: string): MyGUI.IntRect
 --- Bottom edge.
 ---@field bottom integer
 --- Left edge.
@@ -17540,8 +17492,6 @@ taskPriority = {
 ---@field empty fun(self: MyGUI.IntSize): boolean
 --- Returns the fields as a space-separated string, the form `parse` reads.
 ---@field print fun(self: MyGUI.IntSize): string
---- Returns the size read from a string of two numbers, or a zero size when it does not parse.
----@field parse fun(_value: string): MyGUI.IntSize
 --- Height.
 ---@field height integer
 --- Width.
@@ -17576,7 +17526,7 @@ taskPriority = {
 --- Validates and repositions exterior furniture associated with the specified building.
 ---@field recheckOutsideFurniture fun(self: InteriorModeButtonWindow, building: Building)
 --- Static method returning whether the specified building interior was restored from a saved game.
----@field wasTheInteriorLoadedFromASave fun(interior: lightuserdata): boolean
+---@field wasTheInteriorLoadedFromASave (fun(self: InteriorModeButtonWindow, interior: lightuserdata): boolean)|(fun(interior: lightuserdata): boolean)
 --- Event callback triggered when the interior mode toggle button is clicked.
 ---@field interiorModePressed fun(self: InteriorModeButtonWindow, _sender: MyGUI.Widget)
 --- Event callback handling mouse interaction updates on the interior mode button.
@@ -17717,7 +17667,7 @@ taskPriority = {
 --- Calculates the discrete grid slot coordinates (X, Y) corresponding to the mouse cursor position within the currently active inventory section.
 ---@field getSlotWithMouse fun(self: InventoryGUI): iVector2
 --- Sets the static trading settlement identifier (`currentTradeTown`), establishing the municipal jurisdiction governing price markups, legal prohibitions, and contraband checks during merchant bartering.
----@field setTradingTown fun(town: hand)
+---@field setTradingTown (fun(self: InventoryGUI, town: hand))|(fun(town: hand))
 --- Retrieves the active trading town pointer by resolving the static `currentTradeTown` handle through `HandleManager`.
 ---@field getTradingTown fun(): Town
 --- Clears all active trade partners from the global `traders` map and deallocates map nodes using `Ogre::NedPoolingPolicy`.
@@ -17731,19 +17681,19 @@ taskPriority = {
 --- Calculates the dynamic trade price multiplier for the current merchant transaction based on the NPC trader's platoon economy settings (`priceMultWhenITrade`).
 ---@field getTraderPriceMultiplier fun(): number
 --- Checks whether an item picked up from the specified source inventory can be dropped into another inventory or container without requiring payment.
----@field canDropMouseItemWithoutPaying fun(cameFrom: InventoryGUI): boolean
+---@field canDropMouseItemWithoutPaying (fun(self: InventoryGUI, cameFrom: InventoryGUI): boolean)|(fun(cameFrom: InventoryGUI): boolean)
 --- Removes an inventory window from the global trade partner map. If any open fencing or confirmation message box is pending, closes it via `ForgottenGUI`.
----@field removeTradePartner fun(_tradewith: InventoryGUI)
+---@field removeTradePartner (fun(self: InventoryGUI, _tradewith: InventoryGUI))|(fun(_tradewith: InventoryGUI))
 --- Registers an inventory window as an active trade partner in the global barter map (`traders`). Configures transaction parameters including whether money exchange is required, whether items can be freely dropped without payment, and whether the partner represents a player character.
----@field addTradePartner fun(_tradewith: InventoryGUI, payment?: boolean, canDrop?: boolean, isPlayer?: boolean, who: hand)
+---@field addTradePartner (fun(self: InventoryGUI, _tradewith: InventoryGUI, payment?: boolean, canDrop?: boolean, isPlayer?: boolean, who: hand))|(fun(_tradewith: InventoryGUI, payment?: boolean, canDrop?: boolean, isPlayer?: boolean, who: hand))
 --- Validates whether a locked equipment item (e.g. slave shackles, torture gear) is actively locked on the character. Returns true if the item is equipped and its lock mechanism has a positive difficulty level and is not currently open.
----@field lockedItemCheck fun(item: LockedArmour): boolean
+---@field lockedItemCheck (fun(self: InventoryGUI, item: LockedArmour): boolean)|(fun(item: LockedArmour): boolean)
 --- Refreshes visual item icons and grid tiles for a specific `InventorySection`. Synchronizes item quantities, condition bars, charges progress, and stolen status indicators.
 ---@field refreshSection fun(self: InventoryGUI, section?: InventorySection)
 --- Resolves the underlying logical `InventorySection` by name from the associated `Inventory` model.
 ---@field getSection fun(self: InventoryGUI, arg1: InventorySectionGUI|string): InventorySection
 --- Static factory function allocating and constructing an `InventoryIcon` widget for the given item at specified grid coordinates.
----@field makeIconForItem fun(item: Item, x: integer, y: integer): InventoryIcon
+---@field makeIconForItem (fun(self: InventoryGUI, item: Item, x: integer, y: integer): InventoryIcon)|(fun(item: Item, x: integer, y: integer): InventoryIcon)
 --- Retrieves the absolute screen pixel coordinates and dimensions of the inventory window widget.
 ---@field getWindowCoord fun(self: InventoryGUI): MyGUI.IntCoord
 --- Virtual notification handler invoked when the active game entity selection changes. InventoryGUI overrides this as a no-op.
@@ -17809,11 +17759,11 @@ taskPriority = {
 --- Returns the width and height of the icon widget as two integer values.
 ---@field getSize fun(self: InventoryIcon): integer, integer
 --- Static method that generates the icon texture name and iVector2 grid dimensions for the specified Item, returning both values.
----@field createIconImage fun(item: Item): string, iVector2
+---@field createIconImage (fun(self: InventoryIcon, item: Item): string, iVector2)|(fun(item: Item): string, iVector2)
 --- Static method that returns the width and height grid cell dimensions occupied by an item with the given GameData.
----@field getItemSize fun(itemData: GameData): integer, integer
+---@field getItemSize (fun(self: InventoryIcon, itemData: GameData): integer, integer)|(fun(itemData: GameData): integer, integer)
 --- Static method that converts grid cell coordinates (x, y) into pixel coordinates, returning left and top integer values.
----@field getItemPosition fun(x: integer, y: integer): integer, integer
+---@field getItemPosition (fun(self: InventoryIcon, x: integer, y: integer): integer, integer)|(fun(x: integer, y: integer): integer, integer)
 --- Widget representing the durability, charge, or condition bar for this item.
 ---@field chargesProgress MyGUI.Widget
 --- ImageBox widget displaying the item texture icon.
@@ -17898,7 +17848,6 @@ taskPriority = {
 ---@field setViewOffset fun(self: MyGUI.ItemBox, _value: MyGUI.IntPoint)
 ---@field getViewOffset fun(self: MyGUI.ItemBox): MyGUI.IntPoint
 ---@field getViewSize fun(self: MyGUI.ItemBox): MyGUI.IntSize
----@field getClassTypeName fun(): string
 
 --- Metadata descriptor (GameData::ItemData) defining the schema, editor constraints, category, and display behavior of a field within a GameData record.
 ---@class ItemData
@@ -17968,12 +17917,6 @@ taskPriority = {
 ---@field getWidgetFromPoint fun(self: MyGUI.LayerManager, _left: integer, _top: integer): MyGUI.Widget|nil
 --- Returns the XML category name layers are loaded under.
 ---@field getCategoryName fun(self: MyGUI.LayerManager): string
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.LayerManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.LayerManager|nil
---- Returns the singleton's class name, `LayerManager`.
----@field getClassTypeName fun(): string
 --- Returns an enumerator over the layers: call next() then current().
 ---@field getEnumerator fun(self: MyGUI.LayerManager): MyGUI.EnumeratorLayerSnapshot
 
@@ -17987,12 +17930,6 @@ taskPriority = {
 ---@field isExist fun(self: MyGUI.LayoutManager, _name: string): boolean
 --- Returns the name of the layout being loaded, or an empty string.
 ---@field getCurrentLayout fun(self: MyGUI.LayoutManager): string
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.LayoutManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.LayoutManager|nil
---- Returns the singleton's class name, `LayoutManager`.
----@field getClassTypeName fun(): string
 
 --- In-game level editor controlling world object placement, terrain tools, navmesh generation, and mod authoring.
 ---@class LevelEditor
@@ -18291,7 +18228,6 @@ taskPriority = {
 ---@field setActivateOnClick fun(self: MyGUI.ListBox, activateOnClick: boolean)
 --- Returns the child widget representing the item at the specified index, or nil if not currently rendered.
 ---@field getWidgetByIndex fun(self: MyGUI.ListBox, _index: integer): MyGUI.Widget|nil
----@field getClassTypeName fun(): string
 
 --- Custom MyGUI scroll bar widget integrated with text labels and index displays for list navigation.
 ---@class ListScrollBar
@@ -18459,8 +18395,6 @@ taskPriority = {
 ---@field setDefaultLog fun(self: Ogre.LogManager, newLog: Ogre.Log): Ogre.Log|nil
 ---@field logMessage (fun(self: Ogre.LogManager, message: string, lml?: Ogre.LogMessageLevel, maskDebug?: boolean))|(fun(self: Ogre.LogManager, lml: Ogre.LogMessageLevel, message: string, maskDebug?: boolean))
 ---@field setLogDetail fun(self: Ogre.LogManager, ll: Ogre.LoggingLevel)
----@field getSingleton fun(): Ogre.LogManager
----@field getSingletonPtr fun(): Ogre.LogManager|nil
 
 --- Static diagnostic logging system providing formatted output and severity filtering to the Kenshi log file.
 ---@class Logger
@@ -18729,7 +18663,7 @@ taskPriority = {
 --- Associates the research queue with a specific research bench building handle.
 ---@field setCraftingBench fun(self: ManagementScreen, buildingHandle: hand)
 --- Static method formatting and populating research details into a target DatapanelGUI.
----@field printResearch fun(panel: DatapanelGUI, d: GameData, listname: string, displayname: string, cat: integer)
+---@field printResearch (fun(self: ManagementScreen, panel: DatapanelGUI, d: GameData, listname: string, displayname: string, cat: integer))|(fun(panel: DatapanelGUI, d: GameData, listname: string, displayname: string, cat: integer))
 --- Adds an entry to the management message log with owner name, message text, and MessageLogColor enum.
 ---@field addMessage fun(self: ManagementScreen, owner: string, message: string, isPlayer: integer)
 --- Static method returning the singleton ManagementScreen instance.
@@ -18957,7 +18891,7 @@ taskPriority = {
 --- UI button event handler decrementing the map magnification zoom level tier.
 ---@field zoomOutButton fun(self: MapScreen, _sender: MyGUI.Widget)
 --- Selects the appropriate MyGUI color (Player, Ally, Neutral, Enemy) based on faction diplomatic stance with respect to player.
----@field getMarkerColor fun(who: RootObjectBase): MyGUI.Colour
+---@field getMarkerColor (fun(self: MapScreen, who: RootObjectBase): MyGUI.Colour)|(fun(who: RootObjectBase): MyGUI.Colour)
 --- RTS camera world focus marker icon.
 ---@field cameraMarker MyGUI.ImageBox|nil
 --- Rotating skin rotating camera marker with 3D camera yaw.
@@ -19063,8 +18997,6 @@ taskPriority = {
 ---@field getDefaultSettings fun(self: Ogre.MaterialManager): Ogre.MaterialPtr
 ---@field getActiveScheme fun(self: Ogre.MaterialManager): string
 ---@field setActiveScheme fun(self: Ogre.MaterialManager, schemeName: string)
----@field getSingleton fun(): Ogre.MaterialManager
----@field getSingletonPtr fun(): Ogre.MaterialManager|nil
 
 --- Engine class `Ogre.MaterialPtr`.
 ---@class Ogre.MaterialPtr
@@ -19077,55 +19009,6 @@ taskPriority = {
 
 --- Engine class `Ogre.Math`.
 ---@class Ogre.Math
----@field IAbs fun(iValue: integer): integer
----@field ICeil fun(fValue: number): integer
----@field IFloor fun(fValue: number): integer
----@field ISign fun(iValue: integer): integer
----@field Abs (fun(dValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(rValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(fValue: number): number)
----@field ACos fun(fValue: number): Ogre.Radian
----@field ASin fun(fValue: number): Ogre.Radian
----@field ATan fun(fValue: number): Ogre.Radian
----@field ATan2 fun(fY: number, fX: number): Ogre.Radian
----@field Ceil fun(fValue: number): number
----@field isNaN fun(f: number): boolean
----@field Cos (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
----@field Exp fun(fValue: number): number
----@field Floor fun(fValue: number): number
----@field Log fun(fValue: number): number
----@field Log2 fun(fValue: number): number
----@field LogN fun(base: number, fValue: number): number
----@field Pow fun(fBase: number, fExponent: number): number
----@field Sign (fun(rValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(dValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(fValue: number): number)
----@field saturate fun(t: number): number
----@field Sin (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
----@field Sqr fun(fValue: number): number
----@field Sqrt (fun(fValue: Ogre.Radian|Ogre.Degree): Ogre.Radian)|(fun(fValue: Ogre.Degree|Ogre.Radian): Ogre.Degree)|(fun(fValue: number): number)
----@field InvSqrt fun(fValue: number): number
----@field UnitRandom fun(): number
----@field RangeRandom fun(fLow: number, fHigh: number): number
----@field SymmetricRandom fun(): number
----@field Tan (fun(fValue: Ogre.Radian|Ogre.Degree, useTables?: boolean): number)|(fun(fValue: number, useTables?: boolean): number)
----@field DegreesToRadians fun(degrees: number): number
----@field RadiansToDegrees fun(radians: number): number
----@field setAngleUnit fun(unit: integer)
----@field getAngleUnit fun(): integer
----@field AngleUnitsToRadians fun(units: number): number
----@field RadiansToAngleUnits fun(radians: number): number
----@field AngleUnitsToDegrees fun(units: number): number
----@field DegreesToAngleUnits fun(degrees: number): number
----@field pointInTri2D fun(p: Ogre.Vector2|{x: number, y: number}|number[], a: Ogre.Vector2|{x: number, y: number}|number[], b: Ogre.Vector2|{x: number, y: number}|number[], c: Ogre.Vector2|{x: number, y: number}|number[]): boolean
----@field pointInTri3D fun(p: Ogre.Vector3|{x: number, y: number, z: number}|number[], a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], normal: Ogre.Vector3|{x: number, y: number, z: number}|number[]): boolean
----@field intersects (fun(ray: Ogre.Ray, sphere: Ogre.Sphere, discardInside?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, plane: Ogre.Plane): {first: boolean, second: number})|(fun(ray: Ogre.Ray, box: Ogre.AxisAlignedBox): {first: boolean, second: number})|(fun(sphere: Ogre.Sphere, box: Ogre.AxisAlignedBox): boolean)|(fun(plane: Ogre.Plane, box: Ogre.AxisAlignedBox): boolean)|(fun(sphere: Ogre.Sphere, plane: Ogre.Plane): boolean)|(fun(ray: Ogre.Ray, a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})|(fun(ray: Ogre.Ray, a: Ogre.Vector3|{x: number, y: number, z: number}|number[], b: Ogre.Vector3|{x: number, y: number, z: number}|number[], c: Ogre.Vector3|{x: number, y: number, z: number}|number[], normal: Ogre.Vector3|{x: number, y: number, z: number}|number[], positiveSide?: boolean, negativeSide?: boolean): {first: boolean, second: number})
----@field RealEqual fun(a: number, b: number, tolerance?: number): boolean
----@field calculateTangentSpaceVector fun(position1: Ogre.Vector3|{x: number, y: number, z: number}|number[], position2: Ogre.Vector3|{x: number, y: number, z: number}|number[], position3: Ogre.Vector3|{x: number, y: number, z: number}|number[], u1: number, v1: number, u2: number, v2: number, u3: number, v3: number): Ogre.Vector3
----@field buildReflectionMatrix fun(p: Ogre.Plane): Ogre.Matrix4
----@field calculateFaceNormal fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
----@field calculateBasicFaceNormal fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
----@field calculateFaceNormalWithoutNormalize fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector4
----@field calculateBasicFaceNormalWithoutNormalize fun(v1: Ogre.Vector3|{x: number, y: number, z: number}|number[], v2: Ogre.Vector3|{x: number, y: number, z: number}|number[], v3: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3
----@field gaussianDistribution fun(x: number, offset?: number, scale?: number): number
----@field makeViewMatrix fun(position: Ogre.Vector3|{x: number, y: number, z: number}|number[], orientation: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], reflectMatrix?: Ogre.Matrix4|nil): Ogre.Matrix4
----@field boundingRadiusFromAABB fun(aabb: Ogre.AxisAlignedBox): number
 
 --- Engine class `Ogre.Matrix3`.
 ---@class Ogre.Matrix3
@@ -19167,7 +19050,6 @@ taskPriority = {
 ---@field FromEulerAnglesZXY fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
 ---@field FromEulerAnglesZYX fun(self: Ogre.Matrix3, fYAngle: Ogre.Radian|Ogre.Degree, fPAngle: Ogre.Radian|Ogre.Degree, fRAngle: Ogre.Radian|Ogre.Degree)
 ---@field hasScale fun(self: Ogre.Matrix3): boolean
----@field TensorProduct fun(rkU: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkV: Ogre.Vector3|{x: number, y: number, z: number}|number[], rkProduct: Ogre.Matrix3)
 
 --- Engine class `Ogre.Matrix4`.
 ---@class Ogre.Matrix4
@@ -19203,7 +19085,6 @@ taskPriority = {
 ---@field inverseAffine fun(self: Ogre.Matrix4): Ogre.Matrix4
 ---@field concatenateAffine fun(self: Ogre.Matrix4, m2: Ogre.Matrix4|Ogre.Matrix3|Ogre.Quaternion): Ogre.Matrix4
 ---@field transformAffine (fun(self: Ogre.Matrix4, v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Vector3)|(fun(self: Ogre.Matrix4, v: Ogre.Vector4|{x: number, y: number, z: number, w: number}|number[]): Ogre.Vector4)
----@field getScale (fun(v: Ogre.Vector3|{x: number, y: number, z: number}|number[]): Ogre.Matrix4)|(fun(s_x: number, s_y: number, s_z: number): Ogre.Matrix4)
 
 --- Locomotion filter that smooths 2D horizontal movement vectors across frames using a pair of 1D median filters.
 ---@class MedianFilter2DVector
@@ -19523,7 +19404,6 @@ taskPriority = {
 --- Horizontal top-level menu bar widget displaying a strip of menu headers.
 ---@class MyGUI.MenuBar : MyGUI.MenuControl
 ---@field getTypeName fun(self: MyGUI.MenuBar): string
----@field getClassTypeName fun(): string
 
 --- Base menu widget providing hierarchical menu items, submenus, and selection handling.
 ---@class MyGUI.MenuControl : MyGUI.Widget
@@ -19596,7 +19476,6 @@ taskPriority = {
 ---@field setVerticalAlignment fun(self: MyGUI.MenuControl, _value: boolean)
 --- Returns whether menu items are laid out vertically.
 ---@field getVerticalAlignment fun(self: MyGUI.MenuControl): boolean
----@field getClassTypeName fun(): string
 
 --- Interactive menu item button widget contained within a MenuControl, supporting check states, IDs, and submenus.
 ---@class MyGUI.MenuItem : MyGUI.Button
@@ -19632,7 +19511,6 @@ taskPriority = {
 ---@field getItemChecked fun(self: MyGUI.MenuItem): boolean
 --- Sets checkmark state for checkable menu items.
 ---@field setItemChecked fun(self: MyGUI.MenuItem, _value: boolean)
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.Mesh`.
 ---@class Ogre.Mesh : Ogre.Resource
@@ -19705,8 +19583,6 @@ taskPriority = {
 ---@field setBoundsPaddingFactor fun(self: Ogre.MeshManager, paddingFactor: number)
 ---@field loadResource fun(self: Ogre.MeshManager, res: Ogre.Resource)
 ---@field prepareResource fun(self: Ogre.MeshManager, resource: Ogre.Resource)
----@field getSingleton fun(): Ogre.MeshManager
----@field getSingletonPtr fun(): Ogre.MeshManager|nil
 
 --- Engine class `Ogre.MeshPtr`.
 ---@class Ogre.MeshPtr
@@ -19798,10 +19674,6 @@ taskPriority = {
 ---@field setDebugDisplayEnabled fun(self: Ogre.MovableObject, enabled: boolean)
 ---@field isDebugDisplayEnabled fun(self: Ogre.MovableObject): boolean
 ---@field getId fun(self: Ogre.MovableObject): integer
----@field setDefaultQueryFlags fun(flags: integer)
----@field getDefaultQueryFlags fun(): integer
----@field setDefaultVisibilityFlags fun(flags: integer)
----@field getDefaultVisibilityFlags fun(): integer
 ---@field mGlobalIndex integer
 ---@field mParentIndex integer
 
@@ -19866,7 +19738,6 @@ taskPriority = {
 --- Searches the specified column for an item matching the given text and returns its zero-based row index, or -1 when the sub-item is not found.
 ---@field findSubItemWith fun(self: MyGUI.MultiListBox, _column: integer, _name: string): integer
 ---@field clearSubItemDataAt fun(self: MyGUI.MultiListBox, _column: integer, _index: integer)
----@field getClassTypeName fun(): string
 
 --- Composite MyGUI widget containing multiple linked slider controls grouped under a single title label.
 ---@class MultiSlider : MyGUI.Widget
@@ -19893,12 +19764,6 @@ taskPriority = {
 ---@field getCount fun(self: MyGUI.ResourceManager): integer
 --- Returns the XML category name resources are loaded under.
 ---@field getCategoryName fun(self: MyGUI.ResourceManager): string
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.ResourceManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.ResourceManager|nil
---- Returns the singleton's class name, `ResourceManager`.
----@field getClassTypeName fun(): string
 
 --- Master navigation system integrating Havok AI (hkaiWorld). Manages asynchronous pathfinding queries, outdoor terrain sectors, interior building NavMesh instances, door traversal gates, and origin shifts. Interacts directly with `HavokCharacter` for character agent path following, `ZoneMap` for outdoor terrain tile streaming, `Building` for interior navigational cutouts and door states, and `ThreadClass` for dedicated background multi-threaded path calculation.
 ---@class NavMesh : ThreadClass
@@ -19957,15 +19822,15 @@ taskPriority = {
 --- Returns the number of buildings with interiors in the zone at the specified zone coordinate, excluding some the engine filters out. Returns 0 when that zone's content is not loaded.
 ---@field countInteriors fun(self: NavMesh, zone: iVector2): integer
 --- Generates a unique 32-bit hash key identifier for a building handle or zone coordinate.
----@field getUID fun(arg1: hand|iVector2): integer
+---@field getUID (fun(self: NavMesh, arg1: hand|iVector2): integer)|(fun(arg1: hand|iVector2): integer)
 --- Calculates a content hash for a building entity to determine if its navmesh requires regeneration.
----@field hashBuilding fun(b: Building): integer
+---@field hashBuilding (fun(self: NavMesh, b: Building): integer)|(fun(b: Building): integer)
 --- Calculates a content hash for a building interior layout.
----@field hashInterior fun(b: Building): integer
+---@field hashInterior (fun(self: NavMesh, b: Building): integer)|(fun(b: Building): integer)
 --- Calculates a combined content hash for a zone chunk and its contained buildings.
----@field hashZone fun(z: ZoneMap): integer
+---@field hashZone (fun(self: NavMesh, z: ZoneMap): integer)|(fun(z: ZoneMap): integer)
 --- Constructs the file path to the cached navigation mesh file for the given zone chunk.
----@field getFilename fun(zone: ZoneMap, source: integer, write?: boolean): string
+---@field getFilename (fun(self: NavMesh, zone: ZoneMap, source: integer, write?: boolean): string)|(fun(zone: ZoneMap, source: integer, write?: boolean): string)
 ---@field isLoaded fun(self: NavMesh, arg1: ZoneMap|iVector2): boolean
 ---@field getGateCode fun(self: NavMesh, arg1: HavokCharacter|table): integer
 ---@field getFaceKey fun(self: NavMesh, local: hkVector4f|table, limit?: number): integer
@@ -20309,8 +20174,6 @@ taskPriority = {
 ---@field needUpdate fun(self: Ogre.OldNode, forceParentUpdate?: boolean)
 ---@field requestUpdate fun(self: Ogre.OldNode, child: Ogre.OldNode, forceParentUpdate?: boolean)
 ---@field cancelUpdate fun(self: Ogre.OldNode, child: Ogre.OldNode)
----@field queueNeedUpdate fun(n: Ogre.OldNode)
----@field processQueuedUpdates fun()
 
 --- Engine class `Ogre.OldSkeletonInstance`.
 ---@class Ogre.OldSkeletonInstance : Ogre.Skeleton
@@ -20452,7 +20315,7 @@ taskPriority = {
 --- Recalculates and adjusts the dimensions of the order cell view widgets.
 ---@field resize fun(self: OrderCellView)
 --- Calculates cell dimensions (MyGUI::IntCoord) for the given sender widget and drop target state; can be called statically.
----@field getCellDimension fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord
+---@field getCellDimension (fun(self: OrderCellView, _sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)|(fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)
 --- Event callback invoked when the remove button widget is clicked to delete the order.
 ---@field onRemove fun(self: OrderCellView, arg1?: MyGUI.Widget)
 --- The OrderData object containing task and target details for this order.
@@ -20808,11 +20671,11 @@ taskPriority = {
 --- Immediately releases and deletes an underlying PhysX actor from the active physics scene.
 ---@field _destroy fun(self: PhysicsActual, actor: lightuserdata)
 --- Sets the PhysX collision filtering group mask for the given actor.
----@field setActorCollisionGroup fun(actor: lightuserdata, group: integer)
+---@field setActorCollisionGroup (fun(self: PhysicsActual, actor: lightuserdata, group: integer))|(fun(actor: lightuserdata, group: integer))
 --- Returns the PhysX collision filtering group mask assigned to the given actor.
----@field getActorCollisionGroup fun(actor: lightuserdata): integer
+---@field getActorCollisionGroup (fun(self: PhysicsActual, actor: lightuserdata): integer)|(fun(actor: lightuserdata): integer)
 --- Assigns the physical material (friction, restitution) to all shapes on the specified actor.
----@field setActorMaterial fun(actor: lightuserdata, material: integer)
+---@field setActorMaterial (fun(self: PhysicsActual, actor: lightuserdata, material: integer))|(fun(actor: lightuserdata, material: integer))
 --- Extracts vertex and triangle index buffers from cooked PhysX collision mesh data.
 ---@field uncookMesh fun(self: PhysicsActual, mesh: lightuserdata, cId: string): boolean
 ---@field convertXMLToBin fun(self: PhysicsActual, filename: string, scale: table): string
@@ -20929,17 +20792,10 @@ taskPriority = {
 ---@field getLayerName fun(self: MyGUI.PointerManager): string
 --- Sets the layer the pointer is drawn on.
 ---@field setLayerName fun(self: MyGUI.PointerManager, _value: string)
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.PointerManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.PointerManager|nil
---- Returns the singleton's class name, `PointerManager`.
----@field getClassTypeName fun(): string
 
 --- Floating popup context menu widget displayed on demand.
 ---@class MyGUI.PopupMenu : MyGUI.MenuControl
 ---@field getTypeName fun(self: MyGUI.PopupMenu): string
----@field getClassTypeName fun(): string
 
 --- Maintains UI state, status overlays, and update triggers for a character portrait in squad lists.
 ---@class PortraitData
@@ -20983,7 +20839,7 @@ taskPriority = {
 --- Sets the character display name label text.
 ---@field setName fun(self: PortraitMainCellView, newName: string)
 --- Static function calculating the coordinate and dimension bounding box for portrait cell items.
----@field getCellDimension fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord
+---@field getCellDimension (fun(self: PortraitMainCellView, _sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)|(fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)
 --- Button widget providing the selection highlight and click interaction border.
 ---@field border MyGUI.Button|nil
 --- Hand handle identifying the character represented by this portrait cell.
@@ -21060,7 +20916,7 @@ taskPriority = {
 --- Sets the displayed character name string.
 ---@field setName fun(self: PortraitSquadCellView, newName: string)
 --- Calculates and returns the MyGUI IntCoord bounding dimension for a squad cell widget.
----@field getCellDimension fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord
+---@field getCellDimension (fun(self: PortraitSquadCellView, _sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)|(fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)
 --- Widget used to render the selection or hover border outline.
 ---@field border MyGUI.Button|nil
 --- Handle (hand) referencing the Character entity displayed in this cell.
@@ -21182,7 +21038,7 @@ taskPriority = {
 --- Checks all usage nodes of the preview building for collisions and updates their visual state.
 ---@field validateUsageNodes fun(self: PreviewBuilding)
 --- Static method (callable on PreviewBuilding or an instance) that returns the Ogre material name for the given PlacementResult enum value.
----@field getPlacementResultMaterialName fun(result: integer): string
+---@field getPlacementResultMaterialName (fun(self: PreviewBuilding, result: integer): string)|(fun(result: integer): string)
 --- Returns the current orientation of the preview building as a Quaternion table {w, x, y, z}.
 ---@field getOrientation fun(self: PreviewBuilding): table
 --- Returns the center offset of the preview building as a Vector3 table {x, y, z}.
@@ -21376,7 +21232,6 @@ taskPriority = {
 ---@field setSize (fun(self: MyGUI.ProgressBar, _value: MyGUI.IntSize))|(fun(self: MyGUI.ProgressBar, _width: integer, _height: integer))
 --- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
 ---@field setCoord (fun(self: MyGUI.ProgressBar, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ProgressBar, _left: integer, _top: integer, _width: integer, _height: integer))
----@field getClassTypeName fun(): string
 
 --- Floating progress bar widget with an integrated label, used for overhead character actions, crafting, or medical healing.
 ---@class ProgressBarWidget : BaseLayout
@@ -21504,11 +21359,6 @@ taskPriority = {
 ---@field equals fun(self: Ogre.Quaternion, rhs: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], tolerance: Ogre.Radian|Ogre.Degree): boolean
 ---@field orientationEquals fun(self: Ogre.Quaternion, other: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], tolerance?: number): boolean
 ---@field isNaN fun(self: Ogre.Quaternion): boolean
----@field Slerp fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
----@field SlerpExtraSpins fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], iExtraSpins: integer): Ogre.Quaternion
----@field Intermediate fun(rkQ0: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ1: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ2: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rka: Ogre.Quaternion, rkB: Ogre.Quaternion)
----@field Squad fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkA: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkB: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
----@field nlerp fun(fT: number, rkP: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], rkQ: Ogre.Quaternion|{w: number, x: number, y: number, z: number}|number[], shortestPath?: boolean): Ogre.Quaternion
 ---@field w number
 ---@field x number
 ---@field y number
@@ -21740,12 +21590,6 @@ taskPriority = {
 ---@field getVertexFormat fun(self: MyGUI.RenderManager): MyGUI.VertexColourType
 --- Returns true when the renderer supports the `MyGUI.PixelFormat` for the `MyGUI.TextureUsage`.
 ---@field isFormatSupported fun(self: MyGUI.RenderManager, _format: MyGUI.PixelFormat, _usage: MyGUI.TextureUsage): boolean
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.RenderManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.RenderManager|nil
---- Returns the singleton's class name, `RenderManager`.
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.RenderQueue`.
 ---@class Ogre.RenderQueue
@@ -21980,7 +21824,6 @@ taskPriority = {
 ---@field calculateSize fun(self: Ogre.Resource): integer
 ---@field setParameter fun(self: Ogre.Resource, name: string, value: string): boolean
 ---@field getParameter fun(self: Ogre.Resource, name: string): string
----@field cleanupDictionary fun()
 --- Nested enum table `Ogre.Resource.LoadingState`.
 ---@field LoadingState Ogre.Resource.LoadingState
 
@@ -22008,8 +21851,6 @@ taskPriority = {
 ---@field linkWorldGeometryToResourceGroup fun(self: Ogre.ResourceGroupManager, group: string, worldGeometry: string, sceneManager: Ogre.SceneManager)
 ---@field unlinkWorldGeometryFromResourceGroup fun(self: Ogre.ResourceGroupManager, group: string)
 ---@field isResourceGroupInGlobalPool fun(self: Ogre.ResourceGroupManager, name: string): boolean
----@field getSingleton fun(): Ogre.ResourceGroupManager
----@field getSingletonPtr fun(): Ogre.ResourceGroupManager|nil
 
 --- Multithreaded background resource streaming manager for loading meshes, textures, and scene assets.
 ---@class ResourceLoader : ThreadClass
@@ -22148,8 +21989,6 @@ taskPriority = {
 ---@field getDefaultMinPixelSize fun(self: Ogre.Root): number
 ---@field setFreqUpdatedBuffersUploadOption fun(self: Ogre.Root, uploadOp: integer)
 ---@field getFreqUpdatedBuffersUploadOption fun(self: Ogre.Root): integer
----@field getSingleton fun(): Ogre.Root
----@field getSingletonPtr fun(): Ogre.Root|nil
 
 --- A DataObjectContainer subclass that manages a collection of active in-world RootObject instances (such as a platoon's members or a zone's active objects).
 ---@class RootObjectContainer : DataObjectContainer
@@ -22671,7 +22510,6 @@ taskPriority = {
 ---@field setSize (fun(self: MyGUI.ScrollBar, _value: MyGUI.IntSize))|(fun(self: MyGUI.ScrollBar, _width: integer, _height: integer))
 --- Inherited API from `MyGUI.Widget`. Sets the widget coordinates (position and dimensions: left, top, width, height) relative to its parent in pixels.
 ---@field setCoord (fun(self: MyGUI.ScrollBar, _value: MyGUI.IntCoord))|(fun(self: MyGUI.ScrollBar, _left: integer, _top: integer, _width: integer, _height: integer))
----@field getClassTypeName fun(): string
 
 --- Container widget that provides a scrollable viewport for content larger than its display area.
 ---@class MyGUI.ScrollView : MyGUI.Widget
@@ -22704,7 +22542,6 @@ taskPriority = {
 ---@field setViewOffset fun(self: MyGUI.ScrollView, _value: MyGUI.IntPoint)
 --- Returns view scroll offset position.
 ---@field getViewOffset fun(self: MyGUI.ScrollView): MyGUI.IntPoint
----@field getClassTypeName fun(): string
 
 --- One season of a `WeatherRegion`, with the weathers that can occur during it. Owned by the region; `~WeatherRegion` deletes its seasons.
 ---@class Season
@@ -23080,12 +22917,6 @@ taskPriority = {
 ---@field getDefaultSkin fun(self: MyGUI.SkinManager): string
 --- Sets the skin used when a requested skin does not exist.
 ---@field setDefaultSkin fun(self: MyGUI.SkinManager, _value: string)
---- Returns the singleton; raises an error if it has not been created.
----@field getInstance fun(): MyGUI.SkinManager
---- Returns the singleton, or nil if it has not been created.
----@field getInstancePtr fun(): MyGUI.SkinManager|nil
---- Returns the singleton's class name, `SkinManager`.
----@field getClassTypeName fun(): string
 
 --- Customizable MyGUI slider widget displaying a descriptive label, scrollbar, and numeric value read-out.
 ---@class Slider : MyGUI.Widget
@@ -23194,7 +23025,7 @@ taskPriority = {
 --- Refreshes the squad size counter text to reflect the current number of characters.
 ---@field updateSquadSize fun(self: SquadCellView)
 --- Static function calculating the bounding coordinate dimensions for squad cell layout.
----@field getCellDimension fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord
+---@field getCellDimension (fun(self: SquadCellView, _sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)|(fun(_sender: MyGUI.Widget, _coord?: MyGUI.IntCoord|boolean, _drop?: boolean): MyGUI.IntCoord)
 --- Callback invoked when the user finishes editing the squad name.
 ---@field onNameChanged fun(self: SquadCellView, arg1?: MyGUI.EditBox)
 --- Callback invoked when the squad is dissolved or deleted.
@@ -23597,7 +23428,6 @@ taskPriority = {
 ---@field setSmoothShow fun(self: MyGUI.TabControl, _value: boolean)
 --- Returns whether smooth fade transition is enabled when switching tab pages.
 ---@field getSmoothShow fun(self: MyGUI.TabControl): boolean
----@field getClassTypeName fun(): string
 
 --- Page sheet widget representing a single tab page within a TabControl.
 ---@class MyGUI.TabItem : MyGUI.TextBox
@@ -23606,7 +23436,6 @@ taskPriority = {
 ---@field getCaption fun(self: MyGUI.TabItem): string
 --- Sets width in pixels for this tab sheet's corresponding header button.
 ---@field setButtonWidth fun(self: MyGUI.TabItem, _value?: integer)
----@field getClassTypeName fun(): string
 
 --- A mission or AI target: a handle, a position, and whether it names a town or a character. Values returned by the engine and by `TargetInfo(...)` are Lua-owned copies; `CampaignInstance._target` is borrowed.
 ---@class TargetInfo
@@ -24021,7 +23850,6 @@ taskPriority = {
 ---@field getTextShadowColour fun(self: MyGUI.TextBox): MyGUI.Colour
 ---@field setTextShadow fun(self: MyGUI.TextBox, _value: boolean)
 ---@field getTextShadow fun(self: MyGUI.TextBox): boolean
----@field getClassTypeName fun(): string
 
 --- Engine class `Ogre.Texture`.
 ---@class Ogre.Texture : Ogre.Resource
@@ -24087,8 +23915,6 @@ taskPriority = {
 ---@field isHardwareFilteringSupported fun(self: Ogre.TextureManager, ttype: Ogre.TextureType, format: Ogre.PixelFormat, usage: integer, preciseFormatOnly?: boolean): boolean
 ---@field setDefaultNumMipmaps fun(self: Ogre.TextureManager, num: integer)
 ---@field getDefaultNumMipmaps fun(self: Ogre.TextureManager): integer
----@field getSingleton fun(): Ogre.TextureManager
----@field getSingletonPtr fun(): Ogre.TextureManager|nil
 
 --- Engine class `Ogre.TexturePtr`.
 ---@class Ogre.TexturePtr
@@ -25556,8 +25382,6 @@ taskPriority = {
 ---@field pointOrientedToScreen (fun(self: Ogre.Viewport, v: Ogre.Vector2|{x: number, y: number}|number[], orientationMode: integer, outv: Ogre.Vector2))|(fun(self: Ogre.Viewport, orientedX: number, orientedY: number, orientationMode: integer): number, number)
 ---@field setDrawBuffer fun(self: Ogre.Viewport, colourBuffer: integer)
 ---@field getDrawBuffer fun(self: Ogre.Viewport): integer
----@field setDefaultOrientationMode fun(orientationMode: Ogre.OrientationMode)
----@field getDefaultOrientationMode fun(): Ogre.OrientationMode
 ---@field mGlobalIndex integer
 
 --- Stores awareness information about a detected entity in a character's sensory field of view, including distance and hostility.
@@ -26029,7 +25853,6 @@ taskPriority = {
 ---@field removeAllRenderItems fun(self: MyGUI.Widget)
 ---@field saveLayerItem fun(self: MyGUI.Widget)
 ---@field restoreLayerItem fun(self: MyGUI.Widget)
----@field getClassTypeName fun(): string
 --- Returns an enumerator over a copy of this widget's children, taken now. Widgets created later are not included.
 ---@field getEnumerator fun(self: MyGUI.Widget): MyGUI.EnumeratorWidgetPtrSnapshot
 --- Registers a Lua function for a widget event and returns its callback id. Use the event-prefixed names in MyGUI.WidgetEventName.
@@ -26093,7 +25916,6 @@ taskPriority = {
 ---@field setMovable fun(self: MyGUI.Window, _value: boolean)
 --- Returns true if the window can be moved by dragging.
 ---@field getMovable fun(self: MyGUI.Window): boolean
----@field getClassTypeName fun(): string
 
 --- Tri-state boolean value wrapper in Kenshi (YesNoMaybe) representing YES, NO, or MAYBE states with boolean and integer conversions.
 ---@class YesNoMaybeValue
@@ -26751,6 +26573,7 @@ taskPriority = {
 
 --- Static functions registered on the `AnimsListsManager` global table.
 ---@class AnimsListsManagerStatics
+---@field getSingleton fun(): AnimsListsManager|nil
 
 --- Static functions registered on the `AppearanceManager` global table.
 ---@class AppearanceManagerStatics
@@ -26792,6 +26615,17 @@ taskPriority = {
 ---@class BuildModeWindowStatics
 --- Compares two building material items to determine their sort ordering in the requirements list.
 ---@field compareBuildMaterials fun(b1: GameData, b2: GameData): boolean
+
+--- Static functions registered on the `Building` global table.
+---@class BuildingStatics
+--- Static utility extracting the active material name string from an Ogre movable object.
+---@field getEntityMaterialName fun(obj?: Ogre.MovableObject|nil): string
+---@field getBuildingPartMaterial fun(data: GameData, coloured?: boolean, instanced?: boolean, inside?: boolean, pos: table): Ogre.MaterialPtr
+---@field setBuildingPartMaterial fun(entity?: Ogre.Entity|nil, data: GameData, instanced?: boolean, inside?: boolean, pos: table)
+---@field findPhysicalEntityInCollection fun(obj?: Ogre.MovableObject|nil, list: PhysicsCollection): PhysicalEntity
+--- Static, on the `Building` class table only: whether `obj` is the entity of one of the collection's `staticEnts` or `parts`. Compares the pointer only, so nil gives false.
+---@field buildingContainsEntity fun(obj?: Ogre.MovableObject|nil, list: PhysicsCollection): boolean
+---@field selectParts fun(partList: lightuserdata, parts: Lektor<GameData>)
 
 --- Static functions registered on the `MyGUI.Button` global table.
 ---@class MyGUI.ButtonStatics
@@ -27099,6 +26933,8 @@ taskPriority = {
 
 --- Static functions registered on the `LocaleManager` global table.
 ---@class LocaleManagerStatics
+---@field getInstance fun(): LocaleManager|nil
+---@field isEastAsian fun(arg1: string): boolean
 
 --- Static functions registered on the `Ogre.LogManager` global table.
 ---@class Ogre.LogManagerStatics
@@ -27445,7 +27281,7 @@ taskPriority = {
 --- Static functions registered on the `RootObjectFactory` global table.
 ---@class RootObjectFactoryStatics
 --- Static method (callable on the class table or an instance) that populates a lektor<GameData*> with clothing items chosen from a named list on dataList for the given RaceData.
----@field chooseMyClothing fun(gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes: boolean)
+---@field chooseMyClothing fun(gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes?: boolean)
 --- Static helper (callable on the class table or an instance) that selects and returns a single clothing GameData for a specific AttachSlot and RaceData.
 ---@field _chooseClothingItemFromList fun(dataList: GameData, listName: string, slot: integer, race: RaceData): GameData
 
@@ -27828,11 +27664,6 @@ taskPriority = {
 --- Nested enum table `KenshiLib.BinaryVersion`.
 ---@field BinaryVersion KenshiLib.BinaryVersion
 
---- Global Building binding table.
----@type Building
----@diagnostic disable-next-line: missing-fields
-Building = {}
-
 --- Global CharStats binding table.
 ---@type CharStats
 ---@diagnostic disable-next-line: missing-fields
@@ -27999,6 +27830,11 @@ Blackboard_TaskInfo = {}
 ---@type BuildModeWindowStatics
 ---@diagnostic disable-next-line: missing-fields
 BuildModeWindow = {}
+
+--- Global Building binding table.
+---@type BuildingStatics
+---@diagnostic disable-next-line: missing-fields
+Building = {}
 
 --- Global table of static functions for `MyGUI.Button`.
 ---@type MyGUI.ButtonStatics

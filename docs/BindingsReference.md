@@ -6,7 +6,7 @@
 
 ### Method Invocations
 - **Instance Methods**: Called on userdata instances using colon syntax: `instance:methodName(args)`.
-- **Static Methods**: Functions that can be invoked statically via class table `ClassName.methodName(args)` or on an instance `instance:methodName(args)`.
+- **Static Methods**: Functions called on the class table, `ClassName.methodName(args)`, or through an instance: `instance:methodName(args)` when the function accepts the instance as a receiver, `instance.methodName(args)` otherwise. A static whose example shows only the class table form is registered on the class table alone.
 - **Static Fields**: Static data members, listed under Fields with both forms in the example: read through the class table `ClassName.fieldName` or on an instance `instance.fieldName`.
 - **Overloaded Methods**: Methods supporting multiple argument counts or polymorphic parameter types are documented with explicit overload indexes (e.g. `[1]`, `[2]`), indicating each signature's parameter types and return type.
 - **Return values.** Commas list the values returned in order. A vertical bar marks alternative types for one value.
@@ -705,7 +705,7 @@
 | _checkForUniqueCharactersOnUnload | `` | `void` | `obj:_checkForUniqueCharactersOnUnload()` |
 | getName | `` | `string` | `obj:getName()` |
 | loadFromDisk | `force: boolean, extra: Serialisable` | `boolean` | `obj:loadFromDisk(force, extra)` |
-| getCharactersInArea | `pos: Vector3, radius: number, standingOnly: boolean` | `void` | `obj:getCharactersInArea(pos, radius, standingOnly)` |
+| getCharactersInArea | `out: Lektor<RootObject>, pos: Vector3, radius: number, standingOnly: boolean` | `void` | `obj:getCharactersInArea(out, pos, radius, standingOnly)` |
 | loadInstance | `state: GameSaveState, skipSaveState: boolean, pos: Vector3, rot: Quaternion, callback: FactoryCallbackInterface, positionMoved: Vector3` | `void` | `obj:loadInstance(state, skipSaveState, pos, rot, callback, positionMoved)` |
 
 ### Inherited Members
@@ -793,7 +793,7 @@
 | periodicUpdateStateBroadcast | `time: number` | `void` | `obj:periodicUpdateStateBroadcast(time)` |
 | getCharacter | `` | `Character` | `obj:getCharacter()` |
 | getMyMissionTarget | `` | `TargetInfo` | `obj:getMyMissionTarget()` |
-| getAllMyPermajobMachines | `` | `void` | `obj:getAllMyPermajobMachines()` |
+| getAllMyPermajobMachines | `` | `UseableStuff[]` | `obj:getAllMyPermajobMachines()` |
 | hasPermajob | `t: TaskType` | `boolean` | `obj:hasPermajob(t)` |
 | noneState | `subject: hand, _a2: Vector3` | `boolean` | `obj:noneState(subject, _a2)` |
 | isAtLocation | `subject: hand, loc: Vector3` | `boolean` | `obj:isAtLocation(subject, loc)` |
@@ -1054,7 +1054,7 @@
 | findNode | `t: NodeType, forHomeBuildingOnly: boolean, indoorsOnly: boolean` | `hand` | `obj:findNode(t, forHomeBuildingOnly, indoorsOnly)` |
 | itemOnGroundStealingCheckIsSafe | `item: Item` | `boolean` | `obj:itemOnGroundStealingCheckIsSafe(item)` |
 | findSomeoneToLoot | `wantAWeapon: boolean` | `Character` | `obj:findSomeoneToLoot(wantAWeapon)` |
-| getAllLocalMachines | `buildingFunctions: integer` | `void` | `obj:getAllLocalMachines(buildingFunctions)` |
+| getAllLocalMachines | `buildingFunctions: integer` | `Building[]` | `obj:getAllLocalMachines(buildingFunctions)` |
 | findResourceStorageBulidingFor | `needed: GameData, skip: StorageBuilding` | `StorageBuilding` | `obj:findResourceStorageBulidingFor(needed, skip)` |
 | rateWeapon | `item: Item` | `number` | `obj:rateWeapon(item)` |
 | canUseWeapon | `item: Item` | `boolean` | `obj:canUseWeapon(item)` |
@@ -1302,7 +1302,7 @@
 | setCurrentGoal | `t: Tasker, score: number, pri: taskPriority` | `void` | `obj:setCurrentGoal(t, score, pri)` |
 | callForUpdate | `superUrgent: boolean` | `void` | `obj:callForUpdate(superUrgent)` |
 | getGUIData | `datapanel: DatapanelGUI` | `void` | `obj:getGUIData(datapanel)` |
-| getCurrentGoalString | `` | `void` | `obj:getCurrentGoalString()` |
+| getCurrentGoalString | `` | `string` | `obj:getCurrentGoalString()` |
 | intendsToAttackTarget | `who: Character` | `boolean` | `obj:intendsToAttackTarget(who)` |
 | updateStateBroadcast | `stateBroadcast: StateBroadcastData` | `void` | `obj:updateStateBroadcast(stateBroadcast)` |
 | clearAllTasks | `` | `void` | `obj:clearAllTasks()` |
@@ -1341,8 +1341,8 @@
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| copyFrom | `` | `void` | `obj:copyFrom()` |
-| addFrom | `` | `void` | `obj:addFrom()` |
+| copyFrom | `a: AITaskSytem_ActionsListMgr` | `void` | `obj:copyFrom(a)` |
+| addFrom | `a: AITaskSytem_ActionsListMgr` | `void` | `obj:addFrom(a)` |
 | getTaskAfterCurrent | `` | `Tasker` | `obj:getTaskAfterCurrent()` |
 | get2TasksAfterCurrent | `` | `Tasker` | `obj:get2TasksAfterCurrent()` |
 
@@ -1991,6 +1991,11 @@
 | setupCharacterList | `` | `void` | `obj:setupCharacterList()` |
 | setupAnimalList | `animalRace: GameData, getAnimsFrom: GameData` | `void` | `obj:setupAnimalList(animalRace, getAnimsFrom)` |
 
+### Static Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| getSingleton | `` | `AnimsListsManager` | `AnimsListsManager.getSingleton()` |
+
 ## AnimsListsManager::AnimList
 **Header:** `extern/KenshiLib/Include/kenshi/Animation/AnimationClass.h`
 **Enclosing Class:** [`AnimsListsManager`](#animslistsmanager)
@@ -2127,7 +2132,7 @@
 | detachItem [2] | `slot: string` | `boolean` | `obj:detachItem(slot)` |
 | getVertexPosition | `index: integer` | `Vector3` | `obj:getVertexPosition(index)` |
 | getRandomVertexPosition | `boneName: string, direction: MeshDataLookup::Dir` | `Vector3` | `obj:getRandomVertexPosition(boneName, direction)` |
-| chooseBodyMesh | `` | `void` | `obj:chooseBodyMesh()` |
+| chooseBodyMesh | `` | `string` | `obj:chooseBodyMesh()` |
 
 ## AppearanceHuman
 **Header:** `extern/KenshiLib/Include/kenshi/Appearance.h`
@@ -2204,21 +2209,21 @@
 | isSingleGender | `raceData: GameData` | `boolean` | `obj:isSingleGender(raceData)` |
 | setGender | `appearanceData: GameData, genderValue: AppearanceManager::Gender::Enum` | `void` | `obj:setGender(appearanceData, genderValue)` |
 | setHead | `appearanceData: GameData, headData: GameData` | `void` | `obj:setHead(appearanceData, headData)` |
-| getHeadName | `appearanceData: GameData, appearance: AppearanceManager::AppearanceData` | `void` | `obj:getHeadName(appearanceData, appearance)` |
+| getHeadName | `appearanceData: GameData, appearance: AppearanceManager::AppearanceData` | `string` | `obj:getHeadName(appearanceData, appearance)` |
 | setRandomHead | `raceData: GameData, appearanceData: GameData` | `void` | `obj:setRandomHead(raceData, appearanceData)` |
 | getHeadIsValid | `raceData: GameData, appearanceData: GameData, headData: GameData` | `boolean` | `obj:getHeadIsValid(raceData, appearanceData, headData)` |
 | setAttachment | `appearanceData: GameData, appearance: AppearanceManager::AppearanceData, slot: AttachSlot, index: integer` | `void` | `obj:setAttachment(appearanceData, appearance, slot, index)` |
-| getAttachmentName | `appearanceData: GameData, appearance: AppearanceManager::AppearanceData, slot: AttachSlot` | `void` | `obj:getAttachmentName(appearanceData, appearance, slot)` |
-| updateModifiers | `appearanceData: GameData, raceData: GameData` | `void` | `obj:updateModifiers(appearanceData, raceData)` |
-| getNormalMap_Plain | `race: GameData` | `void` | `obj:getNormalMap_Plain(race)` |
-| getNormalMap_Muscle | `race: GameData` | `void` | `obj:getNormalMap_Muscle(race)` |
-| getNormalMap_Starving | `race: GameData` | `void` | `obj:getNormalMap_Starving(race)` |
+| getAttachmentName | `appearanceData: GameData, appearance: AppearanceManager::AppearanceData, slot: AttachSlot` | `string` | `obj:getAttachmentName(appearanceData, appearance, slot)` |
+| updateModifiers | `appearanceData: GameData, raceData: GameData, gender: Gender` | `void` | `obj:updateModifiers(appearanceData, raceData, gender)` |
+| getNormalMap_Plain | `race: GameData, gender: Gender` | `string` | `obj:getNormalMap_Plain(race, gender)` |
+| getNormalMap_Muscle | `race: GameData, gender: Gender` | `string` | `obj:getNormalMap_Muscle(race, gender)` |
+| getNormalMap_Starving | `race: GameData, gender: Gender` | `string` | `obj:getNormalMap_Starving(race, gender)` |
 | getCharacterIdleAnimations | `` | `AnimationDataFastArrayBinding::ArrayType` | `obj:getCharacterIdleAnimations()` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getInstance | `` | `AppearanceManager` | `AppearanceManager.getInstance()`<br>`obj:getInstance()` |
+| getInstance | `` | `AppearanceManager` | `AppearanceManager.getInstance()`<br>`obj.getInstance()` |
 
 ## AppearanceManager::AppearanceData
 **Header:** `extern/KenshiLib/Include/kenshi/AppearanceManager.h`
@@ -2300,7 +2305,7 @@
 |---|---|---|---|
 | isMale | `` | `boolean` | `obj:isMale()` |
 | isFemale | `` | `boolean` | `obj:isFemale()` |
-| toString | `` | `void` | `obj:toString()` |
+| toString | `` | `string` | `obj:toString()` |
 | getValue | `` | `integer` | `obj:getValue()` |
 
 ## Armour
@@ -2352,8 +2357,8 @@
 | getCraftTime | `` | `number` | `obj:getCraftTime()` |
 | getWeatherProtection_simple | `weather: WeatherAffecting` | `number` | `obj:getWeatherProtection_simple(weather)` |
 | getArmourCraftingMaterialConsumptionRate | `` | `number` | `obj:getArmourCraftingMaterialConsumptionRate()` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
-| getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
+| getTooltipData1 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(lines)` |
+| getTooltipData2 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData2(lines)` |
 
 ### Inherited Members
 **From [`Gear`](#gear):**
@@ -2708,8 +2713,8 @@
 | giveAccessPass | `who: Faction, minutes: number` | `void` | `obj:giveAccessPass(who, minutes)` |
 | crimeToStr | `c: CrimeEnum` | `string` | `obj:crimeToStr(c)` |
 | getBountyForCrime | `c: CrimeEnum` | `integer` | `obj:getBountyForCrime(c)` |
-| getPrisonSentenceInHours | `` | `integer` | `obj:getPrisonSentenceInHours()` |
-| getBountyExpirationTime | `` | `number` | `obj:getBountyExpirationTime()` |
+| getPrisonSentenceInHours | `bounty: integer` | `integer` | `obj:getPrisonSentenceInHours(bounty)` |
+| getBountyExpirationTime | `bounty: integer` | `number` | `obj:getBountyExpirationTime(bounty)` |
 
 ## Building
 **Header:** `extern/KenshiLib/Include/kenshi/Building/Building.h`
@@ -2778,8 +2783,8 @@
 | getScale | `` | `number` | `obj:getScale()` |
 | getBuildState | `` | `Building::ConstructionState` | `obj:getBuildState()` |
 | getBuildState_ActualNonShared | `` | `Building::ConstructionState` | `obj:getBuildState_ActualNonShared()` |
-| getMountedBuildings | `` | `integer` | `obj:getMountedBuildings()` |
-| findAllFurnitureWithFunction | `func: BuildingFunction` | `void` | `obj:findAllFurnitureWithFunction(func)` |
+| getMountedBuildings | `out: Lektor<Building>` | `integer` | `obj:getMountedBuildings(out)` |
+| findAllFurnitureWithFunction | `out: Lektor<Building>, func: BuildingFunction` | `void` | `obj:findAllFurnitureWithFunction(out, func)` |
 | select | `` | `void` | `obj:select()` |
 | getBuildingDesignation | `` | `BuildingDesignation` | `obj:getBuildingDesignation()` |
 | addConstructionProgress | `amount: number` | `void` | `obj:addConstructionProgress(amount)` |
@@ -2940,20 +2945,22 @@
 | setPartVisible | `part: PhysicalEntity, on: boolean` | `void` | `obj:setPartVisible(part, on)` |
 | getAABB | `scale: number` | `Ogre::Aabb` | `obj:getAABB(scale)` |
 | setAABB | `aabb: Ogre::Aabb` | `void` | `obj:setAABB(aabb)` |
-| updateWorldAABB | `` | `void` | `obj:updateWorldAABB()` |
-| getPartMaterial | `matData: GameData, instanced: boolean, inside: boolean` | `Ogre::SharedPtr<Ogre::Material>` | `obj:getPartMaterial(matData, instanced, inside)` |
-| loadPartEntity | `to: PhysicsCollection, part: GameData, renderQueueGroup: integer, flags: integer, fromParent: GameData` | `PhysicalEntity` | `obj:loadPartEntity(to, part, renderQueueGroup, flags, fromParent)` |
-| loadEntity | `partData: GameData, renderQueueGroup: integer` | `void` | `obj:loadEntity(partData, renderQueueGroup)` |
-| loadInstances | `part: GameData, parent: PhysicalEntity` | `void` | `obj:loadInstances(part, parent)` |
-| findPhysicalEntity | `` | `PhysicalEntity` | `obj:findPhysicalEntity()` |
+| updateWorldAABB | `entity: Ogre::MovableObject` | `void` | `obj:updateWorldAABB(entity)` |
+| getPartMaterial | `matData: GameData, ent: Ogre::Entity, instanced: boolean, inside: boolean` | `Ogre::SharedPtr<Ogre::Material>` | `obj:getPartMaterial(matData, ent, instanced, inside)` |
+| loadPartEntity | `to: PhysicsCollection, part: GameData, parentNode: Ogre::SceneNode, renderQueueGroup: integer, flags: integer, fromParent: GameData` | `PhysicalEntity` | `obj:loadPartEntity(to, part, parentNode, renderQueueGroup, flags, fromParent)` |
+| loadEntity | `partData: GameData, parentNode: Ogre::SceneNode, renderQueueGroup: integer` | `Ogre::MovableObject` | `obj:loadEntity(partData, parentNode, renderQueueGroup)` |
+| loadInstances | `part: GameData, parent: PhysicalEntity, node: Ogre::SceneNode` | `void` | `obj:loadInstances(part, parent, node)` |
+| findPhysicalEntity | `obj: Ogre::MovableObject` | `PhysicalEntity` | `obj:findPhysicalEntity(obj)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getEntityMaterialName | `` | `string` | `Building.getEntityMaterialName()`<br>`obj:getEntityMaterialName()` |
-| getBuildingPartMaterial | `` | `Ogre::SharedPtr<Ogre::Material>` | `Building.getBuildingPartMaterial()`<br>`obj:getBuildingPartMaterial()` |
-| setBuildingPartMaterial | `` | `void` | `Building.setBuildingPartMaterial()`<br>`obj:setBuildingPartMaterial()` |
-| findPhysicalEntityInCollection | `` | `PhysicalEntity` | `Building.findPhysicalEntityInCollection()`<br>`obj:findPhysicalEntityInCollection()` |
+| getEntityMaterialName | `obj: Ogre::MovableObject` | `string` | `Building.getEntityMaterialName(obj)`<br>`obj:getEntityMaterialName(obj)` |
+| getBuildingPartMaterial | `data: GameData, coloured: boolean, instanced: boolean, inside: boolean, pos: Vector3` | `Ogre::SharedPtr<Ogre::Material>` | `Building.getBuildingPartMaterial(data, coloured, instanced, inside, pos)`<br>`obj:getBuildingPartMaterial(data, coloured, instanced, inside, pos)` |
+| setBuildingPartMaterial | `entity: Ogre::Entity, data: GameData, instanced: boolean, inside: boolean, pos: Vector3` | `void` | `Building.setBuildingPartMaterial(entity, data, instanced, inside, pos)`<br>`obj:setBuildingPartMaterial(entity, data, instanced, inside, pos)` |
+| findPhysicalEntityInCollection | `obj: Ogre::MovableObject, list: PhysicsCollection` | `PhysicalEntity` | `Building.findPhysicalEntityInCollection(obj, list)`<br>`obj:findPhysicalEntityInCollection(obj, list)` |
+| buildingContainsEntity | `obj: Ogre::MovableObject, list: PhysicsCollection` | `boolean` | `Building.buildingContainsEntity(obj, list)` |
+| selectParts | `partList: lightuserdata, parts: Lektor<GameData>` | `void` | `Building.selectParts(partList, parts)` |
 
 ### Inherited Members
 **From [`RootObject`](#rootobject):**
@@ -2998,17 +3005,17 @@
 | setup | `buildingdata: GameData` | `void` | `obj:setup(buildingdata)` |
 | getTotalMats | `` | `number` | `obj:getTotalMats()` |
 | getTotalMatsPresent | `` | `number` | `obj:getTotalMatsPresent()` |
-| getNeededMats | `` | `void` | `obj:getNeededMats()` |
+| getNeededMats | `out: Lektor<BuildMaterial>` | `BuildMaterial[]\|nil` | `obj:getNeededMats(out)` |
 | needsMat | `what: GameData` | `integer` | `obj:needsMat(what)` |
 | needMats | `` | `boolean` | `obj:needMats()` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getBuildingSpeedMultiplier | `` | `number` | `Building::ConstructionState.getBuildingSpeedMultiplier()`<br>`obj:getBuildingSpeedMultiplier()` |
-| getBuildingTimeInHours | `` | `number` | `Building::ConstructionState.getBuildingTimeInHours()`<br>`obj:getBuildingTimeInHours()` |
-| getBuildingSpeedMultiplier | `` | `number` | `Building::ConstructionState.getBuildingSpeedMultiplier()`<br>`obj:getBuildingSpeedMultiplier()` |
-| getBuildingTimeInHours | `` | `number` | `Building::ConstructionState.getBuildingTimeInHours()`<br>`obj:getBuildingTimeInHours()` |
+| getBuildingSpeedMultiplier | `data: GameData` | `number` | `Building::ConstructionState.getBuildingSpeedMultiplier(data)`<br>`obj:getBuildingSpeedMultiplier(data)` |
+| getBuildingTimeInHours | `data: GameData` | `number` | `Building::ConstructionState.getBuildingTimeInHours(data)`<br>`obj:getBuildingTimeInHours(data)` |
+| getBuildingSpeedMultiplier | `data: GameData` | `number` | `Building::ConstructionState.getBuildingSpeedMultiplier(data)`<br>`obj:getBuildingSpeedMultiplier(data)` |
+| getBuildingTimeInHours | `data: GameData` | `number` | `Building::ConstructionState.getBuildingTimeInHours(data)`<br>`obj:getBuildingTimeInHours(data)` |
 
 ## Building::ConstructionState::BuildMaterial
 **Header:** `extern/KenshiLib/Include/kenshi/Building/Building.h`
@@ -3181,7 +3188,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| compareBuildMaterials | `` | `boolean` | `BuildModeWindow.compareBuildMaterials()`<br>`obj:compareBuildMaterials()` |
+| compareBuildMaterials | `b1: GameData, b2: GameData` | `boolean` | `BuildModeWindow.compareBuildMaterials(b1, b2)`<br>`obj:compareBuildMaterials(b1, b2)` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -3283,7 +3290,7 @@
 | getFollowObject | `` | `hand` | `obj:getFollowObject()` |
 | isVisible [1] | `pos: Vector3, radius: number` | `boolean` | `obj:isVisible(pos, radius)` |
 | isVisible [2] | `pos: Vector3` | `boolean` | `obj:isVisible(pos)` |
-| restrictPosition | `` | `void` | `obj:restrictPosition()` |
+| restrictPosition | `objects: Lektor<Character>` | `void` | `obj:restrictPosition(objects)` |
 | intersectScreenEdge | `a: Vector3, b: Vector3, padding: number` | `integer, number` | `obj:intersectScreenEdge(a, b, padding)` |
 
 ## CampaignData
@@ -3811,7 +3818,7 @@
 | audioValue [2] | `name: char, value: char` | `void` | `obj:audioValue(name, value)` |
 | getPermajobName | `slot: integer` | `string` | `obj:getPermajobName(slot)` |
 | getAABB | `` | `Ogre::Aabb` | `obj:getAABB()` |
-| getAllAttackers | `` | `void` | `obj:getAllAttackers()` |
+| getAllAttackers | `` | `table` | `obj:getAllAttackers()` |
 | getCharacterMemoryTag [1] | `who: Character, mem: CharacterPerceptionTags_LongTerm` | `boolean` | `obj:getCharacterMemoryTag(who, mem)` |
 | getCharacterMemoryTag [2] | `who: Character, mem: CharacterPerceptionTags_ShortTerm` | `boolean` | `obj:getCharacterMemoryTag(who, mem)` |
 | hitByMeleeAttack [1] | `who: Character` | `void` | `obj:hitByMeleeAttack(who)` |
@@ -3821,9 +3828,9 @@
 | breakFollowOrderLoop | `start: hand` | `boolean` | `obj:breakFollowOrderLoop(start)` |
 | formationUpdateCallback | `pos: Vector3, target: hand, heading: Vector3, from: userdata` | `void` | `obj:formationUpdateCallback(pos, target, heading, from)` |
 | serialise | `container: GameDataContainer, refList: GameData, offset: userdata` | `GameSaveState` | `obj:serialise(container, refList, offset)` |
-| hasItemsFrom | `from: StorageBuilding` | `boolean` | `obj:hasItemsFrom(from)` |
+| hasItemsFrom | `from: StorageBuilding, allTheOnesWeHave: OgreUnorderedSet<GameData>` | `boolean` | `obj:hasItemsFrom(from, allTheOnesWeHave)` |
 | getLockpickChance | `victim: userdata` | `number` | `obj:getLockpickChance(victim)` |
-| debugIndicateCharacters | `` | `void` | `obj:debugIndicateCharacters()` |
+| debugIndicateCharacters | `list: Lektor<Character>` | `void` | `obj:debugIndicateCharacters(list)` |
 | iShotYou | `attacker: Character, poon: userdata, onPurpose: boolean` | `boolean` | `obj:iShotYou(attacker, poon, onPurpose)` |
 | _startStumble | `dir: CutDirection, damage: Damages, bodyPart: GameData, attacker: Character` | `void` | `obj:_startStumble(dir, damage, bodyPart, attacker)` |
 | getSquadMissionTarget | `` | `hand` | `obj:getSquadMissionTarget()` |
@@ -4018,8 +4025,8 @@
 | updateLiveObject | `` | `void` | `obj:updateLiveObject()` |
 | refreshCharacterPoses | `` | `void` | `obj:refreshCharacterPoses()` |
 | exportMeshes | `` | `void` | `obj:exportMeshes()` |
-| getCurrentHeadName | `` | `void` | `obj:getCurrentHeadName()` |
-| getCurrentAttachmentName | `slot: AttachSlot` | `void` | `obj:getCurrentAttachmentName(slot)` |
+| getCurrentHeadName | `` | `string` | `obj:getCurrentHeadName()` |
+| getCurrentAttachmentName | `slot: AttachSlot` | `string` | `obj:getCurrentAttachmentName(slot)` |
 | setCurrentHeadName | `index: integer` | `void` | `obj:setCurrentHeadName(index)` |
 | setCurrentAttachmentName | `slot: AttachSlot, index: integer` | `void` | `obj:setCurrentAttachmentName(slot, index)` |
 | nameChanged | `sender: MyGUI::EditBox` | `void` | `obj:nameChanged(sender)` |
@@ -4158,10 +4165,10 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| BuildStats | `` | `void` | `CharacterStatsWindow.BuildStats()`<br>`obj:BuildStats()` |
-| addStat | `` | `void` | `CharacterStatsWindow.addStat()`<br>`obj:addStat()` |
-| getStat | `type: StatsEnumerated` | `boolean\|integer` | `CharacterStatsWindow.getStat(type)`<br>`obj:getStat(type)` |
-| getStatById | `` | `boolean\|integer` | `CharacterStatsWindow.getStatById()`<br>`obj:getStatById()` |
+| BuildStats | `` | `void` | `CharacterStatsWindow.BuildStats()`<br>`obj.BuildStats()` |
+| addStat | `type: StatsEnumerated, id: string, name: string, active: boolean, description: string` | `void` | `CharacterStatsWindow.addStat(type, id, name, active, description)`<br>`obj:addStat(type, id, name, active, description)` |
+| getStat | `type: StatsEnumerated` | `nil\|{ active: boolean, description: string, id: string, name: string, type: integer }` | `CharacterStatsWindow.getStat(type)`<br>`obj:getStat(type)` |
+| getStatById | `id: string` | `nil\|{ active: boolean, description: string, id: string, name: string, type: integer }` | `CharacterStatsWindow.getStatById(id)`<br>`obj:getStatById(id)` |
 
 ### Inherited Members
 **From [`GUIWindow`](#guiwindow):**
@@ -4606,13 +4613,13 @@
 | _calculateBlockChance | `versus: number` | `number` | `obj:_calculateBlockChance(versus)` |
 | _recalculateStats | `` | `void` | `obj:_recalculateStats()` |
 | setEquippedWeaponSkill | `v: number` | `void` | `obj:setEquippedWeaponSkill(v)` |
-| printStealthStats | `` | `void` | `obj:printStealthStats()` |
-| printRunSpeedStatMax | `` | `void` | `obj:printRunSpeedStatMax()` |
+| printStealthStats | `` | `string` | `obj:printStealthStats()` |
+| printRunSpeedStatMax | `` | `string` | `obj:printRunSpeedStatMax()` |
 | formatWholeStatStringWithBonuses [1] | `base: integer, current: integer` | `string` | `obj:formatWholeStatStringWithBonuses(base, current)` |
 | formatWholeStatStringWithBonuses [2] | `stat: StatsEnumerated` | `string` | `obj:formatWholeStatStringWithBonuses(stat)` |
 | getStatRef | `what: StatsEnumerated` | `number` | `obj:getStatRef(what)` |
 | getMeleeAttackRef | `` | `number` | `obj:getMeleeAttackRef()` |
-| getPainAnim | `anatomyHit: GameData` | `void` | `obj:getPainAnim(anatomyHit)` |
+| getPainAnim | `anatomyHit: GameData` | `string` | `obj:getPainAnim(anatomyHit)` |
 | xpMelee | `what: CharStats::DeadTimeState, target: Character, damage: Damages` | `void` | `obj:xpMelee(what, target, damage)` |
 | getStealthTooltip | `dats: lektor<StringPair>` | `void` | `obj:getStealthTooltip(dats)` |
 | getAthleticsTooltip | `dats: lektor<StringPair>` | `void` | `obj:getAthleticsTooltip(dats)` |
@@ -4625,10 +4632,10 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getStatName | `what: StatsEnumerated` | `void` | `CharStats.getStatName(what)`<br>`obj:getStatName(what)` |
-| _convertWeaponWeightToBluntMultiplier | `` | `number` | `CharStats._convertWeaponWeightToBluntMultiplier()`<br>`obj:_convertWeaponWeightToBluntMultiplier()` |
-| _convertBluntMultiplierToWeaponWeight | `` | `number` | `CharStats._convertBluntMultiplierToWeaponWeight()`<br>`obj:_convertBluntMultiplierToWeaponWeight()` |
-| setupCombatTechniques | `` | `void` | `CharStats.setupCombatTechniques()`<br>`obj:setupCombatTechniques()` |
+| getStatName | `what: StatsEnumerated` | `string` | `CharStats.getStatName(what)`<br>`obj:getStatName(what)` |
+| _convertWeaponWeightToBluntMultiplier | `weaponWeight: number` | `number` | `CharStats._convertWeaponWeightToBluntMultiplier(weaponWeight)`<br>`obj:_convertWeaponWeightToBluntMultiplier(weaponWeight)` |
+| _convertBluntMultiplierToWeaponWeight | `blunt: number` | `number` | `CharStats._convertBluntMultiplierToWeaponWeight(blunt)`<br>`obj:_convertBluntMultiplierToWeaponWeight(blunt)` |
+| setupCombatTechniques | `` | `void` | `CharStats.setupCombatTechniques()`<br>`obj.setupCombatTechniques()` |
 
 ## CircleStateAI
 **Header:** `extern/KenshiLib/Include/kenshi/combat/CombatState.h`
@@ -4781,12 +4788,12 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| setup | `` | `void` | `CombatClass.setup()`<br>`obj:setup()` |
-| destroy | `` | `void` | `CombatClass.destroy()`<br>`obj:destroy()` |
-| getCombatEffect | `` | `GameData` | `CombatClass.getCombatEffect()`<br>`obj:getCombatEffect()` |
-| addEffect | `` | `void` | `CombatClass.addEffect()`<br>`obj:addEffect()` |
-| shiftEffects | `` | `void` | `CombatClass.shiftEffects()`<br>`obj:shiftEffects()` |
-| updateEffects | `` | `void` | `CombatClass.updateEffects()`<br>`obj:updateEffects()` |
+| setup | `` | `void` | `CombatClass.setup()`<br>`obj.setup()` |
+| destroy | `` | `void` | `CombatClass.destroy()`<br>`obj.destroy()` |
+| getCombatEffect | `attacker: Character, victim: Character, damage: Damages, hitType: HitMaterialType` | `GameData` | `CombatClass.getCombatEffect(attacker, victim, damage, hitType)`<br>`obj:getCombatEffect(attacker, victim, damage, hitType)` |
+| addEffect | `effectData: GameData, character: hand, boneName: string, position: Vector3, rotation: Quaternion` | `void` | `CombatClass.addEffect(effectData, character, boneName, position, rotation)`<br>`obj:addEffect(effectData, character, boneName, position, rotation)` |
+| shiftEffects | `shift: Vector3` | `void` | `CombatClass.shiftEffects(shift)`<br>`obj:shiftEffects(shift)` |
+| updateEffects | `` | `void` | `CombatClass.updateEffects()`<br>`obj.updateEffects()` |
 
 ## CombatClass::AttackSlotManager
 **Header:** `extern/KenshiLib/Include/kenshi/combat/CombatClass.h`
@@ -5281,7 +5288,7 @@
 | addFinishedCraftItem | `what: Item` | `void` | `obj:addFinishedCraftItem(what)` |
 | notifyCraftFailiure | `` | `void` | `obj:notifyCraftFailiure()` |
 | tryOperate | `h: hand` | `boolean` | `obj:tryOperate(h)` |
-| getAvailableCrafts | `` | `void` | `obj:getAvailableCrafts()` |
+| getAvailableCrafts | `out: LektorReadOnly<GameDataGroup>` | `void` | `obj:getAvailableCrafts(out)` |
 | _addCraft | `basedata: GameData, matdata: GameData, progress: number, crit: integer` | `CraftingItem` | `obj:_addCraft(basedata, matdata, progress, crit)` |
 | _removeCraft | `index: integer` | `void` | `obj:_removeCraft(index)` |
 | getCraft | `id: integer` | `CraftingItem` | `obj:getCraft(id)` |
@@ -5289,7 +5296,7 @@
 | predictCraftersBestWeapon | `who: hand, levelcap: integer` | `GameData` | `obj:predictCraftersBestWeapon(who, levelcap)` |
 | calculateCriticalChance | `smith: Character` | `number` | `obj:calculateCriticalChance(smith)` |
 | getCriticalSuccessWeapon | `normalWeaponLevel: integer` | `GameData` | `obj:getCriticalSuccessWeapon(normalWeaponLevel)` |
-| getItemsWeWantRidOf | `looting: boolean` | `void` | `obj:getItemsWeWantRidOf(looting)` |
+| getItemsWeWantRidOf | `out: Lektor<GameData>, looting: boolean` | `void` | `obj:getItemsWeWantRidOf(out, looting)` |
 | canHaveSomeOfThese | `these: GameData` | `boolean` | `obj:canHaveSomeOfThese(these)` |
 | setupFromData | `` | `void` | `obj:setupFromData()` |
 | updateOutput | `rate: number` | `void` | `obj:updateOutput(rate)` |
@@ -5301,7 +5308,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| playerManufacturerData | `` | `GameData` | `CraftingBuilding.playerManufacturerData()`<br>`obj:playerManufacturerData()` |
+| playerManufacturerData | `` | `GameData` | `CraftingBuilding.playerManufacturerData()`<br>`obj.playerManufacturerData()` |
 
 ### Inherited Members
 **From [`ProductionBuilding`](#productionbuilding):**
@@ -5323,7 +5330,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -5412,9 +5419,9 @@
 | getEquipPositionOffset | `` | `number` | `obj:getEquipPositionOffset()` |
 | destroyItemEntityCallback_Equipping | `` | `void` | `obj:destroyItemEntityCallback_Equipping()` |
 | setVisible | `on: boolean` | `void` | `obj:setVisible(on)` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
-| getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
-| createItemEntityCallback_Equipping | `` | `void` | `obj:createItemEntityCallback_Equipping()` |
+| getTooltipData1 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(lines)` |
+| getTooltipData2 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData2(lines)` |
+| createItemEntityCallback_Equipping | `ent: Ogre::Entity, node: Ogre::SceneNode` | `void` | `obj:createItemEntityCallback_Equipping(ent, node)` |
 
 ### Inherited Members
 **From [`Weapon`](#weapon):**
@@ -5579,7 +5586,7 @@
 | setTabEnabled | `id: integer, enabled: boolean` | `void` | `obj:setTabEnabled(id, enabled)` |
 | setLineText | `key: string, caption: string, category: integer, wordWrap: boolean, textAlign: string` | `DataPanelLine_Text` | `obj:setLineText(key, caption, category, wordWrap, textAlign)` |
 | setLineTextEditable | `key: string, text: string, category: integer, showKey: boolean, multiLine: boolean, textAlign: string, width: number` | `DataPanelLine_TextEditable` | `obj:setLineTextEditable(key, text, category, showKey, multiLine, textAlign, width)` |
-| setLines | `category: integer` | `void` | `obj:setLines(category)` |
+| setLines | `data: Lektor<StringPair>, category: integer` | `void` | `obj:setLines(data, category)` |
 | autoChangeSelectedObject | `obj: hand` | `void` | `obj:autoChangeSelectedObject(obj)` |
 | setObject | `obj: hand` | `void` | `obj:setObject(obj)` |
 | getCoords | `left: number, top: number, width: number, height: number` | `MyGUI::IntCoord` | `obj:getCoords(left, top, width, height)` |
@@ -5771,7 +5778,7 @@
 | refresh | `` | `void` | `obj:refresh()` |
 | cancel | `` | `void` | `obj:cancel()` |
 | createMe | `p: DatapanelGUI, vpos: number, lastLine: boolean` | `void` | `obj:createMe(p, vpos, lastLine)` |
-| getCommand | `` | `void` | `obj:getCommand()` |
+| getCommand | `` | `string` | `obj:getCommand()` |
 | clickButton | `sender: MyGUI::Widget` | `void` | `obj:clickButton(sender)` |
 
 ### Inherited Members
@@ -5976,12 +5983,12 @@
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| _createData | `` | `DialogLineData` | `obj:_createData()` |
+| _createData | `d: GameData` | `DialogLineData` | `obj:_createData(d)` |
 | initialise | `` | `void` | `obj:initialise()` |
-| save | `` | `void` | `obj:save()` |
-| load | `` | `void` | `obj:load()` |
+| save | `d: GameData` | `void` | `obj:save(d)` |
+| load | `d: GameData` | `void` | `obj:load(d)` |
 | newGameReset | `` | `void` | `obj:newGameReset()` |
-| getData | `` | `DialogLineData` | `obj:getData()` |
+| getData | `d: GameData` | `DialogLineData` | `obj:getData(d)` |
 
 ## DialogLineData
 **Header:** `extern/KenshiLib/Include/kenshi/Dialogue.h`
@@ -6210,7 +6217,7 @@
 | say [2] | `_text: string, line: DialogLineData` | `void` | `obj:say(_text, line)` |
 | replyClicked [1] | `index: string` | `void` | `obj:replyClicked(index)` |
 | replyClicked [2] | `index: integer` | `void` | `obj:replyClicked(index)` |
-| isAtTownOf | `` | `boolean` | `obj:isAtTownOf()` |
+| isAtTownOf | `arg1: Faction[]` | `boolean` | `obj:isAtTownOf(arg1)` |
 | resolveOverlappedSpeechBubbles | `` | `void` | `obj:resolveOverlappedSpeechBubbles()` |
 
 ## Dialogue::RepetitionCounter
@@ -6268,7 +6275,7 @@
 | setPosition [2] | `position: Vector3` | `void` | `obj:setPosition(position)` |
 | reset | `` | `void` | `obj:reset()` |
 | getAlpha | `` | `number` | `obj:getAlpha()` |
-| getRect | `` | `integer` | `obj:getRect()` |
+| getRect | `` | `{ height: integer, left: integer, top: integer, width: integer }` | `obj:getRect()` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -6413,7 +6420,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getUseableStuff`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isForSale`, `isFurniture`, `isFurnitureOrDoor`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setup`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -6531,8 +6538,8 @@
 | loadState | `saveSource: GameDataContainer, gamestate_faction: GameData` | `void` | `obj:loadState(saveSource, gamestate_faction)` |
 | saveState | `container: GameDataContainer, leveleditor: boolean` | `GameData` | `obj:saveState(container, leveleditor)` |
 | _activateUnloadedPlatoons | `` | `void` | `obj:_activateUnloadedPlatoons()` |
-| getCharactersInArea | `pos: Vector3, radius: number, standingOnly: boolean` | `void` | `obj:getCharactersInArea(pos, radius, standingOnly)` |
-| getSelectedObjects | `type: itemType, selectedOnly: boolean` | `void` | `obj:getSelectedObjects(type, selectedOnly)` |
+| getCharactersInArea | `out: Lektor<RootObject>, pos: Vector3, radius: number, standingOnly: boolean` | `void` | `obj:getCharactersInArea(out, pos, radius, standingOnly)` |
+| getSelectedObjects | `out: Lektor<RootObject>, type: itemType, selectedOnly: boolean` | `void` | `obj:getSelectedObjects(out, type, selectedOnly)` |
 | removeObject | `c: RootObject` | `void` | `obj:removeObject(c)` |
 | destroyObject | `c: RootObject` | `void` | `obj:destroyObject(c)` |
 | processKillList | `` | `void` | `obj:processKillList()` |
@@ -6546,10 +6553,10 @@
 | periodicUpdateMT | `` | `boolean` | `obj:periodicUpdateMT()` |
 | isThePlayer | `` | `boolean` | `obj:isThePlayer()` |
 | isNotARealFaction | `` | `boolean` | `obj:isNotARealFaction()` |
-| getName | `` | `void` | `obj:getName()` |
+| getName | `` | `string` | `obj:getName()` |
 | getNumPlatoons | `squadTemplate: GameData, tempsOnly: boolean, hometown: TownBase` | `integer` | `obj:getNumPlatoons(squadTemplate, tempsOnly, hometown)` |
 | getSquadThatOwns | `what: Building` | `Platoon` | `obj:getSquadThatOwns(what)` |
-| getAllActiveSquads | `` | `void` | `obj:getAllActiveSquads()` |
+| getAllActiveSquads | `` | `Lektor<Platoon>\|nil` | `obj:getAllActiveSquads()` |
 | getRoadPreference | `` | `number` | `obj:getRoadPreference()` |
 | isAntiSlavery | `` | `boolean` | `obj:isAntiSlavery()` |
 | getLawEnforcementFaction | `` | `Faction` | `obj:getLawEnforcementFaction()` |
@@ -6607,7 +6614,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | setNewLeader | `_a1: Character` | `void` | `obj:setNewLeader(_a1)` |
-| getEnemyMissionTargetList | `mission: GameData` | `void` | `obj:getEnemyMissionTargetList(mission)` |
+| getEnemyMissionTargetList | `out: Lektor<RootObject>, mission: GameData` | `void` | `obj:getEnemyMissionTargetList(out, mission)` |
 | getGUIData | `_a1: DatapanelGUI, cat: integer` | `void` | `obj:getGUIData(_a1, cat)` |
 
 ## FactionManager
@@ -6685,7 +6692,7 @@
 | affectReputation | `p: Faction, amount: number` | `void` | `obj:affectReputation(p, amount)` |
 | getRelationData | `p: Faction` | `FactionRelations::RelationData` | `obj:getRelationData(p)` |
 | getGUIData | `panel: DatapanelGUI, category: integer` | `void` | `obj:getGUIData(panel, category)` |
-| getRelationsData | `` | `void` | `obj:getRelationsData()` |
+| getRelationsData | `data: OgreUnorderedMap<Faction, number>` | `void` | `obj:getRelationsData(data)` |
 | checkStateCondition | `conditionName: DialogConditionEnum, compareBy: ComparisonEnum, val: integer, yourFaction: Faction` | `boolean` | `obj:checkStateCondition(conditionName, compareBy, val, yourFaction)` |
 
 ## FactionRelations::RelationData
@@ -6864,8 +6871,8 @@
 | getMyUnloadedAI | `who: Platoon` | `UnloadedPlatoonJob` | `obj:getMyUnloadedAI(who)` |
 | isBiomeHomeTerritory | `area: userdata` | `boolean` | `obj:isBiomeHomeTerritory(area)` |
 | getNearestTown | `p: Vector3` | `TownBase` | `obj:getNearestTown(p)` |
-| getTownsInBiome | `b: userdata` | `void` | `obj:getTownsInBiome(b)` |
-| getMyTownsWithEnoughFreePopulation | `popNeeded: integer` | `void` | `obj:getMyTownsWithEnoughFreePopulation(popNeeded)` |
+| getTownsInBiome | `out: Lektor<TownBase>, b: userdata` | `void` | `obj:getTownsInBiome(out, b)` |
+| getMyTownsWithEnoughFreePopulation | `out: Lektor<TownBase>, popNeeded: integer` | `void` | `obj:getMyTownsWithEnoughFreePopulation(out, popNeeded)` |
 | getActiveCampaign | `uniqueID: integer` | `CampaignInstance` | `obj:getActiveCampaign(uniqueID)` |
 | setup | `` | `void` | `obj:setup()` |
 | _createCampaignData | `dat: GameData` | `CampaignData` | `obj:_createCampaignData(dat)` |
@@ -6968,7 +6975,7 @@
 | loadFromSerialise | `stateList: GameSaveState` | `void` | `obj:loadFromSerialise(stateList)` |
 | getDirectionMarker | `currentPosition: Vector3` | `Vector3` | `obj:getDirectionMarker(currentPosition)` |
 | dontNeedWorkRightNow | `` | `boolean` | `obj:dontNeedWorkRightNow()` |
-| getFertilityMultiplier | `farmData: GameData` | `number` | `obj:getFertilityMultiplier(farmData)` |
+| getFertilityMultiplier | `resourceLevel: number, farmData: GameData` | `number` | `obj:getFertilityMultiplier(resourceLevel, farmData)` |
 | setupMaterial | `` | `void` | `obj:setupMaterial()` |
 | updateMaterial | `` | `void` | `obj:updateMaterial()` |
 | updatePlantInstance | `p: FarmBuilding::Plant` | `void` | `obj:updatePlantInstance(p)` |
@@ -6997,7 +7004,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -7125,9 +7132,9 @@
 | getDistanceToClosestCharacter | `enemies: boolean, allies: boolean, skip: hand` | `number` | `obj:getDistanceToClosestCharacter(enemies, allies, skip)` |
 | getOutOfTheWay | `caller: hand` | `void` | `obj:getOutOfTheWay(caller)` |
 | setCurrentPosition | `_pos: Vector3` | `void` | `obj:setCurrentPosition(_pos)` |
-| getRepulsionMagnitude | `repulsionPoint: Vector3, MAX_DISTANCE: number, distance: number` | `number` | `obj:getRepulsionMagnitude(repulsionPoint, MAX_DISTANCE, distance)` |
-| getRepulsionVector | `repulsionPoint: Vector3, MAX_DISTANCE: number, distance: number` | `Vector3` | `obj:getRepulsionVector(repulsionPoint, MAX_DISTANCE, distance)` |
-| clampRepulsionVectorTo90Degrees | `desiredDirection: Vector3, alwaysStrafe: boolean` | `Vector3` | `obj:clampRepulsionVectorTo90Degrees(desiredDirection, alwaysStrafe)` |
+| getRepulsionMagnitude | `mypos: table, repulsionPoint: Vector3, MAX_DISTANCE: number, distance: number` | `number` | `obj:getRepulsionMagnitude(mypos, repulsionPoint, MAX_DISTANCE, distance)` |
+| getRepulsionVector | `mypos: table, repulsionPoint: Vector3, MAX_DISTANCE: number, distance: number` | `Vector3` | `obj:getRepulsionVector(mypos, repulsionPoint, MAX_DISTANCE, distance)` |
+| clampRepulsionVectorTo90Degrees | `repulsionVector: table, desiredDirection: Vector3, alwaysStrafe: boolean` | `Vector3` | `obj:clampRepulsionVectorTo90Degrees(repulsionVector, desiredDirection, alwaysStrafe)` |
 | calculateCurrentRepulsionVector | `MAX_DISTANCE: number, desiredDirection: Vector3, skip: Character, includeEnemies: boolean, includeFriends: boolean, strafeOnly: boolean` | `Vector3` | `obj:calculateCurrentRepulsionVector(MAX_DISTANCE, desiredDirection, skip, includeEnemies, includeFriends, strafeOnly)` |
 | getSensoryData | `` | `SensoryData` | `obj:getSensoryData()` |
 
@@ -7206,7 +7213,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| clearStaticData | `` | `void` | `FoliageSystem.clearStaticData()`<br>`obj:clearStaticData()` |
+| clearStaticData | `` | `void` | `FoliageSystem.clearStaticData()`<br>`obj.clearStaticData()` |
 
 ## FoliageSystem::EntData
 **Header:** `extern/KenshiLib/Include/kenshi/ResourceLoader.h`
@@ -7375,7 +7382,7 @@
 | createFloatingImage | `image: string, top: number, left: number, width: number, height: number, layer: string` | `MyGUI::Window` | `obj:createFloatingImage(image, top, left, width, height, layer)` |
 | createFloatingImageAbs | `image: string, top: number, left: number, width: number, height: number, layer: string` | `MyGUI::Window` | `obj:createFloatingImageAbs(image, top, left, width, height, layer)` |
 | createFloatingProgressBar | `` | `FloatingProgressBar` | `obj:createFloatingProgressBar()` |
-| createScreenLabel | `text: string, textSize: ScreenLabel::LabelSize, risingSpeed: ScreenLabel::RisingSpeed` | `ScreenLabel` | `obj:createScreenLabel(text, textSize, risingSpeed)` |
+| createScreenLabel | `text: string, textColour: MyGUI::Colour, textSize: ScreenLabel::LabelSize, risingSpeed: ScreenLabel::RisingSpeed` | `ScreenLabel` | `obj:createScreenLabel(text, textColour, textSize, risingSpeed)` |
 | createScreenLabelD | `text: string, time: number` | `lightuserdata` | `obj:createScreenLabelD(text, time)` |
 | showCharacterStatsWindow | `owner: hand` | `void` | `obj:showCharacterStatsWindow(owner)` |
 | closeCharacterStatsWindow | `owner: hand` | `void` | `obj:closeCharacterStatsWindow(owner)` |
@@ -7404,7 +7411,7 @@
 | toggleInventory | `owner: hand, parentInv: InventoryGUI, attached: boolean` | `InventoryGUI` | `obj:toggleInventory(owner, parentInv, attached)` |
 | widgetHasMouse | `w: userdata` | `boolean` | `obj:widgetHasMouse(w)` |
 | destroyWidget | `w: userdata` | `void` | `obj:destroyWidget(w)` |
-| getDataLineColor | `actualVal: integer, normalVal: integer` | `void` | `obj:getDataLineColor(actualVal, normalVal)` |
+| getDataLineColor | `actualVal: integer, normalVal: integer` | `string` | `obj:getDataLineColor(actualVal, normalVal)` |
 | addScreenLabel | `label: ScreenLabelInterface` | `void` | `obj:addScreenLabel(label)` |
 | keepWindownOnScreen | `win: userdata` | `void` | `obj:keepWindownOnScreen(win)` |
 | setInventoryPosition | `owner: hand, inventory: InventoryGUI` | `void` | `obj:setInventoryPosition(owner, inventory)` |
@@ -7433,13 +7440,13 @@
 | createEditBoxAbs [2] | `parent: MyGUI::Widget, top: integer, left: integer, width: integer, height: integer, name: string, multiLine: boolean` | `MyGUI::EditBox` | `obj:createEditBoxAbs(parent, top, left, width, height, name, multiLine)` |
 | createScrollBarAbs | `parent: MyGUI::Widget, top: integer, left: integer, width: integer, height: integer, range: integer, value: integer` | `MyGUI::ScrollBar` | `obj:createScrollBarAbs(parent, top, left, width, height, range, value)` |
 | createListbox | `parent: MyGUI::Window, top: number, left: number, width: number, height: number` | `MyGUI::ListBox` | `obj:createListbox(parent, top, left, width, height)` |
-| setup | `` | `void` | `obj:setup()` |
-| showCharacterEditor | `mode: CharacterEditMode, races: userdata` | `void` | `obj:showCharacterEditor(mode, races)` |
+| setup | `mRoot: Ogre::Root, window: Ogre::RenderWindow` | `void` | `obj:setup(mRoot, window)` |
+| showCharacterEditor | `characters: Lektor<Character>, mode: CharacterEditMode, races: userdata` | `void` | `obj:showCharacterEditor(characters, mode, races)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| changeFontSize | `` | `void` | `ForgottenGUI.changeFontSize()`<br>`obj:changeFontSize()` |
+| changeFontSize | `` | `void` | `ForgottenGUI.changeFontSize()`<br>`obj.changeFontSize()` |
 
 ## Formation
 **Header:** `extern/KenshiLib/Include/kenshi/CharMovement.h`
@@ -7502,8 +7509,8 @@
 | limitInputsOutputRate | `rate: number` | `boolean, number` | `obj:limitInputsOutputRate(rate)` |
 | getGUIData | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIData(datapanel, category)` |
 | getInputValue | `item: Item` | `number` | `obj:getInputValue(item)` |
-| getResourcesNeededBecauseNotFull | `` | `void` | `obj:getResourcesNeededBecauseNotFull()` |
-| getResourcesNeededBecauseEmpty | `` | `void` | `obj:getResourcesNeededBecauseEmpty()` |
+| getResourcesNeededBecauseNotFull | `out: Lektor<GameData>` | `void` | `obj:getResourcesNeededBecauseNotFull(out)` |
+| getResourcesNeededBecauseEmpty | `out: Lektor<GameData>` | `void` | `obj:getResourcesNeededBecauseEmpty(out)` |
 | canHaveSomeOfThese | `input: GameData` | `boolean` | `obj:canHaveSomeOfThese(input)` |
 | incinerate | `line: DataPanelLine` | `void` | `obj:incinerate(line)` |
 | operate | `stats: Character, amount: number` | `void` | `obj:operate(stats, amount)` |
@@ -7529,7 +7536,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -7635,7 +7642,7 @@
 | getListSize | `n: string` | `integer` | `obj:getListSize(n)` |
 | listExists | `n: string` | `boolean` | `obj:listExists(n)` |
 | listExistsAndNotEmpty | `n: string` | `boolean` | `obj:listExistsAndNotEmpty(n)` |
-| getAllFromList | `n: string` | `void` | `obj:getAllFromList(n)` |
+| getAllFromList | `n: string, list: Lektor<string>` | `void` | `obj:getAllFromList(n, list)` |
 | getReferenceList | `listname: string` | `Ogre::vector<GameDataReference>::type` | `obj:getReferenceList(listname)` |
 | getReferenceListIfExists | `listname: string` | `Ogre::vector<GameDataReference>::type` | `obj:getReferenceListIfExists(listname)` |
 | _getReferenceList_nonConst | `listname: string` | `Ogre::vector<GameDataReference>::type` | `obj:_getReferenceList_nonConst(listname)` |
@@ -7723,15 +7730,15 @@
 | addNewData | `dat: GameData, dat: string` | `void` | `obj:addNewData(dat, dat)` |
 | getData [1] | `sid: string, category: integer` | `GameData` | `obj:getData(sid, category)` |
 | getData [2] | `id: integer, category: integer` | `GameData` | `obj:getData(id, category)` |
-| getDataOfType | `type: itemType` | `void` | `obj:getDataOfType(type)` |
+| getDataOfType | `list: Lektor<GameData>, type: itemType` | `void` | `obj:getDataOfType(list, type)` |
 | _getAllData | `` | `ogre_unordered_map<int, GameData*>::type` | `obj:_getAllData()` |
 | loadGameDataReturn | `file: string, isActive: boolean, readOnly: boolean, moreData: Serialisable` | `boolean` | `obj:loadGameDataReturn(file, isActive, readOnly, moreData)` |
 | load | `filename: string, modName: string, modIndex: integer, moreData: Serialisable, keepDeletedInstances: boolean` | `boolean` | `obj:load(filename, modName, modIndex, moreData, keepDeletedInstances)` |
 | save | `filename: string, moreData: Serialisable` | `boolean` | `obj:save(filename, moreData)` |
 | flushKillList | `` | `void` | `obj:flushKillList()` |
-| destroyHomelessData | `` | `void` | `obj:destroyHomelessData()` |
-| findAllDataThatReferencesThis | `what: GameData, ofType: itemType, listname: string` | `void` | `obj:findAllDataThatReferencesThis(what, ofType, listname)` |
-| _addToKillList | `` | `void` | `obj:_addToKillList()` |
+| destroyHomelessData | `dat: GameData` | `void` | `obj:destroyHomelessData(dat)` |
+| findAllDataThatReferencesThis | `out: Lektor<GameData>, what: GameData, ofType: itemType, listname: string` | `void` | `obj:findAllDataThatReferencesThis(out, what, ofType, listname)` |
+| _addToKillList | `d: GameData` | `void` | `obj:_addToKillList(d)` |
 
 ## GameDataCopyStandalone
 **Header:** `extern/KenshiLib/Include/kenshi/GameData.h`
@@ -7810,7 +7817,7 @@
 | getMapSector | `x: integer, y: integer` | `GameData` | `obj:getMapSector(x, y)` |
 | updateDatasOfType | `fromcontainer: GameDataContainer, type: itemType, isMod: boolean` | `void` | `obj:updateDatasOfType(fromcontainer, type, isMod)` |
 | updateData | `from: GameData, isMod: boolean` | `void` | `obj:updateData(from, isMod)` |
-| getBuildings | `category: string` | `void` | `obj:getBuildings(category)` |
+| getBuildings | `list: Lektor<GameData>, category: string` | `void` | `obj:getBuildings(list, category)` |
 
 ### Inherited Members
 **From [`GameDataContainer`](#gamedatacontainer):**
@@ -8002,9 +8009,9 @@
 | getModsListFromConfig | `` | `lektor<ModInfo*>` | `obj:getModsListFromConfig()` |
 | getAllModsList | `` | `lektor<ModInfo*>` | `obj:getAllModsList()` |
 | getModLeveldataFolder | `modName: string` | `string` | `obj:getModLeveldataFolder(modName)` |
-| getObjectsWithinSphere | `spherePos: Vector3, radius: number, type: itemType, maxNumber: integer, skip: RootObject` | `void` | `obj:getObjectsWithinSphere(spherePos, radius, type, maxNumber, skip)` |
-| getCharactersWithinSphere | `spherePos: Vector3, farRadius: number, nearRadius: number, always: number, maxFar: integer, maxNear: integer, skip: RootObject` | `void` | `obj:getCharactersWithinSphere(spherePos, farRadius, nearRadius, always, maxFar, maxNear, skip)` |
-| getObjectsWithinBox | `pos: Vector3, size: Vector3, rot: Quaternion, type: itemType, maxNumber: integer, skip: RootObject` | `void` | `obj:getObjectsWithinBox(pos, size, rot, type, maxNumber, skip)` |
+| getObjectsWithinSphere | `results: Lektor<RootObject>, spherePos: Vector3, radius: number, type: itemType, maxNumber: integer, skip: RootObject` | `void` | `obj:getObjectsWithinSphere(results, spherePos, radius, type, maxNumber, skip)` |
+| getCharactersWithinSphere | `results: Lektor<RootObject>, spherePos: Vector3, farRadius: number, nearRadius: number, always: number, maxFar: integer, maxNear: integer, skip: RootObject` | `void` | `obj:getCharactersWithinSphere(results, spherePos, farRadius, nearRadius, always, maxFar, maxNear, skip)` |
+| getObjectsWithinBox | `results: Lektor<RootObject>, pos: Vector3, size: Vector3, rot: Quaternion, type: itemType, maxNumber: integer, skip: RootObject` | `void` | `obj:getObjectsWithinBox(results, pos, size, rot, type, maxNumber, skip)` |
 | getCharacterUpdateList | `` | `ogre_unordered_set<Character*>::type` | `obj:getCharacterUpdateList()` |
 | sysMessage | `m: GameWorld::SysMessage` | `void` | `obj:sysMessage(m)` |
 | sysMessageUrgent | `m: GameWorld::SysMessage` | `void` | `obj:sysMessageUrgent(m)` |
@@ -8111,7 +8118,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDefaultTask`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getDoorLock`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIData`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getMouseCursor`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getReachRange`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasDoorLock`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isBroken`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `needsUpdate`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setAABB`, `setBroken`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -8209,7 +8216,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -8514,7 +8521,7 @@
 | isNull | `` | `boolean` | `obj:isNull()` |
 | isValid | `` | `boolean` | `obj:isValid()` |
 | canCastToRootObject | `` | `boolean` | `obj:canCastToRootObject()` |
-| squadMatch | `` | `boolean` | `obj:squadMatch()` |
+| squadMatch | `h: hand` | `boolean` | `obj:squadMatch(h)` |
 
 ## HandleContainerList
 **Header:** `extern/KenshiLib/Include/kenshi/HandleManager.h`
@@ -8824,24 +8831,24 @@
 | setXYZ [1] | `v: number` | `void` | `obj:setXYZ(v)` |
 | setXYZ [2] | `xyz: hkVector4f` | `void` | `obj:setXYZ(xyz)` |
 | setXYZ_0 | `xyz: hkVector4f` | `void` | `obj:setXYZ_0(xyz)` |
-| equals3 | `epsilon: number` | `boolean` | `obj:equals3(epsilon)` |
-| setAbs | `` | `void` | `obj:setAbs()` |
-| setMin | `` | `void` | `obj:setMin()` |
-| setMax | `` | `void` | `obj:setMax()` |
-| setClamped | `` | `void` | `obj:setClamped()` |
-| setClampedZeroOne | `` | `void` | `obj:setClampedZeroOne()` |
-| setReciprocal | `` | `void` | `obj:setReciprocal()` |
-| setSqrt | `` | `void` | `obj:setSqrt()` |
-| setSqrtInverse | `` | `void` | `obj:setSqrtInverse()` |
-| setSelect | `comp: hkVector4fComparison` | `void` | `obj:setSelect(comp)` |
+| equals3 | `v: hkVector4f, epsilon: number` | `boolean` | `obj:equals3(v, epsilon)` |
+| setAbs | `v: hkVector4f` | `void` | `obj:setAbs(v)` |
+| setMin | `a: hkVector4f, b: hkVector4f` | `void` | `obj:setMin(a, b)` |
+| setMax | `a: hkVector4f, b: hkVector4f` | `void` | `obj:setMax(a, b)` |
+| setClamped | `a: hkVector4f, minVal: hkVector4f, maxVal: hkVector4f` | `void` | `obj:setClamped(a, minVal, maxVal)` |
+| setClampedZeroOne | `a: hkVector4f` | `void` | `obj:setClampedZeroOne(a)` |
+| setReciprocal | `a: hkVector4f` | `void` | `obj:setReciprocal(a)` |
+| setSqrt | `a: hkVector4f` | `void` | `obj:setSqrt(a)` |
+| setSqrtInverse | `a: hkVector4f` | `void` | `obj:setSqrtInverse(a)` |
+| setSelect | `comp: hkVector4fComparison, trueValue: hkVector4f, falseValue: hkVector4f` | `void` | `obj:setSelect(comp, trueValue, falseValue)` |
 | zeroIfFalse | `comp: hkVector4fComparison` | `void` | `obj:zeroIfFalse(comp)` |
 | zeroIfTrue | `comp: hkVector4fComparison` | `void` | `obj:zeroIfTrue(comp)` |
-| less | `` | `hkVector4fComparison` | `obj:less()` |
-| lessEqual | `` | `hkVector4fComparison` | `obj:lessEqual()` |
-| greater | `` | `hkVector4fComparison` | `obj:greater()` |
-| greaterEqual | `` | `hkVector4fComparison` | `obj:greaterEqual()` |
-| equal | `` | `hkVector4fComparison` | `obj:equal()` |
-| notEqual | `` | `hkVector4fComparison` | `obj:notEqual()` |
+| less | `a: hkVector4f` | `hkVector4fComparison` | `obj:less(a)` |
+| lessEqual | `a: hkVector4f` | `hkVector4fComparison` | `obj:lessEqual(a)` |
+| greater | `a: hkVector4f` | `hkVector4fComparison` | `obj:greater(a)` |
+| greaterEqual | `a: hkVector4f` | `hkVector4fComparison` | `obj:greaterEqual(a)` |
+| equal | `a: hkVector4f` | `hkVector4fComparison` | `obj:equal(a)` |
+| notEqual | `a: hkVector4f` | `hkVector4fComparison` | `obj:notEqual(a)` |
 | lessZero | `` | `hkVector4fComparison` | `obj:lessZero()` |
 | lessEqualZero | `` | `hkVector4fComparison` | `obj:lessEqualZero()` |
 | greaterZero | `` | `hkVector4fComparison` | `obj:greaterZero()` |
@@ -8857,8 +8864,8 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getZero | `` | `void` | `hkVector4f.getZero()`<br>`obj:getZero()` |
-| getConstant | `vectorConstant: hkVectorConstant` | `void` | `hkVector4f.getConstant(vectorConstant)`<br>`obj:getConstant(vectorConstant)` |
+| getZero | `` | `hkVector4f` | `hkVector4f.getZero()`<br>`obj.getZero()` |
+| getConstant | `vectorConstant: hkVectorConstant` | `hkVector4f` | `hkVector4f.getConstant(vectorConstant)`<br>`obj:getConstant(vectorConstant)` |
 | operator_new | `` | `void*` | `hkVector4f.operator_new()`<br>`obj:operator_new()` |
 | operator_delete | `arg1: hkVector4f` | `void` | `hkVector4f.operator_delete(arg1)`<br>`obj:operator_delete(arg1)` |
 
@@ -8882,17 +8889,17 @@
 | getMask [1] | `m: Mask` | `Mask` | `obj:getMask(m)` |
 | getMask [2] | `` | `Mask` | `obj:getMask()` |
 | set | `m: integer` | `void` | `obj:set(m)` |
-| setAnd | `` | `void` | `obj:setAnd()` |
-| setAndNot | `` | `void` | `obj:setAndNot()` |
-| setXor | `` | `void` | `obj:setXor()` |
-| setOr | `` | `void` | `obj:setOr()` |
-| setNot | `` | `void` | `obj:setNot()` |
-| setSelect | `` | `void` | `obj:setSelect()` |
+| setAnd | `a: hkVector4fComparison, b: hkVector4fComparison` | `void` | `obj:setAnd(a, b)` |
+| setAndNot | `a: hkVector4fComparison, b: hkVector4fComparison` | `void` | `obj:setAndNot(a, b)` |
+| setXor | `a: hkVector4fComparison, b: hkVector4fComparison` | `void` | `obj:setXor(a, b)` |
+| setOr | `a: hkVector4fComparison, b: hkVector4fComparison` | `void` | `obj:setOr(a, b)` |
+| setNot | `a: hkVector4fComparison` | `void` | `obj:setNot(a)` |
+| setSelect | `comp: hkVector4fComparison, trueValue: hkVector4fComparison, falseValue: hkVector4fComparison` | `void` | `obj:setSelect(comp, trueValue, falseValue)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getMaskForComponent | `` | `integer` | `hkVector4fComparison.getMaskForComponent()`<br>`obj:getMaskForComponent()` |
+| getMaskForComponent | `i: integer` | `integer` | `hkVector4fComparison.getMaskForComponent(i)`<br>`obj:getMaskForComponent(i)` |
 
 ### Constructors
 | Lua Name | Arguments | Return Type | Example |
@@ -9052,8 +9059,8 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getModIndex [1] | `` | `integer` | `InstanceID.getModIndex()`<br>`obj:getModIndex()` |
-| getModIndex [2] | `s: string` | `integer` | `InstanceID.getModIndex(s)`<br>`obj:getModIndex(s)` |
+| getModIndex [1] | `` | `integer` | `InstanceID.getModIndex()`<br>`obj.getModIndex()` |
+| getModIndex [2] | `s: string` | `integer` | `InstanceID.getModIndex(s)`<br>`obj.getModIndex(s)` |
 
 ## InteriorModeButtonWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InteriorModeButtonWindow.h`
@@ -9121,7 +9128,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| wasTheInteriorLoadedFromASave | `` | `boolean` | `InteriorModeButtonWindow.wasTheInteriorLoadedFromASave()`<br>`obj:wasTheInteriorLoadedFromASave()` |
+| wasTheInteriorLoadedFromASave | `interior: lightuserdata` | `boolean` | `InteriorModeButtonWindow.wasTheInteriorLoadedFromASave(interior)`<br>`obj:wasTheInteriorLoadedFromASave(interior)` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -9204,21 +9211,21 @@
 | loadFrom [2] | `state: GameSaveState` | `void` | `obj:loadFrom(state)` |
 | fillFromVendorList [1] | `vendorData: GameData, f: Faction` | `void` | `obj:fillFromVendorList(vendorData, f)` |
 | fillFromVendorList [2] | `vendorlistList: lektor<GameData*>, f: Faction` | `void` | `obj:fillFromVendorList(vendorlistList, f)` |
-| getAllSectionsOfType | `type: AttachSlot` | `void` | `obj:getAllSectionsOfType(type)` |
+| getAllSectionsOfType | `out: Lektor<InventorySection>, type: AttachSlot` | `void` | `obj:getAllSectionsOfType(out, type)` |
 | getAllSections | `` | `lektor<InventorySection*>` | `obj:getAllSections()` |
-| getExcessLoot | `me: hand, justAsking: boolean` | `boolean` | `obj:getExcessLoot(me, justAsking)` |
-| getResourceItems | `buildingMatsToo: boolean` | `void` | `obj:getResourceItems(buildingMatsToo)` |
+| getExcessLoot | `me: hand, out: Lektor<Item>, justAsking: boolean` | `boolean` | `obj:getExcessLoot(me, out, justAsking)` |
+| getResourceItems | `out: OgreUnorderedSet<GameData>, buildingMatsToo: boolean` | `void` | `obj:getResourceItems(out, buildingMatsToo)` |
 | getNumItems [1] | `itemType: GameData` | `integer` | `obj:getNumItems(itemType)` |
 | getNumItems [2] | `` | `integer` | `obj:getNumItems()` |
 | hasItem [1] | `item: GameData, quantity: integer` | `boolean` | `obj:hasItem(item, quantity)` |
 | hasItem [2] | `item: Item` | `boolean` | `obj:hasItem(item)` |
-| getAllStolenItems | `includeUnknown: boolean` | `void` | `obj:getAllStolenItems(includeUnknown)` |
-| getAllItemsOfType | `ty: itemType, skipEquipped: boolean` | `void` | `obj:getAllItemsOfType(ty, skipEquipped)` |
-| getEquippedWeapons | `` | `void` | `obj:getEquippedWeapons()` |
-| getEquippedArmour | `` | `void` | `obj:getEquippedArmour()` |
+| getAllStolenItems | `all: Lektor<Item>, includeUnknown: boolean` | `void` | `obj:getAllStolenItems(all, includeUnknown)` |
+| getAllItemsOfType | `all: Lektor<Item>, ty: itemType, skipEquipped: boolean` | `void` | `obj:getAllItemsOfType(all, ty, skipEquipped)` |
+| getEquippedWeapons | `all: Lektor<Item>` | `void` | `obj:getEquippedWeapons(all)` |
+| getEquippedArmour | `all: Lektor<Item>` | `void` | `obj:getEquippedArmour(all)` |
 | takeItem_EntireStack [1] | `what: Item` | `boolean` | `obj:takeItem_EntireStack(what)` |
 | takeItem_EntireStack [2] | `item: GameData` | `Item` | `obj:takeItem_EntireStack(item)` |
-| getAllItemsWithFunction | `type: ItemFunction` | `void` | `obj:getAllItemsWithFunction(type)` |
+| getAllItemsWithFunction | `out: Lektor<Item>, type: ItemFunction` | `void` | `obj:getAllItemsWithFunction(out, type)` |
 | getBestItemWithLowestCharges [1] | `what: GameData` | `Item` | `obj:getBestItemWithLowestCharges(what)` |
 | getBestItemWithLowestCharges [2] | `type: ItemFunction` | `Item` | `obj:getBestItemWithLowestCharges(type)` |
 | getAllItems | `` | `lektor<Item*>` | `obj:getAllItems()` |
@@ -9297,12 +9304,12 @@
 | getSection [2] | `sect: InventorySectionGUI` | `InventorySection` | `obj:getSection(sect)` |
 | getWindowCoord | `` | `MyGUI::IntCoord` | `obj:getWindowCoord()` |
 | autoChangeSelectedObject | `obj: hand` | `void` | `obj:autoChangeSelectedObject(obj)` |
-| placeItemFromMouse | `sectionName: string` | `boolean` | `obj:placeItemFromMouse(sectionName)` |
+| placeItemFromMouse | `sectionName: string, mousePos: MyGUI::IntPoint` | `boolean` | `obj:placeItemFromMouse(sectionName, mousePos)` |
 | autoArrangeButton | `sender: userdata` | `void` | `obj:autoArrangeButton(sender)` |
 | openBackpackButton | `sender: userdata` | `void` | `obj:openBackpackButton(sender)` |
 | openLimbsInterface | `sender: userdata` | `void` | `obj:openLimbsInterface(sender)` |
 | windowButtonPressed | `widget: userdata, name: string` | `void` | `obj:windowButtonPressed(widget, name)` |
-| fencingConfirmation | `item: Item, thief: RootObject, fence: Character, sectionName: string` | `boolean` | `obj:fencingConfirmation(item, thief, fence, sectionName)` |
+| fencingConfirmation | `item: Item, thief: RootObject, fence: Character, sectionName: string, mouse: MyGUI::IntPoint` | `boolean` | `obj:fencingConfirmation(item, thief, fence, sectionName, mouse)` |
 | getTrader1Trader2 | `` | `InventoryGUI` | `obj:getTrader1Trader2()` |
 | sectionMouseButtonPressed | `sender: MyGUI::Widget, left: integer, top: integer, id: MyGUI::MouseButton` | `void` | `obj:sectionMouseButtonPressed(sender, left, top, id)` |
 | sectionMouseButtonReleased | `sender: MyGUI::Widget, left: integer, top: integer, id: MyGUI::MouseButton` | `void` | `obj:sectionMouseButtonReleased(sender, left, top, id)` |
@@ -9312,18 +9319,18 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| setTradingTown | `` | `void` | `InventoryGUI.setTradingTown()`<br>`obj:setTradingTown()` |
-| getTradingTown | `` | `Town` | `InventoryGUI.getTradingTown()`<br>`obj:getTradingTown()` |
-| clearTradePartners | `` | `void` | `InventoryGUI.clearTradePartners()`<br>`obj:clearTradePartners()` |
-| getNPCTrader | `` | `Character` | `InventoryGUI.getNPCTrader()`<br>`obj:getNPCTrader()` |
-| isTradingForMoney_static | `` | `RootObject` | `InventoryGUI.isTradingForMoney_static()`<br>`obj:isTradingForMoney_static()` |
-| isTradingAndStealing_static | `` | `RootObject` | `InventoryGUI.isTradingAndStealing_static()`<br>`obj:isTradingAndStealing_static()` |
-| getTraderPriceMultiplier | `` | `number` | `InventoryGUI.getTraderPriceMultiplier()`<br>`obj:getTraderPriceMultiplier()` |
-| canDropMouseItemWithoutPaying | `` | `boolean` | `InventoryGUI.canDropMouseItemWithoutPaying()`<br>`obj:canDropMouseItemWithoutPaying()` |
-| removeTradePartner | `` | `void` | `InventoryGUI.removeTradePartner()`<br>`obj:removeTradePartner()` |
-| addTradePartner | `` | `void` | `InventoryGUI.addTradePartner()`<br>`obj:addTradePartner()` |
-| lockedItemCheck | `` | `boolean` | `InventoryGUI.lockedItemCheck()`<br>`obj:lockedItemCheck()` |
-| makeIconForItem | `` | `InventoryIcon` | `InventoryGUI.makeIconForItem()`<br>`obj:makeIconForItem()` |
+| setTradingTown | `town: hand` | `void` | `InventoryGUI.setTradingTown(town)`<br>`obj:setTradingTown(town)` |
+| getTradingTown | `` | `Town` | `InventoryGUI.getTradingTown()`<br>`obj.getTradingTown()` |
+| clearTradePartners | `` | `void` | `InventoryGUI.clearTradePartners()`<br>`obj.clearTradePartners()` |
+| getNPCTrader | `` | `Character` | `InventoryGUI.getNPCTrader()`<br>`obj.getNPCTrader()` |
+| isTradingForMoney_static | `` | `RootObject` | `InventoryGUI.isTradingForMoney_static()`<br>`obj.isTradingForMoney_static()` |
+| isTradingAndStealing_static | `` | `RootObject` | `InventoryGUI.isTradingAndStealing_static()`<br>`obj.isTradingAndStealing_static()` |
+| getTraderPriceMultiplier | `` | `number` | `InventoryGUI.getTraderPriceMultiplier()`<br>`obj.getTraderPriceMultiplier()` |
+| canDropMouseItemWithoutPaying | `cameFrom: InventoryGUI` | `boolean` | `InventoryGUI.canDropMouseItemWithoutPaying(cameFrom)`<br>`obj:canDropMouseItemWithoutPaying(cameFrom)` |
+| removeTradePartner | `_tradewith: InventoryGUI` | `void` | `InventoryGUI.removeTradePartner(_tradewith)`<br>`obj:removeTradePartner(_tradewith)` |
+| addTradePartner | `_tradewith: InventoryGUI, payment: boolean, canDrop: boolean, isPlayer: boolean, who: hand` | `void` | `InventoryGUI.addTradePartner(_tradewith, payment, canDrop, isPlayer, who)`<br>`obj:addTradePartner(_tradewith, payment, canDrop, isPlayer, who)` |
+| lockedItemCheck | `item: LockedArmour` | `boolean` | `InventoryGUI.lockedItemCheck(item)`<br>`obj:lockedItemCheck(item)` |
+| makeIconForItem | `item: Item, x: integer, y: integer` | `InventoryIcon` | `InventoryGUI.makeIconForItem(item, x, y)`<br>`obj:makeIconForItem(item, x, y)` |
 
 ### Inherited Members
 **From [`GUIWindow`](#guiwindow):**
@@ -9375,7 +9382,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| ShowMessage | `` | `void` | `InventoryGUI::TradeResult.ShowMessage()`<br>`obj:ShowMessage()` |
+| ShowMessage | `value: integer` | `void` | `InventoryGUI::TradeResult.ShowMessage(value)`<br>`obj:ShowMessage(value)` |
 
 ## InventoryIcon
 **Header:** `extern/KenshiLib/Include/kenshi/gui/InventoryGUI.h`
@@ -9402,9 +9409,9 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| createIconImage | `` | `iVector2` | `InventoryIcon.createIconImage()`<br>`obj:createIconImage()` |
-| getItemSize | `` | `integer, integer` | `InventoryIcon.getItemSize()`<br>`obj:getItemSize()` |
-| getItemPosition | `` | `integer, integer` | `InventoryIcon.getItemPosition()`<br>`obj:getItemPosition()` |
+| createIconImage | `item: Item` | `iVector2` | `InventoryIcon.createIconImage(item)`<br>`obj:createIconImage(item)` |
+| getItemSize | `itemData: GameData` | `integer, integer` | `InventoryIcon.getItemSize(itemData)`<br>`obj:getItemSize(itemData)` |
+| getItemPosition | `x: integer, y: integer` | `integer, integer` | `InventoryIcon.getItemPosition(x, y)`<br>`obj:getItemPosition(x, y)` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -9478,15 +9485,15 @@
 | isStolen | `includeUnknown: boolean` | `boolean` | `obj:isStolen(includeUnknown)` |
 | merchantPriceMod | `` | `number` | `obj:merchantPriceMod()` |
 | activate | `_a1: boolean, _a2: Vector3, _a3: Quaternion, _a4: boolean, _a5: integer, _a6: boolean` | `void` | `obj:activate(_a1, _a2, _a3, _a4, _a5, _a6)` |
-| getStolenItemGUIInfo | `` | `void` | `obj:getStolenItemGUIInfo()` |
-| getBuyBackGUIInfo | `` | `void` | `obj:getBuyBackGUIInfo()` |
+| getStolenItemGUIInfo | `lines: OgreVector<StringPair>` | `void` | `obj:getStolenItemGUIInfo(lines)` |
+| getBuyBackGUIInfo | `lines: OgreVector<StringPair>` | `void` | `obj:getBuyBackGUIInfo(lines)` |
 | serialise | `container: GameDataContainer, refList: GameData, offsetPosToSubtract: userdata` | `GameSaveState` | `obj:serialise(container, refList, offsetPosToSubtract)` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
-| getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
+| getTooltipData1 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(lines)` |
+| getTooltipData2 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData2(lines)` |
 | addQuantity | `amount: integer, addedItem: Item, section: InventorySection` | `integer` | `obj:addQuantity(amount, addedItem, section)` |
 | getProperOwner | `` | `hand` | `obj:getProperOwner()` |
 | setProperOwner | `h: hand` | `void` | `obj:setProperOwner(h)` |
-| getTooltipTradeValue | `` | `void` | `obj:getTooltipTradeValue()` |
+| getTooltipTradeValue | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipTradeValue(lines)` |
 
 ### Inherited Members
 **From [`RootObject`](#rootobject):**
@@ -9530,7 +9537,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| notifyCellSizeChanged | `` | `void` | `InventoryLayout.notifyCellSizeChanged()`<br>`obj:notifyCellSizeChanged()` |
+| notifyCellSizeChanged | `` | `void` | `InventoryLayout.notifyCellSizeChanged()`<br>`obj.notifyCellSizeChanged()` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -9610,7 +9617,7 @@
 | getValidInventoryPosition | `item: Item` | `boolean, integer, integer` | `obj:getValidInventoryPosition(item)` |
 | getAllItemsOfType [1] | `list: lektor<Item*>, item: Item` | `void` | `obj:getAllItemsOfType(list, item)` |
 | getAllItemsOfType [2] | `list: lektor<Item*>, type: itemType` | `void` | `obj:getAllItemsOfType(list, type)` |
-| getAllItemsOfName | `itemName: string` | `void` | `obj:getAllItemsOfName(itemName)` |
+| getAllItemsOfName | `list: Lektor<Item>, itemName: string` | `void` | `obj:getAllItemsOfName(list, itemName)` |
 | findNearestPlaceForItem | `item: Item` | `boolean, integer, integer` | `obj:findNearestPlaceForItem(item)` |
 | getItemsInFootprint [1] | `itemList: lektor<Item*>, itemWidth: integer, itemHeight: integer, x: integer, y: integer` | `integer` | `obj:getItemsInFootprint(itemList, itemWidth, itemHeight, x, y)` |
 | getItemsInFootprint [2] | `out: lektor<Item*>, item: Item, x: integer, y: integer` | `integer` | `obj:getItemsInFootprint(out, item, x, y)` |
@@ -9645,8 +9652,8 @@
 | hasMouse | `` | `boolean` | `obj:hasMouse()` |
 | getItemAbsolutePosition | `x: integer, y: integer` | `MyGUI::IntPoint` | `obj:getItemAbsolutePosition(x, y)` |
 | getWidget | `` | `MyGUI::Widget` | `obj:getWidget()` |
-| getPositionSlot | `section: InventorySection, round: boolean` | `MyGUI::IntPoint` | `obj:getPositionSlot(section, round)` |
-| getBestPositionSlot | `section: InventorySection, item: Item` | `MyGUI::IntPoint` | `obj:getBestPositionSlot(section, item)` |
+| getPositionSlot | `position: MyGUI::IntPoint, section: InventorySection, round: boolean` | `MyGUI::IntPoint` | `obj:getPositionSlot(position, section, round)` |
+| getBestPositionSlot | `position: MyGUI::IntPoint, section: InventorySection, item: Item` | `MyGUI::IntPoint` | `obj:getBestPositionSlot(position, section, item)` |
 | setEnabled | `value: boolean` | `void` | `obj:setEnabled(value)` |
 | refreshIcons | `section: InventorySection` | `void` | `obj:refreshIcons(section)` |
 | update | `` | `void` | `obj:update()` |
@@ -9744,17 +9751,17 @@
 | loadUnloadCheck | `` | `void` | `obj:loadUnloadCheck()` |
 | getInventoryWeAreIn | `` | `hand` | `obj:getInventoryWeAreIn()` |
 | setInventoryWeAreIn | `h: hand` | `void` | `obj:setInventoryWeAreIn(h)` |
-| isFood | `` | `boolean` | `obj:isFood()` |
+| isFood | `f: GameData` | `boolean` | `obj:isFood(f)` |
 | activate | `createPhysical: boolean, position: Vector3, rotation: Quaternion, fixedPosition: boolean, bareWeapon: integer, dynamicPhysics: boolean` | `void` | `obj:activate(createPhysical, position, rotation, fixedPosition, bareWeapon, dynamicPhysics)` |
 | serialise | `c: GameDataContainer, r: GameData, offset: userdata` | `GameSaveState` | `obj:serialise(c, r, offset)` |
-| createItemEntityCallback_Equipping | `` | `void` | `obj:createItemEntityCallback_Equipping()` |
+| createItemEntityCallback_Equipping | `ent: Ogre::Entity, node: Ogre::SceneNode` | `void` | `obj:createItemEntityCallback_Equipping(ent, node)` |
 | notifyTheftFrom [1] | `owner: hand` | `void` | `obj:notifyTheftFrom(owner)` |
 | notifyTheftFrom [2] | `obj: RootObject` | `void` | `obj:notifyTheftFrom(obj)` |
 | findProperOwner [1] | `obj: RootObject` | `hand` | `obj:findProperOwner(obj)` |
 | findProperOwner [2] | `handle: hand` | `hand` | `obj:findProperOwner(handle)` |
 | setPersistant [1] | `anchor: hand` | `void` | `obj:setPersistant(anchor)` |
 | setPersistant [2] | `p: boolean` | `void` | `obj:setPersistant(p)` |
-| itemEntityCreated | `` | `void` | `obj:itemEntityCreated()` |
+| itemEntityCreated | `ent: Ogre::Entity` | `void` | `obj:itemEntityCreated(ent)` |
 
 ### Inherited Members
 **From [`InventoryItemBase`](#inventoryitembase):**
@@ -9824,22 +9831,22 @@
 | operator_eq | `b: KenshiLib::BinaryVersion` | `boolean` | `obj:operator_eq(b)` |
 | operator_lt | `b: KenshiLib::BinaryVersion` | `boolean` | `obj:operator_lt(b)` |
 | GetPlatform | `` | `integer` | `obj:GetPlatform()` |
-| GetPlatformStr | `` | `void` | `obj:GetPlatformStr()` |
-| GetBinaryName | `` | `void` | `obj:GetBinaryName()` |
-| ToString | `` | `void` | `obj:ToString()` |
-| GetVersion | `` | `void` | `obj:GetVersion()` |
+| GetPlatformStr | `` | `string` | `obj:GetPlatformStr()` |
+| GetBinaryName | `` | `string` | `obj:GetBinaryName()` |
+| ToString | `` | `string` | `obj:ToString()` |
+| GetVersion | `` | `string` | `obj:GetVersion()` |
 | getPlatform | `` | `integer` | `obj:getPlatform()` |
-| getPlatformStr | `` | `void` | `obj:getPlatformStr()` |
-| getBinaryName | `` | `void` | `obj:getBinaryName()` |
-| toString | `` | `void` | `obj:toString()` |
-| getVersion | `` | `void` | `obj:getVersion()` |
+| getPlatformStr | `` | `string` | `obj:getPlatformStr()` |
+| getBinaryName | `` | `string` | `obj:getBinaryName()` |
+| toString | `` | `string` | `obj:toString()` |
+| getVersion | `` | `string` | `obj:getVersion()` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| GetKenshiVersion | `` | `KenshiLib::BinaryVersion` | `KenshiLib::BinaryVersion.GetKenshiVersion()`<br>`obj:GetKenshiVersion()` |
-| getKenshiVersion | `` | `KenshiLib::BinaryVersion` | `KenshiLib::BinaryVersion.getKenshiVersion()`<br>`obj:getKenshiVersion()` |
-| new | `` | `KenshiLib::BinaryVersion` | `KenshiLib::BinaryVersion.new()`<br>`obj:new()` |
+| GetKenshiVersion | `` | `KenshiLib::BinaryVersion` | `KenshiLib::BinaryVersion.GetKenshiVersion()`<br>`obj.GetKenshiVersion()` |
+| getKenshiVersion | `` | `KenshiLib::BinaryVersion` | `KenshiLib::BinaryVersion.getKenshiVersion()`<br>`obj.getKenshiVersion()` |
+| new | `arg1: integer, arg2: string` | `KenshiLib::BinaryVersion` | `KenshiLib::BinaryVersion.new(arg1, arg2)`<br>`obj:new(arg1, arg2)` |
 
 ## KingOfRenderThread
 **Header:** `extern/KenshiLib/Include/kenshi/KingOfRenderThread.h`
@@ -9865,7 +9872,7 @@
 | error | `msg: string` | `void` | `obj:error(msg)` |
 | errorD | `msg: string` | `void` | `obj:errorD(msg)` |
 | loadTerrain | `name: string` | `void` | `obj:loadTerrain(name)` |
-| analyseModel | `name: string` | `void` | `obj:analyseModel(name)` |
+| analyseModel | `name: string, model: Ogre::Entity` | `void` | `obj:analyseModel(name, model)` |
 | getBonesVertices | `modelName: string, boneName: string, facing: MeshDataLookup::Dir` | `lektor<int>` | `obj:getBonesVertices(modelName, boneName, facing)` |
 | getMeshData | `meshName: string` | `MeshDataLookup` | `obj:getMeshData(meshName)` |
 | addTerrainBloodSplat | `x: number, z: number, rad: number, angle: number, uvOffset: iVector2, mat: string, slow: boolean` | `void` | `obj:addTerrainBloodSplat(x, z, rad, angle, uvOffset, mat, slow)` |
@@ -10115,7 +10122,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -10173,7 +10180,7 @@
 | setEnabled | `_a1: boolean` | `void` | `obj:setEnabled(_a1)` |
 | initialiseOverride | `` | `void` | `obj:initialiseOverride()` |
 | shutdownOverride | `` | `void` | `obj:shutdownOverride()` |
-| getTypeName | `` | `void` | `obj:getTypeName()` |
+| getTypeName | `` | `string` | `obj:getTypeName()` |
 
 ## LoadingWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/LoadingWindow.h`
@@ -10205,7 +10212,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getInstance | `` | `LoadingWindow` | `LoadingWindow.getInstance()`<br>`obj:getInstance()` |
+| getInstance | `` | `LoadingWindow` | `LoadingWindow.getInstance()`<br>`obj.getInstance()` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -10293,6 +10300,12 @@
 | getCurrentLocaleMod | `` | `string` | `obj:getCurrentLocaleMod()` |
 | getAvailableLanguages | `` | `LocaleInfoPtrFastArrayBinding::ArrayType` | `obj:getAvailableLanguages()` |
 
+### Static Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| getInstance | `` | `LocaleManager` | `LocaleManager.getInstance()` |
+| isEastAsian | `arg1: string` | `boolean` | `LocaleManager.isEastAsian(arg1)` |
+
 ## LockedArmour
 **Header:** `extern/KenshiLib/Include/kenshi/Gear.h`
 **Metatable:** `KenshiLua.LockedArmour`
@@ -10311,8 +10324,8 @@
 | isLockedArmour | `` | `LockedArmour` | `obj:isLockedArmour()` |
 | _serialise | `container: GameDataContainer, type: itemType` | `GameData` | `obj:_serialise(container, type)` |
 | _loadFromSerialise | `container: GameDataContainer, state: GameData` | `void` | `obj:_loadFromSerialise(container, state)` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
-| getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
+| getTooltipData1 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(lines)` |
+| getTooltipData2 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData2(lines)` |
 
 ### Inherited Members
 **From [`Armour`](#armour):**
@@ -10354,8 +10367,8 @@
 |---|---|---|---|
 | init | `` | `void` | `obj:init()` |
 | close | `` | `void` | `obj:close()` |
-| logMessage | `sev: integer` | `void` | `obj:logMessage(sev)` |
-| logMessageDebug | `` | `void` | `obj:logMessageDebug()` |
+| logMessage | `message: string, sev: Logger::Severity` | `void` | `obj:logMessage(message, sev)` |
+| logMessageDebug | `message: string` | `void` | `obj:logMessageDebug(message)` |
 | logHeader | `` | `void` | `obj:logHeader()` |
 
 ## MainBarGUI
@@ -10446,7 +10459,7 @@
 | changeFloorButtonUp | `_sender: MyGUI::Widget` | `void` | `obj:changeFloorButtonUp(_sender)` |
 | changeFloorButtonDown | `_sender: MyGUI::Widget` | `void` | `obj:changeFloorButtonDown(_sender)` |
 | ordersPanelFill | `c: hand` | `void` | `obj:ordersPanelFill(c)` |
-| getBuildingInventoryPosition | `` | `void` | `obj:getBuildingInventoryPosition()` |
+| getBuildingInventoryPosition | `` | `MyGUI::IntPoint` | `obj:getBuildingInventoryPosition()` |
 | getTabPlatoonPortrait [1] | `tabIndex: integer` | `MainTabPortraitPlatoon` | `obj:getTabPlatoonPortrait(tabIndex)` |
 | getTabPlatoonPortrait [2] | `platoon: ActivePlatoon` | `MainTabPortraitPlatoon` | `obj:getTabPlatoonPortrait(platoon)` |
 | extendInfoPanel | `_sender: MyGUI::Widget, _a2: integer, _a3: integer, arg4: MyGUI::MouseButton` | `void` | `obj:extendInfoPanel(_sender, _a2, _a3, arg4)` |
@@ -10577,8 +10590,8 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| printResearch | `` | `void` | `ManagementScreen.printResearch()`<br>`obj:printResearch()` |
-| getSingleton | `` | `ManagementScreen` | `ManagementScreen.getSingleton()`<br>`obj:getSingleton()` |
+| printResearch | `panel: DatapanelGUI, d: GameData, listname: string, displayname: string, cat: integer` | `void` | `ManagementScreen.printResearch(panel, d, listname, displayname, cat)`<br>`obj:printResearch(panel, d, listname, displayname, cat)` |
+| getSingleton | `` | `ManagementScreen` | `ManagementScreen.getSingleton()`<br>`obj.getSingleton()` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -10693,7 +10706,7 @@
 | setupRoads | `` | `void` | `obj:setupRoads()` |
 | updateRoads | `` | `void` | `obj:updateRoads()` |
 | updatePlayerTownMapMarker | `town: hand` | `void` | `obj:updatePlayerTownMapMarker(town)` |
-| worldToMapCoords | `pos: Vector3` | `void` | `obj:worldToMapCoords(pos)` |
+| worldToMapCoords | `pos: Vector3` | `MyGUI::IntPoint` | `obj:worldToMapCoords(pos)` |
 | mapCoordsToWorld | `left: integer, top: integer` | `Vector3` | `obj:mapCoordsToWorld(left, top)` |
 | mapMouseWheel | `sender: MyGUI::Widget, rel: integer` | `void` | `obj:mapMouseWheel(sender, rel)` |
 | mapMousePressed | `sender: MyGUI::Widget, left: integer, top: integer, id: MyGUI::MouseButton` | `void` | `obj:mapMousePressed(sender, left, top, id)` |
@@ -10705,7 +10718,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getMarkerColor | `` | `MyGUI::Colour` | `MapScreen.getMarkerColor()`<br>`obj:getMarkerColor()` |
+| getMarkerColor | `who: RootObjectBase` | `MyGUI::Colour` | `MapScreen.getMarkerColor(who)`<br>`obj:getMarkerColor(who)` |
 
 ## MapScreen::MapMarkerCharacter
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MapScreen.h`
@@ -10723,7 +10736,7 @@
 |---|---|---|---|
 | setVisible | `value: boolean` | `void` | `obj:setVisible(value)` |
 | getVisible | `` | `boolean` | `obj:getVisible()` |
-| update | `` | `void` | `obj:update()` |
+| update | `mapPosition: MyGUI::IntPoint` | `void` | `obj:update(mapPosition)` |
 
 ## MapScreen::MapMarkerTown
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MapScreen.h`
@@ -10744,7 +10757,7 @@
 |---|---|---|---|
 | setVisible | `value: boolean` | `void` | `obj:setVisible(value)` |
 | getVisible | `` | `boolean` | `obj:getVisible()` |
-| update | `zoom: MapZoomLevel` | `void` | `obj:update(zoom)` |
+| update | `mapPosition: MyGUI::IntPoint, zoom: MapZoomLevel` | `void` | `obj:update(mapPosition, zoom)` |
 
 ## MapScreen::MapRoad
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MapScreen.h`
@@ -10891,17 +10904,17 @@
 | getWeatherStatPenaltyMult | `` | `number` | `obj:getWeatherStatPenaltyMult()` |
 | getWeatherStatPenalty | `mult: number` | `integer` | `obj:getWeatherStatPenalty(mult)` |
 | calculateBleedRateForFX | `` | `number` | `obj:calculateBleedRateForFX()` |
-| _setHealth | `` | `void` | `obj:_setHealth()` |
-| getLimbState | `limb: RobotLimbs::Limb` | `void` | `obj:getLimbState(limb)` |
+| _setHealth | `bodypart: string, amount: number` | `void` | `obj:_setHealth(bodypart, amount)` |
+| getLimbState | `limb: RobotLimbs::Limb` | `LimbState` | `obj:getLimbState(limb)` |
 | getPart [1] | `what: RobotLimbs::Limb` | `MedicalSystem::HealthPartStatus` | `obj:getPart(what)` |
 | getPart [2] | `index: integer` | `MedicalSystem::HealthPartStatus` | `obj:getPart(index)` |
 | getPart [3] | `partType: MedicalSystem::HealthPartStatus::PartType, leftSide: LeftRight` | `MedicalSystem::HealthPartStatus` | `obj:getPart(partType, leftSide)` |
-| addArmour | `` | `void` | `obj:addArmour()` |
-| removeArmour | `` | `void` | `obj:removeArmour()` |
-| wearingUniformOf | `` | `void` | `obj:wearingUniformOf()` |
-| applyFirstAid | `` | `void` | `obj:applyFirstAid()` |
-| applyDoctoring | `` | `void` | `obj:applyDoctoring()` |
-| applyRigging | `` | `void` | `obj:applyRigging()` |
+| addArmour | `item: Armour` | `void` | `obj:addArmour(item)` |
+| removeArmour | `item: Item` | `void` | `obj:removeArmour(item)` |
+| wearingUniformOf | `f: Faction` | `boolean` | `obj:wearingUniformOf(f)` |
+| applyFirstAid | `skill: number, equipment: Item, frameTIME: number, who: Character` | `boolean` | `obj:applyFirstAid(skill, equipment, frameTIME, who)` |
+| applyDoctoring | `skill: number, equipment: Item, frameTIME: number, who: Character` | `boolean` | `obj:applyDoctoring(skill, equipment, frameTIME, who)` |
+| applyRigging | `skill: number, equipment: Item, frameTIME: number` | `boolean` | `obj:applyRigging(skill, equipment, frameTIME)` |
 
 ## MedicalSystem::HealthPartStatus
 **Header:** `extern/KenshiLib/Include/kenshi/MedicalSystem.h`
@@ -10969,9 +10982,9 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| hideMessageBox | `` | `boolean` | `MessageBoxManager.hideMessageBox()`<br>`obj:hideMessageBox()` |
-| hasModalMessage | `` | `boolean` | `MessageBoxManager.hasModalMessage()`<br>`obj:hasModalMessage()` |
-| removeMessageBox | `` | `void` | `MessageBoxManager.removeMessageBox()`<br>`obj:removeMessageBox()` |
+| hideMessageBox | `enter: boolean` | `boolean` | `MessageBoxManager.hideMessageBox(enter)`<br>`obj:hideMessageBox(enter)` |
+| hasModalMessage | `` | `boolean` | `MessageBoxManager.hasModalMessage()`<br>`obj.hasModalMessage()` |
+| removeMessageBox | `box: Box, button: integer` | `void` | `MessageBoxManager.removeMessageBox(box, button)`<br>`obj:removeMessageBox(box, button)` |
 
 ## MessageBoxManager::Box
 **Header:** `extern/KenshiLib/Include/kenshi/gui/MessageBoxManager.h`
@@ -11014,7 +11027,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| new | `` | `MessageForB` | `MessageForB.new()`<br>`obj:new()` |
+| new | `arg1: integer, arg2: integer` | `MessageForB` | `MessageForB.new(arg1, arg2)`<br>`obj:new(arg1, arg2)` |
 
 ## MessageQueue
 **Header:** `extern/KenshiLib/Include/kenshi/navmesh.h`
@@ -11112,7 +11125,7 @@
 |---|---|---|---|
 | initialiseOverride | `` | `void` | `obj:initialiseOverride()` |
 | shutdownOverride | `` | `void` | `obj:shutdownOverride()` |
-| getTypeName | `` | `void` | `obj:getTypeName()` |
+| getTypeName | `` | `string` | `obj:getTypeName()` |
 
 ### Inherited Members
 **From [`MyGUI.Widget`](MyGUIReference.md#myguiwidget):** its fields and methods are listed in the MyGUI Reference.
@@ -11212,7 +11225,7 @@
 | isCharacterStuck | `position: hkVector4f, key: integer, radius: number, threshold: number` | `boolean` | `obj:isCharacterStuck(position, key, radius, threshold)` |
 | deleteMesh [1] | `s: NavMeshSector` | `void` | `obj:deleteMesh(s)` |
 | deleteMesh [2] | `s: NavInstance` | `void` | `obj:deleteMesh(s)` |
-| createZone | `zone: ZoneMap, hash: integer` | `integer` | `obj:createZone(zone, hash)` |
+| createZone | `zone: ZoneMap, hash: integer, interiors: Lektor<NavMesh_BuildingInfo>` | `integer` | `obj:createZone(zone, hash, interiors)` |
 | shiftWorld | `pos: hkVector4f` | `void` | `obj:shiftWorld(pos)` |
 | validateStreamingData | `navInst: NavInstance` | `boolean` | `obj:validateStreamingData(navInst)` |
 | resolvePoint | `point: hkVector4f, building: hand, radius: number, search: number, output: hkVector4f` | `integer` | `obj:resolvePoint(point, building, radius, search, output)` |
@@ -11223,10 +11236,10 @@
 |---|---|---|---|
 | getUID [1] | `building: hand` | `integer` | `NavMesh.getUID(building)`<br>`obj:getUID(building)` |
 | getUID [2] | `zone: iVector2` | `integer` | `NavMesh.getUID(zone)`<br>`obj:getUID(zone)` |
-| hashBuilding | `` | `integer` | `NavMesh.hashBuilding()`<br>`obj:hashBuilding()` |
-| hashInterior | `` | `integer` | `NavMesh.hashInterior()`<br>`obj:hashInterior()` |
-| hashZone | `` | `integer` | `NavMesh.hashZone()`<br>`obj:hashZone()` |
-| getFilename | `` | `string` | `NavMesh.getFilename()`<br>`obj:getFilename()` |
+| hashBuilding | `b: Building` | `integer` | `NavMesh.hashBuilding(b)`<br>`obj:hashBuilding(b)` |
+| hashInterior | `b: Building` | `integer` | `NavMesh.hashInterior(b)`<br>`obj:hashInterior(b)` |
+| hashZone | `z: ZoneMap` | `integer` | `NavMesh.hashZone(z)`<br>`obj:hashZone(z)` |
+| getFilename | `zone: ZoneMap, source: NavMesh::FileMode, write: boolean` | `string` | `NavMesh.getFilename(zone, source, write)`<br>`obj:getFilename(zone, source, write)` |
 
 ### Inherited Members
 **From [`ThreadClass`](#threadclass):**
@@ -11516,12 +11529,12 @@
 | isFinite | `` | `boolean` | `obj:isFinite()` |
 | magnitude | `` | `number` | `obj:magnitude()` |
 | magnitudeSquared | `` | `number` | `obj:magnitudeSquared()` |
-| dot | `` | `number` | `obj:dot()` |
-| equals | `epsilon: number` | `boolean` | `obj:equals(epsilon)` |
-| multiplyAdd | `s: number` | `void` | `obj:multiplyAdd(s)` |
-| add | `` | `void` | `obj:add()` |
-| subtract | `` | `void` | `obj:subtract()` |
-| cross | `` | `NxVec3` | `obj:cross()` |
+| dot | `v: NxVec3` | `number` | `obj:dot(v)` |
+| equals | `v: NxVec3, epsilon: number` | `boolean` | `obj:equals(v, epsilon)` |
+| multiplyAdd | `s: number, a: NxVec3, b: NxVec3` | `void` | `obj:multiplyAdd(s, a, b)` |
+| add | `a: NxVec3, b: NxVec3` | `void` | `obj:add(a, b)` |
+| subtract | `a: NxVec3, b: NxVec3` | `void` | `obj:subtract(a, b)` |
+| cross | `left: NxVec3, right: NxVec3` | `NxVec3` | `obj:cross(left, right)` |
 | set [1] | `_x: number, _y: number, _z: number` | `void` | `obj:set(_x, _y, _z)` |
 | set [2] | `v: number` | `void` | `obj:set(v)` |
 | operator_assign | `v: NxVec3` | `NxVec3` | `obj:operator_assign(v)` |
@@ -11569,11 +11582,11 @@
 | getVisible | `` | `boolean` | `obj:getVisible()` |
 | setDialogInfo | `_caption: string, _button: string, _folderMode: boolean` | `void` | `obj:setDialogInfo(_caption, _button, _folderMode)` |
 | setCurrentFolder | `_folder: string` | `void` | `obj:setCurrentFolder(_folder)` |
-| getCurrentFolder | `` | `void` | `obj:getCurrentFolder()` |
+| getCurrentFolder | `` | `string` | `obj:getCurrentFolder()` |
 | setFileName | `_value: string` | `void` | `obj:setFileName(_value)` |
-| getFileName | `` | `void` | `obj:getFileName()` |
+| getFileName | `` | `string` | `obj:getFileName()` |
 | setFileMask | `_value: string` | `void` | `obj:setFileMask(_value)` |
-| getFileMask | `` | `void` | `obj:getFileMask()` |
+| getFileMask | `` | `string` | `obj:getFileMask()` |
 | update | `` | `void` | `obj:update()` |
 | accept | `a1: MyGUI::Widget` | `void` | `obj:accept(a1)` |
 | cancel | `a1: MyGUI::Widget` | `void` | `obj:cancel(a1)` |
@@ -11716,7 +11729,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `OptionsWindow` | `OptionsWindow.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `OptionsWindow` | `OptionsWindow.getSingleton()`<br>`obj.getSingleton()` |
 
 ### Inherited Members
 **From [`GUIWindow`](#guiwindow):**
@@ -11745,7 +11758,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getCellDimension | `` | `MyGUI::IntCoord` | `OrderCellView.getCellDimension()`<br>`obj:getCellDimension()` |
+| getCellDimension | `_sender: MyGUI::Widget, _coord: MyGUI::IntCoord\|boolean, _drop: boolean` | `MyGUI::IntCoord` | `OrderCellView.getCellDimension(_sender, _coord, _drop)`<br>`obj:getCellDimension(_sender, _coord, _drop)` |
 
 ## OrderData
 **Header:** `extern/KenshiLib/Include/kenshi/gui/OrdersPanel.h`
@@ -11804,7 +11817,7 @@
 | refreshOrders | `` | `void` | `obj:refreshOrders()` |
 | moveJob | `orderIdx: integer, targetIdx: integer` | `void` | `obj:moveJob(orderIdx, targetIdx)` |
 | removeJob | `data: OrderData` | `void` | `obj:removeJob(data)` |
-| notifyEndDropOrder | `raw: userdata, _result: boolean` | `void` | `obj:notifyEndDropOrder(raw, _result)` |
+| notifyEndDropOrder | `raw: userdata, arg2: wraps::DDItemInfo, _result: boolean` | `void` | `obj:notifyEndDropOrder(raw, arg2, _result)` |
 | setSpeed | `moveSpeed: MoveSpeed` | `void` | `obj:setSpeed(moveSpeed)` |
 | setSpeedImage | `moveSpeed: MoveSpeed` | `void` | `obj:setSpeedImage(moveSpeed)` |
 | toggleStealth | `sender: MyGUI::Widget` | `void` | `obj:toggleStealth(sender)` |
@@ -11860,7 +11873,7 @@
 | removePermajob | `typ: integer` | `void` | `obj:removePermajob(typ)` |
 | movePermajob | `taskIdx: integer, targetIdx: integer` | `void` | `obj:movePermajob(taskIdx, targetIdx)` |
 | clearPermajobs | `` | `void` | `obj:clearPermajobs()` |
-| getPermajobName | `slot: integer` | `void` | `obj:getPermajobName(slot)` |
+| getPermajobName | `slot: integer` | `string` | `obj:getPermajobName(slot)` |
 | getPermajob | `slot: integer` | `TaskType` | `obj:getPermajob(slot)` |
 | getPermajobData | `slot: integer` | `Tasker` | `obj:getPermajobData(slot)` |
 | getPermajobCount | `` | `integer` | `obj:getPermajobCount()` |
@@ -11934,11 +11947,11 @@
 | removeOwnedObject | `what: hand` | `void` | `obj:removeOwnedObject(what)` |
 | isOwned | `what: hand` | `boolean` | `obj:isOwned(what)` |
 | setHomeBuilding | `h: hand, t: SquadType` | `void` | `obj:setHomeBuilding(h, t)` |
-| getOwnedBuildingsH | `` | `void` | `obj:getOwnedBuildingsH()` |
-| getOwnedBuildingPtrs | `town: TownBase` | `void` | `obj:getOwnedBuildingPtrs(town)` |
-| getHomeFurnitureOfType | `type: BuildingFunction` | `void` | `obj:getHomeFurnitureOfType(type)` |
-| getOwnedPtrs | `type: itemType` | `integer` | `obj:getOwnedPtrs(type)` |
-| getBuildingsWithFunction | `bf: BuildingFunction` | `void` | `obj:getBuildingsWithFunction(bf)` |
+| getOwnedBuildingsH | `out: Lektor<hand>` | `void` | `obj:getOwnedBuildingsH(out)` |
+| getOwnedBuildingPtrs | `out: Lektor<Building>, town: TownBase` | `void` | `obj:getOwnedBuildingPtrs(out, town)` |
+| getHomeFurnitureOfType | `out: Lektor<Building>, type: BuildingFunction` | `void` | `obj:getHomeFurnitureOfType(out, type)` |
+| getOwnedPtrs | `out: Lektor<RootObject>, type: itemType` | `integer` | `obj:getOwnedPtrs(out, type)` |
+| getBuildingsWithFunction | `out: Lektor<Building>, bf: BuildingFunction` | `void` | `obj:getBuildingsWithFunction(out, bf)` |
 
 ## ParticlePool
 **Header:** `extern/KenshiLib/Include/kenshi/ParticlePool.h`
@@ -12049,14 +12062,14 @@
 | _createStaticBox | `pos: Vector3, dimensions: Vector3, rot: Quaternion, group: integer` | `lightuserdata` | `obj:_createStaticBox(pos, dimensions, rot, group)` |
 | _destroy | `actor: userdata` | `void` | `obj:_destroy(actor)` |
 | uncookMesh | `mesh: userdata, cId: string` | `boolean` | `obj:uncookMesh(mesh, cId)` |
-| convertXMLToBin | `filename: string, scale: Vector3` | `void` | `obj:convertXMLToBin(filename, scale)` |
+| convertXMLToBin | `filename: string, scale: Vector3` | `string` | `obj:convertXMLToBin(filename, scale)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| setActorCollisionGroup | `` | `void` | `PhysicsActual.setActorCollisionGroup()`<br>`obj:setActorCollisionGroup()` |
-| getActorCollisionGroup | `` | `integer` | `PhysicsActual.getActorCollisionGroup()`<br>`obj:getActorCollisionGroup()` |
-| setActorMaterial | `` | `void` | `PhysicsActual.setActorMaterial()`<br>`obj:setActorMaterial()` |
+| setActorCollisionGroup | `actor: lightuserdata, group: integer` | `void` | `PhysicsActual.setActorCollisionGroup(actor, group)`<br>`obj:setActorCollisionGroup(actor, group)` |
+| getActorCollisionGroup | `actor: lightuserdata` | `integer` | `PhysicsActual.getActorCollisionGroup(actor)`<br>`obj:getActorCollisionGroup(actor)` |
+| setActorMaterial | `actor: lightuserdata, material: integer` | `void` | `PhysicsActual.setActorMaterial(actor, material)`<br>`obj:setActorMaterial(actor, material)` |
 
 ### Inherited Members
 **From [`PhysicsInterface`](#physicsinterface):**
@@ -12582,7 +12595,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getCellDimension | `` | `MyGUI::IntCoord` | `PortraitMainCellView.getCellDimension()`<br>`obj:getCellDimension()` |
+| getCellDimension | `_sender: MyGUI::Widget, _coord: MyGUI::IntCoord\|boolean, _drop: boolean` | `MyGUI::IntCoord` | `PortraitMainCellView.getCellDimension(_sender, _coord, _drop)`<br>`obj:getCellDimension(_sender, _coord, _drop)` |
 
 ## PortraitManager
 **Header:** `extern/KenshiLib/Include/kenshi/gui/PortraitManager.h`
@@ -12624,7 +12637,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getInstance | `` | `PortraitManager` | `PortraitManager.getInstance()`<br>`obj:getInstance()` |
+| getInstance | `` | `PortraitManager` | `PortraitManager.getInstance()`<br>`obj.getInstance()` |
 
 ## PreviewBuilding
 **Header:** `extern/KenshiLib/Include/kenshi/Building/Building.h`
@@ -12734,7 +12747,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getPlacementResultMaterialName | `result: PreviewBuilding::PlacementResult` | `void` | `PreviewBuilding.getPlacementResultMaterialName(result)`<br>`obj:getPlacementResultMaterialName(result)` |
+| getPlacementResultMaterialName | `result: PreviewBuilding::PlacementResult` | `string` | `PreviewBuilding.getPlacementResultMaterialName(result)`<br>`obj:getPlacementResultMaterialName(result)` |
 
 ## PreviewBuilding::Footprint
 **Header:** `extern/KenshiLib/Include/kenshi/Building/Building.h`
@@ -12799,7 +12812,7 @@
 | getLocalAABB | `` | `Ogre::Aabb` | `obj:getLocalAABB()` |
 | updateBox | `` | `void` | `obj:updateBox()` |
 | setEnabled | `value: boolean` | `void` | `obj:setEnabled(value)` |
-| getNodeId | `` | `void` | `obj:getNodeId()` |
+| getNodeId | `` | `string` | `obj:getNodeId()` |
 | operator_assign | `other: FootprintNode` | `PreviewBuilding::FootprintNode` | `obj:operator_assign(other)` |
 
 ### Inherited Members
@@ -12854,13 +12867,13 @@
 | limitInputsOutputRate | `rate: number` | `boolean, number` | `obj:limitInputsOutputRate(rate)` |
 | operate | `who: Character, amount: number` | `void` | `obj:operate(who, amount)` |
 | getGUIData | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIData(datapanel, category)` |
-| getGUIToolTipForGroundResourceEfficiency | `` | `void` | `obj:getGUIToolTipForGroundResourceEfficiency()` |
+| getGUIToolTipForGroundResourceEfficiency | `out: Lektor<StringPair>` | `void` | `obj:getGUIToolTipForGroundResourceEfficiency(out)` |
 | loadFromSerialise | `state: GameSaveState` | `void` | `obj:loadFromSerialise(state)` |
 | getInputValue | `item: Item` | `number` | `obj:getInputValue(item)` |
-| getResourcesNeededBecauseEmpty | `` | `void` | `obj:getResourcesNeededBecauseEmpty()` |
-| getResourcesNeededBecauseNotFull | `` | `void` | `obj:getResourcesNeededBecauseNotFull()` |
+| getResourcesNeededBecauseEmpty | `out: Lektor<GameData>` | `void` | `obj:getResourcesNeededBecauseEmpty(out)` |
+| getResourcesNeededBecauseNotFull | `out: Lektor<GameData>` | `void` | `obj:getResourcesNeededBecauseNotFull(out)` |
 | canHaveSomeOfThese | `these: GameData` | `boolean` | `obj:canHaveSomeOfThese(these)` |
-| getItemsWeWantRidOf | `loot: boolean` | `void` | `obj:getItemsWeWantRidOf(loot)` |
+| getItemsWeWantRidOf | `out: Lektor<GameData>, loot: boolean` | `void` | `obj:getItemsWeWantRidOf(out, loot)` |
 | setProductionItem | `itemData: GameData, stack: integer, progress: number` | `void` | `obj:setProductionItem(itemData, stack, progress)` |
 | getGUIFertility | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIFertility(datapanel, category)` |
 | getGUIState | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIState(datapanel, category)` |
@@ -12880,7 +12893,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -12948,14 +12961,14 @@
 | updateMap | `resource: MiningResource` | `void` | `obj:updateMap(resource)` |
 | refresh | `` | `void` | `obj:refresh()` |
 | clear | `` | `void` | `obj:clear()` |
-| worldToMapCoords | `pos: Vector3` | `void` | `obj:worldToMapCoords(pos)` |
+| worldToMapCoords | `pos: Vector3` | `MyGUI::IntPoint` | `obj:worldToMapCoords(pos)` |
 | closeButton | `window: MyGUI::Window, name: string` | `void` | `obj:closeButton(window, name)` |
 | resourceSelected | `widget: MyGUI::Widget` | `void` | `obj:resourceSelected(widget)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `ProspectingWindow` | `ProspectingWindow.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `ProspectingWindow` | `ProspectingWindow.getSingleton()`<br>`obj.getSingleton()` |
 
 ### Inherited Members
 **From [`BaseLayout`](#baselayout):**
@@ -13078,7 +13091,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `RaceLimiter` | `RaceLimiter.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `RaceLimiter` | `RaceLimiter.getSingleton()`<br>`obj.getSingleton()` |
 
 ## RaceLimiter::Limiter
 **Header:** `extern/KenshiLib/Include/kenshi/RaceData.h`
@@ -13117,7 +13130,7 @@
 |---|---|---|---|
 | isAnimating | `` | `boolean` | `obj:isAnimating()` |
 | update | `` | `void` | `obj:update()` |
-| setTargetAnimation | `duration: number` | `void` | `obj:setTargetAnimation(duration)` |
+| setTargetAnimation | `ent: Ogre::Entity, skel: Ogre::OldSkeletonInstance, animation: Ogre::Animation, duration: number` | `void` | `obj:setTargetAnimation(ent, skel, animation, duration)` |
 | getTargetAnimation | `` | `string` | `obj:getTargetAnimation()` |
 | getAnimationTime | `` | `number` | `obj:getAnimationTime()` |
 
@@ -13138,7 +13151,7 @@
 | calculateEfficiencyMult | `` | `number` | `obj:calculateEfficiencyMult()` |
 | getRainAmount | `` | `number` | `obj:getRainAmount()` |
 | getGUIState | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIState(datapanel, category)` |
-| getGUIToolTipForGroundResourceEfficiency | `` | `void` | `obj:getGUIToolTipForGroundResourceEfficiency()` |
+| getGUIToolTipForGroundResourceEfficiency | `out: Lektor<StringPair>` | `void` | `obj:getGUIToolTipForGroundResourceEfficiency(out)` |
 
 ### Inherited Members
 **From [`ProductionBuilding`](#productionbuilding):**
@@ -13160,7 +13173,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -13384,7 +13397,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -13478,17 +13491,17 @@
 | destroy [3] | `obj: Ogre::MovableObject, destroyParent: boolean` | `void` | `obj:destroy(obj, destroyParent)` |
 | destroy [4] | `entity: Ogre::Entity, destroyParent: boolean` | `void` | `obj:destroy(entity, destroyParent)` |
 | destroy [5] | `` | `void` | `obj:destroy()` |
-| loadTextureUnit | `textureName: string, material: Ogre::SharedPtr<Ogre::Material>, group: string` | `void` | `obj:loadTextureUnit(textureName, material, group)` |
-| isTextureLoaded | `` | `boolean` | `obj:isTextureLoaded()` |
-| getSceneNode | `type: integer` | `Ogre::SceneNode` | `obj:getSceneNode(type)` |
-| releaseSceneNode | `` | `void` | `obj:releaseSceneNode()` |
-| removeRequest | `` | `void` | `obj:removeRequest()` |
+| loadTextureUnit | `textureName: string, material: Ogre::SharedPtr<Ogre::Material>, textureUnit: Ogre::TextureUnitState, group: string` | `void` | `obj:loadTextureUnit(textureName, material, textureUnit, group)` |
+| isTextureLoaded | `entity: Ogre::Entity` | `boolean` | `obj:isTextureLoaded(entity)` |
+| getSceneNode | `parent: Ogre::SceneNode, type: integer` | `Ogre::SceneNode` | `obj:getSceneNode(parent, type)` |
+| releaseSceneNode | `node: Ogre::SceneNode` | `void` | `obj:releaseSceneNode(node)` |
+| removeRequest | `entity: Ogre::Entity` | `void` | `obj:removeRequest(entity)` |
 | abortLoadRequest | `requestId: number` | `boolean` | `obj:abortLoadRequest(requestId)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getInstance | `` | `void` | `ResourceLoader.getInstance()`<br>`obj:getInstance()` |
+| getInstance | `` | `ResourceLoader\|nil` | `ResourceLoader.getInstance()`<br>`obj.getInstance()` |
 
 ### Inherited Members
 **From [`ThreadClass`](#threadclass):**
@@ -13604,8 +13617,8 @@
 | _serialise | `container: GameDataContainer, type: itemType` | `GameData` | `obj:_serialise(container, type)` |
 | _loadFromSerialise | `container: GameDataContainer, state: GameData` | `void` | `obj:_loadFromSerialise(container, state)` |
 | getCraftTime | `` | `number` | `obj:getCraftTime()` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
-| getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
+| getTooltipData1 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(lines)` |
+| getTooltipData2 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData2(lines)` |
 
 ### Inherited Members
 **From [`Gear`](#gear):**
@@ -13726,8 +13739,8 @@
 | setIsInsideBuilding | `h: hand` | `void` | `obj:setIsInsideBuilding(h)` |
 | getLayoutInstanceID | `` | `string` | `obj:getLayoutInstanceID()` |
 | getAABB | `` | `Ogre::Aabb` | `obj:getAABB()` |
-| getGUIDataCategories | `` | `void` | `obj:getGUIDataCategories()` |
-| getOrders | `` | `void` | `obj:getOrders()` |
+| getGUIDataCategories | `out: Lektor<StringPair>` | `void` | `obj:getGUIDataCategories(out)` |
+| getOrders | `arg1: Lektor<string>` | `void` | `obj:getOrders(arg1)` |
 | notifyIndoors | `in: hand` | `void` | `obj:notifyIndoors(in)` |
 | hitByMeleeAttack [1] | `who: Character` | `void` | `obj:hitByMeleeAttack(who)` |
 | hitByMeleeAttack [2] | `attack: CombatTechniqueData` | `void` | `obj:hitByMeleeAttack(attack)` |
@@ -13804,7 +13817,7 @@
 | getNumThings | `` | `integer` | `obj:getNumThings()` |
 | getThings | `` | `lektor<RootObject*>` | `obj:getThings()` |
 | loadToReality | `skipSaveState: boolean, positionMoved: Vector3, rotOffset: Quaternion, callback: FactoryCallbackInterface, specificSID: string, externalContainer: GameDataContainer, skipperClass: RootObjectContainer::SpecificItemLoadFirst` | `void` | `obj:loadToReality(skipSaveState, positionMoved, rotOffset, callback, specificSID, externalContainer, skipperClass)` |
-| getSelectedObjects | `type: itemType, selectedOnly: boolean` | `void` | `obj:getSelectedObjects(type, selectedOnly)` |
+| getSelectedObjects | `out: Lektor<RootObject>, type: itemType, selectedOnly: boolean` | `void` | `obj:getSelectedObjects(out, type, selectedOnly)` |
 | serialiseThings [1] | `_things: lektor<RootObject*>, outputToInstanceCollectionOfSomeKind: GameData, source: GameDataContainer, offsetPosToSubtract: PosRotPair, mod: string` | `void` | `obj:serialiseThings(_things, outputToInstanceCollectionOfSomeKind, source, offsetPosToSubtract, mod)` |
 | serialiseThings [2] | `outputToInstanceCollectionOfSomeKind: GameData, source: GameDataContainer, offsetPosToSubtract: PosRotPair, mod: string` | `void` | `obj:serialiseThings(outputToInstanceCollectionOfSomeKind, source, offsetPosToSubtract, mod)` |
 | loadInstance | `state: GameSaveState, skipSaveState: boolean, pos: Vector3, rot: Quaternion, callback: FactoryCallbackInterface, positionMoved: Vector3` | `void` | `obj:loadInstance(state, skipSaveState, pos, rot, callback, positionMoved)` |
@@ -13861,7 +13874,7 @@
 | createBuilding | `data: GameData, position: Vector3, t: TownBase, owner: Faction, rotation: Quaternion, callbackObject: FactoryCallbackInterface, furnitureOf: userdata, isDoorOf: Building, saveState: GameSaveState, isIndoorsOf: Building, invisible: boolean, completed: boolean, isFoliage: boolean, floorNumber: integer, isOutsideFurniture: boolean` | `Building` | `obj:createBuilding(data, position, t, owner, rotation, callbackObject, furnitureOf, isDoorOf, saveState, isIndoorsOf, invisible, completed, isFoliage, floorNumber, isOutsideFurniture)` |
 | createItem [1] | `gd: GameData, handle: hand, weaponMesh: GameData, matData: GameData, levelOverride: integer, flagUniform: Faction` | `Item` | `obj:createItem(gd, handle, weaponMesh, matData, levelOverride, flagUniform)` |
 | createItem [2] | `itemState: GameData` | `Item` | `obj:createItem(itemState)` |
-| getValsFromDataInList | `dataList: GameData, itemInList: GameData, listName: string` | `void` | `obj:getValsFromDataInList(dataList, itemInList, listName)` |
+| getValsFromDataInList | `dataList: GameData, itemInList: GameData, listName: string` | `TripleInt` | `obj:getValsFromDataInList(dataList, itemInList, listName)` |
 | createRandomUnloadedCharacter | `faction: Faction, platoon: userdata, position: Vector3, characterTemplate: GameData, owns: Ownerships` | `GameSaveState` | `obj:createRandomUnloadedCharacter(faction, platoon, position, characterTemplate, owns)` |
 | createRandomSquad | `faction: Faction, position: Vector3, homeTown: TownBase, maxnum: integer, home: Building, squad: GameData, ownr: RootObjectContainer, maparea: userdata, _activePlatoon: Platoon, permanentsquad: boolean, AItarget: hand, targetTown: TownBase, sizeMultiplier: number, squadType: SquadType, isJustARefresh: boolean` | `Platoon` | `obj:createRandomSquad(faction, position, homeTown, maxnum, home, squad, ownr, maparea, _activePlatoon, permanentsquad, AItarget, targetTown, sizeMultiplier, squadType, isJustARefresh)` |
 | createRandomUnloadedSquad | `faction: Faction, position: Vector3, homeTown: TownBase, maxnum: integer, home: Building, squad: GameData, owner: RootObjectContainer, maparea: userdata, permanentsquad: boolean, AItarget: hand, targetTown: TownBase, squadType: SquadType` | `Platoon` | `obj:createRandomUnloadedSquad(faction, position, homeTown, maxnum, home, squad, owner, maparea, permanentsquad, AItarget, targetTown, squadType)` |
@@ -13869,8 +13882,8 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| chooseMyClothing | `` | `void` | `RootObjectFactory.chooseMyClothing()`<br>`obj:chooseMyClothing()` |
-| _chooseClothingItemFromList | `` | `GameData` | `RootObjectFactory._chooseClothingItemFromList()`<br>`obj:_chooseClothingItemFromList()` |
+| chooseMyClothing | `gear: Lektor<GameData>, dataList: GameData, listName: string, race: RaceData, noShoes: boolean` | `void` | `RootObjectFactory.chooseMyClothing(gear, dataList, listName, race, noShoes)`<br>`obj:chooseMyClothing(gear, dataList, listName, race, noShoes)` |
+| _chooseClothingItemFromList | `dataList: GameData, listName: string, slot: AttachSlot, race: RaceData` | `GameData` | `RootObjectFactory._chooseClothingItemFromList(dataList, listName, slot, race)`<br>`obj:_chooseClothingItemFromList(dataList, listName, slot, race)` |
 
 ## RootObjectFactory::CreatelistItem
 **Header:** `extern/KenshiLib/Include/kenshi/RootObjectFactory.h`
@@ -13935,7 +13948,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `void` | `SaveFileSystem.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `SaveFileSystem\|nil` | `SaveFileSystem.getSingleton()`<br>`obj.getSingleton()` |
 
 ### Inherited Members
 **From [`ThreadClass`](#threadclass):**
@@ -14034,7 +14047,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `void` | `SaveManager.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `SaveManager\|nil` | `SaveManager.getSingleton()`<br>`obj.getSingleton()` |
 
 ## ScreenLabel
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ScreenLabel.h`
@@ -14063,7 +14076,7 @@
 | setTracking | `handle: hand, offset: Vector3` | `void` | `obj:setTracking(handle, offset)` |
 | setCaption | `value: string` | `void` | `obj:setCaption(value)` |
 | setRisingSpeed | `value: ScreenLabel::RisingSpeed` | `void` | `obj:setRisingSpeed(value)` |
-| setColor | `` | `void` | `obj:setColor()` |
+| setColor | `value: MyGUI::Colour` | `void` | `obj:setColor(value)` |
 | setPosition | `value: Vector3` | `void` | `obj:setPosition(value)` |
 | update | `` | `void` | `obj:update()` |
 | destroy | `` | `void` | `obj:destroy()` |
@@ -14089,7 +14102,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | update | `` | `void` | `obj:update()` |
-| getCaption | `` | `void` | `obj:getCaption()` |
+| getCaption | `` | `string` | `obj:getCaption()` |
 
 ### Inherited Members
 **From [`ScreenLabel`](#screenlabel):**
@@ -14528,7 +14541,7 @@
 |---|---|---|---|
 | initialiseOverride | `` | `void` | `obj:initialiseOverride()` |
 | shutdownOverride | `` | `void` | `obj:shutdownOverride()` |
-| getTypeName | `` | `void` | `obj:getTypeName()` |
+| getTypeName | `` | `string` | `obj:getTypeName()` |
 
 ### Inherited Members
 **From [`MyGUI.Widget`](MyGUIReference.md#myguiwidget):** its fields and methods are listed in the MyGUI Reference.
@@ -14598,8 +14611,8 @@
 | update | `` | `void` | `obj:update()` |
 | reset | `` | `void` | `obj:reset()` |
 | refreshSquads | `` | `void` | `obj:refreshSquads()` |
-| notifyEndDropSquad | `raw: userdata, _result: boolean` | `void` | `obj:notifyEndDropSquad(raw, _result)` |
-| notifyEndDropPortrait | `raw: userdata, _result: boolean` | `void` | `obj:notifyEndDropPortrait(raw, _result)` |
+| notifyEndDropSquad | `raw: userdata, arg2: wraps::DDItemInfo, _result: boolean` | `void` | `obj:notifyEndDropSquad(raw, arg2, _result)` |
+| notifyEndDropPortrait | `raw: userdata, arg2: wraps::DDItemInfo, _result: boolean` | `void` | `obj:notifyEndDropPortrait(raw, arg2, _result)` |
 | removeSquad | `squad: SquadManagementScreen::SquadData` | `void` | `obj:removeSquad(squad)` |
 | getSquad | `platoon: ActivePlatoon` | `SquadManagementScreen::SquadData` | `obj:getSquad(platoon)` |
 | dismissCharacter | `result: integer` | `void` | `obj:dismissCharacter(result)` |
@@ -14628,7 +14641,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getCellDimension | `` | `MyGUI::IntCoord` | `SquadManagementScreen::PortraitSquadCellView.getCellDimension()`<br>`obj:getCellDimension()` |
+| getCellDimension | `_sender: MyGUI::Widget, _coord: MyGUI::IntCoord\|boolean, _drop: boolean` | `MyGUI::IntCoord` | `SquadManagementScreen::PortraitSquadCellView.getCellDimension(_sender, _coord, _drop)`<br>`obj:getCellDimension(_sender, _coord, _drop)` |
 
 ## SquadManagementScreen::PortraitSquadItemBox
 **Header:** `extern/KenshiLib/Include/kenshi/gui/PortraitManager.h`
@@ -14670,7 +14683,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getCellDimension | `` | `MyGUI::IntCoord` | `SquadManagementScreen::SquadCellView.getCellDimension()`<br>`obj:getCellDimension()` |
+| getCellDimension | `_sender: MyGUI::Widget, _coord: MyGUI::IntCoord\|boolean, _drop: boolean` | `MyGUI::IntCoord` | `SquadManagementScreen::SquadCellView.getCellDimension(_sender, _coord, _drop)`<br>`obj:getCellDimension(_sender, _coord, _drop)` |
 
 ## SquadManagementScreen::SquadData
 **Header:** `extern/KenshiLib/Include/kenshi/gui/SquadManagementScreen.h`
@@ -14686,7 +14699,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | setName | `name: string` | `void` | `obj:setName(name)` |
-| getName | `` | `void` | `obj:getName()` |
+| getName | `` | `string` | `obj:getName()` |
 
 ## SquadManagementScreen::SquadItemBox
 **Header:** `extern/KenshiLib/Include/kenshi/gui/SquadManagementScreen.h`
@@ -14806,11 +14819,11 @@
 | getConsumtionItems | `id: integer` | `lightuserdata` | `obj:getConsumtionItems(id)` |
 | limitedByType | `` | `boolean` | `obj:limitedByType()` |
 | updateInventoryWindow | `` | `void` | `obj:updateInventoryWindow()` |
-| getItemsWeWantRidOf | `forceLooting: boolean` | `void` | `obj:getItemsWeWantRidOf(forceLooting)` |
+| getItemsWeWantRidOf | `out: Lektor<GameData>, forceLooting: boolean` | `void` | `obj:getItemsWeWantRidOf(out, forceLooting)` |
 | canHaveSomeOfThese | `input: GameData` | `boolean` | `obj:canHaveSomeOfThese(input)` |
-| getResourcesNeededBecauseEmpty | `` | `void` | `obj:getResourcesNeededBecauseEmpty()` |
-| getResourcesNeededBecauseNotFull | `` | `void` | `obj:getResourcesNeededBecauseNotFull()` |
-| getConsumtionItems_inStock | `` | `void` | `obj:getConsumtionItems_inStock()` |
+| getResourcesNeededBecauseEmpty | `out: Lektor<GameData>` | `void` | `obj:getResourcesNeededBecauseEmpty(out)` |
+| getResourcesNeededBecauseNotFull | `out: Lektor<GameData>` | `void` | `obj:getResourcesNeededBecauseNotFull(out)` |
+| getConsumtionItems_inStock | `out: Lektor<ConsumptionItem>` | `void` | `obj:getConsumtionItems_inStock(out)` |
 
 ### Inherited Members
 **From [`UseableStuff`](#useablestuff):**
@@ -14822,7 +14835,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -14892,8 +14905,8 @@
 | isSword | `` | `Sword` | `obj:isSword()` |
 | setupStats | `_level: integer, baseData: GameData, companyData: GameData, materialData: GameData` | `void` | `obj:setupStats(_level, baseData, companyData, materialData)` |
 | getSkillModIndoors | `` | `integer` | `obj:getSkillModIndoors()` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
-| getTooltipData2 | `` | `void` | `obj:getTooltipData2()` |
+| getTooltipData1 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(lines)` |
+| getTooltipData2 | `lines: OgreVector<StringPair>` | `void` | `obj:getTooltipData2(lines)` |
 
 ### Inherited Members
 **From [`Weapon`](#weapon):**
@@ -15050,7 +15063,7 @@
 | isResultsComplete_ignoreSubtasker | `ai: AI, target: hand, subTarget: hand, location: Vector3` | `boolean` | `obj:isResultsComplete_ignoreSubtasker(ai, target, subTarget, location)` |
 | isRequirementComplete | `ai: AI, obj: hand, req: integer, location: Vector3` | `boolean` | `obj:isRequirementComplete(ai, obj, req, location)` |
 | _targetsRemaining | `ai: AI, target: hand` | `boolean` | `obj:_targetsRemaining(ai, target)` |
-| getRequirementComplaint | `ai: AI, target: hand, location: Vector3, subTarget: hand, autoTargetFinder: boolean` | `void` | `obj:getRequirementComplaint(ai, target, location, subTarget, autoTargetFinder)` |
+| getRequirementComplaint | `ai: AI, target: hand, location: Vector3, subTarget: hand, autoTargetFinder: boolean` | `string` | `obj:getRequirementComplaint(ai, target, location, subTarget, autoTargetFinder)` |
 | _isRequirementsComplete | `ai: AI, target: hand, location: Vector3, subTarget: hand, autoTargetFinder: boolean` | `boolean, integer` | `obj:_isRequirementsComplete(ai, target, location, subTarget, autoTargetFinder)` |
 | runTargetFind | `ai: AI, target: hand, justAsking: boolean` | `hand` | `obj:runTargetFind(ai, target, justAsking)` |
 
@@ -15081,7 +15094,7 @@
 | getLocation | `` | `Vector3` | `obj:getLocation()` |
 | setLocation | `loc: Vector3` | `void` | `obj:setLocation(loc)` |
 | sameAs | `t: Tasker` | `boolean` | `obj:sameAs(t)` |
-| getDescription | `` | `void` | `obj:getDescription()` |
+| getDescription | `` | `string` | `obj:getDescription()` |
 | hasActionFunc | `` | `boolean` | `obj:hasActionFunc()` |
 | isSubTasker | `` | `boolean` | `obj:isSubTasker()` |
 | getSubTask | `` | `TaskStateData` | `obj:getSubTask()` |
@@ -15123,7 +15136,7 @@
 | reset | `` | `void` | `obj:reset()` |
 | operator_eq | `` | `boolean` | `obj:operator_eq()` |
 | operator_ne | `` | `boolean` | `obj:operator_ne()` |
-| sameAs | `` | `boolean` | `obj:sameAs()` |
+| sameAs | `t: Tasker` | `boolean` | `obj:sameAs(t)` |
 | operator_lt | `t: TaskMatch` | `boolean` | `obj:operator_lt(t)` |
 | operator_bool | `` | `boolean` | `obj:operator_bool()` |
 
@@ -15214,8 +15227,8 @@
 |---|---|---|---|
 | getBoundingBox | `` | `Ogre::AxisAlignedBox` | `obj:getBoundingBox()` |
 | getBoundingRadius | `` | `number` | `obj:getBoundingRadius()` |
-| getMovableType | `` | `void` | `obj:getMovableType()` |
-| _notifyCurrentCamera | `` | `void` | `obj:_notifyCurrentCamera()` |
+| getMovableType | `` | `string` | `obj:getMovableType()` |
+| _notifyCurrentCamera | `camera: Ogre::Camera` | `void` | `obj:_notifyCurrentCamera(camera)` |
 
 ### Inherited Members
 **From [`Ogre.MovableObject`](OgreReference.md#ogremovableobject):** its fields and methods are listed in the Ogre Reference.
@@ -15382,7 +15395,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `TitleScreen` | `TitleScreen.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `TitleScreen` | `TitleScreen.getSingleton()`<br>`obj.getSingleton()` |
 
 ### Inherited Members
 **From [`GUIWindow`](#guiwindow):**
@@ -15417,18 +15430,18 @@
 | clearLines | `` | `void` | `obj:clearLines()` |
 | setup_hand | `widget: MyGUI::Widget, data: hand` | `void` | `obj:setup_hand(widget, data)` |
 | setup_gamedata | `widget: MyGUI::Widget, data: GameData` | `void` | `obj:setup_gamedata(widget, data)` |
-| setup_stringpairs | `widget: MyGUI::Widget` | `void` | `obj:setup_stringpairs(widget)` |
+| setup_stringpairs | `widget: MyGUI::Widget, arg2: Lektor<StringPair>` | `void` | `obj:setup_stringpairs(widget, arg2)` |
 | setup_text | `widget: MyGUI::Widget, text: string` | `void` | `obj:setup_text(widget, text)` |
 | clear | `widget: MyGUI::Widget` | `void` | `obj:clear(widget)` |
 | _setup | `widget: MyGUI::Widget` | `void` | `obj:_setup(widget)` |
 | clearData | `widget: MyGUI::Widget` | `void` | `obj:clearData(widget)` |
-| show | `sender: MyGUI::Widget` | `void` | `obj:show(sender)` |
+| show | `sender: MyGUI::Widget, _point: MyGUI::IntPoint` | `void` | `obj:show(sender, _point)` |
 | setContent | `widget: MyGUI::Widget` | `void` | `obj:setContent(widget)` |
 | showText | `widget: MyGUI::Widget` | `void` | `obj:showText(widget)` |
 | showMultiLine | `widget: MyGUI::Widget` | `void` | `obj:showMultiLine(widget)` |
 | showGameData_hand | `h: hand` | `void` | `obj:showGameData_hand(h)` |
 | showGameData_widget | `widget: MyGUI::Widget` | `void` | `obj:showGameData_widget(widget)` |
-| setPosition | `` | `void` | `obj:setPosition()` |
+| setPosition | `_point: MyGUI::IntPoint` | `void` | `obj:setPosition(_point)` |
 
 ## ToolTip::ToolTipLine
 **Header:** `extern/KenshiLib/Include/kenshi/gui/ToolTip.h`
@@ -15453,7 +15466,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | setVisible | `visible: boolean` | `void` | `obj:setVisible(visible)` |
-| setPosition | `` | `void` | `obj:setPosition()` |
+| setPosition | `_point: MyGUI::IntPoint` | `void` | `obj:setPosition(_point)` |
 
 ### Inherited Members
 **From [`ToolTip`](#tooltip):**
@@ -15479,8 +15492,8 @@
 | update | `` | `void` | `obj:update()` |
 | setVisible | `visible: boolean` | `void` | `obj:setVisible(visible)` |
 | clear | `widget: MyGUI::Widget` | `void` | `obj:clear(widget)` |
-| setBottomPosition | `` | `void` | `obj:setBottomPosition()` |
-| setPosition | `` | `void` | `obj:setPosition()` |
+| setBottomPosition | `position: MyGUI::IntPoint` | `void` | `obj:setBottomPosition(position)` |
+| setPosition | `_point: MyGUI::IntPoint` | `void` | `obj:setPosition(_point)` |
 | _setup | `widget: MyGUI::Widget` | `void` | `obj:_setup(widget)` |
 | mouseMoved | `sender: MyGUI::Widget, left: integer, top: integer` | `void` | `obj:mouseMoved(sender, left, top)` |
 
@@ -15507,11 +15520,11 @@
 | update | `` | `void` | `obj:update()` |
 | _setup | `widget: MyGUI::Widget` | `void` | `obj:_setup(widget)` |
 | setup | `widget: MyGUI::Widget` | `void` | `obj:setup(widget)` |
-| show | `sender: MyGUI::Widget` | `void` | `obj:show(sender)` |
+| show | `sender: MyGUI::Widget, _point: MyGUI::IntPoint` | `void` | `obj:show(sender, _point)` |
 | setContent | `widget: MyGUI::Widget` | `void` | `obj:setContent(widget)` |
 | clearData | `widget: MyGUI::Widget` | `void` | `obj:clearData(widget)` |
 | mouseMoved | `sender: MyGUI::Widget, left: integer, top: integer` | `void` | `obj:mouseMoved(sender, left, top)` |
-| setPosition | `` | `void` | `obj:setPosition()` |
+| setPosition | `_point: MyGUI::IntPoint` | `void` | `obj:setPosition(_point)` |
 
 ### Inherited Members
 **From [`ToolTip`](#tooltip):**
@@ -15532,7 +15545,7 @@
 | setVisible | `visible: boolean` | `void` | `obj:setVisible(visible)` |
 | clear | `widget: MyGUI::Widget` | `void` | `obj:clear(widget)` |
 | _setup | `widget: MyGUI::Widget` | `void` | `obj:_setup(widget)` |
-| setPosition | `` | `void` | `obj:setPosition()` |
+| setPosition | `_point: MyGUI::IntPoint` | `void` | `obj:setPosition(_point)` |
 | mouseMoved | `sender: MyGUI::Widget, left: integer, top: integer` | `void` | `obj:mouseMoved(sender, left, top)` |
 
 ### Inherited Members
@@ -15578,7 +15591,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -15697,8 +15710,8 @@
 | recalculatePlayerTownLevel | `` | `void` | `obj:recalculatePlayerTownLevel()` |
 | deActivationCheck | `` | `void` | `obj:deActivationCheck()` |
 | _initialiseResidentData | `residentSourceData: GameData` | `void` | `obj:_initialiseResidentData(residentSourceData)` |
-| chooseResidents | `` | `void` | `obj:chooseResidents()` |
-| chooseBuildingForResident | `resident: TownBase::ResidentData` | `Building` | `obj:chooseBuildingForResident(resident)` |
+| chooseResidents | `buildings: Lektor<Building>` | `void` | `obj:chooseResidents(buildings)` |
+| chooseBuildingForResident | `buildings: Lektor<Building>, resident: TownBase::ResidentData` | `Building` | `obj:chooseBuildingForResident(buildings, resident)` |
 | addGate | `g: hand` | `void` | `obj:addGate(g)` |
 | setHandle | `h: hand` | `void` | `obj:setHandle(h)` |
 | getPlayerTownTypeEnum | `` | `TownType` | `obj:getPlayerTownTypeEnum()` |
@@ -15863,8 +15876,8 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| delayedSpawningChecks | `` | `integer` | `TownBase.delayedSpawningChecks()`<br>`obj:delayedSpawningChecks()` |
-| clearDelayedItemLoadingMessages | `` | `void` | `TownBase.clearDelayedItemLoadingMessages()`<br>`obj:clearDelayedItemLoadingMessages()` |
+| delayedSpawningChecks | `` | `integer` | `TownBase.delayedSpawningChecks()`<br>`obj.delayedSpawningChecks()` |
+| clearDelayedItemLoadingMessages | `` | `void` | `TownBase.clearDelayedItemLoadingMessages()`<br>`obj.clearDelayedItemLoadingMessages()` |
 
 ### Inherited Members
 **From [`RootObject`](#rootobject):**
@@ -15948,11 +15961,11 @@
 | factoryObjectCreatedCallback | `_a1: RootObject` | `void` | `obj:factoryObjectCreatedCallback(_a1)` |
 | getFloorVisible [1] | `building: Building` | `integer` | `obj:getFloorVisible(building)` |
 | getFloorVisible [2] | `building: Building, floor: integer` | `boolean` | `obj:getFloorVisible(building, floor)` |
-| addEntity | `building: Building, floor: integer, isSign: boolean, instanced: boolean` | `void` | `obj:addEntity(building, floor, isSign, instanced)` |
+| addEntity | `building: Building, obj: Ogre::MovableObject, floor: integer, isSign: boolean, instanced: boolean` | `Ogre::MovableObject` | `obj:addEntity(building, obj, floor, isSign, instanced)` |
 | removeEntity [1] | `list: Ogre::FastArray<Ogre::MovableObject*>, item: Ogre::MovableObject` | `boolean` | `obj:removeEntity(list, item)` |
 | removeEntity [2] | `building: Building, entity: Ogre::MovableObject` | `void` | `obj:removeEntity(building, entity)` |
-| addInteriorShell | `building: Building, floor: integer` | `void` | `obj:addInteriorShell(building, floor)` |
-| removeInteriorShell | `building: Building, floor: integer` | `void` | `obj:removeInteriorShell(building, floor)` |
+| addInteriorShell | `building: Building, entity: Ogre::MovableObject, floor: integer` | `void` | `obj:addInteriorShell(building, entity, floor)` |
+| removeInteriorShell | `building: Building, entity: Ogre::MovableObject, floor: integer` | `void` | `obj:removeInteriorShell(building, entity, floor)` |
 
 ## TownBuildingsManager::BuildingInfo
 **Header:** `extern/KenshiLib/Include/kenshi/Town.h`
@@ -16149,7 +16162,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getSingleton | `` | `TransformWindow` | `TransformWindow.getSingleton()`<br>`obj:getSingleton()` |
+| getSingleton | `` | `TransformWindow` | `TransformWindow.getSingleton()`<br>`obj.getSingleton()` |
 
 ## TripleInt
 **Header:** `extern/KenshiLib/Include/kenshi/util/TripleInt.h`
@@ -16222,7 +16235,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionDismantling`, `notifyEffect`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -16335,7 +16348,7 @@
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
 | getId | `` | `integer` | `obj:getId()` |
-| getTitle | `` | `void` | `obj:getTitle()` |
+| getTitle | `` | `string` | `obj:getTitle()` |
 | isLastSubItem | `` | `boolean` | `obj:isLastSubItem()` |
 | isSkippable | `` | `boolean` | `obj:isSkippable()` |
 | isActive | `` | `boolean` | `obj:isActive()` |
@@ -16512,7 +16525,7 @@
 | getGUIPower | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIPower(datapanel, category)` |
 | getGUIEfficiency | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIEfficiency(datapanel, category)` |
 | getGUIWorkers | `datapanel: DatapanelGUI, category: integer` | `void` | `obj:getGUIWorkers(datapanel, category)` |
-| getGUIToolTipForGroundResourceEfficiency | `` | `void` | `obj:getGUIToolTipForGroundResourceEfficiency()` |
+| getGUIToolTipForGroundResourceEfficiency | `out: Lektor<StringPair>` | `void` | `obj:getGUIToolTipForGroundResourceEfficiency(out)` |
 | loadFromSerialise | `state: GameSaveState` | `void` | `obj:loadFromSerialise(state)` |
 | isFreeSlot | `h: hand` | `boolean` | `obj:isFreeSlot(h)` |
 | tryOperate | `h: hand` | `boolean` | `obj:tryOperate(h)` |
@@ -16527,7 +16540,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIState`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -16572,53 +16585,53 @@
 | moveFile | `from: string, to: string` | `boolean` | `obj:moveFile(from, to)` |
 | copyFile | `from: string, to: string` | `boolean` | `obj:copyFile(from, to)` |
 | copyFilesInFolder | `from: string, to: string, filter: string` | `boolean` | `obj:copyFilesInFolder(from, to, filter)` |
-| getTerrainHeight | `z: number` | `number` | `obj:getTerrainHeight(z)` |
-| getTerrainWithWaterHeight | `z: number` | `number` | `obj:getTerrainWithWaterHeight(z)` |
-| getTerrainWithWaterHeightFromRenderer | `` | `number` | `obj:getTerrainWithWaterHeightFromRenderer()` |
-| getPositionInWater | `z: number` | `boolean` | `obj:getPositionInWater(z)` |
+| getTerrainHeight | `z: number, z: number` | `number` | `obj:getTerrainHeight(z, z)` |
+| getTerrainWithWaterHeight | `z: number, z: number` | `number` | `obj:getTerrainWithWaterHeight(z, z)` |
+| getTerrainWithWaterHeightFromRenderer | `pos: Vector3` | `number` | `obj:getTerrainWithWaterHeightFromRenderer(pos)` |
+| getPositionInWater | `z: number, z: number` | `boolean` | `obj:getPositionInWater(z, z)` |
 | getFloorHeight [1] | `origin: Vector3, floorNum: integer, withTerrain: boolean, furniture: boolean` | `number` | `obj:getFloorHeight(origin, floorNum, withTerrain, furniture)` |
 | getFloorHeight [2] | `origin: Vector3, withTerrain: boolean, furniture: boolean` | `number` | `obj:getFloorHeight(origin, withTerrain, furniture)` |
-| getBuildingGroundFloorHeight | `withTerrain: boolean` | `number` | `obj:getBuildingGroundFloorHeight(withTerrain)` |
-| isIndoors | `` | `Building` | `obj:isIndoors()` |
-| isIndoorsFast | `` | `boolean` | `obj:isIndoorsFast()` |
-| isIndoors_forWaypoint | `` | `Building` | `obj:isIndoors_forWaypoint()` |
+| getBuildingGroundFloorHeight | `withTerrain: boolean, withTerrain: boolean` | `number` | `obj:getBuildingGroundFloorHeight(withTerrain, withTerrain)` |
+| isIndoors | `point: Vector3` | `Building` | `obj:isIndoors(point)` |
+| isIndoorsFast | `point: Vector3` | `boolean` | `obj:isIndoorsFast(point)` |
+| isIndoors_forWaypoint | `point: Vector3` | `Building` | `obj:isIndoors_forWaypoint(point)` |
 | getFloorNumber [1] | `collisionGroup: integer` | `integer` | `obj:getFloorNumber(collisionGroup)` |
 | getFloorNumber [2] | `position: Vector3, hitBuilding: hand` | `integer` | `obj:getFloorNumber(position, hitBuilding)` |
-| getTerrainHeightFast | `z: number, map: ZoneMap` | `number` | `obj:getTerrainHeightFast(z, map)` |
+| getTerrainHeightFast | `z: number, map: ZoneMap, map: ZoneMap` | `number` | `obj:getTerrainHeightFast(z, map, map)` |
 | random [1] | `lo: number, hi: number` | `number` | `obj:random(lo, hi)` |
 | random [2] | `` | `number` | `obj:random()` |
 | randomBool | `` | `boolean` | `obj:randomBool()` |
-| randomInt | `hi: integer` | `integer` | `obj:randomInt(hi)` |
+| randomInt | `hi: integer, hi: integer` | `integer` | `obj:randomInt(hi, hi)` |
 | seed [1] | `s: integer` | `void` | `obj:seed(s)` |
 | seed [2] | `` | `void` | `obj:seed()` |
-| round | `` | `integer` | `obj:round()` |
-| nlerp | `b: number, t: number` | `number` | `obj:nlerp(b, t)` |
-| getNextPow2 | `` | `integer` | `obj:getNextPow2()` |
-| quatSetDirection | `` | `Quaternion` | `obj:quatSetDirection()` |
-| getSubMapSector | `Z: number` | `iVector2` | `obj:getSubMapSector(Z)` |
-| getSubMapSectorBounds | `` | `Vector4` | `obj:getSubMapSectorBounds()` |
-| getResourceFilePath | `` | `string` | `obj:getResourceFilePath()` |
-| removePathFromString | `` | `string` | `obj:removePathFromString()` |
-| removeFilenameFromPath | `` | `string` | `obj:removeFilenameFromPath()` |
-| removeFileExtensionFromString | `` | `string` | `obj:removeFileExtensionFromString()` |
-| getFileExtensionFromString | `` | `string` | `obj:getFileExtensionFromString()` |
-| removeInvalidFileNameChars | `` | `string` | `obj:removeInvalidFileNameChars()` |
-| compareStringsCaseInsenstive | `b: string` | `boolean` | `obj:compareStringsCaseInsenstive(b)` |
-| makeSureGameFolderExists | `` | `void` | `obj:makeSureGameFolderExists()` |
-| makeSureFolderExists | `` | `void` | `obj:makeSureFolderExists()` |
-| getFullPath | `` | `string` | `obj:getFullPath()` |
-| positionIsInFrontOfMe | `` | `boolean` | `obj:positionIsInFrontOfMe()` |
-| pointInPlane | `` | `boolean` | `obj:pointInPlane()` |
-| colorToGUIString | `g: number, b: number, a: number` | `string` | `obj:colorToGUIString(g, b, a)` |
-| getFilesInDir | `dir: string, type: string` | `boolean` | `obj:getFilesInDir(dir, type)` |
-| getFilesInGameDir | `dir: string, type: string` | `boolean` | `obj:getFilesInGameDir(dir, type)` |
-| getDirsInDir | `dir: string` | `void` | `obj:getDirsInDir(dir)` |
+| round | `value: number` | `integer` | `obj:round(value)` |
+| nlerp | `b: number, t: number, t: number` | `number` | `obj:nlerp(b, t, t)` |
+| getNextPow2 | `value: integer` | `integer` | `obj:getNextPow2(value)` |
+| quatSetDirection | `q: Quaternion, targetDir: Vector3, facing: Vector3` | `Quaternion` | `obj:quatSetDirection(q, targetDir, facing)` |
+| getSubMapSector | `Z: number, Z: number` | `iVector2` | `obj:getSubMapSector(Z, Z)` |
+| getSubMapSectorBounds | `sector: iVector2` | `Vector4` | `obj:getSubMapSectorBounds(sector)` |
+| getResourceFilePath | `filename: string` | `string` | `obj:getResourceFilePath(filename)` |
+| removePathFromString | `s: string` | `string` | `obj:removePathFromString(s)` |
+| removeFilenameFromPath | `s: string` | `string` | `obj:removeFilenameFromPath(s)` |
+| removeFileExtensionFromString | `s: string` | `string` | `obj:removeFileExtensionFromString(s)` |
+| getFileExtensionFromString | `s: string` | `string` | `obj:getFileExtensionFromString(s)` |
+| removeInvalidFileNameChars | `str: string` | `string` | `obj:removeInvalidFileNameChars(str)` |
+| compareStringsCaseInsenstive | `b: string, b: string` | `boolean` | `obj:compareStringsCaseInsenstive(b, b)` |
+| makeSureGameFolderExists | `relativefolder: string` | `void` | `obj:makeSureGameFolderExists(relativefolder)` |
+| makeSureFolderExists | `folder: string` | `void` | `obj:makeSureFolderExists(folder)` |
+| getFullPath | `dir: string` | `string` | `obj:getFullPath(dir)` |
+| positionIsInFrontOfMe | `facingDir: Vector3, targetDir: Vector3` | `boolean` | `obj:positionIsInFrontOfMe(facingDir, targetDir)` |
+| pointInPlane | `norm: Vector3, planepos: Vector3, point: Vector3` | `boolean` | `obj:pointInPlane(norm, planepos, point)` |
+| colorToGUIString | `g: number, b: number, a: number, arg4: number` | `string` | `obj:colorToGUIString(g, b, a, arg4)` |
+| getFilesInDir | `out: Lektor<string>, dir: string, type: string` | `boolean` | `obj:getFilesInDir(out, dir, type)` |
+| getFilesInGameDir | `out: Lektor<string>, dir: string, type: string` | `boolean` | `obj:getFilesInGameDir(out, dir, type)` |
+| getDirsInDir | `out: Lektor<string>, dir: string` | `void` | `obj:getDirsInDir(out, dir)` |
 | readFile | `path: string` | `string` | `obj:readFile(path)` |
 | roundToNearest | `input: number, roundTo: integer` | `number` | `obj:roundToNearest(input, roundTo)` |
 | getMouseRay | `` | `Ogre::Ray` | `obj:getMouseRay()` |
-| cascadeSetStatic | `bStatic: boolean` | `void` | `obj:cascadeSetStatic(bStatic)` |
-| placeOrientedMarker | `pos: Vector3, rot: Quaternion` | `Ogre::Entity` | `obj:placeOrientedMarker(pos, rot)` |
-| placeBox | `pos: Vector3` | `void` | `obj:placeBox(pos)` |
+| cascadeSetStatic | `bStatic: boolean, bStatic: boolean` | `void` | `obj:cascadeSetStatic(bStatic, bStatic)` |
+| placeOrientedMarker | `pos: Vector3, rot: Quaternion, attach: Ogre::SceneNode` | `Ogre::Entity` | `obj:placeOrientedMarker(pos, rot, attach)` |
+| placeBox | `pos: Vector3, attach: Ogre::SceneNode` | `void` | `obj:placeBox(pos, attach)` |
 | getDebugMaterial | `colour: integer, xray: boolean` | `Ogre::SharedPtr<Ogre::Material>` | `obj:getDebugMaterial(colour, xray)` |
 
 ## VisibleObjectInfo
@@ -16707,7 +16720,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateEfficiencyMult`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDefaultTask`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getDoorLock`, `getFunctionStuff`, `getGroundType`, `getGUICondition`, `getGUIData`, `getGUIName`, `getGUIState`, `getInstanceID`, `getInventory`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMiningResourceLevel`, `getMountedBuilding`, `getMountedBuildings`, `getMouseCursor`, `getNumFloors`, `getNumInternalBuildings`, `getOutputBasedRotationSpeedMult`, `getParentLayout`, `getPartMaterial`, `getProductionBuilding`, `getProductionMult`, `getProductionMultForGUI`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSoundIntensity`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasDoorLock`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWallRamp`, `isBroken`, `isCeilingMounted`, `isCreated`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPowerOn`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `needsUpdate`, `notifyChange`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `serialise`, `setAABB`, `setBroken`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setup`, `setupAudio`, `setupFromData`, `setupLevelData`, `setupMiningResourceLevel`, `setVisible`, `switchLights`, `switchPowerOn`, `threadedUpdate`, `togglePublic`, `update`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -16751,7 +16764,7 @@
 | isSword | `` | `Sword` | `obj:isSword()` |
 | isCrossbow | `` | `Crossbow` | `obj:isCrossbow()` |
 | getSkillModIndoors | `` | `integer` | `obj:getSkillModIndoors()` |
-| getTooltipData1 | `` | `void` | `obj:getTooltipData1()` |
+| getTooltipData1 | `arg1: OgreVector<StringPair>` | `void` | `obj:getTooltipData1(arg1)` |
 
 ### Inherited Members
 **From [`Gear`](#gear):**
@@ -16856,7 +16869,7 @@
 | getHasEnded | `` | `boolean` | `obj:getHasEnded()` |
 | getFogVisible | `` | `boolean` | `obj:getFogVisible()` |
 | getFogDistance | `` | `number` | `obj:getFogDistance()` |
-| getFogColour | `` | `void` | `obj:getFogColour()` |
+| getFogColour | `` | `table` | `obj:getFogColour()` |
 | getFogEnabled | `` | `boolean` | `obj:getFogEnabled()` |
 | getGlobalEffectsStrength | `` | `number` | `obj:getGlobalEffectsStrength()` |
 | getWindSpeed | `` | `number` | `obj:getWindSpeed()` |
@@ -16966,7 +16979,7 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getInstance | `` | `WeatherSystem` | `WeatherSystem.getInstance()`<br>`obj:getInstance()` |
+| getInstance | `` | `WeatherSystem` | `WeatherSystem.getInstance()`<br>`obj.getInstance()` |
 
 ## WeatherSystem::FogValues
 **Header:** `extern/KenshiLib/Include/kenshi/Weather.h`
@@ -17024,7 +17037,7 @@
 
 - Fields: `_buildState`, `_town`, `AABB`, `baseMaterial`, `buildingsManager`, `classType`, `designation`, `destroyed`, `doors`, `effectsActive`, `effectsVisible`, `enforceCeiling`, `entitiesLoaded`, `entitiesToLoad`, `exteriorGround`, `hasAudio`, `hasMovingParts`, `hasTerrainInside`, `heightAboveGround`, `imADoor`, `instanceID`, `interiorGround`, `interiorVisibility`, `isAnInteriorObject`, `isCavernous`, `isFoliage`, `isFurnitureOf`, `isNestItem`, `isOutsideFurniture`, `isRedDebugTextureMode`, `justBeenUpgradedFlag`, `layoutInstanceID`, `lightsVisible`, `materialName`, `myInterior`, `physical`, `positionMarker`, `productionMult`, `productionMult_baseData`, `publicDaytime`, `residentSquad`, `residentSquadTemplate`, `rootNode`, `saveVersion`, `soundEmitter`, `specialFunction`, `triggerVolume`, `updateNavmesh`, `visible`
 - Methods: `_changeTown`, `_loadBuildingState`, `_saveBuildingState`, `addAnInternalBuilding`, `addConstructionProgress`, `addDismantleProgress`, `addUsageNode`, `affectsNavmesh`, `allowAnimals`, `buildingComplete_RestoreMaterial`, `buyMeAsk`, `buyMeCallback`, `calculateLeftPost`, `calculateSaleValue`, `canBeDestroyed`, `canDismantle`, `canDowngrade`, `canUpgrade`, `checkLoadedProperly`, `clearTownBuildingsManagerPtr`, `clearUsageNodes`, `confirmDismantle`, `createPhysical`, `createTriggerHull`, `destroyAudioObject`, `destroyDoors`, `destroyPhysical`, `dismantleButton`, `doorParentBuilding`, `doorStuff`, `downgrade`, `dropMats`, `findAllFurnitureWithFunction`, `findPhysicalEntity`, `forceValidUsageNodesValidation`, `furnitureParentBuilding`, `getAABB`, `getAudioObject`, `getBuildingClass`, `getBuildingDesignation`, `getBuildState`, `getBuildState_ActualNonShared`, `getCurrentTownLocation`, `getDirectionMarker`, `getDirectionMarkerQuat`, `getDoor`, `getGroundType`, `getGUICondition`, `getGUIDestroyButton`, `getGUIName`, `getGUIUpgrade`, `getInstanceID`, `getIsOutsideFurniture`, `getLayoutInstanceID`, `getLinkLength`, `getMountedBuilding`, `getMountedBuildings`, `getNumFloors`, `getNumInternalBuildings`, `getParentLayout`, `getPartMaterial`, `getRealTown`, `getResidentSquadLeader`, `getRootNode`, `getScale`, `getSeed`, `getSpecialFunction`, `getTown`, `getTownHandle`, `getVisible`, `getWallEndPosition`, `getZoneMapLocation`, `hasAnOpenDoor`, `hasInterior`, `hasShopCountersSelling`, `isAShop`, `isAWall`, `isAWallRamp`, `isCeilingMounted`, `isCreated`, `isDamaged`, `isDestroyed`, `isDoor`, `isFurniture`, `isFurnitureOrDoor`, `isGate`, `isIndoors`, `isIndoors_notDestroyed`, `isPhysical`, `isPublic`, `isSign`, `isThePlayer`, `loadEntity`, `loadFromSerialise_TheDoors`, `loadInstances`, `loadInteriorGraphics`, `loadInteriorPhysical`, `loadNodes`, `loadPartEntity`, `loadUnloadCheck`, `moveMountedBuildings`, `needsSaving`, `notifyChange`, `notifyConstructionComplete`, `notifyConstructionDismantling`, `notifyEffect`, `onBuildingLoaded`, `pauseButton`, `postCreationPathfinderSetupStuff`, `recalculateWorldAABB`, `reCheckInsideOutsideFortificationStatus`, `removeAnInternalBuilding`, `removeUsageNode`, `restoreMaterialToPhysical`, `select`, `selectPartMaterial`, `setAABB`, `setConstructionProgress`, `setDesignation`, `setDestroyed`, `setFaction`, `setFloorVisibility`, `setHandle`, `setInsideTownWalls`, `setIsOutsideFurniture`, `setNestTag`, `setPartVisible`, `setResidentSquad`, `setToDefaultFactionDivision`, `setupAudio`, `setupLevelData`, `setVisible`, `switchLights`, `togglePublic`, `updateBadNodes`, `updatePhysicalWithProgress`, `updateUsageNodes`, `updateWorldAABB`, `upgrade`
-- Static methods: `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `setBuildingPartMaterial`
+- Static methods: `buildingContainsEntity`, `findPhysicalEntityInCollection`, `getBuildingPartMaterial`, `getEntityMaterialName`, `selectParts`, `setBuildingPartMaterial`
 
 **From [`RootObject`](#rootobject):**
 
@@ -17059,8 +17072,8 @@
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| checkAllStatesInObject | `` | `boolean` | `WorldEventStateQuery.checkAllStatesInObject()`<br>`obj:checkAllStatesInObject()` |
-| getFromData | `` | `WorldEventStateQuery` | `WorldEventStateQuery.getFromData()`<br>`obj:getFromData()` |
+| checkAllStatesInObject | `what: GameData, listname: string` | `boolean` | `WorldEventStateQuery.checkAllStatesInObject(what, listname)`<br>`obj:checkAllStatesInObject(what, listname)` |
+| getFromData | `d: GameData` | `WorldEventStateQuery` | `WorldEventStateQuery.getFromData(d)`<br>`obj:getFromData(d)` |
 
 ## WorldEventStateQueryList
 **Header:** `extern/KenshiLib/Include/kenshi/WorldEventStateQuery.h`
@@ -17135,8 +17148,8 @@
 | updateGPUSafeThread | `camerapos: Vector3` | `void` | `obj:updateGPUSafeThread(camerapos)` |
 | spawnChecksUpdateThreaded | `island: integer` | `void` | `obj:spawnChecksUpdateThreaded(island)` |
 | levelEditorDeleteAllSelectedObjects | `` | `void` | `obj:levelEditorDeleteAllSelectedObjects()` |
-| levelEditorGetAllSelectedObjects | `type: itemType` | `void` | `obj:levelEditorGetAllSelectedObjects(type)` |
-| getIsland | `zone: ZoneMap` | `void` | `obj:getIsland(zone)` |
+| levelEditorGetAllSelectedObjects | `out: Lektor<RootObject>, type: itemType` | `void` | `obj:levelEditorGetAllSelectedObjects(out, type)` |
+| getIsland | `zone: ZoneMap, out: Lektor<ZoneMap>` | `void` | `obj:getIsland(zone, out)` |
 | getCurrentMapSector | `` | `iVector2` | `obj:getCurrentMapSector()` |
 | getCurrentZoneMap | `` | `ZoneMap` | `obj:getCurrentZoneMap()` |
 | getSubMapSector | `X: number, Z: number` | `iVector2` | `obj:getSubMapSector(X, Z)` |
@@ -17187,22 +17200,22 @@
 | activateZoneMap [2] | `co: iVector2, range: integer, playerActivated: ZoneActivationType, backThread: boolean` | `boolean` | `obj:activateZoneMap(co, range, playerActivated, backThread)` |
 | findBuilding [1] | `t: TownBase, f: Faction, out: BuildingFinderClass` | `void` | `obj:findBuilding(t, f, out)` |
 | findBuilding [2] | `t: TownBase, f: Faction, forSaleOnly: boolean, fun: BuildingFunction, own: Ownerships` | `Building` | `obj:findBuilding(t, f, forSaleOnly, fun, own)` |
-| getAllActiveZones | `` | `void` | `obj:getAllActiveZones()` |
+| getAllActiveZones | `` | `ZoneMap[]` | `obj:getAllActiveZones()` |
 | getAllActiveIslandNumbers | `` | `integer` | `obj:getAllActiveIslandNumbers()` |
-| getZonesTouchingTown | `town: Town` | `void` | `obj:getZonesTouchingTown(town)` |
-| findOverlappingActiveZones | `pos: Vector3, radius: number` | `void` | `obj:findOverlappingActiveZones(pos, radius)` |
-| getBuildingsThatLinkTo | `buildingType: GameData` | `void` | `obj:getBuildingsThatLinkTo(buildingType)` |
-| findAllBuildings | `t: TownBase, f: Faction, forSaleOnly: boolean, fun: integer, ownership: Ownerships` | `void` | `obj:findAllBuildings(t, f, forSaleOnly, fun, ownership)` |
+| getZonesTouchingTown | `town: Town` | `ZoneMap[]` | `obj:getZonesTouchingTown(town)` |
+| findOverlappingActiveZones | `pos: Vector3, radius: number` | `ZoneMap[]` | `obj:findOverlappingActiveZones(pos, radius)` |
+| getBuildingsThatLinkTo | `buildingType: GameData` | `Building[]` | `obj:getBuildingsThatLinkTo(buildingType)` |
+| findAllBuildings | `t: TownBase, f: Faction, forSaleOnly: boolean, fun: integer, ownership: Ownerships` | `Building[]` | `obj:findAllBuildings(t, f, forSaleOnly, fun, ownership)` |
 | getResource | `resource: MiningResource, biome: userdata, pos: Vector3` | `number` | `obj:getResource(resource, biome, pos)` |
 | getResourceBase | `resource: MiningResource, biome: userdata, pos: Vector3` | `number` | `obj:getResourceBase(resource, biome, pos)` |
 | getGroundEffect | `pos: Vector3` | `boolean\|number` | `obj:getGroundEffect(pos)` |
-| getAllActiveZonesT | `` | `void` | `obj:getAllActiveZonesT()` |
+| getAllActiveZonesT | `out: Lektor<iVector2>` | `void` | `obj:getAllActiveZonesT(out)` |
 
 ### Static Methods
 | Lua Name | Arguments | Return Type | Example |
 |---|---|---|---|
-| getGroundSound [1] | `type: GroundType, barefoot: boolean` | `char` | `ZoneManager.getGroundSound(type, barefoot)`<br>`obj:getGroundSound(type, barefoot)` |
-| getGroundSound [2] | `pos: Vector3` | `char` | `ZoneManager.getGroundSound(pos)`<br>`obj:getGroundSound(pos)` |
+| getGroundSound [1] | `type: GroundType, barefoot: boolean` | `char` | `ZoneManager.getGroundSound(type, barefoot)`<br>`obj.getGroundSound(type, barefoot)` |
+| getGroundSound [2] | `pos: Vector3` | `char` | `ZoneManager.getGroundSound(pos)`<br>`obj.getGroundSound(pos)` |
 
 ## ZoneManager::BiomeGroundEffects
 **Header:** `extern/KenshiLib/Include/kenshi/ZoneManager.h`
@@ -17222,7 +17235,7 @@
 | isZoneBeingLoadedT | `_a1: Vector3` | `boolean` | `obj:isZoneBeingLoadedT(_a1)` |
 | getZoneBoundsT [1] | `_a1: Vector3` | `AABB2D` | `obj:getZoneBoundsT(_a1)` |
 | getZoneBoundsT [2] | `_a1: iVector2` | `AABB2D` | `obj:getZoneBoundsT(_a1)` |
-| getAllActiveZonesT | `` | `void` | `obj:getAllActiveZonesT()` |
+| getAllActiveZonesT | `arg1: Lektor<iVector2>` | `void` | `obj:getAllActiveZonesT(arg1)` |
 
 ## ZoneMap
 **Header:** `extern/KenshiLib/Include/kenshi/ZoneManager.h`
@@ -17280,9 +17293,9 @@
 | getBounds | `` | `Vector4` | `obj:getBounds()` |
 | getBoundingBox | `` | `Ogre::Aabb` | `obj:getBoundingBox()` |
 | getBoundsMinusUnloadedEdges | `borderThickness: number` | `Vector4` | `obj:getBoundsMinusUnloadedEdges(borderThickness)` |
-| getActiveZoneIsland | `` | `void` | `obj:getActiveZoneIsland()` |
-| getActiveNeighbours4 | `` | `void` | `obj:getActiveNeighbours4()` |
-| getActiveNeighbours8 | `` | `void` | `obj:getActiveNeighbours8()` |
+| getActiveZoneIsland | `` | `ZoneMap[]` | `obj:getActiveZoneIsland()` |
+| getActiveNeighbours4 | `` | `ZoneMap[]` | `obj:getActiveNeighbours4()` |
+| getActiveNeighbours8 | `` | `ZoneMap[]` | `obj:getActiveNeighbours8()` |
 | isActivationType | `type: ZoneActivationType` | `boolean` | `obj:isActivationType(type)` |
 | init | `loc: iVector2` | `void` | `obj:init(loc)` |
 | getCenterPos | `` | `Vector3` | `obj:getCenterPos()` |

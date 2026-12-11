@@ -557,6 +557,9 @@ def expand_inventory_fields(metadata, all_descriptions):
             name = method["name"]
             if static_only and not method.get("static"):
                 continue
+            # Instances cannot reach a static registered only on the class table.
+            if not static_only and method.get("class_table_only") and source.get("kind") == "class":
+                continue
             if name not in names:
                 signature = method.get("signature")
                 if signature is not None:
@@ -567,6 +570,11 @@ def expand_inventory_fields(metadata, all_descriptions):
                         # as a union of function types rather than one merged slot list.
                         method_type = "|".join(
                             "(" + function_type(overload, lua_type, with_self) + ")" for overload in overloads
+                        )
+                    elif not static_only and method.get("static") and signature.get("accepts_receiver"):
+                        # A static that tests slot 1 for a receiver takes obj:m(...) and obj.m(...).
+                        method_type = "({0})|({1})".format(
+                            function_type(signature, lua_type, True), function_type(signature, lua_type, False)
                         )
                     else:
                         method_type = function_type(signature, lua_type, with_self)

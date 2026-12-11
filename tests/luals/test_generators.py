@@ -572,8 +572,85 @@ class DefinitionGenerationTests(unittest.TestCase):
             generated,
         )
 
+    def test_class_table_only_statics_stay_off_the_instance_type(self):
+        generated = generate_definitions.OUTPUT_PATH.read_text(encoding="utf-8")
+
+        def class_block(name):
+            match = re.search(r"^---@class " + re.escape(name) + r"(?: :[^\n]*)?\n(.*?)(?=^---@class |\Z)",
+                              generated, re.MULTILINE | re.DOTALL)
+            self.assertIsNotNone(match, name)
+            return match.group(1)
+
+        # Hand-written: registered on the Building class table only.
+        self.assertIn(
+            "---@field buildingContainsEntity fun(obj?: Ogre.MovableObject|nil, list: PhysicsCollection): boolean",
+            class_block("BuildingStatics"),
+        )
+        self.assertNotIn("@field buildingContainsEntity", class_block("Building"))
+        self.assertIn("---@type BuildingStatics\n---@diagnostic disable-next-line: missing-fields\nBuilding = {}",
+                      generated)
+        # Generated: Ogre's static_methods = "class_table".
+        self.assertIn("---@field getSingleton fun(): Ogre.LogManager", class_block("Ogre.LogManagerStatics"))
+        self.assertNotIn("@field getSingleton", class_block("Ogre.LogManager"))
+
 
 class BindingInventoryTests(unittest.TestCase):
+    def test_class_table_only_statics_are_collected_and_flagged(self):
+        body = """
+            static const luaL_Reg methods[] = {
+                { "both", ExampleBinding::both },
+                { 0, 0 }
+            };
+            pushGlobalTable(L, "Example");
+            registerStaticMethod(L, "both", ExampleBinding::both);
+            registerStaticMethod(L, "tableOnly", ExampleBinding::tableOnly);
+            // registerStaticMethod(L, "commented", ExampleBinding::commented);
+            lua_setglobal(L, "Example");
+        """
+        methods = generate_binding_inventory.class_table_statics(generate_binding_inventory.parse_methods(body), body)
+        self.assertEqual([
+            {"name": "both", "callback": "ExampleBinding::both", "static": True},
+            {"name": "tableOnly", "callback": "ExampleBinding::tableOnly", "static": True, "class_table_only": True},
+        ], methods)
+
+        # Hand-written bindings get them too, with an inferred signature.
+        inventory = json.loads(generate_binding_inventory.OUTPUT_PATH.read_text(encoding="utf-8"))
+        building = next(entry for entry in inventory["classes"] if entry["binding"] == "BuildingBinding")
+        method = next(method for method in building["methods"] if method["name"] == "buildingContainsEntity")
+        self.assertTrue(method["class_table_only"])
+        self.assertEqual(["boolean"], method["signature"]["returns"])
+
+    def test_static_index_helper_resolves_slots_and_marks_receiver(self):
+        source = """
+            static int staticArgumentBase(lua_State* L)
+            {
+                return testObject<Example>(L, 1, ExampleBinding::getMetatableName()) ? 2 : 1;
+            }
+
+            int ExampleBinding::probe(lua_State* L)
+            {
+                int idx = staticArgumentBase(L);
+                Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "Example.probe");
+                if (!obj) return luaL_argerror(L, idx, "Ogre.MovableObject expected");
+                Ogre::SceneNode* parent = readOgreObjectCompat<Ogre::SceneNode>(L, idx + 1, SceneNodeBinding::getMetatableName(), "Example.probe");
+                float max = (float)luaL_checknumber(L, idx + 2);
+                lua_pushboolean(L, Example::probe(obj, parent, max) ? 1 : 0);
+                return 1;
+            }
+        """
+        method = {"name": "probe", "callback": "ExampleBinding::probe", "static": True}
+        signature = generate_binding_inventory.infer_method_signature(
+            method, {"text": source}, "ExampleBinding"
+        )
+        # The rejected null makes slot 1 required; the accepted one leaves slot 2 nil-able.
+        self.assertEqual([
+            {"name": "arg1", "optional": False, "type": "ref:binding:MovableObjectBinding"},
+            {"name": "arg2", "optional": True, "type": "ref:binding:SceneNodeBinding|nil"},
+            {"name": "arg3", "optional": False, "type": "number"},
+        ], signature["params"])
+        self.assertTrue(signature["accepts_receiver"])
+        self.assertEqual(["boolean"], signature["returns"])
+
     def test_operator_arguments_are_read_from_shared_operand_helper(self):
         source = """
             static bool readOperand(lua_State* L, int& value)
@@ -750,8 +827,9 @@ class BindingInventoryTests(unittest.TestCase):
         self.assertEqual({"ref:binding:MovableObjectBinding|nil"}, reads[3])
         self.assertEqual({"ref:binding:RadianBinding|ref:binding:DegreeBinding"}, reads[4])
         self.assertEqual({"ref:binding:IdStringBinding|string|integer"}, reads[5])
-        # The dereferenced checkObject reads slot 6; its class comes from the metatable argument.
-        self.assertEqual({"any"}, reads[6])
+        # The dereferenced checkObject reads slot 6; its class comes from the metatable argument
+        # (object_reads), not from the C++ template argument.
+        self.assertNotIn(6, reads)
         self.assertIn((6, "ref:binding:AabbBinding"), list(module.object_reads(body)))
         self.assertEqual({3}, {int(index) for index in module.COMPAT_READ.findall(body)})
         self.assertEqual("ref:binding:UnknownBinding", module.value_reader_types("UnknownBinding"))
@@ -1707,6 +1785,18 @@ class BindingSuiteGeneratorTests(unittest.TestCase):
         committed = generate_binding_suite.DEFAULT_OUTPUT_PATH.read_text(encoding="utf-8")
         self.assertEqual(generated, committed)
 
+    def test_class_table_only_statics_are_checked_on_the_class_table(self):
+        sys.path.insert(0, str(PROJECT_ROOT / "tools" / "testing"))
+        import generate_binding_suite
+
+        generated = generate_binding_suite.generate_lua_code()
+        entry = re.search(r'name = "Building",\n(.*?)\n            \},', generated, re.DOTALL)
+        self.assertIsNotNone(entry)
+        self.assertIn('statics = { "buildingContainsEntity", "selectParts" },', entry.group(1))
+        methods = re.search(r"methods = \{([^}]*)\}", entry.group(1)).group(1)
+        self.assertNotIn('"buildingContainsEntity"', methods)
+        self.assertIn('"getEntityMaterialName"', methods)
+
 
 class BindingsReferenceTests(unittest.TestCase):
     @classmethod
@@ -1748,6 +1838,56 @@ class BindingsReferenceTests(unittest.TestCase):
         self.assertEqual([{"name": "other", "type": "Example"}],
                          self.reference.extract_args_from_body(body, "Example"))
         self.assertEqual([], self.reference.extract_args_from_body(body))
+
+    def test_class_table_only_statics_are_documented_with_the_class_form_only(self):
+        reference = (PROJECT_ROOT / "docs" / "BindingsReference.md").read_text(encoding="utf-8")
+        rows = {line.split("|")[1].strip(): line for line in reference.splitlines()
+                if line.startswith("| buildingContainsEntity ") or line.startswith("| getEntityMaterialName ")}
+        self.assertTrue(rows["buildingContainsEntity"].endswith("| `Building.buildingContainsEntity(obj, list)` |"))
+        # A static in methods[] as well keeps its instance form.
+        self.assertIn("`Building.getEntityMaterialName(obj)`<br>`obj:getEntityMaterialName(obj)`",
+                      rows["getEntityMaterialName"])
+
+    def test_ogre_object_reads_are_documented_as_arguments(self):
+        body = """
+            Building* building = checkObject<Building>(L, 2, BuildingBinding::getMetatableName());
+            Ogre::MovableObject* entity = readOgreObjectCompat<Ogre::MovableObject>(L, 3, MovableObjectBinding::getMetatableName(), "Example:add");
+            int floor = (int)luaL_checkinteger(L, 4);
+        """
+        self.assertEqual([
+            {"name": "building", "type": "Building"},
+            {"name": "entity", "type": "Ogre::MovableObject"},
+            {"name": "floor", "type": "integer"},
+        ], self.reference.extract_args_from_body(body))
+
+    def test_inventory_fills_what_body_matching_misses(self):
+        params = [
+            {"name": "ray", "optional": False, "type": "Ogre.Ray"},
+            {"name": "position", "optional": False, "type": "table"},
+            {"name": "e", "optional": True, "type": "Ogre.MovableObject|nil"},
+        ]
+        header = [{"args": [
+            {"name": "ray", "type": "Ray"}, {"name": "position", "type": "Vector3"}, {"name": "e", "type": "MovableObject"},
+        ], "ret_type": "void"}]
+        # A static reading receiver-relative slots: body matching found nothing, and read the
+        # record's field pushes as the result.
+        args, ret_type = self.reference.merge_inventory_signature(
+            {"params": params, "returns": ["{ first: boolean, second: number }"]}, {}, [], "boolean|number", True, header
+        )
+        self.assertEqual([
+            {"name": "ray", "type": "Ogre::Ray"},
+            {"name": "position", "type": "Vector3"},
+            {"name": "e", "type": "Ogre::MovableObject"},
+        ], args)
+        self.assertEqual("{ first: boolean, second: number }", ret_type)
+
+        # An argument body matching did find keeps its name and spelling; a found result stays.
+        args, ret_type = self.reference.merge_inventory_signature(
+            {"params": params[:2], "returns": ["number"]},
+            {3: {"name": "where", "type": "Vector3"}}, [{"name": "where", "type": "Vector3"}], "integer", False,
+        )
+        self.assertEqual([{"name": "ray", "type": "Ogre::Ray"}, {"name": "where", "type": "Vector3"}], args)
+        self.assertEqual("integer", ret_type)
 
     def test_operator_return_distinguishes_void_from_returning_the_receiver(self):
         self.assertEqual("void", self.reference.extract_return_type_from_body(

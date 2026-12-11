@@ -1998,6 +1998,7 @@
                 "affectsNavmesh": "Queries whether this structure cuts obstacles into the Havok pathfinding navmesh.",
                 "allowAnimals": "Queries whether animal characters are permitted to enter and navigate inside this building.",
                 "buildingComplete_RestoreMaterial": "Restores standard architectural materials and shaders across all sub-entities after construction completion removes translucent wireframe/hologram materials.",
+                "buildingContainsEntity": "Static, on the `Building` class table only: whether `obj` is the entity of one of the collection's `staticEnts` or `parts`. Compares the pointer only, so nil gives false.",
                 "buyMeAsk": "Opens purchase confirmation dialog in UI displaying calculated Cats sale price when player clicks a building marked for sale.",
                 "buyMeCallback": "Processes result of purchase dialog; upon confirmation, deducts Cats from player faction and transfers building ownership.",
                 "calculateEfficiencyMult": "Calculates overall operational efficiency based on power supply percentage, worker skill, and raw resource availability.",

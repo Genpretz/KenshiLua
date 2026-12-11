@@ -527,7 +527,9 @@ def build_report():
             # intentionally hidden from the generated public LuaLS surface.
             if name.startswith("_NV_"):
                 continue
-            field_type = class_fields.get(name, "")
+            # A static registered only on the class table is declared on <Type>Statics.
+            lookup = fields.get(lua_type + "Statics", {}) if method.get("class_table_only") else class_fields
+            field_type = lookup.get(name, "")
             base = {"class": lua_type, "member": name, "kind": "method", "lua": field_type}
             if binding.get("kind") == "template_instance":
                 base["metatable"] = binding.get("metatable")

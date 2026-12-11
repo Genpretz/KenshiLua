@@ -4269,11 +4269,6 @@
   "globals": [
     {
       "initialValue": "{}",
-      "name": "Building",
-      "type": "Building"
-    },
-    {
-      "initialValue": "{}",
       "name": "CharStats",
       "type": "CharStats"
     },
