@@ -45,4 +45,20 @@ runner.register_menu_suite("bindings/MyGUI/TextBox/cases", function(ctx)
         t.assert_true(ok, tostring(err))
         ---@diagnostic enable: inject-field, undefined-field
     end)
+
+    ctx.test("MyGUI.TextBox.setTextColour: the old argument forms still work", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local text = create("kltest_textbox_argument_forms")
+        local ok, err = pcall(function()
+            text:setTextColour("1 0 0 1")
+            t.assert_true(text:getTextColour() == MyGUI.Colour(1, 0, 0, 1), "a colour string")
+            text:setTextColour({ red = 0, green = 1, blue = 0 })
+            t.assert_true(text:getTextColour() == MyGUI.Colour(0, 1, 0, 1), "a table")
+            text:setTextAlign("Center")
+            t.assert_equal(text:getTextAlign(), MyGUI.Align.Center, "an Align name")
+        end)
+        MyGUI.Gui.getInstance():destroyWidget(text)
+        t.assert_true(ok, tostring(err))
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

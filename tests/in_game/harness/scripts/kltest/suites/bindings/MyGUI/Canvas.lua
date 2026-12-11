@@ -23,10 +23,12 @@ runner.register_menu_suite("bindings/MyGUI/Canvas/cases", function(ctx)
             canvas:createTexture(mode.TRM_PT_VIEW_ALL)
             t.assert_true(canvas:isTextureCreated(), "createTexture(mode)")
             canvas:destroyTexture()
-            -- (mode, usage, format) and (width, height, mode) are three integers each in Lua.
-            local three, message = pcall(canvas.createTexture, canvas, 32, 16, mode.TRM_PT_CONST_SIZE)
-            t.assert_true(not three, "three integers are ambiguous and raise")
-            t.assert_match(tostring(message), "no matching overload", "names the forms")
+            -- (mode, usage, format) and (width, height, mode) are three integers each in Lua; the
+            -- deprecated alias reads them as (width, height, mode), as earlier versions did.
+            ---@diagnostic disable-next-line: param-type-mismatch
+            canvas:createTexture(32, 16, mode.TRM_PT_CONST_SIZE)
+            t.assert_equal(canvas:getTextureSrcSize().width, 32, "three integers are the old (width, height, mode)")
+            canvas:destroyTexture()
         end)
         MyGUI.Gui.getInstance():destroyWidget(canvas)
         t.assert_true(ok, tostring(err))
@@ -36,5 +38,18 @@ runner.register_menu_suite("bindings/MyGUI/Canvas/cases", function(ctx)
         t.assert_equal(MyGUI.Canvas.getClassTypeName(), "Canvas", "getClassTypeName")
         t.assert_equal(type(MyGUI.Canvas.getDefaultTextureFormat()), "number", "getDefaultTextureFormat")
         t.assert_equal(type(MyGUI.Canvas.getDefaultTextureUsage()), "number", "getDefaultTextureUsage")
+    end)
+
+    ctx.test("MyGUI.Canvas.createTexture: no argument still uses TRM_PT_VIEW_ALL", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local canvas = create("kltest_canvas_argument_forms")
+        local ok, err = pcall(function()
+            canvas:createTexture()
+            t.assert_equal(canvas:getResizeMode(), MyGUI.Canvas.TextureResizeMode.TRM_PT_VIEW_ALL, "the old default mode")
+            canvas:destroyTexture()
+        end)
+        MyGUI.Gui.getInstance():destroyWidget(canvas)
+        t.assert_true(ok, tostring(err))
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
     end)
 end, { exclude_from = { "smoke" } })

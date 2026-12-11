@@ -68,4 +68,14 @@ runner.register_menu_suite("bindings/MyGUI/Gui/cases", function(ctx)
         t.assert_equal(tostring(gui:getInstance()), tostring(gui), "getInstance on the instance")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
+
+    ctx.test("MyGUI.Gui.destroyWidgets: the old argument forms still work", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local gui = MyGUI.Gui.getInstance()
+        local widget = assert(create(gui, "kltest_gui_argument_forms"))
+        gui:destroyWidgets({ widget, "not a widget" })
+        t.assert_nil(gui:findWidgetT("kltest_gui_argument_forms", false), "entries that are not widgets are skipped")
+        gui:destroyWidgets("not a table")
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

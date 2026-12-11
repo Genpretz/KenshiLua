@@ -8,7 +8,7 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 54 | 38 | 4 | 12 | 827 | 102 | 725 | 187 | 91 |
+| MyGUI | 54 | 38 | 4 | 12 | 827 | 109 | 718 | 187 | 101 |
 | Ogre | 68 | 57 | 11 | 0 | 1463 | 80 | 1383 | 264 | 53 |
 
 ## MyGUI
@@ -19,13 +19,13 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | --- | --- | --- | --- | --- | --- | --- |
 | MyGUI.Align | menu | none | 1 | 2 | 12 | no provider |
 | MyGUI.Button | menu | lua | 4 | 2 | 7 | none |
-| MyGUI.Canvas | menu | lua | 5 | 2 | 23 | none |
+| MyGUI.Canvas | menu | lua | 5 | 3 | 23 | none |
 | MyGUI.ClipboardManager | menu | lua | 3 | 3 | 3 | none |
 | MyGUI.Colour | menu | construct | 7 | 4 | 3 | none |
 | MyGUI.ComboBox | menu | lua | 4 | 2 | 24 | none |
 | MyGUI.DDContainer | menu | lua | 4 | 0 | 5 | none |
 | MyGUI.DDItemState | menu | none | 1 | 0 | 1 | no provider |
-| MyGUI.EditBox | menu | lua | 4 | 2 | 61 | none |
+| MyGUI.EditBox | menu | lua | 4 | 3 | 60 | none |
 | MyGUI.EnumeratorLayerSnapshot | menu | lua | 3 | 0 | 2 | none |
 | MyGUI.EnumeratorWidgetPtrSnapshot | menu | steps | 3 | 0 | 2 | none |
 | MyGUI.FloatCoord | menu | construct | 7 | 2 | 15 | none |
@@ -33,10 +33,10 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.FloatRect | menu | construct | 7 | 2 | 14 | none |
 | MyGUI.FloatSize | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.FlowDirection | menu | none | 1 | 0 | 5 | no provider |
-| MyGUI.Gui | menu | steps | 3 | 4 | 6 | none |
+| MyGUI.Gui | menu | steps | 3 | 5 | 5 | none |
 | MyGUI.ILayer | menu | lua | 3 | 0 | 6 | none |
-| MyGUI.ImageBox | menu | lua | 4 | 2 | 28 | none |
-| MyGUI.InputManager | menu | lua | 3 | 3 | 22 | none |
+| MyGUI.ImageBox | menu | lua | 4 | 3 | 27 | none |
+| MyGUI.InputManager | menu | lua | 3 | 4 | 21 | none |
 | MyGUI.IntCoord | menu | construct | 7 | 4 | 14 | none |
 | MyGUI.IntPoint | menu | construct | 5 | 4 | 9 | none |
 | MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
@@ -44,7 +44,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.ItemBox | menu | lua | 4 | 1 | 24 | none |
 | MyGUI.KeyCode | menu | none | 1 | 1 | 0 | no provider |
 | MyGUI.LayerManager | menu | lua | 3 | 2 | 12 | none |
-| MyGUI.LayoutManager | menu | lua | 3 | 2 | 5 | none |
+| MyGUI.LayoutManager | menu | lua | 3 | 3 | 5 | none |
 | MyGUI.ListBox | menu | lua | 4 | 3 | 26 | none |
 | MyGUI.LogLevel | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.MenuBar | menu | unreachable | 4 | 0 | 2 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
@@ -52,7 +52,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.MenuItem | menu | unreachable | 4 | 0 | 19 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
 | MyGUI.MenuItemType | menu | none | 1 | 0 | 3 | no provider |
 | MyGUI.MouseButton | menu | none | 1 | 0 | 1 | no provider |
-| MyGUI.MultiListBox | menu | lua | 4 | 2 | 32 | none |
+| MyGUI.MultiListBox | menu | lua | 4 | 3 | 32 | none |
 | MyGUI.PixelFormat | menu | none | 1 | 0 | 1 | no provider |
 | MyGUI.PointerManager | menu | lua | 3 | 4 | 7 | none |
 | MyGUI.PopupMenu | menu | unreachable | 4 | 0 | 2 | unreachable: Kenshi ships no MenuBar or PopupMenu skin, and MyGUI's menus need one to create their items |
@@ -65,12 +65,12 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.SkinManager | menu | lua | 3 | 3 | 3 | none |
 | MyGUI.TabControl | menu | lua | 4 | 2 | 41 | none |
 | MyGUI.TabItem | menu | lua | 4 | 0 | 5 | none |
-| MyGUI.TextBox | menu | lua | 4 | 3 | 16 | none |
+| MyGUI.TextBox | menu | lua | 4 | 4 | 15 | none |
 | MyGUI.TextureUsage | menu | none | 1 | 1 | 1 | no provider |
 | MyGUI.VertexColourType | menu | none | 1 | 0 | 1 | no provider |
-| MyGUI.Widget | menu | lua | 3 | 7 | 78 | none |
+| MyGUI.Widget | menu | lua | 3 | 8 | 77 | none |
 | MyGUI.WidgetStyle | menu | none | 1 | 0 | 3 | no provider |
-| MyGUI.Window | menu | lua | 4 | 2 | 20 | none |
+| MyGUI.Window | menu | lua | 4 | 3 | 19 | none |
 
 ## Ogre
 

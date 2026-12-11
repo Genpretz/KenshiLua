@@ -37,4 +37,16 @@ runner.register_menu_suite("bindings/MyGUI/MultiListBox/cases", function(ctx)
         t.assert_true(ok, tostring(err))
         ---@diagnostic enable: inject-field, undefined-field
     end)
+
+    ctx.test("MyGUI.MultiListBox.addColumn: a nil width is left out", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local list = create("kltest_multilistbox_argument_forms")
+        local ok, err = pcall(function()
+            list:addColumn("Name", nil)
+            t.assert_equal(list:getColumnWidthAt(0), 0, "MyGUI's default width, 0")
+        end)
+        MyGUI.Gui.getInstance():destroyWidget(list)
+        t.assert_true(ok, tostring(err))
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

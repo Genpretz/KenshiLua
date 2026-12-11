@@ -32,4 +32,11 @@ runner.register_menu_suite("bindings/MyGUI/LayoutManager/cases", function(ctx)
         t.assert_nil(MyGUI.Gui.getInstance():findWidgetT("kltest_layout_old_Root", false), "MyGUI.unloadLayout")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
+
+    ctx.test("MyGUI.LayoutManager.unloadLayout: the old argument forms still work", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        MyGUI.LayoutManager.getInstance():unloadLayout("not a table")
+        t.assert_true(true, "an argument that is not a table is ignored")
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

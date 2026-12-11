@@ -35,4 +35,18 @@ runner.register_menu_suite("bindings/MyGUI/Window/cases", function(ctx)
         t.assert_true(ok, tostring(err))
         ---@diagnostic enable: inject-field, undefined-field
     end)
+
+    ctx.test("MyGUI.Window.setMinSize: the old argument forms still work", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local window = create("kltest_window_argument_forms")
+        local ok, err = pcall(function()
+            window:setMinSize({ width = 50, height = 60 })
+            t.assert_true(window:getMinSize() == MyGUI.IntSize(50, 60), "a table")
+            window:setMaxSize(400, 300, 1)
+            t.assert_true(window:getMaxSize() == MyGUI.IntSize(400, 300), "an extra number")
+        end)
+        MyGUI.Gui.getInstance():destroyWidget(window)
+        t.assert_true(ok, tostring(err))
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

@@ -45,4 +45,12 @@ runner.register_menu_suite("bindings/MyGUI/InputManager/cases", function(ctx)
         t.assert_equal(tostring(input:getInstance()), tostring(input), "getInstance on the instance")
         ---@diagnostic enable: undefined-field, missing-parameter
     end)
+
+    ctx.test("MyGUI.InputManager.setKeyFocusWidget: nil still clears the key focus", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local input = MyGUI.InputManager.getInstance()
+        input:setKeyFocusWidget(nil)
+        t.assert_nil(input:getKeyFocusWidget(), "no key focus")
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

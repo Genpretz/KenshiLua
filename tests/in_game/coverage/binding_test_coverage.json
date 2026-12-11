@@ -88,7 +88,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
           "createTexture",
           "getClassTypeName"
@@ -323,9 +323,10 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
           "getEditReadOnly",
+          "insertText",
           "setPasswordChar"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/EditBox.lua"
@@ -369,7 +370,6 @@
         "getTypeName",
         "getVScrollPosition",
         "getVScrollRange",
-        "insertText",
         "isTextSelection",
         "isVisibleHScroll",
         "isVisibleVScroll",
@@ -674,10 +674,11 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 4,
+        "cases": 5,
         "covered_members": [
           "createWidgetT",
           "destroyWidget",
+          "destroyWidgets",
           "findWidgetT",
           "getEnumerator"
         ],
@@ -695,7 +696,6 @@
       "uncovered_members": [
         "createWidgetRealT",
         "destroyChildWidget",
-        "destroyWidgets",
         "getClassTypeName",
         "getInstance",
         "getInstancePtr"
@@ -745,8 +745,9 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
+          "setImageRect",
           "setImageTile",
           "setItemResource"
         ],
@@ -783,7 +784,6 @@
         "setImageCoord",
         "setImageIndex",
         "setImageInfo",
-        "setImageRect",
         "setImageTexture",
         "setItem",
         "setItemFrameRate",
@@ -803,11 +803,12 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 3,
+        "cases": 4,
         "covered_members": [
           "getMousePosition",
           "injectMouseMove",
-          "injectMousePress"
+          "injectMousePress",
+          "setKeyFocusWidget"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/InputManager.lua"
       },
@@ -841,7 +842,6 @@
         "removeWidgetModal",
         "resetKeyFocusWidget",
         "resetMouseCaptureWidget",
-        "setKeyFocusWidget",
         "unlinkWidget"
       ],
       "untyped_properties": []
@@ -1150,7 +1150,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
           "loadLayout",
           "unloadLayout"
@@ -1481,7 +1481,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
           "addColumn",
           "getColumnCount"
@@ -2019,11 +2019,12 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 3,
+        "cases": 4,
         "covered_members": [
           "getFontHeight",
           "getTextSize",
-          "getTypeName"
+          "getTypeName",
+          "setTextColour"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/TextBox.lua"
       },
@@ -2050,7 +2051,6 @@
         "setFontHeight",
         "setFontName",
         "setTextAlign",
-        "setTextColour",
         "setTextShadow",
         "setTextShadowColour"
       ],
@@ -2122,14 +2122,15 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 7,
+        "cases": 8,
         "covered_members": [
           "createWidgetT",
           "getCoord",
           "getName",
           "getPosition",
           "getTypeName",
-          "on"
+          "on",
+          "setPosition"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Widget.lua"
       },
@@ -2211,7 +2212,6 @@
         "setNeedMouseFocus",
         "setNeedToolTip",
         "setPointer",
-        "setPosition",
         "setProperty",
         "setRealCoord",
         "setRealPosition",
@@ -2263,10 +2263,11 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 3,
         "covered_members": [
           "getMinSize",
-          "getMovable"
+          "getMovable",
+          "setMinSize"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/Window.lua"
       },
@@ -2293,7 +2294,6 @@
         "setCaption",
         "setCoord",
         "setMaxSize",
-        "setMinSize",
         "setMovable",
         "setPosition",
         "setSize",
@@ -5646,8 +5646,8 @@
     "MyGUI": {
       "baseline_cases": 187,
       "classes": 54,
-      "covered_members": 102,
-      "handwritten_cases": 91,
+      "covered_members": 109,
+      "handwritten_cases": 101,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5664,7 +5664,7 @@
       ],
       "members": 827,
       "no_provider": 12,
-      "uncovered_members": 725,
+      "uncovered_members": 718,
       "unreachable": 4,
       "with_provider": 38
     },

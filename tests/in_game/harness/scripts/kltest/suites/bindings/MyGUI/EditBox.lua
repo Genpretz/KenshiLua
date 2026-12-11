@@ -37,4 +37,19 @@ runner.register_menu_suite("bindings/MyGUI/EditBox/cases", function(ctx)
         t.assert_true(ok, tostring(err))
         ---@diagnostic enable: inject-field, undefined-field
     end)
+
+    ctx.test("MyGUI.EditBox.insertText: the old argument forms still work", function(t)
+        ---@diagnostic disable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch -- deprecated argument forms
+        local edit = create("kltest_editbox_argument_forms")
+        local ok, err = pcall(function()
+            edit:setCaption("ab")
+            edit:insertText("c", nil)
+            t.assert_equal(edit:getCaption(), "abc", "a nil index appends")
+            edit:setTextIntervalColour(0, 1, "1 0 0 1")
+            edit:setTextSelectionColour({ red = 1, green = 1, blue = 1 })
+        end)
+        MyGUI.Gui.getInstance():destroyWidget(edit)
+        t.assert_true(ok, tostring(err))
+        ---@diagnostic enable: param-type-mismatch, missing-parameter, redundant-parameter, missing-fields, assign-type-mismatch
+    end)
 end, { exclude_from = { "smoke" } })

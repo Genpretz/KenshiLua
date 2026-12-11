@@ -90,6 +90,7 @@
     <ClCompile Include="src\Hooks\Hooks_WorldEventStateQuery.cpp" />
     <ClCompile Include="src\Hooks\Hooks_ZoneManager.cpp" />
     <ClCompile Include="src\Logger.cpp" />
+    <ClCompile Include="src\Lua\CallerScript.cpp" />
     <ClCompile Include="src\Lua\LuaBindings.cpp" />
     <ClCompile Include="src\Lua\LuaProfiler.cpp" />
     <ClCompile Include="src\Lua\LuaLock.cpp" />
@@ -1102,6 +1103,7 @@
     <ClInclude Include="src\FileWatcher.h" />
     <ClInclude Include="src\Logger.h" />
     <ClInclude Include="src\Lua\BindingHelpers.h" />
+    <ClInclude Include="src\Lua\CallerScript.h" />
     <ClInclude Include="src\Lua\LuaBindings.h" />
     <ClInclude Include="src\Lua\LuaCodec.h" />
     <ClInclude Include="src\Lua\LuaProfiler.h" />

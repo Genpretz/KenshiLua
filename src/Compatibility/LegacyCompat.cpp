@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Compatibility/LegacyCompat.h"
+#include "Lua/CallerScript.h"
 #include "Logger.h"
 #include "EventSystem.h"
 #include "Lua/BindingHelpers.h"
@@ -7,6 +8,14 @@
 #include "Bindings/Kenshi/CharStatsBinding.h"
 #include "Bindings/MyGUI/WidgetBinding.h"
 #include "Bindings/MyGUI/MyGuiTypes.h"
+#include "Bindings/MyGUI/IntPointBinding.h"
+#include "Bindings/MyGUI/IntSizeBinding.h"
+#include "Bindings/MyGUI/IntCoordBinding.h"
+#include "Bindings/MyGUI/IntRectBinding.h"
+#include "Bindings/MyGUI/FloatPointBinding.h"
+#include "Bindings/MyGUI/FloatSizeBinding.h"
+#include "Bindings/MyGUI/FloatCoordBinding.h"
+#include "Bindings/MyGUI/ColourBinding.h"
 #include <MyGUI.h>
 
 #include <lua.hpp>
@@ -577,17 +586,10 @@ namespace KenshiLua
                 }
             }
 
+            // The nearest Lua function, so an alias reached through another wrapper names the script.
             static std::string getLegacyEnumSource(lua_State* L)
             {
-                lua_Debug debugInfo;
-                if (lua_getstack(L, 1, &debugInfo) && lua_getinfo(L, "S", &debugInfo))
-                {
-                    if (debugInfo.short_src[0])
-                        return debugInfo.short_src;
-                    if (debugInfo.source && debugInfo.source[0])
-                        return debugInfo.source;
-                }
-                return "unknown";
+                return callerScript(L);
             }
 
             // Logs one warning per calling script and legacy syntax. Seen pairs are kept in
@@ -1549,110 +1551,295 @@ namespace KenshiLua
                 return luaL_error(L, "TabControl:clearIndexSelected: %s", error.c_str());
             }
 
-            // The old setters also took the value's integers (setViewOffset(x, y)) or a table. C++
-            // takes the value: upvalue 1 is the generated method, called when no old form matches.
-            static bool legacyValueArguments(lua_State* L)
-            {
-                return lua_type(L, 2) == LUA_TNUMBER || lua_type(L, 2) == LUA_TTABLE;
-            }
-
-            static int callGeneratedSetter(lua_State* L)
-            {
-                lua_pushvalue(L, lua_upvalueindex(1));
-                lua_insert(L, 1);
-                lua_call(L, lua_gettop(L) - 1, 0);
-                return 0;
-            }
-
-            static int lua_compat_scrollViewSetViewOffset(lua_State* L)
-            {
-                if (!legacyValueArguments(L))
-                    return callGeneratedSetter(L);
-                warnWidgetAlias(L, "ScrollView:setViewOffset(left, top)", "ScrollView:setViewOffset(MyGUI.IntPoint(left, top))");
-                MyGUI::ScrollView* view = MyGUIBindings::checkWidget<MyGUI::ScrollView>(L, 1);
-                if (lua_type(L, 2) == LUA_TTABLE)
-                    view->setViewOffset(MyGUIBindings::readIntPoint(L, 2));
-                else
-                    view->setViewOffset(MyGUI::IntPoint((int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3)));
-                return 0;
-            }
-
-            static int lua_compat_imageBoxSetImageCoord(lua_State* L)
-            {
-                if (!legacyValueArguments(L))
-                    return callGeneratedSetter(L);
-                warnWidgetAlias(L, "ImageBox:setImageCoord(left, top, width, height)",
-                    "ImageBox:setImageCoord(MyGUI.IntCoord(left, top, width, height))");
-                MyGUI::ImageBox* box = MyGUIBindings::checkWidget<MyGUI::ImageBox>(L, 1);
-                if (lua_type(L, 2) == LUA_TTABLE)
-                    box->setImageCoord(MyGUIBindings::readIntCoord(L, 2));
-                else
-                    box->setImageCoord(MyGUI::IntCoord((int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3),
-                        (int)luaL_checkinteger(L, 4), (int)luaL_checkinteger(L, 5)));
-                return 0;
-            }
-
-            static int lua_compat_imageBoxSetImageTile(lua_State* L)
-            {
-                if (!legacyValueArguments(L))
-                    return callGeneratedSetter(L);
-                warnWidgetAlias(L, "ImageBox:setImageTile(width, height)", "ImageBox:setImageTile(MyGUI.IntSize(width, height))");
-                MyGUI::ImageBox* box = MyGUIBindings::checkWidget<MyGUI::ImageBox>(L, 1);
-                if (lua_type(L, 2) == LUA_TTABLE)
-                    box->setImageTile(MyGUIBindings::readIntSize(L, 2));
-                else
-                    box->setImageTile(MyGUI::IntSize((int)luaL_checkinteger(L, 2), (int)luaL_checkinteger(L, 3)));
-                return 0;
-            }
-
-            // Old setters also took a table ({left = 1, top = 2}, or x and y), and setColour a string,
-            // a table or four numbers. C++ takes the value. Upvalue 1 is the generated method, 2 the
-            // value kind, 3 the Lua class name for the warning.
+            // Old argument forms of the setters that take a MyGUI value. The hand-written bindings read the
+            // value from a table, a string (Colour), missing or extra numbers or numeric strings; C++ takes
+            // the value, or exactly its numbers where MyGUI has that overload. Upvalue 1 is the generated
+            // method, 2 the value kind, 3 the Lua name, 4 the value's argument index, 5 whether MyGUI also
+            // takes the value's numbers.
             enum LegacyValueKind
             {
                 LegacyValue_Point,
                 LegacyValue_Size,
                 LegacyValue_Coord,
-                LegacyValue_Colour
+                LegacyValue_Colour,
+                LegacyValue_FloatPoint,
+                LegacyValue_FloatSize,
+                LegacyValue_FloatCoord
             };
 
-            static int lua_compat_widgetValueSetter(lua_State* L)
+            static const struct
+            {
+                int numbers;
+                const char* value;
+            } s_legacyValueKinds[] = {
+                { 2, "MyGUI.IntPoint(left, top)" },
+                { 2, "MyGUI.IntSize(width, height)" },
+                { 4, "MyGUI.IntCoord(left, top, width, height)" },
+                { 4, "MyGUI.Colour(red, green, blue, alpha)" },
+                { 2, "MyGUI.FloatPoint(left, top)" },
+                { 2, "MyGUI.FloatSize(width, height)" },
+                { 4, "MyGUI.FloatCoord(left, top, width, height)" }
+            };
+
+            static bool isCppValueArgument(lua_State* L, int arg, int numbers)
+            {
+                const int count = lua_gettop(L) - arg + 1;
+                if (count == 1 && lua_type(L, arg) == LUA_TUSERDATA)
+                    return true;
+                if (numbers == 0 || count != numbers)
+                    return false;
+                for (int i = 0; i < numbers; ++i)
+                {
+                    if (lua_type(L, arg + i) != LUA_TNUMBER)
+                        return false;
+                }
+                return true;
+            }
+
+            static int callUpvalueFunction(lua_State* L)
+            {
+                lua_pushvalue(L, lua_upvalueindex(1));
+                lua_insert(L, 1);
+                lua_call(L, lua_gettop(L) - 1, LUA_MULTRET);
+                return lua_gettop(L);
+            }
+
+            static int lua_compat_valueArgument(lua_State* L)
             {
                 const int kind = (int)lua_tointeger(L, lua_upvalueindex(2));
-                const int argType = lua_type(L, 2);
-                const bool legacy = argType == LUA_TTABLE ||
-                    (kind == LegacyValue_Colour && (argType == LUA_TSTRING || argType == LUA_TNUMBER));
-                if (!legacy)
-                {
-                    lua_pushvalue(L, lua_upvalueindex(1));
-                    lua_insert(L, 1);
-                    lua_call(L, lua_gettop(L) - 1, 0);
-                    return 0;
-                }
-                const std::string type = lua_tostring(L, lua_upvalueindex(3));
-                MyGUI::Widget* widget = WidgetBinding::getInstance(L, 1);
+                const int arg = (int)lua_tointeger(L, lua_upvalueindex(4));
+                const int numbers = lua_toboolean(L, lua_upvalueindex(5)) ? s_legacyValueKinds[kind].numbers : 0;
+                if (isCppValueArgument(L, arg, numbers))
+                    return callUpvalueFunction(L);
+
+                const std::string name = lua_tostring(L, lua_upvalueindex(3));
+                const std::string before = arg > 2 ? "..., " : "";
+                const char* legacy = kind == LegacyValue_Colour ? "a table, a string or numbers" : "a table or numbers";
+                warnWidgetAlias(L, (name + "(" + before + legacy + ")").c_str(),
+                    (name + "(" + before + s_legacyValueKinds[kind].value + ")").c_str());
+
                 switch (kind)
                 {
                 case LegacyValue_Point:
-                    warnWidgetAlias(L, (type + ":setPosition(table)").c_str(), (type + ":setPosition(MyGUI.IntPoint(left, top))").c_str());
-                    widget->setPosition(MyGUIBindings::readIntPoint(L, 2));
-                    break;
-                case LegacyValue_Size:
-                    warnWidgetAlias(L, (type + ":setSize(table)").c_str(), (type + ":setSize(MyGUI.IntSize(width, height))").c_str());
-                    widget->setSize(MyGUIBindings::readIntSize(L, 2));
-                    break;
-                case LegacyValue_Coord:
-                    warnWidgetAlias(L, (type + ":setCoord(table)").c_str(),
-                        (type + ":setCoord(MyGUI.IntCoord(left, top, width, height))").c_str());
-                    widget->setCoord(MyGUIBindings::readIntCoord(L, 2));
-                    break;
-                default:
-                    warnWidgetAlias(L, (type + ":setColour(table, string or numbers)").c_str(),
-                        (type + ":setColour(MyGUI.Colour(red, green, blue, alpha))").c_str());
-                    widget->setColour(MyGUIBindings::readColour(L, 2));
+                {
+                    const MyGUI::IntPoint value = MyGUIBindings::readIntPoint(L, arg);
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::IntPoint>(L, value, IntPointBinding::getMetatableName());
                     break;
                 }
+                case LegacyValue_Size:
+                {
+                    const MyGUI::IntSize value = MyGUIBindings::readIntSize(L, arg);
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::IntSize>(L, value, IntSizeBinding::getMetatableName());
+                    break;
+                }
+                case LegacyValue_Coord:
+                {
+                    const MyGUI::IntCoord value = MyGUIBindings::readIntCoord(L, arg);
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::IntCoord>(L, value, IntCoordBinding::getMetatableName());
+                    break;
+                }
+                case LegacyValue_Colour:
+                {
+                    const MyGUI::Colour value = MyGUIBindings::readColour(L, arg);
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::Colour>(L, value, ColourBinding::getMetatableName());
+                    break;
+                }
+                case LegacyValue_FloatPoint:
+                {
+                    const MyGUI::FloatPoint value((float)luaL_checknumber(L, arg), (float)luaL_checknumber(L, arg + 1));
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::FloatPoint>(L, value, FloatPointBinding::getMetatableName());
+                    break;
+                }
+                case LegacyValue_FloatSize:
+                {
+                    const MyGUI::FloatSize value((float)luaL_checknumber(L, arg), (float)luaL_checknumber(L, arg + 1));
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::FloatSize>(L, value, FloatSizeBinding::getMetatableName());
+                    break;
+                }
+                default:
+                {
+                    const MyGUI::FloatCoord value((float)luaL_checknumber(L, arg), (float)luaL_checknumber(L, arg + 1),
+                        (float)luaL_checknumber(L, arg + 2), (float)luaL_checknumber(L, arg + 3));
+                    lua_settop(L, arg - 1);
+                    pushValue<MyGUI::FloatCoord>(L, value, FloatCoordBinding::getMetatableName());
+                    break;
+                }
+                }
+                return callUpvalueFunction(L);
+            }
+
+            // Optional arguments the hand-written bindings read with luaL_opt*, where an explicit nil meant
+            // the default. A trailing nil is dropped, so C++ applies its default, and a nil before a later
+            // argument takes the default the old binding used. Upvalue 1 is the generated method, 2 the Lua
+            // name, 3 the first optional argument, 4 the argument with a middle default (0 for none), 5 it.
+            static int lua_compat_optionalNil(lua_State* L)
+            {
+                const int first = (int)lua_tointeger(L, lua_upvalueindex(3));
+                const int middle = (int)lua_tointeger(L, lua_upvalueindex(4));
+                bool changed = false;
+                int top = lua_gettop(L);
+                while (top >= first && lua_isnil(L, top))
+                {
+                    lua_settop(L, --top);
+                    changed = true;
+                }
+                if (middle && middle < top && lua_isnil(L, middle))
+                {
+                    lua_pushvalue(L, lua_upvalueindex(5));
+                    lua_replace(L, middle);
+                    changed = true;
+                }
+                if (changed)
+                {
+                    const std::string name = lua_tostring(L, lua_upvalueindex(2));
+                    warnWidgetAlias(L, (name + "(..., nil)").c_str(),
+                        (name + " with the optional argument left out, or its value").c_str());
+                }
+                return callUpvalueFunction(L);
+            }
+
+            // LayoutManager:loadLayout(file, prefix, parent) read a parent that is not a widget as none.
+            static int lua_compat_loadLayoutParent(lua_State* L)
+            {
+                if (!lua_isnoneornil(L, 4) && !MyGUIBindings::toWidget(L, 4))
+                {
+                    warnWidgetAlias(L, "LayoutManager:loadLayout(file, prefix, notAWidget)",
+                        "LayoutManager:loadLayout(file, prefix) or loadLayout(file, prefix, parentWidget)");
+                    lua_settop(L, 3);
+                }
+                return callUpvalueFunction(L);
+            }
+
+            // Gui:destroyWidgets and LayoutManager:unloadLayout ignored an argument that is not a table and
+            // skipped the entries that are not widgets. Upvalue 2 is the Lua name.
+            static int lua_compat_widgetArray(lua_State* L)
+            {
+                const std::string name = lua_tostring(L, lua_upvalueindex(2));
+                if (!lua_istable(L, 2))
+                {
+                    warnWidgetAlias(L, (name + "(notATable)").c_str(), (name + "(widgets)").c_str());
+                    return 0;
+                }
+                const int count = (int)lua_objlen(L, 2);
+                bool skipped = false;
+                for (int i = 1; i <= count && !skipped; ++i)
+                {
+                    lua_rawgeti(L, 2, i);
+                    skipped = !MyGUIBindings::toWidget(L, -1);
+                    lua_pop(L, 1);
+                }
+                if (skipped)
+                {
+                    warnWidgetAlias(L, (name + "(an array with entries that are not widgets)").c_str(),
+                        (name + "(an array of widgets)").c_str());
+                    lua_newtable(L);
+                    int kept = 0;
+                    for (int i = 1; i <= count; ++i)
+                    {
+                        lua_rawgeti(L, 2, i);
+                        if (MyGUIBindings::toWidget(L, -1))
+                            lua_rawseti(L, -2, ++kept);
+                        else
+                            lua_pop(L, 1);
+                    }
+                    lua_replace(L, 2);
+                }
+                return callUpvalueFunction(L);
+            }
+
+            // InputManager:setKeyFocusWidget(nil) cleared the key focus.
+            static int lua_compat_setKeyFocusWidgetNil(lua_State* L)
+            {
+                if (!lua_isnoneornil(L, 2))
+                    return callUpvalueFunction(L);
+                warnWidgetAlias(L, "InputManager:setKeyFocusWidget(nil)", "InputManager:resetKeyFocusWidget()");
+                MyGUI::InputManager::getInstance().setKeyFocusWidget(nullptr);
                 return 0;
+            }
+
+            // setTextAlign took an Align name ("Center"), which reached MyGUI's TextAlign property.
+            static int lua_compat_setTextAlignName(lua_State* L)
+            {
+                if (lua_type(L, 2) != LUA_TSTRING || lua_isnumber(L, 2))
+                    return callUpvalueFunction(L);
+                const std::string name = lua_tostring(L, lua_upvalueindex(2));
+                warnWidgetAlias(L, (name + "(\"" + lua_tostring(L, 2) + "\")").c_str(),
+                    (name + "(MyGUI.Align." + lua_tostring(L, 2) + ")").c_str());
+                WidgetBinding::getInstance(L, 1)->setProperty("TextAlign", lua_tostring(L, 2));
+                return 0;
+            }
+
+            static int lua_compat_setImageInfo(lua_State* L);
+            static int lua_compat_setImageRect(lua_State* L);
+
+            // ImageBox:setImageInfo and setImageRect were shims over setImageTexture, setImageCoord and
+            // setImageTile, taking numbers or tables, and setImageRect read its values as a coord.
+            static int lua_compat_imageBoxSetImageInfo(lua_State* L)
+            {
+                if (lua_gettop(L) == 4 && lua_type(L, 2) == LUA_TSTRING &&
+                    testObject<MyGUI::IntCoord>(L, 3, IntCoordBinding::getMetatableName()) &&
+                    testObject<MyGUI::IntSize>(L, 4, IntSizeBinding::getMetatableName()))
+                    return callUpvalueFunction(L);
+                warnWidgetAlias(L, "ImageBox:setImageInfo(texture, left, top, width, height[, tileWidth, tileHeight])",
+                    "ImageBox:setImageInfo(texture, MyGUI.IntCoord(left, top, width, height), MyGUI.IntSize(tileWidth, tileHeight))");
+                return lua_compat_setImageInfo(L);
+            }
+
+            static int lua_compat_imageBoxSetImageRect(lua_State* L)
+            {
+                if (lua_gettop(L) == 2 && testObject<MyGUI::IntRect>(L, 2, IntRectBinding::getMetatableName()))
+                    return callUpvalueFunction(L);
+                warnWidgetAlias(L, "ImageBox:setImageRect(left, top, width, height)",
+                    "ImageBox:setImageCoord(MyGUI.IntCoord(left, top, width, height))");
+                return lua_compat_setImageRect(L);
+            }
+
+            // Canvas:createTexture() used TRM_PT_VIEW_ALL, and three numbers were (width, height, mode),
+            // which C++ cannot tell from (mode, usage, format).
+            static int lua_compat_canvasCreateTexture(lua_State* L)
+            {
+                const int top = lua_gettop(L);
+                const bool sized = top == 4 && lua_type(L, 2) == LUA_TNUMBER && lua_type(L, 3) == LUA_TNUMBER &&
+                    lua_type(L, 4) == LUA_TNUMBER;
+                if (top != 1 && !sized)
+                    return callUpvalueFunction(L);
+                MyGUI::Canvas* canvas = MyGUIBindings::checkWidget<MyGUI::Canvas>(L, 1);
+                if (sized)
+                {
+                    warnWidgetAlias(L, "Canvas:createTexture(width, height, mode)",
+                        "Canvas:createTexture(MyGUI.IntSize(width, height), mode) or createTexture(width, height, mode, usage)");
+                }
+                else
+                {
+                    warnWidgetAlias(L, "Canvas:createTexture()",
+                        "Canvas:createTexture(MyGUI.Canvas.TextureResizeMode.TRM_PT_VIEW_ALL)");
+                }
+
+                std::string error;
+                try
+                {
+                    if (sized)
+                    {
+                        canvas->createTexture((int)lua_tointeger(L, 2), (int)lua_tointeger(L, 3),
+                            (MyGUI::Canvas::TextureResizeMode)lua_tointeger(L, 4));
+                    }
+                    else
+                    {
+                        canvas->createTexture(MyGUI::Canvas::TRM_PT_VIEW_ALL);
+                    }
+                    return 0;
+                }
+                catch (const MyGUI::Exception& e)
+                {
+                    error = e.what();
+                }
+                return luaL_error(L, "MyGUI::Canvas::createTexture: %s", error.c_str());
             }
 
             // Widget has no caption in C++; the old methods reached TextBox (Button and Window derive
@@ -2948,35 +3135,6 @@ namespace KenshiLua
                 lua_pop(L, 1);
             }
 
-            // Setters that also accept their old integer or table form, wrapping the generated method.
-            static const struct {
-                const char* metatable;
-                const char* name;
-                lua_CFunction fn;
-            } s_widgetValueSetters[] = {
-                { "KenshiLua.MyGUI.ScrollView", "setViewOffset", lua_compat_scrollViewSetViewOffset },
-                { "KenshiLua.MyGUI.ImageBox", "setImageCoord", lua_compat_imageBoxSetImageCoord },
-                { "KenshiLua.MyGUI.ImageBox", "setImageTile", lua_compat_imageBoxSetImageTile }
-            };
-            for (size_t i = 0; i < sizeof(s_widgetValueSetters) / sizeof(s_widgetValueSetters[0]); ++i)
-            {
-                luaL_getmetatable(L, s_widgetValueSetters[i].metatable);
-                if (lua_istable(L, -1))
-                {
-                    lua_getfield(L, -1, s_widgetValueSetters[i].name);
-                    if (lua_tocfunction(L, -1) != s_widgetValueSetters[i].fn)
-                    {
-                        lua_pushcclosure(L, s_widgetValueSetters[i].fn, 1);
-                        lua_setfield(L, -2, s_widgetValueSetters[i].name);
-                    }
-                    else
-                    {
-                        lua_pop(L, 1);
-                    }
-                }
-                lua_pop(L, 1);
-            }
-
             // Invented Widget methods. Installed before the older shared shims below, which only fill
             // names still missing, so these keep the old Widget behaviour of each name.
             static const struct {
@@ -3009,16 +3167,31 @@ namespace KenshiLua
             }
             lua_pop(L, 1);
 
-            // The table, string and number forms of the value setters, on every widget class that
-            // binds its own C++ override of the setter.
+            // The old argument forms of the value setters. A null class installs on every generated widget
+            // class that registers its own C++ override of the setter.
             static const struct {
+                const char* type;
                 const char* name;
                 int kind;
-            } s_valueSetters[] = {
-                { "setPosition", LegacyValue_Point },
-                { "setSize", LegacyValue_Size },
-                { "setCoord", LegacyValue_Coord },
-                { "setColour", LegacyValue_Colour }
+                bool numbers;
+                int arg;
+            } s_valueArguments[] = {
+                { 0, "setPosition", LegacyValue_Point, true, 2 },
+                { 0, "setSize", LegacyValue_Size, true, 2 },
+                { 0, "setCoord", LegacyValue_Coord, true, 2 },
+                { 0, "setColour", LegacyValue_Colour, false, 2 },
+                { 0, "setRealPosition", LegacyValue_FloatPoint, true, 2 },
+                { 0, "setRealSize", LegacyValue_FloatSize, true, 2 },
+                { 0, "setRealCoord", LegacyValue_FloatCoord, true, 2 },
+                { 0, "setTextColour", LegacyValue_Colour, false, 2 },
+                { "Window", "setMinSize", LegacyValue_Size, true, 2 },
+                { "Window", "setMaxSize", LegacyValue_Size, true, 2 },
+                { "ScrollView", "setCanvasSize", LegacyValue_Size, true, 2 },
+                { "ScrollView", "setViewOffset", LegacyValue_Point, false, 2 },
+                { "ImageBox", "setImageCoord", LegacyValue_Coord, false, 2 },
+                { "ImageBox", "setImageTile", LegacyValue_Size, false, 2 },
+                { "EditBox", "setTextSelectionColour", LegacyValue_Colour, false, 2 },
+                { "EditBox", "setTextIntervalColour", LegacyValue_Colour, false, 4 }
             };
             for (size_t i = 0; i < sizeof(g_generatedWidgets) / sizeof(g_generatedWidgets[0]); ++i)
             {
@@ -3026,21 +3199,121 @@ namespace KenshiLua
                 luaL_getmetatable(L, metatable.c_str());
                 if (lua_istable(L, -1))
                 {
-                    for (size_t j = 0; j < sizeof(s_valueSetters) / sizeof(s_valueSetters[0]); ++j)
+                    for (size_t j = 0; j < sizeof(s_valueArguments) / sizeof(s_valueArguments[0]); ++j)
                     {
-                        lua_pushstring(L, s_valueSetters[j].name);
+                        if (s_valueArguments[j].type && strcmp(s_valueArguments[j].type, g_generatedWidgets[i]) != 0)
+                            continue;
+                        lua_pushstring(L, s_valueArguments[j].name);
                         lua_rawget(L, -2);
-                        if (lua_iscfunction(L, -1) && lua_tocfunction(L, -1) != lua_compat_widgetValueSetter)
-                        {
-                            lua_pushinteger(L, s_valueSetters[j].kind);
-                            lua_pushstring(L, g_generatedWidgets[i]);
-                            lua_pushcclosure(L, lua_compat_widgetValueSetter, 3);
-                            lua_setfield(L, -2, s_valueSetters[j].name);
-                        }
-                        else
+                        if (!lua_iscfunction(L, -1) || lua_tocfunction(L, -1) == lua_compat_valueArgument)
                         {
                             lua_pop(L, 1);
+                            continue;
                         }
+                        lua_pushinteger(L, s_valueArguments[j].kind);
+                        lua_pushstring(L, (std::string(g_generatedWidgets[i]) + ":" + s_valueArguments[j].name).c_str());
+                        lua_pushinteger(L, s_valueArguments[j].arg);
+                        lua_pushboolean(L, s_valueArguments[j].numbers ? 1 : 0);
+                        lua_pushcclosure(L, lua_compat_valueArgument, 5);
+                        lua_setfield(L, -2, s_valueArguments[j].name);
+                    }
+                }
+                lua_pop(L, 1);
+            }
+
+            // Explicit nils for optional arguments.
+            enum { NilDefault_None, NilDefault_EmptyString, NilDefault_NormalItem };
+            static const struct {
+                const char* type;
+                const char* name;
+                int first;
+                int middle;
+                int middleDefault;
+            } s_optionalNils[] = {
+                { "Widget", "setWidgetStyle", 3, 0, NilDefault_None },
+                { "Gui", "findWidgetT", 3, 0, NilDefault_None },
+                { "InputManager", "injectKeyPress", 3, 0, NilDefault_None },
+                { "InputManager", "injectMouseMove", 4, 0, NilDefault_None },
+                { "InputManager", "injectMousePress", 4, 0, NilDefault_None },
+                { "InputManager", "injectMouseRelease", 4, 0, NilDefault_None },
+                { "InputManager", "resetKeyFocusWidget", 2, 0, NilDefault_None },
+                { "LayoutManager", "loadLayout", 3, 3, NilDefault_EmptyString },
+                { "MenuControl", "addItem", 3, 3, NilDefault_NormalItem },
+                { "MenuControl", "insertItemAt", 4, 4, NilDefault_NormalItem },
+                { "MultiListBox", "addColumn", 3, 0, NilDefault_None },
+                { "MultiListBox", "insertColumnAt", 4, 0, NilDefault_None },
+                { "EditBox", "insertText", 3, 0, NilDefault_None },
+                { "EditBox", "eraseText", 3, 0, NilDefault_None },
+                { "TabItem", "setButtonWidth", 2, 0, NilDefault_None },
+                { "ListBox", "isItemVisibleAt", 3, 0, NilDefault_None },
+                { "ListBox", "isItemSelectedVisible", 2, 0, NilDefault_None },
+                { "ItemBox", "removeItemAt", 3, 0, NilDefault_None }
+            };
+            for (size_t i = 0; i < sizeof(s_optionalNils) / sizeof(s_optionalNils[0]); ++i)
+            {
+                const std::string metatable = std::string("KenshiLua.MyGUI.") + s_optionalNils[i].type;
+                luaL_getmetatable(L, metatable.c_str());
+                if (lua_istable(L, -1))
+                {
+                    lua_pushstring(L, s_optionalNils[i].name);
+                    lua_rawget(L, -2);
+                    if (lua_isfunction(L, -1))
+                    {
+                        lua_pushstring(L, (std::string(s_optionalNils[i].type) + ":" + s_optionalNils[i].name).c_str());
+                        lua_pushinteger(L, s_optionalNils[i].first);
+                        lua_pushinteger(L, s_optionalNils[i].middle);
+                        if (s_optionalNils[i].middleDefault == NilDefault_EmptyString)
+                            lua_pushstring(L, "");
+                        else if (s_optionalNils[i].middleDefault == NilDefault_NormalItem)
+                            lua_pushinteger(L, MyGUI::MenuItemType::Normal);
+                        else
+                            lua_pushnil(L);
+                        lua_pushcclosure(L, lua_compat_optionalNil, 5);
+                        lua_setfield(L, -2, s_optionalNils[i].name);
+                    }
+                    else
+                    {
+                        lua_pop(L, 1);
+                        logToFileWarn("LegacyCompat: " + metatable + " has no " + s_optionalNils[i].name);
+                    }
+                }
+                lua_pop(L, 1);
+            }
+
+            // Other old argument forms, each wrapping the generated method; upvalue 2 is the Lua name.
+            static const struct {
+                const char* type;
+                const char* name;
+                lua_CFunction fn;
+            } s_argumentAliases[] = {
+                { "LayoutManager", "loadLayout", lua_compat_loadLayoutParent },
+                { "LayoutManager", "unloadLayout", lua_compat_widgetArray },
+                { "Gui", "destroyWidgets", lua_compat_widgetArray },
+                { "InputManager", "setKeyFocusWidget", lua_compat_setKeyFocusWidgetNil },
+                { "TextBox", "setTextAlign", lua_compat_setTextAlignName },
+                { "EditBox", "setTextAlign", lua_compat_setTextAlignName },
+                { "ImageBox", "setImageInfo", lua_compat_imageBoxSetImageInfo },
+                { "ImageBox", "setImageRect", lua_compat_imageBoxSetImageRect },
+                { "Canvas", "createTexture", lua_compat_canvasCreateTexture }
+            };
+            for (size_t i = 0; i < sizeof(s_argumentAliases) / sizeof(s_argumentAliases[0]); ++i)
+            {
+                const std::string metatable = std::string("KenshiLua.MyGUI.") + s_argumentAliases[i].type;
+                luaL_getmetatable(L, metatable.c_str());
+                if (lua_istable(L, -1))
+                {
+                    lua_pushstring(L, s_argumentAliases[i].name);
+                    lua_rawget(L, -2);
+                    if (lua_isfunction(L, -1))
+                    {
+                        lua_pushstring(L, (std::string(s_argumentAliases[i].type) + ":" + s_argumentAliases[i].name).c_str());
+                        lua_pushcclosure(L, s_argumentAliases[i].fn, 2);
+                        lua_setfield(L, -2, s_argumentAliases[i].name);
+                    }
+                    else
+                    {
+                        lua_pop(L, 1);
+                        logToFileWarn("LegacyCompat: " + metatable + " has no " + s_argumentAliases[i].name);
                     }
                 }
                 lua_pop(L, 1);
