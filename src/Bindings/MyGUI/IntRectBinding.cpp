@@ -92,8 +92,8 @@ int IntRectBinding::operator_sub_assign(lua_State* L)
     try
     {
         MyGUI::types::TRect<int> _obj = *checkObject<MyGUI::types::TRect<int> >(L, 2, IntRectBinding::getMetatableName());
-        MyGUI::types::TRect<int>& result = (*self) -= _obj;
-        pushValue<MyGUI::types::TRect<int> >(L, result, IntRectBinding::getMetatableName());
+        (*self) -= _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)
@@ -111,8 +111,8 @@ int IntRectBinding::operator_add_assign(lua_State* L)
     try
     {
         MyGUI::types::TRect<int> _obj = *checkObject<MyGUI::types::TRect<int> >(L, 2, IntRectBinding::getMetatableName());
-        MyGUI::types::TRect<int>& result = (*self) += _obj;
-        pushValue<MyGUI::types::TRect<int> >(L, result, IntRectBinding::getMetatableName());
+        (*self) += _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)

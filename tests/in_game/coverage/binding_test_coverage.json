@@ -472,9 +472,17 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 2,
+        "cases": 10,
         "covered_members": [
+          "clear",
+          "empty",
+          "operator_add_assign",
+          "operator_sub_assign",
+          "parse",
           "point",
+          "print",
+          "set",
+          "swap",
           "width"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/FloatCoord.lua"
@@ -490,20 +498,12 @@
       "suite_file": "MyGUI/FloatCoord",
       "uncovered_members": [
         "bottom",
-        "clear",
-        "empty",
         "inside",
         "operator_add",
-        "operator_add_assign",
         "operator_eq",
         "operator_sub",
-        "operator_sub_assign",
-        "parse",
-        "print",
         "right",
-        "set",
-        "size",
-        "swap"
+        "size"
       ],
       "untyped_properties": []
     },
@@ -856,11 +856,19 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 4,
+        "cases": 12,
         "covered_members": [
+          "clear",
+          "empty",
           "left",
           "operator_add",
+          "operator_add_assign",
+          "operator_sub_assign",
+          "parse",
           "point",
+          "print",
+          "set",
+          "swap",
           "width"
         ],
         "file": "tests/in_game/harness/scripts/kltest/suites/bindings/MyGUI/IntCoord.lua"
@@ -876,19 +884,11 @@
       "suite_file": "MyGUI/IntCoord",
       "uncovered_members": [
         "bottom",
-        "clear",
-        "empty",
         "inside",
-        "operator_add_assign",
         "operator_eq",
         "operator_sub",
-        "operator_sub_assign",
-        "parse",
-        "print",
         "right",
-        "set",
-        "size",
-        "swap"
+        "size"
       ],
       "untyped_properties": []
     },
@@ -5489,7 +5489,7 @@
       },
       "blockers": [],
       "handwritten": {
-        "cases": 10,
+        "cases": 11,
         "covered_members": [
           "angleBetween",
           "crossProduct",
@@ -5497,6 +5497,7 @@
           "length",
           "normalise",
           "operator_add",
+          "operator_add_assign",
           "operator_index",
           "operator_mul",
           "positionEquals",
@@ -5525,7 +5526,6 @@
         "makeFloor",
         "midPoint",
         "normalisedCopy",
-        "operator_add_assign",
         "operator_div",
         "operator_div_assign",
         "operator_eq",
@@ -5647,8 +5647,8 @@
     "MyGUI": {
       "baseline_cases": 187,
       "classes": 54,
-      "covered_members": 111,
-      "handwritten_cases": 106,
+      "covered_members": 127,
+      "handwritten_cases": 122,
       "library_enums": [
         "MyGUI.Align",
         "MyGUI.DDItemState",
@@ -5665,15 +5665,15 @@
       ],
       "members": 827,
       "no_provider": 12,
-      "uncovered_members": 716,
+      "uncovered_members": 700,
       "unreachable": 4,
       "with_provider": 38
     },
     "Ogre": {
       "baseline_cases": 264,
       "classes": 68,
-      "covered_members": 80,
-      "handwritten_cases": 54,
+      "covered_members": 81,
+      "handwritten_cases": 55,
       "library_enums": [
         "Ogre.CompareFunction",
         "Ogre.CullingMode",
@@ -5703,7 +5703,7 @@
       ],
       "members": 1463,
       "no_provider": 0,
-      "uncovered_members": 1383,
+      "uncovered_members": 1382,
       "unreachable": 11,
       "with_provider": 57
     }

@@ -784,6 +784,23 @@ class EmitterGoldenTests(unittest.TestCase):
         self.assertIn('if (!AngleBinding::read(L, 2, angle)) return luaL_argerror(L, 2, "Fx.Angle or Fx.Turn expected");', node)
         self.assertIn('{ "__gc",       ownedObjectGc<Fx::Angle> },', angle)
 
+    def test_assignment_operators_return_the_receiver(self):
+        # C++ returns *this from +=, so Lua gets back the object it called, not a copy.
+        angle = self.files["AngleBinding.cpp"]
+        body = angle.split("int AngleBinding::operator_add_assign(lua_State* L)")[1].split("\n}\n")[0]
+        self.assertIn("(*self) += a;", body)
+        self.assertIn("lua_pushvalue(L, 1);", body)
+        self.assertNotIn("pushValue", body)
+        vector = self.files["Vector3fBinding.cpp"]
+        body = vector.split("int Vector3fBinding::operator_add_assign(lua_State* L)")[1].split("\n}\n")[0]
+        self.assertIn("self += rhs;", body)
+        self.assertIn("lua_pushvalue(L, 1);", body)
+        self.assertIn("Vector3f_store(L, 1, self);", body)
+        self.assertNotIn("pushVector3", body)
+        # Other operators still return a new value.
+        self.assertIn("pushValue<Fx::Angle>(L, result, AngleBinding::getMetatableName());", angle)
+        self.assertIn("pushVector3(L, result);", vector)
+
     def test_identity_only_class_lists_every_member(self):
         thing = self.files["ThingBinding.cpp"]
         self.assertIn("getId(...) - not in allow list", thing)

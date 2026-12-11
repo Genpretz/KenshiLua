@@ -411,8 +411,8 @@ static int Vector3_operator_add_assign_0(lua_State* L, Ogre::Vector3& self, int 
     {
         Ogre::Vector3 rkVector;
         checkVector3(L, 2, rkVector);
-        Ogre::Vector3& result = self += rkVector;
-        pushVector3(L, result);
+        self += rkVector;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -431,8 +431,8 @@ static int Vector3_operator_add_assign_1(lua_State* L, Ogre::Vector3& self, int 
     try
     {
         Ogre::Real fScalar = (Ogre::Real)luaL_checknumber(L, 2);
-        Ogre::Vector3& result = self += fScalar;
-        pushVector3(L, result);
+        self += fScalar;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -463,8 +463,8 @@ static int Vector3_operator_sub_assign_0(lua_State* L, Ogre::Vector3& self, int 
     {
         Ogre::Vector3 rkVector;
         checkVector3(L, 2, rkVector);
-        Ogre::Vector3& result = self -= rkVector;
-        pushVector3(L, result);
+        self -= rkVector;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -483,8 +483,8 @@ static int Vector3_operator_sub_assign_1(lua_State* L, Ogre::Vector3& self, int 
     try
     {
         Ogre::Real fScalar = (Ogre::Real)luaL_checknumber(L, 2);
-        Ogre::Vector3& result = self -= fScalar;
-        pushVector3(L, result);
+        self -= fScalar;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -515,8 +515,8 @@ static int Vector3_operator_mul_assign_0(lua_State* L, Ogre::Vector3& self, int 
     {
         Ogre::Vector3 rkVector;
         checkVector3(L, 2, rkVector);
-        Ogre::Vector3& result = self *= rkVector;
-        pushVector3(L, result);
+        self *= rkVector;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -535,8 +535,8 @@ static int Vector3_operator_mul_assign_1(lua_State* L, Ogre::Vector3& self, int 
     try
     {
         Ogre::Real fScalar = (Ogre::Real)luaL_checknumber(L, 2);
-        Ogre::Vector3& result = self *= fScalar;
-        pushVector3(L, result);
+        self *= fScalar;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -567,8 +567,8 @@ static int Vector3_operator_div_assign_0(lua_State* L, Ogre::Vector3& self, int 
     {
         Ogre::Vector3 rkVector;
         checkVector3(L, 2, rkVector);
-        Ogre::Vector3& result = self /= rkVector;
-        pushVector3(L, result);
+        self /= rkVector;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }
@@ -587,8 +587,8 @@ static int Vector3_operator_div_assign_1(lua_State* L, Ogre::Vector3& self, int 
     try
     {
         Ogre::Real fScalar = (Ogre::Real)luaL_checknumber(L, 2);
-        Ogre::Vector3& result = self /= fScalar;
-        pushVector3(L, result);
+        self /= fScalar;
+        lua_pushvalue(L, 1);
         Vector3_store(L, 1, self);
         return 1;
     }

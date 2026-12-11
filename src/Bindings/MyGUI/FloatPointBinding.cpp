@@ -59,8 +59,8 @@ int FloatPointBinding::operator_sub_assign(lua_State* L)
     try
     {
         MyGUI::types::TPoint<float> _obj = *checkObject<MyGUI::types::TPoint<float> >(L, 2, FloatPointBinding::getMetatableName());
-        MyGUI::types::TPoint<float>& result = (*self) -= _obj;
-        pushValue<MyGUI::types::TPoint<float> >(L, result, FloatPointBinding::getMetatableName());
+        (*self) -= _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)
@@ -78,8 +78,8 @@ int FloatPointBinding::operator_add_assign(lua_State* L)
     try
     {
         MyGUI::types::TPoint<float> _obj = *checkObject<MyGUI::types::TPoint<float> >(L, 2, FloatPointBinding::getMetatableName());
-        MyGUI::types::TPoint<float>& result = (*self) += _obj;
-        pushValue<MyGUI::types::TPoint<float> >(L, result, FloatPointBinding::getMetatableName());
+        (*self) += _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)

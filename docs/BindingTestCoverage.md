@@ -8,8 +8,8 @@ A class is covered by its generated baseline (`bindings/<Library>/<Class>/baseli
 
 | Library | Classes | With provider | Unreachable | No provider | Members | Covered | Uncovered | Baseline cases | Hand-written cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MyGUI | 54 | 38 | 4 | 12 | 827 | 111 | 716 | 187 | 106 |
-| Ogre | 68 | 57 | 11 | 0 | 1463 | 80 | 1383 | 264 | 54 |
+| MyGUI | 54 | 38 | 4 | 12 | 827 | 127 | 700 | 187 | 122 |
+| Ogre | 68 | 57 | 11 | 0 | 1463 | 81 | 1382 | 264 | 55 |
 
 ## MyGUI
 
@@ -28,7 +28,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.EditBox | menu | lua | 4 | 3 | 60 | none |
 | MyGUI.EnumeratorLayerSnapshot | menu | lua | 3 | 0 | 2 | none |
 | MyGUI.EnumeratorWidgetPtrSnapshot | menu | steps | 3 | 0 | 2 | none |
-| MyGUI.FloatCoord | menu | construct | 7 | 2 | 15 | none |
+| MyGUI.FloatCoord | menu | construct | 7 | 10 | 7 | none |
 | MyGUI.FloatPoint | menu | construct | 5 | 2 | 11 | none |
 | MyGUI.FloatRect | menu | construct | 7 | 2 | 14 | none |
 | MyGUI.FloatSize | menu | construct | 5 | 2 | 11 | none |
@@ -37,7 +37,7 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | MyGUI.ILayer | menu | lua | 3 | 0 | 6 | none |
 | MyGUI.ImageBox | menu | lua | 4 | 3 | 27 | none |
 | MyGUI.InputManager | menu | lua | 3 | 5 | 20 | none |
-| MyGUI.IntCoord | menu | construct | 7 | 4 | 14 | none |
+| MyGUI.IntCoord | menu | construct | 7 | 12 | 6 | none |
 | MyGUI.IntPoint | menu | construct | 5 | 5 | 8 | none |
 | MyGUI.IntRect | menu | construct | 7 | 3 | 13 | none |
 | MyGUI.IntSize | menu | construct | 5 | 2 | 11 | none |
@@ -143,6 +143,6 @@ Enum tables not nested under a bound class (checked by no per-class baseline): `
 | Ogre.TextureUnitState | menu | unreachable | 3 | 0 | 0 | unreachable: needs Material technique and pass access (tier 3) |
 | Ogre.Timer | menu | lua | 3 | 1 | 4 | none |
 | Ogre.Vector2 | menu | construct | 5 | 0 | 31 | none |
-| Ogre.Vector3 | menu | construct | 6 | 10 | 27 | none |
+| Ogre.Vector3 | menu | construct | 6 | 11 | 26 | none |
 | Ogre.Vector4 | menu | construct | 7 | 0 | 14 | none |
 | Ogre.Viewport | menu | lua | 4 | 0 | 28 | none |

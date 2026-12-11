@@ -93,8 +93,8 @@ int IntCoordBinding::operator_sub_assign(lua_State* L)
     try
     {
         MyGUI::types::TCoord<int> _obj = *checkObject<MyGUI::types::TCoord<int> >(L, 2, IntCoordBinding::getMetatableName());
-        MyGUI::types::TCoord<int>& result = (*self) -= _obj;
-        pushValue<MyGUI::types::TCoord<int> >(L, result, IntCoordBinding::getMetatableName());
+        (*self) -= _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)
@@ -112,8 +112,8 @@ int IntCoordBinding::operator_add_assign(lua_State* L)
     try
     {
         MyGUI::types::TCoord<int> _obj = *checkObject<MyGUI::types::TCoord<int> >(L, 2, IntCoordBinding::getMetatableName());
-        MyGUI::types::TCoord<int>& result = (*self) += _obj;
-        pushValue<MyGUI::types::TCoord<int> >(L, result, IntCoordBinding::getMetatableName());
+        (*self) += _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)

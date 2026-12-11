@@ -25,6 +25,7 @@ namespace Fx
         inline Real length() const { return x * x + y * y + z * z; }
         inline Real operator[](const unsigned int i) const { return *(&x + i); }
         inline Vector3f operator+(const Vector3f& rhs) const { return Vector3f(x + rhs.x, y + rhs.y, z + rhs.z); }
+        inline Vector3f& operator+=(const Vector3f& rhs) { x += rhs.x; y += rhs.y; z += rhs.z; return *this; }
         inline Vector3f operator*(const Real s) const { return Vector3f(x * s, y * s, z * s); }
         inline Vector3f operator-() const { return Vector3f(-x, -y, -z); }
         inline bool operator==(const Vector3f& rhs) const { return x == rhs.x && y == rhs.y && z == rhs.z; }

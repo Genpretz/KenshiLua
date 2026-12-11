@@ -535,8 +535,8 @@ int ColourValueBinding::operator_add_assign(lua_State* L)
     {
         Ogre::ColourValue rkVector;
         checkColourValue(L, 2, rkVector);
-        Ogre::ColourValue& result = self += rkVector;
-        pushColourValue(L, result);
+        self += rkVector;
+        lua_pushvalue(L, 1);
         ColourValue_store(L, 1, self);
         return 1;
     }
@@ -557,8 +557,8 @@ int ColourValueBinding::operator_sub_assign(lua_State* L)
     {
         Ogre::ColourValue rkVector;
         checkColourValue(L, 2, rkVector);
-        Ogre::ColourValue& result = self -= rkVector;
-        pushColourValue(L, result);
+        self -= rkVector;
+        lua_pushvalue(L, 1);
         ColourValue_store(L, 1, self);
         return 1;
     }
@@ -578,8 +578,8 @@ int ColourValueBinding::operator_mul_assign(lua_State* L)
     try
     {
         float fScalar = (float)luaL_checknumber(L, 2);
-        Ogre::ColourValue& result = self *= fScalar;
-        pushColourValue(L, result);
+        self *= fScalar;
+        lua_pushvalue(L, 1);
         ColourValue_store(L, 1, self);
         return 1;
     }
@@ -599,8 +599,8 @@ int ColourValueBinding::operator_div_assign(lua_State* L)
     try
     {
         float fScalar = (float)luaL_checknumber(L, 2);
-        Ogre::ColourValue& result = self /= fScalar;
-        pushColourValue(L, result);
+        self /= fScalar;
+        lua_pushvalue(L, 1);
         ColourValue_store(L, 1, self);
         return 1;
     }

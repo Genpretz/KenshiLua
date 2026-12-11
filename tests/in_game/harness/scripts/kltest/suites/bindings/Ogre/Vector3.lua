@@ -32,6 +32,19 @@ runner.register_menu_suite("bindings/Ogre/Vector3/cases", function(ctx)
         t.assert_near(neg.x, -1, 1e-6, "unary minus")
     end)
 
+    ctx.test("Ogre.Vector3.operator_add_assign: adds into the table itself and returns that table", function(t)
+        local v = Ogre.Vector3(1, 2, 3)
+        ---@diagnostic disable-next-line: inject-field -- a vector is a plain table; scripts may add fields
+        v.tag = "marker"
+        local result = v:operator_add_assign(Ogre.Vector3(10, 20, 30))
+        t.assert_true(v == Ogre.Vector3(11, 22, 33), "the table changed")
+        t.assert_true(rawequal(result, v), "returns the table it was called on, as C++ returns *this")
+        ---@diagnostic disable-next-line: undefined-field -- the script's own field, not one of Ogre's
+        t.assert_equal(result.tag, "marker", "the script's own fields are kept")
+        v:operator_sub_assign(Ogre.Vector3(1, 2, 3)):operator_mul_assign(2)
+        t.assert_true(v == Ogre.Vector3(20, 40, 60), "a chained call changes the table each time")
+    end)
+
     ctx.test("Ogre.Vector3.operator_mul: scalar on either side and component-wise", function(t)
         local v = Ogre.Vector3(1, 2, 3)
         local twice = v * 2

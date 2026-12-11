@@ -143,8 +143,8 @@ static int Degree_operator_add_assign_0(lua_State* L, Ogre::Degree* self, int ar
     {
         Ogre::Degree d;
         if (!DegreeBinding::read(L, 2, d)) return luaL_argerror(L, 2, "Ogre.Degree or Ogre.Radian expected");
-        Ogre::Degree& result = (*self) += d;
-        pushValue<Ogre::Degree>(L, result, DegreeBinding::getMetatableName());
+        (*self) += d;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const Ogre::Exception& e)
@@ -163,8 +163,8 @@ static int Degree_operator_add_assign_1(lua_State* L, Ogre::Degree* self, int ar
     {
         Ogre::Radian r;
         if (!RadianBinding::read(L, 2, r)) return luaL_argerror(L, 2, "Ogre.Radian or Ogre.Degree expected");
-        Ogre::Degree& result = (*self) += r;
-        pushValue<Ogre::Degree>(L, result, DegreeBinding::getMetatableName());
+        (*self) += r;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const Ogre::Exception& e)
@@ -261,8 +261,8 @@ static int Degree_operator_sub_assign_0(lua_State* L, Ogre::Degree* self, int ar
     {
         Ogre::Degree d;
         if (!DegreeBinding::read(L, 2, d)) return luaL_argerror(L, 2, "Ogre.Degree or Ogre.Radian expected");
-        Ogre::Degree& result = (*self) -= d;
-        pushValue<Ogre::Degree>(L, result, DegreeBinding::getMetatableName());
+        (*self) -= d;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const Ogre::Exception& e)
@@ -281,8 +281,8 @@ static int Degree_operator_sub_assign_1(lua_State* L, Ogre::Degree* self, int ar
     {
         Ogre::Radian r;
         if (!RadianBinding::read(L, 2, r)) return luaL_argerror(L, 2, "Ogre.Radian or Ogre.Degree expected");
-        Ogre::Degree& result = (*self) -= r;
-        pushValue<Ogre::Degree>(L, result, DegreeBinding::getMetatableName());
+        (*self) -= r;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const Ogre::Exception& e)
@@ -375,8 +375,8 @@ int DegreeBinding::operator_mul_assign(lua_State* L)
     try
     {
         Ogre::Real f = (Ogre::Real)luaL_checknumber(L, 2);
-        Ogre::Degree& result = (*self) *= f;
-        pushValue<Ogre::Degree>(L, result, DegreeBinding::getMetatableName());
+        (*self) *= f;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const Ogre::Exception& e)
@@ -428,8 +428,8 @@ int DegreeBinding::operator_div_assign(lua_State* L)
     try
     {
         Ogre::Real f = (Ogre::Real)luaL_checknumber(L, 2);
-        Ogre::Degree& result = (*self) /= f;
-        pushValue<Ogre::Degree>(L, result, DegreeBinding::getMetatableName());
+        (*self) /= f;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const Ogre::Exception& e)

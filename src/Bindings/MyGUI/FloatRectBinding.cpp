@@ -92,8 +92,8 @@ int FloatRectBinding::operator_sub_assign(lua_State* L)
     try
     {
         MyGUI::types::TRect<float> _obj = *checkObject<MyGUI::types::TRect<float> >(L, 2, FloatRectBinding::getMetatableName());
-        MyGUI::types::TRect<float>& result = (*self) -= _obj;
-        pushValue<MyGUI::types::TRect<float> >(L, result, FloatRectBinding::getMetatableName());
+        (*self) -= _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)
@@ -111,8 +111,8 @@ int FloatRectBinding::operator_add_assign(lua_State* L)
     try
     {
         MyGUI::types::TRect<float> _obj = *checkObject<MyGUI::types::TRect<float> >(L, 2, FloatRectBinding::getMetatableName());
-        MyGUI::types::TRect<float>& result = (*self) += _obj;
-        pushValue<MyGUI::types::TRect<float> >(L, result, FloatRectBinding::getMetatableName());
+        (*self) += _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)

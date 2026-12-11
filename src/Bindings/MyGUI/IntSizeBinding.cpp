@@ -59,8 +59,8 @@ int IntSizeBinding::operator_sub_assign(lua_State* L)
     try
     {
         MyGUI::types::TSize<int> _obj = *checkObject<MyGUI::types::TSize<int> >(L, 2, IntSizeBinding::getMetatableName());
-        MyGUI::types::TSize<int>& result = (*self) -= _obj;
-        pushValue<MyGUI::types::TSize<int> >(L, result, IntSizeBinding::getMetatableName());
+        (*self) -= _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)
@@ -78,8 +78,8 @@ int IntSizeBinding::operator_add_assign(lua_State* L)
     try
     {
         MyGUI::types::TSize<int> _obj = *checkObject<MyGUI::types::TSize<int> >(L, 2, IntSizeBinding::getMetatableName());
-        MyGUI::types::TSize<int>& result = (*self) += _obj;
-        pushValue<MyGUI::types::TSize<int> >(L, result, IntSizeBinding::getMetatableName());
+        (*self) += _obj;
+        lua_pushvalue(L, 1);
         return 1;
     }
     catch (const MyGUI::Exception& e)

@@ -169,7 +169,29 @@ int Vector3fBinding::operator_add(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator+: %s", error.c_str());
 }
 
-// Fx::Vector3f::operator*(const Fx::Real s) const -> Fx::Vector3f  [Fx.h:28, inline]
+// Fx::Vector3f::operator+=(const Fx::Vector3f & rhs) -> Fx::Vector3f &  [Fx.h:28, inline]
+int Vector3fBinding::operator_add_assign(lua_State* L)
+{
+    Fx::Vector3f self;
+    checkVector3(L, 1, self);
+    std::string error;
+    try
+    {
+        Fx::Vector3f rhs;
+        checkVector3(L, 2, rhs);
+        self += rhs;
+        lua_pushvalue(L, 1);
+        Vector3f_store(L, 1, self);
+        return 1;
+    }
+    catch (const Fx::Exception& e)
+    {
+        error = e.what();
+    }
+    return luaL_error(L, "Fx::Vector3f::operator+=: %s", error.c_str());
+}
+
+// Fx::Vector3f::operator*(const Fx::Real s) const -> Fx::Vector3f  [Fx.h:29, inline]
 int Vector3fBinding::operator_mul(lua_State* L)
 {
     Fx::Vector3f self;
@@ -205,7 +227,7 @@ static int Vector3f_meta_mul(lua_State* L)
     return luaL_error(L, "Fx.Vector3f: unsupported operands for *");
 }
 
-// Fx::Vector3f::operator-() const -> Fx::Vector3f  [Fx.h:29, inline]
+// Fx::Vector3f::operator-() const -> Fx::Vector3f  [Fx.h:30, inline]
 int Vector3fBinding::operator_unm(lua_State* L)
 {
     Fx::Vector3f self;
@@ -224,7 +246,7 @@ int Vector3fBinding::operator_unm(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator-: %s", error.c_str());
 }
 
-// Fx::Vector3f::operator==(const Fx::Vector3f & rhs) const -> bool  [Fx.h:30, inline]
+// Fx::Vector3f::operator==(const Fx::Vector3f & rhs) const -> bool  [Fx.h:31, inline]
 int Vector3fBinding::operator_eq(lua_State* L)
 {
     Fx::Vector3f self;
@@ -245,7 +267,7 @@ int Vector3fBinding::operator_eq(lua_State* L)
     return luaL_error(L, "Fx::Vector3f::operator==: %s", error.c_str());
 }
 
-// Fx::Vector3f::normalise() -> Fx::Real  [Fx.h:32, inline]
+// Fx::Vector3f::normalise() -> Fx::Real  [Fx.h:33, inline]
 int Vector3fBinding::normalise(lua_State* L)
 {
     Fx::Vector3f self;
@@ -352,13 +374,13 @@ static int Vector3f_class_index(lua_State* L)
 /*
 Skipped methods needing manual binding:
   line 24: void Vector3f(...) - not exported from Fx_x64
-  line 31: bool operator_ne(...) - operator
-  line 33: void swap(...) - out parameter (Fx::Vector3f & other)
+  line 32: bool operator_ne(...) - operator
+  line 34: void swap(...) - out parameter (Fx::Vector3f & other)
 */
 
 /*
 Skipped properties needing manual binding:
-  line 34: ZERO (const Fx::Vector3f) - not exported from Fx_x64
+  line 35: ZERO (const Fx::Vector3f) - not exported from Fx_x64
 */
 
 // Registration
@@ -388,6 +410,7 @@ void Vector3fBinding::registerBinding(lua_State* L)
         { "length", Vector3fBinding::length },
         { "operator_index", Vector3fBinding::operator_index },
         { "operator_add", Vector3fBinding::operator_add },
+        { "operator_add_assign", Vector3fBinding::operator_add_assign },
         { "operator_mul", Vector3fBinding::operator_mul },
         { "operator_unm", Vector3fBinding::operator_unm },
         { "operator_eq", Vector3fBinding::operator_eq },

@@ -49,6 +49,9 @@ DISPATCH_STRATEGY = {"fill_table": "table", "fill_value": "value", "fill_shared_
                      "in_ptr_value": "value"}
 NULL_DEFAULTS = ("0", "NULL", "nullptr", "((void*)0)")
 
+# C++ assignment operators change the object and return *this.
+ASSIGNMENT_OPERATORS = ("=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>=")
+
 BANNER_MANAGED = "// GENERATED FILE - do not edit. Regenerate with: {command}"
 BANNER_SCAFFOLD = "// GENERATED SCAFFOLD. Regenerate with: {command}"
 
@@ -1420,6 +1423,18 @@ class Renderer:
             return "const %s result = %s;" % (cpp03(ref.value_type()), call)
         return "%s result = %s;" % (cpp03(ref.value_type()), call)
 
+    def returns_receiver(self, member):
+        """An assignment operator returning a reference to its own value or table type: the
+        call returns the Lua object it was made on (argument 1), as C++ returns *this, instead
+        of pushing a copy of the result."""
+        record = member.record
+        if member.kind != "method" or not record.get("operator") or record.get("conversion"):
+            return False
+        ret = member.ret
+        symbol = record["name"][len("operator"):].strip()
+        return (symbol in ASSIGNMENT_OPERATORS and ret.reference == "lvalue" and not ret.const
+                and not ret.is_pointer and ret.category in ("value", "table") and ret.detail == self.plan.wrapped)
+
     # Bodies
 
     def member_body(self, member, arity, base_index, lines):
@@ -1526,6 +1541,11 @@ class Renderer:
         elif ret.is_void:
             lines.append("%s;" % call)
             self.after_call_lines(member, lines)
+        elif self.returns_receiver(member):
+            lines.append("%s;" % call)
+            self.after_call_lines(member, lines)
+            lines.append("lua_pushvalue(L, 1);")
+            pushed = 1
         else:
             lines.append(self.result_declaration(ret, call))
             self.after_call_lines(member, lines)

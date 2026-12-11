@@ -19,7 +19,7 @@ Fx::SceneNode* SceneNodeBinding::getInstance(lua_State* L, int idx)
 
 // Methods
 
-// Fx::SceneNode::attach(Fx::Thing * thing) -> void  [Fx.h:149, exported]
+// Fx::SceneNode::attach(Fx::Thing * thing) -> void  [Fx.h:150, exported]
 int SceneNodeBinding::attach(lua_State* L)
 {
     Fx::SceneNode* self = SceneNodeBinding::getInstance(L, 1);
@@ -37,7 +37,7 @@ int SceneNodeBinding::attach(lua_State* L)
     return luaL_error(L, "Fx::SceneNode::attach: %s", error.c_str());
 }
 
-// Fx::SceneNode::detach(Fx::Thing * thing) -> void  [Fx.h:150, exported]
+// Fx::SceneNode::detach(Fx::Thing * thing) -> void  [Fx.h:151, exported]
 int SceneNodeBinding::detach(lua_State* L)
 {
     Fx::SceneNode* self = SceneNodeBinding::getInstance(L, 1);
@@ -55,7 +55,7 @@ int SceneNodeBinding::detach(lua_State* L)
     return luaL_error(L, "Fx::SceneNode::detach: %s", error.c_str());
 }
 
-// Fx::SceneNode::numAttached() const -> unsigned int  [Fx.h:151, exported]
+// Fx::SceneNode::numAttached() const -> unsigned int  [Fx.h:152, exported]
 int SceneNodeBinding::numAttached(lua_State* L)
 {
     Fx::SceneNode* self = SceneNodeBinding::getInstance(L, 1);
@@ -73,7 +73,7 @@ int SceneNodeBinding::numAttached(lua_State* L)
     return luaL_error(L, "Fx::SceneNode::numAttached: %s", error.c_str());
 }
 
-// Fx::SceneNode::createChild(Fx::Node::TransformSpace space = TS_LOCAL, const Fx::Vector3f & translate = Vector3f::ZERO) -> Fx::SceneNode *  [Fx.h:152, exported]
+// Fx::SceneNode::createChild(Fx::Node::TransformSpace space = TS_LOCAL, const Fx::Vector3f & translate = Vector3f::ZERO) -> Fx::SceneNode *  [Fx.h:153, exported]
 int SceneNodeBinding::createChild(lua_State* L)
 {
     Fx::SceneNode* self = SceneNodeBinding::getInstance(L, 1);
@@ -96,8 +96,8 @@ int SceneNodeBinding::createChild(lua_State* L)
 
 /*
 Skipped methods needing manual binding:
-  line 152: Fx::SceneNode * createChild(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
-  line 152: Fx::SceneNode * createChild(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
+  line 153: Fx::SceneNode * createChild(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
+  line 153: Fx::SceneNode * createChild(...) - default argument needs unexported symbol Fx::Vector3f::ZERO
 */
 
 // Registration

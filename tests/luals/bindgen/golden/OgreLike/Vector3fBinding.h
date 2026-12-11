@@ -19,6 +19,7 @@ public:
     static int length(lua_State* L);
     static int operator_index(lua_State* L);
     static int operator_add(lua_State* L);
+    static int operator_add_assign(lua_State* L);
     static int operator_mul(lua_State* L);
     static int operator_unm(lua_State* L);
     static int operator_eq(lua_State* L);
