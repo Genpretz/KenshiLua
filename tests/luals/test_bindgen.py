@@ -1072,8 +1072,12 @@ class RealModelTests(unittest.TestCase):
             config = registry.get(name)
             for rule in config.classes:
                 self.assertIn(rule.name, model["classes"], "%s: %s missing from the model" % (name, rule.name))
-            if (PROJECT_ROOT / "extern/KenshiLib/Include/ogre/Ogre.h").is_file():
-                self.assertIsNone(model_module.staleness(model, PROJECT_ROOT), name)
+            if not (PROJECT_ROOT / "extern/KenshiLib/Include/ogre/Ogre.h").is_file():
+                continue
+            # The Kenshi model hashes KenshiLib.lib, which is built locally and not committed.
+            if name == "Kenshi" and not (PROJECT_ROOT / "extern/KenshiLib/Libraries/KenshiLib.lib").is_file():
+                continue
+            self.assertIsNone(model_module.staleness(model, PROJECT_ROOT), name)
 
     def test_real_ogre_emit_renders_every_configured_class(self):
         registry = registry_module.discover(PROJECT_ROOT)
