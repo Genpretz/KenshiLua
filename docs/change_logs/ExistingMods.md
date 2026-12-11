@@ -24,6 +24,7 @@ Functions that kept their name but now return something different change in ever
 | Positions, rotations and colours | Mostly | Check the cases in [Positions, rotations and colours](OgreBindings.md#positions-rotations-and-colours) |
 | `RootObjectFactory.chooseClothingItemFromList` | Yes, with a warning | Use `RootObjectFactory._chooseClothingItemFromList` |
 | Eleven `CharStats` names that KenshiLib does not have, such as `stats:getStrength()` | Yes, with a warning | Use the replacement the warning names ([Kenshi functions](#kenshi-functions)) |
+| Three `Building` calls that were bugs | No | See [Kenshi functions](#kenshi-functions) |
 | `require("mygui.layout")` and `require("mygui.theme")` | Yes | Nothing |
 
 KenshiLua 1.0 removes the old names and argument forms. A mod that has moved to the new forms needs no change at that point.
@@ -36,7 +37,7 @@ A mod is affected only if it does one of these:
 - uses a value that a Kenshi function returns from the 3D scene, such as `renderer:getCamera()`, `item:getEntity()`, `character:getAABB()` or `building:getRootNode()`. The [full list](OgreBindings.md#which-kenshi-functions-changed) is in the Ogre change log.
 - compares positions or rotations with `==`, reads them with `[1]`, `[2]`, `[3]`, or prints them with `tostring`
 - passes a plain number as the angle of `KingOfRenderThread:addTerrainBloodSplat`
-- calls `RootObjectFactory.chooseClothingItemFromList`
+- calls `RootObjectFactory.chooseClothingItemFromList`, `Building.getBuildingPartMaterial`, `Building.setBuildingPartMaterial` or `Building.getEntityMaterialName`
 - calls one of the [`CharStats` functions that were renamed](#kenshi-functions), such as `stats:getStrength()` or `stats:getPerception()`
 
 A mod that only works with characters, items, factions, dialogue and the other game objects, never touches the 3D scene or MyGUI, and calls none of the functions above, is not affected.
@@ -58,7 +59,7 @@ The [MyGUI change log](MyGUIBindings.md) lists every function, old form and repl
 
 KenshiLua now has bindings for 68 Ogre classes, which follow Ogre's C++ so Ogre's documentation applies to Lua. How this reaches existing mods:
 
-- **Kenshi functions that returned a handle.** Before, `Building.rootNode`, `Item:getEntity()`, `Renderer:getCamera()` and 70 other members returned an opaque handle: the object's address in memory. They now return Ogre objects with Ogre's functions, in every mod. Most uses of the handle still work, such as a `nil` test or passing it back to a Kenshi function. Check the [cases that change](OgreBindings.md#ogre-objects-from-kenshi-functions): the handle in FFI calls, objects used as table keys, bounding boxes and the farm `nil` tests.
+- **Kenshi functions that returned a handle.** Before, `Building.rootNode`, `Item:getEntity()`, `Renderer:getCamera()` and 77 other members returned an opaque handle: the object's address in memory. They now return Ogre objects with Ogre's functions, in every mod. Most uses of the handle still work, such as a `nil` test or passing it back to a Kenshi function. Check the [cases that change](OgreBindings.md#ogre-objects-from-kenshi-functions): the handle in FFI calls, objects used as table keys, bounding boxes and the farm `nil` tests.
 - **Old argument forms.** `KingOfRenderThread:addTerrainBloodSplat` still takes its angle as a plain number, in every mod, with a warning.
 - **Positions, rotations and colours.** These change in every mod: `==` compares the numbers, `[1]` reads a component, an index outside the components raises an error, and `tostring` shows the numbers.
 
@@ -82,6 +83,8 @@ The [Ogre change log](OgreBindings.md) lists every member, case and old form.
   | `stats:chooseAttacks(...)` | `stats:_chooseAttacks(...)` |
   | `CharStats.convertWeaponWeightToBluntMultiplier(weight)` | `CharStats._convertWeaponWeightToBluntMultiplier(weight)` |
   | `CharStats.convertBluntMultiplierToWeaponWeight(blunt)` | `CharStats._convertBluntMultiplierToWeaponWeight(blunt)` |
+- **`Building.getBuildingPartMaterial` and `Building.setBuildingPartMaterial`** now raise an error when `pos` is missing or is not a position. Before, they passed an unset position to the game. An empty table `{}` also raises now; pass `{x = 0, y = 0, z = 0}` instead.
+- **`Building.getEntityMaterialName`** now raises an error for an Ogre object that is not an `Entity` or an `InstancedEntity`, such as a light. Before, the game read any other object as an instanced entity, which could crash it.
 
 ## KenshiLua's own modules
 

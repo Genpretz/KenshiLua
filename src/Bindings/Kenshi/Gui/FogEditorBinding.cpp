@@ -6,6 +6,8 @@
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/Gui/DataPanelLineBinding.h"
 #include "Bindings/Kenshi/Gui/DatapanelGUIBinding.h"
+#include "Bindings/Ogre/ManualObjectBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
 
 namespace KenshiLua
 {
@@ -96,7 +98,8 @@ static int FogEditor_get_editCage(lua_State* L)
 {
     FogEditor* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FogEditor is nil");
-    lua_pushlightuserdata(L, (void*)instance->editCage);
+    if (!instance->editCage) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::ManualObject>(L, instance->editCage, ManualObjectBinding::getMetatableName());
     return 1;
 }
 
@@ -104,7 +107,8 @@ static int FogEditor_get_editNode(lua_State* L)
 {
     FogEditor* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "FogEditor is nil");
-    lua_pushlightuserdata(L, (void*)instance->editNode);
+    if (!instance->editNode) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::SceneNode>(L, instance->editNode, SceneNodeBinding::getMetatableName());
     return 1;
 }
 

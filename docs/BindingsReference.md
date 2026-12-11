@@ -7157,8 +7157,8 @@
 | distance | `number` | RW | `obj.distance = <value>` |
 | radius | `number` | RW | `obj.radius = <value>` |
 | edge | `number` | RW | `obj.edge = <value>` |
-| editCage | `lightuserdata` | R | `obj.editCage` |
-| editNode | `lightuserdata` | R | `obj.editNode` |
+| editCage | `Ogre::ManualObject` | R | `obj.editCage` |
+| editNode | `Ogre::SceneNode` | R | `obj.editNode` |
 | editPos | `Vector3` | RW | `obj.editPos = <value>` |
 | editRot | `Quaternion` | RW | `obj.editRot = <value>` |
 
@@ -9965,6 +9965,12 @@
 | exitLevelEditMode | `sender: MyGUI::Widget` | `void` | `obj:exitLevelEditMode(sender)` |
 | activeModChanged | `sender: MyGUI::ComboBox, a2: integer` | `void` | `obj:activeModChanged(sender, a2)` |
 
+### Static Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| hitOgreMesh | `_ray: Ogre::Ray, max: number, e: Ogre::MovableObject` | `{ first: boolean, second: number }` | `LevelEditor.hitOgreMesh(_ray, max, e)`<br>`obj:hitOgreMesh(_ray, max, e)` |
+| hitBuildingMesh | `ray: Ogre::Ray, max: number, b: Building` | `{ first: boolean, second: number }` | `LevelEditor.hitBuildingMesh(ray, max, b)`<br>`obj:hitBuildingMesh(ray, max, b)` |
+
 ## LevelEditor::FactionListWindow
 **Header:** `extern/KenshiLib/Include/kenshi/gui/LevelEditor.h`
 **Enclosing Class:** [`LevelEditor`](#leveleditor)
@@ -11973,6 +11979,7 @@
 | getSize | `` | `integer` | `obj:getSize()` |
 | update | `` | `void` | `obj:update()` |
 | shiftParticles | `shift: Vector3` | `void` | `obj:shiftParticles(shift)` |
+| addParticle | `data: GameData, position: Vector3, rotation: Quaternion, parentNode: Ogre::SceneNode` | `boolean` | `obj:addParticle(data, position, rotation, parentNode)` |
 
 ## ParticlePool::ParticleData
 **Header:** `extern/KenshiLib/Include/kenshi/ZoneManager.h`
@@ -13270,8 +13277,8 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| sceneManager | `lightuserdata` | R | `obj.sceneManager` |
-| camera | `lightuserdata` | R | `obj.camera` |
+| sceneManager | `Ogre::SceneManager` | R | `obj.sceneManager` |
+| camera | `Ogre::Camera` | R | `obj.camera` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -13530,7 +13537,7 @@
 ### Fields
 | Lua Name | Type | R/W | Example |
 |---|---|---|---|
-| entity | `lightuserdata` | R | `obj.entity` |
+| entity | `Ogre::Entity` | R | `obj.entity` |
 
 ### Methods
 | Lua Name | Arguments | Return Type | Example |
@@ -15966,6 +15973,12 @@
 | removeEntity [2] | `building: Building, entity: Ogre::MovableObject` | `void` | `obj:removeEntity(building, entity)` |
 | addInteriorShell | `building: Building, entity: Ogre::MovableObject, floor: integer` | `void` | `obj:addInteriorShell(building, entity, floor)` |
 | removeInteriorShell | `building: Building, entity: Ogre::MovableObject, floor: integer` | `void` | `obj:removeInteriorShell(building, entity, floor)` |
+
+### Static Methods
+| Lua Name | Arguments | Return Type | Example |
+|---|---|---|---|
+| isInstanced | `obj: Ogre::MovableObject` | `boolean` | `TownBuildingsManager.isInstanced(obj)`<br>`obj:isInstanced(obj)` |
+| isEntity | `obj: Ogre::MovableObject` | `boolean` | `TownBuildingsManager.isEntity(obj)`<br>`obj:isEntity(obj)` |
 
 ## TownBuildingsManager::BuildingInfo
 **Header:** `extern/KenshiLib/Include/kenshi/Town.h`

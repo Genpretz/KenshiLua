@@ -2037,7 +2037,7 @@
                 "getDirectionMarkerQuat": "Returns target orientation quaternion aligning character facing angle upon interaction.",
                 "getDoor": "Retrieves the primary door controller associated with this building shell.",
                 "getDoorLock": "Retrieves security lock mechanism controller associated with this door or gate.",
-                "getEntityMaterialName": "Static utility extracting the active material name string from an Ogre movable object.",
+                "getEntityMaterialName": "Static: the material name of an Entity's first sub-entity, or of an InstancedEntity's batch. nil, or an Entity with no sub-entities, gives `\"\"`; any other movable type raises an error.",
                 "getFunctionStuff": "Retrieves specialized functional container subsystem (`StorageBuilding*`).",
                 "getGUICondition": "Populates structural health and construction percentage progress bars into GUI.",
                 "getGUIData": "Populates the main HUD datapanel with building statistics, power supply rates, worker assignments, and inventory contents.",
@@ -5199,7 +5199,7 @@
                 "colour": "RGB color vector of the environmental fog volume.",
                 "distance": "Visual render distance or density threshold of the fog.",
                 "edge": "Edge boundary thickness or falloff margin of the fog volume.",
-                "editCage": "The Ogre entity representing the bounding box cage wireframe in the editor.",
+                "editCage": "The Ogre manual object that draws the bounding box cage wireframe in the editor.",
                 "editNode": "The Ogre scene node used to transform the edited fog volume.",
                 "editPos": "3D world position vector of the fog volume center.",
                 "editRot": "Quaternion orientation of the fog volume.",
@@ -6981,6 +6981,8 @@
                 "fogButton": "Handles click on the Fog button to toggle the fog editor panel.",
                 "getActiveMod": "Returns the filename string of the currently active mod.",
                 "getActiveModIndex": "Returns the 0-based index of the currently active mod.",
+                "hitBuildingMesh": "Static ray test against every entity mesh of a building. Returns `{first, second}`: whether a triangle closer than `max` was hit, and its distance, or `max` on a miss. The ray is in world coordinates, as `UtilityT.getMouseRay` returns it.",
+                "hitOgreMesh": "Static ray test against the triangles of an Entity's or InstancedEntity's mesh. Returns `{first, second}`: whether a triangle closer than `max` was hit, and its distance. The ray is in world coordinates, as `UtilityT.getMouseRay` returns it; nil or any other movable type is a miss. Locks the mesh buffers and tests every triangle, so avoid calling it every frame on many objects.",
                 "isBaseActive": "Returns true if the base game data is currently the active modification target.",
                 "isInteriorEditMode": "Returns true if the level editor is currently in interior editing mode.",
                 "itemsButton": "Handles click on the Items button to toggle the item list window.",
@@ -8468,6 +8470,7 @@
         "ParticlePool": {
             "description": "Manages a reusable pool of Ogre particle systems for visual world effects.",
             "methods": {
+                "addParticle": "Spawns the particle system an effect GameData names at a position and orientation, under `parentNode` or the scene's root node when it is nil. Returns false when the pool is full or the data names no particle system; the game looks the name up in the record's `sdata` with `operator[]`, so a record without a `particle system` entry gains an empty one.",
                 "destroy": "Destroys all particle systems and frees pool resources.",
                 "getSize": "Returns the total capacity or allocated size of the particle pool.",
                 "init": "Allocates and initializes the particle pool buffers and systems.",
@@ -9330,7 +9333,7 @@
                 "finish": "Initializes the target entity, applies the request's mesh settings, and invokes its native completion callback if present. Returns no value."
             },
             "properties": {
-                "entity": "Target `Ogre::Entity` initialized when this mesh request finishes. Read-only borrowed lightuserdata; it does not expose an entity wrapper or transfer ownership."
+                "entity": "Target `Ogre::Entity` initialized when this mesh request finishes. Read-only and borrowed; Lua does not own the entity."
             }
         },
         "ResourceLoadRequestTexture": {
@@ -11031,6 +11034,8 @@
                 "clear": "Flushes all registered building entity records, signposts, and hardware instancing allocations when resetting or unloading town assets.",
                 "factoryObjectCreatedCallback": "Factory callback invoked when a root entity object is instantiated, binding new building meshes into town spatial collections.",
                 "getFloorVisible": "Retrieves the currently visible floor level index for the specified building.",
+                "isEntity": "Static check whether an Ogre movable object's movable type is `Entity`.",
+                "isInstanced": "Static check whether an Ogre movable object's movable type is `InstancedEntity`.",
                 "moveBuildingsTo": "Transfers all registered building graphic entities, multi-floor slices, and instancing managers to another town manager instance during town merge or ownership swap.",
                 "removeBuilding": "Completely removes a building and all its associated multi-floor mesh entities, interior shells, and signs from the manager.",
                 "resetAllVisible": "Resets floor slicing across all buildings to default exterior visibility (all floors and exterior roofs visible).",

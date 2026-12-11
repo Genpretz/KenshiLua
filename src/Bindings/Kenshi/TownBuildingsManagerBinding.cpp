@@ -20,6 +20,13 @@ static TownBuildingsManager* getInstance(lua_State* L, int idx)
     return checkObject<TownBuildingsManager>(L, idx, TownBuildingsManagerBinding::getMetatableName());
 }
 
+// Static methods are registered on the metatable and on the TownBuildingsManager class table, so
+// the first argument is a TownBuildingsManager receiver only when called through an instance.
+static int staticArgumentBase(lua_State* L)
+{
+    return testObject<TownBuildingsManager>(L, 1, TownBuildingsManagerBinding::getMetatableName()) ? 2 : 1;
+}
+
 // --- Getters for TownBuildingsManager ---
 static int TownBuildingsManager_get_signsVisible(lua_State* L)
 {
@@ -216,12 +223,31 @@ int TownBuildingsManagerBinding::removeInteriorShell(lua_State* L)
     return 0;
 }
 
+// The game reads obj->getMovableType() without a null check, so nil is rejected.
+int TownBuildingsManagerBinding::isInstanced(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "TownBuildingsManager.isInstanced");
+    if (!obj) return luaL_argerror(L, idx, lua_pushfstring(L, "%s expected, got nil", MovableObjectBinding::getMetatableName()));
+    bool result = TownBuildingsManager::isInstanced(obj);
+    lua_pushboolean(L, result ? 1 : 0);
+    return 1;
+}
+
+int TownBuildingsManagerBinding::isEntity(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "TownBuildingsManager.isEntity");
+    if (!obj) return luaL_argerror(L, idx, lua_pushfstring(L, "%s expected, got nil", MovableObjectBinding::getMetatableName()));
+    bool result = TownBuildingsManager::isEntity(obj);
+    lua_pushboolean(L, result ? 1 : 0);
+    return 1;
+}
+
 /*
 Skipped methods needing manual binding:
   line 74: bool removeEntity(...) - static method
   line 77: bool switchInstancing(...) - unsupported arg type
-  line 88: bool isInstanced(...) - static method
-  line 89: bool isEntity(...) - static method
   line 90: bool makeInstance(...) - unsupported arg type
   line 91: bool makeEntity(...) - unsupported arg type
 */
@@ -325,6 +351,8 @@ void TownBuildingsManagerBinding::registerBinding(lua_State* L)
         { "removeEntity", TownBuildingsManagerBinding::removeEntity },
         { "addInteriorShell", TownBuildingsManagerBinding::addInteriorShell },
         { "removeInteriorShell", TownBuildingsManagerBinding::removeInteriorShell },
+        { "isInstanced", TownBuildingsManagerBinding::isInstanced },
+        { "isEntity", TownBuildingsManagerBinding::isEntity },
         { 0, 0 }
     };
 
@@ -358,6 +386,10 @@ void TownBuildingsManagerBinding::registerBinding(lua_State* L)
 
     lua_pop(L, 1); // Pop the metatable off the stack
 
+    pushGlobalTable(L, "TownBuildingsManager");
+    registerStaticMethod(L, "isInstanced", TownBuildingsManagerBinding::isInstanced);
+    registerStaticMethod(L, "isEntity", TownBuildingsManagerBinding::isEntity);
+    lua_setglobal(L, "TownBuildingsManager");
 }
 
 } // namespace KenshiLua

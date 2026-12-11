@@ -572,6 +572,17 @@ class DefinitionGenerationTests(unittest.TestCase):
             generated,
         )
 
+    def test_statics_that_take_a_receiver_offer_both_call_forms_on_the_instance(self):
+        generated = generate_definitions.OUTPUT_PATH.read_text(encoding="utf-8")
+
+        self.assertIn(
+            "---@field isEntity (fun(self: TownBuildingsManager, obj: Ogre.MovableObject): boolean)|"
+            "(fun(obj: Ogre.MovableObject): boolean)",
+            generated,
+        )
+        # The global table holds the class-table form only.
+        self.assertIn("---@field isEntity fun(obj: Ogre.MovableObject): boolean", generated)
+
     def test_class_table_only_statics_stay_off_the_instance_type(self):
         generated = generate_definitions.OUTPUT_PATH.read_text(encoding="utf-8")
 

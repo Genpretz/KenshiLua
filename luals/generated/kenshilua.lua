@@ -7766,8 +7766,8 @@ taskPriority = {
 ---@class ResourceLoadRequestMesh
 --- Initializes the target entity, applies the request's mesh settings, and invokes its native completion callback if present. Returns no value.
 ---@field finish fun(self: ResourceLoadRequestMesh)
---- Target `Ogre::Entity` initialized when this mesh request finishes. Read-only borrowed lightuserdata; it does not expose an entity wrapper or transfer ownership.
----@field entity lightuserdata|nil
+--- Target `Ogre::Entity` initialized when this mesh request finishes. Read-only and borrowed; Lua does not own the entity.
+---@field entity Ogre.Entity|nil
 
 --- Represents an asynchronous texture loading request managed by ResourceLoader to bind a loaded texture onto an Ogre material.
 ---@class ResourceLoadRequestTexture
@@ -9604,7 +9604,7 @@ taskPriority = {
 ---@field setHandle fun(self: Building, h: hand)
 --- Returns interior layout template identifier string.
 ---@field getLayoutInstanceID fun(self: Building): string
---- Static utility extracting the active material name string from an Ogre movable object.
+--- Static: the material name of an Entity's first sub-entity, or of an InstancedEntity's batch. nil, or an Entity with no sub-entities, gives `""`; any other movable type raises an error.
 ---@field getEntityMaterialName (fun(self: Building, obj?: Ogre.MovableObject|nil): string)|(fun(obj?: Ogre.MovableObject|nil): string)
 ---@field restoreMaterialToPhysical fun(self: Building, physical: PhysicsCollection, inside?: boolean)
 ---@field setPartVisible fun(self: Building, part: PhysicalEntity, on?: boolean)
@@ -11812,7 +11812,7 @@ taskPriority = {
 ---@field addList Lektor<AnimationClassBase.SingleAnimation>
 --- Animation controller that owns this layer.
 ---@field animationClass AnimationClassBase|nil
----@field body lightuserdata|nil
+---@field body Ogre.Entity|nil
 --- Fade rate stored by this animation layer.
 ---@field fadeRate number
 ---@field movement CharMovement|nil
@@ -11847,7 +11847,7 @@ taskPriority = {
 ---@field isAWholeBodyAction boolean
 --- Whether this playback instance loops.
 ---@field looped boolean
----@field mainState lightuserdata|nil
+---@field mainState Ogre.AnimationState|nil
 ---@field movesFromOrigin boolean
 ---@field msgHardStop boolean
 ---@field msgSetToReversePosition boolean
@@ -16477,10 +16477,10 @@ taskPriority = {
 ---@field distance number
 --- Edge boundary thickness or falloff margin of the fog volume.
 ---@field edge number
---- The Ogre entity representing the bounding box cage wireframe in the editor.
----@field editCage lightuserdata
+--- The Ogre manual object that draws the bounding box cage wireframe in the editor.
+---@field editCage Ogre.ManualObject|nil
 --- The Ogre scene node used to transform the edited fog volume.
----@field editNode lightuserdata
+---@field editNode Ogre.SceneNode|nil
 --- 3D world position vector of the fog volume center.
 ---@field editPos table
 --- Quaternion orientation of the fog volume.
@@ -18035,6 +18035,10 @@ taskPriority = {
 ---@field exitLevelEditMode fun(self: LevelEditor, _sender?: MyGUI.Widget)
 --- Handles mod selection change in the active mod combo box.
 ---@field activeModChanged fun(self: LevelEditor, _sender?: MyGUI.ComboBox, arg2: integer)
+--- Static ray test against the triangles of an Entity's or InstancedEntity's mesh. Returns `{first, second}`: whether a triangle closer than `max` was hit, and its distance. The ray is in world coordinates, as `UtilityT.getMouseRay` returns it; nil or any other movable type is a miss. Locks the mesh buffers and tests every triangle, so avoid calling it every frame on many objects.
+---@field hitOgreMesh (fun(self: LevelEditor, _ray: Ogre.Ray, max: number, e?: Ogre.MovableObject|nil): { first: boolean, second: number })|(fun(_ray: Ogre.Ray, max: number, e?: Ogre.MovableObject|nil): { first: boolean, second: number })
+--- Static ray test against every entity mesh of a building. Returns `{first, second}`: whether a triangle closer than `max` was hit, and its distance, or `max` on a miss. The ray is in world coordinates, as `UtilityT.getMouseRay` returns it.
+---@field hitBuildingMesh (fun(self: LevelEditor, ray: Ogre.Ray, max: number, b: Building): { first: boolean, second: number })|(fun(ray: Ogre.Ray, max: number, b: Building): { first: boolean, second: number })
 --- The MyGUI ComboBox widget displaying and selecting the active mod file.
 ---@field activeModTxt MyGUI.ComboBox|nil
 --- The MyGUI TextBox widget displaying the current camera or object altitude.
@@ -20620,6 +20624,8 @@ taskPriority = {
 ---@field update fun(self: ParticlePool)
 --- Applies a 3D vector displacement (Ogre::Vector3) to all active particles in the pool.
 ---@field shiftParticles fun(self: ParticlePool, shift: table)
+--- Spawns the particle system an effect GameData names at a position and orientation, under `parentNode` or the scene's root node when it is nil. Returns false when the pool is full or the data names no particle system; the game looks the name up in the record's `sdata` with `operator[]`, so a record without a `particle system` entry gains an empty one.
+---@field addParticle fun(self: ParticlePool, data: GameData, position: table, rotation: Ogre.Quaternion, parentNode?: Ogre.SceneNode|nil): boolean
 --- Index of the last active particle allocated in the pool buffer.
 ---@field lastIndex integer
 --- Maximum number of particles this pool can concurrently manage.
@@ -21650,8 +21656,8 @@ taskPriority = {
 ---@field renderBuilding fun(self: RenderToTextureotron, data: GameData, arg2: string, size: iVector2, yaw: number, pitch: number): string
 ---@field renderCharacterNPC fun(self: RenderToTextureotron, character: Character, size: iVector2, distance: number): string
 ---@field buildAllItemsIcons fun(self: RenderToTextureotron)
----@field camera lightuserdata|nil
----@field sceneManager lightuserdata|nil
+---@field camera Ogre.Camera|nil
+---@field sceneManager Ogre.SceneManager|nil
 
 --- Engine class `Ogre.RenderWindow`.
 ---@class Ogre.RenderWindow : Ogre.RenderTarget
@@ -24428,6 +24434,10 @@ taskPriority = {
 ---@field removeEntity fun(self: TownBuildingsManager, arg1: Building, arg2?: Ogre.MovableObject|nil)
 ---@field addInteriorShell fun(self: TownBuildingsManager, building: Building, entity?: Ogre.MovableObject|nil, floor: integer)
 ---@field removeInteriorShell fun(self: TownBuildingsManager, building: Building, entity?: Ogre.MovableObject|nil, floor: integer)
+--- Static check whether an Ogre movable object's movable type is `InstancedEntity`.
+---@field isInstanced (fun(self: TownBuildingsManager, obj: Ogre.MovableObject): boolean)|(fun(obj: Ogre.MovableObject): boolean)
+--- Static check whether an Ogre movable object's movable type is `Entity`.
+---@field isEntity (fun(self: TownBuildingsManager, obj: Ogre.MovableObject): boolean)|(fun(obj: Ogre.MovableObject): boolean)
 --- Map associating building instances with multi-floor visual mesh entities.
 ---@field buildingEntities OgreUnorderedMap<Building, TownBuildingsManager_BuildingInfo>
 --- OGRE hardware instancing manager dictionary keyed by mesh name.
@@ -26618,7 +26628,7 @@ taskPriority = {
 
 --- Static functions registered on the `Building` global table.
 ---@class BuildingStatics
---- Static utility extracting the active material name string from an Ogre movable object.
+--- Static: the material name of an Entity's first sub-entity, or of an InstancedEntity's batch. nil, or an Entity with no sub-entities, gives `""`; any other movable type raises an error.
 ---@field getEntityMaterialName fun(obj?: Ogre.MovableObject|nil): string
 ---@field getBuildingPartMaterial fun(data: GameData, coloured?: boolean, instanced?: boolean, inside?: boolean, pos: table): Ogre.MaterialPtr
 ---@field setBuildingPartMaterial fun(entity?: Ogre.Entity|nil, data: GameData, instanced?: boolean, inside?: boolean, pos: table)
@@ -26921,6 +26931,13 @@ taskPriority = {
 ---@field getInstancePtr fun(): MyGUI.LayoutManager|nil
 --- Returns the singleton's class name, `LayoutManager`.
 ---@field getClassTypeName fun(): string
+
+--- Static functions registered on the `LevelEditor` global table.
+---@class LevelEditorStatics
+--- Static ray test against the triangles of an Entity's or InstancedEntity's mesh. Returns `{first, second}`: whether a triangle closer than `max` was hit, and its distance. The ray is in world coordinates, as `UtilityT.getMouseRay` returns it; nil or any other movable type is a miss. Locks the mesh buffers and tests every triangle, so avoid calling it every frame on many objects.
+---@field hitOgreMesh fun(_ray: Ogre.Ray, max: number, e?: Ogre.MovableObject|nil): { first: boolean, second: number }
+--- Static ray test against every entity mesh of a building. Returns `{first, second}`: whether a triangle closer than `max` was hit, and its distance, or `max` on a miss. The ray is in world coordinates, as `UtilityT.getMouseRay` returns it.
+---@field hitBuildingMesh fun(ray: Ogre.Ray, max: number, b: Building): { first: boolean, second: number }
 
 --- Static functions registered on the `MyGUI.ListBox` global table.
 ---@class MyGUI.ListBoxStatics
@@ -27388,6 +27405,13 @@ taskPriority = {
 ---@class TitleScreenStatics
 --- Static method returning the singleton TitleScreen instance.
 ---@field getSingleton fun(): TitleScreen
+
+--- Static functions registered on the `TownBuildingsManager` global table.
+---@class TownBuildingsManagerStatics
+--- Static check whether an Ogre movable object's movable type is `InstancedEntity`.
+---@field isInstanced fun(obj: Ogre.MovableObject): boolean
+--- Static check whether an Ogre movable object's movable type is `Entity`.
+---@field isEntity fun(obj: Ogre.MovableObject): boolean
 
 --- Static functions registered on the `TransformWindow` global table.
 ---@class TransformWindowStatics
@@ -28016,6 +28040,11 @@ MyGUI.LayerManager = {}
 ---@diagnostic disable-next-line: missing-fields
 MyGUI.LayoutManager = {}
 
+--- Global table of static functions for `LevelEditor`.
+---@type LevelEditorStatics
+---@diagnostic disable-next-line: missing-fields
+LevelEditor = {}
+
 --- Global table of static functions for `MyGUI.ListBox`.
 ---@type MyGUI.ListBoxStatics
 ---@diagnostic disable-next-line: missing-fields
@@ -28345,6 +28374,11 @@ Ogre.TexturePtr = {}
 ---@type TitleScreenStatics
 ---@diagnostic disable-next-line: missing-fields
 TitleScreen = {}
+
+--- Global table of static functions for `TownBuildingsManager`.
+---@type TownBuildingsManagerStatics
+---@diagnostic disable-next-line: missing-fields
+TownBuildingsManager = {}
 
 --- Global table of static functions for `TransformWindow`.
 ---@type TransformWindowStatics

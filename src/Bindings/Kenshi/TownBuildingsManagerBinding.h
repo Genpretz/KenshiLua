@@ -32,5 +32,7 @@ public:
     static int removeEntity(lua_State* L);
     static int addInteriorShell(lua_State* L);
     static int removeInteriorShell(lua_State* L);
+    static int isInstanced(lua_State* L);
+    static int isEntity(lua_State* L);
 };
 }

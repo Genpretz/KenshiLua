@@ -4,6 +4,7 @@
 #include "AnimationClassBaseBinding.h"
 #include "AnimationDataBinding.h"
 #include "AnimationEventsBinding.h"
+#include "Bindings/Ogre/AnimationStateBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -64,7 +65,7 @@ static int SingleAnimation_get_mainState(lua_State* L)
     SingleAnimation* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "SingleAnimation is nil");
     if (!instance->mainState) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->mainState);
+    pushObject<Ogre::AnimationState>(L, instance->mainState, AnimationStateBinding::getMetatableName());
     return 1;
 }
 

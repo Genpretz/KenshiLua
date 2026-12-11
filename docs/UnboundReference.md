@@ -138,7 +138,7 @@ Below are methods that were skipped during binding generation, one section per b
 
 ### Kenshi
 
-256 skipped method(s): legacy 256.
+251 skipped method(s): legacy 251.
 
 | File | Method Name | Type / Return Type | Bucket | Reason / Issue |
 | :--- | :--- | :--- | :--- | :--- |
@@ -218,9 +218,7 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | legacy | overloaded method |
 | Kenshi/Gui/ForgottenGUIBinding.cpp | destroyWidgets | `void` | legacy | overloaded method |
 | Kenshi/Gui/ForgottenGUIBinding.cpp | messageBox | `MyGUI::Window*` | legacy | unsupported arg type (MyGUI::delegates::IDelegate1<int>*) |
-| Kenshi/Gui/LevelEditorBinding.cpp | hitBuildingMesh | `std::pair<bool, float>` | legacy | static method |
 | Kenshi/Gui/LevelEditorBinding.cpp | hitFurnitureOrItemGroup | `RootObject*` | legacy | editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes |
-| Kenshi/Gui/LevelEditorBinding.cpp | hitOgreMesh | `std::pair<bool, float>` | legacy | static method |
 | Kenshi/Gui/LevelEditorBinding.cpp | paintFoliageEraser | `bool` | legacy | unsupported arg type (RealWorldEditableImage*, const FoliageEraser*) |
 | Kenshi/Gui/LevelEditorBinding.cpp | paintRoads | `bool` | legacy | unsupported arg type (RealWorldEditableImage*, const lektor<Road*>&) |
 | Kenshi/Gui/LevelEditorBinding.cpp | selectRoad | `void` | legacy | unsupported arg type (Road*) |
@@ -339,7 +337,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/NxUserControllerHitReportBinding.cpp | onControllerHit | `NxControllerAction` | legacy | unsupported return type |
 | Kenshi/NxUserControllerHitReportBinding.cpp | onShapeHit | `NxControllerAction` | legacy | unsupported return type |
 | Kenshi/NxUserTriggerReportBinding.cpp | onTrigger | `void` | legacy | unsupported arg type (NxShape&, NxShape&) |
-| Kenshi/ParticlePoolBinding.cpp | addParticle | `bool` | legacy | unsupported arg type |
 | Kenshi/PhysicsActualBinding.cpp | loadPhysXFile | `NxActor*` | legacy | unsupported arg type (PhysFileParams&, lektor<NxActor*>*) |
 | Kenshi/PhysicsActualBinding.cpp | loadPhysXFileAsATrigger | `NxActor*` | legacy | unsupported arg type (PhysFileParams&, lektor<NxActor*>*) |
 | Kenshi/PhysicsActualBinding.cpp | scaleCollection | `void` | legacy | non-string reference arg (NXU::NxuPhysicsCollection*&, const NxVec3&) |
@@ -383,8 +380,6 @@ Below are methods that were skipped during binding generation, one section per b
 | Kenshi/TownBaseBinding.cpp | _NV_findAllBuildings | `void` | legacy | BuildingFinderClass is forward declared only |
 | Kenshi/TownBaseBinding.cpp | addArtifactItem | `void` | legacy | ArtifactItemData is forward declared only |
 | Kenshi/TownBaseBinding.cpp | findAllBuildings | `void` | legacy | BuildingFinderClass is forward declared only |
-| Kenshi/TownBuildingsManagerBinding.cpp | isEntity | `bool` | legacy | static method |
-| Kenshi/TownBuildingsManagerBinding.cpp | isInstanced | `bool` | legacy | static method |
 | Kenshi/TownBuildingsManagerBinding.cpp | makeEntity | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
 | Kenshi/TownBuildingsManagerBinding.cpp | makeInstance | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |
 | Kenshi/TownBuildingsManagerBinding.cpp | switchInstancing | `bool` | legacy | unsupported arg type; non-const reference arg (Ogre::MovableObject*&) |

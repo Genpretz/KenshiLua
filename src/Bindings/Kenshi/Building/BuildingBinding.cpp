@@ -34,6 +34,7 @@
 #include "Bindings/Ogre/MovableObjectBinding.h"
 #include "Bindings/Ogre/OgreBindings.h"
 #include "Bindings/Ogre/SceneNodeBinding.h"
+#include <ogre/OgreMovableObject.h>
 #include "Compatibility/OgreLightuserdataCompat.h"
 
 #include "Lua/BindingHelpers.h"
@@ -3378,7 +3379,7 @@ int BuildingBinding::getBuildingPartMaterial(lua_State* L)
     bool instanced = lua_toboolean(L, idx + 2) != 0;
     bool inside = lua_toboolean(L, idx + 3) != 0;
     Ogre::Vector3 pos;
-    readVector3(L, idx + 4, pos);
+    checkVector3(L, idx + 4, pos);
     Ogre::SharedPtr<Ogre::Material> result = Building::getBuildingPartMaterial(data, coloured, instanced, inside, pos);
     return pushValue<Ogre::SharedPtr<Ogre::Material> >(L, result, MaterialPtrBinding::getMetatableName());
 }
@@ -3391,7 +3392,7 @@ int BuildingBinding::setBuildingPartMaterial(lua_State* L)
     bool instanced = lua_toboolean(L, idx + 2) != 0;
     bool inside = lua_toboolean(L, idx + 3) != 0;
     Ogre::Vector3 pos;
-    readVector3(L, idx + 4, pos);
+    checkVector3(L, idx + 4, pos);
     Building::setBuildingPartMaterial(entity, data, instanced, inside, pos);
     return 0;
 }
@@ -3553,10 +3554,14 @@ int BuildingBinding::_NV_getLayoutInstanceID(lua_State* L)
     return 1;
 }
 
+// The game reads an "Entity" as an Entity and any other object as an InstancedEntity, so another
+// movable type (a Light, a ParticleSystem) is rejected. nil returns "", as it does in the game.
 int BuildingBinding::getEntityMaterialName(lua_State* L)
 {
     int idx = staticArgumentBase(L);
     Ogre::MovableObject* obj = readOgreObjectCompat<Ogre::MovableObject>(L, idx, MovableObjectBinding::getMetatableName(), "Building.getEntityMaterialName");
+    if (obj && obj->getMovableType() != "Entity" && obj->getMovableType() != "InstancedEntity")
+        return luaL_argerror(L, idx, lua_pushfstring(L, "Entity or InstancedEntity expected, got %s", obj->getMovableType().c_str()));
     std::string result = Building::getEntityMaterialName(obj);
     lua_pushstring(L, result.c_str());
     return 1;

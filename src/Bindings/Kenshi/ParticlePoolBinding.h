@@ -23,5 +23,6 @@ public:
     static int getSize(lua_State* L);
     static int update(lua_State* L);
     static int shiftParticles(lua_State* L);
+    static int addParticle(lua_State* L);
 };
 }

@@ -7,6 +7,7 @@
 #include "Bindings/Kenshi/CharMovementBinding.h"
 #include "Bindings/Kenshi/Combat/CombatTechniqueDataBinding.h"
 #include "Bindings/Kenshi/Util/LektorBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -46,7 +47,7 @@ static int AnimationLayer_get_body(lua_State* L)
     AnimationLayer* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "AnimationLayer is nil");
     if (!instance->body) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->body);
+    pushObject<Ogre::Entity>(L, instance->body, EntityBinding::getMetatableName());
     return 1;
 }
 

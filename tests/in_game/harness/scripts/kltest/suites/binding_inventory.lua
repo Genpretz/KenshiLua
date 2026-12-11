@@ -2309,7 +2309,7 @@ runner.register_menu_suite("binding-inventory", function(ctx)
                 name = "ParticlePool",
                 meta = "KenshiLua.ParticlePool",
                 parent = "",
-                methods = { "destroy", "getSize", "init", "shiftParticles", "update" },
+                methods = { "addParticle", "destroy", "getSize", "init", "shiftParticles", "update" },
                 getters = { "lastIndex", "limit", "maxTTL", "particles" },
                 setters = { "lastIndex", "limit", "maxTTL" },
                 globals = {  },
@@ -3713,10 +3713,10 @@ runner.register_menu_suite("binding-inventory", function(ctx)
                 name = "LevelEditor",
                 meta = "KenshiLua.LevelEditor",
                 parent = "",
-                methods = { "activeModChanged", "adjustAltitudeSpeed", "buildingsButton", "clearChanges", "clearSeedPoints", "close", "closeNavmeshWindow", "createRoadMarker", "deleteAll", "deleteDuplicateBuildings", "deleteObject", "destroyRoadMaker", "drawAllRoads", "drawRoads", "eraseRoads", "exitLevelEditMode", "factionButton", "featureButton", "fixBuildingFloorState", "fixBuildings", "fixInvalidInteriorFurnitureStates", "fixMountedBuildings", "fogButton", "getActiveMod", "getActiveModIndex", "isBaseActive", "isInteriorEditMode", "itemsButton", "levelEditMode", "navmeshButton", "npcButton", "projectRoads", "regenerate", "repath", "saveMod", "setEditSquad", "setRoadHidden", "setRoadWidth", "setSeedMode", "setSelectedObject", "squadButton", "toggleFoliageRemoval", "toggleRoadEditor", "toggleSeedMode", "townButton", "update", "updateFoliageRemoval", "updateGizmo", "updateRoadEditor", "updateSeedEditor", "validateRoads" },
+                methods = { "activeModChanged", "adjustAltitudeSpeed", "buildingsButton", "clearChanges", "clearSeedPoints", "close", "closeNavmeshWindow", "createRoadMarker", "deleteAll", "deleteDuplicateBuildings", "deleteObject", "destroyRoadMaker", "drawAllRoads", "drawRoads", "eraseRoads", "exitLevelEditMode", "factionButton", "featureButton", "fixBuildingFloorState", "fixBuildings", "fixInvalidInteriorFurnitureStates", "fixMountedBuildings", "fogButton", "getActiveMod", "getActiveModIndex", "hitBuildingMesh", "hitOgreMesh", "isBaseActive", "isInteriorEditMode", "itemsButton", "levelEditMode", "navmeshButton", "npcButton", "projectRoads", "regenerate", "repath", "saveMod", "setEditSquad", "setRoadHidden", "setRoadWidth", "setSeedMode", "setSelectedObject", "squadButton", "toggleFoliageRemoval", "toggleRoadEditor", "toggleSeedMode", "townButton", "update", "updateFoliageRemoval", "updateGizmo", "updateRoadEditor", "updateSeedEditor", "validateRoads" },
                 getters = { "activeModTxt", "altitudeTxt", "editMapTitleWindow", "factionListWindow", "factionTxt", "featureListWindow", "fogEditor", "foliageEraser", "interiorModeWindow", "itemListWindow", "levelEditModeOn", "navmeshWindow", "npcListWindow", "panel", "roadIndex", "roadMakerMO", "roadMarker", "roadMode", "seedMode", "selectedFeature", "selectedLocked", "selectedObject", "squadListWindow", "townListWindow" },
                 setters = { "factionListWindow", "featureListWindow", "fogEditor", "interiorModeWindow", "itemListWindow", "levelEditModeOn", "navmeshWindow", "npcListWindow", "roadIndex", "roadMakerMO", "roadMarker", "roadMode", "seedMode", "selectedLocked", "selectedObject", "squadListWindow", "townListWindow" },
-                globals = {  },
+                globals = { "LevelEditor" },
                 custom_indexer = false,
             },
             {
@@ -4687,10 +4687,10 @@ runner.register_menu_suite("binding-inventory", function(ctx)
                 name = "TownBuildingsManager",
                 meta = "KenshiLua.TownBuildingsManager",
                 parent = "KenshiLua.FactoryCallbackInterface",
-                methods = { "_NV_factoryObjectCreatedCallback", "addEntity", "addInteriorShell", "clear", "factoryObjectCreatedCallback", "getFloorVisible", "moveBuildingsTo", "removeBuilding", "removeEntity", "removeInteriorShell", "resetAllVisible", "setAllVisible", "setFloorVisible", "setSignsVisible" },
+                methods = { "_NV_factoryObjectCreatedCallback", "addEntity", "addInteriorShell", "clear", "factoryObjectCreatedCallback", "getFloorVisible", "isEntity", "isInstanced", "moveBuildingsTo", "removeBuilding", "removeEntity", "removeInteriorShell", "resetAllVisible", "setAllVisible", "setFloorVisible", "setSignsVisible" },
                 getters = { "buildingEntities", "instancesManagers", "signsVisible", "town" },
                 setters = { "buildingEntities", "instancesManagers", "signsVisible", "town" },
-                globals = {  },
+                globals = { "TownBuildingsManager" },
                 custom_indexer = false,
             },
             {
@@ -6785,7 +6785,7 @@ runner.register_menu_suite("binding-inventory", function(ctx)
 
     ctx.test("complete binding inventory audit totals match expected count", function(t)
         t.assert_equal(total_verified_classes, 636, 'total verified classes')
-        t.assert_equal(total_verified_methods, 8585, 'total verified methods')
+        t.assert_equal(total_verified_methods, 8590, 'total verified methods')
         t.assert_equal(total_verified_properties, 3634, 'total verified properties')
     end)
 end)

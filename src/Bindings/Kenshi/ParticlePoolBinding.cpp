@@ -3,6 +3,8 @@
 #include "ParticlePoolBinding.h"
 #include "Lua/BindingHelpers.h"
 #include "Bindings/Kenshi/GameDataBinding.h"
+#include "Bindings/Ogre/SceneNodeBinding.h"
+#include "Compatibility/OgreLightuserdataCompat.h"
 #include <kenshi/ZoneManager.h>
 
 namespace KenshiLua
@@ -119,10 +121,23 @@ int ParticlePoolBinding::shiftParticles(lua_State* L)
     return 0;
 }
 
-/*
-Skipped methods needing manual binding:
-  line 304: bool addParticle(...) - unsupported arg type
-*/
+// Returns false when the pool is full or data names no particle system. A nil parentNode is
+// valid: the game attaches the particle under the scene's root node, as ZoneManager::addGroundEffect does.
+int ParticlePoolBinding::addParticle(lua_State* L)
+{
+    ParticlePool* instance = getInstance(L, 1);
+    if (!instance) return luaL_error(L, "ParticlePool is nil");
+
+    GameData* data = checkObject<GameData>(L, 2, GameDataBinding::getMetatableName());
+    Ogre::Vector3 position;
+    checkVector3(L, 3, position);
+    Ogre::Quaternion rotation;
+    checkQuaternion(L, 4, rotation);
+    Ogre::SceneNode* parentNode = readOgreObjectCompat<Ogre::SceneNode>(L, 5, SceneNodeBinding::getMetatableName(), "ParticlePool:addParticle");
+    bool result = instance->addParticle(data, position, rotation, parentNode);
+    lua_pushboolean(L, result ? 1 : 0);
+    return 1;
+}
 
 /*
 LIGHTUSERDATA DEPENDENCIES:
@@ -155,6 +170,7 @@ void ParticlePoolBinding::registerBinding(lua_State* L)
         { "getSize", ParticlePoolBinding::getSize },
         { "update", ParticlePoolBinding::update },
         { "shiftParticles", ParticlePoolBinding::shiftParticles },
+        { "addParticle", ParticlePoolBinding::addParticle },
         { 0, 0 }
     };
 

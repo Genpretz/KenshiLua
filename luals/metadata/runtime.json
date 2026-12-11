@@ -3379,7 +3379,7 @@
         },
         {
           "name": "entity",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.Entity|nil"
         }
       ],
       "name": "ResourceLoadRequestMesh"

@@ -5,6 +5,8 @@
 #include "GameDataBinding.h"
 #include "CharacterBinding.h"
 #include "Bindings/Kenshi/Util/iVector2Binding.h"
+#include "Bindings/Ogre/CameraBinding.h"
+#include "Bindings/Ogre/SceneManagerBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -23,7 +25,7 @@ static int RenderToTextureotron_get_sceneManager(lua_State* L)
     RenderToTextureotron* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RenderToTextureotron is nil");
     if (!instance->sceneManager) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->sceneManager);
+    pushObject<Ogre::SceneManager>(L, instance->sceneManager, SceneManagerBinding::getMetatableName());
     return 1;
 }
 
@@ -32,7 +34,7 @@ static int RenderToTextureotron_get_camera(lua_State* L)
     RenderToTextureotron* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "RenderToTextureotron is nil");
     if (!instance->camera) { lua_pushnil(L); return 1; }
-    lua_pushlightuserdata(L, (void*)instance->camera);
+    pushObject<Ogre::Camera>(L, instance->camera, CameraBinding::getMetatableName());
     return 1;
 }
 

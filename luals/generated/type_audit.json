@@ -7593,24 +7593,6 @@
       "member": "rootBonePosition"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AnimationClassBase.AnimationLayer",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "body"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "AnimationClassBase.SingleAnimation",
-      "expected": "Ogre.AnimationState|nil",
-      "header": "Ogre::AnimationState*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "mainState"
-    },
-    {
       "category": "binding_converts",
       "class": "AnimationClassHuman",
       "expected": "Ogre.Vector3",
@@ -14502,24 +14484,6 @@
       "member": "colour"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FogEditor",
-      "expected": "Ogre.ManualObject|nil",
-      "header": "Ogre::ManualObject*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "editCage"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "FogEditor",
-      "expected": "Ogre.SceneNode|nil",
-      "header": "Ogre::SceneNode*",
-      "kind": "property",
-      "lua": "lightuserdata",
-      "member": "editNode"
-    },
-    {
       "category": "binding_converts",
       "class": "FogEditor",
       "expected": "Ogre.Vector3",
@@ -17125,6 +17089,40 @@
     {
       "category": "unmapped_header_type",
       "class": "LevelEditor",
+      "expected": "fun(Ogre.Ray, number, Ogre.MovableObject): ?std::pair<bool,float>",
+      "header": "std::pair<bool, float> hitOgreMesh(const Ogre::Ray& _ray, float max, Ogre::MovableObject* e)",
+      "issues": [
+        {
+          "actual": "{ first: boolean, second: number }",
+          "category": "unmapped_header_type",
+          "expected": "?std::pair<bool,float>",
+          "position": "return 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "(fun(self: LevelEditor, _ray: Ogre.Ray, max: number, e?: Ogre.MovableObject|nil): { first: boolean, second: number })|(fun(_ray: Ogre.Ray, max: number, e?: Ogre.MovableObject|nil): { first: boolean, second: number })",
+      "member": "hitOgreMesh"
+    },
+    {
+      "category": "unmapped_header_type",
+      "class": "LevelEditor",
+      "expected": "fun(Ogre.Ray, number, Building): ?std::pair<bool,float>",
+      "header": "std::pair<bool, float> hitBuildingMesh(const Ogre::Ray& ray, float max, Building* b)",
+      "issues": [
+        {
+          "actual": "{ first: boolean, second: number }",
+          "category": "unmapped_header_type",
+          "expected": "?std::pair<bool,float>",
+          "position": "return 1"
+        }
+      ],
+      "kind": "method",
+      "lua": "(fun(self: LevelEditor, ray: Ogre.Ray, max: number, b: Building): { first: boolean, second: number })|(fun(ray: Ogre.Ray, max: number, b: Building): { first: boolean, second: number })",
+      "member": "hitBuildingMesh"
+    },
+    {
+      "category": "unmapped_header_type",
+      "class": "LevelEditor",
       "expected": "?FoliageEraser*",
       "header": "FoliageEraser*",
       "kind": "property",
@@ -19297,6 +19295,23 @@
       "member": "shiftParticles"
     },
     {
+      "category": "binding_converts",
+      "class": "ParticlePool",
+      "expected": "fun(GameData, Ogre.Vector3, Ogre.Quaternion, Ogre.SceneNode): boolean",
+      "header": "bool addParticle(GameData* data, const Ogre::Vector3& position, const Ogre::Quaternion& rotation, Ogre::SceneNode* parentNode)",
+      "issues": [
+        {
+          "actual": "table",
+          "category": "binding_converts",
+          "expected": "Ogre.Vector3",
+          "position": "param 2"
+        }
+      ],
+      "kind": "method",
+      "lua": "fun(self: ParticlePool, data: GameData, position: table, rotation: Ogre.Quaternion, parentNode?: Ogre.SceneNode|nil): boolean",
+      "member": "addParticle"
+    },
+    {
       "category": "binding_pushes_raw_pointer",
       "class": "ParticlePool",
       "expected": "ParticlePool_ParticleData|nil",
@@ -20851,24 +20866,6 @@
       "member": "renderItem"
     },
     {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RenderToTextureotron",
-      "expected": "Ogre.Camera|nil",
-      "header": "Ogre::Camera*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "camera"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "RenderToTextureotron",
-      "expected": "Ogre.SceneManager|nil",
-      "header": "Ogre::SceneManager*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "sceneManager"
-    },
-    {
       "category": "binding_converts",
       "class": "Renderer",
       "expected": "fun(Ogre.Vector3, Ogre.Vector3): Ogre.Entity|nil",
@@ -21019,15 +21016,6 @@
       "kind": "property",
       "lua": "MyGUI.Widget|nil",
       "member": "button"
-    },
-    {
-      "category": "binding_pushes_raw_pointer",
-      "class": "ResourceLoadRequestMesh",
-      "expected": "Ogre.Entity|nil",
-      "header": "Ogre::Entity*",
-      "kind": "property",
-      "lua": "lightuserdata|nil",
-      "member": "entity"
     },
     {
       "category": "enum_typed_as_integer",
@@ -27282,21 +27270,21 @@
   },
   "schema_version": 2,
   "summary": {
-    "binding_converts": 764,
-    "binding_pushes_raw_pointer": 60,
+    "binding_converts": 765,
+    "binding_pushes_raw_pointer": 53,
     "binding_shape_differs": 159,
     "blocking_issues": 0,
     "constants": 62,
     "constants_matching_class_index": 62,
     "container_methods_typed": 1172,
     "enum_typed_as_integer": 477,
-    "methods": 9399,
-    "methods_matching_header": 4716,
+    "methods": 9404,
+    "methods_matching_header": 4718,
     "methods_matching_provenance": 2240,
     "no_header_declaration": 86,
     "properties": 3697,
-    "properties_matching_header": 3112,
+    "properties_matching_header": 3119,
     "properties_matching_provenance": 63,
-    "unmapped_header_type": 306
+    "unmapped_header_type": 308
   }
 }

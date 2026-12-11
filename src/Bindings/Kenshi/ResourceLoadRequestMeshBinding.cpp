@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "kenshi\ResourceLoader.h"
 #include "ResourceLoadRequestMeshBinding.h"
+#include "Bindings/Ogre/EntityBinding.h"
 #include "Lua/BindingHelpers.h"
 
 namespace KenshiLua
@@ -18,7 +19,8 @@ static int ResourceLoadRequestMesh_get_entity(lua_State* L)
 {
     ResourceLoadRequestMesh* instance = getInstance(L, 1);
     if (!instance) return luaL_error(L, "ResourceLoadRequestMesh is nil");
-    lua_pushlightuserdata(L, (void*)instance->entity);
+    if (!instance->entity) { lua_pushnil(L); return 1; }
+    pushObject<Ogre::Entity>(L, instance->entity, EntityBinding::getMetatableName());
     return 1;
 }
 

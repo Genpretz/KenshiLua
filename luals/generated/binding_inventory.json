@@ -17665,7 +17665,7 @@
         {
           "access": "readonly",
           "name": "body",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.Entity|nil"
         },
         {
           "access": "readwrite",
@@ -17898,7 +17898,7 @@
         {
           "access": "readonly",
           "name": "mainState",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.AnimationState|nil"
         },
         {
           "access": "readwrite",
@@ -82261,12 +82261,12 @@
         {
           "access": "readonly",
           "name": "editCage",
-          "type": "lightuserdata"
+          "type": "Ogre.ManualObject|nil"
         },
         {
           "access": "readonly",
           "name": "editNode",
-          "type": "lightuserdata"
+          "type": "Ogre.SceneNode|nil"
         },
         {
           "access": "readwrite",
@@ -111898,7 +111898,9 @@
     {
       "binding": "LevelEditorBinding",
       "generated": false,
-      "global_names": [],
+      "global_names": [
+        "LevelEditor"
+      ],
       "has_constructor": false,
       "kind": "class",
       "library": "Kenshi",
@@ -112652,6 +112654,64 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "LevelEditorBinding::hitOgreMesh",
+          "name": "hitOgreMesh",
+          "signature": {
+            "accepts_receiver": true,
+            "params": [
+              {
+                "name": "_ray",
+                "optional": false,
+                "type": "Ogre.Ray"
+              },
+              {
+                "name": "max",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "e",
+                "optional": true,
+                "type": "Ogre.MovableObject|nil"
+              }
+            ],
+            "returns": [
+              "{ first: boolean, second: number }"
+            ],
+            "type_source": "header"
+          },
+          "static": true
+        },
+        {
+          "callback": "LevelEditorBinding::hitBuildingMesh",
+          "name": "hitBuildingMesh",
+          "signature": {
+            "accepts_receiver": true,
+            "params": [
+              {
+                "name": "ray",
+                "optional": false,
+                "type": "Ogre.Ray"
+              },
+              {
+                "name": "max",
+                "optional": false,
+                "type": "number"
+              },
+              {
+                "name": "b",
+                "optional": false,
+                "type": "Building"
+              }
+            ],
+            "returns": [
+              "{ first: boolean, second: number }"
+            ],
+            "type_source": "header"
+          },
+          "static": true
         }
       ],
       "parent_binding": null,
@@ -149625,6 +149685,39 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "ParticlePoolBinding::addParticle",
+          "name": "addParticle",
+          "signature": {
+            "params": [
+              {
+                "name": "data",
+                "optional": false,
+                "type": "GameData"
+              },
+              {
+                "name": "position",
+                "optional": false,
+                "type": "table"
+              },
+              {
+                "name": "rotation",
+                "optional": false,
+                "type": "Ogre.Quaternion"
+              },
+              {
+                "name": "parentNode",
+                "optional": true,
+                "type": "Ogre.SceneNode|nil"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "header"
+          },
+          "static": false
         }
       ],
       "parent_binding": null,
@@ -163154,12 +163247,12 @@
         {
           "access": "readonly",
           "name": "camera",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.Camera|nil"
         },
         {
           "access": "readonly",
           "name": "sceneManager",
-          "type": "lightuserdata|nil"
+          "type": "Ogre.SceneManager|nil"
         }
       ],
       "registered_from": [
@@ -167018,7 +167111,7 @@
         {
           "access": "readonly",
           "name": "entity",
-          "type": "lightuserdata"
+          "type": "Ogre.Entity|nil"
         }
       ],
       "registered_from": [
@@ -202488,7 +202581,9 @@
     {
       "binding": "TownBuildingsManagerBinding",
       "generated": false,
-      "global_names": [],
+      "global_names": [
+        "TownBuildingsManager"
+      ],
       "has_constructor": false,
       "kind": "class",
       "library": "Kenshi",
@@ -202766,6 +202861,44 @@
             "type_source": "header"
           },
           "static": false
+        },
+        {
+          "callback": "TownBuildingsManagerBinding::isInstanced",
+          "name": "isInstanced",
+          "signature": {
+            "accepts_receiver": true,
+            "params": [
+              {
+                "name": "obj",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "header"
+          },
+          "static": true
+        },
+        {
+          "callback": "TownBuildingsManagerBinding::isEntity",
+          "name": "isEntity",
+          "signature": {
+            "accepts_receiver": true,
+            "params": [
+              {
+                "name": "obj",
+                "optional": false,
+                "type": "Ogre.MovableObject"
+              }
+            ],
+            "returns": [
+              "boolean"
+            ],
+            "type_source": "header"
+          },
+          "static": true
         }
       ],
       "parent_binding": "FactoryCallbackInterfaceBinding",

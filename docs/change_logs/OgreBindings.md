@@ -45,10 +45,12 @@ if not farm.material:isNull() then ... end    -- with the objects
 
 ### Which Kenshi functions changed
 
-These 73 members returned a handle before and now return an Ogre object:
+These 80 members returned a handle before and now return an Ogre object:
 
 | Class | Members |
 | --- | --- |
+| `AnimationClassBase::AnimationLayer` | `body` |
+| `AnimationClassBase::SingleAnimation` | `mainState` |
 | `AppearanceBase` | `body`, `bodyLoader`, `getSceneNode`, `getSkeleton`, `getBody` |
 | `Building` | `rootNode`, `getRootNode` |
 | `CameraClass` | `rotationMarker`, `center`, `camera`, `node`, `getCenterNode`, `getCameraNode` |
@@ -57,6 +59,7 @@ These 73 members returned a handle before and now return an Ogre object:
 | `FarmBuilding` | `material`, `plantEntity` |
 | `FarmBuilding::FarmBatch` | `geometry` |
 | `FarmBuilding::PlantSource` | `mesh` |
+| `FogEditor` | `editCage`, `editNode` |
 | `FoliageSystem::EntData` | `entity1`, `entity2`, `createEntity1`, `createEntity2`, `selectBiomeEntity` |
 | `GameWorld` | `ogreLogger` |
 | `Item` | `physicalEntity`, `loadingEntity`, `getEntity`, `_NV_getEntity` |
@@ -70,8 +73,10 @@ These 73 members returned a handle before and now return an Ogre object:
 | `PreviewBuilding::Footprint` | `ent` |
 | `RagdollAnimation` | `skeleton`, `entity` |
 | `RagdollAnimation::RagdollAnimationTrack` | `bone` |
+| `RenderToTextureotron` | `camera`, `sceneManager` |
 | `Renderer` | `camera`, `scene`, `root`, `viewport`, `window`, `workspace`, `createLight`, `createDebugBox`, `getSceneManager`, `getRenderSystem`, `getRootSceneNode`, `getCamera`, `getViewport`, `getRoot`, `getWorkspace` |
 | `ResourceLoader` | `sceneManager` |
+| `ResourceLoader::ResourceLoadRequestMesh` | `entity` |
 | `ResourceLoader::ResourceLoadRequestTexture` | `textureUnitState` |
 | `RootObject` | `getAABB`, `_NV_getAABB` |
 | `Terrain` | `mCamera` |

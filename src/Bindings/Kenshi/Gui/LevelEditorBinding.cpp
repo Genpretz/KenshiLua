@@ -20,6 +20,8 @@
 #include "Bindings/MyGUI/WindowBinding.h"
 #include "Bindings/MyGUI/ComboBoxBinding.h"
 #include "Bindings/Ogre/ManualObjectBinding.h"
+#include "Bindings/Ogre/MovableObjectBinding.h"
+#include "Bindings/Ogre/RayBinding.h"
 #include "Bindings/Ogre/SceneNodeBinding.h"
 #include "Compatibility/OgreLightuserdataCompat.h"
 
@@ -29,6 +31,13 @@ namespace KenshiLua
 static LevelEditor* getInstance(lua_State* L, int idx)
 {
     return checkObject<LevelEditor>(L, idx, LevelEditorBinding::getMetatableName());
+}
+
+// Static methods are registered on the metatable and on the LevelEditor class table, so the first
+// argument is a LevelEditor receiver only when called through an instance.
+static int staticArgumentBase(lua_State* L)
+{
+    return testObject<LevelEditor>(L, 1, LevelEditorBinding::getMetatableName()) ? 2 : 1;
 }
 
 // --- Getters for LevelEditor ---
@@ -861,11 +870,43 @@ int LevelEditorBinding::activeModChanged(lua_State* L)
     return 0;
 }
 
+// The ray is in world coordinates: the game subtracts the scene's relative origin from it. A nil
+// object is a miss ({false, 0}), as it is in C++; only an Entity or InstancedEntity can be hit.
+// The std::pair<bool, float> result is a value with first and second fields, as Ogre's pair results are.
+int LevelEditorBinding::hitOgreMesh(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    Ogre::Ray* ray = readOgreValueCompat<Ogre::Ray>(L, idx, RayBinding::getMetatableName(), "LevelEditor.hitOgreMesh");
+    float max = (float)luaL_checknumber(L, idx + 1);
+    Ogre::MovableObject* e = readOgreObjectCompat<Ogre::MovableObject>(L, idx + 2, MovableObjectBinding::getMetatableName(), "LevelEditor.hitOgreMesh");
+    std::pair<bool, float> result = LevelEditor::hitOgreMesh(*ray, max, e);
+    lua_createtable(L, 0, 2);
+    lua_pushboolean(L, result.first ? 1 : 0);
+    lua_setfield(L, -2, "first");
+    lua_pushnumber(L, (lua_Number)result.second);
+    lua_setfield(L, -2, "second");
+    return 1;
+}
+
+// The game reads the building's entity lists without a null check, so the building is required.
+int LevelEditorBinding::hitBuildingMesh(lua_State* L)
+{
+    int idx = staticArgumentBase(L);
+    Ogre::Ray* ray = readOgreValueCompat<Ogre::Ray>(L, idx, RayBinding::getMetatableName(), "LevelEditor.hitBuildingMesh");
+    float max = (float)luaL_checknumber(L, idx + 1);
+    Building* b = checkObject<Building>(L, idx + 2, BuildingBinding::getMetatableName());
+    std::pair<bool, float> result = LevelEditor::hitBuildingMesh(*ray, max, b);
+    lua_createtable(L, 0, 2);
+    lua_pushboolean(L, result.first ? 1 : 0);
+    lua_setfield(L, -2, "first");
+    lua_pushnumber(L, (lua_Number)result.second);
+    lua_setfield(L, -2, "second");
+    return 1;
+}
+
 /*
 Skipped methods needing manual binding:
   line 34: RootObject* hitFurnitureOrItemGroup(...) - editor only: it searches the building open in the interior editor and reads interiorModeWindow->currentBuilding without a null check; the LevelEditor constructor leaves interiorModeWindow null until the editor UI is built, so a call before then crashes
-  line 35: std::pair<bool, float> hitOgreMesh(...) - static method
-  line 36: std::pair<bool, float> hitBuildingMesh(...) - static method
   line 204: bool paintRoads(...) - unsupported arg type
   line 205: bool paintFoliageEraser(...) - unsupported arg type
   line 206: void selectRoad(...) - unsupported arg type
@@ -959,6 +1000,8 @@ void LevelEditorBinding::registerBinding(lua_State* L)
         { "navmeshButton", LevelEditorBinding::navmeshButton },
         { "exitLevelEditMode", LevelEditorBinding::exitLevelEditMode },
         { "activeModChanged", LevelEditorBinding::activeModChanged },
+        { "hitOgreMesh", LevelEditorBinding::hitOgreMesh },
+        { "hitBuildingMesh", LevelEditorBinding::hitBuildingMesh },
         { 0, 0 }
     };
 
@@ -1020,6 +1063,11 @@ void LevelEditorBinding::registerBinding(lua_State* L)
     lua_setfield(L, -2, "__setters"); // Bind to metatable
 
     lua_pop(L, 1); // Pop the metatable off the stack
+
+    pushGlobalTable(L, "LevelEditor");
+    registerStaticMethod(L, "hitOgreMesh", LevelEditorBinding::hitOgreMesh);
+    registerStaticMethod(L, "hitBuildingMesh", LevelEditorBinding::hitBuildingMesh);
+    lua_setglobal(L, "LevelEditor");
 }
 
 } // namespace KenshiLua

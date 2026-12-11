@@ -69,5 +69,7 @@ public:
     static int navmeshButton(lua_State* L);
     static int exitLevelEditMode(lua_State* L);
     static int activeModChanged(lua_State* L);
+    static int hitOgreMesh(lua_State* L);
+    static int hitBuildingMesh(lua_State* L);
 };
 }
