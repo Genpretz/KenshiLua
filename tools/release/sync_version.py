@@ -5,8 +5,9 @@ tools/release/sync_version.py
 Synchronizes and validates the version string between src/Version.h (single source of truth)
 and Kenshi FCS .mod binary files (such as assets/KenshiLua.mod).
 
-Both the binary mod header integer (e.g. 31 for v0.3.1) and the description string
-(e.g. 'Version 0.3.1-alpha') are synchronized and validated.
+Both the binary mod header integer (KENSHILUA_MOD_VERSION in Version.h, which goes up by
+one with each release) and the description string (e.g. 'Version 0.3.14-alpha') are
+synchronized and validated.
 
 Usage:
     # Check if assets/KenshiLua.mod matches src/Version.h (returns exit code 1 on mismatch)
@@ -43,6 +44,7 @@ def parse_version_h(header_path: pathlib.Path) -> dict:
     patch_match = re.search(r"#define\s+KENSHILUA_VERSION_PATCH\s+(\d+)", content)
     suffix_match = re.search(r'#define\s+KENSHILUA_VERSION_SUFFIX\s+"([^"]*)"', content)
     name_match = re.search(r'#define\s+KENSHILUA_VERSION_NAME\s+"([^"]*)"', content)
+    mod_version_match = re.search(r"#define\s+KENSHILUA_MOD_VERSION\s+(\d+)", content)
 
     if not (major_match and minor_match and patch_match):
         raise ValueError(f"Failed to parse major/minor/patch versions from {header_path}")
@@ -55,7 +57,7 @@ def parse_version_h(header_path: pathlib.Path) -> dict:
 
     version_str = f"{major}.{minor}.{patch}{suffix}"
     version_full = f"{name} {version_str}"
-    version_int = (major * 100) + (minor * 10) + patch
+    version_int = int(mod_version_match.group(1)) if mod_version_match else None
 
     return {
         "major": major,
@@ -161,6 +163,9 @@ def check_version(header_path: pathlib.Path, mod_path: pathlib.Path) -> bool:
     ver_info = parse_version_h(header_path)
     expected_ver_str = ver_info["version_str"]
     expected_ver_int = ver_info["version_int"]
+    if expected_ver_int is None:
+        print(f"Error: {header_path} does not define KENSHILUA_MOD_VERSION.")
+        return False
 
     if not mod_path.exists():
         print(f"Error: Mod file does not exist: {mod_path}")
@@ -199,6 +204,9 @@ def update_mod(
     ver_info = parse_version_h(header_path)
     new_version_str = ver_info["version_str"]
     new_version_int = ver_info["version_int"]
+    if new_version_int is None:
+        print(f"Error: {header_path} does not define KENSHILUA_MOD_VERSION.")
+        return False
 
     if not input_path.exists():
         print(f"Error: Input mod file does not exist: {input_path}")

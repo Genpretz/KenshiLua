@@ -114,7 +114,7 @@ These files are the only description sources. A method without an entry on its o
 
 ## Release utilities
 
-`release/sync_version.py` checks or updates the version embedded in the mod file from `src/Version.h`.
+`release/sync_version.py` checks or updates the version embedded in the mod file from `src/Version.h`: the version string in the mod description, and the header integer `KENSHILUA_MOD_VERSION`. A version bump raises that integer by one. Before 1.0 it does not spell out the version: 0.3.14-alpha is 44.
 
 ```powershell
 python tools/release/sync_version.py --check

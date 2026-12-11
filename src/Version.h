@@ -5,6 +5,10 @@
 #define KENSHILUA_VERSION_PATCH 14
 #define KENSHILUA_VERSION_SUFFIX "-alpha" // e.g. "-alpha", "-beta", "-prerelease", or ""
 
+// The integer in the KenshiLua.mod header. It goes up by one with each release, so before 1.0
+// it does not spell out the version.
+#define KENSHILUA_MOD_VERSION 44
+
 #define KENSHILUA_STR_HELPER(x) #x
 #define KENSHILUA_STR(x) KENSHILUA_STR_HELPER(x)
 
